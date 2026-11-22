@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Thing_Of_Task in "modules-plugable/management/task/widgets/thing_of_task/protocol/thing-of-task.kh"
+
+tp Domain mt (self Thing_Of_Task) () (s String) {
+    CharacterRun_From.FromCharacterRun("Task")(s, VoidError)
+}
+
+tp Summary mt (self Thing_Of_Task) () (s String) {
+    CharacterRun_From.FromCharacterRun("Names the thing id of a task")(s, VoidError)
+}
+
+tp Overview mt (self Thing_Of_Task) () (s String) {
+    CharacterRun_From.FromCharacterRun("Open checks through the task services that the task exists, and answers the thing id of the task as the text of a UUID, the one the thing id function of the identity module derives from the task id. A task that does not exist is refused and nothing is answered. The status, label and priority services take that text as their thing together with the project; whether a task exists is this widget's to check and not theirs.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Thing_Of_Task) () (s String) {
+    CharacterRun_From.FromCharacterRun("Give the task id.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Thing_Of_Task) () (s String) {
+    CharacterRun_From.FromCharacterRun("Interim: callers of the status and priority services give a task id until they are switched to thing ids.")(s, VoidError)
+}

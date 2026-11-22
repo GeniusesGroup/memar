@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Type_Type_Is_Relation in "modules/computer/type/edges/type_is/protocol/relation.kh"
+
+tp Domain mt (self Type_Type_Is_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("Type")(s, VoidError)
+}
+
+tp Summary mt (self Type_Type_Is_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("Names the TypeUUIDs of the type_is and classifies edges")(s, VoidError)
+}
+
+tp Overview mt (self Type_Type_Is_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("GetTypeIs is the Type of type_is; GetClassifies is the Identifier of the classified node. Near end is Identifier; far end is Type.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Type_Type_Is_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Type_Type_Is_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("Task 20261107-T131651Z-23216. Moved from Thing; realization reads Label_Type_Is and Label_Classifies.")(s, VoidError)
+}

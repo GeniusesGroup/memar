@@ -24,7 +24,10 @@ Quiddity describes properties that a particular substance (e.g. a person) shares
 We categorize things in two categories **Animate** and **Inanimate**. Animates will introduce in `user` and its subdomains as `organization`, `person`, ... domain and Inanimate e.g. `estate`, ...
 
 ## Identity
-A retained thing is named by a [memory address](../../computer/memory/address/address.md), not by a Thing-owned UUID type. When several domains are lenses on the same thing, they share that one address. The rule is [Identifiers Are Memory Addresses](../../computer/memory/address/rules/identifiers-are-memory-addresses/identifiers-are-memory-addresses.md).
+A retained thing is named by [`Thing_Identifier`](protocol/identifier.kh), which composes shared [Identifier](../identifier/identifier.md). When several domains are lenses on the same thing, they share that one identity value. The rule is [A Domain Identifier Composes Identifier](../identifier/rules/domain-identifier-composes-identifier/domain-identifier-composes-identifier.md). Alternate or earlier spellings of an identity are URI-kind names under `modules-plugable/uri/`, not Thing edges.
+
+## Cross-domain edges
+Thing owns relations whose near end is any retained graph record and that several domains need once — notably [`supersedes`](edges/supersedes/supersedes.md). Typing attachment (`type_is`) lives on [Type](../../computer/type/edges/type_is/type_is.md).
 
 ## Idea backlog
 Review discipline per modules/management/vocabulary-discipline.handoff.md. Nothing below is ratified.

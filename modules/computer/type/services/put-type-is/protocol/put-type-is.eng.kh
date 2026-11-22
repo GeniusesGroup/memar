@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Type_Put_Type_Is in "modules/computer/type/services/put-type-is/protocol/put-type-is.kh"
+
+tp Domain mt (self Type_Put_Type_Is) () (s String) {
+    CharacterRun_From.FromCharacterRun("Type")(s, VoidError)
+}
+
+tp Summary mt (self Type_Put_Type_Is) () (s String) {
+    CharacterRun_From.FromCharacterRun("Writes the type_is edge from any Identifier to a Type")(s, VoidError)
+}
+
+tp Overview mt (self Type_Put_Type_Is) () (s String) {
+    CharacterRun_From.FromCharacterRun("Puts (node)-[:type_is]->(type) and (type)-[:classifies]->(node) under Graph compare-and-swap. The caller supplies the node's Identifier (Generate when new). This service does not mint ids and does not aggregate other edges.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Type_Put_Type_Is) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Type_Put_Type_Is) () (s String) {
+    CharacterRun_From.FromCharacterRun("Task 20261107-T131651Z-23216. Moved from Thing; replaces Thing_Put_Type_Is / Thing_Register.")(s, VoidError)
+}

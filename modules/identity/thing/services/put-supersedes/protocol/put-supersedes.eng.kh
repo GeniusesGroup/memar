@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Thing_Put_Supersedes in "modules/identity/thing/services/put-supersedes/protocol/put-supersedes.kh"
+
+tp Domain mt (self Thing_Put_Supersedes) () (s String) {
+    CharacterRun_From.FromCharacterRun("Thing")(s, VoidError)
+}
+
+tp Summary mt (self Thing_Put_Supersedes) () (s String) {
+    CharacterRun_From.FromCharacterRun("Writes the supersedes and superseded_by edges")(s, VoidError)
+}
+
+tp Overview mt (self Thing_Put_Supersedes) () (s String) {
+    CharacterRun_From.FromCharacterRun("Puts (newer)-[:supersedes]->(earlier) and (earlier)-[:superseded_by]->(newer) in one batch under compare-and-swap, expecting earlier's superseded_by side empty. If a superseded_by side already exists, nothing is written and Changed or Refused is returned so Content can map to Content_Error_AlreadySuperseded. Does not delete earlier.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Thing_Put_Supersedes) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Thing_Put_Supersedes) () (s String) {
+    CharacterRun_From.FromCharacterRun("Task 20261107-T131651Z-23216. Named for the edge; former Thing_Supersede.")(s, VoidError)
+}
