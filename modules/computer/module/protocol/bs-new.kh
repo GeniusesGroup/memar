@@ -18,7 +18,7 @@ import (
 	uri_p "memar/net/uri/protocol"
 )
 
-// memar module new domain-name=node path="./modules/"
+// service `module_new` domain-name=node path="./modules/"
 type (
 	BS_New_Request interface {
 		Name() DomainName

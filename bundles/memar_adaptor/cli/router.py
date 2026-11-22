@@ -123,8 +123,10 @@ from face_policy import NOT_HANDED_OVER, run_ref
 # A module that has a command-line face keeps it in a file named by its folder (`task/task.py`);
 # each capability is a file in its `services/` folder. What the router works with is a path: the module's for its
 # own file, and that path with `services` and the file's stem for a capability. A capability goes under the domain of
-# the folder it is in, or under the domain whose last word, then this separator, begins its stem (`module_ensure_folders`
-# goes under `module`); a folder's last word may be shared by a mirror and its original, so no word is a key.
+# the folder it is in, or under the domain whose last word, then this separator, begins its stem; a folder's last word may
+# be shared by a mirror and its original, so no word is a key. This grouping is internal only: the public call is always
+# the flat service name (`module_ensure_folders`), never a nested `memar <domain> <verb>`. Debt: a domain twin file still
+# lets a stem prefix pick an owner here; a redesign should place each service by its own declared Domain and Name alone.
 DOMAIN_SEPARATOR = "_"
 VERB_METAVAR = "<verb>"
 HELP_WORDS = ("help",)

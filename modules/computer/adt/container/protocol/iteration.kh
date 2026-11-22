@@ -3,7 +3,6 @@
 tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
 tp Container_Iterate in "modules/computer/adt/container/protocol/iterate.kh"
 tp Iterate_Type in "modules/computer/adt/container/protocol/iterate.kh"
-tp Iterate_Module_Path in "modules/computer/adt/container/protocol/iterate.kh"
 tp Iterate_String_Character in "modules/computer/adt/container/protocol/iterate.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
@@ -20,10 +19,6 @@ tp Iteration mt (self Container_Iteration) (startIndex Container_ElementIndex, i
 tp Iteration_Type ab
 // It can return `Iterate` errors or internal `Iteration` errors.
 tp Container_Iteration_Type_Iteration mt (self Iteration_Type) (startIndex Container_ElementIndex, iterator Iterate_Type) (err Error)
-
-tp Iteration_Module_Path ab
-// It can return `Iterate` errors or internal `Iteration` errors.
-tp Container_Iteration_Module_Path_Iteration mt (self Iteration_Module_Path) (startIndex Container_ElementIndex, iterator Iterate_Module_Path) (err Error)
 
 tp Iteration_String_Character ab
 // It can return `Iterate` errors or internal `Iteration` errors.

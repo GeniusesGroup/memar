@@ -3,7 +3,6 @@
 tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Module_Path in "modules/computer/module/protocol/path.kh"
 tp Character in "modules/computer/codec/character/protocol/character.kh"
 
 // NumberOfElement or Length is a measure of distance.
@@ -22,10 +21,6 @@ tp Count mt (self Container_Count) (el Container_Element) (ne NumberOfElement, e
 tp Count_Type ab
 // Count return the NumberOfElement of given element that exist in the container.
 tp Container_Count_Type_Count mt (self Count_Type) (el Type) (ne NumberOfElement, err Error)
-
-tp Count_Module_Path ab
-// Count return the NumberOfElement of given element that exist in the container.
-tp Container_Count_Module_Path_Count mt (self Count_Module_Path) (el Module_Path) (ne NumberOfElement, err Error)
 
 tp Count_String_Character ab
 // Count return the NumberOfElement of given element that exist in the container.

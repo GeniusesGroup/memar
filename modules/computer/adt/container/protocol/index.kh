@@ -5,7 +5,6 @@ tp Container_Limit in "modules/computer/adt/container/protocol/pagination.kh"
 tp Container_Offset in "modules/computer/adt/container/protocol/pagination.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Module_Path in "modules/computer/module/protocol/path.kh"
 tp Character in "modules/computer/codec/character/protocol/character.kh"
 
 // ElementIndex is related to `NumberOfElement`
@@ -22,10 +21,6 @@ tp Index mt (self Container_Index) (el Container_Element, offset Container_Offse
 tp Index_Type ab
 // Index return the location of given element in the container.
 tp Container_Index_Type_Index mt (self Index_Type) (el Type, offset Container_Offset, limit Container_Limit) (ei Container_ElementIndex, err Error)
-
-tp Index_Module_Path ab
-// Index return the location of given element in the container.
-tp Container_Index_Module_Path_Index mt (self Index_Module_Path) (el Module_Path, offset Container_Offset, limit Container_Limit) (ei Container_ElementIndex, err Error)
 
 tp Index_String_Character ab
 // Index return the location of given element in the container.

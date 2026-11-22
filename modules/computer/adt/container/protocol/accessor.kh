@@ -2,27 +2,21 @@
 
 tp Container_Contain in "modules/computer/adt/container/protocol/contain.kh"
 tp Contain_Type in "modules/computer/adt/container/protocol/contain.kh"
-tp Contain_Module_Path in "modules/computer/adt/container/protocol/contain.kh"
 tp Contain_String_Character in "modules/computer/adt/container/protocol/contain.kh"
 tp Container_Count in "modules/computer/adt/container/protocol/length.kh"
 tp Count_Type in "modules/computer/adt/container/protocol/length.kh"
-tp Count_Module_Path in "modules/computer/adt/container/protocol/length.kh"
 tp Count_String_Character in "modules/computer/adt/container/protocol/length.kh"
 tp Container_GetElement in "modules/computer/adt/container/protocol/get-element.kh"
 tp GetElement_Type in "modules/computer/adt/container/protocol/get-element.kh"
-tp GetElement_Module_Path in "modules/computer/adt/container/protocol/get-element.kh"
 tp GetElement_String_Character in "modules/computer/adt/container/protocol/get-element.kh"
 tp Container_Index in "modules/computer/adt/container/protocol/index.kh"
 tp Index_Type in "modules/computer/adt/container/protocol/index.kh"
-tp Index_Module_Path in "modules/computer/adt/container/protocol/index.kh"
 tp Index_String_Character in "modules/computer/adt/container/protocol/index.kh"
 tp Container_Iteration in "modules/computer/adt/container/protocol/iteration.kh"
 tp Iteration_Type in "modules/computer/adt/container/protocol/iteration.kh"
-tp Iteration_Module_Path in "modules/computer/adt/container/protocol/iteration.kh"
 tp Iteration_String_Character in "modules/computer/adt/container/protocol/iteration.kh"
 tp Container_Peek in "modules/computer/adt/container/protocol/peek.kh"
 tp Peek_Type in "modules/computer/adt/container/protocol/peek.kh"
-tp Peek_Module_Path in "modules/computer/adt/container/protocol/peek.kh"
 tp Peek_String_Character in "modules/computer/adt/container/protocol/peek.kh"
 
 // Accessor is the interface that wraps the Accessor methods.
@@ -36,15 +30,6 @@ tp Container_Accessor ab {
     Container_Contain
 
     Container_Iteration
-}
-
-tp Container_Accessor_Module_Path ab {
-    GetElement_Module_Path
-    Peek_Module_Path
-    Index_Module_Path
-    Count_Module_Path
-    Contain_Module_Path
-    Iteration_Module_Path
 }
 
 tp Accessor_Type ab {

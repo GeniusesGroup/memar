@@ -5,7 +5,6 @@
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
-tp Module_Path in "modules/computer/module/protocol/path.kh"
 tp Character in "modules/computer/codec/character/protocol/character.kh"
 
 // Reversed is a container level operation.
@@ -19,11 +18,6 @@ tp Contain_Type ab
 // reports whether given element exist in the container.
 // Implementation can easy just by call `Index()` and return true if > 0.
 tp Container_Contain_Type_Contain mt (self Contain_Type) (el Type) (b Boolean)
-
-tp Contain_Module_Path ab
-// reports whether given element exist in the container.
-// Implementation can easy just by call `Index()` and return true if > 0.
-tp Container_Contain_Module_Path_Contain mt (self Contain_Module_Path) (el Module_Path) (b Boolean)
 
 tp Contain_String_Character ab
 // reports whether given element exist in the container.

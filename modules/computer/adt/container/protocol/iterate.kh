@@ -4,18 +4,12 @@ tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
 tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Module_Path in "modules/computer/module/protocol/path.kh"
 tp Character in "modules/computer/codec/character/protocol/character.kh"
 
 tp Container_Iterate ab
 // Iterate or traverse
 // In each iteration if err != nil, iteration will be stopped
 tp Iterate mt (self Container_Iterate) (index Container_ElementIndex, el Container_Element) (err Error)
-
-tp Iterate_Module_Path ab
-// Iterate or traverse
-// In each iteration if err != nil, iteration will be stopped
-tp Container_Iterate_Module_Path_Iterate mt (self Iterate_Module_Path) (index Container_ElementIndex, el Module_Path) (err Error)
 
 tp Iterate_Type ab
 // Iterate or traverse

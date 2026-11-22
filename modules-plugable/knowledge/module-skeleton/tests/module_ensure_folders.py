@@ -5,13 +5,12 @@
 
     MEMAR_SERVER=0 PYTHONPATH="<checkout>/bundles/memar/services;<checkout>" python modules-plugable/knowledge/module-skeleton/tests/module_ensure_folders.py
 
-The subject is `memar module ensure-folders` and the role list it makes, named
+The subject is `memar module_ensure_folders` and the role list it makes, named
 for the file that holds it per
 [Test Naming](../../../../modules/process/test/rules/test-naming/test-naming.md),
 in the `tests/` folder of the module that owns it per
 [Test Placement](../../../../modules/process/test/rules/test-placement/test-placement.md).
-The domain verb, `modules/computer/module/module.py`, only groups it, so its help is pinned
-here too. The module is pluggable, and nothing under `modules/` imports it
+The service is called by its own flat name, so its help is pinned here too. The module is pluggable, and nothing under `modules/` imports it
 (`bundles/memar/tests/module_graph.py` fails if one does).
 
 Nothing here writes outside its scratch folder: each folder the roles are made
@@ -37,7 +36,7 @@ What is pinned, and what each pin is for:
                        left with what is in it, nothing is deleted or renamed,
                        and a file standing in a role's place is reported and
                        left.
-  CommandSaysWhatItDid `memar module ensure-folders PATH` makes them in PATH,
+  CommandSaysWhatItDid `memar module_ensure_folders PATH` makes them in PATH,
                        prints what it made and what was already there, and
                        refuses a PATH that is not a folder, and no PATH: the
                        current folder is never read.
@@ -47,9 +46,7 @@ What is pinned, and what each pin is for:
   ToolsReadTheProfile  `memar_location.role_folders()`, which the router and
                        the module-graph test skip by, gives this enum's names,
                        and `memar_location.MODULE_SKELETON` names this service.
-  HelpDeclaresIt       `memar module --help` says where what each role folder
-                       holds is printed, and carries no command line of
-                       `ensure-folders`; `memar module ensure-folders --help`
+  HelpDeclaresIt       `memar module_ensure_folders --help`
                        names the role folders it makes and prints, by calling
                        the enum, what each holds and what it does not.
 
@@ -81,17 +78,15 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
 ensure_folders = import_module(memar_fs.MODULE_SKELETON)
-LAUNCHER = SCRIPTS / 'memar'
+LAUNCHER = SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar'
 MODULES_README = TOP / 'modules' / 'README.md'
 SPELLED_TEMP = re.compile('TEMP_FOLDER\\s*=\\s*[\'"]')
 ROLE_BULLET = '- **By role inside a module**'
 ROLES_START = 'The roles in use are'
 ROLES_END = 'The list is not closed'
 BARE_ROLE = re.compile('^[a-z][a-z0-9-]*/$')
-_spec = importlib.util.spec_from_loader('memar_launcher', SourceFileLoader('memar_launcher', str(LAUNCHER)))
-launcher = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(launcher)
-MODULE_SERVICES = launcher.services_of('module')
+launcher = importlib.import_module('bundles.memar_adaptor.cli.router')
+SERVICE_KEYS = [key for key, address in launcher.catalog().items() if address == memar_fs.MODULE_SKELETON]
 
 def readme_roles() -> list[str]:
     """The bare role names the roles sentence of the README's bullet lists, in order."""
@@ -102,15 +97,15 @@ def readme_roles() -> list[str]:
     return [path[:-1] for path in re.findall('`([^`]+)`', sentence) if BARE_ROLE.match(path)]
 
 def command(*arguments: str) -> tuple[int, str]:
-    """`memar module ARGUMENTS`, assembled from the module services alone, and what it printed."""
+    """`memar module_ensure_folders ARGUMENTS`, assembled from this service alone, and what it printed."""
     out = io.StringIO()
-    with unittest.mock.patch.object(launcher, 'services', return_value=MODULE_SERVICES), contextlib.redirect_stdout(out):
-        code = launcher.main(['module', *arguments])
+    with unittest.mock.patch.object(launcher, 'services', return_value=SERVICE_KEYS), contextlib.redirect_stdout(out):
+        code = launcher.main([ensure_folders.SERVICE_NAME, *arguments])
     return (code, out.getvalue())
 
 def run_help(*arguments: str) -> str:
     environment = dict(os.environ, COLUMNS='80', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1')
-    completed = subprocess.run([sys.executable, str(LAUNCHER), 'module', *arguments, '--help'], capture_output=True, env=environment)
+    completed = subprocess.run([sys.executable, str(LAUNCHER), ensure_folders.SERVICE_NAME, *arguments, '--help'], capture_output=True, env=environment)
     assert completed.returncode == 0, completed.stderr
     return ' '.join(completed.stdout.decode('utf-8').split())
 
@@ -198,40 +193,40 @@ class CommandSaysWhatItDid(Fixture):
 
     def test_path_given_makes_them_there_and_says_what_was_made_and_there(self) -> None:
         (self.folder / 'tests').mkdir()
-        code, printed = command(ensure_folders.FOLDERS_COMMAND, str(self.folder))
+        code, printed = command(str(self.folder))
         self.assertEqual(code, 0)
-        self.assertIn('made: protocol/, primitive/, rules/, errors/, services/, temp/', printed)
+        self.assertIn('made: protocol/, primitive/, rules/, errors/, services/, analytics/, temp/', printed)
         self.assertIn('already there: tests/', printed)
-        _, printed = command(ensure_folders.FOLDERS_COMMAND, str(self.folder))
+        _, printed = command(str(self.folder))
         self.assertNotIn('made:', printed)
-        self.assertIn('already there: protocol/, primitive/, rules/, errors/, tests/, services/, temp/', printed)
+        self.assertIn('already there: protocol/, primitive/, rules/, errors/, tests/, services/, analytics/, temp/', printed)
 
     def test_no_path_is_refused_and_the_current_folder_is_never_read(self) -> None:
         with contextlib.chdir(self.folder), contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit):
-                command(ensure_folders.FOLDERS_COMMAND)
+                command()
         self.assertEqual(list(self.folder.iterdir()), [])
 
     def test_a_path_that_is_not_a_folder_is_refused(self) -> None:
         with self.assertRaises(SystemExit):
-            command(ensure_folders.FOLDERS_COMMAND, str(self.folder / 'absent'))
+            command(str(self.folder / 'absent'))
         self.assertFalse((self.folder / 'absent').exists())
 
     def test_a_file_in_the_way_is_a_non_zero_status(self) -> None:
         (self.folder / 'errors').write_text('', encoding='utf-8')
-        code, printed = command(ensure_folders.FOLDERS_COMMAND, str(self.folder))
+        code, printed = command(str(self.folder))
         self.assertEqual(code, 1)
         self.assertIn('not made, a file of that name is there: errors/', printed)
 
 class HelpDeclaresIt(unittest.TestCase):
 
-    def test_the_domain_and_its_verb_say_what_they_make_and_where_the_roles_are_said(self) -> None:
-        domain = run_help()
-        self.assertNotIn(f'memar module {ensure_folders.FOLDERS_COMMAND}', domain)
-        self.assertIn('help of the verb that makes them', domain)
-        verb = run_help(ensure_folders.FOLDERS_COMMAND)
+    def test_the_service_says_what_it_makes_and_where_the_roles_are_said(self) -> None:
+        self.assertEqual(ensure_folders.SERVICE_NAME, 'module_ensure_folders')
+        self.assertEqual(launcher.catalog()[SERVICE_KEYS[0]], memar_fs.MODULE_SKELETON)
+        verb = run_help()
         self.assertNotIn('current folder', verb)
-        self.assertIn('protocol/, primitive/, rules/, errors/, tests/, services/, temp/', verb)
+        self.assertNotIn('memar module ensure', verb)
+        self.assertIn('protocol/, primitive/, rules/, errors/, tests/, services/, analytics/, temp/', verb)
         self.assertIn('nothing is deleted or renamed', verb)
         self.assertIn('modules/README.md', verb)
         for role in ensure_folders.Role:

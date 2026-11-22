@@ -14,7 +14,7 @@ tp Summary mt (self Capsule_Accessor) () (s String) {
 }
 
 tp Overview mt (self Capsule_Accessor) () (s String) {
-    CharacterRun_From.FromCharacterRun("Capsule_Accessor is the concept of reading a value through a method. The Go residue declares Accessor with Get returning a type parameter; that binding is not yet expressed in Khayyam and remains under TODO(go-migrate) in accessor.kh. Do not invent per-type accessor abstractions or prefix Get with the abstraction name. A wrong conversion Capsule_Accessor_Module_Path was removed; the Go block is the authority for what is still owed.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Capsule_Accessor is the concept of reading a value through a method. The Go residue declares Accessor with Get returning a type parameter; that binding is not yet expressed in Khayyam and remains under TODO(go-migrate) in accessor.kh. Do not invent per-type accessor abstractions or prefix Get with the abstraction name. The Go block is the authority for what is still owed.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Capsule_Accessor) () (s String) {

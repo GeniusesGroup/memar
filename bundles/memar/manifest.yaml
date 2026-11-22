@@ -277,7 +277,6 @@ modules:
   - modules.computer.memory.store.errors.errors
   - modules.computer.memory.store.protocol.store
   - modules.computer.memory.volatile.volatile
-  - modules.computer.module.module
   - modules.computer.software.edges.manifest.services.bundle_modules
   - modules.computer.software.edges.manifest.services.preferences
   - modules.computer.software.primitive.project_name

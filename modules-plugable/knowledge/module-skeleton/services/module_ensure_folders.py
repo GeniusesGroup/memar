@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules-plugable/knowledge/module-skeleton/services/module_ensure_folders.py — `memar module ensure-folders`: a module's role folders made inside a folder.
+"""modules-plugable/knowledge/module-skeleton/services/module_ensure_folders.py — `memar module_ensure_folders`: a module's role folders made inside a folder.
 
 A module that carries more than one kind of work groups each kind in a folder
 named for its role, so the module's root reads as a list of kinds rather than
 of instances. Which roles there are, and what each holds and does not, is
 declared here once, in `Role`: the name, what the folder holds, and what it does
-not. `modules/README.md` names the roles and points here, and `memar module
-ensure-folders --help` prints each by calling the enum, so no other place retypes a
+not. `modules/README.md` names the roles and points here, and `memar
+module_ensure_folders --help` prints each by calling the enum, so no other place retypes a
 description ([A Fact in Code Is Written Once](../../documentation/documentation.md#a-fact-in-code-is-written-once)).
 A role folder carries its role's name exactly, which is why the names are taken
 from the enum and never spelled at the call.
@@ -26,9 +26,9 @@ owner, 2026-10-20). No kernel module imports it: a task keeps its own small
 layout (`task_layout`), the name of the `temp` folder is
 `bundles/memar/services/location/memar_location.py`'s, and the tools that must not take a role folder for a
 module ask `bundles/memar/services/location/memar_location.py`'s `role_folders()`, which reads `ROLE_FOLDERS` here.
-The file is named `module_` and then its verb, as the router's rule for a
-capability kept outside its domain's folder asks: the router offers it under
-`memar module` only because its name starts with that domain and an underscore.
+The service is called by its own flat name, `module_ensure_folders` (domain
+`module`, name `ensure folders`), the same for the command line and MCP; no
+domain owns a command of its own and none groups this one.
 """
 from __future__ import annotations
 from importlib import import_module
@@ -39,7 +39,18 @@ import textwrap
 from enum import Enum
 from pathlib import Path
 from typing import Callable, NamedTuple
-FOLDERS_COMMAND = 'ensure-folders'
+SERVICE_NAME = 'module_ensure_folders'
+"The service's one flat call name; it is the name the router derives from `DETAILS`."
+
+class Details:
+    """The service's Domain and Name, from which its flat call name is made."""
+
+    def Domain(self) -> str:
+        return 'module'
+
+    def Name(self) -> str:
+        return 'ensure folders'
+DETAILS = Details()
 
 class Role(Enum):
     """A role folder a module groups a kind of work in: its name, what it holds and what it does not.
@@ -57,6 +68,7 @@ class Role(Enum):
     ERRORS = ('errors', "the errors the module's work can produce, each with its own meaning: what a caller of its services may be refused with.", 'no error that no service of the module can produce; an error belongs to the module whose work produces it.')
     TESTS = ('tests', "one Test per named Process of the module, each primitive type's and each service's test, and the check that a realization satisfies its abstraction.", "no Test of another module's subject: a Test never leaves the module that owns its subject, and a module with no decidable expectation has no tests/.")
     SERVICES = ('services', "one folder per service the module offers outside callers: each a contract a caller can read without reading the module. In a task folder, services/ holds the task's scripts.", "not the types a service takes or gives back: those are declared in protocol/ and primitive/ or stand in the module's root.")
+    ANALYTICS = ('analytics', "one folder per analytic responsibility the module offers: derived counts, projections and read-models over that module's subject, each a contract under analytics/<name>/protocol/. Domain-specific; cross-domain analytics that belong to no one module stay under modules-plugable/<category>/analytics/.", "not a base domain service, not cross-domain category dumps, and not a private taxonomy invented outside Role; kernel modules hold none (analytics is pluggable).")
     TEMP = (TEMP_FOLDER, "what the work makes and the module's record does not need: a draft not yet appended elsewhere, a tool's output without content value. Every module has one, every task included.", 'nothing the record needs: it is kept out of version control and out of every archive (bundles/memar/services/location/memar_location.py, TEMP_FOLDER).')
 
     def __init__(self, folder: str, holds: str, holds_not: str) -> None:
@@ -101,7 +113,7 @@ def listed(roles: list[str] | tuple[str, ...]) -> str:
     return ', '.join((f'{role}/' for role in roles))
 
 def make_folders(path: str) -> int:
-    """`ensure-folders`: make the missing role folders inside PATH and say what was made and what was there."""
+    """`module_ensure_folders`: make the missing role folders inside PATH and say what was made and what was there."""
     from machine.console import fail, note
     folder = Path(path)
     if not folder.is_dir():
@@ -117,8 +129,9 @@ def make_folders(path: str) -> int:
     return 1 if done.blocked else 0
 
 def describe(verbs) -> Callable[[argparse.Namespace], int]:
-    """`memar module ensure-folders`."""
-    maker = verbs.add_parser(FOLDERS_COMMAND, help="make a module's role folders inside a folder, the ones it lacks", description=f"""Make inside the folder PATH each of a module's role folders it lacks:\n{listed(ROLE_FOLDERS)}.\nA folder already there is left as it is; nothing is deleted or renamed.\nIt prints what it made and what was already there. The roles, and what\neach holds and does not, are:\n\n{Role.entries()}\n\nmodules/README.md in the Memar checkout names the roles, under "By role\ninside a module".""")
+    """`memar module_ensure_folders`."""
+    maker = verbs.add_parser(SERVICE_NAME, help="make a module's role folders inside a folder, the ones it lacks", description=f"""Make inside the folder PATH each of a module's role folders it lacks:\n{listed(ROLE_FOLDERS)}.\nA folder already there is left as it is; nothing is deleted or renamed.\nIt prints what it made and what was already there. The roles, and what\neach holds and does not, are:\n\n{Role.entries()}\n\nmodules/README.md in the Memar checkout names the roles, under "By role\ninside a module".""")
+    maker._memar_details = DETAILS
     maker.add_argument('path', metavar='PATH', help='the folder to make them in; always given')
     return run
 
