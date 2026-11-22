@@ -5,7 +5,7 @@
 - `(thing)-[:label]->(label)`
 - reverse: `(label)-[:label_of]->(thing)`
 
-The far end is the label's own vertex (its identifier). A Status-kind value is the same edge: `(thing)-[:label]->(queued)` with `(queued)-[:label]->(Status)` on the definition ([Label → A name is one label](../../label.md#a-name-is-one-label)). Code: [`attach.py`](../../services/attach.py). No other domain restates this relation.
+The far end is the label's own vertex (its identifier). A Status-kind value is the same edge: `(thing)-[:label]->(queued)` with `(queued)-[:label]->(Status)` on the definition ([Label → A name is one label](../../label.md#a-name-is-one-label)). Relation TypeUUIDs are the declared labels [`Label_Label`](../../labels/Label.py) and [`Label_Label_Of`](../../labels/label_of.py); Khayyam [`protocol/relation.kh`](protocol/relation.kh); realization [`relation.py`](relation.py). Graph attach: [`graph_label_ops.py`](../../../../../modules-plugable/knowledge/label/services/graph_label_ops.py). No other domain restates this relation.
 
 ## Policies (rules)
 

@@ -10,4 +10,4 @@ class Label_Label(DeclaredLabel):
 
     @classmethod
     def Overview(cls) -> str:
-        return 'A reference to the label module (what a label is, where labels are declared, and the label verbs); not a Topic.'
+        return 'The TypeUUID of the label edge (thing to label vertex), and a reference to the label module; not a Topic.'
