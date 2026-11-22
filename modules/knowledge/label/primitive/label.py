@@ -89,9 +89,12 @@ class Labels:
 
 class LabelRegistry:
 
-    def __init__(self, kinds: Iterable[LabelKind], declared: Iterable[LabelDefinition]=()) -> None:
+    def __init__(self, kinds: Iterable[LabelKind], declared: Iterable[LabelDefinition]=(), plain: Iterable[LabelDefinition]=()) -> None:
         self.kinds = {kind.name: kind for kind in kinds}
+        self.plain = tuple(plain)
         self._by_id: dict[str, LabelDefinition] = {}
+        for definition in self.plain:
+            self._by_id[definition.label.id] = definition
         for kind in self.kinds.values():
             self._by_id[kind.label.id] = LabelDefinition(kind.label)
             for definition in kind.closed:
@@ -123,11 +126,17 @@ class LabelRegistry:
 
     def resolve(self, text: str) -> tuple[Label, LabelDefinition | None]:
         kind_name, found, title = text.partition(FLAG_SEPARATOR)
+        if not found and self.plain:
+            word = text.strip().lower()
+            for definition in self.plain:
+                if definition.label.title == word:
+                    return (definition.label, None)
+            raise LabelProblem(f"a label is written WORD, one of {', '.join(definition.label.title for definition in self.plain)}, or KIND{FLAG_SEPARATOR}WORD, e.g. {self._example()}; {text!r} is neither")
         if not found or not kind_name.strip() or (not title.strip()):
             raise LabelProblem(f'a label is written KIND{FLAG_SEPARATOR}WORD, e.g. {self._example()}; {text!r} is not one')
         kind = self.kinds.get(kind_name.strip())
         if kind is None:
-            raise LabelProblem(f"a plan carries labels of the kinds {', '.join(self.kinds)}; {kind_name.strip()!r} is none of them")
+            raise LabelProblem(f"the available label kinds are {', '.join(self.kinds)}; {kind_name.strip()!r} is none of them")
         if kind.closed:
             made = kind.normalize(title)
             for definition in kind.closed:
@@ -143,4 +152,4 @@ class LabelRegistry:
 
     def _example(self) -> str:
         free = next((kind for kind in self.kinds.values() if not kind.closed), next(iter(self.kinds.values())))
-        return f'{free.name}{FLAG_SEPARATOR}memar-scripts'
+        return f'{free.name}{FLAG_SEPARATOR}word'

@@ -22,8 +22,8 @@ Memory = import_module('modules-plugable.management.task.tests.plan_cores').Memo
 service = import_module('modules.process.service.service')
 composition = import_module('modules.process.services.composition')
 faces = import_module('modules-plugable.knowledge.label.status.services.register_services')
-SET = import_module('modules-plugable.knowledge.label.status.services.set_status').SERVICE_SET
-READ = import_module('modules-plugable.knowledge.label.status.services.read_status').SERVICE_READ
+SET = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status').SERVICE_SET
+READ = import_module('modules-plugable.knowledge.label.status.services.read-status.read_status').SERVICE_READ
 
 
 def arguments(service_id: str) -> argparse.Namespace:

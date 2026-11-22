@@ -20,7 +20,7 @@ class Label_Status(DeclaredLabel):
             'A Status-kind label may carry a rule; when it attaches, work may start. '
             'Attachment is only the Label edge on any record — including content. '
             'Status is not a separate domain vocabulary tree. '
-            'General Status-kind words live under modules/identity/thing/labels as Label_<Word>; '
+            'General Status-kind words live under modules-plugable/knowledge/label/status/labels as Label_<Word>; '
             'domain-specific Status-kind words stay in that domain\'s labels/.'
         )
 
@@ -34,8 +34,8 @@ class Label_Status(DeclaredLabel):
 
     @classmethod
     def members(cls) -> tuple[type, ...]:
-        """Document-life Status words under thing (ordered); domain Status words stay out until imported for their own queries."""
-        DeclaredLabel.ensure_under('modules.identity.thing.labels')
+        """Document-life Status words under this module's labels (ordered); domain Status words stay out until imported for their own queries."""
+        DeclaredLabel.ensure_under('modules-plugable.knowledge.label.status.labels')
         held = {member.title: member for member in DeclaredLabel.having(cls)}
         return tuple(held[name] for name in cls.SEQUENCE if name in held)
 

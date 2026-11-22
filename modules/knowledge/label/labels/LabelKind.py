@@ -12,5 +12,5 @@ class Label_LabelKind(DeclaredLabel):
     def Overview(cls) -> str:
         return (
             'A label other labels take when they name a kind of label '
-            '(Status, Topic, TaskKind, DocumentKind).'
+            '(Status, Topic, DocumentKind).'
         )

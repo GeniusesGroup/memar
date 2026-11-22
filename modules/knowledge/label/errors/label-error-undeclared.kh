@@ -2,9 +2,8 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 tp Observer_Labels in "modules/knowledge/label/protocol/labels.observers.kh"
-tp Observer_Title in "modules-plugable/uri/title/protocol/title.observers.kh"
+
 tp Label_Error_Undeclared cp {
 	Error
-	Observer_Title
 	Observer_Labels
 }

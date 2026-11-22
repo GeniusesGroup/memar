@@ -2,26 +2,40 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 from importlib import import_module
+import uuid
 from machine.console import fail
-
-set_status_service = import_module('modules-plugable.knowledge.label.status.services.set_status')
-read_status_service = import_module('modules-plugable.knowledge.label.status.services.read_status')
-status_widget = import_module('modules-plugable.knowledge.label.status.widgets.status').status
-TaskStatusStore = import_module('modules-plugable.management.task.services.task_status_store').TaskStatusStore
-is_task_folder = import_module('modules-plugable.management.task.services.folder').is_task_folder
-has_plan = import_module('modules-plugable.management.task.services.task_memory').has_plan
-stores_at = import_module('modules-plugable.management.task.services.task_memory').stores_at
+set_status_service = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status')
+read_status_service = import_module('modules-plugable.knowledge.label.status.services.read-status.read_status')
+status_widget = import_module('modules-plugable.knowledge.label.status.widgets.status.status').status
+status_words = import_module('modules-plugable.management.task.services.task_thing_services').status_words
+graph_thing = import_module('modules-plugable.knowledge.label.services.graph_thing')
+wired_opener = import_module('modules-plugable.management.task.services.graph-wiring.graph_wiring').wired_opener
 
 
-def _status_store(task_id: str, service_id: str):
-    if not task_id:
-        fail(f'service {service_id} needs thing')
-    if not is_task_folder(task_id) or not has_plan(task_id):
-        fail(f'no task {task_id}, so there is no status to read or set')
-    return TaskStatusStore(stores_at(task_id))
+class _ByText:
+
+    def __init__(self, labels) -> None:
+        self.labels = labels
+
+    def get(self, thing: str):
+        return self.labels.get(uuid.UUID(thing).bytes)
+
+    def put(self, thing: str, labels) -> None:
+        self.labels.put(uuid.UUID(thing).bytes, labels)
+
+    def edit(self, thing: str, make) -> None:
+        self.labels.edit(uuid.UUID(thing).bytes, make)
+
+
+def _store_for(thing, project, opener, service_id: str):
+    stores = graph_thing.graph_stores(thing, project, opener, service_id)
+    return _ByText(stores.labels)
 
 
 class Set_Status:
+
+    def __init__(self, opener=None) -> None:
+        self.opener = opener or wired_opener
 
     def operation_id(self) -> str:
         return set_status_service.SERVICE_SET
@@ -32,11 +46,17 @@ class Set_Status:
     def do(self, *, thing=None, word=None, project=None, only_from=None):
         if word is None:
             fail(f'service {set_status_service.SERVICE_SET} needs thing and word')
-        store = _status_store(thing, set_status_service.SERVICE_SET)
-        return status_widget(store, thing, TaskStatusStore.words(), word, only_from)
+        store = _store_for(thing, project, self.opener, set_status_service.SERVICE_SET)
+        try:
+            return status_widget(store, thing, status_words(), word, only_from)
+        except graph_thing.REFUSED as refused:
+            fail(str(refused))
 
 
 class Read_Status:
+
+    def __init__(self, opener=None) -> None:
+        self.opener = opener or wired_opener
 
     def operation_id(self) -> str:
         return read_status_service.SERVICE_READ
@@ -45,10 +65,14 @@ class Read_Status:
         return 'Read Status'
 
     def do(self, *, thing=None, word=None, project=None, only_from=None):
-        store = _status_store(thing, read_status_service.SERVICE_READ)
-        return status_widget(store, thing, TaskStatusStore.words())
+        store = _store_for(thing, project, self.opener, read_status_service.SERVICE_READ)
+        try:
+            return status_widget(store, thing, status_words())
+        except graph_thing.REFUSED as refused:
+            fail(str(refused))
 
 
-def register_services(services) -> None:
-    services.register(Set_Status())
-    services.register(Read_Status())
+def register_services(services, opener=None) -> None:
+    held = opener or wired_opener
+    services.register(Set_Status(held))
+    services.register(Read_Status(held))
