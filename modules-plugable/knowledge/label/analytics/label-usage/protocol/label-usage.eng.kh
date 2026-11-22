@@ -3,18 +3,18 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 vr VoidError in "modules/process/error/protocol/void-error.kh"
-tp Label_Usage in "modules/knowledge/label/services/label-usage/protocol/label-usage.kh"
+tp Label_Usage in "modules-plugable/knowledge/label/analytics/label-usage/protocol/label-usage.kh"
 
 tp Domain mt (self Label_Usage) () (s String) {
     CharacterRun_From.FromCharacterRun("Label")(s, VoidError)
 }
 
 tp Summary mt (self Label_Usage) () (s String) {
-    CharacterRun_From.FromCharacterRun("Counts how many times a label occurs among labels")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Counts how many times one label occurs")(s, VoidError)
 }
 
 tp Overview mt (self Label_Usage) () (s String) {
-    CharacterRun_From.FromCharacterRun("The number of times the label occurs among the given label identifiers. It is pure and keeps nothing; reading the identifiers out of the things that carry them is a widget's.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The request carries Observer_Label_Identifier — the label counted. The response is a count. Analytics over Label, not a base domain service; gathering where it occurs is the caller's.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Label_Usage) () (s String) {

@@ -2,7 +2,7 @@
 
 tp Abstractions in "modules/computer/abstraction/protocol/abstractions.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
-tp Observer_Request_Label_Usage in "modules/knowledge/label/services/label-usage/protocol/request.observers.kh"
+tp Observer_Request_Label_Usage in "modules-plugable/knowledge/label/analytics/label-usage/protocol/request.observers.kh"
 vr VoidError in "modules/process/error/protocol/void-error.kh"
 
 tp DeclaredAbstractions mt (self Observer_Request_Label_Usage) () (abstractions Abstractions) {
