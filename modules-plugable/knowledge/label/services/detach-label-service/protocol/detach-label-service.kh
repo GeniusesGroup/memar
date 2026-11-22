@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp Service in "modules/process/service/protocol/service.kh"
+tp GraphWiring in "modules-plugable/management/task/services/graph-wiring/protocol/graph-wiring.kh"
+
+tp Detach_Label ab {
+	Service
+}
+
+tp Do mt (self Detach_Label) (thing String, word String, project String, wiring GraphWiring) (line String, err Error)

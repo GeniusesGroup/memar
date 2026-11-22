@@ -88,7 +88,7 @@ class OneLabel(unittest.TestCase):
         self.assertEqual(Label.read(f'  - {label}  '), label)
 
     def test_text_without_a_word_and_an_identifier_is_no_label(self) -> None:
-        for text in ('', 'design', 'design()', '(01a14a04-6531-73d5-8eeb-6e37ddce016d)', 'TaskKind: design', 'design(not-an-id)'):
+        for text in ('', 'design', 'design()', '(01a14a04-6531-73d5-8eeb-6e37ddce016d)', 'Topic: design', 'design(not-an-id)'):
             with self.subTest(text=text):
                 self.assertIsNone(Label.read(text))
 
@@ -154,8 +154,9 @@ class Kinds(unittest.TestCase):
         self.assertIn('Size, Color', str(unknown.exception))
         for text in ('small', 'Size=', '=small'):
             with self.subTest(text=text):
-                with self.assertRaises(LabelProblem):
+                with self.assertRaises(LabelProblem) as malformed:
                     registry.resolve(text)
+                self.assertNotIn('memar-scripts', str(malformed.exception))
 
     def test_words_of_a_kind_are_those_whose_definition_takes_it(self) -> None:
         registry = LabelRegistry([SIZE, COLOR])

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Detach_Label in "modules-plugable/knowledge/label/services/detach-label-service/protocol/detach-label-service.kh"
+
+tp Domain mt (self Detach_Label) () (s String) {
+    CharacterRun_From.FromCharacterRun("Label")(s, VoidError)
+}
+
+tp Summary mt (self Detach_Label) () (s String) {
+    CharacterRun_From.FromCharacterRun("Detach Label")(s, VoidError)
+}
+
+tp Overview mt (self Detach_Label) () (s String) {
+    CharacterRun_From.FromCharacterRun("The service form of Label_Detach, called by its Service UUID cd44554e-901e-500d-ab3c-3cfaf91828d7 with the thing, the word and the project. The thing is a thing id, a UUID, and its labels are held by the graph of the project, chosen as the stores of a thing choose it; text that is not a UUID is refused, because the service knows no task. The word is a declared label named by its id or its title, or a label written title(id). A word that names no label is refused and nothing is written. Every copy of the label the thing holds is removed, so a thing that carries the same label more than once carries it no more. A thing that does not carry the label is left as it is and nothing is written, so a second call writes nothing. The graph is opened by the opener the service was built with.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Detach_Label) () (s String) {
+    CharacterRun_From.FromCharacterRun("Give --thing, --word and --project-path.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Detach_Label) () (s String) {
+    CharacterRun_From.FromCharacterRun("The Service UUID is the uuid5 of the folder path under memar://, as the other services derive theirs.")(s, VoidError)
+}

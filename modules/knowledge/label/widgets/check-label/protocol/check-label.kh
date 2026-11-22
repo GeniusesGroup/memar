@@ -2,8 +2,8 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 tp Label in "modules/knowledge/label/protocol/label.kh"
-tp Label_Find in "modules/knowledge/label/services/find-label/find-label.kh"
-tp Label_Nearest in "modules/knowledge/label/services/nearest-labels/nearest-labels.kh"
+tp Label_Find in "modules/knowledge/label/services/find-label/protocol/find-label.kh"
+tp Label_Nearest in "modules/knowledge/label/services/nearest-labels/protocol/nearest-labels.kh"
 tp Title in "modules-plugable/uri/title/protocol/title.kh"
 
 tp Label_Check ab {

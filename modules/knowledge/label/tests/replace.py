@@ -11,27 +11,22 @@ sys.path.insert(0, str(TOP / 'bundles' / 'memar' / 'services'))
 sys.path.insert(1, str(TOP / 'bundles' / 'memar'))
 sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
-from modules.identity.thing.labels.Complete import Label_Complete
-from modules.identity.thing.labels.Queued import Label_Queued
+BUDGET_SECONDS = 20
+from modules.knowledge.label.primitive.declared_label import DeclaredLabel
 from modules.knowledge.label.primitive.label import Label, Labels, new_id
-replace = import_module('modules.knowledge.label.services.replace_label').replace
+replace = import_module('modules.knowledge.label.services.replace-label.replace_label').replace
+Memory = import_module('modules.knowledge.label.tests.memory_labels').Memory
+class Label_First(DeclaredLabel):
+    title = 'First'
+    id = '01a14a04-6528-7a31-8d0e-5b7c1e2f9a40'
+
+class Label_Second(DeclaredLabel):
+    title = 'Second'
+    id = '01a14a04-6528-7bfa-9f3c-2f2d6a6f4b10'
 RED = Label('red', new_id())
 GREEN = Label('green', new_id())
 BLUE = Label('blue', new_id())
 GOLD = Label('gold', new_id())
-
-class Memory:
-
-    def __init__(self, **held: Labels) -> None:
-        self.held = dict(held)
-        self.puts = 0
-
-    def get(self, thing: str) -> Labels:
-        return self.held.get(thing, Labels())
-
-    def put(self, thing: str, labels: Labels) -> None:
-        self.puts += 1
-        self.held[thing] = labels
 
 class Replace(unittest.TestCase):
 
@@ -66,10 +61,23 @@ class Replace(unittest.TestCase):
         replace(store, 'a', RED, GREEN)
         self.assertEqual(store.held['a'].items, (GREEN,))
 
+    def test_a_change_between_the_read_and_the_write_is_read_again_not_lost(self) -> None:
+        store = Memory(a=Labels((RED, GREEN)))
+        store.interfere['a'] = Labels((RED, GREEN, BLUE))
+        replace(store, 'a', GREEN, GOLD)
+        self.assertEqual(store.held['a'].items, (RED, GOLD, BLUE))
+
+    def test_a_change_that_takes_the_old_label_away_is_refused(self) -> None:
+        store = Memory(a=Labels((RED, GREEN)))
+        store.interfere['a'] = Labels((RED,))
+        with self.assertRaises(SystemExit):
+            replace(store, 'a', GREEN, GOLD)
+        self.assertEqual(store.held['a'].items, (RED,))
+
     def test_a_status_swap_works(self) -> None:
-        store = Memory(task=Labels((RED, Label_Queued.as_label)))
-        replace(store, 'task', Label_Queued.as_label, Label_Complete.as_label)
-        self.assertEqual(store.held['task'].items, (RED, Label_Complete.as_label))
+        store = Memory(task=Labels((RED, Label_First.as_label)))
+        replace(store, 'task', Label_First.as_label, Label_Second.as_label)
+        self.assertEqual(store.held['task'].items, (RED, Label_Second.as_label))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Label_Resolve in "modules/knowledge/label/widgets/resolve-label/protocol/resolve-label.kh"
+
+tp Domain mt (self Label_Resolve) () (s String) {
+    CharacterRun_From.FromCharacterRun("Label")(s, VoidError)
+}
+
+tp Summary mt (self Label_Resolve) () (s String) {
+    CharacterRun_From.FromCharacterRun("Turns the text of a label into the label a record may take, or the one to take off")(s, VoidError)
+}
+
+tp Overview mt (self Label_Resolve) () (s String) {
+    CharacterRun_From.FromCharacterRun("Check reads KIND=WORD, or a plain word, against the kinds, the plain labels and the declared labels it is given, with the way each kind writes a word, and returns the label with its identifier. It refuses a label unless the supplied accepted labels include that label or one of its kinds. A word of a kind that no module declares is refused with the declaration to write, the files that declare the kind, and the declared words near it by the distance it is given; a text that is no label is refused with the words the kinds give. ToRemove returns the declared label, or else the one carried under that word, and nothing when none is carried; it refuses only a text that is no label of a kind. It holds no kind, no plain label and no word of its own, and imports no other domain: all are given.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Label_Resolve) () (s String) {
+    CharacterRun_From.FromCharacterRun("Write the word as the refusal offers, or declare the new word where it belongs.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Label_Resolve) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
