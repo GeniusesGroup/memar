@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Identifier_URN_Build in "modules-plugable/uri/memar-identifier/services/build-urn/protocol/request.observers.kh"
+tp Observer_Response_Identifier_URN_Build in "modules-plugable/uri/memar-identifier/services/build-urn/protocol/response.observers.kh"
+
+tp Identifier_URN_Build ab {
+    Service
+    Observer_Request_Identifier_URN_Build
+    Observer_Response_Identifier_URN_Build
+}

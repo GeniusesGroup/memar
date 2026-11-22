@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Identifier_URN_Build_Request in "modules-plugable/uri/memar-identifier/services/build-urn/protocol/request.kh"
+
+tp Observer_Request_Identifier_URN_Build ab
+tp GetRequest mt (self Observer_Request_Identifier_URN_Build) () (value Identifier_URN_Build_Request)

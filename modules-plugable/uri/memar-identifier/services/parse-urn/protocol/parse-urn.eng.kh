@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Identifier_URN_Parse in "modules-plugable/uri/memar-identifier/services/parse-urn/protocol/parse-urn.kh"
+
+tp Domain mt (self Identifier_URN_Parse) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Identifier URN")(s, VoidError)
+}
+
+tp Summary mt (self Identifier_URN_Parse) () (s String) {
+    CharacterRun_From.FromCharacterRun("Read a retained Identifier from a Memar-NID URN")(s, VoidError)
+}
+
+tp Overview mt (self Identifier_URN_Parse) () (s String) {
+    CharacterRun_From.FromCharacterRun("Takes a net/uri URN. Requires NID equal to Memar_NID and NSS head equal to Identifier_URN_NSS_Head; hydrates Identifier through the owner's Stringer. Wire decode into URN is outside this service.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Identifier_URN_Parse) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Identifier_URN_Parse) () (s String) {
+    CharacterRun_From.FromCharacterRun("Import Memar_URN_Error_WrongNID from uri/memar; refuse NotIdentifierForm and MalformedNSS here.")(s, VoidError)
+}

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Identifier_URN_Build in "modules-plugable/uri/memar-identifier/services/build-urn/protocol/build-urn.kh"
+
+tp Domain mt (self Identifier_URN_Build) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Identifier URN")(s, VoidError)
+}
+
+tp Summary mt (self Identifier_URN_Build) () (s String) {
+    CharacterRun_From.FromCharacterRun("Build a Memar-NID URN that spells a retained Identifier")(s, VoidError)
+}
+
+tp Overview mt (self Identifier_URN_Build) () (s String) {
+    CharacterRun_From.FromCharacterRun("Takes Identifier via its owner observer. Returns net/uri URN whose NID is Memar_NID and whose NSS head is Identifier_URN_NSS_Head, with the remainder from Identifier's Stringer. Does not mint identity.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Identifier_URN_Build) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Identifier_URN_Build) () (s String) {
+    CharacterRun_From.FromCharacterRun("Import Memar_NID from uri/memar; refuse or map empty Identifier and Stringer refusals; emit WrongNID never on build if NID is taken only from Memar_NID.")(s, VoidError)
+}
