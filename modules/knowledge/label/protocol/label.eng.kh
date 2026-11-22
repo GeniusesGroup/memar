@@ -10,11 +10,11 @@ tp Domain mt (self Label) () (s String) {
 }
 
 tp Summary mt (self Label) () (s String) {
-    CharacterRun_From.FromCharacterRun("A title and the identity of the concept it names")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A word or phrase marker with its own identity")(s, VoidError)
 }
 
 tp Overview mt (self Label) () (s String) {
-    CharacterRun_From.FromCharacterRun("A title that links a record to others outside the structure of their ids. The title alone is no identity: a topic and a kind of act may be titled alike, and the identifier tells them apart. A label is declared as code in the labels folder of the module whose it is, and what it means is what its own detail methods say, when it expires and which label replaces it are those of the type. A label takes another label, its kind, by composing it.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A label links a record to others outside the structure of their ids. The word alone is no identity: a topic and a kind of act may share a word, and the identifier tells them apart. A label is declared as code in the labels folder of the module whose it is; what it means, when it expires and which label replaces it are what its type's detail methods say. A label takes another label — its kind — by carrying that kind as a label. Human-facing text is Text/Details, not Title.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Label) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Label) () (s String) {
 }
 
 tp DevActionNote mt (self Label) () (s String) {
-    CharacterRun_From.FromCharacterRun("Compare labels by identifier, never by title.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Compare labels by identifier, never by word text.")(s, VoidError)
 }

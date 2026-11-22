@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Term_Intern in "modules-plugable/knowledge/text/likeness/services/intern-term/protocol/intern-term.kh"
+
+tp Domain mt (self Term_Intern) () (s String) {
+    CharacterRun_From.FromCharacterRun("Likeness")(s, VoidError)
+}
+
+tp Summary mt (self Term_Intern) () (s String) {
+    CharacterRun_From.FromCharacterRun("Finds or mints a Term identity for one surface in the IR lexicon")(s, VoidError)
+}
+
+tp Overview mt (self Term_Intern) () (s String) {
+    CharacterRun_From.FromCharacterRun("Same surface yields the same Term. A Term is an IR index key for likeness and retrieval — not a Memar Label. Labels are declared under a domain's labels folder; this service must not be used to mint Labels.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Term_Intern) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Term_Intern) () (s String) {
+    CharacterRun_From.FromCharacterRun("Former Label_Intern under Label; moved so Label stays declared-only.")(s, VoidError)
+}

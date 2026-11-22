@@ -14,7 +14,7 @@ tp Summary mt (self Text_Index_Keeper) () (s String) {
 }
 
 tp Overview mt (self Text_Index_Keeper) () (s String) {
-    CharacterRun_From.FromCharacterRun("EventHandler on Text_Place response face (WriteText / remove): holders, Text_To_Labels, Text_Index_Upsert_Labels.Do with Label_Postings.Replace, or RetireText. Listens to the writer's own response, not a parallel Text_Made type. Field upserts stay with neighbour registrars. Does not score.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("EventHandler on Text_Place response face (WriteText / remove): holders, Terms_From_Text, Text_Index_Upsert_Labels.Do with Label_Postings.Replace, or RetireText. Listens to the writer's own response, not a parallel Text_Made type. Field upserts stay with neighbour registrars. Does not score. Upsert still says Labels; Terms repoint owed.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Text_Index_Keeper) () (s String) {

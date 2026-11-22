@@ -3,6 +3,6 @@
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Labels in "modules/knowledge/label/protocol/labels.kh"
 
-tp Label_Make ab
+tp Label_Normalize ab
 
-tp Make mt (self Label_Make) (held Labels) (wanted Labels, changed Boolean)
+tp Normalize mt (self Label_Normalize) (held Labels) (normal Labels, changed Boolean)

@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp Text in "modules/knowledge/text/protocol/dt-text.kh"
+tp Terms in "modules-plugable/knowledge/text/likeness/protocol/terms.kh"
+tp Text_Fold in "modules/knowledge/text/services/fold-text/protocol/fold-text.kh"
+tp Lex_Source in "modules/computer/lexer/services/lex-source/protocol/lex-source.kh"
+tp Lexical_Model in "modules/computer/lexer/protocol/lexical-model.kh"
+tp Term_Intern in "modules-plugable/knowledge/text/likeness/services/intern-term/protocol/intern-term.kh"
+
+tp Terms_From_Text ab {
+	Text_Fold
+	Lex_Source
+	Lexical_Model
+	Term_Intern
+}
+
+tp FromText mt (self Terms_From_Text) (text Text) (terms Terms, err Error)

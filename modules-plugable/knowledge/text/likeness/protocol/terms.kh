@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Container_Contain in "modules/computer/adt/container/protocol/contain.kh"
+tp Container_GetElement in "modules/computer/adt/container/protocol/get-element.kh"
+tp Observer_Container_OccupiedLength in "modules/computer/adt/container/protocol/length.observers.kh"
+
+tp Terms ab {
+	Container_GetElement
+	Container_Contain
+	Observer_Container_OccupiedLength
+}

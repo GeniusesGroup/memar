@@ -14,7 +14,7 @@ tp Summary mt (self Rule_Delivery) () (s String) {
 }
 
 tp Overview mt (self Rule_Delivery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Takes the subject of the step an agent is about to take, reads the Topic labels from its words, and returns the rules that bear on it: each with its document, anchor and Why line. The agent opens the rules that govern the step and follows them.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Takes the subject of the step an agent is about to take, keeps only words that match declared Labels (Label_Declared), and returns the rules that bear on it: each with its document, anchor and Why line. Undeclared surfaces are not minted as Labels. The agent opens the rules that govern the step and follows them.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Rule_Delivery) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Rule_Delivery) () (s String) {
 }
 
 tp DevActionNote mt (self Rule_Delivery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Task 20261108-T114321Z-21456. Composes the text widget that reads Topic labels from words with the rule domain's Find_Rules.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Task 20261108-T114321Z-21456. Composes Label_Declared with Find_Rules: subject words that match declared titles become topics; no free-text Label mint (no-mint-from-free-text).")(s, VoidError)
 }

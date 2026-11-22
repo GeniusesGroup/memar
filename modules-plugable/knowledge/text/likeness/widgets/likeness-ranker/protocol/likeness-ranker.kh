@@ -5,7 +5,7 @@ tp Text in "modules/knowledge/text/protocol/dt-text.kh"
 tp Text_Likeness in "modules-plugable/knowledge/text/likeness/protocol/text-likeness.kh"
 tp Observer_Text_Scope in "modules/knowledge/text/protocol/scope.observers.kh"
 tp Observer_Text_Holder in "modules/knowledge/text/protocol/holder.observers.kh"
-tp Text_To_Labels in "modules/knowledge/text/widgets/text-to-labels/protocol/text-to-labels.kh"
+tp Terms_From_Text in "modules-plugable/knowledge/text/likeness/widgets/terms-from-text/protocol/terms-from-text.kh"
 tp Likeness_Sign in "modules-plugable/knowledge/text/likeness/services/sign-text/protocol/sign-text.kh"
 tp Likeness_Rank in "modules-plugable/knowledge/text/likeness/services/rank-likeness/protocol/rank-likeness.kh"
 tp Text_Holders in "modules/knowledge/text/protocol/text-holders.kh"
@@ -13,7 +13,7 @@ tp Likeness_Hits in "modules-plugable/knowledge/text/likeness/services/rank-like
 tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
 
 tp Likeness_Ranker ab {
-	Text_To_Labels
+	Terms_From_Text
 	Likeness_Sign
 	Likeness_Rank
 	Observer_Text_Scope

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Text_Index_Upsert_Labels in "modules-plugable/knowledge/text/retrieval/services/upsert-text-index-labels/protocol/upsert-text-index-labels.kh"
+
+tp Domain mt (self Text_Index_Upsert_Labels) () (s String) {
+    CharacterRun_From.FromCharacterRun("Text")(s, VoidError)
+}
+
+tp Summary mt (self Text_Index_Upsert_Labels) () (s String) {
+    CharacterRun_From.FromCharacterRun("Replaces label postings for one held text")(s, VoidError)
+}
+
+tp Overview mt (self Text_Index_Upsert_Labels) () (s String) {
+    CharacterRun_From.FromCharacterRun("Takes Labels already resolved. Writes label-posting edges via Text_Index_Label_Postings.Replace for the holder and text id in scope. Segmentation and IR Term identity happen before Do (Terms_From_Text); repointing this service from Labels to Terms remains owed. Research 20261103-T100549Z-14796.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Text_Index_Upsert_Labels) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Text_Index_Upsert_Labels) () (s String) {
+    CharacterRun_From.FromCharacterRun("Not final.")(s, VoidError)
+}

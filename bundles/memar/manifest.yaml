@@ -96,7 +96,9 @@ modules:
   - machine.env_path
   - machine.plugable_import
   - machine.resident
+  - modules-plugable.management.agency.services.act_context.act_context
   - modules-plugable.management.agency.services.agent_task_storage.agent_task_storage
+  - modules-plugable.management.agency.services.get_act_context.get_act_context
   - modules-plugable.management.task.services.task_context.task_context
   - modules-plugable.management.task.services.task_get_decisions_digest.task_get_decisions_digest
   - modules-plugable.computer.codec.markdown.services.content_backlinks
@@ -298,10 +300,8 @@ modules:
   - modules.knowledge.content.primitive.record_key_order
   - modules.knowledge.content.primitive.record_key_set
   - modules.knowledge.content.primitive.topic
-  - modules.knowledge.content.services.act_context
   - modules.knowledge.content.services.content_add
   - modules.knowledge.content.services.content_read
-  - modules.knowledge.content.services.get_act_context
   - modules.knowledge.content.services.path
   - modules.knowledge.content.services.reference
   - modules.knowledge.content.services.resolve_path
@@ -333,7 +333,7 @@ modules:
   - modules.knowledge.text.services.text_distance
   - modules.knowledge.text.services.text_edit
   - modules.knowledge.text.services.text_line_ending_rule
-  - modules.knowledge.text.widgets.text-to-labels.text-to-labels
+  - modules-plugable.knowledge.text.likeness.widgets.terms-from-text.terms-from-text
   - modules.management
   - modules.management.agency.labels.Answer
   - modules.management.agency.labels.Critique

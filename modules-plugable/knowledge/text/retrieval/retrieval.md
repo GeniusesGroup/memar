@@ -39,7 +39,7 @@ Research task `20261103-T100549Z-14796`.
 - Score is opaque (`Before`). Counts/limits: `NumberOfElement`; positions: `Container_ElementIndex`.
 - Context weighting = which score/analyzer/scope bind.
 - Likeness floor: [Likeness_Ranker](../likeness/widgets/likeness-ranker/protocol/likeness-ranker.kh), not Find.
-- Upsert takes **Labels**; widget `Text_To_Labels` (kernel Text: Fold → Lex → Label_Intern) turns text into labels before upsert. Keeper uses `Text_Holders_Of_Text`, not likeness types.
+- Upsert still names **Labels** in older contracts; the extraction widget is now `Terms_From_Text` (likeness: Fold → Lex → Term_Intern) and emits **Terms**, not Memar Labels. Repointing upsert/postings to Terms remains owed. Keeper uses `Text_Holders_Of_Text`, not likeness types.
 
 ## For intelligent agents
-Hits carry holder + text id for citation. Scorer is swappable without changing Find. Named ranking families stay out of Khayyam. Thresholds that need a 0–1 floor use likeness’s `FromUnitParts`, not retrieval’s opaque score. Index keys are Labels (word/phrase IR terms); a dense/subword path is another bind of the score/analyzer surface, not a redefinition of Label. Span offsets inside a text are kernel Token debt, not this hit shape. See research on task `20261103-T100549Z-14796`.
+Hits carry holder + text id for citation. Scorer is swappable without changing Find. Named ranking families stay out of Khayyam. Thresholds that need a 0–1 floor use likeness’s `FromUnitParts`, not retrieval’s opaque score. Index keys are IR Terms (word/phrase); a dense/subword path is another bind of the score/analyzer surface. They are not Memar Labels ([No Mint From Free Text](/modules/knowledge/label/rules/no-mint-from-free-text/no-mint-from-free-text.md)). Span offsets inside a text are kernel Token debt, not this hit shape. See research on task `20261103-T100549Z-14796`.

@@ -1,0 +1,47 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Likeness_Error_NoWords in "modules-plugable/knowledge/text/likeness/errors/likeness.kh"
+tp Likeness_Error_NotKept in "modules-plugable/knowledge/text/likeness/errors/likeness.kh"
+
+tp Domain mt (self Likeness_Error_NoWords) () (s String) {
+    CharacterRun_From.FromCharacterRun("Text")(s, VoidError)
+}
+
+tp Summary mt (self Likeness_Error_NoWords) () (s String) {
+    CharacterRun_From.FromCharacterRun("A text has no word to compare")(s, VoidError)
+}
+
+tp Overview mt (self Likeness_Error_NoWords) () (s String) {
+    CharacterRun_From.FromCharacterRun("Nothing was left after folding and cutting, so Terms_From_Text refuses and there is nothing to sign or to rank.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Likeness_Error_NoWords) () (s String) {
+    CharacterRun_From.FromCharacterRun("Write the text with words, or leave it out of the comparison.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Likeness_Error_NoWords) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp Domain mt (self Likeness_Error_NotKept) () (s String) {
+    CharacterRun_From.FromCharacterRun("Text")(s, VoidError)
+}
+
+tp Summary mt (self Likeness_Error_NotKept) () (s String) {
+    CharacterRun_From.FromCharacterRun("No signature is kept for the subject asked about")(s, VoidError)
+}
+
+tp Overview mt (self Likeness_Error_NotKept) () (s String) {
+    CharacterRun_From.FromCharacterRun("A ranking by a subject needs its kept signatures; none is, so the subject has not been made known to the store.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Likeness_Error_NotKept) () (s String) {
+    CharacterRun_From.FromCharacterRun("Make or change a text of the subject, then ask again.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Likeness_Error_NotKept) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

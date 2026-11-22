@@ -2,12 +2,12 @@
 
 tp Text_Identifier in "modules/knowledge/text/protocol/identifier.kh"
 tp Likeness_Counts in "modules-plugable/knowledge/text/likeness/protocol/likeness-counts.kh"
-tp Labels in "modules/knowledge/label/protocol/labels.kh"
+tp Terms in "modules-plugable/knowledge/text/likeness/protocol/terms.kh"
 
 tp Likeness_Sign_Request ab
 
 tp GetScope mt (self Likeness_Sign_Request) () (scope Text_Identifier)
 
-tp GetLabels mt (self Likeness_Sign_Request) () (labels Labels)
+tp GetTerms mt (self Likeness_Sign_Request) () (terms Terms)
 
 tp GetCounts mt (self Likeness_Sign_Request) () (counts Likeness_Counts)

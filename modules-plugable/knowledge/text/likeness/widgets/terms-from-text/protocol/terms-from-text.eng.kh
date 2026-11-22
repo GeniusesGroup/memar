@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Terms_From_Text in "modules-plugable/knowledge/text/likeness/widgets/terms-from-text/protocol/terms-from-text.kh"
+
+tp Domain mt (self Terms_From_Text) () (s String) {
+    CharacterRun_From.FromCharacterRun("Likeness")(s, VoidError)
+}
+
+tp Summary mt (self Terms_From_Text) () (s String) {
+    CharacterRun_From.FromCharacterRun("Turns a text into IR Terms by Fold, Lex_Source, and Term_Intern")(s, VoidError)
+}
+
+tp Overview mt (self Terms_From_Text) () (s String) {
+    CharacterRun_From.FromCharacterRun("Widget for likeness and retrieval signatures: Text_Fold, then Lex_Source with the bound Lexical_Model, then Term_Intern for each unit surface. Emits Terms, not Memar Labels. Empty result is refused. Former Text_To_Labels.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Terms_From_Text) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Terms_From_Text) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

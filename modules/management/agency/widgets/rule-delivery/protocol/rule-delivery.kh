@@ -2,12 +2,12 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 tp Text in "modules/knowledge/text/protocol/dt-text.kh"
-tp Text_To_Labels in "modules/knowledge/text/widgets/text-to-labels/protocol/text-to-labels.kh"
+tp Label_Declared in "modules/knowledge/label/services/declared-labels/protocol/declared-labels.kh"
 tp Find_Rules in "modules/process/rule/services/find-rules/protocol/find-rules.kh"
 tp Rule_Hits in "modules/process/rule/services/find-rules/protocol/rule-hit.kh"
 
 tp Rule_Delivery ab {
-	Text_To_Labels
+	Label_Declared
 	Find_Rules
 }
 
