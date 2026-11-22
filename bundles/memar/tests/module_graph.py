@@ -68,9 +68,6 @@ UNMIRRORED = {path: 'placed by the move tasks of the category rule' for path in 
 # Khayyam files under `modules/` that import a pluggable file. Found by this check on 2026-11-08 (task 20261107-T061526Z-27052),
 # not allowed by the owner: each leaves this list when the kernel file stops importing it or the owner dates an allowance.
 KH_FOUND = {
-    ('modules/computer/module/protocol/bs-delete.kh', 'modules-plugable/net/uri/protocol/path.observers.kh'): 'found, not allowed',
-    ('modules/computer/module/protocol/bs-new.kh', 'modules-plugable/net/uri/protocol/path.observers.kh'): 'found, not allowed',
-    ('modules/computer/module/protocol/bs-update.kh', 'modules-plugable/net/uri/protocol/path.observers.kh'): 'found, not allowed',
     ('modules/computer/module/protocol/bs.kh', 'modules-plugable/computer/ui/gui/protocol/page.kh'): 'found, not allowed',
     ('modules/knowledge/label/errors/label-error-undeclared.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
     ('modules/knowledge/label/protocol/label.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
