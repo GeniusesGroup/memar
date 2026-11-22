@@ -8,7 +8,7 @@ import (
 	error_p "memar/process/error/protocol"
 	request_p "memar/process/request/protocol"
 
-	// bm_p "org/modules/computer/module/protocol"
+	// bm_p "modules/knowledge/modularity/protocol"
 	computer_service_p "org/modules/process/service/protocol"
 	user_p "org/modules/identity/user/protocol"
 )

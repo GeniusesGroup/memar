@@ -1,5 +1,5 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
-tp Module_Identifier in "modules/computer/module/protocol/identifier.kh"
+tp Module_Identifier in "modules/knowledge/modularity/protocol/identifier.kh"
 
 tp Observer_Contract_Terms_Module ab
 

@@ -351,3 +351,27 @@ Khayyam's modularity treatment therefore belongs to the language and ecosystem l
 
 ### Placement in a Repository
 The placements this repository gives a module — [Kernel](./labels/kernel.md) under `modules/`, [Pluggable](./labels/pluggable.md) under `modules-plugable/`, [Bundle](./labels/bundle.md) under `bundles/` — are these principles applied to a repository: a module the foundations cannot lose is kernel, one that is optional for a system is pluggable, and what only composes modules is a bundle. [Placements](./placements.md) states the tests, [Guest](./labels/guest.md) the label for a surface whose authority lies outside the project, and [Modularity Rules](./rules/README.md) what a placement is checked against.
+
+### Protocol home
+The Module concept's Khayyam surface lives in this module's [`protocol/`](./protocol/module.kh): `Module`, `Module_Identifier`, `ModuleModel`, module-to-module `DependOn`, the services a module contributes, and the `Computer_Modules` registry. Optional enrichments that would pull in pluggable domains (for example GUI pages) are not declared on the kernel type; they attach under [`modules-plugable/knowledge/modularity`](../../../modules-plugable/knowledge/modularity/modularity.md).
+
+There is one Module owner. A second tree under `modules/computer/module` is refused: that path was storage and runtime residue mistaken for a second concept.
+
+### Role folders are labels
+A role folder inside a module (`protocol/`, `rules/`, `services/`, …) is a [folder label](../label/rules/folder-label/folder-label.md#the-rule): contents placed there take the role's word as a label. It is not the definition of Module. Which role words a composition uses is an organizational choice held by the pluggable [module-skeleton](../../../modules-plugable/knowledge/module-skeleton/README.md), not by this kernel document ([Kernel Neutrality](./rules/kernel-neutrality/kernel-neutrality.md#the-rule)).
+
+### Content membership (owed)
+How a content is added to or removed from a Module, and whether a Module holds its first content by an edge of its own, is this module's subject ([Content → Open decisions on proposals](../content/content.md#open-decisions-on-proposals) item 2). The relation is not a path and is not invented here as a filesystem walk. Until it is declared, governance that needs membership (for example method-attachment ownership) states the principle and does not pretend a directory check is the test.
+
+### Dependencies between modules and projects
+Module-to-module dependence is Module's (`DependOn` on the kernel type). How a **project** built with Memar pins dependencies on other repositories is also this domain's position, absorbed from the former `computer/module/dependency` document:
+
+**The version-control repository is the dependency mechanism.** Dependencies are references into other repositories, pinned the way the VCS itself pins state, addressed as local relative paths within the project. A separate package-manager layer (central registries, remote import paths, transitive resolution algorithms, manifest-lockfile pairs) is a mechanism Memar's default does not require.
+
+Consequences in brief:
+- A clone is self-describing from repository history plus declared references — no registry required for reproducibility.
+- A dependency's internal dependency graph is that dependency's encapsulation; the consumer pins what it uses and does not reconcile transitive conflicts as if they were its own.
+- Semantic versioning remains available as producer communication; it is not enforced by a package-manager mechanism this model removes.
+- Large trees remain a cost; VCS-level sharing (a local clone cache) is the expected mitigation. Submodule sharp edges are accepted as the price of an honest pin in history.
+
+What this does not claim: that downloading needs no care; that submodules are ergonomic; that vendoring or monorepo one-version policies are forbidden — they are alternative answers to the same reproducibility need.

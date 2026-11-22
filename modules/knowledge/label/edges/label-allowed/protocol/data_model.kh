@@ -8,7 +8,7 @@ import (
 	request_p "memar/process/request/protocol"
 	audit_time_p "memar/process/time/protocol"
 
-	module_p "org/modules/computer/module/protocol"
+	module_p "modules/knowledge/modularity/protocol"
 	status_p "org/modules/fields/status/protocol"
 	label_p "org/modules/knowledge/label/protocol"
 )

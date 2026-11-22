@@ -5,7 +5,7 @@
 
     python bundles/memar/tests/module_graph.py
 
-A module here is a folder at any depth under `modules/`, `modules-plugable/`, or `bundles/`
+A module is found here by its folder, a projection of it, at any depth under `modules/`, `modules-plugable/`, or `bundles/`
 that holds Python of its own: a file named by its folder, or files in its
 `services/` or `primitive/` folder. What it
 imports of another module — by the dotted path of that module's files, in an
@@ -68,15 +68,11 @@ UNMIRRORED = {path: 'placed by the move tasks of the category rule' for path in 
 # Khayyam files under `modules/` that import a pluggable file. Found by this check on 2026-11-08 (task 20261107-T061526Z-27052),
 # not allowed by the owner: each leaves this list when the kernel file stops importing it or the owner dates an allowance.
 KH_FOUND = {
-    ('modules/computer/module/protocol/bs.kh', 'modules-plugable/computer/ui/gui/protocol/page.kh'): 'found, not allowed',
-    ('modules/knowledge/label/errors/label-error-undeclared.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
-    ('modules/knowledge/label/protocol/label.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
     ('modules/knowledge/label/services/find-label/protocol/find-label.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
-    ('modules/knowledge/label/services/intern-label/protocol/intern-label.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
-    ('modules/knowledge/label/services/intern-label/protocol/request.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
     ('modules/knowledge/label/services/nearest-labels/protocol/nearest-labels.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
     ('modules/knowledge/label/widgets/check-label/protocol/check-label.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
     ('modules/knowledge/text/protocol/text-link.kh', 'modules-plugable/net/uri/protocol/uri.kh'): 'found, not allowed',
+
 }
 
 def module_folders(top: Path) -> dict[str, Path]:

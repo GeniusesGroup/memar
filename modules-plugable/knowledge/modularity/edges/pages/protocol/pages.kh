@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Array_Dynamic in "modules/computer/adt/array/protocol/dynamic.kh"
+tp Page in "modules-plugable/computer/ui/gui/protocol/page.kh"
+tp Observer_Module_Identifier in "modules/knowledge/modularity/protocol/identifier.observers.kh"
+
+// Pages a Module contributes to a GUI composition. Pluggable Modularity owns this
+// relation; the kernel Module type does not import Page.
+
+tp Array_Page ab {
+	Array_Dynamic
+}
+
+tp Module_Pages ab {
+	Observer_Module_Identifier
+}
+
+tp Pages mt (self Module_Pages) () (p Array_Page)

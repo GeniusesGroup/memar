@@ -29,7 +29,7 @@ tp Service_ListRequestIDsByUserID_Response ab {
 package request_p
 
 import (
-	// bm_p "org/modules/computer/module/protocol"
+	// bm_p "modules/knowledge/modularity/protocol"
 	container_p "memar/computer/adt/container/protocol"
 	request_p "memar/process/request/protocol"
 

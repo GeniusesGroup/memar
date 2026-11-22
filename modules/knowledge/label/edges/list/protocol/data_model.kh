@@ -5,7 +5,7 @@
 package list_p
 
 import (
-	module_p "org/modules/computer/module/protocol"
+	module_p "modules/knowledge/modularity/protocol"
 	graph_p "org/modules/storage/graph/protocol"
 )
 

@@ -5,7 +5,7 @@
 package tokens_p
 
 import (
-	module_p "org/modules/computer/module/protocol"
+	module_p "modules/knowledge/modularity/protocol"
 )
 
 type Field_Analyzer interface {
