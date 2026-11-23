@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
+tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
+tp View_File in "modules-plugable/computer/memory/view/protocol/view-file.kh"
+
+tp View_Files ab
+
+tp GetFile mt (self View_Files) (position Container_ElementIndex) (file View_File)
+
+tp GetCount mt (self View_Files) () (count NumberOfElement)

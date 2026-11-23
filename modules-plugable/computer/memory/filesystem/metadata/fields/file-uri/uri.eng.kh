@@ -1,0 +1,24 @@
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/uri.kh"
+
+tp Domain mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("Filesystem File URI")(s, VoidError)
+}
+
+tp Summary mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("Canonical address of a resource in a filesystem namespace")(s, VoidError)
+}
+
+tp Overview mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("Names a filesystem resource by its namespace authority and absolute path. It is a MemoryAddress for the resource location, never the identity of a domain subject.")(s, VoidError)
+}
+
+tp UserActionNote mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("Each File_URI value is the canonical identifier of one filesystem namespace location; it does not identify the File resource or a Directory membership. A File may have several distinct File_URI identifiers, and several URI identifiers may resolve to the same File_Identifier, or it may have none. Canonical form uses lowercase fs scheme, one nonempty case-sensitive namespace token made only of ASCII unreserved characters (letters, digits, `-`, `.`, `_`, `~`), with no userinfo, port, or percent escapes, and an absolute slash-separated path. Each path segment is UTF-8 with unreserved bytes literal and every other byte percent-encoded with uppercase hex; encoded slash remains inside a segment. Canonical paths have no empty, dot or dot-dot segments, and no trailing slash except the root. Path case and Unicode spelling are preserved; Directory resolution applies the namespace's File_Name equivalence and returns the stored canonical spelling. Query and fragment are empty. Equivalence and ordering compare canonical locator values under MemoryAddress; distinct locators may resolve to one File_Identifier.")(s, VoidError)
+}

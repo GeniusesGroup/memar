@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
+tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp MemoryAddress in "modules/computer/memory/address/protocol/address.kh"
+tp GitStore_HeldRange in "bundles/memar_adaptor/git/protocol/git-store-held-range.kh"
+
+tp GitStore_Held ab
+
+tp GetRange mt (self GitStore_Held) (position Container_ElementIndex) (range GitStore_HeldRange)
+
+tp GetCount mt (self GitStore_Held) () (count NumberOfElement)
+
+tp Holds mt (self GitStore_Held) (address MemoryAddress) (holds Boolean)

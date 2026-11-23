@@ -6,9 +6,14 @@ from importlib import import_module
 from pathlib import Path
 from types import ModuleType
 from typing import Any
-STORE_CAPSULES = 'modules-plugable.computer.memory.store'
+STORE_CAPSULES = 'modules-plugable.computer.memory'
 BIND = 'bind'
-BUNDLE_MEDIA = {'memar-git': 'bundles.memar_git.memar_git'}
+BUNDLE_MEDIA = {
+    'memar-git': 'bundles.memar_adaptor.git.git',
+    # `files` remains accepted for existing bindings; `filesystem` is its current name.
+    'files': 'bundles.memar_adaptor.fs.services.store_adapter.filesystem',
+    'filesystem': 'bundles.memar_adaptor.fs.services.store_adapter.filesystem',
+}
 _m_errors = import_module('bundles.memar.services.memory.errors.errors')
 _m_store_errors = import_module('modules.computer.memory.store.errors.errors')
 OpeningRefusal = _m_errors.OpeningRefusal

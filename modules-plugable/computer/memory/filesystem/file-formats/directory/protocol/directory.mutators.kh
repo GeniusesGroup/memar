@@ -1,0 +1,20 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp URI_Path in "modules-plugable/net/uri/protocol/path.kh"
+
+// Convenience operations over this Directory's namespace memberships.
+tp Mutator_Directory_Helpers ab
+// Copies the resource and its metadata at uriPath to a new resource. If the source is a
+// Directory, its descendant membership relation is recursively copied. If the destination
+// exists, it returns Error without changing either membership. Optional URI metadata and
+// copied-cache fields are propagated asynchronously with source sequence watermarks.
+tp Mutator_Directory_Helpers_Copy mt (self Mutator_Directory_Helpers) (uriPath URI_Path, newURIPath URI_Path) (err Error)
+// Changes the path membership while preserving the target File_Identifier. It refuses
+// destination collisions and cycles. Only the relevant Directory membership bytes change
+// atomically. Optional URI metadata and copied-cache fields for affected resources are
+// propagated asynchronously; moving a Directory does not require rewriting every descendant.
+tp Mutator_Directory_Helpers_Move mt (self Mutator_Directory_Helpers) (uriPath URI_Path, newURIPath URI_Path) (err Error)
+// Removes the membership at uriPath; it does not destroy the target File. Optional URI
+// metadata and copied-cache fields affected by this removal are invalidated asynchronously.
+tp Mutator_Directory_Helpers_RemoveByPath mt (self Mutator_Directory_Helpers) (uriPath URI_Path) (err Error)

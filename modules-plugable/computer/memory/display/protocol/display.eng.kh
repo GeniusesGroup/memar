@@ -22,5 +22,5 @@ tp UserActionNote mt (self Display) () (s String) {
 }
 
 tp DevActionNote mt (self Display) () (s String) {
-    CharacterRun_From.FromCharacterRun("Holds a Display_Text_Codec. FormatSides, FormatSide, FormatGetSide and FormatParts turn typed service answers into text. Fields and part bytes stay opaque. Must not invent dump wrappers. Not Files_Body_Codec and not Graph_Layout_Value_Codec.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Holds a Display_Text_Codec. FormatSides, FormatSide, FormatGetSide and FormatParts turn typed service answers into text. Fields and part bytes stay opaque. Must not invent dump wrappers. Not Memory_Parts_Format and not Graph_Layout_Value_Codec.")(s, VoidError)
 }

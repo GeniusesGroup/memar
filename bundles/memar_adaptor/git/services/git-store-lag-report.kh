@@ -3,7 +3,7 @@
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp Service in "modules/process/service/protocol/service.kh"
-tp Record_Class in "modules-plugable/computer/memory/store/record/protocol/record-class.kh"
+tp Record_Class in "modules-plugable/computer/memory/record/protocol/record-class.kh"
 tp GitStore_Lag in "bundles/memar_adaptor/git/protocol/git-store-lag.kh"
 tp Observer_Project_Identifier in "modules-plugable/management/task/labels/project/protocol/identifier.observers.kh"
 

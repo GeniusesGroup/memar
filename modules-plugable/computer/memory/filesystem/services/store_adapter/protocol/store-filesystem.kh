@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Store in "modules/computer/memory/store/protocol/store.kh"
+tp Store_Seam in "modules/computer/memory/store/protocol/store-seam.kh"
+tp Store_Filesystem_Capabilities in "modules-plugable/computer/memory/filesystem/services/store_adapter/protocol/store-filesystem-capabilities.kh"
+tp Store_Filesystem_Limits in "modules-plugable/computer/memory/filesystem/services/store_adapter/protocol/store-filesystem-limits.kh"
+
+tp Store_Filesystem ab {
+    Store
+    Store_Seam
+}
+
+tp GetDeclared mt (self Store_Filesystem) () (capabilities Store_Filesystem_Capabilities)
+
+tp GetDeclaredLimits mt (self Store_Filesystem) () (limits Store_Filesystem_Limits)
+
+tp Close mt (self Store_Filesystem) () ()

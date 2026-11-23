@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp JSON_Memory_Parts_Format in "modules-plugable/computer/memory/parts/formats/protocol/json-memory-parts-format.kh"
+
+tp Domain mt (self JSON_Memory_Parts_Format) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memory Parts")(s, VoidError)
+}
+
+tp Summary mt (self JSON_Memory_Parts_Format) () (s String) {
+    CharacterRun_From.FromCharacterRun("UTF-8 JSON representation of the memory parts map")(s, VoidError)
+}
+
+tp Overview mt (self JSON_Memory_Parts_Format) () (s String) {
+    CharacterRun_From.FromCharacterRun("UTF-8 JSON representation of the memory parts map.")(s, VoidError)
+}
+
+tp UserActionNote mt (self JSON_Memory_Parts_Format) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self JSON_Memory_Parts_Format) () (s String) {
+    CharacterRun_From.FromCharacterRun("GetName returns json. Body is a pretty-printed UTF-8 JSON object with trailing newline; each property name is a domain key. Part bytes that are UTF-8 JSON become a native JSON value and are stored as the compact re-encoding; other UTF-8 text uses an object with key $memar.text; other bytes use $memar.bytes with base64. This policy is private to this codec. No migration of other body formats is owed.")(s, VoidError)
+}

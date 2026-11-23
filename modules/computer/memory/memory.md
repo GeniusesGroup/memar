@@ -116,12 +116,12 @@ The arena-allocation experiments in collector-equipped languages — including o
 ### Address-sized integers are not numeric widths
 An address-sized integer belongs to the memory domain, not to the numeric tower. No math capsule is declared for it; it goes with the pointer to the references (2026-10-26, tentative).
 
-### Retention is reached through one contract
-Whatever retains state, in volatile or non-volatile memory, is reached through one contract: a store of bytes under addresses, read by `get` and `list` and written only by an atomic `batch` under expectations. A block device, a page, a record store, a key-value store and a file system differ in the kind of address they take and in the values they hold, and in nothing else. The owner ruled on 2026-10-26 that a category holds no contract ([Category → The rules](../../knowledge/modularity/labels/category.md#the-rules)), so this folder is a category and the contract is divided into modules, each a bounded responsibility of its own; the division and its reasons are in Memory Handoff:
-- [Address](address/address.md) states what names a retained thing, and is what a Task, a timeline or a Request refers to.
+### Store Is One Memory Contract
+The `Store` contract retains byte values under `MemoryAddress` values and provides its declared read, list, and atomic batch behavior. A workflow uses it when those guarantees fit; the category does not require every retained subject or protocol to pass through Store. Other modules may own different memory structures or connect through their own adapters. The owner ruled on 2026-10-26 that a category holds no contract ([Category → The rules](../../knowledge/modularity/labels/category.md#the-rules)), so this folder is a category and its contracts are divided into modules, each a bounded responsibility of its own; the division and its reasons are in Memory Handoff:
+- [Address](address/address.md) defines `MemoryAddress`, the common contract for values that name places in memory. Domain identifiers keep naming their own subjects; an address does not replace that identity.
 - [Store](store/store.md) is the contract: the operations, the token, the guarantees, the parameters, and where each capsule stands.
 - [Volatile](volatile/volatile.md) is the reference adapter and [Conformance](conformance/conformance.md) the suite that decides whether an adapter keeps the contract.
 - [Reference](reference/protocol/reference.kh) is the handle to a datum, which shares a word with referring to an address and nothing else.
-The capsules and the optional operations of the store are pluggable and stand at `modules-plugable/computer/memory/store/`, the mirror of the store module; the guest surfaces and the allocator that realize no one store stand directly at `modules-plugable/computer/memory/`.
+Pluggable memory modules stand directly under `modules-plugable/computer/memory/`, beside the Filesystem module. A module’s placement follows its own responsibility; no extra `store/` category groups every memory adapter together.
 
 This category is provisional until the rules of this document that a party can be held to (reclamation, teardown, copy and ownership, the contract terms) are divided into modules too, since a category's document says what its subject is and nothing more.

@@ -3,4 +3,5 @@
 tp Storage_File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
 
 tp Observer_File ab
+
 tp GetFile mt (self Observer_File) () (f Storage_File)

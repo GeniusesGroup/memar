@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_File_Change_Authority in "modules-plugable/computer/memory/filesystem/services/change/authority.observers.kh"
+tp Observer_File_Change_Sequence in "modules-plugable/computer/memory/filesystem/services/change/sequence.observers.kh"
+
+// One source authority's highest change included by a cached view.
+tp File_Change_Watermark ab {
+    Observer_File_Change_Authority
+    Observer_File_Change_Sequence
+}

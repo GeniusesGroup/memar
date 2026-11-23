@@ -1,0 +1,24 @@
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Filesystem_Root in "modules-plugable/computer/memory/filesystem/file-formats/root/protocol/root.kh"
+
+tp Domain mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("ریشهٔ فایل‌سیستم")(s, VoidError)
+}
+
+tp Summary mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("منبع Directory ریشه را در فضای نام فایل‌سیستم ارائه می‌کند")(s, VoidError)
+}
+
+tp Overview mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("منبع ریشه یک Directory File است. File_Identifier و محتوای عضویت‌های آن به URI نیاز ندارند؛ منابع فرزند از رابطه‌های عضویت پیدا می‌شوند.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("منبع Directory ریشه را بدون نیاز به File_URI برمی‌گرداند؛ منابع فرزند از طریق عضویت‌های Directory پیدا می‌شوند. این Directory کل انتزاع File را به ارث می‌برد.")(s, VoidError)
+}

@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
+
+// Identifies the authority that sequences changes to one File's content, metadata, and locators.
+tp File_Change_Authority_Identifier ab {
+    Identifier
+}

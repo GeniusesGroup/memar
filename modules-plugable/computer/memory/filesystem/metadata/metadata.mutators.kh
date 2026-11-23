@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp Type_Identifier in "modules/computer/type/protocol/identifier.kh"
+tp File_Metadata_Field in "modules-plugable/computer/memory/filesystem/metadata/field/field.kh"
+
+tp Mutator_File_Metadata ab
+
+// Adds the field or replaces the existing field with the same Type_Identifier.
+// A successful change advances metadata revision and the File-wide change sequence. If both
+// the optional selected File_URI field and complete File_URIs field are present, the selected
+// URI must be a member of the collection; selection grants no identity precedence.
+tp SetFileMetadataField mt (self Mutator_File_Metadata) (field File_Metadata_Field) (err Error)
+
+// Removes the field identified by its complete Type_Identifier.
+// A successful change advances metadata revision and the File-wide change sequence.
+tp RemoveFileMetadataField mt (self Mutator_File_Metadata) (identifier Type_Identifier) (err Error)

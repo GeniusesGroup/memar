@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+# For license and copyright information please see the LEGAL file in the code repository
+
+from __future__ import annotations
+from importlib import import_module
+import sys
+from pathlib import Path
+from ._index import index_entries, index_from, tree_entries
+from ._lock import lock_deadline, once, patiently, stopped
+from ..errors.errors import IndexChanged, ReindexHeadMoved, StagedByOthers
+from ._edge import guarded
+from ._run import in_repo, plumb, repository_root
+from ._staged import staged_moves
+
+def cmd_reindex(repository: Path, paths: list[Path], source: str, was: str, undo: bool) -> None:
+    root = repository_root(repository)
+    deadline = lock_deadline()
+    rev = plumb(['rev-parse', '--verify', f'{source}^{{commit}}'], root)
+    old = plumb(['rev-parse', '--verify', f'{was}^{{commit}}'], root)
+    named = [in_repo(path, root) for path in paths]
+    have, want, then = (index_entries(named, root), tree_entries(rev, named, root), tree_entries(old, named, root))
+    uncommitted = rev in plumb(['rev-list', '--parents', '-n', '1', old], root).split()[1:]
+    staged = set() if uncommitted else staged_moves(named, root, old)
+    for path in sorted({*have, *want, *then} - staged):
+        if have.get(path) not in (want.get(path), then.get(path)):
+            raise StagedByOthers(f"{path} is staged as neither {rev[:12]} nor {old[:12]} has it — another task's, or yours from host git. Nothing was changed. Commit or unstage it first; this verb will not decide whose it is.")
+    head = plumb(['rev-parse', 'HEAD'], root)
+    if undo:
+        if head != rev:
+            raise ReindexHeadMoved(f'HEAD is {head[:12]}, not {rev[:12]}: it has moved since, so it is not moved back to {old[:12]}. Nothing was changed.')
+        if any((have.get(path) != then.get(path) for path in named if path not in staged)):
+            raise IndexChanged(f'the shared index no longer holds these paths as {old[:12]} has them — it was finished, or they were staged since — so HEAD is not moved back to {old[:12]}. Nothing was changed.')
+        moved, lock = patiently(['update-ref', '-m', 'memar git_reindex --undo', 'HEAD', old, rev], root, deadline)
+        if moved.returncode != 0:
+            stopped(f'nothing was changed: HEAD is still {rev}.', f'{once(lock).capitalize()}, rerun the same command.', moved, lock)
+        print(f'moved HEAD from {rev[:12]} back to {old[:12]}; the shared index was not touched, and holds the {len(named)} named path(s) as it did before {rev[:12]} was made HEAD. {rev[:12]} stays in git reflog.', file=sys.stderr)
+        return
+    if tree_entries('HEAD', named, root) != want:
+        raise ReindexHeadMoved(f'HEAD is {head[:12]}, which does not hold these paths as {rev[:12]} does: it has moved since, so the shared index is not given them. Nothing was changed.')
+    index_from(rev, old, named, root, f'HEAD is {head}', deadline)
+    print(f'the shared index holds the {len(named)} named path(s) as {rev[:12]} has them; nothing else in it was touched.', file=sys.stderr)
+
+@guarded
+def reindex(paths: tuple[Path, ...], /, *, repository: Path, from_: str, was: str, undo: bool = False) -> None:
+    cmd_reindex(repository, paths, from_, was, undo)
+
+declare = import_module('modules.process.service.primitive.declaration').declare
+DECLARATIONS = (
+    declare(reindex, name='reindex', summary='finish, or undo, a commit or uncommit that moved HEAD but could not update the shared index',
+            description='Give the named paths, in the shared index, the entries the commit --from has,\nin one write, and touch nothing else in it. This is the last step of `commit`\nand `uncommit`; when another git process holds the index lock past the wait,\nthey stop after moving HEAD and print this command, and its --undo, with their\narguments filled in. Finishing is refused once HEAD no longer holds the paths\nas --from does; --undo moves HEAD from --from back to --was instead, and is\nrefused once HEAD is not --from or the index no longer holds the paths as it\ndid before the command. A path staged as neither --from nor --was has it, and\nnot as a move or removal the commit took, is refused either way: someone\nstaged it since.',
+            help={'repository': 'the repository to act on, by a folder in it; the folder this runs from is never read', 'paths': "the commit's paths, as the stopped command printed them", 'from_': 'the commit HEAD was moved to', 'was': 'the commit HEAD was moved from', 'undo': 'move HEAD from --from back to --was, leaving the shared index as it is'}),
+)

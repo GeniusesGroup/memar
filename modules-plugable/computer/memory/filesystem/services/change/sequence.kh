@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+// Opaque, strictly ordered cursor assigned by a File's change authority. Its ordering is
+// meaningful only within that authority. It covers content, metadata, and locator-journal
+// changes across every namespace; consumers compare cursors only for equality and ask the
+// authority's change-feed contract for ordering and continuity.
+tp File_Change_Sequence ab {
+    String
+}

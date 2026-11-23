@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Record_Identifier in "modules-plugable/computer/memory/record/protocol/identifier.observers.kh"
+tp GUI_Widget_Conditions ab {
+    Observer_Record_Identifier
+}
+
+// TODO(go-migrate):
+/*
+package record_p
+
+type GUI_Widget_Conditions interface {
+	// show folders and files
+}
+*/

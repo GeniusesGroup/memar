@@ -46,6 +46,7 @@ modules:
   - bundles.memar_adaptor.fs.services.fs_lock
   - bundles.memar_adaptor.fs.services.fs_trash
   - bundles.memar_adaptor.fs.services.link
+  - bundles.memar_adaptor.fs.services.file_content_cache
   - bundles.memar_adaptor.fs.services.storage
   - bundles.memar_adaptor.fs.services.text_edit_command
   - bundles.memar_adaptor.fs.services.text_edit_lock
@@ -111,24 +112,25 @@ modules:
   - modules-plugable.computer.codec.string.utf8.errors.errors
   - modules-plugable.computer.codec.string.utf8.services.utf8_byte_order_mark
   - modules-plugable.computer.codec.string.utf8.services.utf8_codec
-  - modules-plugable.computer.memory.store.files.codecs.json.body
-  - modules-plugable.computer.memory.store.files.codecs.registry
-  - modules-plugable.computer.memory.store.files.codecs.yaml.body
-  - modules-plugable.computer.memory.store.files.errors.errors
-  - modules-plugable.computer.memory.store.files.files
-  - modules-plugable.computer.memory.store.files.graph_correspondence
-  - modules-plugable.computer.memory.store.graph.address
-  - modules-plugable.computer.memory.store.graph.codecs
-  - modules-plugable.computer.memory.store.graph.codecs.layout_value
-  - modules-plugable.computer.memory.store.graph.errors.errors
-  - modules-plugable.computer.memory.store.graph.graph
-  - modules-plugable.computer.memory.store.graph.side_structural
-  - modules-plugable.computer.memory.store.lockable.lockable
-  - modules-plugable.computer.memory.store.lockable.protocol.lockable
-  - modules-plugable.computer.memory.store.record.errors.errors
-  - modules-plugable.computer.memory.store.record.record
-  - modules-plugable.computer.memory.store.view.errors.errors
-  - modules-plugable.computer.memory.store.view.view
+  - modules-plugable.computer.memory.parts.formats.json.format
+  - modules-plugable.computer.memory.parts.formats.registry
+  - modules-plugable.computer.memory.parts.formats.yaml.format
+  - modules-plugable.computer.memory.filesystem.services.store_adapter.errors.errors
+  - bundles.memar_adaptor.fs.services.store_adapter.filesystem
+  - bundles.memar_adaptor.fs.services.store_adapter.graph_correspondence
+  - modules-plugable.math.graph.store.address
+  - modules-plugable.math.graph.store.codecs
+  - modules-plugable.math.graph.store.codecs.layout_value
+  - modules-plugable.math.graph.store.errors.errors
+  - modules-plugable.math.graph.store.graph
+  - modules-plugable.math.graph.store.scoped_store
+  - modules-plugable.math.graph.store.side_structural
+  - modules-plugable.computer.memory.lockable.lockable
+  - modules-plugable.computer.memory.lockable.protocol.lockable
+  - modules-plugable.computer.memory.record.errors.errors
+  - modules-plugable.computer.memory.record.record
+  - modules-plugable.computer.memory.view.errors.errors
+  - modules-plugable.computer.memory.view.view
   - modules-plugable.identity.thing.priority.errors.errors
   - modules-plugable.identity.thing.priority.labels.Priority
   - modules-plugable.identity.thing.priority.primitive.rank

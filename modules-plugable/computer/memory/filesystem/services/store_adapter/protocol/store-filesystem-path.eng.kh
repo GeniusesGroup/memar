@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Store_Filesystem_Path in "modules-plugable/computer/memory/filesystem/services/store_adapter/protocol/store-filesystem-path.kh"
+
+tp Domain mt (self Store_Filesystem_Path) () (s String) {
+    CharacterRun_From.FromCharacterRun("Filesystem Store")(s, VoidError)
+}
+
+tp Summary mt (self Store_Filesystem_Path) () (s String) {
+    CharacterRun_From.FromCharacterRun("Maps a store address to the node file URI_Path under the memory root")(s, VoidError)
+}
+
+tp Overview mt (self Store_Filesystem_Path) () (s String) {
+    CharacterRun_From.FromCharacterRun("Maps a store address to the node file URI_Path under the memory root.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Store_Filesystem_Path) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Store_Filesystem_Path) () (s String) {
+    CharacterRun_From.FromCharacterRun("RelativePath receives Store_Filesystem_Address_Bytes and an explicit node flag. A node input is exactly the normalized sixteen-byte node identifier; any other node-input length returns Error_Store_Filesystem_BadAddress. A non-node input is the complete raw address-byte sequence; every sequence is encodable, and the empty sequence uses underscore. AddressFromPath returns the exact sequence encoded by the leaf and its node classification; malformed or unsupported paths return Error, specifically Error_Store_Filesystem_BadAddress for invalid address syntax. RelativePath emits one leaf segment, with at most one shard directory before it. For a node identifier, the leaf is exactly ASCII YYYYMMDD-THHMMSS.nnnnnnnnnZ-DDDDDDDDDDDDDDDD. Interpret its sixteen bytes as one unsigned big-endian value: high 64 bits are nanoseconds since the Unix/POSIX epoch and low 64 bits are the full discriminator. Encode UTC as valid Gregorian calendar fields with exactly eight ASCII date digits, uppercase T, six ASCII time digits, dot, nine ASCII nanosecond digits, uppercase Z, hyphen, and sixteen uppercase ASCII hexadecimal discriminator digits. Reject a time outside 00–23 hours, 00–59 minutes, or 00–59 seconds, an invalid date, leap seconds, a noncanonical character, or a timestamp coordinate that cannot be represented in the unsigned 64-bit nanosecond field; never consult local calendar, locale, or time zone. A non-node address is encoded as one leaf containing lowercase ASCII hexadecimal for every byte. The returned URI_Path is a relative string: a flat path is exactly its leaf, and a sharded path is exactly the shard directory, one ASCII slash, then the leaf. It has no leading or trailing slash and no percent-encoding. AddressFromPath accepts only those one- or two-segment forms. It recognizes the exact canonical node leaf and the prior writer’s exact legacy lowercase UUID spelling (8-4-4-4-12 ASCII lowercase hexadecimal digits with ASCII hyphens) as node identifiers; for either it returns the original sixteen bytes and node=true. It recognizes a non-node leaf of lowercase ASCII hexadecimal digits as the exact decoded bytes, or underscore as the empty address; for these it returns node=false. It returns an Error for any other path, malformed spelling, or shard directory that does not match; the error result carries the reason, and value results have no meaning on error. A node path may be flat or have one shard directory: when present, it must be 1–32 lowercase ASCII hexadecimal characters equal to the same-length prefix of the node identifier’s lowercase raw-byte hexadecimal spelling. Non-node paths are always flat. Sharding is enabled only when shardEnabled is true and shardPrefixLength is positive: its directory is the first min(shardPrefixLength, 32) lowercase hexadecimal characters of the raw sixteen identifier bytes, not of the formatted timestamp/discriminator leaf. It is otherwise flat. The domain key remains inside the node file, not in the path.")(s, VoidError)
+}

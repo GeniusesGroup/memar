@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp Storage_Directory in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/directory.kh"
+
+tp Filesystem_Root ab
+// Returns the root Directory resource. A root need not be assigned a URI; its File_Identifier
+// and membership content remain distinct from any optional URI-valued metadata.
+tp RootDirectory mt (self Filesystem_Root) () (root Storage_Directory, err Error)

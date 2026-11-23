@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp URI in "modules-plugable/net/uri/protocol/uri.kh"
+tp Observer_URI in "modules-plugable/net/uri/protocol/uri.observers.kh"
+tp MemoryAddress in "modules/computer/memory/address/protocol/address.kh"
+
+// A File_URI is one Uniform Resource Identifier for a location in a filesystem namespace.
+// It is an identifier in its own right and does not replace File_Identifier or Directory membership.
+// Multiple distinct File_URI values may resolve to the same File_Identifier, including values for
+// different namespace placements. A File may have no File_URI. A Directory's URI_Path arguments
+// remain relative to that Directory and are not complete File_URI values.
+tp File_URI ab {
+    URI
+    Observer_URI
+    MemoryAddress
+}

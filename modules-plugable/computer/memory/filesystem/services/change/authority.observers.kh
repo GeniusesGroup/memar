@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp File_Change_Authority_Identifier in "modules-plugable/computer/memory/filesystem/services/change/authority.kh"
+
+tp Observer_File_Change_Authority ab
+
+tp GetFileChangeAuthority mt (self Observer_File_Change_Authority) () (authority File_Change_Authority_Identifier)

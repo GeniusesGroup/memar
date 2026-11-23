@@ -1,0 +1,23 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
+tp File_Change_Sequence in "modules-plugable/computer/memory/filesystem/services/change/sequence.kh"
+
+// A bounded, authority-ordered page of committed changes for one File. Payloads are omitted:
+// any change invalidates this File's cached snapshot, so consumers refresh or rebuild from source.
+tp File_Change_Batch ab
+
+tp GetNumberOfFileChanges mt (self File_Change_Batch) () (count NumberOfElement)
+// Returns the cursor of one returned change in authority order; index errors return Error.
+tp GetFileChangeAt mt (self File_Change_Batch) (index NumberOfElement) (sequence File_Change_Sequence, err Error)
+// The last cursor included in this page, or the input cursor when the page is empty.
+tp GetFileChangesThrough mt (self File_Change_Batch) () (sequence File_Change_Sequence)
+// False when retained history does not cover every change after the requested cursor; the
+// consumer must discard and rebuild its derived view instead of advancing its watermark.
+tp IsFileChangeRangeComplete mt (self File_Change_Batch) () (complete Boolean)
+// True when more retained changes follow this page and another page can be requested.
+tp HasMoreFileChanges mt (self File_Change_Batch) () (more Boolean)
+// The authority's current cursor captured while this page was assembled.
+tp GetFileChangeBatchCurrentSequence mt (self File_Change_Batch) () (sequence File_Change_Sequence)

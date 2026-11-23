@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp File_Content_Revision in "modules-plugable/computer/memory/filesystem/services/content_revision/revision.kh"
+
+tp Observer_File_Content_Revision ab
+// Equal revisions for the same File_Identifier mean the complete resource data is unchanged.
+// An error means the realization cannot supply a reliable revision; reads remain usable,
+// but a caller must bypass content caching for that resource.
+tp GetFileContentRevision mt (self Observer_File_Content_Revision) () (revision File_Content_Revision, err Error)

@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp File_Exclusive_Lock in "modules-plugable/computer/memory/filesystem/file/protocol/lock.kh"
+
+tp Observer_File_Exclusive_Lock ab
+
+// Returns the lock associated with this file resource; obtaining it does not acquire it.
+tp GetFileExclusiveLock mt (self Observer_File_Exclusive_Lock) () (lock File_Exclusive_Lock, err Error)

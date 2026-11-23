@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp File_Name in "modules-plugable/computer/memory/filesystem/file-formats/directory/membership/name.kh"
+tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/uri.kh"
+
+// The Directory's identity does not determine one parent path. The caller supplies one
+// selected directoryURI; it must resolve to this Directory's File_Identifier. A Directory
+// may have multiple URI contexts or none. The returned URI is a derived locator and does not
+// replace the child File_Identifier or create mandatory URI metadata.
+tp Observer_Directory_Entry_Locations ab
+// Returns the canonical URI for this named membership under directoryURI.
+tp GetEntryURI mt (self Observer_Directory_Entry_Locations) (directoryURI File_URI, name File_Name) (uri File_URI, err Error)

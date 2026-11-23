@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp File_Metadata_Field in "modules-plugable/computer/memory/filesystem/metadata/field/field.kh"
+tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/uri.kh"
+
+tp Observer_File_URI_Field ab
+tp GetMetadataFileURI mt (self Observer_File_URI_Field) () (uri File_URI)
+
+// This optional field selects one URI value as a convenience view. Its Type_Identifier is
+// distinct from the selected File_URI identifier. Selection grants no identity precedence;
+// multiple URI identifiers belong in File_URIs. If both fields are present, the selected
+// value must belong to that collection.
+tp File_URI_Field ab {
+    File_Metadata_Field
+    Observer_File_URI_Field
+}

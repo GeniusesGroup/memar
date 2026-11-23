@@ -1,0 +1,24 @@
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Filesystem_Root in "modules-plugable/computer/memory/filesystem/file-formats/root/protocol/root.kh"
+
+tp Domain mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("Filesystem Root")(s, VoidError)
+}
+
+tp Summary mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("Provides the root Directory resource in a filesystem namespace")(s, VoidError)
+}
+
+tp Overview mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("The root resource is a Directory File. Its File_Identifier and membership content do not require a URI; descendants are reached through membership relationships.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Filesystem_Root) () (s String) {
+    CharacterRun_From.FromCharacterRun("Returns the namespace's root Directory resource without requiring a File_URI; descendants are reached through Directory membership. The returned Directory inherits the complete File abstraction.")(s, VoidError)
+}

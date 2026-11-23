@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
+tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
+
+tp Memory_Parts ab
+
+tp GetCount mt (self Memory_Parts) () (count NumberOfElement)
+
+tp GetKey mt (self Memory_Parts) (index Container_ElementIndex) (key Computer_Buffer, err Error)
+
+tp GetValue mt (self Memory_Parts) (index Container_ElementIndex) (value Computer_Buffer, err Error)
+
+tp Put mt (self Memory_Parts) (key Computer_Buffer, value Computer_Buffer) (err Error)

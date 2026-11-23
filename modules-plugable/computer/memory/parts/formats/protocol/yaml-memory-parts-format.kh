@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memory_Parts_Format in "modules-plugable/computer/memory/parts/formats/protocol/memory-parts-format.kh"
+
+tp YAML_Memory_Parts_Format ab {
+    Memory_Parts_Format
+}

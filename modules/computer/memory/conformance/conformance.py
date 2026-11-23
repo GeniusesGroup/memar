@@ -4,6 +4,7 @@
 from __future__ import annotations
 import hashlib
 import json
+import os
 import random
 import subprocess
 import sys
@@ -520,7 +521,10 @@ def no_compare_refuses_expectation(t: unittest.TestCase, make: Callable[[], Adap
 
 def child(adapter: Adapter, action: str, *arguments: str) -> subprocess.Popen:
     module, function, keywords = adapter.opener()
-    return subprocess.Popen([sys.executable, str(Path(__file__)), 'child', module, function, json.dumps(keywords), action, *arguments], stdout=subprocess.PIPE, text=True)
+    root = str(Path(__file__).resolve().parents[4])
+    search = os.environ.get('PYTHONPATH', '')
+    env = {**os.environ, 'PYTHONPATH': root if not search else root + os.pathsep + search}
+    return subprocess.Popen([sys.executable, str(Path(__file__)), 'child', module, function, json.dumps(keywords), action, *arguments], stdout=subprocess.PIPE, text=True, env=env)
 
 def child_batch(adapter: Adapter, expect: list, write: list) -> subprocess.Popen:
     encode = lambda expectation: None if isinstance(expectation, Absent) else expectation.hex()

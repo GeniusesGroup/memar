@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp File_Data in "modules-plugable/computer/memory/filesystem/file/protocol/data.kh"
+
+tp Mutator_File_Data ab
+
+// Replaces the complete byte content. A successful call is visible as one whole value;
+// a failed call leaves the previous value visible. Readers never observe a partial
+// replacement. A committed byte change advances File_Content_Revision and the resource-wide
+// File_Change_Sequence, but not File_Metadata_Revision. Any content-cache entry for this
+// File_Identifier is invalidated or primed before return.
+tp ReplaceFileData mt (self Mutator_File_Data) (data File_Data) (err Error)

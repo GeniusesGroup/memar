@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp File_Metadata_Field in "modules-plugable/computer/memory/filesystem/metadata/field/field.kh"
+tp File_URIs in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uris/uris.kh"
+
+tp Observer_File_URIs_Field ab
+tp GetMetadataFileURIs mt (self Observer_File_URIs_Field) () (uris File_URIs)
+
+// This optional typed metadata field carries the complete duplicate-free set of current URI
+// identifiers asserted for the File. Absent means no complete set is asserted; present-empty
+// means no URI locator is recorded. A File may carry this together with File_URI_Field; when
+// both occur, the selected scalar URI is one member of the collection. Neither replaces
+// File_Identifier or Directory membership, and the scalar grants no precedence.
+tp File_URIs_Field ab {
+    File_Metadata_Field
+    Observer_File_URIs_Field
+}
