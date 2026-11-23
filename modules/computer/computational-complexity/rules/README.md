@@ -1,4 +1,4 @@
-# Computational Complexity Rules (modules/computer/complexity/rules/)
+# Computational Complexity Rules (modules/computer/computational-complexity/rules/)
 Rules for stating resource-growth claims of computational operations.
 
 | Rule | Subject | Tier | What it is |
