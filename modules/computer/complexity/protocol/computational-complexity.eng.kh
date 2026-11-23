@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Computational_Complexity in "modules/computer/complexity/protocol/computational-complexity.kh"
+
+tp Domain mt (self Computational_Complexity) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Computational_Complexity) () (s String) {
+    CharacterRun_From.FromCharacterRun("The asymptotic resource growth of a computational operation as its input grows.")(s, VoidError)
+}
+
+tp Overview mt (self Computational_Complexity) () (s String) {
+    CharacterRun_From.FromCharacterRun("A complexity claim describes a measured computational resource as a function of explicitly named input-size dimensions under a stated analysis model. Time complexity conventionally bounds elementary operation count under a cost model; it does not by itself promise elapsed wall-clock time. Space and other resource bounds are separate measurements of the same kind of growth claim. A complexity claim must identify its operation, size variables, resource, case, bound, assumptions, and whether it constrains every conforming realization or describes one realization.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Computational_Complexity) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Computational_Complexity) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

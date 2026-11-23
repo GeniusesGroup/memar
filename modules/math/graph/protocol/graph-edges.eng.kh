@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Graph_Edges in "modules/math/graph/protocol/graph-edges.kh"
+
+tp Domain mt (self Graph_Edges) () (s String) {
+    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+}
+
+tp Summary mt (self Graph_Edges) () (s String) {
+    CharacterRun_From.FromCharacterRun("The finite set of Edges belonging to a Graph.")(s, VoidError)
+}
+
+tp Overview mt (self Graph_Edges) () (s String) {
+    CharacterRun_From.FromCharacterRun("Graph_Edges is the finite unordered mathematical set of Graph_Edge values, keyed by each edge's Graph_Edge_Identifier. ContainsEdge and GetEdge define membership and lookup by that value identifier; distinct identifiers permit parallel edges. Graph_Edges does not prescribe a materialized collection, persistent list, traversal procedure, or storage layout. A Graph service may answer membership and traversal through its selected realization, which may query or index stored edges. The current Graph-over-Store layouts belong to that adapter and do not define this set. This abstraction states no complexity bound for ContainsEdge: unordered membership and identifier keys do not prescribe a search algorithm. A realization that linearly checks n edges has O(n) worst-case operation count under constant-cost identifier comparison; an indexed realization may differ.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Graph_Edges) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Graph_Edges) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

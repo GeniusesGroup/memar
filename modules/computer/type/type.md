@@ -259,6 +259,9 @@ A real cost is accepted knowingly: tight coupling means even a wording change by
 
 The pattern across the recorded families is deliberate and generalizes: metadata requirements are circumstance-dependent, open-ended, and specific to each family, while the vocabulary every definition is written in is closed and shared by everyone. When a family not covered here appears, the question is never "what new declaration form should express this?" but "which explicit carrier fits it — a first-class construct or a companion artifact?". Metadata is content; the declaring vocabulary stays minimal.
 
+#### Complexity claims
+Resource-growth claims are human-facing contract information carried with the Type's existing language companion, not a new filename or declaration form. Their required scope, assumptions, and distinction between a protocol guarantee and a realization's analysis belong to [Computational Complexity → Complexity Claims](../complexity/rules/complexity-claims/complexity-claims.md).
+
 ### Type and Modeling
 Because Types represent semantic entities, defining a Type is a modeling decision rather than merely a programming decision.
 
