@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Domain Capsule Naming"
+Title: "Domain Capsule Naming"
 Labels: Draft
 Start Date: 2026-09-29
 ID: "497405"
 ---
-# Khayyam Rule — Domain Capsule Naming
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for capsule names that organize behavior by domain rather than by utility category. It is a governance rule of this repository.
+# Domain Capsule Naming
+This is the rule for capsule names that organize behavior by domain rather than by utility category. It is a governance rule of this repository.
 
 ## The rule
 Responsibilities belong in domain-meaningful capsules (`UserRegistry`, `ConnectionIndex`, `ServiceCatalog`), not in utility dumping-ground capsules. This repository discourages capsule names and module groupings whose primary label is a utility category: `Helpers`, `Utils`, `Common`, `Shared`, `Base`, and similar generic containers.

@@ -1,11 +1,11 @@
 ---
-Title: "Go Port Rule — Go Clue Residue"
+Title: "Go Clue Residue"
 Labels: Draft
 Start Date: 2026-09-28
 ID: "497377"
 ---
-# Go Port Rule — Go Clue Residue
-The Go port's rules live one rule per folder under [`targets/go/rules/`](../README.md), and this is the rule for the Go text the port leaves at the end of a Khayyam file. It rewrites source; it is applied by `abstraction_bridge.py tidy --rule go-clue-residue` in [`targets/go/`](../../abstraction_bridge.py).
+# Go Clue Residue
+This is the rule for the Go text the port leaves at the end of a Khayyam file. It rewrites source; it is applied by `abstraction_bridge.py tidy --rule go-clue-residue` in [`targets/go/`](../../abstraction_bridge.py).
 
 ## The rule
 A ported file may end with a Go clue block: a `// TODO(go-migrate):` marker line, then a `/* … */` comment holding the reference's Go text, with every `*/` inside it written `* /`. The block holds what the Khayyam declarations above it have not yet carried. What the Khayyam file already carries leaves the block:

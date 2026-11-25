@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Receiver Parameter Naming"
+Title: "Receiver Parameter Naming"
 Labels: Draft
 Start Date: 2026-09-29
 ID: "497403"
 ---
-# Khayyam Rule — Receiver Parameter Naming
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for the name of the owner parameter in a method signature. It is a governance rule of this repository: [Khayyam → Type → Method](../../../../modules/computer/khayyam/khayyam.md#method) and [Method in Khayyam → Method Structure](../../../../modules/computer/khayyam/method/method.md#method-structure) state that any name is allowed in the owner group; this rule states what this repository suggests.
+# Receiver Parameter Naming
+This is the rule for the name of the owner parameter in a method signature. It is a governance rule of this repository: [Khayyam → Type → Method](../../../../modules/computer/khayyam/khayyam.md#method) and [Method in Khayyam → Method Structure](../../../../modules/computer/khayyam/method/method.md#method-structure) state that any name is allowed in the owner group; this rule states what this repository suggests.
 
 ## The rule
 The owner parameter in `(self {owner})` may use any identifier the grammar accepts. This repository suggests `self` as the name, so method bodies reference the receiver consistently and readers recognize the owner parameter at a glance.

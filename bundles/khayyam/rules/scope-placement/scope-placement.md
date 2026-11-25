@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Code Scope Placement"
+Title: "Code Scope Placement"
 Labels: Draft
 Start Date: 2026-09-26
 ID: "497330"
 ---
-# Khayyam Rule — Code Scope Placement
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for where a code scope may be declared in the sources this repository's toolchain accepts. It is a compiler-gate rule of this toolchain, not a statement of the language and not a claim about what a Scope is: [Type → Scope — Type as Semantic Boundary](../../../../modules/computer/type/type.md#scope--type-as-semantic-boundary) owns the category, and it states that the realizations sit at different levels.
+# Code Scope Placement
+This is the rule for where a code scope may be declared in the sources this repository's toolchain accepts. It is a compiler-gate rule of this toolchain, not a statement of the language and not a claim about what a Scope is: [Type → Scope — Type as Semantic Boundary](../../../../modules/computer/type/type.md#scope--type-as-semantic-boundary) owns the category, and it states that the realizations sit at different levels.
 
 ## The rule
 A `sc` declaration appears only inside a method body. A top-level `tp {name} sc { }` is refused by this toolchain with the implementation label `scope-placement`.

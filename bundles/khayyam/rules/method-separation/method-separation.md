@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Method Separation"
+Title: "Method Separation"
 Labels: Draft
 Start Date: 2026-09-28
 ID: "497376"
 ---
-# Khayyam Rule — Method Separation
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for the vertical space between two method declarations in a file that carries prose. It rewrites source; it is applied by `abstraction_bridge.py tidy --rule method-separation` in [`targets/go/`](../../targets/go/abstraction_bridge.py).
+# Method Separation
+This is the rule for the vertical space between two method declarations in a file that carries prose. It rewrites source; it is applied by `abstraction_bridge.py tidy --rule method-separation` in [`targets/go/`](../../targets/go/abstraction_bridge.py).
 
 ## The rule
 In a file that carries textual comments, two method declarations that follow each other are separated by exactly one blank line. Each declaration is taken together with the comment lines directly above it, so the blank line goes above a method's comment, never between the comment and the method.

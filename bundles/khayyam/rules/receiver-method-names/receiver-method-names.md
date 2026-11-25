@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Receiver Method Names"
+Title: "Receiver Method Names"
 Labels: Draft
 Start Date: 2026-09-26
 ID: "497338"
 ---
-# Khayyam Rule — Receiver Method Names
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for the name a method carries when the method is reached only through the receiver it is attached to. It is a companion to the [qualified names rule](../qualified-names/qualified-names.md), which governs the names of *declarations* that another file may meet; the two answer different questions, and a repository may keep either without the other.
+# Receiver Method Names
+This is the rule for the name a method carries when the method is reached only through the receiver it is attached to. It is a companion to the [qualified names rule](../qualified-names/qualified-names.md), which governs the names of *declarations* that another file may meet; the two answer different questions, and a repository may keep either without the other.
 
 ## The rule
 A method that no other file brings in by name keeps the bare name. The receiver supplies the context the name would otherwise have to carry, so `Timer.Start` — the declaration `tp Start mt (self Timer) (d Duration) (err Error)` — is written `Start`, not `Timer_Start`. Where a timer arrives inside another capsule, it is called through that receiver, and the call names the method alone.

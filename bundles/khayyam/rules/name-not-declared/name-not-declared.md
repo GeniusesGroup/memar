@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Name Not Declared"
+Title: "Name Not Declared"
 Labels: Draft
 Start Date: 2026-09-26
 ID: "497333"
 ---
-# Khayyam Rule — Name Not Declared
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the second of the four import-resolution rules. It is a compiler-gate rule of this toolchain, not a statement of the language: [Khayyam → Import Mechanism (`in`)](../../../../modules/computer/khayyam/khayyam.md#import-mechanism-in) gives the `in` declaration a name and a path, and what a tool does when the named file does not declare that name is the tool's own condition.
+# Name Not Declared
+This is the second of the four import-resolution rules. It is a compiler-gate rule of this toolchain, not a statement of the language: [Khayyam → Import Mechanism (`in`)](../../../../modules/computer/khayyam/khayyam.md#import-mechanism-in) gives the `in` declaration a name and a path, and what a tool does when the named file does not declare that name is the tool's own condition.
 
 ## The rule
 An `in` declaration naming an entity the target file does not declare refuses the unit, with the implementation label `name-not-declared`. [core/src/frontend.ts](../../core/src/frontend.ts) looks the name up among the target's own declarations — a file includes by name, and what it does not declare it does not have.

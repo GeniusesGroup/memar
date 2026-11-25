@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Qualified Names"
+Title: "Qualified Names"
 Labels: Draft
 Start Date: 2026-09-26
 ID: "497337"
 ---
-# Khayyam Rule — Qualified Names
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for declarations whose names would collide with another module's. It is a governance rule of this repository, and it is the mechanical half of a claim the language makes: [Khayyam → Import Mechanism (`in`)](../../../../modules/computer/khayyam/khayyam.md#import-mechanism-in) holds that a name collision is an architecture error rather than a disambiguation problem, that the correct fix is one abstraction being the single owner of one concept, and that the language supplies no `as` alias to defer the question.
+# Qualified Names
+This is the rule for declarations whose names would collide with another module's. It is a governance rule of this repository, and it is the mechanical half of a claim the language makes: [Khayyam → Import Mechanism (`in`)](../../../../modules/computer/khayyam/khayyam.md#import-mechanism-in) holds that a name collision is an architecture error rather than a disambiguation problem, that the correct fix is one abstraction being the single owner of one concept, and that the language supplies no `as` alias to defer the question.
 
 ## The rule
 A declaration carries its module's path at its definition site when its plain name would collide with another module's. `Stringer` in `codec/string/utf8` is declared `UTF8_Stringer`; `Duration` in `time/duration`, which already carries its module, is declared `Time_Duration` instead of being shortened. A collision found anywhere in a module is reported, not silently renamed at the import site.

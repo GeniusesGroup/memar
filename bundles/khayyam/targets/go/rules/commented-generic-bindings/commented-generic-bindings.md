@@ -1,11 +1,11 @@
 ---
-Title: "Go Port Rule — Commented Generic Bindings"
+Title: "Commented Generic Bindings"
 Labels: Draft
 Start Date: 2026-09-28
 ID: "497378"
 ---
-# Go Port Rule — Commented Generic Bindings
-The Go port's rules live one rule per folder under [`targets/go/rules/`](../README.md), and this is the rule for a generic Go interface whose methods the port left in the clue block because their types were type parameters. It rewrites source; it is applied by `abstraction_bridge.py tidy --rule commented-generic-bindings` in [`targets/go/`](../../abstraction_bridge.py).
+# Commented Generic Bindings
+This is the rule for a generic Go interface whose methods the port left in the clue block because their types were type parameters. It rewrites source; it is applied by `abstraction_bridge.py tidy --rule commented-generic-bindings` in [`targets/go/`](../../abstraction_bridge.py).
 
 ## The rule
 A Go interface in a clue block may declare type parameters, each a binding `NAME Constraint`, and methods that use `NAME` as a parameter or result type. When the constraint names one type, the binding fixes it: each such method becomes a Khayyam method on the abstraction that stands for the interface, with `NAME` replaced by the Khayyam name of that type.

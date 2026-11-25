@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Abstraction Scaffolding"
+Title: "Abstraction Scaffolding"
 Labels: Draft
 Start Date: 2026-09-29
 ID: "497409"
 ---
-# Khayyam Rule — Abstraction Scaffolding
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for linter and IDE assistance that reduces explicit-delegation boilerplate without adding grammar. It is a governance rule of this repository: [Abstraction in Khayyam](../../../../modules/computer/khayyam/abstraction/abstraction.md) states that satisfaction is implicit and delegation must stay explicit in source; this rule states what organizational tooling may generate or verify.
+# Abstraction Scaffolding
+This is the rule for linter and IDE assistance that reduces explicit-delegation boilerplate without adding grammar. It is a governance rule of this repository: [Abstraction in Khayyam](../../../../modules/computer/khayyam/abstraction/abstraction.md) states that satisfaction is implicit and delegation must stay explicit in source; this rule states what organizational tooling may generate or verify.
 
 ## The rule
 The elimination of repetitive delegation boilerplate is offloaded to organizational linter and scaffolding tooling. A linter rule in this repository may:

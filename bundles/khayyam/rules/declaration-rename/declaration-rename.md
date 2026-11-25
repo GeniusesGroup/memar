@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Declaration Rename"
+Title: "Declaration Rename"
 Labels: Draft
 Start Date: "2026-10-03"
 ID: "497508"
 ---
-# Khayyam Rule — Declaration Rename
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for renaming one declared type everywhere the language binds its name. It rewrites source; it is applied by `node services/rename/rename.ts --name OLD --to NEW [--write]`, which is [`bundles/khayyam/services/rename/rename.ts`](../../services/rename/rename.ts) — this rule's own invocation, in this module. The mechanism that invocation reaches is [`declaration-rename.ts`](../../services/rename/declaration-rename.ts) beside it, and the binding that answers for Khayyam is ([How the run decides that an occurrence names *this* declaration](#how-the-run-decides-that-an-occurrence-names-this-declaration)).
+# Declaration Rename
+This is the rule for renaming one declared type everywhere the language binds its name. It rewrites source; it is applied by `node services/rename/rename.ts --name OLD --to NEW [--write]`, which is [`bundles/khayyam/services/rename/rename.ts`](../../services/rename/rename.ts) — this rule's own invocation, in this module. The mechanism that invocation reaches is [`declaration-rename.ts`](../../services/rename/declaration-rename.ts) beside it, and the binding that answers for Khayyam is ([How the run decides that an occurrence names *this* declaration](#how-the-run-decides-that-an-occurrence-names-this-declaration)).
 
 ## The rule
 The rule is one run about one declaration. Given the name of a declared type, it writes the new name at every place in the repository where the language binds *that* name to *that* declaration, and at no other place.

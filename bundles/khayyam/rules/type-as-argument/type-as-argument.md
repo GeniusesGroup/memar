@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Type as Argument"
+Title: "Type as Argument"
 Labels: Draft
 Start Date: 2026-09-29
 ID: "497406"
 ---
-# Khayyam Rule — Type as Argument
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for passing a bare type or a method value where a capsule or abstraction instance is expected. It is a governance rule of this repository: [Method in Khayyam → Type-level arguments for `sc` and `mt`](../../../../modules/computer/khayyam/method/method.md#type-level-arguments-for-sc-and-mt) states what the compiler accepts; this rule states what this repository discourages.
+# Type as Argument
+This is the rule for passing a bare type or a method value where a capsule or abstraction instance is expected. It is a governance rule of this repository: [Method in Khayyam → Type-level arguments for `sc` and `mt`](../../../../modules/computer/khayyam/method/method.md#type-level-arguments-for-sc-and-mt) states what the compiler accepts; this rule states what this repository discourages.
 
 ## The rule
 - **Bare type where a value is expected**: passing a bare type name where the signature expects a capsule or abstraction instance is a governance smell; the [Linter](../../../../modules/computer/linter/linter.md) may flag it.

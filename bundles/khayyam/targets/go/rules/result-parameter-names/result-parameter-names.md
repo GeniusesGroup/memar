@@ -1,11 +1,11 @@
 ---
-Title: "Go Port Rule — Result Parameter Names"
+Title: "Result Parameter Names"
 Labels: Draft
 Start Date: 2026-09-28
 ID: "497379"
 ---
-# Go Port Rule — Result Parameter Names
-The Go port's rules live one rule per folder under [`targets/go/rules/`](../README.md), and this is the rule for a parameter name that no author chose. It rewrites source; it is applied by `abstraction_bridge.py tidy --rule result-parameter-names` in [`targets/go/`](../../abstraction_bridge.py).
+# Result Parameter Names
+This is the rule for a parameter name that no author chose. It rewrites source; it is applied by `abstraction_bridge.py tidy --rule result-parameter-names` in [`targets/go/`](../../abstraction_bridge.py).
 
 ## The rule
 A parameter of a method signature named `resultN` or `argN` — the names the port wrote where the Go signature left a parameter unnamed — is renamed after its type:

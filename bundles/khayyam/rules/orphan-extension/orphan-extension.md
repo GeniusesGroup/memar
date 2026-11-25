@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Orphan Extension"
+Title: "Orphan Extension"
 Labels: Draft
 Start Date: 2026-09-29
 ID: "497408"
 ---
-# Khayyam Rule — Orphan Extension
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md). This is the repository's governance for **who may attach methods to a type**. Syntax allows attachment wherever a unit includes the type ([Modularity in Khayyam → Inclusion Is Not Module Definition](../../../../modules/computer/khayyam/modularity/modularity.md#inclusion-is-not-module-definition)); [Khayyam → Separation of Syntax and Governance](../../../../modules/computer/khayyam/khayyam.md#separation-of-syntax-and-governance-a-principle) keeps that grammar open. This rule states Memar's ownership test. It does **not** define Module by storage layout: Module is [Modularity](../../../../modules/knowledge/modularity/modularity.md)'s; `in` names a URI ([Import Mechanism](../../../../modules/computer/khayyam/khayyam.md#import-mechanism-in)); filesystem words are not part of this rule's meaning ([no-file-concept](../../../../modules-plugable/computer/memory/filesystem/rules/no-file-concept/no-file-concept.md#the-rule)).
+# Orphan Extension
+This is the repository's governance for **who may attach methods to a type**. Syntax allows attachment wherever a unit includes the type ([Modularity in Khayyam → Inclusion Is Not Module Definition](../../../../modules/computer/khayyam/modularity/modularity.md#inclusion-is-not-module-definition)); [Khayyam → Separation of Syntax and Governance](../../../../modules/computer/khayyam/khayyam.md#separation-of-syntax-and-governance-a-principle) keeps that grammar open. This rule states Memar's ownership test. It does **not** define Module by storage layout: Module is [Modularity](../../../../modules/knowledge/modularity/modularity.md)'s; `in` names a URI ([Import Mechanism](../../../../modules/computer/khayyam/khayyam.md#import-mechanism-in)); filesystem words are not part of this rule's meaning ([no-file-concept](../../../../modules-plugable/computer/memory/filesystem/rules/no-file-concept/no-file-concept.md#the-rule)).
 
 ## The rule
 A method may attach to a type **T** only when its declaring **content unit** **U** satisfies all of:

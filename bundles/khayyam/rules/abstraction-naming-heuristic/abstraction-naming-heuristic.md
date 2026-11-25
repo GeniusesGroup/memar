@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Abstraction Naming Heuristic"
+Title: "Abstraction Naming Heuristic"
 Labels: Draft
 Start Date: 2026-09-29
 ID: "497401"
 ---
-# Khayyam Rule — Abstraction Naming Heuristic
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for how an abstraction name should frame a domain concept rather than a technical capability. It is a governance rule of this repository, companion to the [identifier naming rule](../identifier-naming/identifier-naming.md).
+# Abstraction Naming Heuristic
+This is the rule for how an abstraction name should frame a domain concept rather than a technical capability. It is a governance rule of this repository, companion to the [identifier naming rule](../identifier-naming/identifier-naming.md).
 
 ## The rule
 An abstraction name uses PascalCase and domain-concept framing — what the abstraction *is* in the domain (`Reader`, `Writer`, `Repository`). Names that frame a technical capability or adjective (`Readable`, `Writable`, `Filterable`) are discouraged in this repository: they often signal over-abstraction risk and obscure which domain concept owns the behavior.

@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Binding Declarations Live in a Side File"
+Title: "Binding Declarations Live in a Side File"
 Labels: Draft
 Start Date: 2026-10-03
 ID: 497512
 ---
-# Khayyam Rule — Binding Declarations Live in a Side File
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for where a binding's declarations are written and what such a file may hold. It is a governance rule of this repository, not a grammar requirement: [Khayyam → Minimal Legislation](../../../../modules/computer/khayyam/khayyam.md#minimal-legislation-a-principle) at `:177` puts "which prose a file carries" and "where a declaration may be written" in the tool's own rules, on the ground that one realization may treat them differently from the next.
+# Binding Declarations Live in a Side File
+This is the rule for where a binding's declarations are written and what such a file may hold. It is a governance rule of this repository, not a grammar requirement: [Khayyam → Minimal Legislation](../../../../modules/computer/khayyam/khayyam.md#minimal-legislation-a-principle) at `:177` puts "which prose a file carries" and "where a declaration may be written" in the tool's own rules, on the ground that one realization may treat them differently from the next.
 
 ## The rule
 A **binding** is an agreement two parties hold about something, with no third party introducing it. What crosses the agreement may be a route to a capability in another language, a shape of data and behaviour reached over a network, or a place in memory that one party writes and another reads. The concept and its three crossings are modelled at [`modules/computer/binding/binding.md`](../../../../modules/computer/binding/binding.md); this rule states only where such declarations are written and what else may be beside them.

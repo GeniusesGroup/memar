@@ -1,11 +1,11 @@
 ---
-Title: "Khayyam Rule — Identifier Naming"
+Title: "Identifier Naming"
 Labels: Draft
 Start Date: 2026-09-26
 ID: "497336"
 ---
-# Khayyam Rule — Identifier Naming
-Khayyam's rules live one rule per folder under [`bundles/khayyam/rules/`](../README.md), and this is the rule for the convention an organization holds its identifiers to — which script, which transliteration, which casing, and how names carry domain meaning. It is a rule of an organization, stated here because the grammar leaves the choice open: [Khayyam → Language Keyword in a Glance](../../../../modules/computer/khayyam/khayyam.md#language-keyword-in-a-glance) states what an identifier is and stops there.
+# Identifier Naming
+This is the rule for the convention an organization holds its identifiers to — which script, which transliteration, which casing, and how names carry domain meaning. It is a rule of an organization, stated here because the grammar leaves the choice open: [Khayyam → Language Keyword in a Glance](../../../../modules/computer/khayyam/khayyam.md#language-keyword-in-a-glance) states what an identifier is and stops there.
 
 ## The rule
 The grammar's identifier admits any script; this repository holds itself to the conventions below. An organization may state different conventions, or none.
