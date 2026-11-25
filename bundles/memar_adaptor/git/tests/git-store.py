@@ -184,6 +184,44 @@ class Medium(unittest.TestCase):
         self.assertFalse(any(Path(adapter.data_area).iterdir()))
         self.assertEqual(len(store.list()), 300)
 
+    def test_local_batches_fold_into_one_commit_with_a_readable_subject(self) -> None:
+        adapter = make_local()
+        project = Path(adapter.repository)
+        store = adapter.open()
+        for i in range(8):
+            self.assertEqual(store.batch([], [(address(store, i), value(store, i))]), Committed())
+        listed = subprocess.run(['git', '-C', str(project), 'rev-list', '--count', 'refs/memar/work-records'], capture_output=True, text=True, check=True)
+        self.assertEqual(listed.stdout.strip(), '1')
+        subject = subprocess.run(['git', '-C', str(project), 'log', '-1', '--format=%s', 'refs/memar/work-records'], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertNotEqual(subject, 'batch')
+        self.assertRegex(subject, r'^8 writes ')
+
+    def test_a_rewrite_of_the_same_bytes_makes_no_commit(self) -> None:
+        adapter = make_local()
+        project = Path(adapter.repository)
+        store = adapter.open()
+        at, data = (address(store, 1), value(store, 1))
+        self.assertEqual(store.batch([], [(at, data)]), Committed())
+        tip = subprocess.run(['git', '-C', str(project), 'rev-parse', 'refs/memar/work-records'], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual(store.batch([], [(at, data)]), Committed())
+        again = subprocess.run(['git', '-C', str(project), 'rev-parse', 'refs/memar/work-records'], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual(tip, again)
+
+    def test_a_replicated_store_adds_a_commit_only_after_the_tip_is_published(self) -> None:
+        adapter = make_replicated()
+        project = Path(adapter.repository)
+        store = adapter.open()
+        adapter.shared_reachable(False)
+        self.assertEqual(store.batch([], [(address(store, 1), value(store, 1))]), Committed())
+        self.assertEqual(store.batch([], [(address(store, 2), value(store, 2))]), Committed())
+        before = subprocess.run(['git', '-C', str(project), 'rev-list', '--count', 'refs/memar/work-records'], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual(before, '1')
+        adapter.shared_reachable(True)
+        self.assertTrue(_m_cases._settles(store, adapter), store.lag())
+        self.assertEqual(store.batch([], [(address(store, 3), value(store, 3))]), Committed())
+        after = subprocess.run(['git', '-C', str(project), 'rev-list', '--count', 'refs/memar/work-records'], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual(after, '2')
+
 class Binding(unittest.TestCase):
 
     def setUp(self) -> None:

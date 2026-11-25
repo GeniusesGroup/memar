@@ -181,7 +181,7 @@ def lag_survives_a_restart(t: unittest.TestCase, make: Callable[[], Any]) -> Non
         again.shared_reachable(False)
         reopened = again.open()
         lag = reopened.lag()
-        t.assertEqual(lag.batches, 2)
+        t.assertEqual(lag.batches, 1)
         t.assertGreaterEqual(lag.oldest_age, 1.0)
         again.shared_reachable(True)
         t.assertTrue(_settles(reopened, again), reopened.lag())

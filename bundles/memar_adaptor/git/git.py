@@ -63,8 +63,23 @@ RETRY_FIRST_SECONDS = 0.5
 RETRY_MOST_SECONDS = 15.0
 COMMAND_BYTES = 3500
 COMMITTER = b'git-store <git-store@memar.invalid>'
+COMMITTER_MAIL = b'git-store@memar.invalid'
 EMPTY_TREE = {'sha1': '4b825dc642cb6eb9a060e54bf8d69288fbee4904', 'sha256': '6ef19b41225c5369f1c104d45d8d85efa9b057b53b14b4b9b939dd74decc5321'}
 EVERY_ADDRESS: tuple[tuple[bytes, bytes | None], ...] = ((b'', None),)
+MESSAGE_MOST = 70
+
+def _batch_message(write: Sequence[tuple[bytes, bytes]], prior: int=0) -> bytes:
+    total = prior + len(write)
+    parts = [f'{total} write' + ('' if total == 1 else 's')]
+    shown = [at.hex()[:12] for at, _ in write[:2]]
+    if shown:
+        parts.append(' '.join(shown))
+    if len(write) > 2:
+        parts.append(f'+{len(write) - 2}')
+    text = ' '.join(parts)
+    if len(text) > MESSAGE_MOST:
+        text = text[:MESSAGE_MOST]
+    return text.encode('ascii') + b'\n'
 
 class Publish(enum.Enum):
     NOW = 'now'
@@ -117,10 +132,8 @@ def path_address(path: bytes) -> bytes | None:
         return None
 
 def data_area() -> Path:
-    if os.name == 'nt' and os.environ.get('LOCALAPPDATA'):
-        return Path(os.environ['LOCALAPPDATA']) / 'Memar' / 'git-store'
-    base = os.environ.get('XDG_DATA_HOME') or str(Path.home() / '.local' / 'share')
-    return Path(base) / 'memar' / 'git-store'
+    location = import_module('bundles.memar.services.location.memar_location')
+    return location.memar_root() / 'temp' / 'git-store'
 
 @dataclass(frozen=True)
 class Reference:
@@ -299,6 +312,7 @@ class _Medium:
         self.tokens: dict[str, bytes] = {}
         self.unsaved = 0
         self.batches_since_count = 0
+        self.tip_writes = 0
         self.publisher: _Publisher | None = None
         self._finalize = weakref.finalize(self, _end, self.processes)
         self._load_index()
@@ -366,6 +380,17 @@ class _Medium:
 
     def tip(self) -> str | None:
         return self.object_id(self.reference)
+
+    def _commit_fields(self, commit: str) -> tuple[str | None, int | None, bool]:
+        body = self.contents([commit])[0] or b''
+        parent, when, ours = (None, None, False)
+        for line in body.split(b'\n\n', 1)[0].split(b'\n'):
+            if line.startswith(b'parent ') and parent is None:
+                parent = line.split()[1].decode('ascii')
+            elif line.startswith(b'committer '):
+                when = int(line.split()[-2])
+                ours = COMMITTER_MAIL in line
+        return (parent, when, ours)
 
     def _load_index(self) -> None:
         try:
@@ -475,8 +500,9 @@ class _Medium:
     def blob_id(self, data: bytes) -> str:
         return hashlib.new(self.object_format, b'blob %d\x00' % len(data) + data).hexdigest()
 
-    def write_objects(self, tip: str | None, write: Sequence[tuple[bytes, bytes]]) -> str:
-        stream = [b'commit %s\nmark :1\ncommitter %s %d +0000\ndata 6\nbatch\n' % (PENDING_BRANCH.encode('ascii'), COMMITTER, int(time.time()))]
+    def write_objects(self, tip: str | None, write: Sequence[tuple[bytes, bytes]], message: bytes, when: int | None=None, *, amend_parent: str | None | object=...) -> str:
+        stamped = int(time.time()) if when is None else when
+        stream = [b'commit %s\nmark :1\ncommitter %s %d +0000\ndata %d\n' % (PENDING_BRANCH.encode('ascii'), COMMITTER, stamped, len(message)), message]
         if tip:
             stream.append(b'from %s\n' % tip.encode('ascii'))
         for at, data in write:
@@ -497,6 +523,23 @@ class _Medium:
         if len(commit) != 2 * self.oid_length or done != b'progress ' + mark:
             self.end('fast-import')
             raise Lost('fast-import')
+        if amend_parent is ...:
+            return commit
+        peeled = self.run(['rev-parse', f'{commit}^{{tree}}'])
+        if peeled.returncode != 0:
+            raise Lost('rev-parse')
+        tree = peeled.stdout.strip().decode('ascii')
+        return self._commit_tree(tree, amend_parent if isinstance(amend_parent, str) else None, message, stamped)
+
+    def _commit_tree(self, tree: str, parent: str | None, message: bytes, when: int) -> str:
+        environment = {**os.environ, 'GIT_AUTHOR_NAME': 'git-store', 'GIT_AUTHOR_EMAIL': 'git-store@memar.invalid', 'GIT_AUTHOR_DATE': f'{when} +0000', 'GIT_COMMITTER_NAME': 'git-store', 'GIT_COMMITTER_EMAIL': 'git-store@memar.invalid', 'GIT_COMMITTER_DATE': f'{when} +0000'}
+        args = ['commit-tree', tree, '-p', parent, '-m', message.decode('ascii')] if parent else ['commit-tree', tree, '-m', message.decode('ascii')]
+        done = self.run(args, env=environment)
+        if done.returncode != 0:
+            raise Lost('commit-tree')
+        commit = done.stdout.strip().decode('ascii')
+        if len(commit) != 2 * self.oid_length:
+            raise Lost('commit-tree')
         return commit
 
     def swap(self, new: str, old: str | None) -> str | None:
@@ -551,13 +594,7 @@ class _Medium:
             tip, acknowledged = (self.tip(), self.object_id(self.published))
             batches, oldest, at = (0, None, tip)
             while at is not None and at != acknowledged:
-                body = self.contents([at])[0] or b''
-                parent, when = (None, None)
-                for line in body.split(b'\n\n', 1)[0].split(b'\n'):
-                    if line.startswith(b'parent ') and parent is None:
-                        parent = line.split()[1].decode('ascii')
-                    elif line.startswith(b'committer '):
-                        when = int(line.split()[-2])
+                parent, when, _ = self._commit_fields(at)
                 batches, oldest, at = (batches + 1, when, parent)
         age = time.time() - oldest if oldest is not None else None
         return Lag(batches, age, self.publisher.refused if self.publisher else '')
@@ -718,26 +755,48 @@ class GitStore:
         medium = self._medium
         with medium.writer:
             while True:
+                push = medium.publisher.pushing if medium.publisher is not None else None
+                if push is not None:
+                    push.acquire()
                 try:
-                    with medium.reading:
-                        tip = medium.tip()
-                        medium.bring_up_to_date(tip)
-                        answer = self._decide(expect, write)
-                except Lost:
-                    return Unavailable(Unavailability.FAILED)
-                if answer is not None:
-                    return answer
-                if self._hook is not None:
                     try:
-                        self._hook()
-                    except Exception:
+                        with medium.reading:
+                            tip = medium.tip()
+                            medium.bring_up_to_date(tip)
+                            answer = self._decide(expect, write)
+                            if answer is None and all((medium.blobs.get(at) == medium.blob_id(data) for at, data in write)):
+                                return Committed()
+                    except Lost:
                         return Unavailable(Unavailability.FAILED)
-                try:
-                    commit = medium.write_objects(tip, write)
-                except Lost:
-                    return Unavailable(Unavailability.FAILED)
-                swapped = medium.swap(commit, tip)
+                    if answer is not None:
+                        return answer
+                    if self._hook is not None:
+                        try:
+                            self._hook()
+                        except Exception:
+                            return Unavailable(Unavailability.FAILED)
+                    when, prior, amend_parent = (None, 0, ...)
+                    if tip is not None:
+                        try:
+                            with medium.reading:
+                                parent, when, ours = medium._commit_fields(tip)
+                                acknowledged = medium.object_id(medium.published) if medium.publisher is not None else None
+                        except Lost:
+                            return Unavailable(Unavailability.FAILED)
+                        if ours and (medium.publisher is None or tip != acknowledged):
+                            prior, amend_parent = (medium.tip_writes, parent)
+                        else:
+                            when = None
+                    try:
+                        commit = medium.write_objects(tip, write, _batch_message(write, prior), when, amend_parent=amend_parent)
+                    except Lost:
+                        return Unavailable(Unavailability.FAILED)
+                    swapped = medium.swap(commit, tip)
+                finally:
+                    if push is not None:
+                        push.release()
                 if swapped == 'ok':
+                    medium.tip_writes = prior + len(write)
                     break
                 if swapped is None:
                     return Unavailable(Unavailability.FAILED)
