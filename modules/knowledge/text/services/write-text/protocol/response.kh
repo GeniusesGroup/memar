@@ -3,9 +3,11 @@
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp Observer_Written_Size in "modules/knowledge/text/services/edit-text/protocol/written-size.observers.kh"
 tp Observer_Had_Mark in "modules/knowledge/text/services/edit-text/protocol/had-mark.observers.kh"
+tp Observer_Text_Identifier in "modules/knowledge/text/protocol/identifier.observers.kh"
 
 tp Write_Text_Response ab {
 	Process_Response
 	Observer_Written_Size
 	Observer_Had_Mark
+	Observer_Text_Identifier
 }

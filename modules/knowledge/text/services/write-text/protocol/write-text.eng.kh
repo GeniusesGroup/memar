@@ -14,7 +14,7 @@ tp Summary mt (self Write_Text) () (s String) {
 }
 
 tp Overview mt (self Write_Text) () (s String) {
-    CharacterRun_From.FromCharacterRun("Writes the named text under the lock of the held text. Refuses with Text_Error_Edit_CreateNotAsked when the held text is absent and create was not asked, Text_Error_Edit_EmptyText, or Text_Error_Edit_NotUtf8. The answer is the size written. Nothing is written on a refusal.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Writes the named text under the lock of the held text. Refuses with Text_Error_Edit_CreateNotAsked when the held text is absent and create was not asked, Text_Error_Edit_EmptyText, or Text_Error_Edit_NotUtf8. The answer is the size written and the identifier of the text written. Nothing is written on a refusal.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Write_Text) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Write_Text) () (s String) {
 }
 
 tp DevActionNote mt (self Write_Text) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Task 20261122-T164311Z-15448. The response carries Text_Identifier, the same observer Add_Has_Text takes.")(s, VoidError)
 }

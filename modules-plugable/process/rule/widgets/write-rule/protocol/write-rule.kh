@@ -1,0 +1,23 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp Rule_Identifier in "modules/process/rule/protocol/identifier.kh"
+tp Content_Identifier in "modules/knowledge/content/protocol/identifier.kh"
+tp Title in "modules-plugable/uri/title/protocol/title.kh"
+tp Text in "modules/knowledge/text/protocol/dt-text.kh"
+tp Labels in "modules/knowledge/label/protocol/labels.kh"
+tp Title_Keep in "modules-plugable/uri/title/services/keep-title/protocol/keep-title.kh"
+tp Label_Attach in "modules/knowledge/label/services/attach-label/protocol/attach-label.kh"
+tp Write_Text in "modules/knowledge/text/services/write-text/protocol/write-text.kh"
+tp Get_Has_Text in "modules/knowledge/content/services/get-has-text/protocol/get-has-text.kh"
+tp Add_Has_Text in "modules/knowledge/content/services/add-has-text/protocol/add-has-text.kh"
+
+tp Write_Rule ab {
+	Title_Keep
+	Label_Attach
+	Write_Text
+	Get_Has_Text
+	Add_Has_Text
+}
+
+tp Write mt (self Write_Rule) (rule Rule_Identifier, content Content_Identifier, title Title, body Text, labels Labels) (err Error)

@@ -21,7 +21,7 @@ The human-language sentence is [human code](edges/human_code/human_code.md). The
 A record opens for a binding signature together with these companions:
 
 1. **Human code** — the sentence a person reads.
-2. **Computer code** — the machine-checkable form of that sentence, realized by edges to [Rule](../../process/rule/rule_node.md) nodes. A form that no input can satisfy is not opened for a signature.
+2. **Computer code** — the machine-checkable form of that sentence, realized by edges to [Rule](../../process/rule/rule.md#one-concept-two-lenses) nodes. A form that no input can satisfy is not opened for a signature.
 3. **Goal** — why the instrument was written, carried in the payload so the reason is not lost. It does not outrank human code or computer code. If following the goal would produce a result those two refuse, the record is not ready for a signature. A goal that only states the reason more generally than the sentence is still a goal.
 4. **Explanation** — a definition of the words used in the human code. A definition that changes who the sentence binds, or what it counts, belongs in the human code.
 5. **Executive guarantee** — how the instrument takes effect in the world. Punishment for disobedience is one form of that path. A constitutive or power-conferring text has an operational path as well. The instrument can be in force before that path has been used. Using the path is not what makes the signature valid.

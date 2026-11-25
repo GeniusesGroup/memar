@@ -2,13 +2,3 @@
 
 tp RulesEngine_Decision ab
 tp Dispose mt (self RulesEngine_Decision) () ()
-
-// TODO(go-migrate):
-/*
-package bre_p
-
-type Decision interface {
-	Evaluate(context any) (*EvaluationResponse, error)
-	EvaluateWithOpts(context any, options EvaluationOptions) (*EvaluationResponse, error)
-}
-*/

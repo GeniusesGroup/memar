@@ -17,10 +17,10 @@ Each domain does its own work. Task answers how a piece of work relates to other
 | Who may act for whom; accepting or declining a duty | [delegate](../../rights/delegate/delegate.md) | nothing; assignment is a delegation |
 | Which work goes first | a UI widget of the plural `tasks` domain | nothing |
 | What the Task requires of the worker (skills) | [skill](../../knowledge/skill/skill.md), [requires](edges/requires/requires.md) | the requirement edge only |
-| The check, the cycle guard, any policy | [rule](../../process/rule/rule_node.md), through the generic `condition_is` | the attachment point |
+| The check, the cycle guard, any policy | [rule](../../process/rule/rule.md#one-concept-two-lenses), through the generic `condition_is` | the attachment point |
 | The kinds a Task is of, and the words of its position | [label](../../knowledge/label/label.md), through its [`label` edge](../../knowledge/label/edges/label/label.md) | nothing of its own; the word is a label on the Task |
 | Time, calendars, notification, budget | their own domains | nothing |
-| How an edge or a vertex is written, read or exchanged | the [Graph store](../../../modules-plugable/computer/memory/store/graph/graph.md) and its medium adapters | nothing |
+| How an edge or a vertex is written, read or exchanged | the [Graph store](../../../modules-plugable/math/graph/graph.md) and its medium adapters | nothing |
 
 This module imports nothing of documentation, of content and of storage. The Plan and Report facets are [Documentation's](../../../modules-plugable/knowledge/documentation/plan/facet.md), and the services that keep Memar's task records are the pluggable [task module's](../../../modules-plugable/management/task/) (owner, 2026-10-30).
 
@@ -51,7 +51,7 @@ A Task's position is one of four Status-kind words, Queued, Active, Blocked and 
 - A correction is a new fact that refers to the one it corrects, never a rewrite. A reopened Task is a new Task that supersedes the first.
 
 ## A Task in the graph
-A Task is a vertex and nothing more: what is known of it is the edges above, each with its reverse. Every fact about a Task is an edge, a content on its timeline or a label word, never a field of the Task and never a blob of another domain's facts ([Graph → Refusal contract](../../../modules-plugable/computer/memory/store/graph/graph.md#refusal-contract-graph-forces-its-shape)). Because each edge is written with its reverse, "which Tasks are blocked by this one" and "which are the parts of this one" are reads of one vertex's sides, never a reading of every Task. A title is a content on the Task's timeline, a status is a label word, and showing a Task's facts together is a UI widget (owner, 2026-11-05, task `20261101-T073218Z-4460`, content 93).
+A Task is a vertex and nothing more: what is known of it is the edges above, each with its reverse. Every fact about a Task is an edge, a content on its timeline or a label word, never a field of the Task and never a blob of another domain's facts ([Graph → Refusal contract](../../../modules/math/graph/protocol/graph.eng.kh)). Because each edge is written with its reverse, "which Tasks are blocked by this one" and "which are the parts of this one" are reads of one vertex's sides, never a reading of every Task. A title is a content on the Task's timeline, a status is a label word, and showing a Task's facts together is a UI widget (owner, 2026-11-05, task `20261101-T073218Z-4460`, content 93).
 
 ## Hand-back
 When a Task ends, or stops, it hands back to whoever needs its result: its Status, and the questions only the asker can answer, each blocking the Tasks that need the answer. Where the result and the questions are written is the timeline's.
@@ -65,7 +65,7 @@ Each point this module used to state about content, change, claim, holder, prior
 | A content related to the content it intends to change before the change exists, so everyone can see who intends to change it and who has; the revisions a piece of work produced | content: a proposal replies to its target and carries `Proposed`, and acceptance is Thing's `supersedes` ([Content → Proposals and replacement](../../knowledge/content/content.md#proposals-and-replacement)) | `20261105-T082103Z-24244` |
 | Taking up work as joining the group with the Task's identity, one `joined` edge per role; the holder is Ownership's `claimer_is`, one holder at a time a Rights rule over it; who sets Active | group ([Group → Membership](../group/group.md#membership)) | `20261105-T082106Z-24244` |
 | Ranking queued work and taking a task | a UI widget of the plural `tasks` domain over base reads of Task and Group | `20261105-T082109Z-24244` |
-| The position as a Status-kind word and the acts (design, implement, ...) as labels of their own | label | none; the `label` edge already serves, and the call that sets a Status is `memar status set ID WORD --project NAME` |
+| The position as a Status-kind word and the acts (design, implement, ...) as labels of their own | label | none; the `label` edge already serves, and the call that sets a Status is `memar status_set ID WORD --project NAME` |
 
 ## Dependencies
 `part_of` and `blocks` are the only relations the kernel knows between Tasks. A Task that cannot start until another ends is `blocked_by` it; the status of the blocked Task follows. A Task that is a step of another is `part_of` it. Several Tasks may name one Task as a part: one inspection can serve two phases.

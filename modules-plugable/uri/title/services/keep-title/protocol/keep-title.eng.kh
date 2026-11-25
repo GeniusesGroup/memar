@@ -10,11 +10,11 @@ tp Domain mt (self Title_Keep) () (s String) {
 }
 
 tp Summary mt (self Title_Keep) () (s String) {
-    CharacterRun_From.FromCharacterRun("Keeps the title of a thing")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Keeps the title of an identifier")(s, VoidError)
 }
 
 tp Overview mt (self Title_Keep) () (s String) {
-    CharacterRun_From.FromCharacterRun("Writes the title as the text named for the thing, in one write of the text domain's place, replacing the one the thing had; a store that cannot answer, refuses or finds the text changed is reported with the text domain's own errors.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Writes the title named for the identifier. Refuses with Title_Error_Empty or Title_Error_Multiline. The answer carries that identifier.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Title_Keep) () (s String) {

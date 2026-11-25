@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Title_Keep_Request in "modules-plugable/uri/title/services/keep-title/protocol/request.kh"
+
+tp Observer_Request_Title_Keep ab
+
+tp GetRequest mt (self Observer_Request_Title_Keep) () (value Title_Keep_Request)

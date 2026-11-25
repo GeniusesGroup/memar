@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp RulesEngine_Decision in "modules/process/rules-engine/protocol/decision.kh"
+
+tp Domain mt (self RulesEngine_Decision) () (s String) {
+    CharacterRun_From.FromCharacterRun("Rules engine")(s, VoidError)
+}
+
+tp Summary mt (self RulesEngine_Decision) () (s String) {
+    CharacterRun_From.FromCharacterRun("A decision the engine evaluates against a context")(s, VoidError)
+}
+
+tp Overview mt (self RulesEngine_Decision) () (s String) {
+    CharacterRun_From.FromCharacterRun("A decision is what the engine returns for a key and what it evaluates against a context.")(s, VoidError)
+}
+
+tp UserActionNote mt (self RulesEngine_Decision) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self RulesEngine_Decision) () (s String) {
+    CharacterRun_From.FromCharacterRun("Kept from the rule-domain decision abstraction when that copy was removed. The Go Decision interface evaluated a context, and evaluated it again with EvaluationOptions. The same source named Condition and Action beside that interface; those names stay here until a declaration owns them. Task 20261122-T094649Z-3260.")(s, VoidError)
+}

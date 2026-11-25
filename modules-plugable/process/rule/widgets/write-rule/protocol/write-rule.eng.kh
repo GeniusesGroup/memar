@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Write_Rule in "modules-plugable/process/rule/widgets/write-rule/protocol/write-rule.kh"
+
+tp Domain mt (self Write_Rule) () (s String) {
+	CharacterRun_From.FromCharacterRun("Rule")(s, VoidError)
+}
+
+tp Summary mt (self Write_Rule) () (s String) {
+	CharacterRun_From.FromCharacterRun("Writes a rule in one call")(s, VoidError)
+}
+
+tp Overview mt (self Write_Rule) () (s String) {
+	CharacterRun_From.FromCharacterRun("Keeps the title and the labels on the rule's identifier. Reads whether the content has a text, and when it has none asks the text service to create that text and links it. When the content has a text, this call does not write. The stored text is the source from which the rule's services are developed; this call does not run them. A refusal is that service's refusal, and a call that already succeeded remains.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Write_Rule) () (s String) {
+	CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Write_Rule) () (s String) {
+	CharacterRun_From.FromCharacterRun("Task 20261122-T094649Z-3260. The title and the labels sit on the rule identifier. Pluggable because it composes Title_Keep and because the labels are a choice. The link takes the text identifier Write_Text returns.")(s, VoidError)
+}
