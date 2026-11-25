@@ -2,11 +2,11 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
 from __future__ import annotations
+from modules.identity.identifier.spelling import fresh, text
 from importlib import import_module
 import os
 import re
 import stat
-import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, NamedTuple
@@ -14,6 +14,7 @@ _m_errors = import_module('modules.management.timeline.errors.placement')
 Timeline_Error_Changed = _m_errors.Timeline_Error_Changed
 Timeline_Error_NotFound = _m_errors.Timeline_Error_NotFound
 _m_header = import_module('modules.knowledge.text.services.header_text')
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 
 CONTENT_WIDTH = 5
 CONTENT_EXTENSION = '.md'
@@ -80,7 +81,7 @@ def read_content_file(folder: Path, number: int) -> Content:
     name = content_name(number)
     held = _tree(folder)
     if held is None:
-        return content_of(number, (folder / name).read_bytes())
+        return content_of(number, _m_fs_storage.Storage_File(folder / name, watch_root=folder).get_file_data())
     data = held.get(name)
     if data is None:
         raise FileNotFoundError(name)
@@ -161,7 +162,7 @@ class FileTimeline:
         return folder
 
     def add_content(self, kind: str, text: str) -> str:
-        content = str(uuid.uuid4())
+        content = text(fresh())
         self.pending[content] = (kind, text)
         return content
 
