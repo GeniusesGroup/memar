@@ -21,4 +21,3 @@ tp IsFileChangeRangeComplete mt (self File_Change_Batch) () (complete Boolean)
 tp HasMoreFileChanges mt (self File_Change_Batch) () (more Boolean)
 // The authority's current cursor captured while this page was assembled.
 tp GetFileChangeBatchCurrentSequence mt (self File_Change_Batch) () (sequence File_Change_Sequence)
-

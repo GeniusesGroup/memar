@@ -4,4 +4,3 @@ tp File_Content_Revision in "modules-plugable/computer/memory/filesystem/service
 
 tp Observer_File_Content_Revision ab
 tp GetFileContentRevision mt (self Observer_File_Content_Revision) () (revision File_Content_Revision)
-

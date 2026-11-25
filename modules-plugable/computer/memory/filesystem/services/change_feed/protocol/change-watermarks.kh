@@ -13,4 +13,3 @@ tp File_Change_Watermarks ab
 tp GetNumberOfChangeWatermarks mt (self File_Change_Watermarks) () (count NumberOfElement)
 tp GetChangeWatermarkAt mt (self File_Change_Watermarks) (index NumberOfElement) (watermark File_Change_Watermark, err Error)
 tp GetChangeWatermarkByAuthority mt (self File_Change_Watermarks) (authority File_Change_Authority_Identifier) (watermark File_Change_Watermark, err Error)
-

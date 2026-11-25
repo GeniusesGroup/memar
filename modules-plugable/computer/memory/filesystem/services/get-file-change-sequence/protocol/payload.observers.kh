@@ -4,4 +4,3 @@ tp File_Change_Sequence in "modules-plugable/computer/memory/filesystem/services
 
 tp Observer_Get_File_Change_Sequence_Payload ab
 tp GetCurrentChangeSequence mt (self Observer_Get_File_Change_Sequence_Payload) () (sequence File_Change_Sequence)
-
