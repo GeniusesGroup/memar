@@ -1,10 +1,10 @@
 ---
-Title: "Service Rule — A Rewritten Service Leaves the Filesystem; Storage Is One Method"
+Title: "A Rewritten Service Leaves the Filesystem; Storage Is One Method"
 Labels: Draft
 Start Date: 2026-11-03
 ---
-# Service Rule — A Rewritten Service Leaves the Filesystem; Storage Is One Method
-A rule of this repository, held for [Service](../../service.md). Owner (2026-11-03, task 20261103-T084755Z-4936). Its place in a refactor is the last step of [Modularity Rule — A Refactor Moves in Order](../../../../knowledge/modularity/rules/refactor/refactor.md).
+# A Rewritten Service Leaves the Filesystem; Storage Is One Method
+A rule of this repository, held for [Service](../../service.md). Owner (2026-11-03, task 20261103-T084755Z-4936). Its place in a refactor is the last step of [A Refactor Moves in Order](../../../../knowledge/modularity/rules/refactor/refactor.md).
 
 ## The rule
 - **When a service is rewritten, it does not depend on the filesystem as its model of storage.** Paths, folders, `open`, and checkout layout are not the service's subject. Durable state is reached only through the memory/record **adapter** (or the domain's store contract that adapter realizes). The filesystem may exist only behind that adapter.

@@ -1,9 +1,9 @@
 ---
-Title: "Type Rule — Identity at Definition Time"
+Title: "Identity at Definition Time"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Type Rule — Identity at Definition Time
+# Identity at Definition Time
 A rule of this repository, held for [Type](../../type.md), for the operational checks of [Stateless Types](../../type.md#stateless-types) and Type identity. It applies when mapping concepts onto realizations and when reviewing identity carried as data.
 
 ## The rule

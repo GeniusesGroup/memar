@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Responsibility Boundary Audit"
+Title: "Responsibility Boundary Audit"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Responsibility Boundary Audit
+# Responsibility Boundary Audit
 A rule held for [Modeling](../../modeling.md), for detecting mixed responsibilities.
 
 ## The rule

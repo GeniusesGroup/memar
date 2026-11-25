@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Modeling Workflow"
+Title: "Modeling Workflow"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Modeling Workflow
+# Modeling Workflow
 A rule held for [Modeling](../../modeling.md), for discovering or reviewing a model.
 
 ## The rule

@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Shared Relation Placement"
+Title: "Shared Relation Placement"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Shared Relation Placement
+# Shared Relation Placement
 A rule held for [Modeling](../../modeling.md), for placing a relation that may span domains.
 
 ## The rule

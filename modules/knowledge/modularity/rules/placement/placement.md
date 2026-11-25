@@ -1,10 +1,10 @@
 ---
-Title: "Modularity Rule — Placement"
+Title: "Placement"
 Start Date: 2026-10-17
 ID: 496333
 ---
-# Modularity Rule — Placement
-Modularity's rules live one rule per directory under [`modules/knowledge/modularity/rules/`](../README.md), and this is the rule for a module's placement: that it has one, that its place does not lie about what it is, and that what it may depend on follows from where it is. It is a governance rule of this repository, held for the placements [Kernel](../../labels/kernel.md), [Pluggable](../../labels/pluggable.md) and [Bundle](../../labels/bundle.md).
+# Placement
+This is the rule for a module's placement: that it has one, that its place does not lie about what it is, and that what it may depend on follows from where it is. It is a governance rule of this repository, held for the placements [Kernel](../../labels/kernel.md), [Pluggable](../../labels/pluggable.md) and [Bundle](../../labels/bundle.md).
 
 ## The rule
 - **A module has exactly one placement.** It stands under `modules/`, under `modules-plugable/`, or under `bundles/`, never under two, and a subject Memar owns has no second address in another placement.

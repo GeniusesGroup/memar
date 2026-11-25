@@ -1,9 +1,9 @@
 ---
-Title: "Type Rule — Categories Are Roles, Not a Hierarchy"
+Title: "Categories Are Roles, Not a Hierarchy"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Type Rule — Categories Are Roles, Not a Hierarchy
+# Categories Are Roles, Not a Hierarchy
 A rule of this repository, held for [Type](../../type.md), for the operational checks of [Type Categories Are Not a Hierarchy](../../type.md#type-categories-are-not-a-hierarchy). It applies when classifying a Type or relating Capsule, Method, Abstraction, and Scope.
 
 ## The rule

@@ -1,9 +1,9 @@
 ---
-Title: "Khayyam Rule — Translation Posture"
+Title: "Translation Posture"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Khayyam Rule — Translation Posture
+# Translation Posture
 A rule held for [Khayyam](../../khayyam.md), applying when existing code is translated into Khayyam.
 
 ## The rule

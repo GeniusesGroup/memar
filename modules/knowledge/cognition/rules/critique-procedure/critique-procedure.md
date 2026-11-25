@@ -1,9 +1,9 @@
 ---
-Title: "Cognition Rule — Critique Procedure"
+Title: "Critique Procedure"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Cognition Rule — Critique Procedure
+# Critique Procedure
 A rule held for [Cognition](../../cognition.md), for evaluating a proposal, model, or design.
 
 ## The rule

@@ -1,8 +1,8 @@
 ---
-Title: "Address Rule — An Address Is Not a Domain Identifier"
+Title: "An Address Is Not a Domain Identifier"
 Start Date: 2026-11-01
 ---
-# Address Rule — An Address Is Not a Domain Identifier
+# An Address Is Not a Domain Identifier
 A rule of this repository, held for [Memory Address](../../address.md). The owner ruled on 2026-11-01 that a private `ThingUUID` in every domain was wrong, and on 2026-11-17 that using `MemoryAddress` as that shared identity was wrong as well. A domain's subject identity is [A Domain Identifier Composes Identifier](../../../../../identity/identifier/rules/domain-identifier-composes-identifier/domain-identifier-composes-identifier.md). This rule says only what an address is not.
 
 ## The rule

@@ -1,10 +1,10 @@
 ---
-Title: "Service Rule — A Service's Home Is the Domain of What It Acts On"
+Title: "A Service's Home Is the Domain of What It Acts On"
 Labels: Draft
 Start Date: 2026-11-05
 ---
-# Service Rule — A Service's Home Is the Domain of What It Acts On
-A rule of this repository, held for [Service](../../service.md). Owner (2026-11-05, task 20261105-T064658Z-1260), from the move of the filesystem services; it is the first step of [Modularity Rule — A Refactor Moves in Order](../../../../knowledge/modularity/rules/refactor/refactor.md).
+# A Service's Home Is the Domain of What It Acts On
+A rule of this repository, held for [Service](../../service.md). Owner (2026-11-05, task 20261105-T064658Z-1260), from the move of the filesystem services; it is the first step of [A Refactor Moves in Order](../../../../knowledge/modularity/rules/refactor/refactor.md).
 
 ## The rule
 - **Before a service is declared, moved or rewritten, one question decides its home: what does it act on?** The service belongs to the module whose subject that is. Exact-text replacement acts on a text, so it is the text domain's, and it reaches a file only through the file adapter.

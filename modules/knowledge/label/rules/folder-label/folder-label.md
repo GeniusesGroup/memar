@@ -1,10 +1,10 @@
 ---
-Title: "Label Rule — A Folder Is a Label"
+Title: "A Folder Is a Label"
 Start Date: 2026-10-22
 ID: 497843
 ---
-# Label Rule — A Folder Is a Label
-Label's rules live one rule per directory under [`modules/knowledge/label/rules/`](../README.md), and this is the rule for what making a folder is, and what a reader may conclude from a path. It is held for every folder of every project built with Memar, and it applies [Label → A name is one label](../../label.md#a-name-is-one-label) to the file system: a folder's name is a label, and a path is a way of labelling.
+# A Folder Is a Label
+This is the rule for what making a folder is, and what a reader may conclude from a path. It is held for every folder of every project built with Memar, and it applies [Label → A name is one label](../../label.md#a-name-is-one-label) to the file system: a folder's name is a label, and a path is a way of labelling.
 
 ## The rule
 - **Making a folder is labelling.** Every content placed in a folder takes the folder's name as a label, whether or not anyone wrote it down. A folder is therefore made for a label that is worth finding content by, and its name is that label's word, with one identifier, defined once by the module that owns the kind of label it is ([Label → A label has an identifier](../../label.md#a-name-is-one-label)). The same word at two places in the tree is one label at two places, never two labels that happen to be spelled alike.

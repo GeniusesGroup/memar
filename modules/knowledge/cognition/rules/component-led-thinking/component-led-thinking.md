@@ -1,9 +1,9 @@
 ---
-Title: "Cognition Rule — Component-Led Thinking"
+Title: "Component-Led Thinking"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Cognition Rule — Component-Led Thinking
+# Component-Led Thinking
 A rule held for [Cognition](../../cognition.md), for choosing the thinking work a material requires.
 
 ## The rule

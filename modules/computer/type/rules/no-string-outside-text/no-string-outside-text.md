@@ -1,9 +1,9 @@
 ---
-Title: "Type Rule — No String Outside the Text Domain"
+Title: "No String Outside the Text Domain"
 Labels: Draft
 Start Date: 2026-11-02
 ---
-# Type Rule — No String Outside the Text Domain
+# No String Outside the Text Domain
 A rule of this repository, held for [Type](../../type.md), whose identity is what a type says of itself ([No Comments in Code](../no-comments-in-code/no-comments-in-code.md)). It applies to code in every language this repository's code is written in. It is held by Type because what a member, a parameter and a result are typed by is a type's, and the characters are the [text domain's](../../../../knowledge/text/text.md).
 
 ## The rule

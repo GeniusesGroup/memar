@@ -1,11 +1,11 @@
 ---
-Title: "Codec Rule — Format Adjuncts"
+Title: "Format Adjuncts"
 Labels: Draft
 Start Date: 2026-11-10
 ID: 498420
 ---
-# Codec Rule — Format Adjuncts
-Rules for [Codec](../../codec.md) live one rule per folder under [`modules/computer/codec/rules/`](../README.md). This rule says how a Memar module publishes encode/decode for a storage or wire **format** as Khayyam companions, so [Memory Store](../../../memory/store/store.md) stays a thin contract over addresses and batches and never owns “how a type looks as bytes.”
+# Format Adjuncts
+This rule says how a Memar module publishes encode/decode for a storage or wire **format** as Khayyam companions, so [Memory Store](../../../memory/store/store.md) stays a thin contract over addresses and batches and never owns “how a type looks as bytes.”
 
 ## The rule
 
@@ -31,12 +31,12 @@ A format codec is [Codec](../../codec.md): value ↔ form; it says nothing about
 - Own presentation for eyes, or medium path/bind/batch policy.
 
 ### Three seams that must not be collapsed
-Same family as [Memory Display → Four-way split](../../../../../modules-plugable/computer/memory/display/display.md#four-way-split-binding) and [Graph → What Graph frames vs what a medium adapter does](../../../../../modules-plugable/computer/memory/store/graph/graph.md#what-graph-frames-vs-what-a-medium-adapter-does):
+Same family as [Memory Display → Boundary](../../../../../modules-plugable/computer/memory/display/display.md#boundary) and the Graph module's separation of mathematical values from their realizations:
 
 | Seam | What it converts | Owner today / direction |
 | --- | --- | --- |
-| **(a) Type ↔ value-bytes / layout-value** | Typed value (or graph layout state) ↔ **value-bytes** of the memory contract | Type’s `.codec.<format>.kh`; today’s `Graph_Layout_Value_Codec` is this seam for graph layout (follow-on moves it into the base graph module’s adjuncts — not this rule’s implement step) |
-| **(b) Medium body correspondence** | Address-scoped part-bytes map ↔ one medium **body** (envelope) | Medium adapter parameter, e.g. `Files_Body_Codec` (`files-body-codec`) |
+| **(a) Type ↔ value-bytes** | A value declared by a Type ↔ its encoded bytes | The Type’s `.codec.<format>.kh`; no separate Graph layout codec. Graph topology and backend layout are not generic Type codec values. |
+| **(b) Medium body correspondence** | Address-scoped part-bytes map ↔ one medium **body** (envelope) | Medium adapter parameter, e.g. `Memory_Parts_Format` (`filesystem-memory-parts-format`) |
 | **(c) Display text** | Already-obtained service answers → text for eyes/logs | `Display_Text_Codec`; **one-way** (no Unpack into store) |
 
 Collapsing any two is a design error. Faces and VUI widgets must not collapse (c) into (a): e.g. ErrorUUID → locale text → speech is widget composition of other services, not the Request codec.
@@ -66,9 +66,9 @@ Every Memar format module must offer [`Generate_Format_Adjunct`](../../services/
 `Process_Request` / `Process_Response` (and service Request/Response types) may publish the same adjunct shape so a face supplies a buffer and the server builds a typed Request without argparse inside the service. Cover at least one structured format (`json`, `syllab`, …) and an argv / token-stream format; the short format name for that stream is **`argv`** (media-type-like format identity, not a face name). Parent ruling: timeline `20261105-T112743Z-5676` (types unaware of fill path; codec adjuncts for parse).
 
 ## Why it exists
-Without a settled adjunct method, JSON-on-FS, Syllab, layout-value pack, and face parse drift into separate ad-hoc bridges; store risks growing a second product for “how bytes look.” Owner (2026-11-10), from task `20261107-T065221Z-19384` and sibling need on `20261105-T112743Z-5676`.
+Without a settled adjunct method, JSON-on-FS, Syllab, and face parsing drift into separate ad-hoc bridges; a Type's encoding remains its own codec companion. A Graph backend may choose a representation for its own realization without creating another Type codec abstraction. Owner (2026-11-10), from task `20261107-T065221Z-19384` and sibling need on `20261105-T112743Z-5676`.
 
 ## What this rule does not claim
-- It does not implement faces, the memar router, MCP, Syllab-as-`Files_Body_Codec`, or the move of `Graph_Layout_Value_Codec` into a single base graph module.
+- It does not implement faces, the memar router, MCP, or Syllab-as-`Memory_Parts_Format`.
 - It does not force every type to ship every format adjunct.
 - It does not move graph concept rules into memory or into codec.

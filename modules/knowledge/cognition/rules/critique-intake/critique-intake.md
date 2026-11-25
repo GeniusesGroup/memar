@@ -1,9 +1,9 @@
 ---
-Title: "Cognition Rule — Critique Intake"
+Title: "Critique Intake"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Cognition Rule — Critique Intake
+# Critique Intake
 A rule held for [Cognition](../../cognition.md), applying its discourse norms before critique begins.
 
 ## The rule

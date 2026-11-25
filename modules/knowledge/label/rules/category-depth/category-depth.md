@@ -1,13 +1,13 @@
 ---
-Title: "Label Rule — Category Depth"
+Title: "Category Depth"
 Start Date: 2026-10-17
 ID: 497843
 ---
-# Label Rule — Category Depth
-Label's rules live one rule per directory under [`modules/knowledge/label/rules/`](../README.md), and this is the rule for how many levels stand between a placement and a module, and for where a pluggable module stands. It is a governance rule of this repository, held for [Category](../../../modularity/labels/category.md).
+# Category Depth
+This is the rule for how many levels stand between a placement and a module, and for where a pluggable module stands. It is a governance rule of this repository, held for [Category](../../../modularity/labels/category.md).
 
 ## The rule
-- **Between a placement and a module there are any number of categories.** The path of a kernel or pluggable module is its placement, zero or more categories, and the module (`modules-plugable/computer/memory/store/record`, `memory` being a category). Each category earns its level by [Category → The rules](../../../modularity/labels/category.md#the-rules): a subject, several members with reason to grow, not a mechanism.
+- **Between a placement and a module there are any number of categories.** The path of a kernel or pluggable module is its placement, zero or more categories, and the module (`modules-plugable/computer/memory/record`, `memory` being a category). Each category earns its level by [Category → The rules](../../../modularity/labels/category.md#the-rules): a subject, several members with reason to grow, not a mechanism.
 - **A pluggable module stands at the mirror of the module it attaches to.** Its path is `modules-plugable/`, then the path of the module it attaches to, then its own capability name. The module it attaches to is the one whose contract it realizes or extends, which is the module that exposes the explicit relationship its [Pluggable](../../../modularity/labels/pluggable.md#the-test) test asks for. What a module rests on or imports places nothing, so `key_value`, which rests on `page`, stands at the mirror of the module whose contract it realizes. This holds for every such module, whether it has other capabilities or not, so that one test places it ([Pluggable → Operational rules](../../../modularity/labels/pluggable.md#operational-rules)). Owner's ruling, 2026-10-24. A pluggable module that attaches to another pluggable module stands beside it, in the same folder, and declares the relationship; no pluggable module holds another.
 - **When a capability extends the subject of a category as a whole and no one module of it, it stands directly in that category's pluggable folder.** It attaches through the protocols of the modules of the category that it reads, which it names, so the relationship [Pluggable](../../../modularity/labels/pluggable.md#the-test) asks for is exposed by those modules and not by the category. A cross-domain analytics namespace of a category and a guest protocol that realizes a whole family are such capabilities. What stands directly in a category's pluggable folder is these, the mirror folders and the nested categories, and no capability that attaches to one module.
 - **A mirror folder is neither a category nor a module** ([Category → The rules](../../../modularity/labels/category.md#the-rules)). The kernel module's existence earns it and the few-members test does not apply to it. The folder holds the capabilities, or, when the kernel module has no other capability, the one module that holds its optional parts, and never both.

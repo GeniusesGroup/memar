@@ -1,10 +1,10 @@
 ---
-Title: "Implements Rule — Intent via Abstraction_Implements"
+Title: "Intent via Abstraction_Implements"
 Labels: Draft
 Start Date: 2026-11-14
 ---
-# Implements Rule — Intent via Abstraction_Implements
-Rules for [Implements](../../implements.md) live one rule per folder under [`rules/`](../README.md). This rule is the checkable condition for how a type declares the abstractions it intends to implement. The protocol is [`protocol/implements.kh`](../../protocol/implements.kh). Owner corrections of 2026-11-14 are recorded on task `20261114-T094324Z-22560`.
+# Intent via Abstraction_Implements
+This rule is the checkable condition for how a type declares the abstractions it intends to implement. The protocol is [`protocol/implements.kh`](../../protocol/implements.kh). Owner corrections of 2026-11-14 are recorded on task `20261114-T094324Z-22560`.
 
 ## The rule
 - **Do not put a target abstraction's name in a capsule body to claim that the capsule implements it.** A bare line such as `Type_LifeCycle` inside `cp { … }` is not an intent declaration.

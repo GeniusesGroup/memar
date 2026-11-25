@@ -1,9 +1,9 @@
 ---
-Title: "Cognition Rule — Critique Quality"
+Title: "Critique Quality"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Cognition Rule — Critique Quality
+# Critique Quality
 A rule held for [Cognition](../../cognition.md), for judging whether critique is worth issuing.
 
 ## The rule

@@ -1,9 +1,9 @@
 ---
-Title: "Type Rule — Explicit Behavior Ownership"
+Title: "Explicit Behavior Ownership"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Type Rule — Explicit Behavior Ownership
+# Explicit Behavior Ownership
 A rule of this repository, held for [Type](../../type.md), for the operational checks of [Explicit Behavior Ownership](../../type.md#explicit-behavior-ownership). It applies when designing, implementing, or reviewing methods on Types.
 
 ## The rule

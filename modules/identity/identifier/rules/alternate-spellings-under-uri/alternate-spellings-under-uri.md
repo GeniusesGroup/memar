@@ -1,4 +1,4 @@
-# Identifier Rule — Alternate Spellings Live Under URI
+# Alternate Spellings Live Under URI
 A rule of this repository, held for [Identifier](../../identifier.md). It closes the process gap left by task `20261114-T065749Z-15728`, which settled Identifier composition and spun `urn:memar` to `uri/memar` but did not force alternate-id resolution or retire parallel mints.
 
 ## The rule

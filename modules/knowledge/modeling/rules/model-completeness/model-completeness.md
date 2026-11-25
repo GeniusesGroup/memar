@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Model Completeness"
+Title: "Model Completeness"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Model Completeness
+# Model Completeness
 A rule held for [Modeling](../../modeling.md), for testing whether a graph covers its requirement.
 
 ## The rule

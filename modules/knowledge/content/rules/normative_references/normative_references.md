@@ -1,10 +1,10 @@
 ---
-Title: "Content Rule — Normative References"
+Title: "Normative References"
 Start Date: 2026-10-16
 ID: "497823"
 ---
-# Content Rule — Normative References
-This is the rule for what an act reads before it starts: for each kind of act, the sections of Memar's documents it cannot be carried out without having read, listed in this folder one list per kind beside one list every act reads. It is a rule of Memar's scripts, whose `agency` domain declares the kinds of act ([`acts.py`](../../../../management/agency/labels/acts.py); `memar content_get_act_context --help` names them), and it lives in the scripts' `rules/` folder as [Where Rules Live](../../../../../modules/process/rule/rule.md#where-rules-live-rules-beside-protocol) says; it moves to the `rules/` folder of the scripts' `task` module when the scripts become modules (task 20261015-T123046Z-17544), since its subject is the kinds that module declares ([Which Module a Rule Belongs To](../../../../../modules/process/rule/rule.md#which-module-a-rule-belongs-to)).
+# Normative References
+This is the rule for what an act reads before it starts: for each kind of act, the sections of Memar's documents it cannot be carried out without having read, listed in this folder one list per kind beside one list every act reads. It is a rule of Memar's scripts, whose `agency` domain declares the kinds of act ([`acts.py`](../../../../management/agency/labels/acts.py); `memar agency_get_act_context --help` names them), and it lives in the scripts' `rules/` folder as [Where Rules Live](../../../../../modules/process/rule/rule.md#where-rules-live-rules-beside-protocol) says; it moves to the `rules/` folder of the scripts' `task` module when the scripts become modules (task 20261015-T123046Z-17544), since its subject is the kinds that module declares ([Which Module a Rule Belongs To](../../../../../modules/process/rule/rule.md#which-module-a-rule-belongs-to)). The lists and this rule stay with Content; the composer that prints them for an act is Agency's (`modules-plugable/management/agency/services/act_context/`).
 
 ## The rule
 Before an act starts, the agent doing it reads, in its own context, every section named by the entries of `normative_references-every_act.md` and of the list of each kind its act is.
@@ -42,7 +42,7 @@ A list is read only where lists are declared to live, so that a fixture or an il
 - **Anywhere else**, a file named like a list is never read, and `memar content_check` warns of it.
 
 ## Enforcement
-- **Resolver behaviour**: the composer owned here (`modules/knowledge/content/services/act_context.py`), reached as `memar content_get_act_context` and used by `memar agency_get_task_init_context`, prints, for an act's kinds, the every-act sections and then each kind's, each section once, reading the lists and the sections from the live files on every call; a section changed since its mark is printed as it reads now, marked so. Agency widgets may invoke the same composition.
+- **Resolver behaviour**: Agency's composer (`modules-plugable/management/agency/services/act_context/`), reached as `memar agency_get_act_context` and used by `memar agency_get_task_init_context`, prints, for an act's kinds, the every-act sections and then each kind's, each section once, reading these lists and the sections from the live files on every call; a section changed since its mark is printed as it reads now, marked so. Agency widgets may invoke the same composition.
 - **Governance report**: `memar content_check` reports an entry whose link or anchor resolves to nothing, whose mark is missing or differs from its section's current hash, a list whose word names no kind, and a drop that drops nothing, has no reason, or names an every-act section.
 
 The composer reads this folder and a project's declared places, and `acts.py` names no section (tasks 20261016-T135247Z-13740 and 20261016-T135247Z-15984). A project's drop is printed in the context where the passage stood and counted on its first line and in `memar content_check`'s summary line; a declared folder that does not exist is said on the first line.

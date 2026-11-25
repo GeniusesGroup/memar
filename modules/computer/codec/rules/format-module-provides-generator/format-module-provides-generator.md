@@ -1,10 +1,10 @@
 ---
-Title: "Codec Rule — Format Module Provides Generator"
+Title: "Format Module Provides Generator"
 Labels: Draft
 Start Date: 2026-11-10
 ID: 498421
 ---
-# Codec Rule — Format Module Provides Generator
+# Format Module Provides Generator
 A rule held for [Codec](../../codec.md), beside [Format Adjuncts](../format-adjuncts/format-adjuncts.md).
 
 ## The rule

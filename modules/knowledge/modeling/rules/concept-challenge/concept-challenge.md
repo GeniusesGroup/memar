@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Concept Challenge"
+Title: "Concept Challenge"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Concept Challenge
+# Concept Challenge
 A rule held for [Modeling](../../modeling.md), for deciding whether a proposed concept earns an abstraction.
 
 ## The rule

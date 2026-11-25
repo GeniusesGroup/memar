@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Relationship Audit"
+Title: "Relationship Audit"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Relationship Audit
+# Relationship Audit
 A rule held for [Modeling](../../modeling.md), for auditing every edge and loop-edge.
 
 ## The rule

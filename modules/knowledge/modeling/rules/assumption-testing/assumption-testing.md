@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Assumption Testing"
+Title: "Assumption Testing"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Assumption Testing
+# Assumption Testing
 A rule held for [Modeling](../../modeling.md), applying to stakeholder assertions and existing-model claims.
 
 ## The rule

@@ -1,9 +1,9 @@
 ---
-Title: "Type Rule — Type Metadata Carrier"
+Title: "Type Metadata Carrier"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Type Rule — Type Metadata Carrier
+# Type Metadata Carrier
 A rule of this repository, held for [Type](../../type.md), for how [Type Metadata](../../type.md#type-metadata) is carried. It applies when adding access, intent, or human-facing data to a Type.
 
 ## The rule

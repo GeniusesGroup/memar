@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Classification Readiness"
+Title: "Classification Readiness"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Classification Readiness
+# Classification Readiness
 A rule held for [Modeling](../../modeling.md), for detecting a classification made before its rules justify it.
 
 ## The rule

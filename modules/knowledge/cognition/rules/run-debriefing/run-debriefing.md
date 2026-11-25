@@ -1,9 +1,9 @@
 ---
-Title: "Cognition Rule — Run Debriefing"
+Title: "Run Debriefing"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Cognition Rule — Run Debriefing
+# Run Debriefing
 A rule held for [Cognition](../../cognition.md), for learning from a completed run.
 
 ## The rule

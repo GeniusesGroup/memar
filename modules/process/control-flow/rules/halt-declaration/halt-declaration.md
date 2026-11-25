@@ -1,10 +1,10 @@
 ---
-Title: "Control Flow Rule — Halt Declaration"
+Title: "Halt Declaration"
 Start Date: 2026-10-03
 ID: "497508"
 ---
-# Control Flow Rule — Halt Declaration
-Control Flow's rules live one rule per folder under [`modules/process/control-flow/rules/`](../README.md), and this is the rule for an execution that ends without passing through the ordinary path of any decision before it — a **Halt**, which is the name the [Control Flow model](../../docs/control-flow.md#halt) gives the concept and the name [Control Flow → Error Propagation](../../control-flow.md#error-propagation) at `:144` gives the operations that perform it. It is a governance rule of this repository, held for the [Control Flow protocol](../../control-flow.md): that sentence states that abrupt execution halts are explicit operations in the realization's library or contract layer, and `:152` registers the halting semantics themselves — the contract of such an operation and its relationship to error propagation — as a subject the protocol has not yet designed. This Rule states what an organization does with that operation; it does not design its contract.
+# Halt Declaration
+This is the rule for an execution that ends without passing through the ordinary path of any decision before it — a **Halt**, which is the name the [Control Flow model](../../docs/control-flow.md#halt) gives the concept and the name [Control Flow → Error Propagation](../../control-flow.md#error-propagation) at `:144` gives the operations that perform it. It is a governance rule of this repository, held for the [Control Flow protocol](../../control-flow.md): that sentence states that abrupt execution halts are explicit operations in the realization's library or contract layer, and `:152` registers the halting semantics themselves — the contract of such an operation and its relationship to error propagation — as a subject the protocol has not yet designed. This Rule states what an organization does with that operation; it does not design its contract.
 
 ## The rule
 - **A halt is an operation, and it is written where the caller reads it.** When an operation may end the execution, that possibility is stated in the surface the caller sees: in the operation's own declaration, or in the contract of the type that owns it. `:144` already requires the operation to be explicit in the realization's library or contract layer, and an operation nobody can see is not explicit in that layer but announced from inside it.

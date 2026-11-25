@@ -1,4 +1,4 @@
-# Timeline Rule — A placement is added, never written over
+# A placement is added, never written over
 Status: Draft
 
 ## The rule

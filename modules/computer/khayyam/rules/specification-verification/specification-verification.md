@@ -1,9 +1,9 @@
 ---
-Title: "Khayyam Rule — Specification Verification"
+Title: "Specification Verification"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Khayyam Rule — Specification Verification
+# Specification Verification
 A rule held for [Khayyam](../../khayyam.md), applying before nontrivial Khayyam code is written or explained.
 
 ## The rule

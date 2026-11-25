@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Initial Discovery"
+Title: "Initial Discovery"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Initial Discovery
+# Initial Discovery
 A rule held for [Modeling](../../modeling.md), for beginning from an unstructured requirement.
 
 ## The rule

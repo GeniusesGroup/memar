@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Modeling Convergence"
+Title: "Modeling Convergence"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Modeling Convergence
+# Modeling Convergence
 A rule held for [Modeling](../../modeling.md), for observing progress before graph stability is established.
 
 ## The rule

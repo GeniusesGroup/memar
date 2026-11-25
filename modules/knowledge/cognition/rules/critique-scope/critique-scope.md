@@ -1,9 +1,9 @@
 ---
-Title: "Cognition Rule — Critique Scope"
+Title: "Critique Scope"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Cognition Rule — Critique Scope
+# Critique Scope
 A rule held for [Cognition](../../cognition.md), applying when critique is the dominant activity.
 
 ## The rule

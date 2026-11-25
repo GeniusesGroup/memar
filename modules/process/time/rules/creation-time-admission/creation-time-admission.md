@@ -1,8 +1,8 @@
 ---
-Title: "Process Time Rule — Creation Time Admission"
+Title: "Creation Time Admission"
 Labels: Draft
 ---
-# Process Time Rule — Creation Time Admission
+# Creation Time Admission
 A rule of [Process Time](../../protocol/creation.kh).
 ## The rule
 - The creating process retains the actual creation instant through [Time_Creation](../../protocol/creation.kh). [Identifier](../../../../identity/identifier/protocol/identifier.kh) exposes its retained effective issuance coordinate through its direct error-aware time observation. When generation occurs with entity creation, the process checks that relation under its trusted clock-accuracy and bounded-rollback allowance; the encoded coordinate does not replace actual creation time.

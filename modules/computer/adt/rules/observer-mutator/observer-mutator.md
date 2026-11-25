@@ -1,11 +1,11 @@
 ---
-Title: "ADT Rule — Observer and Mutator"
+Title: "Observer and Mutator"
 Labels: Draft
 Start Date: 2026-09-29
 ID: 497415
 ---
-# ADT Rule — Observer and Mutator
-Rules for the ADT module live one rule per folder under [`modules/computer/adt/rules/`](../README.md). This rule governs abstract state a capsule exposes through methods without naming storage — the observer and mutator families from Liskov & Guttag's ADT operation classification. It is a governance rule of this repository, companion to the [qualified names rule](../../../../../bundles/khayyam/rules/qualified-names/qualified-names.md) (collision and qualification over `Observer_*` spellings) and the [method verb phrases rule](../../../../../bundles/khayyam/rules/method-verb-phrases/method-verb-phrases.md) (verb-phrase shape for methods outside these families).
+# Observer and Mutator
+This rule governs abstract state a capsule exposes through methods without naming storage — the observer and mutator families from Liskov & Guttag's ADT operation classification. It is a governance rule of this repository, companion to the [qualified names rule](../../../../../bundles/khayyam/rules/qualified-names/qualified-names.md) (collision and qualification over `Observer_*` spellings) and the [method verb phrases rule](../../../../../bundles/khayyam/rules/method-verb-phrases/method-verb-phrases.md) (verb-phrase shape for methods outside these families).
 
 ## The rule
 An **observer** abstraction is declared as an abstraction (`ab`) whose name is `Observer_` followed by the concept name. Any qualifier the concept needs comes after `Observer_`, never before: `Observer_Scheme`, `Observer_URI_Path`, `Observer_Time_Access`.
@@ -30,7 +30,7 @@ The good examples are the protocol files that follow the rule; each is declared 
 - `Observer_Scheme` and its method `GetScheme`: [`modules-plugable/net/uri/protocol/scheme.observers.kh`](../../../../../modules-plugable/net/uri/protocol/scheme.observers.kh).
 - `Observer_Time_Access` and its method `GetAccessTime`: [`modules/process/time/protocol/access.observers.kh`](../../../../process/time/protocol/access.observers.kh).
 - `Memory_Pointer` composing `Observer_MemoryAddress` and `Mutator_SetMemoryAddress`, whose method is `SetMemoryAddress`: [`modules/computer/memory/address/protocol/address.kh`](../../../memory/address/protocol/address.kh) and [`address.mutators.kh`](../../../memory/address/protocol/address.mutators.kh).
-- `Mutator_File`, a mutator bundle composing `Mutator_Rename`: [`modules-plugable/computer/memory/filesystem/file/protocol/file.mutators.kh`](../../../../../modules-plugable/computer/memory/filesystem/file/protocol/file.mutators.kh).
+- `Mutator_File`, a mutator bundle composing `Mutator_File_Data`: [`modules-plugable/computer/memory/filesystem/file/protocol/file.mutators.kh`](../../../../../modules-plugable/computer/memory/filesystem/file/protocol/file.mutators.kh). Namespace membership renaming belongs to `Mutator_Directory_Membership`.
 
 ### Examples — bad
 ```khayyam

@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Node Classification Audit"
+Title: "Node Classification Audit"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Node Classification Audit
+# Node Classification Audit
 A rule held for [Modeling](../../modeling.md), for auditing a node's structural role.
 
 ## The rule

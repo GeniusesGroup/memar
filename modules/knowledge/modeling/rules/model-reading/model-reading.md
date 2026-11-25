@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Model Reading"
+Title: "Model Reading"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Model Reading
+# Model Reading
 A rule held for [Modeling](../../modeling.md), applying before a model is critiqued or extended.
 
 ## The rule

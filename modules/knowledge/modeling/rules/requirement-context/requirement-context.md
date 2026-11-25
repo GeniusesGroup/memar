@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Requirement Context"
+Title: "Requirement Context"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Requirement Context
+# Requirement Context
 A rule held for [Modeling](../../modeling.md), for reopening a requirement before modeling its proposed mechanism.
 
 ## The rule

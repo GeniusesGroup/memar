@@ -1,9 +1,9 @@
 ---
-Title: "Label Rule — No Mint From Free Text"
+Title: "No Mint From Free Text"
 Labels: Draft
 Start Date: 2026-11-22
 ---
-# Label Rule — No Mint From Free Text
+# No Mint From Free Text
 A rule held for [Label](../../label.md).
 
 ## The rule

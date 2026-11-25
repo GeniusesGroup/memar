@@ -1,9 +1,9 @@
 ---
-Title: "Modeling Rule — Implementation Contamination"
+Title: "Implementation Contamination"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Modeling Rule — Implementation Contamination
+# Implementation Contamination
 A rule held for [Modeling](../../modeling.md), for separating the domain model from a technical source.
 
 ## The rule

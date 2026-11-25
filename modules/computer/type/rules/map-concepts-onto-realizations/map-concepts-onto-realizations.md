@@ -1,9 +1,9 @@
 ---
-Title: "Type Rule — Map Concepts onto Realizations"
+Title: "Map Concepts onto Realizations"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Type Rule — Map Concepts onto Realizations
+# Map Concepts onto Realizations
 A rule of this repository, held for [Type](../../type.md), for turning identified concepts into named realizations. It applies after [Modeling](../../../../../modules/knowledge/modeling/modeling.md) has decided that a concept exists.
 
 ## The rule

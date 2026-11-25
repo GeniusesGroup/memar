@@ -1,8 +1,8 @@
 ---
-Title: "Label Rule — One Declaration per Label"
+Title: "One Declaration per Label"
 Start Date: 2026-11-01
 ---
-# Label Rule — One Declaration per Label
+# One Declaration per Label
 A rule of this repository, held for [Label](../../label.md), so that every word that is a label has one address a reader or a search can open. It applies with [One Type per File](../../../../computer/type/rules/one-type-per-file/one-type-per-file.md): a label is a Type, and its declaration is that Type's file.
 
 ## The rule

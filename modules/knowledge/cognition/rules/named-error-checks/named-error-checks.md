@@ -1,9 +1,9 @@
 ---
-Title: "Cognition Rule — Named-Error Checks"
+Title: "Named-Error Checks"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Cognition Rule — Named-Error Checks
+# Named-Error Checks
 A rule held for [Cognition](../../cognition.md), for checking the named errors that can distort critique.
 
 ## The rule

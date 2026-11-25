@@ -1,9 +1,9 @@
 ---
-Title: "Type Rule — Structure Is Fixed by Definition"
+Title: "Structure Is Fixed by Definition"
 Labels: Draft
 Start Date: 2026-11-09
 ---
-# Type Rule — Structure Is Fixed by Definition
+# Structure Is Fixed by Definition
 A rule of this repository, held for [Type](../../type.md), for the operational checks of [Structure Is Fixed by Definition](../../type.md#structure-is-fixed-by-definition). It applies when designing, reviewing, or accepting a mechanism that runs after a system is realized.
 
 ## The rule
