@@ -1,8 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp Capsule_Field in "modules/computer/capsule/protocol/field.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
-// Opaque, equality-comparable revision of one File's metadata field set.
+// Reserved Metadata field used to detect changes to the field set. The filesystem updates it
+// with each successful field mutation; callers cannot set or remove it directly.
 tp File_Metadata_Revision ab {
+    Capsule_Field
     String
 }
+
+tp GetFileMetadataRevision mt (self File_Metadata_Revision) () (revision String)
+

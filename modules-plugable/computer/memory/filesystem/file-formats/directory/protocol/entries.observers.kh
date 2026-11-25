@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Directory_Entries in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/entries.kh"
+
+tp Observer_Directory_Entries ab
+
+tp GetDirectoryEntries mt (self Observer_Directory_Entries) () (entries Directory_Entries)

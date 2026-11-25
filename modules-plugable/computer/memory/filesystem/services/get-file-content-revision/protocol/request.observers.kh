@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Get_File_Content_Revision_Request in "modules-plugable/computer/memory/filesystem/services/get-file-content-revision/protocol/request.kh"
+
+tp Observer_Request_Get_File_Content_Revision ab
+tp GetRequest mt (self Observer_Request_Get_File_Content_Revision) () (value Get_File_Content_Revision_Request)

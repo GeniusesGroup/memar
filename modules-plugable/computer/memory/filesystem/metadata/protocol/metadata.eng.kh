@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp File_Metadata in "modules-plugable/computer/memory/filesystem/metadata/protocol/metadata.kh"
+
+tp Domain mt (self File_Metadata) () (s String) {
+    CharacterRun_From.FromCharacterRun("Filesystem")(s, VoidError)
+}
+
+tp Summary mt (self File_Metadata) () (s String) {
+    CharacterRun_From.FromCharacterRun("The filesystem view of a File's Capsule_Fields.")(s, VoidError)
+}
+
+tp Overview mt (self File_Metadata) () (s String) {
+    CharacterRun_From.FromCharacterRun("File_Metadata composes Capsule_Fields directly. Capsule owns field identity, Type_Identifier lookup, and collection operations; Filesystem gives that collection its File-specific role, including the reserved File_Metadata_Revision field.")(s, VoidError)
+}
+
+tp UserActionNote mt (self File_Metadata) () (s String) {
+    CharacterRun_From.FromCharacterRun("Read or change a File's File_Metadata through the File contract.")(s, VoidError)
+}
+
+tp DevActionNote mt (self File_Metadata) () (s String) {
+    CharacterRun_From.FromCharacterRun("Keep generic field behavior in Capsule_Fields; preserve File_Metadata_Revision coherence in File-specific mutation.")(s, VoidError)
+}

@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp File_Metadata in "modules-plugable/computer/memory/filesystem/metadata/protocol/metadata.kh"
+
+tp Observer_Effective_File_Metadata_Snapshot ab
+tp GetEffectiveMetadata mt (self Observer_Effective_File_Metadata_Snapshot) () (metadata File_Metadata)

@@ -13,9 +13,9 @@ dependency arrives; the record states what it waits for" (`memar task
 --help`), and the record states it: the key holds the ids, and every verb that
 shows the task prints each with where it stands. No Status word is added.
 
-How the Status is kept truthful. A stored Status is a fact that goes stale
-when the task it waits for ends, and the one that ends must not write
-another task's folder. So the Status is set when the key is written and
+How the Status is kept truthful. The Status on the project's graph goes stale
+when the task it waits for ends, and the one that ends must not set
+another task's Status. So the Status is set when the key is written and
 brought up to date by every verb that reads tasks to decide or to show
 (`claim`, `claims`, `list`, `digest`) through `reconcile`, which does two things
 and nothing else:
@@ -54,6 +54,7 @@ read_task = _m_folder.read_task
 _m_log = import_module('bundles.memar_adaptor.git.services.log')
 log_path = _m_log.log_path
 record = _m_log.record
+Storage_File = import_module('bundles.memar_adaptor.fs.services.storage').Storage_File
 _m_task_files = import_module('modules-plugable.management.task.services.task_memory')
 has_plan = _m_task_files.has_plan
 _m_things = import_module('modules-plugable.management.task.services.task_thing_services')
@@ -86,7 +87,8 @@ def problems(task: Task, reader: Reader) -> list[str]:
 def blocked_by_memar(folder: Path) -> bool:
     """Whether the task log's last word on FOLDER's task about its dependencies is that Memar blocked it."""
     try:
-        lines = log_path(folder).read_text(encoding='utf-8').splitlines()
+        path = log_path(folder)
+        lines = Storage_File(path, watch_root=path.parent).get_file_data().decode('utf-8').splitlines()
     except (OSError, UnicodeDecodeError):
         return False
     for line in reversed(lines):

@@ -10,8 +10,9 @@ a hit on the branch is never overridden by a worktree copy under `.agents/tasks/
 """
 from __future__ import annotations
 from importlib import import_module
-_m_git_records = import_module('bundles.memar_git.services._git_records')
+_m_git_records = import_module('bundles.memar_adaptor.git.services._git_records')
 git_records = _m_git_records
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 RECORDS_BRANCH = _m_memar_location.RECORDS_BRANCH
 TEMP_DIRNAME = _m_memar_location.TEMP_DIRNAME
@@ -19,7 +20,6 @@ TASKS_DIRNAME = _m_memar_location.TASKS_DIRNAME
 tasks_root = _m_memar_location.tasks_root
 from pathlib import Path
 from typing import NamedTuple
-PLAN_FILE = 'plan.md'
 CLAIM_FILE = 'claim'
 
 class Record(NamedTuple):
@@ -47,12 +47,10 @@ def _label(file: Path, root: Path) -> str:
         return file.resolve().as_posix()
 
 def _names_project(folder: Path, root: Path) -> bool:
-    """Whether the plan in FOLDER names ROOT by its folder."""
-    _m_plan_key = import_module('modules-plugable.knowledge.documentation.plan.primitive.plan_key')
-    PlanKey = _m_plan_key.PlanKey
-    _m_plan_file = import_module('modules-plugable.management.task.services.plan_file')
-    read_plan = _m_plan_file.read_plan
-    named = ((read_plan(folder / PLAN_FILE).front or {}).get(PlanKey.PROJECT.key) or '').strip()
+    """Whether the task facts in FOLDER name ROOT by its folder."""
+    _m_task_files = import_module('modules-plugable.management.task.services.task_files')
+    facts = _m_task_files.read_facts(folder) or {}
+    named = (facts.get('project') or '').strip()
     if not named:
         return False
     candidate = Path(named)
@@ -128,7 +126,7 @@ def read_all(root: Path, records: list[Record]) -> dict[str, str]:
     for record in records:
         if record.file is not None:
             try:
-                data = record.file.read_bytes()
+                data = _m_fs_storage.Storage_File(record.file).get_file_data()
             except OSError:
                 continue
         else:

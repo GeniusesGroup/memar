@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/protocol/file-uri.kh"
+
+tp Domain mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("فیلد فرادادهٔ مکان فایل‌سیستم")(s, VoidError)
+}
+
+tp Summary mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("یک مقدار URI مکان که مستقیماً به شکل Capsule_Field در Capsule_Fields فایل ذخیره می‌شود")(s, VoidError)
+}
+
+tp Overview mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("File_URI یک Capsule_Field است که در Capsule_Fields فایل ذخیره می‌شود. Type_Identifier آن کلید فیلد است؛ مقدار URI/MemoryAddress آن یک مکان را مشخص می‌کند، نه خود منبع File را. چند File_URI می‌توانند به یک File_Identifier برسند و یک File هم می‌تواند هیچ‌کدام را نداشته باشد. File_Name نام اصلی مستقلی در File است؛ نام مسیر URI می‌تواند متفاوت باشد و سیاست تعارض متعلق به لایه‌های بالاتر است.")(s, VoidError)
+}
+
+tp UserActionNote mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("مقدار canonical از scheme کوچک fs، authority غیرخالی و حساس به بزرگی حروف برای namespace با نویسه‌های unreserved ASCII (حروف، ارقام، خط تیره، نقطه، زیرخط و تیلدا) و مسیر مطلق با جداکنندهٔ / استفاده می‌کند. هر قطعه UTF-8 است؛ بایت‌های unreserved مستقیم می‌مانند و بقیه با percent-encoding و رقم hex بزرگ نوشته می‌شوند. slash کدگذاری‌شده بخشی از همان قطعه می‌ماند. مسیر canonical قطعهٔ خالی، نقطه یا دو نقطه ندارد و جز ریشه با slash تمام نمی‌شود. بزرگی حروف قطعه و صورت Unicode حفظ می‌شود. query و fragment خالی‌اند. برابری URI/MemoryAddress مقدار canonical مکان را مقایسه می‌کند. این قرارداد سیاست نام‌های متعارض یا lookup در Directory را تعیین نمی‌کند.")(s, VoidError)
+}

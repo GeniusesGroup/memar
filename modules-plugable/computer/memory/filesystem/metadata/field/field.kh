@@ -1,8 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Type in "modules/computer/type/protocol/type.kh"
-
-// A metadata field's Type_Identifier is its key; its concrete Type carries its value.
-tp File_Metadata_Field ab {
-    Type
-}

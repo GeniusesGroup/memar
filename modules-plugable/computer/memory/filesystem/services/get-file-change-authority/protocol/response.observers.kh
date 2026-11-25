@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Get_File_Change_Authority_Response in "modules-plugable/computer/memory/filesystem/services/get-file-change-authority/protocol/response.kh"
+
+tp Observer_Response_Get_File_Change_Authority ab
+tp GetResponse mt (self Observer_Response_Get_File_Change_Authority) () (value Get_File_Change_Authority_Response)

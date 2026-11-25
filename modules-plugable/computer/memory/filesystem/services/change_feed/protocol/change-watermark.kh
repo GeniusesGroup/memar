@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp File_Change_Authority_Identifier in "modules-plugable/computer/memory/filesystem/services/change_feed/protocol/change-authority.kh"
+tp File_Change_Sequence in "modules-plugable/computer/memory/filesystem/services/change_feed/protocol/change-sequence.kh"
+
+// One source authority's highest change represented in a consumer's observed state.
+tp File_Change_Watermark ab {
+    File_Change_Authority_Identifier
+    File_Change_Sequence
+}

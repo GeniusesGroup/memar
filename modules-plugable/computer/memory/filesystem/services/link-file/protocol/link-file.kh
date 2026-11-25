@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Link_File in "modules-plugable/computer/memory/filesystem/services/link-file/protocol/request.observers.kh"
+tp Observer_Response_Link_File in "modules-plugable/computer/memory/filesystem/services/link-file/protocol/response.observers.kh"
+
+// Adds one Directory-to-File membership relation; both subjects are identified by File_Identifier.
+// Repeated membership is refused. Linking a Directory beneath itself or any descendant is refused
+// to keep Directory traversal acyclic. Handler reports invalid identifiers or rejected relations.
+tp Link_File ab {
+    Service
+    Observer_Request_Link_File
+    Observer_Response_Link_File
+}

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Mutator_File in "modules-plugable/computer/memory/filesystem/file/protocol/file.mutators.kh"
+
+tp Domain mt (self Mutator_File) () (s String) {
+    CharacterRun_From.FromCharacterRun("Filesystem")(s, VoidError)
+}
+
+tp Summary mt (self Mutator_File) () (s String) {
+    CharacterRun_From.FromCharacterRun("Mutates one File's content and File_Metadata.")(s, VoidError)
+}
+
+tp Overview mt (self Mutator_File) () (s String) {
+    CharacterRun_From.FromCharacterRun("File field mutation and its new File_Metadata_Revision become visible coherently. The revision field is reserved and cannot be set or removed through the field mutation methods. Erase clears content; Destroy fails while the File remains reachable through Directory membership.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Mutator_File) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use the appropriate Set, Remove, Erase, or Destroy operation for the intended File change.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Mutator_File) () (s String) {
+    CharacterRun_From.FromCharacterRun("Keep identity and Directory membership stable when changing File content or File_Metadata.")(s, VoidError)
+}

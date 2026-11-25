@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Unlink_File_Response in "modules-plugable/computer/memory/filesystem/services/unlink-file/protocol/response.kh"
+
+tp Observer_Response_Unlink_File ab
+tp GetResponse mt (self Observer_Response_Unlink_File) () (value Unlink_File_Response)

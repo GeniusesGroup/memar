@@ -1,9 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Storage_Directory in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/directory.kh"
+tp File_Identifier in "modules-plugable/computer/memory/filesystem/file/protocol/identifier.kh"
 
-tp Filesystem_Root ab
-// Returns the root Directory resource. A root need not be assigned a URI; its File_Identifier
-// and membership content remain distinct from any optional URI-valued metadata.
-tp RootDirectory mt (self Filesystem_Root) () (root Storage_Directory, err Error)
+// The root File's Capsule_Fields payload contains the identifier of the root Directory File. This identity
+// is distinct from the root File's own File_Identifier.
+// Filesystem_Root is a File whose format content identifies the root Directory File.
+tp Filesystem_Root ab {
+    File
+}
+
+tp GetRootDirectoryIdentifier mt (self Filesystem_Root) () (identifier File_Identifier, err Error)

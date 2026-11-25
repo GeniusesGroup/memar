@@ -7,7 +7,6 @@ tp Mutator_File_Data ab
 
 // Replaces the complete byte content. A successful call is visible as one whole value;
 // a failed call leaves the previous value visible. Readers never observe a partial
-// replacement. A committed byte change advances File_Content_Revision and the resource-wide
-// File_Change_Sequence, but not File_Metadata_Revision. Any content-cache entry for this
-// File_Identifier is invalidated or primed before return.
+// replacement. Revision publication and change feeds are separate capabilities; this byte
+// mutation contract does not require either of them.
 tp ReplaceFileData mt (self Mutator_File_Data) (data File_Data) (err Error)

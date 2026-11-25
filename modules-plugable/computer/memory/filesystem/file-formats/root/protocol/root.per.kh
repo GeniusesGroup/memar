@@ -4,15 +4,15 @@ vr VoidError in "modules/process/error/protocol/void-error.kh"
 tp Filesystem_Root in "modules-plugable/computer/memory/filesystem/file-formats/root/protocol/root.kh"
 
 tp Domain mt (self Filesystem_Root) () (s String) {
-    CharacterRun_From.FromCharacterRun("ریشهٔ فایل‌سیستم")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("قالب فایل ریشهٔ فایل‌سیستم")(s, VoidError)
 }
 
 tp Summary mt (self Filesystem_Root) () (s String) {
-    CharacterRun_From.FromCharacterRun("منبع Directory ریشه را در فضای نام فایل‌سیستم ارائه می‌کند")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("شناسهٔ File پوشهٔ ریشهٔ فضای نام را نگه می‌دارد")(s, VoidError)
 }
 
 tp Overview mt (self Filesystem_Root) () (s String) {
-    CharacterRun_From.FromCharacterRun("منبع ریشه یک Directory File است. File_Identifier و محتوای عضویت‌های آن به URI نیاز ندارند؛ منابع فرزند از رابطه‌های عضویت پیدا می‌شوند.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Filesystem_Root خودش یک File با قالب اختصاصی است. محتوای آن File_Identifier یک Directory مستقل را مشخص می‌کند و محتوای عضویت آن Directory جداگانه نگهداری می‌شود. resolve کردن ریشه سرویس مستقلی است.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Filesystem_Root) () (s String) {
@@ -20,5 +20,5 @@ tp UserActionNote mt (self Filesystem_Root) () (s String) {
 }
 
 tp DevActionNote mt (self Filesystem_Root) () (s String) {
-    CharacterRun_From.FromCharacterRun("منبع Directory ریشه را بدون نیاز به File_URI برمی‌گرداند؛ منابع فرزند از طریق عضویت‌های Directory پیدا می‌شوند. این Directory کل انتزاع File را به ارث می‌برد.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File ریشه File_Identifier دایرکتوری را ذخیره می‌کند؛ سرویس root-resolver این شناسه را به منبع Directory تبدیل می‌کند.")(s, VoidError)
 }

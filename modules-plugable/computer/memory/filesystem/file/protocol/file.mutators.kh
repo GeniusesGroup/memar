@@ -2,20 +2,18 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 tp Mutator_File_Data in "modules-plugable/computer/memory/filesystem/file/protocol/data.mutators.kh"
-tp Mutator_File_Metadata in "modules-plugable/computer/memory/filesystem/metadata/metadata.mutators.kh"
+tp Capsule_Field in "modules/computer/capsule/protocol/field.kh"
+tp Type_Identifier in "modules/computer/type/protocol/identifier.kh"
 
-// File mutations affect the resource's own content, not its namespace memberships.
 tp Mutator_File ab {
     Mutator_File_Data
-    Mutator_File_Metadata
 }
 
-// A realization may defer persistence only while preserving atomic visibility.
+tp SetFileMetadataField mt (self Mutator_File) (field Capsule_Field) (err Error)
+tp RemoveFileMetadataField mt (self Mutator_File) (identifier Type_Identifier) (err Error)
+
 tp Mutator_File_Save mt (self Mutator_File) () (err Error)
 
-// Destroy this resource. It does not rename or unlink any namespace membership;
-// destruction fails while the resource remains reachable in a namespace.
 tp Mutator_File_Destroy mt (self Mutator_File) () (err Error)
 
-// Clears this resource's content to its empty value without changing its identity.
 tp Mutator_File_Erase mt (self Mutator_File) () (err Error)

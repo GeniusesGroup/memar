@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp File_Data in "modules-plugable/computer/memory/filesystem/file/protocol/data.kh"
+tp File_Content_Revision in "modules-plugable/computer/memory/filesystem/services/content_revision/protocol/revision.kh"
+
+tp Observer_Get_File_Data_Snapshot_Response ab
+tp GetSnapshotFileData mt (self Observer_Get_File_Data_Snapshot_Response) () (data File_Data)
+tp GetSnapshotContentRevision mt (self Observer_Get_File_Data_Snapshot_Response) () (revision File_Content_Revision)

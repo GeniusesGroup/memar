@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp File_Identifier in "modules-plugable/computer/memory/filesystem/file/protocol/identifier.kh"
+tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/protocol/file-uri.kh"
+tp URI_Path in "modules-plugable/net/uri/protocol/path.kh"
+
+tp Get_File_By_Path_Request ab {
+    Process_Request
+}
+tp GetDirectoryFileIdentifier mt (self Get_File_By_Path_Request) () (identifier File_Identifier)
+tp GetBaseFileURI mt (self Get_File_By_Path_Request) () (uri File_URI)
+tp GetURIPath mt (self Get_File_By_Path_Request) () (path URI_Path)

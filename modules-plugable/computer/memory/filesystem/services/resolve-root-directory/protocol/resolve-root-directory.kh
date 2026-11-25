@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Resolve_Root_Directory in "modules-plugable/computer/memory/filesystem/services/resolve-root-directory/protocol/request.observers.kh"
+tp Observer_Response_Resolve_Root_Directory in "modules-plugable/computer/memory/filesystem/services/resolve-root-directory/protocol/response.observers.kh"
+
+// Reads the supplied Root File's payload and returns the File_Identifier of its root Directory.
+// Handler reports an absent root, an unknown identifier, or an identifier that is not a Directory.
+tp Resolve_Root_Directory ab {
+    Service
+    Observer_Request_Resolve_Root_Directory
+    Observer_Response_Resolve_Root_Directory
+}

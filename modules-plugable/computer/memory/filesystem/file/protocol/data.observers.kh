@@ -2,16 +2,9 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 tp File_Data in "modules-plugable/computer/memory/filesystem/file/protocol/data.kh"
-tp File_Content_Revision in "modules-plugable/computer/memory/filesystem/services/content_revision/revision.kh"
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 
 tp Observer_File_Data ab
+
 // Returns one complete byte snapshot exactly as stored. It does not decode text or
-// translate line endings. Missing or unreadable resources return Error. Implementations
-// may serve a cache hit only after its File_Content_Revision matches this resource's current one.
+// translate line endings. Missing or unreadable resources return Error.
 tp GetFileData mt (self Observer_File_Data) () (d File_Data, err Error)
-// Reads a fresh complete byte snapshot and pairs it with the revision for that resource's
-// File_Identifier. `cacheable` is true only when the revision was validated across the read;
-// otherwise the data is still usable but the revision must be ignored and the bytes not
-// admitted to a content cache. Error is reserved for a failed read.
-tp GetFileDataSnapshot mt (self Observer_File_Data) () (d File_Data, revision File_Content_Revision, cacheable Boolean, err Error)

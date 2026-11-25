@@ -2,14 +2,15 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
-tp File_Change_Authority_Identifier in "modules-plugable/computer/memory/filesystem/services/change/authority.kh"
-tp File_Change_Watermark in "modules-plugable/computer/memory/filesystem/services/change/watermark.kh"
+tp File_Change_Authority_Identifier in "modules-plugable/computer/memory/filesystem/services/change_feed/protocol/change-authority.kh"
+tp File_Change_Watermark in "modules-plugable/computer/memory/filesystem/services/change_feed/protocol/change-watermark.kh"
 
-// A duplicate-free vector by authority; a cached view that combines sources retains one
-// watermark per authority. Each source authority replays changes after this cursor; an
-// incomplete retained range requires rebuilding the view.
+// A duplicate-free vector by authority. A consumer tracking several change sources retains
+// one watermark per authority and requests changes after each cursor. An incomplete retained
+// range means continuous observation cannot be established from the available history.
 tp File_Change_Watermarks ab
 
 tp GetNumberOfChangeWatermarks mt (self File_Change_Watermarks) () (count NumberOfElement)
 tp GetChangeWatermarkAt mt (self File_Change_Watermarks) (index NumberOfElement) (watermark File_Change_Watermark, err Error)
 tp GetChangeWatermarkByAuthority mt (self File_Change_Watermarks) (authority File_Change_Authority_Identifier) (watermark File_Change_Watermark, err Error)
+

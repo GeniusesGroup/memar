@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp File_Identifier in "modules-plugable/computer/memory/filesystem/file/protocol/identifier.kh"
+
+tp Link_File_Request ab {
+    Process_Request
+}
+tp GetDirectoryFileIdentifier mt (self Link_File_Request) () (identifier File_Identifier)
+tp GetMemberFileIdentifier mt (self Link_File_Request) () (identifier File_Identifier)

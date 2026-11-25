@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Capsule_Field in "modules/computer/capsule/protocol/field.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+// The File's primary name stem, stored as a Type_Identifier-keyed Metadata field.
+// It excludes the extension. When deriving the pair from a complete primary name, only the final
+// period after at least one preceding character is the separator: `.env` has an empty extension,
+// while `archive.tar.gz` has stem `archive.tar` and extension `gz`. URI locations may carry other
+// names; resolving disagreement is an upper-layer policy.
+tp File_Name ab {
+    Capsule_Field
+    String
+}
+
+tp GetFileName mt (self File_Name) () (name String)

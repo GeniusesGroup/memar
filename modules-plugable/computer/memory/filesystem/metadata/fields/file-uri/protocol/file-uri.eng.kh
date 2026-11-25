@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/protocol/file-uri.kh"
+
+tp Domain mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("Filesystem location metadata field")(s, VoidError)
+}
+
+tp Summary mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("One URI locator value, stored directly as a Capsule_Field in a File's Capsule_Fields")(s, VoidError)
+}
+
+tp Overview mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("File_URI is a Capsule_Field stored in a File's Capsule_Fields. Its Type_Identifier is the key; its URI/MemoryAddress value identifies a location, not the File resource. Multiple File_URI values may resolve to one File_Identifier, and a File may have none. The File's File_Name is a separate primary-name field; URI path names may differ, with conflict policy owned by higher layers.")(s, VoidError)
+}
+
+tp UserActionNote mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self File_URI) () (s String) {
+    CharacterRun_From.FromCharacterRun("Canonical values use the lowercase fs scheme, a nonempty case-sensitive namespace authority made only of ASCII unreserved characters (letters, digits, hyphen, dot, underscore and tilde), and an absolute slash-separated path. Each segment is UTF-8; unreserved bytes remain literal and other bytes use uppercase percent-encoding. An encoded slash remains within its segment. Canonical paths have no empty, dot or dot-dot segments and no trailing slash except for the root. Segment case and Unicode spelling are preserved. Query and fragment are empty. URI/MemoryAddress equality compares the canonical locator value. This contract does not define name-conflict or Directory lookup policy.")(s, VoidError)
+}

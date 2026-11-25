@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp File_Identifier in "modules-plugable/computer/memory/filesystem/file/protocol/identifier.kh"
+
+tp Observer_Response_Get_File_By_Path ab
+tp GetFileIdentifier mt (self Observer_Response_Get_File_By_Path) () (identifier File_Identifier)

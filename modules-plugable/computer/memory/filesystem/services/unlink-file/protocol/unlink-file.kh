@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Unlink_File in "modules-plugable/computer/memory/filesystem/services/unlink-file/protocol/request.observers.kh"
+tp Observer_Response_Unlink_File in "modules-plugable/computer/memory/filesystem/services/unlink-file/protocol/response.observers.kh"
+
+// Removes one membership relation without destroying either File.
+tp Unlink_File ab {
+    Service
+    Observer_Request_Unlink_File
+    Observer_Response_Unlink_File
+}

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
+
+tp Domain mt (self File) () (s String) {
+    CharacterRun_From.FromCharacterRun("Filesystem")(s, VoidError)
+}
+
+tp Summary mt (self File) () (s String) {
+    CharacterRun_From.FromCharacterRun("A resource with a File_Identifier, File_Metadata, and content.")(s, VoidError)
+}
+
+tp Overview mt (self File) () (s String) {
+    CharacterRun_From.FromCharacterRun("A File exists independently of Directory membership and File_URI values. Directory membership and URI locations are separate relations to this resource.")(s, VoidError)
+}
+
+tp UserActionNote mt (self File) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use File_Identifier to refer to the resource independently of its locations.")(s, VoidError)
+}
+
+tp DevActionNote mt (self File) () (s String) {
+    CharacterRun_From.FromCharacterRun("File owns identity, bytes, File_Metadata, and File-specific mutations; it does not own Directory membership.")(s, VoidError)
+}

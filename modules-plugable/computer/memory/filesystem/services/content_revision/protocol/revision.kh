@@ -1,9 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
+tp Observer_File_Content_Revision in "modules-plugable/computer/memory/filesystem/services/content_revision/protocol/revision.observers.kh"
 
 // Opaque, equality-comparable content revision of one File_Identifier resource. Metadata has
 // its own revision; both content and metadata changes advance the File-wide change sequence.
 tp File_Content_Revision ab {
     String
+    Observer_File_Content_Revision
 }
+

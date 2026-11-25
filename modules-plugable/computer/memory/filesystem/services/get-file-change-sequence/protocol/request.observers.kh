@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Get_File_Change_Sequence_Request in "modules-plugable/computer/memory/filesystem/services/get-file-change-sequence/protocol/request.kh"
+
+tp Observer_Request_Get_File_Change_Sequence ab
+tp GetRequest mt (self Observer_Request_Get_File_Change_Sequence) () (value Get_File_Change_Sequence_Request)

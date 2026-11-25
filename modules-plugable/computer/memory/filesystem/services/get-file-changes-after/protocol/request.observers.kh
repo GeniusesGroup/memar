@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Get_File_Changes_After_Request in "modules-plugable/computer/memory/filesystem/services/get-file-changes-after/protocol/request.kh"
+
+tp Observer_Request_Get_File_Changes_After ab
+tp GetRequest mt (self Observer_Request_Get_File_Changes_After) () (value Get_File_Changes_After_Request)

@@ -1,38 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Storage_File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
-tp Observer_Directory_Helpers in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/directory.observers.kh"
-tp Observer_Directory_Entry_Locations in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/uri.observers.kh"
-tp Observer_Directory_Format in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/format.observers.kh"
-tp Mutator_Directory_Helpers in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/directory.mutators.kh"
-tp Mutator_Directory_Membership in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/membership.mutators.kh"
-tp File_Name in "modules-plugable/computer/memory/filesystem/file-formats/directory/membership/name.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+tp File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
+tp Observer_Directory_Entries in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/entries.observers.kh"
 
-// A Directory is a File whose format-defined content records named membership by File_Identifier.
-// It inherits the complete File contract. File itself has no Directory dependency and may exist
-// without any membership or URI. One File may be a member of multiple Directories. The inherited
-// byte snapshot is an opaque encoding of the relation. Directory_Format_Identifier selects
-// logical membership semantics; Directory_Encoding_Identifier selects its byte codec/profile.
-// The selected format declares compatible encodings; filename extensions do not infer either ID.
-// Membership content/revision changes are atomic within this Directory File.
-// URI values and copied child metadata are optional derived views. Cache consumers use the File
-// change-feed contract; when retained history has a gap, they rebuild the view. Erasing this
-// File's content empties membership without destroying child Files.
-// Destroying a Directory requires it to be empty and unreachable through any membership.
-tp Storage_Directory ab {
-    Storage_File
-    Observer_Directory_Helpers
-    Observer_Directory_Entry_Locations
-    Observer_Directory_Format
-    Mutator_Directory_Helpers
-    Mutator_Directory_Membership
+tp Directory ab {
+    File
+    Observer_Directory_Entries
 }
-
-// Returns the child Directory resource named by this membership. The membership content
-// stores the child's File_Identifier; it does not require or store a URI.
-tp Storage_Directory_Directory mt (self Storage_Directory) (name File_Name) (dir Storage_Directory, err Error)
-
-// Returns the File resource named by this membership. The membership content stores the
-// child's File_Identifier; this convenience lookup resolves that identifier to a resource.
-tp Storage_Directory_File mt (self Storage_Directory) (name File_Name) (file Storage_File, err Error)

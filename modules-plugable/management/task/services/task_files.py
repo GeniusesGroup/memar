@@ -4,8 +4,6 @@
 from __future__ import annotations
 from importlib import import_module
 import hashlib
-import os
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
@@ -15,16 +13,14 @@ Task_Error_Changed = _m_errors.Task_Error_Changed
 Task_Error_NotFound = _m_errors.Task_Error_NotFound
 _tl = import_module('modules.management.timeline.services.timeline_files')
 _header = import_module('modules.knowledge.text.services.header_text')
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 read_contents = _tl.read_contents
 latest_content = _tl.latest_content
 write_content = _tl.write_content
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 _generation = import_module('modules-plugable.management.task.services.task_generation')
 plan_skeleton = _m_plan_text.plan_skeleton
-read_bytes = _m_plan_text.read_bytes
 status_word = _m_plan_text.status_word
-REWRITE_ATTEMPTS = _m_plan_text.REWRITE_ATTEMPTS
-REWRITE_PAUSE_SECONDS = _m_plan_text.REWRITE_PAUSE_SECONDS
 _m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
 PLAN = _m_record.PLAN
 REPORT = _m_record.REPORT
@@ -36,32 +32,15 @@ from modules.knowledge.label.primitive.label import Labels
 
 TASK_FACTS_NAME = 'task.yaml'
 AUTHOR = 'memar'
-FACTS = ('title', 'status', 'labels', 'depends_on', 'priority_rank', 'parent', 'conversation', 'project', 'participants', 'start_date', 'writer', 'converted_from')
-FRONT_KEY = {'title': PlanKey.TITLE, 'labels': PlanKey.LABELS, 'depends_on': PlanKey.DEPENDS_ON, 'parent': PlanKey.PARENT, 'conversation': PlanKey.CONVERSATION, 'project': PlanKey.PROJECT, 'start_date': PlanKey.START_DATE}
-BLOCK_FACTS = ('labels', 'participants')
+FACTS = ('title', 'depends_on', 'parent', 'conversation', 'project', 'participants', 'start_date', 'writer', 'converted_from')
+LEGACY_FACTS = ('status', 'labels', 'priority_rank')
+FRONT_KEY = {'title': PlanKey.TITLE, 'depends_on': PlanKey.DEPENDS_ON, 'parent': PlanKey.PARENT, 'conversation': PlanKey.CONVERSATION, 'project': PlanKey.PROJECT, 'start_date': PlanKey.START_DATE}
+BLOCK_FACTS = ('participants',)
 PLAIN_START = '"\'[]{}&*!|>%@`-?#,'
 
 
 def _version(text: str) -> str:
     return hashlib.sha256(text.encode('utf-8')).hexdigest()[:16]
-
-
-def _replace_file(path: Path, make: Callable[[bytes], str]) -> None:
-    for _ in range(REWRITE_ATTEMPTS):
-        data = read_bytes(path)
-        text = make(data)
-        temporary = path.with_name(f'.{path.name}.{os.getpid()}.tmp')
-        try:
-            with temporary.open('w', encoding='utf-8', newline='') as written:
-                written.write(text)
-            if read_bytes(path) == data:
-                os.replace(temporary, path)
-                return
-        except PermissionError:
-            time.sleep(REWRITE_PAUSE_SECONDS)
-        finally:
-            temporary.unlink(missing_ok=True)
-    fail(f'{path} kept changing while it was being rewritten, so nothing was written; try again')
 
 
 def line_end(line: str) -> str:
@@ -73,10 +52,16 @@ def _task_id(task) -> str:
 
 
 def has_task(folder) -> bool:
-    store = import_module('bundles.memar_git.services.task_store')
-    if TASK_FACTS_NAME in store.tree(_task_id(folder)):
+    store = import_module('bundles.memar_adaptor.git.services.task_store')
+    tid = _task_id(folder)
+    if TASK_FACTS_NAME in store.tree(tid):
         return True
-    return isinstance(folder, Path) and (folder / TASK_FACTS_NAME).is_file()
+    if isinstance(folder, Path) and (folder / TASK_FACTS_NAME).is_file():
+        return True
+    if isinstance(folder, str):
+        disk = import_module('bundles.memar.services.location.memar_location').task_dir(folder)
+        return disk.is_dir() and (disk / TASK_FACTS_NAME).is_file()
+    return False
 
 
 def has_plan(folder) -> bool:
@@ -84,13 +69,17 @@ def has_plan(folder) -> bool:
 
 
 def read_facts(folder) -> dict | None:
-    store = import_module('bundles.memar_git.services.task_store')
-    data = store.tree(_task_id(folder)).get(TASK_FACTS_NAME)
+    store = import_module('bundles.memar_adaptor.git.services.task_store')
+    tid = _task_id(folder)
+    data = store.tree(tid).get(TASK_FACTS_NAME)
     if data is not None:
         return _header.parse(data.decode('utf-8-sig').splitlines())
-    if isinstance(folder, Path) and (folder / TASK_FACTS_NAME).is_file():
-        return _header.parse(read_bytes(folder / TASK_FACTS_NAME).decode('utf-8-sig').splitlines())
-    return None
+    disk = folder if isinstance(folder, Path) else import_module('bundles.memar.services.location.memar_location').task_dir(tid)
+    try:
+        data = _m_fs_storage.Storage_File(disk / TASK_FACTS_NAME, watch_root=disk).get_file_data()
+    except OSError:
+        return None
+    return _header.parse(data.decode('utf-8-sig').splitlines())
 
 
 def _front_of(facts: dict, task: str | None) -> tuple:
@@ -108,9 +97,22 @@ def plan_front(folder) -> tuple | None:
     return _front_of(facts, _task_id(folder))
 
 
+def _disk_folder(folder) -> Path:
+    if isinstance(folder, Path) and folder.is_dir():
+        return folder
+    disk = import_module('bundles.memar.services.location.memar_location').task_dir(_task_id(folder))
+    if disk.is_dir():
+        return disk
+    return Path(_task_id(folder))
+
+
 def _latest_path(folder, kind: str) -> Path:
-    content = latest_content(folder, kind)
-    return Path(_task_id(folder)) / (_tl.content_name(content.number) if content else TASK_FACTS_NAME)
+    content = latest_content(_disk_folder(folder), kind)
+    name = _tl.content_name(content.number) if content else TASK_FACTS_NAME
+    disk = _disk_folder(folder)
+    if disk.is_dir():
+        return disk / name
+    return Path(_task_id(folder)) / name
 
 
 def plan_path(folder: Path) -> Path:
@@ -174,10 +176,16 @@ def facts_bytes(facts: dict) -> bytes:
     return _header.render({key: facts[key] for key in FACTS if key in facts}, BLOCK_FACTS, BLOCK_FACTS).encode('utf-8')
 
 
+def legacy_facts_bytes(facts: dict) -> bytes:
+    """Serialize facts including legacy keys still read from old task.yaml on the records branch."""
+    ordered = {key: facts[key] for key in (*FACTS, *LEGACY_FACTS) if key in facts}
+    return _header.render(ordered, (*BLOCK_FACTS, 'labels'), (*BLOCK_FACTS, 'labels')).encode('utf-8')
+
+
 def write_facts(folder, facts: dict) -> None:
     """Write facts onto the records branch for the task id (folder Path or id string)."""
-    store = import_module('bundles.memar_git.services.task_store')
-    refused = import_module('bundles.memar_git.services.branch').RecordRefused
+    store = import_module('bundles.memar_adaptor.git.services.task_store')
+    refused = import_module('bundles.memar_adaptor.git.services.branch').RecordRefused
     task = _task_id(folder)
     project = facts.get('project')
     try:
@@ -186,14 +194,14 @@ def write_facts(folder, facts: dict) -> None:
         fail(f'task {task} could not be recorded on the records branch ({error})')
 
 
-def create_task(folder, task: str, title: str, parent, conversation, project: Path, status: str, labels, depends_on) -> None:
+def create_task(folder, task: str, title: str, parent, conversation, project: Path, depends_on) -> None:
     opened = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    write_facts(task, {'title': title, 'status': status_word(status), 'labels': '\n'.join(labels.lines()) if labels else '', 'depends_on': depends_on, 'parent': parent, 'conversation': conversation, 'project': project, 'start_date': opened, 'writer': _generation.TASK_TYPE_UUID})
+    write_facts(task, {'title': title, 'depends_on': depends_on, 'parent': parent, 'conversation': conversation, 'project': project, 'start_date': opened, 'writer': _generation.TASK_IDENTIFIER})
 
 
 def _yaml_write(task_id: str, fact: str, value: str, expected: str, project=None) -> str:
-    store = import_module('bundles.memar_git.services.task_store')
-    refused = import_module('bundles.memar_git.services.branch').RecordRefused
+    store = import_module('bundles.memar_adaptor.git.services.task_store')
+    refused = import_module('bundles.memar_adaptor.git.services.branch').RecordRefused
     data = store.tree(task_id).get(TASK_FACTS_NAME)
     if data is None:
         raise Task_Error_NotFound()
@@ -201,7 +209,7 @@ def _yaml_write(task_id: str, fact: str, value: str, expected: str, project=None
     if _version(pairs.get(fact, '')) != expected:
         raise Task_Error_Changed()
     pairs[fact] = value
-    ordered = {key: pairs[key] for key in (*FACTS, *pairs) if key in pairs}
+    ordered = {key: pairs[key] for key in (*FACTS, *LEGACY_FACTS, *pairs) if key in pairs}
     rendered = _header.render(ordered, BLOCK_FACTS, BLOCK_FACTS).encode('utf-8')
     try:
         store.put_files(task_id, {TASK_FACTS_NAME: rendered}, Path(project) if project is not None else None, message=f'Record task {task_id}\n')
@@ -232,15 +240,9 @@ class FileTaskStores:
     def read_status(self, project, task) -> tuple:
         return self._read(project, task, 'status')
 
-    def replace_status(self, project, task, status: str, expected: str) -> str:
-        return self._replace(project, task, 'status', status_word(status), expected)
-
     def read_labels(self, project, task) -> tuple:
         text, version = self._read(project, task, 'labels')
         return (Labels.read(text), version)
-
-    def replace_labels(self, project, task, labels, expected: str) -> str:
-        return self._replace(project, task, 'labels', '\n'.join(labels.lines()), expected)
 
     def read_depends_on(self, project, task) -> tuple:
         dependency = import_module('modules-plugable.management.task.services.dependency')
@@ -252,9 +254,6 @@ class FileTaskStores:
 
     def read_priority_rank(self, project, task) -> tuple:
         return self._read(project, task, 'priority_rank')
-
-    def replace_priority_rank(self, project, task, rank: str, expected: str) -> str:
-        return self._replace(project, task, 'priority_rank', str(rank), expected)
 
 
 def stores_at(folder) -> FileTaskStores:

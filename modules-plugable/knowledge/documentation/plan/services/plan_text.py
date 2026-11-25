@@ -43,8 +43,7 @@ What a waiting task is about, and what act it is, are the plan's `labels`
 `modules/knowledge/label/primitive/topic.py` and `modules/management/task/labels/task_kind.py` declare the kinds the plan
 carries): as many as the task needs, one `- Kind: word` line each in a block
 under the key, so that `claims` can give one agent the tasks of one topic and
-keep its context on it. A label is added or removed by one line
-(`task_plan_labels`).
+keep its context on it.
 
 One Status vocabulary serves every Memar document (modules-plugable/knowledge/documentation/documentation.md,
 section Status), declared once in `modules/knowledge/status/primitive/status.py`; the Statuses a plan may
@@ -64,17 +63,16 @@ lasting open state belongs in that topic's handoff, and closing by type moves
 it there, so a plan that outlived its folder would be a second handoff nobody
 maintains.
 
-A plan is changed one front-matter field at a time, each field in a file of its own beside this one:
-`task_plan_status` and `task_plan_labels`, each
-with its field's words and checks, over `task_plan_rewrite`, the one way a plan's lines are
-replaced. Priority_Rank is not a plan field: it is set through Thing. This file holds what they and every reader share: the shape, the front matter, and the
-reading.
+A plan's Status is set through the status module (modules-plugable/knowledge/label/status/status.md), over
+`task_plan_rewrite`, the one way a plan's lines are replaced. Priority_Rank is not a plan field: it is set through Thing.
+This file holds what every reader shares: the shape, the front matter, and the reading.
 """
 from __future__ import annotations
-from modules.knowledge.label.labels.Status import Label_Status
-from modules.identity.thing.labels.Complete import Label_Complete
-from modules.identity.thing.labels.Active import Label_Active
 from importlib import import_module
+Label_Status = import_module('modules-plugable.knowledge.label.status.labels.Status').Label_Status
+Label_Complete = import_module('modules-plugable.knowledge.label.status.labels.Complete').Label_Complete
+Label_Active = import_module('modules-plugable.knowledge.label.status.labels.Active').Label_Active
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 import time
 from pathlib import Path
 from typing import NamedTuple
@@ -85,7 +83,7 @@ REPORT = _m_record.REPORT
 _m_plan_key = import_module('modules-plugable.knowledge.documentation.plan.primitive.plan_key')
 PlanKey = _m_plan_key.PlanKey
 from modules.knowledge.label.primitive.label import Labels
-EARLIER_SHAPE_REMEDY = "only today's shape is read, which `memar task ensure --help` shows; rewrite it in that shape"
+EARLIER_SHAPE_REMEDY = "only today's shape is read, which `memar task_ensure --help` shows; rewrite it in that shape"
 EARLIER_STATUS_WORDS = ('open', 'done')
 EARLIER_LABEL_KEYS = ('topic', 'kind')
 STATUS_WRITTEN = 'Status'
@@ -186,14 +184,15 @@ def is_complete(status: str) -> bool:
     """Whether STATUS says the task is finished: the word complete, in any case, and no other."""
     return Label_Status.read(status) is Label_Complete
 
-def read_bytes(path: Path) -> bytes:
-    """PATH's bytes, trying again when Windows refuses the read for the moment another process replaces the plan."""
+def _read_cached_bytes(path: Path) -> bytes:
+    """PATH's bytes for read-only plan parsing, with the task tree as its change-notification root."""
+    storage = _m_fs_storage.Storage_File(path, watch_root=path.parent.parent)
     for _ in range(REWRITE_ATTEMPTS):
         try:
-            return path.read_bytes()
+            return storage.get_file_data()
         except PermissionError:
             time.sleep(REWRITE_PAUSE_SECONDS)
-    return path.read_bytes()
+    return storage.get_file_data()
 
 def read_plan(path: Path) -> Plan:
     """PATH's front matter, None when absent, and its status; an empty status means the plan has none.
@@ -206,11 +205,14 @@ def read_plan(path: Path) -> Plan:
     written; nothing else gives a plan a status. A plan in an earlier shape
     reads as one with no status, and `plan_shape_problem` says why.
     """
-    if not path.exists():
+    try:
+        data = _read_cached_bytes(path)
+    except FileNotFoundError:
         held = import_module('modules-plugable.management.task.services.task_files').plan_front(path.parent)
         if held is not None:
             return Plan(*held)
-    lines = read_bytes(path).decode('utf-8-sig').splitlines()
+        raise
+    lines = data.decode('utf-8-sig').splitlines()
     front, _ = front_matter(lines)
     if front is not None:
         front = PLAN.current({key.lower(): value for key, value in front.items() if key == front_key(key)})
@@ -249,16 +251,19 @@ def plan_shape_problem(lines: list[str]) -> str | None:
 def plan_text_problem(path: Path) -> str | None:
     """`plan_shape_problem` of the plan at PATH; None when it is not in an earlier shape or cannot be read."""
     try:
-        return plan_shape_problem(read_bytes(path).decode('utf-8-sig').splitlines())
+        return plan_shape_problem(_read_cached_bytes(path).decode('utf-8-sig').splitlines())
     except (OSError, UnicodeDecodeError):
         return None
 
 def part_text(path: Path, part: str) -> str:
     """What PATH says under its `## PART` heading, up to the next `##`, stripped; empty when it has none."""
-    held = None
-    if not path.exists():
+    try:
+        lines = _read_cached_bytes(path).decode('utf-8-sig').splitlines()
+    except FileNotFoundError:
         held = import_module('modules-plugable.management.task.services.task_files').plan_body(path.parent)
-    lines = held.splitlines() if held is not None else read_bytes(path).decode('utf-8-sig').splitlines()
+        if held is None:
+            raise
+        lines = held.splitlines()
     found: list[str] | None = None
     for line in lines:
         if line.startswith('## '):

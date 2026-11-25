@@ -1,8 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
-
-// Selects the byte codec/profile that represents a Directory's logical content.
-tp Directory_Encoding_Identifier ab {
-    Identifier
-}
