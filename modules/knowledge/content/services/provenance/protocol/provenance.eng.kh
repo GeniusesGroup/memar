@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Content_Provenance in "./provenance.kh"
+
+tp Domain mt (self Content_Provenance) () (s String) {
+	CharacterRun_From.FromCharacterRun("content")(s, VoidError)
+}
+
+tp Name mt (self Content_Provenance) () (s String) {
+	CharacterRun_From.FromCharacterRun("content provenance")(s, VoidError)
+}
+
+tp Summary mt (self Content_Provenance) () (s String) {
+	CharacterRun_From.FromCharacterRun("attach authorship User and bag provenance fields without minting adaptors as Users")(s, VoidError)
+}

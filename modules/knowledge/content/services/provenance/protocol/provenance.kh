@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Content_Provenance_Attachment in "./attachment.kh"
+
+tp Content_Provenance ab {
+	Service
+}
+

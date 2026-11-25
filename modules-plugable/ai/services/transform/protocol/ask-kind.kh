@@ -1,0 +1,35 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// Transform asks Agency may place as Content in the bag. Concepts (human, dog, …)
+// stay ordinary Content. Several asks may share one datum (multi-ask / SIMD-like).
+// Former ai/{image,text,voice} dt-type compounds map onto these asks; see ai.md.
+
+tp AI_Transform_Ask_Kind ab
+
+tp Detect ab { AI_Transform_Ask_Kind }
+tp Verify ab { AI_Transform_Ask_Kind }
+tp Count ab { AI_Transform_Ask_Kind }
+tp EstimateAge ab { AI_Transform_Ask_Kind }
+tp EstimateGender ab { AI_Transform_Ask_Kind }
+tp EstimatePose ab { AI_Transform_Ask_Kind }
+tp ReadPlate ab { AI_Transform_Ask_Kind }
+tp RecognizeScript ab { AI_Transform_Ask_Kind }
+tp Colorize ab { AI_Transform_Ask_Kind }
+tp RemoveBackground ab { AI_Transform_Ask_Kind }
+tp Caption ab { AI_Transform_Ask_Kind }
+tp RenderImage ab { AI_Transform_Ask_Kind }
+tp DescribeImage ab { AI_Transform_Ask_Kind }
+tp Translate ab { AI_Transform_Ask_Kind }
+tp Summarize ab { AI_Transform_Ask_Kind }
+tp Label ab { AI_Transform_Ask_Kind }
+tp PredictText ab { AI_Transform_Ask_Kind }
+tp DetectPunctuation ab { AI_Transform_Ask_Kind }
+tp CorrectPunctuation ab { AI_Transform_Ask_Kind }
+tp DetectSpelling ab { AI_Transform_Ask_Kind }
+tp CorrectSpelling ab { AI_Transform_Ask_Kind }
+tp Lemmatize ab { AI_Transform_Ask_Kind }
+tp DetectOffense ab { AI_Transform_Ask_Kind }
+tp Subtitle ab { AI_Transform_Ask_Kind }
+tp AnalyzeSentiment ab { AI_Transform_Ask_Kind }
+tp RenderVoice ab { AI_Transform_Ask_Kind }
+tp Transcribe ab { AI_Transform_Ask_Kind }

@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+// Keep fields for Model-produced Content (see provenance.md). Graph realization: ../graph_provenance.py
+
+// bag_content_ids is the ordered bag summary as a single string of ids (comma-joined in the scaffold).
+
+tp Content_Provenance_Attachment ab
+
+tp GetAuthor mt (self Content_Provenance_Attachment) () (user String)
+
+tp GetModelVersion mt (self Content_Provenance_Attachment) () (version String)
+
+tp GetBagContentIDs mt (self Content_Provenance_Attachment) () (ids String)
+
+tp GetAdaptor mt (self Content_Provenance_Attachment) () (adaptor String)
