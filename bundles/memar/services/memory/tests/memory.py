@@ -29,7 +29,7 @@ suite_scratch = _m_test_scratch.suite_scratch
 _m_store = import_module('modules.computer.memory.store.protocol.store')
 _m_store_errors = import_module('modules.computer.memory.store.errors.errors')
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
-_m_record = import_module('modules-plugable.computer.memory.store.record.record')
+_m_record = import_module('modules-plugable.computer.memory.record.record')
 _m_preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
 memory = import_module('bundles.memar.services.memory.memory')
 Capability = _m_store.Capability
@@ -163,9 +163,7 @@ class Malformed(Fixture):
 class InTheEntryPoint(unittest.TestCase):
 
     def test_the_entry_point_declares_this_open(self) -> None:
-        spec = importlib.util.spec_from_loader('memar_launcher', SourceFileLoader('memar_launcher', str(SCRIPTS / 'memar')))
-        launcher = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(launcher)
+        launcher = importlib.import_module('bundles.memar_adaptor.cli.router')
         self.assertIs(launcher.open, memory.open)
 def bare(path):
     source = Path(path).read_text(encoding='utf-8')

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from modules.identity.identifier.spelling import parse, text
 TIER = 'unit'
 BUDGET_SECONDS = 60
 import os
@@ -10,7 +11,6 @@ import tempfile
 import types
 import unittest
 import unittest.mock
-import uuid
 from importlib import import_module
 from pathlib import Path
 TESTS = Path(__file__).resolve().parent
@@ -23,19 +23,19 @@ sys.dont_write_bytecode = True
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 _m_store = import_module('modules.computer.memory.store.protocol.store')
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
-_m_graph = import_module('modules-plugable.computer.memory.store.graph.graph')
+_m_graph = import_module('modules-plugable.math.graph.graph')
 _m_preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
 memory = import_module('bundles.memar.services.memory.memory')
-Needs = import_module('modules-plugable.computer.memory.store.record.record').Needs
+Needs = import_module('modules-plugable.computer.memory.record.record').Needs
 OpeningRefusal = memory.OpeningRefusal
 OpenRefused = memory.OpenRefused
 Graph_Store = _m_graph.Graph_Store
 Graph_PutEdge = _m_graph.Graph_PutEdge
 Graph_ListSidesQuery = _m_graph.Graph_ListSidesQuery
-REL = uuid.UUID('01900000-0000-7000-8000-000000000001').bytes
-REV = uuid.UUID('01900000-0000-7000-8000-000000000002').bytes
-FROM = uuid.UUID('019a2000-0000-7000-8000-000000000001')
-TO = uuid.UUID('019a2000-0000-7000-8000-000000000002')
+REL = parse('01900000-0000-7000-8000-000000000001')
+REV = parse('01900000-0000-7000-8000-000000000002')
+FROM = parse('019a2000-0000-7000-8000-000000000001')
+TO = parse('019a2000-0000-7000-8000-000000000002')
 
 class StandIn:
 
@@ -62,14 +62,14 @@ class Fixture(unittest.TestCase):
             each.close()
 
     def open_graph(self):
-        files = import_module('modules-plugable.computer.memory.store.files.files')
+        files = import_module('bundles.memar_adaptor.fs.services.store_adapter.filesystem')
         opened = memory.open_graph(self.project, Needs())
         self.media.extend(files._OPEN.values())
         return opened
 
     def stand_in(self) -> None:
         module = types.SimpleNamespace(bind=lambda project, class_name: StandIn(self.parameters))
-        patch = unittest.mock.patch.object(memory, 'adapter_module', lambda name: module if name == 'stand-in' else import_module('modules-plugable.computer.memory.store.files.files') if name == 'files' else None)
+        patch = unittest.mock.patch.object(memory, 'adapter_module', lambda name: module if name == 'stand-in' else import_module('bundles.memar_adaptor.fs.services.store_adapter.filesystem') if name == 'files' else None)
         patch.start()
         self.addCleanup(patch.stop)
 
@@ -92,9 +92,9 @@ class Opens(Fixture):
         opened = memory.open_graph(self.project, Needs())
         self.assertIsInstance(opened, Graph_Store)
         self.assertEqual(opened.layout, _m_graph.LAYOUT_COMPACT)
-        ref = opened.put_edge(Graph_PutEdge(opened.layout, FROM.bytes, REL, TO.bytes, REV))
+        ref = opened.put_edge(Graph_PutEdge(opened.layout, FROM, REL, TO, REV))
         self.assertIsInstance(ref, bytes)
-        self.assertEqual([each.To for each in opened.list_sides(Graph_ListSidesQuery(FROM.bytes, REL))], [TO.bytes])
+        self.assertEqual([each.To for each in opened.list_sides(Graph_ListSidesQuery(FROM, REL))], [TO])
 
     def test_the_layout_key_names_the_layout_of_the_graph(self) -> None:
         self.stand_in()
@@ -126,27 +126,27 @@ class Refuses(Fixture):
 
 class OverFiles(Fixture):
 
-    def test_the_edges_stand_in_a_file_per_vertex_named_by_the_bare_uuid_and_survive_a_reopen(self) -> None:
+    def test_the_edges_stand_in_a_file_per_vertex_named_by_the_identifier_and_survive_a_reopen(self) -> None:
         self.stand_in()
         self.prefer('memory: graph=files')
         opened = self.open_graph()
-        self.assertIsInstance(opened.put_edge(Graph_PutEdge(opened.layout, FROM.bytes, REL, TO.bytes, REV)), bytes)
+        self.assertIsInstance(opened.put_edge(Graph_PutEdge(opened.layout, FROM, REL, TO, REV)), bytes)
         opened.close()
-        names = sorted((each.name for each in self.project.rglob('*') if each.is_file() and each.name in (str(FROM), str(TO))))
-        self.assertEqual(names, sorted([str(FROM), str(TO)]))
+        names = sorted((each.name for each in self.project.rglob('*') if each.is_file() and each.name in (text(FROM), text(TO))))
+        self.assertEqual(names, sorted([text(FROM), text(TO)]))
         again = self.open_graph()
-        self.assertEqual([each.To for each in again.list_sides(Graph_ListSidesQuery(FROM.bytes, REL))], [TO.bytes])
+        self.assertEqual([each.To for each in again.list_sides(Graph_ListSidesQuery(FROM, REL))], [TO])
 
     def test_the_absent_side_holds_over_the_files_medium(self) -> None:
         self.stand_in()
         self.prefer('memory: graph=files')
         opened = self.open_graph()
-        self.assertIsInstance(opened.put_edge(Graph_PutEdge(opened.layout, FROM.bytes, REL, TO.bytes, REV)), bytes)
+        self.assertIsInstance(opened.put_edge(Graph_PutEdge(opened.layout, FROM, REL, TO, REV)), bytes)
         step = _m_graph.Graph_Pattern_Step(_m_graph.DIRECTION_OUT, REL, 0, 1, b'', False, True)
-        alone = uuid.UUID(int=TO.int + 9).bytes
+        alone = (int.from_bytes(TO, 'big') + 9).to_bytes(16, 'big')
         rows = opened.match(_m_graph.Graph_Pattern(2, [step], 0, alone, True, 5))
         self.assertEqual([[each.Slot for each in row] for row in rows], [[0]])
-        self.assertEqual(opened.match(_m_graph.Graph_Pattern(2, [step], 0, FROM.bytes, True, 5)), [])
+        self.assertEqual(opened.match(_m_graph.Graph_Pattern(2, [step], 0, FROM, True, 5)), [])
 
 class OverMemarGit(Fixture):
 
@@ -172,11 +172,11 @@ class OverMemarGit(Fixture):
     def test_the_edges_survive_a_reopen_and_leave_the_working_tree_and_every_branch_alone(self) -> None:
         self.prefer('memory: graph=memar-git')
         opened = self.reopen()
-        self.assertIsInstance(opened.put_edge(Graph_PutEdge(opened.layout, FROM.bytes, REL, TO.bytes, REV)), bytes)
+        self.assertIsInstance(opened.put_edge(Graph_PutEdge(opened.layout, FROM, REL, TO, REV)), bytes)
         opened.close()
         again = self.reopen()
-        self.assertEqual([each.To for each in again.list_sides(Graph_ListSidesQuery(FROM.bytes, REL))], [TO.bytes])
-        self.assertEqual([each for each in self.project.rglob('*') if each.is_file() and each.name in (str(FROM), str(TO))], [])
+        self.assertEqual([each.To for each in again.list_sides(Graph_ListSidesQuery(FROM, REL))], [TO])
+        self.assertEqual([each for each in self.project.rglob('*') if each.is_file() and each.name in (text(FROM), text(TO))], [])
         self.assertEqual(self.git('for-each-ref', '--format=%(refname)', 'refs/heads'), '')
         self.assertEqual(self.git('for-each-ref', '--format=%(refname)', 'refs/memar'), 'refs/memar/graph')
 

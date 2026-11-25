@@ -2,9 +2,12 @@
 
 tp Process_Services in "modules/process/services/protocol/services.kh"
 tp Memar_Memory_Open in "bundles/memar/services/memory/protocol/memory-open.kh"
+tp Memar_Memory_Open_Graph in "bundles/memar/services/memory/services/open-graph/protocol/open-graph.kh"
 
 tp Memar_Memory_Services ab {
     Process_Services
 }
 
 tp GetOpen mt (self Memar_Memory_Services) () (open Memar_Memory_Open)
+
+tp GetOpenGraph mt (self Memar_Memory_Services) () (open Memar_Memory_Open_Graph)

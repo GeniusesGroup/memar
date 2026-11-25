@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Memory_Open_Graph in "bundles/memar/services/memory/services/open-graph/protocol/open-graph.kh"
+
+tp Domain mt (self Memar_Memory_Open_Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Memory")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Memory_Open_Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("Opens one identified Graph using the project's configured memory realization.")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Memory_Open_Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("The request identifies the Graph and declares the lower-memory capabilities required. The successful response provides the core Graph abstraction. The Handler may refuse with Error_Memar_Memory_NotBound when the project does not bind the Graph realization, Error_Memar_Memory_LessThanNeeded when the bound adapter cannot meet the declared needs, Error_Memar_Memory_SharedStore when another class shares its Store, or Error_Memar_Memory_Malformed when project configuration is invalid or names no available adapter. The service does not expose a Graph_Store, storage address, or layout. Project and adapter configuration determine the realization; the returned Graph follows the core Graph contract.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Memory_Open_Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Memory_Open_Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("The former OpenGraph action method on the service abstraction is replaced by separate Request and Response types. The Python realization remains migration code until it preserves Graph, Node, and Edge identities and implements the core Graph operations.")(s, VoidError)
+}

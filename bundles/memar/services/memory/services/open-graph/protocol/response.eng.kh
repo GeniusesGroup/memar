@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Memory_Open_Graph_Response in "bundles/memar/services/memory/services/open-graph/protocol/response.kh"
+
+tp Domain mt (self Memar_Memory_Open_Graph_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Memory")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Memory_Open_Graph_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("The opened core Graph.")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Memory_Open_Graph_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("The successful response is itself a Graph: it composes the core Graph abstraction. Invocation failures are reported by the service Handler, not by the response.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Memory_Open_Graph_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Memory_Open_Graph_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

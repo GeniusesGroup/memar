@@ -2,9 +2,9 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 tp Service in "modules/process/service/protocol/service.kh"
-tp Record in "modules-plugable/computer/memory/store/record/protocol/record.kh"
-tp Record_Class in "modules-plugable/computer/memory/store/record/protocol/record-class.kh"
-tp Record_Needs in "modules-plugable/computer/memory/store/record/protocol/record-needs.kh"
+tp Record in "modules-plugable/computer/memory/record/protocol/record.kh"
+tp Record_Class in "modules-plugable/computer/memory/record/protocol/record-class.kh"
+tp Record_Needs in "modules-plugable/computer/memory/record/protocol/record-needs.kh"
 tp Observer_Project_Identifier in "modules-plugable/management/task/labels/project/protocol/identifier.observers.kh"
 
 tp Memar_Memory_Open ab {

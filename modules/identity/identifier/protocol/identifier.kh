@@ -2,7 +2,7 @@
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
-tp Empty in "modules/computer/adt/protocol/empty.kh"
+tp Empty in "modules/computer/type/protocol/empty.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp Time in "modules/time/protocol/time.kh"
 tp Unsigned in "modules/math/integer/protocol/unsigned.kh"

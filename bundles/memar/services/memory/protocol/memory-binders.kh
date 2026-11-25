@@ -2,7 +2,7 @@
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
-tp Record_Binder in "modules-plugable/computer/memory/store/record/protocol/record-binder.kh"
+tp Record_Binder in "modules-plugable/computer/memory/record/protocol/record-binder.kh"
 
 tp Memar_Memory_Binders ab
 

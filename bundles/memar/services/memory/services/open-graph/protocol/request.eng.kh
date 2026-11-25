@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Memory_Open_Graph_Request in "bundles/memar/services/memory/services/open-graph/protocol/request.kh"
+
+tp Domain mt (self Memar_Memory_Open_Graph_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Memory")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Memory_Open_Graph_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("The Graph identity and memory capabilities required to open it.")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Memory_Open_Graph_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("The request identifies one Graph and states the lower-memory capabilities needed by its realization. It carries the normal Process_Request identity and asked-at time.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Memory_Open_Graph_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Memory_Open_Graph_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

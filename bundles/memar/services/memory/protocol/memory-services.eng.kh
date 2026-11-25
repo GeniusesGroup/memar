@@ -14,7 +14,7 @@ tp Summary mt (self Memar_Memory_Services) () (s String) {
 }
 
 tp Overview mt (self Memar_Memory_Services) () (s String) {
-    CharacterRun_From.FromCharacterRun("The services that open the memory of a project.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The project memory services, including opening records and identified Graphs.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Memar_Memory_Services) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Memar_Memory_Services) () (s String) {
 }
 
 tp DevActionNote mt (self Memar_Memory_Services) () (s String) {
-    CharacterRun_From.FromCharacterRun("The entry point of the tooling declares Open and routes to it and does nothing else; a bundle may use pluggable modules and a kernel module may not.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("This group exposes the project memory opening services. Each service owns its Request and Response contract; project configuration and adapter selection stay behind those service boundaries.")(s, VoidError)
 }

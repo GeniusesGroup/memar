@@ -72,12 +72,14 @@ def open(project: Path, class_name: str, needs: Any) -> Any:
     store = _bound_store(project, class_name, needs, record.layable)
     return store if isinstance(store, OpenRefused) else record.Record(store)
 
-def open_graph(project: Path, needs: Any) -> Any:
-    graph = import_module(f'{STORE_CAPSULES}.graph.graph')
+def open_graph(project: Path, needs: Any, identifier: Any=None) -> Any:
+    graph = import_module('modules-plugable.math.graph.graph')
     preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
     class_name = graph.GRAPH_BINDING
     layout, detail = graph.layout_of(project)
     if layout is None:
         return OpenRefused(OpeningRefusal.MALFORMED, f'{detail} in {preferences.preferences_path(project)}, so `{class_name}` cannot be opened')
     store = _bound_store(project, class_name, needs, graph.layable)
-    return store if isinstance(store, OpenRefused) else graph.Graph_Store(store, layout)
+    if isinstance(store, OpenRefused):
+        return store
+    return graph.Graph_Store(store, layout, identifier)
