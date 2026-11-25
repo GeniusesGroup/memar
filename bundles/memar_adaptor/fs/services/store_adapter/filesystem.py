@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Callable, Sequence
 ADAPTER_NAME = 'filesystem'
 _m_store = import_module('modules.computer.memory.store.protocol.store')
-_m_errors = import_module('modules-plugable.computer.memory.filesystem.services.store_adapter.errors.errors')
+_m_errors = import_module('bundles.memar_adaptor.fs.services.store_adapter.errors.errors')
 _m_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 _m_codecs = import_module('modules-plugable.computer.memory.parts.formats.registry')
 _m_graph_files = import_module('bundles.memar_adaptor.fs.services.store_adapter.graph_correspondence')

@@ -33,15 +33,7 @@ def claim_dir(task_id: str) -> Path:
 
 def list_task_ids(project: Path | None=None) -> list[str]:
     project = project or records_project()
-    if not task_branch.exists(project):
-        return []
-    tree_ref = f'refs/heads/{RECORDS_BRANCH}:{RECORDS_RELATIVE.as_posix()}'
-    listed = task_branch._git(project, ['ls-tree', '--name-only', tree_ref])
-    if listed.returncode != 0:
-        return []
-    ids = [line.strip() for line in listed.stdout.decode('utf-8', 'replace').splitlines() if line.strip() and '/' not in line.strip()]
-    ids.sort(reverse=True)
-    return ids
+    return task_branch.task_ids(project)
 
 def on_branch(task_id: str, project: Path | None=None) -> bool:
     project = project or records_project()

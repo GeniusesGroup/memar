@@ -311,7 +311,7 @@ class Errors(unittest.TestCase):
             self.assertEqual(own, [])
 
 def errors_module() -> Any:
-    return import_module('modules-plugable.computer.memory.filesystem.services.store_adapter.errors.errors')
+    return import_module('bundles.memar_adaptor.fs.services.store_adapter.errors.errors')
 
 def bare(path: str) -> tuple[list[int], list[int]]:
     source = Path(path).read_text(encoding='utf-8')

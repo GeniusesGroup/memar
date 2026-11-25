@@ -19,6 +19,7 @@ this is the only read of the variable in this folder.
 from __future__ import annotations
 from importlib import import_module
 _m_repository = import_module('bundles.memar.services.location.repository')
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 is_memar_repository = _m_repository.is_memar_repository
 not_a_repository = _m_repository.not_a_repository
 import os
@@ -33,6 +34,9 @@ PROFILE_END = f'# <<< {VARIABLE} <<<'
 PROFILE_ASSIGNMENT = re.compile(f'^\\s*(?:export\\s+)?{VARIABLE}\\s*=\\s*(.*?)\\s*$')
 INSTALL_HINT = f"run install.sh (POSIX) or install.ps1 (Windows) — the bootstrap in this folder, which a consuming project's AGENTS.md also names — or set {VARIABLE} yourself for this task"
 NOTICE_REPORTED = False
+
+def _storage_file(path: Path):
+    return _m_fs_storage.Storage_File(path)
 
 def shell_profile() -> Path:
     shell = Path(os.environ.get('SHELL', ''))
@@ -55,7 +59,7 @@ def expand_recorded(value: str) -> str:
 def profile_value() -> str:
     """What the user's shell profile records, or nothing."""
     try:
-        text = shell_profile().read_text(encoding='utf-8')
+        text = _storage_file(shell_profile()).get_file_data().decode('utf-8')
     except OSError:
         return ''
     value = ''
@@ -99,7 +103,7 @@ def write_profile_variable(value: str) -> Path:
     profile = shell_profile()
     line = f'export {VARIABLE}="{value}"'
     try:
-        original = profile.read_text(encoding='utf-8')
+        original = _storage_file(profile).get_file_data().decode('utf-8')
     except OSError:
         original = ''
     kept: list[str] = []
@@ -116,8 +120,7 @@ def write_profile_variable(value: str) -> Path:
     while kept and (not kept[-1].strip()):
         kept.pop()
     block = [PROFILE_BEGIN, line, PROFILE_END]
-    profile.parent.mkdir(parents=True, exist_ok=True)
-    profile.write_text('\n'.join([*kept, '', *block, '']), encoding='utf-8')
+    _storage_file(profile).replace_bytes('\n'.join([*kept, '', *block, '']).encode('utf-8'))
     return profile
 
 def write_user_variable(value: str) -> str:

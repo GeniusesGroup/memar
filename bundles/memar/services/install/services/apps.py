@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""bundles/memar/services/install/services/apps.py — the agent-app layer of `memar install`: a pointer to the Memar skill written into local AI agent apps.
+"""bundles/memar/services/install/services/apps.py — the agent-app layer of `memar memar_install`: a pointer to the Memar skill written into local AI agent apps.
 
 Does not write AGENTS.md — that is `install_project` (the https://agents.md/
 project pointer).
@@ -11,7 +11,7 @@ checkout's skill changes, and an agent reading an old one acts on rules that are
 gone. What the app gets is one file, `SKILL.md`, that an app finds the skill by
 — the frontmatter `name` and `description` — and whose body names the
 checkout's skill file by its path on this machine, so the skill is one read
-away, with `memar content resolve-path` for a checkout moved since. The description is taken from
+away, with `memar content_resolve_path` for a checkout moved since. The description is taken from
 the checkout's skill each time the pointer is made, so the two cannot say
 different things; the body names no rule, so it cannot fall behind one. Where
 `memar` is not on PATH the pointer says so with the bootstrap commands
@@ -24,18 +24,19 @@ and points at the install step; it does not clone the repository to find one.
 
 `warn_stale` is how a pointer that is not what the checkout would now write is
 noticed: a description changed in the checkout, or a full copy of the skill left
-by an earlier install. `memar update` asks it through `bundles/memar/services/update/services/copies.py`
+by an earlier install. `memar memar_update` asks it through `bundles/memar/services/update/services/copies.py`
 and relays its lines, one per stale pointer and none when every one matches, and
 with `--apply` asks `into_apps` for the existing ones only, which rewrites only
 those that differ — a full copy is moved to the trash and replaced by the
-pointer. Its lines name `memar update --apply` rather than this layer: a bare
-`memar install` would also write into the project the caller stands in.
+pointer. Its lines name `memar memar_update --apply` rather than this layer: a bare
+`memar memar_install` would also write into the project the caller stands in.
 
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
 from __future__ import annotations
 from importlib import import_module
-_m_fs_trash = import_module('bundles.memar_fs.services.fs_trash')
+_m_fs_trash = import_module('bundles.memar_adaptor.fs.services.fs_trash')
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 soft_delete = _m_fs_trash.soft_delete
 import sys
 from pathlib import Path
@@ -44,8 +45,8 @@ from bundles.memar.services.install.services.project import POSIX_BOOTSTRAP, WIN
 APP_DIRS = {'agents': lambda: Path.home() / '.agents', 'cursor': lambda: Path.home() / '.cursor', 'claude': lambda: Path.home() / '.claude', 'codex': lambda: Path.home() / '.codex', 'opencode': lambda: Path.home() / '.config' / 'opencode'}
 POINTER_NAME = 'SKILL.md'
 SKILL_RELATIVE = '.agents/skills/memar/SKILL.md'
-POINTER_HEAD = '# Memar\nThis file points to the Memar skill; it is not the skill. `memar install` wrote it, and `memar update --apply` rewrites it.\n\n'
-POINTER_BODY = f'Where that file is not there, run `memar content resolve-path {SKILL_RELATIVE}` and load and follow the file it prints.\n\nIf `memar` is not on PATH, Memar is not available to this program yet. Run the bootstrap for your platform:\n\nWindows:\n\n```powershell\n{WINDOWS_BOOTSTRAP}\n```\n\nmacOS or Linux:\n\n```sh\n{POSIX_BOOTSTRAP}\n```\n'
+POINTER_HEAD = '# Memar\nThis file points to the Memar skill; it is not the skill. `memar memar_install` wrote it, and `memar memar_update --apply` rewrites it.\n\n'
+POINTER_BODY = f'Where that file is not there, run `memar content_resolve_path {SKILL_RELATIVE}` and load and follow the file it prints.\n\nIf `memar` is not on PATH, Memar is not available to this program yet. Run the bootstrap for your platform:\n\nWindows:\n\n```powershell\n{WINDOWS_BOOTSTRAP}\n```\n\nmacOS or Linux:\n\n```sh\n{POSIX_BOOTSTRAP}\n```\n'
 
 def skill_dest_for_app(app: str) -> Path:
     return APP_DIRS[app]() / 'skills' / 'memar'
@@ -80,7 +81,7 @@ def skill_destinations(*, existing_only: bool, app: str | None) -> list[Path]:
 def skill_description(source: Path) -> str:
     """The `description` entry of SOURCE's SKILL.md frontmatter, as written there, continuation lines included."""
     skill = source / POINTER_NAME
-    lines = skill.read_text(encoding='utf-8').splitlines()
+    lines = _m_fs_storage.Storage_File(skill).get_file_data().decode('utf-8').splitlines()
     if not lines or lines[0].strip() != '---':
         sys.exit(f"error: {skill} has no frontmatter to take the skill's description from")
     entry: list[str] = []
@@ -107,7 +108,7 @@ def pointer_current(dest: Path, text: str) -> bool:
     try:
         if sorted((p.name for p in dest.iterdir())) != [POINTER_NAME]:
             return False
-        return (dest / POINTER_NAME).read_bytes() == text.encode('utf-8')
+        return _m_fs_storage.Storage_File(dest / POINTER_NAME).get_file_data() == text.encode('utf-8')
     except OSError:
         return False
 
@@ -122,7 +123,7 @@ def write_pointer(text: str, dest: Path, *, dry_run: bool) -> None:
     if dest.exists():
         soft_delete(dest)
     dest.mkdir()
-    pointer.write_text(text, encoding='utf-8', newline='\n')
+    _m_fs_storage.Storage_File(pointer).replace_bytes(text.encode('utf-8'))
     print(f'wrote skill pointer -> {pointer}')
 
 def stale_copies(source: Path) -> list[Path]:
@@ -131,7 +132,7 @@ def stale_copies(source: Path) -> list[Path]:
         return []
     text = pointer_text(source)
     return [dest for dest in skill_destinations(existing_only=True, app=None) if not pointer_current(dest, text)]
-REFRESH = 'memar update --apply'
+REFRESH = 'memar memar_update --apply'
 
 def checkout_skill() -> Path:
     """The skill folder in the checkout the location variable names, which the pointer is made from.

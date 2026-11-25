@@ -22,7 +22,7 @@ Between runs the checkout keeps changing and the editor keeps the copy it was
 given — a refactor once left the installed client calling a server that had
 moved on. `stale_extensions` is how that is noticed: it asks, of each extension
 this checkout ships, whether the editor's folder is missing or no longer what
-copying would write, and `memar update` is what asks it.
+copying would write, and `memar memar_update` is what asks it.
 
 When extensions reach a marketplace this step changes shape, not purpose. A
 marketplace install reaches the network and writes into somebody's editor, so it
@@ -33,10 +33,11 @@ from __future__ import annotations
 from importlib import import_module
 _m_copy_excluded = import_module('bundles.memar.services.machine.copy_excluded')
 NEVER_COPIED = _m_copy_excluded.NEVER_COPIED
-_m_fs_copy = import_module('bundles.memar_fs.services.fs_copy')
+_m_fs_copy = import_module('bundles.memar_adaptor.fs.services.fs_copy')
 differs = _m_fs_copy.copy
-_m_fs_trash = import_module('bundles.memar_fs.services.fs_trash')
+_m_fs_trash = import_module('bundles.memar_adaptor.fs.services.fs_trash')
 soft_delete = _m_fs_trash.soft_delete
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 import json
 import shutil
 from collections.abc import Collection
@@ -57,7 +58,7 @@ def extension_folder_name(manifest: Path) -> str:
     rather than guessed around.
     """
     try:
-        fields = json.loads(manifest.read_text(encoding='utf-8'))
+        fields = json.loads(_m_fs_storage.Storage_File(manifest).get_file_data().decode('utf-8'))
     except (OSError, ValueError) as error:
         fail(f'{manifest} cannot be read as an extension manifest ({error})')
     try:

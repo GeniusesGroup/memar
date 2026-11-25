@@ -7,6 +7,8 @@ _m_git_records = import_module('bundles.memar_adaptor.git.services._git_records'
 git_records = _m_git_records
 _m_blob_cache = import_module('bundles.memar_adaptor.git.services._blob_cache')
 blob_content_cache = _m_blob_cache.blob_content_cache
+_m_records_tree_cache = import_module('bundles.memar_adaptor.git.services._records_tree_cache')
+records_tree_cache = _m_records_tree_cache.records_tree_cache
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 RECORDS_BRANCH = _m_memar_location.RECORDS_BRANCH
 RECORDS_RELATIVE = _m_memar_location.RECORDS_RELATIVE
@@ -49,16 +51,33 @@ def is_checked_out(project: Path) -> bool:
 def exists(project: Path) -> bool:
     return _git(project, ['rev-parse', '--verify', '-q', f'refs/heads/{RECORDS_BRANCH}']).returncode == 0
 
+def _records_tree(project: Path) -> dict[str, dict[str, str]] | None:
+    prefix = RECORDS_RELATIVE.as_posix() + '/'
+
+    def load() -> dict[str, dict[str, str]] | None:
+        listed = _git(project, ['ls-tree', '-r', '-z', f'refs/heads/{RECORDS_BRANCH}', '--', prefix])
+        if listed.returncode != 0:
+            return None
+        found: dict[str, dict[str, str]] = {}
+        for record in filter(None, listed.stdout.decode('utf-8', 'replace').split('\x00')):
+            meta, _, path = record.partition('\t')
+            fields = meta.split()
+            if len(fields) < 3 or fields[1] != 'blob':
+                continue
+            task_id, _, relative = path.removeprefix(prefix).partition('/')
+            if relative:
+                found.setdefault(task_id, {})[relative] = fields[2]
+        return found
+
+    return records_tree_cache.get_or_load(project, load)
+
 def held(project: Path, task_id: str) -> dict[str, str]:
-    prefix = folder_on_branch(task_id) + '/'
-    listed = _git(project, ['ls-tree', '-r', '-z', f'refs/heads/{RECORDS_BRANCH}', '--', prefix])
-    if listed.returncode != 0:
-        return {}
-    found: dict[str, str] = {}
-    for record in filter(None, listed.stdout.decode('utf-8', 'replace').split('\x00')):
-        meta, _, path = record.partition('\t')
-        found[path.removeprefix(prefix)] = meta.split()[2]
-    return found
+    tree = _records_tree(project)
+    return dict(tree.get(task_id, {})) if tree is not None else {}
+
+def task_ids(project: Path) -> list[str]:
+    tree = _records_tree(project)
+    return sorted(tree, reverse=True) if tree is not None else []
 
 def _load_blobs(project: Path, blob_ids: list[str]) -> dict[str, bytes]:
     done = _git(project, ['cat-file', '--batch'], ''.join((f'{blob_id}\n' for blob_id in blob_ids)).encode('ascii'))
@@ -89,17 +108,10 @@ def read_many(project: Path, task_id: str, relatives: list[str]) -> dict[str, by
     return read_blobs(project, {name: available[name] for name in relatives if name in available})
 
 def read_named_of_all(project: Path, names: tuple[str, ...]) -> dict[str, dict[str, bytes]]:
-    prefix = RECORDS_RELATIVE.as_posix() + '/'
-    listed = _git(project, ['ls-tree', '-r', '-z', f'refs/heads/{RECORDS_BRANCH}', '--', prefix])
-    if listed.returncode != 0:
+    tree = _records_tree(project)
+    if tree is None:
         return {}
-    tasks: dict[str, dict[str, str]] = {}
-    for record in filter(None, listed.stdout.decode('utf-8', 'replace').split('\x00')):
-        meta, _, path = record.partition('\t')
-        task_id, _, relative = path.removeprefix(prefix).partition('/')
-        wanted = tasks.setdefault(task_id, {})
-        if relative in names:
-            wanted[relative] = meta.split()[2]
+    tasks = {task_id: {name: files[name] for name in names if name in files} for task_id, files in tree.items()}
     blobs = sorted({blob for wanted in tasks.values() for blob in wanted.values()})
     content = blob_content_cache.read(project, blobs, lambda ids: _load_blobs(project, ids))
     return {task_id: {name: content[blob] for name, blob in wanted.items() if blob in content} for task_id, wanted in tasks.items()}
@@ -125,4 +137,6 @@ def record(project: Path, entries: dict[str, Path], replace: list[str], message:
     if done.returncode != 0:
         said = (done.stderr or done.stdout).decode('utf-8', 'replace').strip()
         raise RecordRefused(said.removeprefix('error: ') if said else f'git.py {RECORD_VERB} failed with status {done.returncode}')
-    return done.stdout.decode('utf-8').strip().splitlines()[-1]
+    tip = done.stdout.decode('utf-8').strip().splitlines()[-1]
+    records_tree_cache.invalidate(project)
+    return tip

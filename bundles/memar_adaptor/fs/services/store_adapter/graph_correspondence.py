@@ -8,14 +8,14 @@ import json
 import struct
 from importlib import import_module
 _m_address = import_module('modules-plugable.math.graph.store.address')
-_m_layout = import_module('modules-plugable.math.graph.store.codecs.layout_value')
+_m_layout = import_module('modules-plugable.math.graph.layout_value')
 _m_json = import_module('modules-plugable.computer.memory.parts.formats.json.format')
 _m_side = import_module('modules-plugable.math.graph.store.side_structural')
-_m_errors = import_module('modules-plugable.computer.memory.filesystem.services.store_adapter.errors.errors')
+_m_errors = import_module('bundles.memar_adaptor.fs.services.store_adapter.errors.errors')
 TAG_LAYOUT = _m_address.TAG_LAYOUT
 TAG_COMPACT = _m_address.TAG_COMPACT
 TAG_IN_COMPACT = _m_address.TAG_IN_COMPACT
-_CODEC = _m_layout.Graph_Default_Layout_Value_Codec()
+_CODEC = _m_layout.Graph_Default_Layout_Value()
 RECORD_ID_LENGTH = 16
 LAYOUT_COMPACT_VALUE = bytes([1])
 _U64 = struct.Struct('>Q')

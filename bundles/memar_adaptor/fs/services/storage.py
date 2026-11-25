@@ -55,6 +55,15 @@ def _contained_path(root: Path, candidate: Path) -> Path:
         raise ValueError('path resolves outside its Directory') from None
     return Path(candidate)
 
+def _lexically_contained_path(root: Path, candidate: Path) -> Path:
+    normalized_root = Path(os.path.abspath(os.fspath(root)))
+    normalized_candidate = Path(os.path.abspath(os.fspath(candidate)))
+    try:
+        normalized_candidate.relative_to(normalized_root)
+    except ValueError:
+        raise ValueError('path resolves outside its Directory') from None
+    return Path(candidate)
+
 class URI_Path(str):
 
     def summary(self) -> str:
@@ -79,8 +88,8 @@ class Storage_File:
         return self._path.is_file()
 
     def get_file_data(self) -> bytes:
-        _contained_path(self._watch_root, self._path)
-        return self._cache.read(self._path, self._watch_root)
+        _lexically_contained_path(self._watch_root, self._path)
+        return self._cache.read(self._path, self._watch_root, lambda: _contained_path(self._watch_root, self._path))
 
     def get_fresh_file_data(self) -> bytes:
         _contained_path(self._watch_root, self._path)
@@ -97,7 +106,7 @@ class Storage_File:
             try:
                 _contained_path(self._watch_root, self._path)
                 os.replace(str(temporary), str(self._path))
-                self._cache.store(self._path, data, expected_signature)
+                self._cache.store(self._path, data, expected_signature, self._watch_root)
                 return
             except OSError as error:
                 last = error
@@ -108,6 +117,13 @@ class Storage_File:
             except OSError:
                 pass
         raise last if last is not None else OSError('replace_bytes failed')
+
+    def append_bytes(self, data: bytes) -> None:
+        _contained_path(self._watch_root, self._path)
+        self._path.parent.mkdir(parents=True, exist_ok=True)
+        self._cache.invalidate(self._path)
+        with self._path.open('ab') as output:
+            output.write(data)
 
     def delete(self) -> None:
         _contained_path(self._watch_root, self._path)

@@ -21,10 +21,16 @@ the written one is what decides.
 """
 from __future__ import annotations
 import os
-import subprocess
+import re
 import sys
+from importlib import import_module
 from pathlib import Path
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 WINDOWS_ENVIRONMENT_KEY = 'Environment'
+_PROFILE_PATH_ASSIGNMENT = re.compile(r'^(\s*(?:export\s+)?PATH\s*=\s*)(.*?)(\r?\n)?$')
+
+def _storage_file(path: Path):
+    return _m_fs_storage.Storage_File(path)
 
 def persisted_user_path() -> str:
     """The user's PATH as it is written down, not as this process inherited it.
@@ -43,7 +49,7 @@ def persisted_user_path() -> str:
             return ''
     for name in ('.profile', '.bashrc', '.zshrc'):
         try:
-            text = (Path.home() / name).read_text(encoding='utf-8', errors='replace')
+            text = _storage_file(Path.home() / name).get_file_data().decode('utf-8', errors='replace')
         except OSError:
             continue
         for line in text.splitlines():
@@ -115,8 +121,8 @@ def prepend(directory: Path) -> str:
             winreg.SetValueEx(key, 'PATH', 0, winreg.REG_EXPAND_SZ, updated)
         _broadcast_environment_change()
         return 'the user environment (HKCU\\Environment\\PATH)'
-    shell_file = '.zshrc' if (Path.home() / '.zshrc').is_file() else '.profile'
-    subprocess.run(['sh', '-c', f'''printf 'export PATH="{directory}:$PATH"\\n' >> ~/{shell_file}'''], check=False)
+    shell_file = '.zshrc' if _storage_file(Path.home() / '.zshrc').exists() else '.profile'
+    _storage_file(Path.home() / shell_file).append_bytes(f'export PATH="{directory}:$PATH"\n'.encode('utf-8'))
     return f'~/{shell_file}'
 
 def ensure_on_path(directory: Path, exists: callable) -> list[str]:
@@ -145,6 +151,37 @@ def _same(left: Path, right: Path) -> bool:
     except OSError:
         return False
 
+def _remove_profile_path_entry(line: str, target: Path) -> tuple[str, bool]:
+    """Remove TARGET only from a simple PATH assignment that names it exactly."""
+    match = _PROFILE_PATH_ASSIGNMENT.match(line)
+    if match is None:
+        return line, False
+    raw_value = match.group(2).strip()
+    quote = raw_value[0] if len(raw_value) >= 2 and raw_value[0] == raw_value[-1] and raw_value[0] in {'"', "'"} else ''
+    value = raw_value[1:-1] if quote else raw_value
+    parts = value.split(os.pathsep)
+    kept: list[str] = []
+    removed = False
+    for part in parts:
+        if part in {'$PATH', '${PATH}'}:
+            kept.append(part)
+            continue
+        if part:
+            try:
+                if _same(Path(part), target):
+                    removed = True
+                    continue
+            except OSError:
+                pass
+        kept.append(part)
+    if not removed:
+        return line, False
+    updated_value = os.pathsep.join(kept)
+    if updated_value in {'$PATH', '${PATH}'}:
+        return '', True
+    updated_raw = f'{quote}{updated_value}{quote}' if quote else updated_value
+    return f'{match.group(1)}{updated_raw}{match.group(3) or ""}', True
+
 def remove_from_path(directory: Path) -> list[str]:
     """Drop DIRECTORY from the persisted user PATH when present; leave the process copy alone.
 
@@ -165,18 +202,22 @@ def remove_from_path(directory: Path) -> list[str]:
             return [f'removed {directory} from the user environment (HKCU\\Environment\\PATH)', 'a new shell sees it; open ones do not']
         except OSError as error:
             return [f'could not remove {directory} from PATH ({error})']
-    shell_file = '.zshrc' if (Path.home() / '.zshrc').is_file() else '.profile'
+    shell_file = '.zshrc' if _storage_file(Path.home() / '.zshrc').exists() else '.profile'
     path = Path.home() / shell_file
     try:
-        text = path.read_text(encoding='utf-8', errors='replace')
+        text = _storage_file(path).get_file_data().decode('utf-8', errors='replace')
     except OSError as error:
         return [f'could not read {path} ({error})']
-    needle = f'export PATH="{directory}:$PATH"'
-    if needle not in text and f"export PATH='{directory}:$PATH'" not in text and str(directory) not in text:
+    lines: list[str] = []
+    removed = False
+    for line in text.splitlines(keepends=True):
+        remaining, found = _remove_profile_path_entry(line, target)
+        lines.append(remaining)
+        removed = removed or found
+    if not removed:
         return [f'{directory} was not on PATH']
-    lines = [line for line in text.splitlines(keepends=True) if str(directory) not in line]
     try:
-        path.write_text(''.join(lines), encoding='utf-8')
+        _storage_file(path).replace_bytes(''.join(lines).encode('utf-8'))
     except OSError as error:
         return [f'could not rewrite {path} ({error})']
     return [f'removed {directory} from ~/{shell_file}', 'a new shell sees it; open ones do not']

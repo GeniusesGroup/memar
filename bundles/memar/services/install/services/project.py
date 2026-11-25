@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""bundles/memar/services/install/services/project.py — the project layer of `memar install`: Memar put into a project as https://agents.md/ instructions.
+"""bundles/memar/services/install/services/project.py — the project layer of `memar memar_install`: Memar put into a project as https://agents.md/ instructions.
 
 Named for the surface it writes into, the project, rather than for the agents
-file it writes there: the other two layers of `memar install` are named for
+file it writes there: the other two layers of `memar memar_install` are named for
 theirs, the machine and the agent apps.
 
 Writes one thing for agents: the `## Memar` section of the project's AGENTS.md,
@@ -48,7 +48,7 @@ repository is — which is what gives the Memar repository the section that name
 its own skill rather than the one written for a project that has to fetch Memar first.
 
 It writes into the project it is told, never the one the process happens to be
-in: the folder is given (`memar install --project-path PATH`, or `--project NAME`), and a subfolder
+in: the folder is given (`memar memar_install --project-path PATH`, or `--project NAME`), and a subfolder
 of a project is fine — this walks up to the version-control root. Given none,
 it writes nothing and says how to name one. It never installs anything
 else: the machine is settled before this runs, and the section it writes says
@@ -67,12 +67,13 @@ SKILL_RELATIVE = _m_memar_location.SKILL_RELATIVE
 TEMP_FOLDER = _m_memar_location.TEMP_FOLDER
 _m_repository = import_module('bundles.memar.services.location.repository')
 is_memar_repository = _m_repository.is_memar_repository
-_m_fs_trash = import_module('bundles.memar_fs.services.fs_trash')
+_m_fs_trash = import_module('bundles.memar_adaptor.fs.services.fs_trash')
 soft_delete = _m_fs_trash.soft_delete
 import contextlib
 import re
 import sys
 from pathlib import Path
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 from machine.env_location import VARIABLE, recorded_value
 from modules.computer.software.edges.manifest.services.preferences import BLOCK_KEY, PREFERENCES_RELATIVE
 from modules.computer.software.services.project_registry import add_project, ensure_memar_entry, normalized, path_key, read_entries
@@ -86,7 +87,7 @@ OBSOLETE_README = Path('.agents') / 'memar' / 'README.md'
 OBSOLETE_PREFERENCES = OBSOLETE_README.with_name('preferences.md')
 MEMAR_HEADING = '## Memar'
 AGENTS_H1 = '# Repository instructions'
-AGENTS_SECTION_BODY = f'Before any other work in a task, load and follow the Memar skill: `memar content resolve-path {SKILL_RELATIVE.as_posix()}/SKILL.md` prints its file. Where `memar` is not on PATH, install Memar with {INSTALL_BOOTSTRAP}, or run `memar install --help`.'
+AGENTS_SECTION_BODY = f'Before any other work in a task, load and follow the Memar skill: `memar content_resolve_path {SKILL_RELATIVE.as_posix()}/SKILL.md` prints its file. Where `memar` is not on PATH, install Memar with {INSTALL_BOOTSTRAP}, or run `memar memar_install --help`.'
 MEMAR_SECTION_BODY = f'Before any other work in a task, load and follow [`{SKILL_RELATIVE.as_posix()}/SKILL.md`]({SKILL_RELATIVE.as_posix()}/SKILL.md).'
 HEADING_RE = re.compile('(?m)^## Memar[ \\t]*$')
 NEXT_HEADING_RE = re.compile('(?m)^#{1,2}[ \\t]+\\S')
@@ -152,8 +153,7 @@ def write_text(path: Path, text: str, *, dry_run: bool) -> None:
         print(f'dry-run: write {path}')
         print(text, end='' if text.endswith('\n') else '\n')
         return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding='utf-8', newline='\n')
+    _m_fs_storage.Storage_File(path).replace_bytes(text.encode('utf-8'))
     print(f'wrote {path}')
 
 def ignore_temp(target: Path, *, dry_run: bool=False) -> None:
@@ -168,8 +168,7 @@ def ignore_temp(target: Path, *, dry_run: bool=False) -> None:
     path = target / GITIGNORE
     text = ''
     if path.is_file():
-        with open(path, encoding='utf-8', newline='') as file:
-            text = file.read()
+        text = _m_fs_storage.Storage_File(path).get_file_data().decode('utf-8')
     if any((line.strip() in TEMP_IGNORED_BY for line in text.splitlines())):
         return
     ending = '\r\n' if '\r\n' in text else '\n'
@@ -219,13 +218,13 @@ def remove_obsolete(target: Path, *, dry_run: bool=False) -> None:
 def into_project(project: Path | None=None, *, dry_run: bool=False) -> None:
     """Put Memar into PROJECT, a folder the caller named; the folder the process is in is never read."""
     if project is None:
-        print(f'no project was named, so Memar was not put into one; run `memar install {ProjectName.FLAG} {ProjectName.METAVAR}` or `memar install {ProjectPath.FLAG} {ProjectPath.METAVAR}` to name it', file=sys.stderr)
+        print(f'no project was named, so Memar was not put into one; run `memar memar_install {ProjectName.FLAG} {ProjectName.METAVAR}` or `memar memar_install {ProjectPath.FLAG} {ProjectPath.METAVAR}` to name it', file=sys.stderr)
         return
     target = resolve_project_dir(project)
     agents = target / 'AGENTS.md'
     memar = is_memar_repository(target)
     if agents.is_file():
-        updated = upsert_memar_section(agents.read_text(encoding='utf-8'), memar=memar)
+        updated = upsert_memar_section(_m_fs_storage.Storage_File(agents).get_file_data().decode('utf-8'), memar=memar)
     else:
         updated = upsert_memar_section('', memar=memar)
     write_text(agents, updated, dry_run=dry_run)

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import struct
 import threading
+from typing import Callable
 
 MAX_FILE_CONTENT_CACHE_BYTES = 128 * 1024 * 1024
 MAX_FILE_CACHE_WATCH_ROOTS = 8
@@ -81,35 +82,28 @@ class File_Content_Cache:
 
     def __init__(self, max_bytes: int = MAX_FILE_CONTENT_CACHE_BYTES) -> None:
         self.max_bytes = max(0, int(max_bytes))
-        self.entries: OrderedDict[str, tuple[tuple[int, int, int, int, int], bytes, int]] = OrderedDict()
+        self.entries: OrderedDict[tuple[str, str], tuple[tuple[int, int, int, int, int], bytes, int]] = OrderedDict()
         self.size_bytes = 0
         self._lock = threading.RLock()
-        self._watchers: dict[str, _Windows_Directory_Watcher] = {}
+        self._watchers: dict[tuple[str, str], _Windows_Directory_Watcher] = {}
 
-    def _key(self, path: Path) -> str:
-        return os.path.normcase(os.path.abspath(os.fspath(path)))
-
-    def _entry_key(self, path: Path) -> str:
-        """Identify the file object, so hard-link names share one entry."""
-        held = path.stat()
-        return f'{held.st_dev}:{held.st_ino}'
+    def _key(self, path: Path, watch_root: Path | None = None) -> tuple[str, str]:
+        root = watch_root if watch_root is not None else path.parent
+        return (os.path.normcase(os.path.abspath(os.fspath(root))), os.path.normcase(os.path.abspath(os.fspath(path))))
 
     def _signature(self, path: Path) -> tuple[int, int, int, int, int]:
         held = path.stat()
         return (held.st_dev, held.st_ino, held.st_size, held.st_mtime_ns, held.st_ctime_ns)
 
-    def _discard(self, key: str) -> None:
+    def _discard(self, key: tuple[str, str]) -> None:
         found = self.entries.pop(key, None)
         if found is not None:
             self.size_bytes -= found[2]
 
     def _watch(self, root: Path) -> bool:
         if os.name != 'nt':
-            return True
-        try:
-            root = root.resolve()
-        except OSError:
             return False
+        root = Path(os.path.abspath(os.fspath(root)))
         key = self._key(root)
         with self._lock:
             watcher = self._watchers.get(key)
@@ -124,8 +118,8 @@ class File_Content_Cache:
             self._watchers[key] = _Windows_Directory_Watcher(root, self.invalidate, self.invalidate_all)
         return True
 
-    def _admit(self, key: str, path: Path, data: bytes, signature: tuple[int, int, int, int, int]) -> None:
-        weight = len(data) + len(key.encode('utf-8')) + _ENTRY_OVERHEAD_BYTES
+    def _admit(self, key: tuple[str, str], path: Path, data: bytes, signature: tuple[int, int, int, int, int]) -> None:
+        weight = len(data) + sum(len(part.encode('utf-8')) for part in key) + _ENTRY_OVERHEAD_BYTES
         if weight > self.max_bytes:
             return
         try:
@@ -140,19 +134,21 @@ class File_Content_Cache:
             oldest = next(iter(self.entries))
             self._discard(oldest)
 
-    def read(self, path: Path, watch_root: Path | None = None) -> bytes:
+    def read(self, path: Path, watch_root: Path | None = None, validate: Callable[[], object] | None = None) -> bytes:
         path = Path(path)
         watched = self._watch(watch_root or path.parent)
-        key = self._entry_key(path)
-        signature = self._signature(path)
-        with self._lock:
-            found = self.entries.get(key)
-            if found is not None and found[0] == signature:
-                self.entries.move_to_end(key)
-                return found[1]
-            self._discard(key)
-        data = path.read_bytes()
+        key = self._key(path, watch_root)
         if watched:
+            with self._lock:
+                found = self.entries.get(key)
+                if found is not None:
+                    self.entries.move_to_end(key)
+                    return found[1]
+        if validate is not None:
+            validate()
+        signature = self._signature(path) if watched else None
+        data = path.read_bytes()
+        if watched and signature is not None:
             with self._lock:
                 self._admit(key, path, data, signature)
         return data
@@ -161,23 +157,25 @@ class File_Content_Cache:
         path = Path(path)
         watched = self._watch(watch_root or path.parent)
         self.invalidate(path)
-        signature = self._signature(path)
-        key = self._entry_key(path)
+        signature = self._signature(path) if watched else None
+        key = self._key(path, watch_root)
         data = path.read_bytes()
-        if watched:
+        if watched and signature is not None:
             with self._lock:
                 self._admit(key, path, data, signature)
         return data
 
-    def store(self, path: Path, data: bytes, expected_signature: tuple[int, int, int, int, int]) -> None:
+    def store(self, path: Path, data: bytes, expected_signature: tuple[int, int, int, int, int], watch_root: Path | None = None) -> None:
         path = Path(path)
+        if not self._watch(watch_root or path.parent):
+            return
         raw = bytes(data)
         try:
             current = self._signature(path)
         except OSError:
             self.invalidate(path)
             return
-        key = self._entry_key(path)
+        key = self._key(path, watch_root)
         # Rename can change ctime on some hosts; compare the stable identity/content
         # tuple captured from the temporary file, then store using the current signature.
         if current[:4] != expected_signature[:4] or len(raw) != expected_signature[2]:
@@ -189,22 +187,25 @@ class File_Content_Cache:
 
     def invalidate(self, path: Path) -> None:
         path = Path(path)
-        if path.is_dir():
-            # Entry keys are file-object identities, so a directory event has
-            # no pathname prefix to match.  Clearing is conservative and keeps
-            # descendants coherent after a directory rename or removal.
-            self.invalidate_all()
-            return
+        path_key = os.path.normcase(os.path.abspath(os.fspath(path)))
+        prefix = path_key.rstrip(os.sep) + os.sep
+        identities: set[tuple[int, int]] = set()
         try:
-            key = self._entry_key(path)
+            signature = self._signature(path)
+            identities.add(signature[:2])
         except OSError:
-            # A delete or rename may be reported after the name disappeared.
-            # Without the object identity, retaining any entry could return
-            # stale bytes, so clear the bounded cache conservatively.
-            self.invalidate_all()
-            return
+            pass
         with self._lock:
-            self._discard(key)
+            for entry_key in tuple(self.entries):
+                entry_path = entry_key[1]
+                found = self.entries.get(entry_key)
+                if entry_path == path_key and found is not None:
+                    identities.add(found[0][:2])
+                if entry_path.startswith(prefix) or entry_path == path_key:
+                    self._discard(entry_key)
+            for entry_key, found in tuple(self.entries.items()):
+                if found[0][:2] in identities:
+                    self._discard(entry_key)
 
     def invalidate_all(self) -> None:
         with self._lock:
