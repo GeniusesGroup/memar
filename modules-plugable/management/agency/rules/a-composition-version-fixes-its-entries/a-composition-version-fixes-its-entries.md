@@ -1,4 +1,4 @@
-# Agency Rule — A composition version fixes its entries
+# A composition version fixes its entries
 Status: Draft
 
 ## The rule

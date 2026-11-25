@@ -1,8 +1,8 @@
 ---
-Title: "Approval Rule — No Second System, No Approval"
+Title: "No Second System, No Approval"
 Start Date: 2026-11-01
 ---
-# Approval Rule — No Second System, No Approval
+# No Second System, No Approval
 A rule of this repository, held for [Approval](../../approval.md), which owns the claim in [Approval Requires a Reviewer Who Did Not Do the Work](../../approval.md#approval-requires-a-reviewer-who-did-not-do-the-work). This rule states what counts as a reviewer.
 
 ## The rule
@@ -18,4 +18,4 @@ An organization may let the maker approve small work. It then has two kinds of a
 
 ## What this rule does not claim
 - It does not say that a person is not a second system; a person's approval is a content placed by that person ([Approval](../../approval.md#template)).
-- It does not rank second systems by strength; [the model follows the need](../../../../../management/task/rules/model-follows-need/model-follows-need.md).
+- It does not rank second systems by strength; [the model follows the need](/modules-plugable/management/agency/rules/model-follows-need/model-follows-need.md).

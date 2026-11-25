@@ -1,8 +1,8 @@
 ---
-Title: "Memar URN Rule — Subject modules import Memar_NID"
+Title: "Subject modules import Memar_NID"
 Labels: Draft
 ---
-# Memar URN Rule — Subject modules import Memar_NID
+# Subject modules import Memar_NID
 
 ## The rule
 - **A Memar URN subject module under `modules-plugable/uri/` imports [`Memar_NID`](../../primitive/nid.kh) and does not declare its own NID word.**

@@ -1,8 +1,8 @@
 ---
-Title: "Comparison Rule — Durable Claims"
+Title: "Durable Claims"
 Start Date: 2026-11-09
 ---
-# Comparison Rule — Durable Claims
+# Durable Claims
 A rule of [Documentation — Comparison](../../comparison.md).
 
 ## The rule

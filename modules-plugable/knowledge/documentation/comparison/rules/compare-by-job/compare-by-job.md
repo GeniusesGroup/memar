@@ -1,8 +1,8 @@
 ---
-Title: "Comparison Rule — Compare by Job"
+Title: "Compare by Job"
 Start Date: 2026-11-09
 ---
-# Comparison Rule — Compare by Job
+# Compare by Job
 A rule of [Documentation — Comparison](../../comparison.md).
 
 ## The rule

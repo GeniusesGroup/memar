@@ -1,8 +1,8 @@
 ---
-Title: "Task Rule — Another Task's Work Is Corrected Only After It Ends, and the Correction Is Reported"
+Title: "Another Task's Work Is Corrected Only After It Ends, and the Correction Is Reported"
 Start Date: 2026-11-01
 ---
-# Task Rule — Another Task's Work Is Corrected Only After It Ends, and the Correction Is Reported
+# Another Task's Work Is Corrected Only After It Ends, and the Correction Is Reported
 A rule of this repository for a task that finds another task's work in the shared medium wrong: a claim its source does not support, a deleted record, a question closed without an answer. The statement is the owner's, 2026-10-13.
 
 ## The rule
@@ -18,6 +18,6 @@ A correction under a running task is lost or destroys that task's edit; a silent
 An organization may leave a task alone with its own work, and then keeps a wrong passage until its author returns.
 
 ## What this rule does not claim
-- It does not say how a changelog content is written; `memar conversation post --help` says that.
+- It does not say how a changelog content is written; `memar conversation_post --help` says that.
 - It does not allow an edit of a task's own contents: [a text of a task is added, never replaced](../a-text-of-a-task-is-added-never-replaced/a-text-of-a-task-is-added-never-replaced.md).
 - This repository runs no check of it today.

@@ -1,8 +1,8 @@
 ---
-Title: "Handoff Rule — Read the Whole Handoff, Then State It"
+Title: "Read the Whole Handoff, Then State It"
 Start Date: 2026-11-01
 ---
-# Handoff Rule — Read the Whole Handoff, Then State It
+# Read the Whole Handoff, Then State It
 A rule of this repository, held for [Handoff](../../handoff.md), which owns the claim in [Reader relationship](../../handoff.md#reader-relationship). This rule states how a task that continues from a handoff begins.
 
 ## The rule

@@ -1,8 +1,8 @@
 ---
-Title: "Task Rule — A Blocking Task Is Recorded in Depends_on"
+Title: "A Blocking Task Is Recorded in Depends_on"
 Start Date: 2026-11-01
 ---
-# Task Rule — A Blocking Task Is Recorded in Depends_on
+# A Blocking Task Is Recorded in Depends_on
 A rule of this repository for a conversation that cannot go on without another task. Moved on 2026-11-01 from the Handoff Practice.
 
 ## The rule
@@ -18,6 +18,6 @@ A conversation that proceeds on a result it has not read builds on a guess, and 
 An organization may let a conversation wait without a record, and then cannot tell from the plan what it is waiting for.
 
 ## What this rule does not claim
-- It does not say where each task runs: [where a task runs follows two questions](../where-a-task-runs-follows-two-questions/where-a-task-runs-follows-two-questions.md).
-- It does not give the verbs; `memar task depends-on --help` and `memar git show-task-records --help` say them.
+- It does not say where each task runs: [where a task runs follows two questions](/modules-plugable/management/agency/rules/where-a-task-runs-follows-two-questions/where-a-task-runs-follows-two-questions.md).
+- It does not give the verbs; `memar task_depends_on --help` and `memar git_show_task_records --help` say them.
 - This repository runs no check of it today.

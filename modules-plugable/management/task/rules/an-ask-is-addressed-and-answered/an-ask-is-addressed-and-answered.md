@@ -1,4 +1,4 @@
-# Task Rule — An ask is addressed to a participant and only that participant answers it
+# An ask is addressed to a participant and only that participant answers it
 Status: Draft
 
 ## The rule

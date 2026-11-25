@@ -1,8 +1,8 @@
 ---
-Title: "Task Rule — A Tangent Is Recorded at Once, Not Followed"
+Title: "A Tangent Is Recorded at Once, Not Followed"
 Start Date: 2026-11-01
 ---
-# Task Rule — A Tangent Is Recorded at Once, Not Followed
+# A Tangent Is Recorded at Once, Not Followed
 A rule of this repository for a task that meets a request outside its own work. Moved on 2026-11-01 from the Handoff Practice.
 
 ## The rule
@@ -18,5 +18,5 @@ A tangent followed in place spends the context of a task for work the task does 
 An organization may let a task follow its tangents, and then pays their context in every later turn of that task.
 
 ## What this rule does not claim
-- It does not say where the record is kept: [a record is a message on a task](../a-record-is-a-message-on-a-task/a-record-is-a-message-on-a-task.md), and the recording is made with the verbs `memar task ensure --help` and `memar conversation post --help` describe.
+- It does not say where the record is kept: [a record is a message on a task](../a-record-is-a-message-on-a-task/a-record-is-a-message-on-a-task.md), and the recording is made with the verbs `memar task_ensure --help` and `memar conversation_post --help` describe.
 - This repository runs no check of it today.

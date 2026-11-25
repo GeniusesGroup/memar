@@ -1,4 +1,4 @@
-# Agency Rule — The Stable segment is reproducible
+# The Stable segment is reproducible
 Status: Draft
 
 ## The rule

@@ -1,8 +1,8 @@
 ---
-Title: "Comparison Rule — Disclose Unverified Claims"
+Title: "Disclose Unverified Claims"
 Start Date: 2026-11-09
 ---
-# Comparison Rule — Disclose Unverified Claims
+# Disclose Unverified Claims
 A rule of [Documentation — Comparison](../../comparison.md).
 
 ## The rule

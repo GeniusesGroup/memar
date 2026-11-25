@@ -1,8 +1,8 @@
 ---
-Title: "Task Rule — A Further Task Is Queued, Never Done in the Conversation"
+Title: "A Further Task Is Queued, Never Done in the Conversation"
 Start Date: 2026-11-01
 ---
-# Task Rule — A Further Task Is Queued, Never Done in the Conversation
+# A Further Task Is Queued, Never Done in the Conversation
 A rule of this repository for a conversation that turns up work beyond its own task. Moved on 2026-11-01 from the Handoff Practice.
 
 ## The rule
@@ -18,6 +18,6 @@ A conversation that did the work of each task it met would grow until every late
 An organization may work every task where it is found, and then pays one context for all of them.
 
 ## What this rule does not claim
-- It does not give the verbs, options or limits; `memar task ensure --help` and the `--help` of each verb it names say them.
+- It does not give the verbs, options or limits; `memar task_ensure --help` and the `--help` of each verb it names say them.
 - It does not say who takes queued work: [queued work is taken for one project and one topic](../one-topic-one-project-per-delegated-batch/one-topic-one-project-per-delegated-batch.md).
 - This repository runs no check of it today.

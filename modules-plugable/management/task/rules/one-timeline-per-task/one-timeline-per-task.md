@@ -1,4 +1,4 @@
-# Task Rule — One timeline per Task, shared by every participant
+# One timeline per Task, shared by every participant
 Status: Draft
 
 ## The rule

@@ -1,8 +1,8 @@
 ---
-Title: "Task Rule — Later Work on a Task's Result Returns to That Task"
+Title: "Later Work on a Task's Result Returns to That Task"
 Start Date: 2026-11-06
 ---
-# Task Rule — Later Work on a Task's Result Returns to That Task
+# Later Work on a Task's Result Returns to That Task
 A rule of this repository for work that continues, corrects or applies a ruling to the result of a task that is finished, blocked or whose agent's context is full. The statement is the owner's, 2026-11-06.
 
 ## The rule

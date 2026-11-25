@@ -1,4 +1,4 @@
-# Task Rule — A Task is not limited to code or to AI workers
+# A Task is not limited to code or to AI workers
 Status: Draft
 
 ## The rule

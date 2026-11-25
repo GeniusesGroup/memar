@@ -1,8 +1,8 @@
 ---
-Title: "Documentation Rule — A Document Names Only Its Own Domain"
+Title: "A Document Names Only Its Own Domain"
 Start Date: 2026-11-06
 ---
-# Documentation Rule — A Document Names Only Its Own Domain
+# A Document Names Only Its Own Domain
 A rule of this repository, held for [Documentation](../../documentation.md), which owns the claim in [Content Rule: No Fabricated or Redundant Provenance](../../documentation.md#content-rule-no-fabricated-or-redundant-provenance); it is what [A Concept Has One Owner Module](../../../../../modules/knowledge/modularity/rules/one-owner/one-owner.md) requires of a module's prose. The owner's rulings of 2026-11-05 and 2026-11-06 (task 20261101-T073218Z-4460, decisions 94 and 95).
 
 ## The rule
@@ -17,4 +17,4 @@ An organization may let its documents illustrate with other domains' concepts, a
 
 ## What this rule does not claim
 - It does not limit a widget's or a bundle's document, whose subject is the composition of the modules it names.
-- Until `memar content check` reports a link from a document to a module its module does not import, a reviewer applies the rule.
+- Until `memar content_check` reports a link from a document to a module its module does not import, a reviewer applies the rule.

@@ -1,4 +1,4 @@
-# Task Rule — A task ends with its report and Status
+# A task ends with its report and Status
 Status: Draft
 
 ## The rule

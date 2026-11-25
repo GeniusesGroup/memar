@@ -1,4 +1,4 @@
-# Task Rule — A question reaches the owner only after an agent has tried it
+# A question reaches the owner only after an agent has tried it
 Status: Draft
 
 ## The rule

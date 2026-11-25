@@ -1,4 +1,4 @@
-# Task Rule — A Task may live as long as the organization
+# A Task may live as long as the organization
 Status: Draft
 
 ## The rule

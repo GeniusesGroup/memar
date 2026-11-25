@@ -1,4 +1,4 @@
-# Task Rule — A reply names the contents it asks to be read, with the reason
+# A reply names the contents it asks to be read, with the reason
 Status: Draft
 
 ## The rule

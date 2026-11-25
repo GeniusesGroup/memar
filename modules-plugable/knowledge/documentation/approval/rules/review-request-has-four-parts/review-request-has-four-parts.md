@@ -1,8 +1,8 @@
 ---
-Title: "Approval Rule — A Review Request Has Four Parts"
+Title: "A Review Request Has Four Parts"
 Start Date: 2026-11-01
 ---
-# Approval Rule — A Review Request Has Four Parts
+# A Review Request Has Four Parts
 A rule of this repository, held for [Approval](../../approval.md), which owns the claim in [Approval Requires a Reviewer Who Did Not Do the Work](../../approval.md#approval-requires-a-reviewer-who-did-not-do-the-work). This rule states what a request to a reviewer carries.
 
 ## The rule
@@ -15,7 +15,7 @@ A request for a verdict carries four things and no more:
 The same four parts serve a second opinion asked for inside a task when no approval is sought. The verdict is then recorded in the reasons of a `decision` content, or as a `question` or `assumption` content, and not in an approval.
 
 ## Why it exists
-A request that names neither a command nor the passages to read produces an opinion, and an approval resting on an opinion establishes nothing. The review of a bounded claim with named evidence is a comparison against a stated expectation and not a design judgment, so independence matters more there than depth, and [the model follows the need](../../../../../management/task/rules/model-follows-need/model-follows-need.md): a lower level is usually enough.
+A request that names neither a command nor the passages to read produces an opinion, and an approval resting on an opinion establishes nothing. The review of a bounded claim with named evidence is a comparison against a stated expectation and not a design judgment, so independence matters more there than depth, and [the model follows the need](/modules-plugable/management/agency/rules/model-follows-need/model-follows-need.md): a lower level is usually enough.
 
 ## Keep it or drop it
 An organization may let a request say "please review this". It then gets what each reviewer chooses to examine, and cannot tell a verdict on the claim from a verdict on something nearby.

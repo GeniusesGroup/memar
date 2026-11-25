@@ -1,4 +1,4 @@
-# Task Rule — A text of a task is added, never replaced
+# A text of a task is added, never replaced
 Status: Draft
 
 ## The rule

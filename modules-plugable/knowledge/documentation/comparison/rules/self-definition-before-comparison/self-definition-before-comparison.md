@@ -1,8 +1,8 @@
 ---
-Title: "Comparison Rule — Self-definition Before Comparison"
+Title: "Self-definition Before Comparison"
 Start Date: 2026-11-09
 ---
-# Comparison Rule — Self-definition Before Comparison
+# Self-definition Before Comparison
 A rule of [Documentation — Comparison](../../comparison.md).
 
 ## The rule

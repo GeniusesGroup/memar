@@ -1,4 +1,4 @@
-# Task Rule — Nothing binds unless it is recorded
+# Nothing binds unless it is recorded
 Status: Draft
 
 ## The rule

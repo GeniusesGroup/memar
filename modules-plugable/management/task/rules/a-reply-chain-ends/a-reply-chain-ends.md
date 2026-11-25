@@ -1,4 +1,4 @@
-# Task Rule — A reply chain ends by a reply that asks nothing, or by the owner
+# A reply chain ends by a reply that asks nothing, or by the owner
 Status: Draft
 
 ## The rule

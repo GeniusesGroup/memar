@@ -1,8 +1,8 @@
 ---
-Title: "Priority Rule — A Priority Change States Its Reason"
+Title: "A Priority Change States Its Reason"
 Start Date: 2026-11-01
 ---
-# Priority Rule — A Priority Change States Its Reason
+# A Priority Change States Its Reason
 A rule of this module: when a thing's Priority_Rank on the Priority label edge changes, the reason is recorded where that thing's durable narrative lives (for a Task: a plan content). Moved on 2026-11-01 from the Handoff Practice; moved on 2026-11-07 from the Task rules folder to Priority's owner.
 
 ## The rule

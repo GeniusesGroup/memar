@@ -1,4 +1,4 @@
-# Task Rule — What a task learns is a message with a template on the task, not an entry in a document
+# What a task learns is a message with a template on the task, not an entry in a document
 Status: Draft
 
 ## The rule

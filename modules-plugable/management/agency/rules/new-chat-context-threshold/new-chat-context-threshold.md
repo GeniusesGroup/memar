@@ -1,4 +1,4 @@
-# Agency Rule — Context size opens a new chat late, and only from a reported figure
+# Context size opens a new chat late, and only from a reported figure
 Status: Draft
 
 ## The rule

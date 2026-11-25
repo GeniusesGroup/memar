@@ -1,8 +1,8 @@
 ---
-Title: "Comparison Rule — Absorb Ideas, Not Packaging"
+Title: "Absorb Ideas, Not Packaging"
 Start Date: 2026-11-09
 ---
-# Comparison Rule — Absorb Ideas, Not Packaging
+# Absorb Ideas, Not Packaging
 A rule of [Documentation — Comparison](../../comparison.md).
 
 ## The rule

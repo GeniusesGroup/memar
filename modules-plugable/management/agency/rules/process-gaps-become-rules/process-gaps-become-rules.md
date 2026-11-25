@@ -1,10 +1,10 @@
 ---
-Title: "Agency Rule — Process Gaps Become Rules"
+Title: "Process Gaps Become Rules"
 Labels: Draft
 Start Date: 2026-11-10
 ID: 498421
 ---
-# Agency Rule — Process Gaps Become Rules
+# Process Gaps Become Rules
 A rule of this repository for what an agent does when ending a task, so a missing process rule does not recur on the next task.
 
 ## The rule

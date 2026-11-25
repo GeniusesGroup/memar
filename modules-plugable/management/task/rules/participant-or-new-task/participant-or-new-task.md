@@ -1,4 +1,4 @@
-# Task Rule — A new person is a participant unless the ask is a Task of its own
+# A new person is a participant unless the ask is a Task of its own
 Status: Draft
 
 ## The rule

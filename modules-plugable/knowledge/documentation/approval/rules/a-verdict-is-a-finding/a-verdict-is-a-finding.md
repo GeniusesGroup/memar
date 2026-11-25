@@ -1,8 +1,8 @@
 ---
-Title: "Approval Rule — A Verdict Is a Finding, Not a Gate"
+Title: "A Verdict Is a Finding, Not a Gate"
 Start Date: 2026-11-01
 ---
-# Approval Rule — A Verdict Is a Finding, Not a Gate
+# A Verdict Is a Finding, Not a Gate
 A rule of this repository, held for [Approval](../../approval.md), which owns the claim in [Approval Requires a Reviewer Who Did Not Do the Work](../../approval.md#approval-requires-a-reviewer-who-did-not-do-the-work). This rule states how a task reads and records the verdict it receives.
 
 ## The rule

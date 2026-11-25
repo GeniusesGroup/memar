@@ -1,4 +1,4 @@
-# Task Rule — Rules stay changeable
+# Rules stay changeable
 Status: Draft
 
 ## The rule

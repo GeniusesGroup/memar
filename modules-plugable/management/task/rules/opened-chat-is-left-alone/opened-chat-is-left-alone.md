@@ -1,4 +1,4 @@
-# Task Rule — A chat opened for a task whose result is not needed is opened independent and left alone
+# A chat opened for a task whose result is not needed is opened independent and left alone
 Status: Draft
 
 ## The rule

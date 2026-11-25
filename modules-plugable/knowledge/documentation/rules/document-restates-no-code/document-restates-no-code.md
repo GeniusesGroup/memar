@@ -1,8 +1,8 @@
 ---
-Title: "Documentation Rule — A Document Restates No Code"
+Title: "A Document Restates No Code"
 Start Date: 2026-10-30
 ---
-# Documentation Rule — A Document Restates No Code
+# A Document Restates No Code
 A rule of this repository, held for [Documentation](../../documentation.md), which owns the claim in [A Fact in Code Is Written Once](../../documentation.md#a-fact-in-code-is-written-once). This rule states the check a reviewer applies to a document.
 
 ## The rule
@@ -19,6 +19,6 @@ An organization may document its code by restating it, and then keeps two places
 
 ## What this rule does not claim
 - It does not ban an example; [A Fact in Code Is Written Once](../../documentation.md#a-fact-in-code-is-written-once) separates real code from an example.
-- Until a check exists that finds a document that restates a file's members (by taking the identifiers each section names and looking each up in the module's files), a reviewer applies the rule; `memar content check` does not.
+- Until a check exists that finds a document that restates a file's members (by taking the identifiers each section names and looking each up in the module's files), a reviewer applies the rule; `memar content_check` does not.
 
 Owed: documentation.restated-code-check

@@ -1,8 +1,8 @@
 ---
-Title: "Comparison Rule — Independent Second Opinion"
+Title: "Independent Second Opinion"
 Start Date: 2026-11-09
 ---
-# Comparison Rule — Independent Second Opinion
+# Independent Second Opinion
 A rule of [Documentation — Comparison](../../comparison.md).
 
 ## The rule

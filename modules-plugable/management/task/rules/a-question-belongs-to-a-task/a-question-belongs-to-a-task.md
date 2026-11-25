@@ -1,8 +1,8 @@
 ---
-Title: "Task Rule — A Question Belongs to a Task, and a Related Question Keeps It Open"
+Title: "A Question Belongs to a Task, and a Related Question Keeps It Open"
 Start Date: 2026-11-01
 ---
-# Task Rule — A Question Belongs to a Task, and a Related Question Keeps It Open
+# A Question Belongs to a Task, and a Related Question Keeps It Open
 A rule of this repository for a question a task turns up that only the owner can answer. The statement is the owner's, 2026-10-31, with the 2026-10-15 ruling on the skill and the scripts. It replaces the older lines that "a question is its own task" and that a question is "an entry, never a task".
 
 ## The rule
@@ -21,7 +21,7 @@ A question left in scrollback sinks, and one left in a swept task's folder is re
 An organization may keep its open questions in a list of its own, and then keeps two places to look.
 
 ## What this rule does not claim
-- It does not give the fields of a `question` content or the verbs that post it; the types of the handoff module and `memar conversation post --help` say them.
+- It does not give the fields of a `question` content or the verbs that post it; the types of the handoff module and `memar conversation_post --help` say them.
 - It does not list the kinds that always reach the owner; [Cognition Rule → Critique Intake](../../../../../modules/knowledge/cognition/rules/critique-intake/critique-intake.md) does.
 - An entry already standing in a handoff file waits for its migration into a content of its task.
 - This repository runs no check of it today.

@@ -1,4 +1,4 @@
-# Task Rule — A Task announces what it will change
+# A Task announces what it will change
 Status: Draft
 
 ## The rule

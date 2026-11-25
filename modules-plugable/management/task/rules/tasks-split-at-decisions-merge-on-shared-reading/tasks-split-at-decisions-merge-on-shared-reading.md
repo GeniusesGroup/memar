@@ -1,9 +1,9 @@
 ---
-Title: "Task Rule — Tasks Are Split at Decisions and Merged on Shared Reading"
+Title: "Tasks Are Split at Decisions and Merged on Shared Reading"
 Start Date: 2026-11-01
 ---
-# Task Rule — Tasks Are Split at Decisions and Merged on Shared Reading
-A rule of this repository for how large a delegated or queued task should be. Moved on 2026-11-01 from the Handoff Practice; provisional until a real task's cost has been measured. How a step is delegated is [delegate by size of reading](../delegate-by-size-of-reading/delegate-by-size-of-reading.md), and a step is judged by [its cost over the whole work](../step-cost-over-the-whole-work/step-cost-over-the-whole-work.md).
+# Tasks Are Split at Decisions and Merged on Shared Reading
+A rule of this repository for how large a delegated or queued task should be. Moved on 2026-11-01 from the Handoff Practice; provisional until a real task's cost has been measured. How a step is delegated is [delegate by size of reading](/modules-plugable/management/agency/rules/delegate-by-size-of-reading/delegate-by-size-of-reading.md), and a step is judged by [its cost over the whole work](/modules-plugable/management/agency/rules/step-cost-over-the-whole-work/step-cost-over-the-whole-work.md).
 
 ## The rule
 - **A task carries a load before it does any work** (the skill, the Cognition sections, the plan, the governing documents its steps name), and every new task pays it again. Its size is set by weighing that load against the work it holds and what its tasks share, the files they change and the reading that governs them, and not by a count of files or a fixed number of tokens.

@@ -1,8 +1,8 @@
 ---
-Title: "Approval Rule — Changed Work Gets a New Reviewer"
+Title: "Changed Work Gets a New Reviewer"
 Start Date: 2026-11-01
 ---
-# Approval Rule — Changed Work Gets a New Reviewer
+# Changed Work Gets a New Reviewer
 A rule of this repository, held for [Approval](../../approval.md), which owns the claim in [Approval Requires a Reviewer Who Did Not Do the Work](../../approval.md#approval-requires-a-reviewer-who-did-not-do-the-work). This rule states who reviews work that was reviewed once and then changed.
 
 ## The rule
@@ -17,4 +17,4 @@ An organization may send changed work back to the reviewer that withheld the ver
 
 ## What this rule does not claim
 - It does not define material; the task that asks judges it, and a doubt is settled toward a new reviewer.
-- It does not say how a reviewer is started; [A reviewer has not seen the work](../../../../../management/task/rules/reviewer-is-a-fresh-sub-agent/reviewer-is-a-fresh-sub-agent.md) does.
+- It does not say how a reviewer is started; [A reviewer has not seen the work](/modules-plugable/management/agency/rules/reviewer-is-a-fresh-sub-agent/reviewer-is-a-fresh-sub-agent.md) does.

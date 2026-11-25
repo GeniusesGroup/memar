@@ -1,8 +1,8 @@
 ---
-Title: "Comparison Rule — Report Collapsed Checkout History"
+Title: "Report Collapsed Checkout History"
 Start Date: 2026-11-09
 ---
-# Comparison Rule — Report Collapsed Checkout History
+# Report Collapsed Checkout History
 A rule of [Documentation — Comparison](../../comparison.md).
 
 ## The rule

@@ -1,8 +1,8 @@
 ---
-Title: "Explanation Rule — Framing Sections State the Subject, Not the Writing"
+Title: "Framing Sections State the Subject, Not the Writing"
 Start Date: 2026-11-01
 ---
-# Explanation Rule — Framing Sections State the Subject, Not the Writing
+# Framing Sections State the Subject, Not the Writing
 A rule of this repository, held for [Explanation](../../explanation.md), which owns the claim in [Relevance discipline](../../explanation.md#relevance-discipline). This rule states the check a reviewer applies to the Abstract, the Motivation and the Methodology of a document before it is left.
 
 ## The rule

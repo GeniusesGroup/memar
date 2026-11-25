@@ -1,8 +1,8 @@
 ---
-Title: "Task Rule — Queued Work Is Taken for One Project and Handed Out by One Topic"
+Title: "Queued Work Is Taken for One Project and Handed Out by One Topic"
 Start Date: 2026-11-01
 ---
-# Task Rule — Queued Work Is Taken for One Project and Handed Out by One Topic
+# Queued Work Is Taken for One Project and Handed Out by One Topic
 A rule of this repository for an agent asked to do some of the queued tasks. Moved on 2026-11-01 from the Handoff Practice.
 
 ## The rule
@@ -20,5 +20,5 @@ One run serves one project, and a guessed or spanning scope would hide which pro
 An organization with one project and one topic needs none of it.
 
 ## What this rule does not claim
-- It does not give the verbs, flags or the time a claim lasts; `memar task claims --help`, `memar task claim --help` and `memar software find --help` say them.
+- It does not give the verbs, flags or the time a claim lasts; `memar task_claims --help`, `memar task_claim --help` and `memar software find --help` say them.
 - This repository runs no check of it today.
