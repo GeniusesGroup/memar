@@ -43,7 +43,7 @@ Language and Artificial Intelligence answer different questions. Language descri
 
 The `Language` word in `LLM` names a prominent modeling and training interface; it does not make an LLM a natural-language-only system. Programming languages, markup, structured data, and other patterned inputs can also be processed. Their conventions and learning requirements differ, so shared structure should not be mistaken for identical competence.
 
-See the core [AI model](../../ai/ai.md) and its optional [Content transform](../../../modules-plugable/knowledge/ai/ai.md).
+See the core [AI model](../ai/ai.md) and its optional [Content transform](../../../modules-plugable/knowledge/ai/ai.md).
 
 ## Current implementation
 
