@@ -8,34 +8,35 @@ import os
 import re
 import sys
 from pathlib import Path
-from machine.env_location import resolve_root
+from machine import mcp_endpoint
+from machine.env_location import resolve_memar_app
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 SERVER_NAME = 'memar'
-ROUTER = _m_memar_location.LAUNCHER_RELATIVE / 'memar'
-SERVE = ('mcp_serve',)
-project_root = _m_memar_location.project_root
-release = import_module('bundles.memar.targets.python.release')
 REFRESH = 'memar memar_update --apply'
 
-def server_command() -> list[str]:
-    shim = release.releases_of(project_root()) / (release.CMD_SHIM if os.name == 'nt' else release.PROGRAM_NAME)
-    if shim.is_file():
-        return [str(shim), *SERVE]
-    return [sys.executable, str(resolve_root() / ROUTER), *SERVE]
+def server_command() -> dict:
+    """Return the shared resident HTTP endpoint; agent apps start no Memar process."""
+    root = resolve_memar_app()  # Validate the configured installed root before registering its service.
+    resident = import_module('bundles.memar.services.machine.resident')
+    state = resident.state_of(root)
+    if not state or not state.get('token'):
+        raise RuntimeError('the Memar resident gateway has no published capability')
+    return {'url': mcp_endpoint.url(), 'headers': {'Authorization': f"Bearer {state['token']}"}}
 
 def _claude(command):
-    return (Path.home() / '.claude.json', ('mcpServers',), {'type': 'stdio', 'command': command[0], 'args': command[1:], 'env': {}})
+    return (Path.home() / '.claude.json', ('mcpServers',), {'type': 'http', **command})
 
 def _cursor(command):
-    return (Path.home() / '.cursor' / 'mcp.json', ('mcpServers',), {'command': command[0], 'args': command[1:]})
+    return (Path.home() / '.cursor' / 'mcp.json', ('mcpServers',), command)
 
 def _opencode(command):
-    return (Path.home() / '.config' / 'opencode' / 'opencode.json', ('mcp',), {'type': 'local', 'command': command, 'enabled': True})
+    return (Path.home() / '.config' / 'opencode' / 'opencode.json', ('mcp', 'servers'),
+            {'type': 'remote', 'url': command['url'], 'headers': command['headers'], 'oauth': False})
 JSON_APPS = {'claude': (lambda: Path.home() / '.claude', _claude), 'cursor': (lambda: Path.home() / '.cursor', _cursor), 'opencode': (lambda: Path.home() / '.config' / 'opencode', _opencode)}
 CODEX_SETTING = 'config.toml'
 CODEX_TABLE = f'mcp_servers.{SERVER_NAME}'
-_TOML_TABLE = re.compile(rf'(?m)^\[{re.escape(CODEX_TABLE)}\]\n(?:(?!^\[).*\n?)*')
+_TOML_TABLE = re.compile(rf'(?m)^\[{re.escape(CODEX_TABLE)}\]\r?\n(?:(?!^\[).*\r?\n?)*')
 
 def codex_dir() -> Path:
     """The folder that says Codex is installed; it keeps its setting as TOML."""
@@ -44,7 +45,8 @@ def codex_dir() -> Path:
 def _show(dry_run: bool, setting: Path, text: str) -> None:
     verb = 'dry-run: register the MCP server in' if dry_run else 'registered the MCP server in'
     print(f'{verb} {setting}:')
-    for line in text.splitlines():
+    safe = re.sub(r'(?i)(Bearer\s+)[^\'"\s,}]+', r'\1<redacted>', text)
+    for line in safe.splitlines():
         print(f'    {line}')
 
 def _read_setting(setting: Path) -> str | None:
@@ -60,7 +62,7 @@ def _replace_setting(setting: Path, text: str) -> None:
 def _append_setting(setting: Path, text: str) -> None:
     _m_fs_storage.Storage_File(setting).append_bytes(text.encode('utf-8'))
 
-def _toml_table(command: list[str]) -> str:
+def _toml_table(command: dict) -> str:
     def string(value: str) -> str:
         # Literal strings preserve Windows paths without TOML interpreting their
         # backslashes as escapes. Fall back to a basic string when a literal
@@ -90,14 +92,16 @@ def _toml_table(command: list[str]) -> str:
                 escaped.append(char)
         return '"' + ''.join(escaped) + '"'
 
-    args = ', '.join(string(argument) for argument in command[1:])
-    return f'[{CODEX_TABLE}]\ncommand = {string(command[0])}\nargs = [{args}]\n'
+    headers = ', '.join(f'{string(key)} = {string(value)}' for key, value in command.get('headers', {}).items())
+    return (f'[{CODEX_TABLE}]\nurl = {string(command["url"])}\n'
+            f'http_headers = {{{headers}}}\n')
 
 def _replace_toml_table(text: str, table: str) -> str:
     """Replace Memar's table in TEXT with TABLE, keeping every other byte."""
     if not _TOML_TABLE.search(text):
         return text
-    replacement = table if table.endswith('\n') else table + '\n'
+    newline = '\r\n' if '\r\n' in text else '\n'
+    replacement = table.rstrip('\r\n').replace('\n', newline) + newline
     return _TOML_TABLE.sub(lambda _match: replacement, text, count=1)
 
 def into_json(setting: Path, keys: tuple[str, ...], entry: dict, *, dry_run: bool) -> None:
@@ -109,7 +113,11 @@ def into_json(setting: Path, keys: tuple[str, ...], entry: dict, *, dry_run: boo
         return
     if current is None and _m_fs_storage.Storage_File(setting.with_suffix('.jsonc')).exists():
         print(f"not registered: {setting.with_suffix('.jsonc')} is JSON with comments, which this does not rewrite; add under")
-        print(f"    {'.'.join(keys)}.{SERVER_NAME}: {json.dumps(entry)}")
+        shown_entry = dict(entry)
+        headers = shown_entry.get('headers')
+        if isinstance(headers, dict) and headers.get('Authorization', '').startswith('Bearer '):
+            shown_entry['headers'] = {**headers, 'Authorization': 'Bearer <redacted>'}
+        print(f"    {'.'.join(keys)}.{SERVER_NAME}: {json.dumps(shown_entry)}")
         return
     try:
         whole = json.loads(current) if current is not None else {}
@@ -131,7 +139,7 @@ def into_json(setting: Path, keys: tuple[str, ...], entry: dict, *, dry_run: boo
         _replace_setting(setting, json.dumps(whole, indent=2, ensure_ascii=False) + '\n')
     _show(dry_run, setting, shown)
 
-def into_toml(setting: Path, command: list[str], *, dry_run: bool) -> None:
+def into_toml(setting: Path, command: dict, *, dry_run: bool) -> None:
     """Append or replace the server's table in the TOML file SETTING; leave a file that cannot be read."""
     import tomllib
     try:
@@ -141,7 +149,7 @@ def into_toml(setting: Path, command: list[str], *, dry_run: bool) -> None:
         print(f'not registered: {setting} could not be read as TOML ({unread}); left as it is')
         return
     found = whole.get('mcp_servers', {}).get(SERVER_NAME)
-    wanted = {'command': command[0], 'args': command[1:]}
+    wanted = {'url': command['url'], 'http_headers': command.get('headers', {})}
     table = _toml_table(command)
     if found == wanted:
         print(f'already current: {setting}')
@@ -218,7 +226,7 @@ def stale_settings() -> list[Path]:
     if codex_dir().is_dir():
         setting = codex_dir() / CODEX_SETTING
         found = _toml_entry(setting)
-        wanted = {'command': command[0], 'args': command[1:]}
+        wanted = {'url': command['url'], 'http_headers': command.get('headers', {})}
         if found is not None and found != wanted:
             stale.append(setting)
     return stale
@@ -230,6 +238,11 @@ def warn_stale() -> None:
 
 def into_apps(*, dry_run: bool=False) -> None:
     """Register the server in every agent app found that has a user-level MCP setting."""
+    root = resolve_memar_app()
+    resident = import_module('bundles.memar.services.machine.resident')
+    if not dry_run and not resident.await_gateway(root):
+        print('not registered: the Memar resident gateway did not start; agent-app MCP settings were left as they are')
+        return
     command = server_command()
     found = False
     for folder, place in JSON_APPS.values():
@@ -240,5 +253,11 @@ def into_apps(*, dry_run: bool=False) -> None:
     if codex_dir().is_dir():
         found = True
         into_toml(codex_dir() / CODEX_SETTING, command, dry_run=dry_run)
+    if not dry_run:
+        # The resident owns the capability; remove only the obsolete token
+        # after a current gateway answered and its MCP registration was refreshed.
+        location = import_module('machine.env_location')
+        os.environ.pop('MEMAR_MCP_TOKEN', None)
+        location.remove_user_variable('MEMAR_MCP_TOKEN')
     if not found:
         print('no agent app with an MCP setting is on this machine; nothing registered')

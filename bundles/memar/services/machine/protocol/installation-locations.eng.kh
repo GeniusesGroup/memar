@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Machine_Installation_Locations in "bundles/memar/services/machine/protocol/installation-locations.kh"
+
+tp Domain mt (self Memar_Machine_Installation_Locations) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Machine")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Machine_Installation_Locations) () (s String) {
+    CharacterRun_From.FromCharacterRun("Resolve Memar's source checkout and installed application independently")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Machine_Installation_Locations) () (s String) {
+    CharacterRun_From.FromCharacterRun("GetRepositoryDirectory returns the absolute source checkout named by MEMAR_REPO. GetMemarAppDirectory returns the absolute installed application root named by MEMAR_APP; versioned releases, the current pointer, stable launchers and resident locator live directly beneath this directory. Missing, empty, relative or invalid values are refused; neither getter falls back to the current directory, LocalAppData, XDG data or a guessed location.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Machine_Installation_Locations) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Machine_Installation_Locations) () (s String) {
+    CharacterRun_From.FromCharacterRun("MEMAR_REPO identifies the source checkout and MEMAR_APP identifies the installed application root. The application root owns current, immutable release folders, launchers and the shared installed-resident locator directly.")(s, VoidError)
+}

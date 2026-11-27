@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""bundles/memar/services/install/services/machine.py — the machine layer of `memar install`: where Memar lives, recorded, and the machine settled around it.
+"""bundles/memar/services/install/services/machine.py — the machine layer of `memar memar_install`: where Memar lives, recorded, and the machine settled around it.
 
-One mechanism decides where Memar lives: the MEMAR_ROOT environment variable.
-This layer writes it, for the current user, persistently, and reads it back for
-everything that needs to know where Memar is. Nothing else decides it, and
-nothing keeps a second copy of the repository. What the variable says is what
+Two environment variables name distinct locations: MEMAR_REPO is the source checkout,
+and MEMAR_APP is the installed executable root. This layer writes the canonical values for the current
+user and reads them back for everything that needs either location. Nothing else decides them. What the variables say is what
 the platform's record of it says, not merely what this process was started with:
 a task that opened before the value was written still finds it.
 
@@ -16,10 +15,10 @@ from one. So what is left is the recording, the three questions asked on their
 own — would a folder be refused, where is Memar, is this checkout one somebody
 develops — and the machine around a recorded checkout:
 
-  - writes MEMAR_ROOT for the current user, into that user's shell profile on
+  - writes MEMAR_REPO and MEMAR_APP for the current user, into that user's shell profile on
     POSIX and into the registry-backed user environment on Windows, so it
     survives the task;
-  - puts the `memar` command on the user's PATH;
+  - puts the stable application launcher directly in MEMAR_APP on the user's PATH;
   - installs the editor extensions that checkout ships, under the names their
     own manifests give, writing the checkout's copy over any it installed before;
   - prints the value it wrote and where it wrote it.
@@ -47,7 +46,7 @@ Two tasks arriving at once never record one folder at once: the recording is
 taken under a lock file, and it is idempotent, so the second waits and then
 finds the work already done.
 
-MEMAR_ROOT takes effect for programs started *after* it is written. Other
+MEMAR_REPO and MEMAR_APP take effect for programs started *after* they are written. Other
 programs — your editor, your shell, this task's parent — must be restarted
 before they see it: a running program does not read a new value. This process
 sets it for itself, so the layers `bundles/memar/services/install/install.py` asks after this one, in
@@ -59,11 +58,9 @@ from importlib import import_module
 _m_lock = import_module('bundles.memar.services.install.services.lock')
 lock_path = _m_lock.lock_path
 take_lock = _m_lock.take_lock
-_m_fs_lock = import_module('bundles.memar_fs.services.fs_lock')
+_m_fs_lock = import_module('bundles.memar_adaptor.fs.services.fs_lock')
 release_lock = _m_fs_lock.release_lock
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
-project_root = _m_memar_location.project_root
-memar_root = _m_memar_location.memar_root
 _m_repository = import_module('bundles.memar.services.location.repository')
 is_memar_repository = _m_repository.is_memar_repository
 not_a_repository = _m_repository.not_a_repository
@@ -76,20 +73,35 @@ import os
 from pathlib import Path
 from machine.console import fail, note, step
 from machine.editor_extension import install_extensions
-from machine.env_location import VARIABLE, recorded_root, refuse_bogus_value, write_user_variable
+from machine.file_icon import install_khayyam_file_icon
+from machine.env_location import APP_VARIABLE, REPO_VARIABLE, memar_app_value, recorded_repo, remove_user_variable, write_user_variable
 from machine.env_path import ensure_on_path, remove_from_path
 from bundles.memar.services.install.services.development import DEVELOPMENT_KEY, mark_development
-_m_release = import_module('bundles.memar.targets.python.release')
-
+is_memar_repository = _m_memar_location.is_memar_repository
+not_a_repository = import_module('bundles.memar.services.location.repository').not_a_repository
 def _command_shim_name() -> str:
-    return _m_release.CMD_SHIM if os.name == 'nt' else _m_release.PROGRAM_NAME
+    return 'memar.cmd' if os.name == 'nt' else 'memar'
 
-def ensure_command_on_path(root: Path) -> list[str]:
-    """Prepend release `bin` when its shim is present; drop the old router shelf from PATH."""
-    folder = _m_release.releases_of(root)
+def _application_target() -> Path:
+    value = memar_app_value()
+    target = Path(value).expanduser() if value and not is_memar_repository(Path(value).expanduser()) else default_target()
+    if not target.is_absolute():
+        fail(f'{APP_VARIABLE} must be an absolute path; got {str(target)!r}. Nothing was changed.')
+    return target.resolve()
+
+def ensure_resident_startup(root: Path) -> None:
+    startup = import_module('bundles.memar.services.machine.resident_startup')
+    note(startup.ensure(Path(root)))
+
+def ensure_command_on_path(root: Path, repository: Path | None=None) -> list[str]:
+    """Prepend the application root when its stable launcher is present."""
+    folder = Path(root)
     shim = _command_shim_name()
     lines = ensure_on_path(folder, lambda d: (d / shim).is_file())
-    lines.extend(remove_from_path(Path(root) / 'bundles' / 'memar'))
+    lines.extend(remove_from_path(Path(root) / 'bin'))
+    if repository is not None:
+        lines.extend(remove_from_path(Path(repository) / 'bin'))
+        lines.extend(remove_from_path(Path(repository) / 'bundles' / 'memar'))
     return lines
 
 def temporary_consequence() -> str:
@@ -102,12 +114,12 @@ def report_installed(path: Path, *, dry_run: bool=False) -> None:
     The bootstrap scripts used to make this decision in their own dialect, before
     the installer existed as the one that answers for every entry point alike.
     They do not decide anything now: they make sure git and Python are here,
-    obtain the checkout, and then hand the run to `memar install`. So the
+    obtain the checkout, and then hand the run to `memar memar_install`. So the
     question whether Memar is already on this machine is asked here, against the
     record, and not by a shell reading a copy of the variable that a task
     opened earlier may not hold.
 
-    A re-run costs nothing, so it also puts the release `bin` on PATH when the
+    A re-run keeps the verified application release current and puts its launcher on PATH when the
     shim is there (older PATH entries are left in place), and writes this
     checkout's editor extension over the installed one: re-running is how an
     agent updates the editor after a change, and a run that only reported would
@@ -115,26 +127,53 @@ def report_installed(path: Path, *, dry_run: bool=False) -> None:
     would do to the editor; PATH is never dry, for the same reason a record is not.
     """
     step(f'Memar is already installed at {path}')
-    note(f'{VARIABLE} = {path}')
-    for line in ensure_command_on_path(path):
+    note(f'{REPO_VARIABLE} = {path}')
+    app = _application_target()
+    app.mkdir(parents=True, exist_ok=True)
+    where = write_user_variable(str(app), APP_VARIABLE)
+    os.environ[APP_VARIABLE] = str(app)
+    note(f'{APP_VARIABLE} = {app}; written to {where}')
+    assessment = import_module('bundles.memar.services.update.services.release_why').why(path, app)
+    if not assessment.has_installed_release or not assessment.installed_release_is_current:
+        installer = import_module('bundles.memar.services.update.services.release_install').install
+        identifier = installer(path, app)
+        note(f'active release: {identifier}')
+    ensure_resident_startup(app)
+    for line in ensure_command_on_path(app, path):
         note(line)
     install_extensions(path, dry_run=dry_run)
+    install_khayyam_file_icon(path)
 
 def record(target: Path) -> None:
     if not is_memar_repository(target):
-        fail(f'{not_a_repository(target)}, so {VARIABLE} was not written. Nothing was deleted.')
+        fail(f'{not_a_repository(target)}, so {REPO_VARIABLE} was not written. Nothing was deleted.')
     step('Recorded the location')
-    where = write_user_variable(str(target))
-    os.environ[VARIABLE] = str(target)
-    note(f'{VARIABLE} = {target}')
+    app = _application_target()
+    app.mkdir(parents=True, exist_ok=True)
+    where = write_user_variable(str(target), REPO_VARIABLE)
+    app_where = write_user_variable(str(app), APP_VARIABLE)
+    os.environ[REPO_VARIABLE] = str(target)
+    os.environ[APP_VARIABLE] = str(app)
+    note(f'{REPO_VARIABLE} = {target}')
     note(f'written to {where}')
+    note(f'{APP_VARIABLE} = {app}')
+    note(f'written to {app_where}')
     note('other programs must be restarted before they see it')
+    step('Verified executable release')
+    installer = import_module('bundles.memar.services.update.services.release_install').install
+    try:
+        identifier = installer(target, app)
+    except Exception as error:
+        fail(f'the source checkout was recorded, but its executable release could not be installed under {app}: {error}')
+    note(f'active release: {identifier}')
+    ensure_resident_startup(app)
     step('The memar command')
-    for line in ensure_command_on_path(target):
+    for line in ensure_command_on_path(app, target):
         note(line)
     step('Editor extensions')
     install_extensions(target)
-    step(f'Memar is registered at {target}')
+    install_khayyam_file_icon(target)
+    step(f'Memar source is {target}; application is {app}')
 
 def register(path: str) -> None:
     """Record PATH as where Memar lives, and settle the machine around it.
@@ -190,7 +229,7 @@ def print_root() -> None:
     installer's own question. One line on stdout and nothing else, so it can be
     captured by substitution without parsing.
     """
-    print(memar_root())
+    print(_application_target())
 
 def mark_developer() -> None:
     """Mark the recorded checkout, else this one, as where Memar is developed, and stop.
@@ -200,7 +239,7 @@ def mark_developer() -> None:
     checkout, which is not a project to install into. What the mark is, and where
     it is kept, is `bundles/memar/services/install/services/development.py`'s.
     """
-    checkout = recorded_root() or project_root()
+    checkout = recorded_repo() or _m_memar_location.memar_repository()
     if not is_memar_repository(checkout):
         fail(f'{not_a_repository(checkout)}, so nothing was marked')
     try:
