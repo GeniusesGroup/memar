@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Software_Error_Relation in "modules/process/error/edges/software_error/protocol/relation.kh"
+
+tp Domain mt (self Software_Error_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("Error")(s, VoidError)
+}
+
+tp Summary mt (self Software_Error_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("Identifies Error types declared by a processing Type")(s, VoidError)
+}
+
+tp Overview mt (self Software_Error_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("The software_error edge runs from a processing Type_Identifier to an Error_Identifier declared among that Type's possible Error results. error_raised_by is its reverse graph label.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Software_Error_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Software_Error_Relation) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

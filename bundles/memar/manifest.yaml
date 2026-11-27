@@ -351,6 +351,8 @@ modules:
   - modules.process.rule.services.find_rules
   - modules.process.service.primitive.declaration
   - modules.process.service.service
+  - modules.process.error.labels.software_error
+  - modules.process.error.labels.error_raised_by
   - modules.process.services.composition
   - modules.process.services.services
   - modules.process.test.services.test_scratch
