@@ -30,8 +30,8 @@ READERS_OF_THE_STAMP = (
     'modules-plugable/management/task/services/task_conversion.py',
 )
 OWED_NAMES = (
-    ('modules-plugable/ai/services/get_new_chats_ask.py', 'get_new_chats_ask'),
-    ('modules-plugable/ai/services/get_new_chats_ask.py', 'get_new_chats_ask.py'),
+
+
     ('modules-plugable/management/task/services/new.py', '_m_new_chats'),
 )
 

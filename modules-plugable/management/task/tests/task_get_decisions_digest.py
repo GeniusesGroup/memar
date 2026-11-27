@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for the one digest of decisions tasks hand back, in `modules-plugable/ai/services/task_get_decisions_digest.py`.
+"""Tests for the one digest of decisions tasks hand back, in Task's `task_get_decisions_digest` service.
 
-    python modules-plugable/ai/tests/task_get_decisions_digest.py
+    python modules-plugable/management/task/tests/task_get_decisions_digest.py
 
 The subject is the digest — every `Decisions needed` entry across the
 tasks' reports gathered into one text the owner reads — named for the file

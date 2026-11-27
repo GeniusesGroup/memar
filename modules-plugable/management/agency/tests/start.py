@@ -3,10 +3,10 @@
 
 """Stable-verb face for get-task-init-context; contract tests live on the agency widget.
 
-    python modules-plugable/ai/tests/start.py
+    python modules-plugable/management/agency/tests/start.py
 
 Composition is `modules-plugable/management/agency/widgets/context_compose/`;
-this file loads that suite so the prior path still runs the same checks.
+this file loads that suite so the stable verb still runs the same checks.
 """
 from __future__ import annotations
 from importlib import import_module

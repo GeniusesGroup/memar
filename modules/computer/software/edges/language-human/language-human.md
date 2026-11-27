@@ -11,7 +11,7 @@
 
 ## Placement
 
-- Two distinct nodes (software, language-human), so an ordinary `edges/` relation of the software domain. The far end is the knowledge domain's `language-human`, reached by UUID only. Not a module: the relation carries no processing of its own beyond the record and its audit pair.
+- Two distinct nodes (software, language), so an ordinary `edges/` relation of the software domain. The far end is the core Language identity, referenced through its UUID. This edge remains human-specific because it describes the language used by a software's human-facing interface; the optional Human Language family carries that classification. Not a module: the relation carries no processing of its own beyond the record and its audit pair.
 
 ## Source
 

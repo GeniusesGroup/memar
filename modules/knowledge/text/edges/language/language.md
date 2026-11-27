@@ -2,7 +2,7 @@
 
 ## Model
 
-- `(text)-[:text_language]->(language_human)`
+- `(text)-[:text_language]->(language)` — the target is the core Language identity; the human-language family classifies it when the human-facing model needs that distinction.
 
 ## Policies (rules)
 

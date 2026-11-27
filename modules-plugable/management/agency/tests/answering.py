@@ -3,7 +3,7 @@
 
 """Stable-verb face for get-task-answer-context; contract tests live on the agency widget.
 
-    python modules-plugable/ai/tests/answering.py
+    python modules-plugable/management/agency/tests/answering.py
 
 Composition is `modules-plugable/management/agency/widgets/answer_context/`;
 this file loads that suite so the prior path still runs the same checks.

@@ -11,7 +11,7 @@
 
 ## Placement
 
-- Two distinct nodes (instance, language-human), so an ordinary `edges/` relation of `instance_of`. The far end is the knowledge domain's `language-human`, reached by UUID only.
+- Two distinct nodes (instance, language), so an ordinary `edges/` relation of `instance_of`. The far end is the core Language identity, referenced through its UUID. This edge remains human-specific because it describes the human-facing language of the instance; the optional Human Language family carries that classification.
 
 ## Source
 

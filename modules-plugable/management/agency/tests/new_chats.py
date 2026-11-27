@@ -3,7 +3,7 @@
 
 """Stable-verb face for get-new-chats-ask; contract tests live on the agency widget.
 
-    python modules-plugable/ai/tests/new_chats.py
+    python modules-plugable/management/agency/tests/new_chats.py
 
 Composition is `modules-plugable/management/agency/widgets/new_chats_ask/`;
 this file loads that suite so the prior path still runs the same checks.

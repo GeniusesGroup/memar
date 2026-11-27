@@ -12,7 +12,7 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 5
-_m = import_module('modules-plugable.ai.services.transform.transform')
+_m = import_module('modules-plugable.knowledge.ai.services.transform.transform')
 BagItem = _m.BagItem
 transform = _m.transform
 NEED_MORE = _m.NEED_MORE_KIND

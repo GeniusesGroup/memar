@@ -3,7 +3,7 @@
 
 """Stable-verb face for get-task-plan-carry-out-brief; contract tests live on the agency widget.
 
-    python modules-plugable/ai/tests/plan_brief.py
+    python modules-plugable/management/agency/tests/plan_brief.py
 
 Composition is `modules-plugable/management/agency/widgets/plan_carry_out_brief/`;
 this file loads that suite so the prior path still runs the same checks.

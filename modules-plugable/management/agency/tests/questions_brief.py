@@ -3,7 +3,7 @@
 
 """Stable-verb face for get-task-questions-answer-brief; contract tests live on the agency widget.
 
-    python modules-plugable/ai/tests/questions_brief.py
+    python modules-plugable/management/agency/tests/questions_brief.py
 
 Composition is `modules-plugable/management/agency/widgets/questions_answer_brief/`;
 this file loads that suite so the prior path still runs the same checks.
