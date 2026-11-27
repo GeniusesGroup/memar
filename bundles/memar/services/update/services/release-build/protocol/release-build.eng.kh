@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Build in "bundles/memar/services/update/services/release-build/protocol/release-build.kh"
+
+mt Domain (self Memar_Release_Build) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+mt Summary (self Memar_Release_Build) () (s String) {
+	CharacterRun_From.FromCharacterRun("Build and verify the Memar resident release")(s, VoidError)
+}
+
+mt Overview (self Memar_Release_Build) () (s String) {
+	CharacterRun_From.FromCharacterRun("Takes source Directory and MEMAR_APP Directory. Builds the single Memar artifact described by Memar_Python_Release_Layout into a complete versioned release under MEMAR_APP. The stable resident owns the CLI and Streamable HTTP MCP listeners and starts the selected release backend as its child; no per-connection MCP or per-request worker executable is emitted. Every runtime dynamic import resolves in the artifact, including a namespace module whose source path contains a hyphen. Verifies gateway startup, resident-routed CLI and MCP service calls, process ownership and clean shutdown before returning its Memar_Release_Identifier. A failed check leaves current unchanged. Build does not write launcher shims or activate the release.")(s, VoidError)
+}
+
+mt UserActionNote (self Memar_Release_Build) () (s String) {
+    CharacterRun_FromCharacterRun("")(s, VoidError)
+}
+
+mt DevActionNote (self Memar_Release_Build) () (s String) {
+	CharacterRun_FromCharacterRun("The builder uses one artifact and verifies gateway and backend roles, shared HTTP MCP ingress, concurrent CLI/MCP dispatch and clean resident shutdown before activation. Dynamic imports beneath hyphenated namespace paths retain their source in the matching runtime folder when the freezer cannot preserve those paths.")(s, VoidError)
+}
+
