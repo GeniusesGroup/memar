@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memar_Python_Release_Layout in "./release-layout.kh"
+
+mt Summary (self Memar_Python_Release_Layout) () (s str) {
+	return "the Memar executable layout and its process role arguments"
+}
+
+mt Overview (self Memar_Python_Release_Layout) () (s str) {
+	return "GetArtifact has no role input, so client, resident server, and MCP-bridge invocations resolve the same one file below MEMAR_APP/<release>. GetArtifactName declares Memar.exe on Windows and Memar on Linux; GetProcessDisplayName declares Memar on both. GetClientRole, GetResidentRole, GetMCPBridgeRole and GetMigrationWorkerRole return the roles the release provides; each role supplies its own argument through Memar_Release_Role.GetRoleArgument, independently of the artifact URI. The resident server owns its listeners, service imports and caches in one process; ordinary requests start no child process. Executable resolution uses MEMAR_APP and does not search LocalAppData, XDG data or another machine-local directory. The release build verifies each allowed role argument against the same artifact and checks the OS-visible resident name."
+}
+

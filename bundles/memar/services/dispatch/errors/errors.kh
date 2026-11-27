@@ -1,0 +1,51 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+
+tp Error_Memar_Dispatch_Error ab {
+    Error
+}
+
+tp Error_Memar_Dispatch_Refusal ab {
+    Error_Memar_Dispatch_Error
+}
+
+tp Error_Memar_Dispatch_UnknownCall ab {
+    Error_Memar_Dispatch_Refusal
+}
+
+tp Error_Memar_Dispatch_UnknownRequestKind ab {
+    Error_Memar_Dispatch_UnknownCall
+}
+
+tp Error_Memar_Dispatch_UnsupportedVersion ab {
+    Error_Memar_Dispatch_Refusal
+}
+
+tp Error_Memar_Dispatch_UnsupportedType ab {
+    Error_Memar_Dispatch_Refusal
+}
+
+tp Error_Memar_Dispatch_UnsupportedCodec ab {
+    Error_Memar_Dispatch_Refusal
+}
+
+tp Error_Memar_Dispatch_InvalidRequest ab {
+    Error_Memar_Dispatch_Refusal
+}
+
+tp Error_Memar_Dispatch_InteractiveInputUnsupported ab {
+    Error_Memar_Dispatch_Refusal
+}
+
+tp Error_Memar_Dispatch_InputTooLarge ab {
+    Error_Memar_Dispatch_Refusal
+}
+
+tp Error_Memar_Dispatch_Overloaded ab {
+    Error_Memar_Dispatch_Refusal
+}
+
+tp Error_Memar_Dispatch_WorkerUnavailable ab {
+    Error_Memar_Dispatch_Error
+}

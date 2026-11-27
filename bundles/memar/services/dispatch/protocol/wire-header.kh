@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Dispatch_Wire_Version in "./wire-header.fields.observers.kh"
+tp Observer_Dispatch_JSONL_Codec in "./wire-header.fields.observers.kh"
+
+tp Dispatch_Wire_Header ab {
+    Observer_Dispatch_Wire_Version
+    Observer_Dispatch_JSONL_Codec
+}
+

@@ -1,11 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Server_Answer in "./server-answer.kh"
+tp Server_Answer in "./response.kh"
 
 mt Summary (self Server_Answer) () (s str) {
-	return "what the server returns for one Server_Call"
+    return "successful invocation status and captured output"
 }
 
 mt Overview (self Server_Answer) () (s str) {
-	return "Holds the process status and the standard output and standard error the invoked runs wrote. JSON is the interim wire form."
+    return "Composes Process_Response and exposes successful status, standard output and standard error. It has no error field. Each newline-delimited JSON frame carries an explicit protocol version. A success frame contains one Process_Response encoded using its declared type and codec. A failure frame contains the separate Handler Error encoded using its declared type and codec and contains no Process_Response. The MCP bridge maps a resident Error to a JSON-RPC error frame and a successful relay response to the original JSON-RPC answer; it never emits both for one request."
 }

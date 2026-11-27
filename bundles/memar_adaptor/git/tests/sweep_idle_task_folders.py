@@ -7,6 +7,12 @@ Complete-status trash is retired; this suite pins flush of materialized folders
 and the once-a-day guard.
 """
 from __future__ import annotations
+TIER = 'system'
+BUDGET_SECONDS = 60
+import sys
+from pathlib import Path
+TOP = next(parent for parent in Path(__file__).resolve().parents if (parent / 'modules-plugable').is_dir())
+sys.path[:0] = [str(TOP), str(TOP / 'bundles' / 'memar'), str(TOP / 'bundles' / 'memar' / 'services')]
 from importlib import import_module
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
@@ -18,11 +24,9 @@ import contextlib
 import io
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 import unittest.mock
-from pathlib import Path
 TESTS = Path(__file__).resolve().parent
 SCRIPTS = next(p for p in TESTS.parents if p.name == 'bundles').parent / 'bundles' / 'memar'
 sys.path.insert(0, str(SCRIPTS))
@@ -42,7 +46,7 @@ class Fixture(unittest.TestCase):
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
         self.fake_root = Path(self.scratch.name)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.fake_root)
         patched.start()
         self.addCleanup(patched.stop)
         for args in (['init', '-q', '-b', 'main'], ['config', 'user.name', 'Test'], ['config', 'user.email', 't@example.org']):
@@ -95,13 +99,30 @@ class DailyFlush(Fixture):
 
 class LogTrimmed(Fixture):
 
+    def test_trash_diagnostic_uses_an_explicit_stream_without_replacing_process_stderr(self) -> None:
+        log = log_path()
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text('2000-01-01T00:00:00+00:00\told\n', encoding='utf-8')
+        received = []
+        original = sys.stderr
+
+        def trash(path, *, stderr=None):
+            received.append((Path(path), stderr, sys.stderr))
+
+        with unittest.mock.patch.object(fs_trash, 'soft_delete', side_effect=trash):
+            task_gc.trim_log()
+
+        self.assertEqual(len(received), 1)
+        self.assertIsNotNone(received[0][1])
+        self.assertIs(received[0][2], original)
+
     def test_old_log_lines_are_moved_aside(self) -> None:
         log = log_path()
         log.parent.mkdir(parents=True, exist_ok=True)
         log.write_text('2000-01-01T00:00:00+00:00\told\n2099-10-01T00:00:00+00:00\tnew\n', encoding='utf-8')
         trashed: list[Path] = []
 
-        def move_aside(path: Path) -> None:
+        def move_aside(path: Path, *, stderr=None) -> None:
             trashed.append(Path(path))
             if Path(path).is_file():
                 Path(path).unlink(missing_ok=True)

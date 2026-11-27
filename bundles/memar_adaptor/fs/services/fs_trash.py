@@ -19,6 +19,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import TextIO
 
 def _trash_windows(path: Path) -> None:
     import ctypes
@@ -75,7 +76,7 @@ def _trash_xdg(path: Path) -> None:
     deletion_date = time.strftime('%Y-%m-%dT%H:%M:%S')
     info.write_text(f'[Trash Info]\nPath={original}\nDeletionDate={deletion_date}\n', encoding='utf-8')
 
-def soft_delete(path: Path) -> None:
+def soft_delete(path: Path, *, stderr: TextIO | None=None) -> None:
     path = Path(os.path.abspath(str(path)))
     if not os.path.lexists(path):
         sys.exit(f'error: path does not exist: {path}')
@@ -85,4 +86,4 @@ def soft_delete(path: Path) -> None:
         _trash_darwin(path)
     else:
         _trash_xdg(path)
-    print(f'trashed (recoverable): {path}', file=sys.stderr)
+    print(f'trashed (recoverable): {path}', file=sys.stderr if stderr is None else stderr)

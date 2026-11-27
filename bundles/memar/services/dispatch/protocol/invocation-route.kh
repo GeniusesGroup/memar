@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Handler_Registration in "./handler-registration.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+tp Invocation_Route ab
+
+tp GetLegacyCLIWords mt (self Invocation_Route) () (words String)
+tp GetMCPToolAlias mt (self Invocation_Route) () (alias String)
+tp GetHandlerRegistration mt (self Invocation_Route) () (registration Handler_Registration)

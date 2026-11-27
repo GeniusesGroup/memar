@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Server_Call in "./request.kh"
+
+mt Summary (self Server_Call) () (s str) {
+    return "one compatibility request with explicit invocation values"
+}
+
+mt Overview (self Server_Call) () (s str) {
+	return "The live protocol uses a newline-delimited JSON object with a `kind` and face-specific fields. CLI uses `words` plus argv/cwd/env/stdin; MCP uses `relay` plus one JSON-RPC message and the same invocation values; the compatibility `run` kind accepts fields and module:attr run references and is limited to callers holding the loopback resident capability token. The resident passes each accepted request's values through an immutable Invocation_Context; dispatch never installs cwd, environment or streams in process globals. Identity and session are optional context metadata exposed with presence flags. Outputs and errors are returned separately. No invocation subprocess or per-call process is used. The Python realization supplies an unset cancellation event; disconnect after acceptance does not set it."
+}

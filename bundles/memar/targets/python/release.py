@@ -400,7 +400,7 @@ def starts(made: Path, *, migration_worker: bool=True) -> None:
     # Verify the resident server and CLI/MCP calls before activation.
     with tempfile.TemporaryDirectory(prefix='memar-release-check-') as scratch:
         state_folder = Path(scratch) / 'resident'
-        environment['MEMAR_APP'] = str(Path(made).resolve().parent)
+        environment[import_module('machine.env_location').APP_VARIABLE] = str(Path(made).resolve().parent)
         with socket.socket() as reservation:
             reservation.bind(('127.0.0.1', 0))
             environment['MEMAR_MCP_PORT'] = str(reservation.getsockname()[1])
@@ -488,10 +488,14 @@ def starts(made: Path, *, migration_worker: bool=True) -> None:
 
 
 def module_file(source: Path, name: str) -> Path | None:
-    base = Path(source).joinpath(*name.split('.'))
-    for candidate in (base.with_name(base.name + '.py'), base / '__init__.py'):
-        if candidate.is_file():
-            return candidate
+    source = Path(source)
+    relative = Path(*name.split('.'))
+    roots = (source / 'bundles' / 'memar' / 'services', source) if name.startswith('machine.') else (source,)
+    for root in roots:
+        base = root / relative
+        for candidate in (base.with_name(base.name + '.py'), base / '__init__.py'):
+            if candidate.is_file():
+                return candidate
     return None
 
 def built_at(folder: Path) -> float:

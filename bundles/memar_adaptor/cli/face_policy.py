@@ -10,7 +10,7 @@ NOT_HANDED_OVER = frozenset({'mcp_serve', 'mcp_worker', 'resident_serve', 'resid
 
 # The few calls the small program `memar` does itself instead of sending as words, keyed by the words as typed.
 # This is data about calls and holds no verb's behavior: what a verb does is declared by its own module.
-RELAYS = ('mcp_serve',)
+RELAYS = ('mcp_serve', 'mcp_worker')
 RUNS_THE_SERVER = ('resident_serve',)
 WITHOUT_STARTING = ('resident_status', 'resident_stop')
 

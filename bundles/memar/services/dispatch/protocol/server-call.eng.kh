@@ -1,11 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Server_Call in "./server-call.kh"
+tp Server_Call in "./request.kh"
 
 mt Summary (self Server_Call) () (s str) {
-	return "a face-neutral call a Memar face places on the server process"
+    return "one resident request with explicit call context"
 }
-
 mt Overview (self Server_Call) () (s str) {
-	return "Carries already-decoded service fields, the run refs to invoke, working directory, environment, and optional standard input. Faces (command line, MCP) fill it; the server dispatch answers without reading argv. JSON is the interim wire form until a tighter codec adjunct is chosen."
+	return "The local newline-delimited JSON request keeps three compatible faces: `words` carries CLI argv, cwd and environment, then the client supplies stdin on demand after acceptance; `relay` carries one JSON-RPC message with request context; `run` carries fields and a list of module:attr references. CLI and named MCP calls resolve service names through the shared catalog. The `run` shape remains a compatibility surface restricted to callers holding the resident's local capability token. A resident handler passes request-owned context to its invocation. No handler changes process-wide cwd, environment or standard streams. Calls run in the resident; overlapping calls are not automatically serialized, and shared mutable state remains service-owned. The resident starts no request process. JSON-RPC identity stays in the relay message; session data stays on invocation context without process affinity. A disconnect before acceptance prevents execution; after acceptance the server does not retry, and cancellation is cooperative only where implemented."
 }

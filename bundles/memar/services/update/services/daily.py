@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""bundles/memar/services/update/services/daily.py — `memar update` once a day in the background, and the one line it leaves.
+"""bundles/memar/services/update/services/daily.py — `memar memar_update` once a day in the background, and the one line it leaves.
 
 Most people with Memar never develop it, and nothing reminds them to update it:
-`memar update` answers when asked, and nobody asks. So this file asks the
+`memar memar_update` answers when asked, and nobody asks. So this file asks the
 router to run it before every verb — its `describe` registers no verb and
-returns `before` — and the first verb of the day starts `memar update
---background`, through the launcher, as a process of its own — detached, its
-output in a log beside the day's marker — and goes on with what it was asked
+returns `before` — and the first verb of the day schedules `memar memar_update
+--background` as scheduled work on the same resident, then goes on with what it was asked
 without waiting for it. The foreground command's output and exit status are
 what they would have been: nothing here writes to stdout, and nothing here
 raises. The background run itself comes through the router too, and is asked
@@ -29,7 +28,7 @@ checkout matters, and a service that reports separate events adds its line
 after the last instead.
 
 Three things stop the run before it starts, and each is checked first, so a
-stopped run costs nothing: `memar update` itself, which is already the
+stopped run costs nothing: `memar memar_update` itself, which is already the
 question; a test run, which must never reach the machine it runs on; and
 MEMAR_NO_AUTO_UPDATE set to anything but empty or 0. A notice left is still
 printed under that opt-out, because the opt-out stops the update and a notice
@@ -51,8 +50,7 @@ from __future__ import annotations
 from importlib import import_module
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 scratch_root = _m_memar_location.scratch_root
-program = _m_memar_location.program
-_m_fs_lock = import_module('bundles.memar_fs.services.fs_lock')
+_m_fs_lock = import_module('bundles.memar_adaptor.fs.services.fs_lock')
 claim_today = _m_fs_lock.claim_today
 release_lock = _m_fs_lock.release_lock
 try_lock = _m_fs_lock.try_lock
@@ -60,16 +58,16 @@ scratch_root = _m_memar_location.scratch_root
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 in_test_run = _m_test_scratch.in_test_run
 import contextlib
-import io
 import os
 import sys
 from collections.abc import Iterator, Mapping
 from pathlib import Path
-from typing import TYPE_CHECKING, Callable
-if TYPE_CHECKING:
-    import subprocess
+from typing import Callable
 OPT_OUT_VARIABLE = 'MEMAR_NO_AUTO_UPDATE'
-UPDATE_VERB = 'update'
+from modules.process.service.primitive.call_name import call_name
+from bundles.memar_adaptor.cli.call_names import LegacyDetails
+UPDATE_DETAILS = LegacyDetails('Memar', 'Update')
+UPDATE_VERB = call_name(UPDATE_DETAILS)
 BACKGROUND_FLAG = '--background'
 UPDATE_DIRNAME = 'update'
 DAILY_MARKER_NAME = 'update.daily'
@@ -77,12 +75,11 @@ LOCK_NAME = 'update.lock'
 NOTICE_SUFFIX = '.notice'
 UPDATE_SUBJECT = 'update'
 NOTICE_NAME = f'{UPDATE_SUBJECT}{NOTICE_SUFFIX}'
-LOG_NAME = 'update.log'
 LOCK_STALE_SECONDS = 15 * 60
 
-def state_dir() -> Path:
+def state_dir(working: str | Path | None=None, *, environ: Mapping[str, str] | None=None) -> Path:
     """Where the day's marker, the lock, the notice, and the log live: temp/update/."""
-    directory = scratch_root() / UPDATE_DIRNAME
+    directory = scratch_root(None if working is None else Path(working), environ=environ) / UPDATE_DIRNAME
     directory.mkdir(exist_ok=True)
     return directory
 
@@ -94,29 +91,27 @@ def suppressed(environ: Mapping[str, str], *, testing: bool) -> str | None:
         return f'{OPT_OUT_VARIABLE} is set'
     return None
 
-def detach(command: list[str], log: Path) -> subprocess.Popen:
-    """Start COMMAND as a process that outlives this one, its output into LOG.
-
-    On Windows the child gets a console of its own with no window, so the
-    console programs it starts open none either, and it leaves the caller's
-    job where the job allows it; elsewhere it gets a task of its own.
-    """
-    import subprocess
-    options: dict = {'stdin': subprocess.DEVNULL, 'stderr': subprocess.STDOUT, 'close_fds': True}
-    with log.open('w', encoding='utf-8') as output:
-        if os.name != 'nt':
-            return subprocess.Popen(command, stdout=output, start_new_session=True, **options)
-        flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
-        try:
-            return subprocess.Popen(command, stdout=output, creationflags=flags | subprocess.CREATE_BREAKAWAY_FROM_JOB, **options)
-        except OSError:
-            return subprocess.Popen(command, stdout=output, creationflags=flags, **options)
-
-def start_daily(directory: Path) -> bool:
+def start_daily(directory: Path, *, working: str | None=None, environ: Mapping[str, str] | None=None) -> bool:
     """Start today's background run if this is the first ask today; whether it was started."""
-    if not claim_today(directory / DAILY_MARKER_NAME):
+    marker = directory / DAILY_MARKER_NAME
+    if not claim_today(marker):
         return False
-    detach([*program(), UPDATE_VERB, BACKGROUND_FLAG], directory / LOG_NAME)
+    from bundles.memar.services.machine.resident import ask
+    request_env = dict(os.environ if environ is None else environ)
+    request_cwd = working or os.getcwd()
+    request = {
+        'kind': 'words',
+        'argv': [UPDATE_VERB, BACKGROUND_FLAG],
+        'cwd': request_cwd,
+        'env': request_env,
+    }
+    answer = ask(
+        _m_memar_location.workspace_location(URI_Path(''), Path(request_cwd), environ=environ),
+        {'schedule': request},
+    )
+    if answer is None or answer.get('scheduled') is not True:
+        marker.unlink(missing_ok=True)
+        return False
     return True
 
 def take_notice(directory: Path) -> str | None:
@@ -158,30 +153,32 @@ def daily_run(directory: Path) -> Iterator[bool]:
         if held:
             release_lock(lock)
 
-def before_verb(verb: str | None, *, environ: Mapping[str, str]=os.environ, testing: bool | None=None) -> None:
+def before_verb(verb: str | None, *, environ: Mapping[str, str]=os.environ, testing: bool | None=None,
+                working: str | None=None, error=None) -> None:
     """What runs before VERB: print the notices left for it, then start today's run.
 
     Never raises and never writes to stdout: whatever fails here is the daily
     run's, and the command the person asked for goes on exactly as it would have.
     """
     notice = None
+    error = sys.stderr if error is None else error
     try:
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            if in_test_run() if testing is None else testing:
-                return
-            if suppressed(environ, testing=False):
-                notice = take_notice(scratch_root() / UPDATE_DIRNAME)
-            else:
-                directory = state_dir()
-                notice = take_notice(directory)
-                if verb != UPDATE_VERB:
-                    start_daily(directory)
+        if in_test_run() if testing is None else testing:
+            return
+        if suppressed(environ, testing=False):
+            directory = scratch_root(None if working is None else Path(working), environ=environ) / UPDATE_DIRNAME
+            notice = take_notice(directory)
+        else:
+            directory = state_dir(working, environ=environ)
+            notice = take_notice(directory)
+            if verb != UPDATE_VERB:
+                start_daily(directory, working=working, environ=environ)
     except (Exception, SystemExit):
         pass
     if notice:
-        sys.stderr.write(''.join((f'memar: {line}\n' for line in notice.splitlines())))
+        error.write(''.join((f'memar: {line}\n' for line in notice.splitlines())))
 
-def before(argv: list[str]) -> None:
+def before(argv: list[str], *, context=None) -> None:
     """What the router runs before every verb, given ARGV as typed: `before_verb` on its first word.
 
     The background run is the day's run itself, so it takes no notice meant
@@ -189,7 +186,10 @@ def before(argv: list[str]) -> None:
     """
     if argv[:1] == [UPDATE_VERB] and BACKGROUND_FLAG in argv:
         return
-    before_verb(argv[0] if argv else None)
+    if context is None:
+        before_verb(argv[0] if argv else None)
+    else:
+        before_verb(argv[0] if argv else None, environ=context.env, working=context.cwd, error=context.stderr)
 
 def describe(verbs) -> Callable[[list[str]], None]:
     return before

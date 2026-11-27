@@ -6,18 +6,25 @@
     python modules-plugable/management/timeline/widgets/conversation/tests/conversation.py
 
 The subject is the Khayyam of `conversation.kh` (`Post`, `Latest`, `Share`) over `Content_Add`, `Content_Read`,
-`Timeline_Place` and `Timeline_Latest`. What is pinned:
+`Add_Placement` and `Get_Latest`. What is pinned:
 
   Widget     `Post` checks the bytes and the kind's own check, creates the content, places it and answers the
              number; a refused check creates nothing; a text equal to the latest of the kind raises
              Timeline_Error_SameContent and creates nothing; a refused placement leaves the content unplaced;
              `Latest` answers the latest text of a kind; `Share` places a content with the kind it was created with.
-  Verb       `memar conversation post` reads the text from a file or standard input and places it in the timeline
+  Verb       `memar conversation_post` reads the text from a file or standard input and places it in the timeline
              of the UUID; a second post follows it; a text equal to the latest of the kind is refused and nothing
              is written; a stale latest is refused and nothing is written; a UUID that is no timeline, or a task
              in the old shape, is refused; `latest` prints the text.
 """
 from __future__ import annotations
+import sys
+from pathlib import Path
+TESTS = Path(__file__).resolve().parent
+SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()) / 'bundles' / 'memar'
+sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(1, str(SCRIPTS / 'services'))
+sys.path.insert(2, str(SCRIPTS.parent.parent))
 from importlib import import_module
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
@@ -26,16 +33,11 @@ memar_fs = _m_memar_location
 import argparse
 import contextlib
 import io
-import sys
 import tempfile
 import unittest
 import unittest.mock
-from pathlib import Path
+from types import SimpleNamespace
 BUDGET_SECONDS = 60
-TESTS = Path(__file__).resolve().parent
-SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()) / 'bundles' / 'memar'
-sys.path.insert(0, str(SCRIPTS))
-sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 base = 'modules-plugable.management.timeline.widgets.conversation'
 conversation = import_module(f'{base}.conversation')
@@ -85,6 +87,50 @@ class Widget(unittest.TestCase):
         self.assertEqual(number, 1)
         self.assertEqual(memory.contents, {'c-1': ('message', 'hello\n')})
         self.assertEqual(memory.placements[0][:4], ('T', 'c-1', 'message', 'u'))
+
+    def test_labels_are_attached_to_the_new_content_identifier(self) -> None:
+        memory = Memory()
+        attached = []
+        number = conversation.Conversation().post(
+            memory, memory, 'T', 'hello\n', 'plan', 'u', 0,
+            labels=('implement', 'DRAFT'),
+            resolve_label=lambda label: label,
+            attach_label=lambda content, label: attached.append((content, label)),
+        )
+        self.assertEqual(number, 1)
+        self.assertEqual(attached, [('c-1', 'implement'), ('c-1', 'DRAFT')])
+        self.assertEqual(memory.placements[0][1], 'c-1')
+
+    def test_labels_are_compensated_when_placement_fails(self) -> None:
+        memory = Memory()
+        memory.fail_with = placement_errors.Timeline_Error_Changed()
+        events = []
+        with self.assertRaises(placement_errors.Timeline_Error_Changed):
+            conversation.Conversation().post(
+                memory, memory, 'T', 'hello\n', 'plan', 'u', 0,
+                labels=('implement',),
+                resolve_label=lambda label: label,
+                attach_label=lambda content, label: events.append(('attach', content, label)),
+                detach_label=lambda content, label: events.append(('detach', content, label)),
+            )
+        self.assertEqual(events, [('attach', 'c-1', 'implement'), ('detach', 'c-1', 'implement')])
+
+    def test_a_refused_label_is_resolved_before_content_creation(self) -> None:
+        memory = Memory()
+        calls = []
+
+        def refuse(label):
+            calls.append((label, dict(memory.contents)))
+            raise ValueError('label is not allowed')
+
+        with self.assertRaisesRegex(ValueError, 'not allowed'):
+            conversation.Conversation().post(
+                memory, memory, 'T', 'hello\n', 'plan', 'u', 0,
+                labels=('implement',), resolve_label=refuse,
+                attach_label=lambda content, label: self.fail('attachment must follow successful resolution'),
+            )
+        self.assertEqual(calls, [('implement', {})])
+        self.assertEqual((memory.contents, memory.placements), ({}, []))
 
     def test_a_text_whose_bytes_are_refused_creates_nothing(self) -> None:
         memory = Memory()
@@ -142,6 +188,15 @@ class Widget(unittest.TestCase):
         self.assertEqual((number, memory.placements[0][:3]), (1, ('T2', content, 'critique')))
 
 
+    def test_branch_timeline_add_content_keeps_text_and_returns_identifier(self) -> None:
+        branch_timeline = import_module(f'{base}.branch_timeline')
+        timeline = branch_timeline.BranchTimeline('T', project=Path('/project'))
+        content_type = import_module('modules.knowledge.content.content_type')
+        with unittest.mock.patch.object(content_type, 'classify'):
+            content = timeline.add_content('plan', 'plan body\n')
+        self.assertEqual(timeline.pending[content], ('plan', 'plan body\n'))
+
+
 class Fixture(unittest.TestCase):
 
     def setUp(self) -> None:
@@ -150,7 +205,7 @@ class Fixture(unittest.TestCase):
         self.root = Path(self.scratch.name)
         self.project = self.root / 'project-x'
         self.project.mkdir()
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.root)
         patched.start()
         self.addCleanup(patched.stop)
         self.folder = self.root / 'T-1'
@@ -160,7 +215,8 @@ class Fixture(unittest.TestCase):
         self.addCleanup(located.stop)
 
     def made(self) -> None:
-        task_files.create_task(self.folder, 'T-1', 'A title', None, None, self.project, 'queued', None, None)
+        task_files.create_task(self.folder, 'T-1', 'A title', None, None, self.project, None)
+        import_module('modules-plugable.management.task.services.task_thing_services').set_status('T-1', 'queued', self.project)
 
     def old(self) -> None:
         import shape
@@ -179,6 +235,69 @@ class Fixture(unittest.TestCase):
 
 
 class Verb(Fixture):
+
+    def test_run_passes_request_owned_input_and_output_streams(self) -> None:
+        context = SimpleNamespace(stdin=io.StringIO('request text'), stdout=io.StringIO())
+        args = argparse.Namespace(timeline='T-1', kind='plan', content_file=None,
+                                  author=None, refs=[], labels=[], context=context)
+        with unittest.mock.patch.object(post, 'post_text') as post_text:
+            post.run(args)
+        post_text.assert_called_once_with(
+            'T-1', 'plan', None, None, (), labels=(), stdin=context.stdin,
+            stdout=context.stdout,
+        )
+
+    def test_post_resolves_the_task_project_before_opening_timeline_files(self) -> None:
+        with unittest.mock.patch.object(post, 'checked_refs', return_value=()), unittest.mock.patch.object(post, 'read_facts', return_value={'project': str(self.project)}), unittest.mock.patch.object(post, 'checked_kind', return_value='plan'), unittest.mock.patch.object(post, 'read_text', return_value='Plan text\n'), unittest.mock.patch.object(post._m_conversation, 'file_timeline', return_value='files') as file_timeline, unittest.mock.patch.object(post._m_latest, 'read_latest', return_value=(0, '', False)), unittest.mock.patch.object(post.Conversation, 'post', return_value=1):
+            post.post_text('T-1', 'plan', None, None)
+        file_timeline.assert_called_once_with('T-1', (), project=self.project)
+
+    def test_post_ensures_label_policy_through_the_label_widget_before_resolution(self) -> None:
+        events = []
+        widget = import_module('modules-plugable.knowledge.label.widgets.ensure-allowed-label-kinds.ensure_allowed_label_kinds')
+        resolver = import_module('modules-plugable.knowledge.label.services.resolve-label-for-subject.resolve_label_for_subject')
+        attach = import_module('modules-plugable.knowledge.label.services.attach-label-service.attach_label_service')
+        detach = import_module('modules-plugable.knowledge.label.services.detach-label-service.detach_label_service')
+        content_type = import_module('modules.knowledge.content.content_type')
+
+        class PolicyService:
+            def Do(self, request):
+                events.append(('policy', request.GetSubjectIdentifier(), request.GetProjectPath()))
+                return widget.Ensure_Allowed_Label_Kinds_Response(), None
+
+        class ResolverService:
+            def Do(self, request):
+                events.append(('resolve', request.GetSubjectIdentifier(), request.GetLabelWord()))
+                class Response:
+                    def GetLabel(self):
+                        return 'Topic=Act(018f8d2e-6f28-7ab3-8c2a-7f34bcdd1003)'
+                return Response(), None
+
+        class AttachmentService:
+            def do(self, **kwargs):
+                events.append(('attach', kwargs))
+
+        class ServiceRegistry:
+            def get_by_id(self, identifier):
+                return {
+                    widget.SERVICE_IDENTIFIER: PolicyService(),
+                    resolver.SERVICE_IDENTIFIER: ResolverService(),
+                    attach.SERVICE_IDENTIFIER: AttachmentService(),
+                    detach.SERVICE_IDENTIFIER: AttachmentService(),
+                }[identifier]
+
+        def post_with_resolution(*args, **kwargs):
+            resolved = kwargs['resolve_label']('Topic=Act')
+            events.append(('post', resolved))
+            return 1
+
+        composition = import_module('modules.process.services.composition')
+        with unittest.mock.patch.object(composition, 'process_services', return_value=ServiceRegistry()), unittest.mock.patch.object(post, 'checked_refs', return_value=()), unittest.mock.patch.object(post, 'read_facts', return_value={'project': str(self.project)}), unittest.mock.patch.object(post, 'checked_kind', return_value='plan'), unittest.mock.patch.object(post, 'read_text', return_value='Plan text\n'), unittest.mock.patch.object(post._m_conversation, 'file_timeline', return_value='files'), unittest.mock.patch.object(post._m_latest, 'read_latest', return_value=(0, '', False)), unittest.mock.patch.object(post.Conversation, 'post', side_effect=post_with_resolution):
+            with contextlib.redirect_stdout(io.StringIO()):
+                post.post_text('T-1', 'plan', None, None, labels=('Topic=Act',))
+        self.assertEqual(events[0], ('policy', content_type.CONTENT_TYPE_IDENTIFIER, self.project))
+        self.assertEqual(events[1], ('resolve', content_type.CONTENT_TYPE_IDENTIFIER, 'Topic=Act'))
+        self.assertEqual(events[2], ('post', 'Topic=Act(018f8d2e-6f28-7ab3-8c2a-7f34bcdd1003)'))
 
     def test_a_plan_is_posted_to_a_new_task_and_its_number_printed(self) -> None:
         self.made()
@@ -229,6 +348,13 @@ class Verb(Fixture):
         given = parser.parse_args(['post', '--timeline', 'T-1', '--kind', 'message', '--refs', '5', '--refs', 'X:2'])
         self.assertEqual(given.refs, ['5', 'X:2'])
 
+    def test_the_verb_declares_repeatable_labels_separately_from_kind(self) -> None:
+        parser = argparse.ArgumentParser()
+        verbs = parser.add_subparsers()
+        post.describe(verbs)
+        given = parser.parse_args(['post', '--timeline', 'T-1', '--kind', 'plan', '--label', 'implement', '--label', 'DRAFT'])
+        self.assertEqual(given.labels, ['implement', 'DRAFT'])
+
     def test_the_placer_is_the_one_given(self) -> None:
         self.made()
         self.posted('report', 'r\n', 'someone')
@@ -268,6 +394,11 @@ class Verb(Fixture):
         self.assertIn('no-such-kind-anywhere', said)
         self.assertEqual(len(timeline_files.read_contents(self.folder)), 0)
 
+    def test_an_act_label_is_not_accepted_as_a_content_kind(self) -> None:
+        said = self.refused(post.checked_kind, 'implement', self.project)
+        self.assertIn('implement', said)
+        self.assertIn('--label', said)
+
     def test_a_text_of_only_headings_and_blank_lines_is_refused_and_nothing_is_written(self) -> None:
         self.made()
         for text in ('# Plan\n', '# Plan\n\n## Part\n', '\n'):
@@ -284,6 +415,10 @@ class Verb(Fixture):
         said = self.refused(post.checked_kind, 'no-such-kind-anywhere', self.project)
         self.assertIn('no-such-kind-anywhere', said)
         self.assertEqual(post.checked_kind('plan', self.project), 'plan')
+
+    def test_a_task_plan_topic_is_not_a_content_kind(self) -> None:
+        said = self.refused(post.checked_kind, 'Topic', self.project)
+        self.assertIn('--label', said)
 
     def test_a_uuid_that_is_no_timeline_is_refused(self) -> None:
         said = self.refused(self.posted, 'plan', 'x\n')

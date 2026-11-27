@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Invocation_Context in "./invocation_context.kh"
+
+mt Summary (self Invocation_Context) () (s str) {
+	return "the request-owned environment and I/O values used for one invocation"
+}
+
+mt Overview (self Invocation_Context) () (s str) {
+	return "Each invocation receives an immutable Invocation_Context with its own working directory, read-only environment, input, output, error and request-scoped cancellation event. Optional identity and session values are exposed with presence flags. The request owns this value; no invocation affinity to a child process is used. Services consume context values explicitly. Dispatch does not install them in process-wide cwd, environment or standard streams, so concurrent invocations cannot overwrite one another's context. The Python realization currently supplies an unset cancellation event: disconnect after acceptance does not set it, and cancellation works only where a handler checks the event. The local capability token authenticates the Memar client and handler effects run as the resident OS principal."
+}
+

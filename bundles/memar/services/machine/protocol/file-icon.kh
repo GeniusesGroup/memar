@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Details in "modules/computer/type/protocol/detail.kh"
+tp File_Extension in "modules-plugable/computer/memory/filesystem/metadata/fields/file-extension/protocol/file-extension.kh"
+tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/protocol/file-uri.kh"
+
+tp Memar_Machine_File_Icon ab {
+    Details
+}
+
+tp GetExtension mt (self Memar_Machine_File_Icon) () (extension File_Extension)
+tp GetIcon mt (self Memar_Machine_File_Icon) () (icon File_URI)

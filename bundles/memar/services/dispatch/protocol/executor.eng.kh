@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Resident_Invocation_Executor in "./executor.kh"
+
+mt Domain (self Resident_Invocation_Executor) () (s String) {
+    CharacterRun_From.FromCharacterRun("Resident invocation executor")(s, VoidError)
+}
+
+mt Summary (self Resident_Invocation_Executor) () (s String) {
+    CharacterRun_From.FromCharacterRun("Concurrent request execution inside the resident")(s, VoidError)
+}
+
+mt Overview (self Resident_Invocation_Executor) () (s String) {
+    CharacterRun_From.FromCharacterRun("Normal CLI, MCP and HTTP invocations execute in the resident process with the request's Invocation_Context passed to its handler. Dispatch never changes process-wide cwd, environment or standard streams. Accepted handler calls run in separate bounded gateway threads and can overlap; the registry has no concurrency declaration or automatic per-handler serializer, so shared mutable service state must provide its own synchronization. No request process or worker is started. The resident remains warm independently from checkpointed release-maintenance children, whose lifecycle is not the request lifecycle.")(s, VoidError)
+}

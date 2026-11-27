@@ -10,29 +10,41 @@ modules:
   - bundles.memar.services.install.services.target
   - bundles.memar.services.location.memar_location
   - bundles.memar.services.location.repository
+  - bundles.memar.services.location.errors.errors
+  - bundles.memar.services.location.services.resolve_memar_repo
   - bundles.memar.services.machine.copy_excluded
+  - bundles.memar.services.machine.resident_startup
   - bundles.memar.services.memory.errors.errors
   - bundles.memar.services.memory.memory
   - bundles.memar.services.resident.resident
   - bundles.memar.services.resident.services.serve
+  - bundles.memar.services.resident.services.gateway
   - bundles.memar.services.resident.services.status
   - bundles.memar.services.resident.services.stop
   - bundles.memar.services.update.services.background
   - bundles.memar.services.update.services.check
+  - bundles.memar.services.update.release_types
+  - bundles.memar.services.update.services.release_activate
+  - bundles.memar.services.update.services.release_build
+  - bundles.memar.services.update.services.release_current
+  - bundles.memar.services.update.services.release_install
+  - bundles.memar.services.update.services.release_why
+  - bundles.memar.services.update.services.release_write
   - bundles.memar.services.update.services.checkout
   - bundles.memar.services.update.services.copies
   - bundles.memar.services.update.services.daily
+  - bundles.memar.services.update.widgets.release-migration.release_migration
+  - bundles.memar.services.update.widgets.release-migration.migration_worker
   - bundles.memar.services.update.update
   - bundles.memar.services.view.errors.errors
   - bundles.memar.services.view.services.refresh
   - bundles.memar.services.view.view
-  - bundles.memar.targets.python.errors.errors
+  - bundles.memar.services.update.errors.errors
   - bundles.memar.targets.python.release
   - bundles.memar_adaptor.cli.derive
   - bundles.memar_adaptor.cli.call_names
   - bundles.memar_adaptor.cli.handler
   - bundles.memar_adaptor.cli.router
-  - bundles.memar_adaptor.cli.services.commands
   - modules.process.service.primitive.call_name
   - modules.process.service.errors.call_name
   - bundles.memar_adaptor.cli.services.khayyam_inspect
@@ -84,23 +96,21 @@ modules:
   - bundles.memar_adaptor.mcp
   - bundles.memar_adaptor.mcp.handler
   - bundles.memar_adaptor.mcp.mcp
-  - bundles.memar_adaptor.mcp.services._call
   - bundles.memar_adaptor.mcp.services._tools
-  - bundles.memar_adaptor.mcp.services._worker
   - bundles.memar_adaptor.mcp.services.serve
-  - bundles.memar_adaptor.mcp.services.worker
   - face_policy
   - machine.console
   - machine.console_parts
   - machine.editor_extension
   - machine.env_location
   - machine.env_path
+  - machine.file_icon
   - machine.plugable_import
   - machine.resident
+  - machine.windows_file_icon
   - modules-plugable.management.agency.services.act_context.act_context
   - modules-plugable.management.agency.services.agent_task_storage.agent_task_storage
   - modules-plugable.management.agency.services.get_act_context.get_act_context
-  - modules-plugable.management.task.services.task_context.task_context
   - modules-plugable.management.task.services.task_get_decisions_digest.task_get_decisions_digest
   - modules-plugable.computer.codec.markdown.services.content_backlinks
   - modules-plugable.computer.codec.markdown.services.content_get_meta
@@ -115,16 +125,15 @@ modules:
   - modules-plugable.computer.memory.parts.formats.json.format
   - modules-plugable.computer.memory.parts.formats.registry
   - modules-plugable.computer.memory.parts.formats.yaml.format
-  - modules-plugable.computer.memory.filesystem.services.store_adapter.errors.errors
+  - bundles.memar_adaptor.fs.services.store_adapter.errors.errors
   - bundles.memar_adaptor.fs.services.store_adapter.filesystem
   - bundles.memar_adaptor.fs.services.store_adapter.graph_correspondence
-  - modules-plugable.math.graph.store.address
-  - modules-plugable.math.graph.store.codecs
-  - modules-plugable.math.graph.store.codecs.layout_value
-  - modules-plugable.math.graph.store.errors.errors
-  - modules-plugable.math.graph.store.graph
-  - modules-plugable.math.graph.store.scoped_store
-  - modules-plugable.math.graph.store.side_structural
+  - modules-plugable.math.graph
+  - modules-plugable.math.graph.address
+  - modules-plugable.math.graph.errors.errors
+  - modules-plugable.math.graph.graph
+  - modules-plugable.math.graph.scoped_store
+  - modules-plugable.math.graph.side_structural
   - modules-plugable.computer.memory.lockable.lockable
   - modules-plugable.computer.memory.lockable.protocol.lockable
   - modules-plugable.computer.memory.record.errors.errors
@@ -138,9 +147,9 @@ modules:
   - modules-plugable.identity.thing.priority.services.graph_priority_ops
   - modules-plugable.identity.thing.priority.services.priority_of_thing
   - modules-plugable.identity.thing.priority.services.rank_store
-  - modules-plugable.identity.thing.priority.services.read_priority
+  - modules-plugable.identity.thing.priority.services.read-priority.read_priority
   - modules-plugable.identity.thing.priority.services.register_services
-  - modules-plugable.identity.thing.priority.services.set_priority
+  - modules-plugable.identity.thing.priority.services.set-priority.set_priority
   - modules-plugable.knowledge.documentation.changelog.primitive.approved
   - modules-plugable.knowledge.documentation.changelog.primitive.done
   - modules-plugable.knowledge.documentation.changelog.primitive.pending
@@ -155,11 +164,10 @@ modules:
   - modules-plugable.knowledge.documentation.plan.primitive.request
   - modules-plugable.knowledge.documentation.plan.primitive.steps
   - modules-plugable.knowledge.documentation.plan.primitive.why
-  - modules-plugable.knowledge.documentation.plan.services.plan_acts
-  - modules-plugable.knowledge.documentation.plan.services.plan_front
-  - modules-plugable.knowledge.documentation.plan.services.plan_registry
+  - modules-plugable.knowledge.documentation.plan.services.plan-front.plan_front
+  - modules-plugable.knowledge.documentation.plan.services.plan-registry.plan_registry
   - modules-plugable.knowledge.documentation.plan.services.plan_text
-  - modules-plugable.knowledge.documentation.plan.widgets.plan_label
+  - modules-plugable.knowledge.documentation.plan.widgets.plan-label.plan-label
   - modules-plugable.knowledge.documentation.practice.primitive.practice_key
   - modules-plugable.knowledge.documentation.primitive.record
   - modules-plugable.knowledge.documentation.report.labels.Report
@@ -190,13 +198,15 @@ modules:
   - modules-plugable.knowledge.documentation.services.propagation
   - modules-plugable.knowledge.documentation.services.restated_fields
   - modules-plugable.knowledge.documentation.services.temp_duplicate
-  - modules-plugable.knowledge.label.services.attach_label_service
-  - modules-plugable.knowledge.label.services.detach_label_service
+  - modules-plugable.knowledge.label.services.attach-label-service.attach_label_service
+  - modules-plugable.knowledge.label.services.allow-label.allow-label
+  - modules-plugable.knowledge.label.services.detach-label-service.detach_label_service
+  - modules-plugable.knowledge.label.services.graph-wiring.graph_wiring
   - modules-plugable.knowledge.label.services.graph_errors
   - modules-plugable.knowledge.label.services.graph_label_ops
   - modules-plugable.knowledge.label.services.graph_thing
   - modules-plugable.knowledge.label.services.label_of_thing
-  - modules-plugable.knowledge.label.services.read_labels_service
+  - modules-plugable.knowledge.label.services.read-labels-service.read_labels_service
   - modules-plugable.knowledge.label.services.register_services
   - modules-plugable.knowledge.label.status.labels.Active
   - modules-plugable.knowledge.label.status.labels.Blocked
@@ -210,15 +220,15 @@ modules:
   - modules-plugable.knowledge.label.status.labels.Status
   - modules-plugable.knowledge.label.status.labels.Superseded
   - modules-plugable.knowledge.label.status.labels.Withdrawn
-  - modules-plugable.knowledge.label.status.services.read_status
+  - modules-plugable.knowledge.label.status.services.read-status.read_status
   - modules-plugable.knowledge.label.status.services.register_services
-  - modules-plugable.knowledge.label.status.services.set_status
+  - modules-plugable.knowledge.label.status.services.set-status.set_status
   - modules-plugable.knowledge.label.status.services.status_of_thing
-  - modules-plugable.knowledge.label.status.widgets.status
+  - modules-plugable.knowledge.label.status.widgets.status.status
   - modules-plugable.knowledge.module-skeleton.services.module_ensure_folders
   - modules-plugable.knowledge.text.lexical-models.ir-words.ir-words
   - modules-plugable.knowledge.text.likeness.services.likeness_memory_store
-  - modules-plugable.knowledge.text.likeness.services.rank_likeness
+  - modules-plugable.knowledge.text.likeness.services.rank-likeness.rank-likeness
   - modules-plugable.knowledge.text.likeness.widgets.likeness-keeper.likeness-keeper
   - modules-plugable.knowledge.text.likeness.widgets.likeness-ranker.likeness-ranker
   - modules-plugable.knowledge.text.likeness.widgets.likeness-renewer.likeness-renewer
@@ -247,7 +257,6 @@ modules:
   - modules-plugable.management.task.services.ensure
   - modules-plugable.management.task.services.fact_retry
   - modules-plugable.management.task.services.folder
-  - modules-plugable.management.task.services.graph_wiring
   - modules-plugable.management.task.services.ids
   - modules-plugable.management.task.services.ids_source
   - modules-plugable.management.task.services.layout
@@ -264,12 +273,15 @@ modules:
   - modules-plugable.management.task.services.task_memory
   - modules-plugable.management.task.services.task_records
   - modules-plugable.management.task.services.task_thing_services
+  - modules-plugable.management.task.task_type
   - modules-plugable.management.task.services.temp
   - modules-plugable.management.task.widgets.ensure.ensure
   - modules-plugable.management.task.widgets.intake.intake
   - modules-plugable.management.task.widgets.migrate_status.errors.errors
   - modules-plugable.management.task.widgets.migrate_status.migrate_status
-  - modules-plugable.management.task.widgets.thing_of_task.thing_of_task
+  - modules-plugable.management.task.widgets.migrate-content-labels.legacy_content_labels
+  - modules-plugable.management.task.widgets.migrate-content-labels.migrate_content_labels
+  - modules-plugable.management.task.widgets.migrate-content-labels.migration_state
   - modules-plugable.management.timeline.widgets.conversation.branch_timeline
   - modules-plugable.management.timeline.widgets.conversation.conversation
   - modules-plugable.management.timeline.widgets.conversation.services.latest
@@ -291,9 +303,12 @@ modules:
   - modules.computer.software.software
   - modules.computer.types.errors.errors
   - modules.computer.types.types
-  - modules.identity.thing.errors.errors
-  - modules.identity.thing.primitive.thing_id
+  - modules.computer.type.labels.classifies
+  - modules.computer.type.labels.type_is
+  - modules.computer.type.services.put-type-is.put_type_is
+  - modules.computer.type.services.register_services
   - modules.knowledge.content.content
+  - modules.knowledge.content.content_type
   - modules.knowledge.content.labels.Topic
   - modules.knowledge.content.primitive.addressable_entity
   - modules.knowledge.content.primitive.catalog
@@ -311,11 +326,11 @@ modules:
   - modules.knowledge.label.primitive.declared_label
   - modules.knowledge.label.primitive.label
   - modules.knowledge.label.primitive.label_store
-  - modules.knowledge.label.services.attach_label
+  - modules.knowledge.label.services.attach-label.attach_label
   - modules.knowledge.label.services.declarations
-  - modules.knowledge.label.services.detach_label
-  - modules.knowledge.label.services.nearest_labels
-  - modules.knowledge.label.widgets.resolve_label
+  - modules.knowledge.label.services.detach-label.detach_label
+  - modules.knowledge.label.services.nearest-labels.nearest_labels
+  - modules.knowledge.label.widgets.resolve-label.resolve_label
   - modules.knowledge.text.errors.bytes
   - modules.knowledge.text.errors.edit
   - modules.knowledge.text.errors.structure
@@ -330,8 +345,8 @@ modules:
   - modules.knowledge.text.services.header_text
   - modules.knowledge.text.services.index
   - modules.knowledge.text.services.text_bytes_check
-  - modules.knowledge.text.services.text_check
-  - modules.knowledge.text.services.text_distance
+  - modules.knowledge.text.services.text-check.text_check
+  - modules.knowledge.text.services.text-distance.text_distance
   - modules.knowledge.text.services.text_edit
   - modules.knowledge.text.services.text_line_ending_rule
   - modules-plugable.knowledge.text.likeness.widgets.terms-from-text.terms-from-text
@@ -346,15 +361,53 @@ modules:
   - modules.management.agency.labels.acts
   - modules.management.timeline.errors.placement
   - modules.management.timeline.services.timeline_files
-  - modules.management.timeline.services.timeline_latest
-  - modules.management.timeline.services.timeline_place
-  - modules.process.rule.services.find_rules
+  - modules.management.timeline.services.timeline-place.timeline_place
+  - modules.process.rule.services.find-rules.find_rules
   - modules.process.service.primitive.declaration
   - modules.process.service.service
   - modules.process.error.labels.software_error
   - modules.process.error.labels.error_raised_by
-  - modules-plugable.knowledge.ai.services.transform.transform
   - modules.process.services.composition
-  - modules.process.services.services
+  - modules.process.services.primitive.registry
   - modules.process.test.services.test_scratch
   - resident.services.serve
+  - bundles.memar_adaptor.git.services._blob_cache
+  - bundles.memar_adaptor.git.services._records_tree_cache
+  - modules-plugable.knowledge.ai.services.transform.transform
+  - modules-plugable.knowledge.label.services.accepted-labels.accepted-labels
+  - modules-plugable.management.agency.services.bag_discipline_eval.bag_discipline_eval
+  - modules-plugable.management.agency.widgets.step_compose.step_compose
+  - modules-plugable.management.task.services.task_identifier
+  - modules-plugable.management.task.services.write-block.write-block
+  - modules-plugable.management.task.services.write-part.write-part
+  - modules-plugable.management.timeline.widgets.conversation.get-latest.timeline_latest
+  - modules-plugable.math.graph.identifier_migration
+  - modules-plugable.math.graph.layout_value
+  - modules-plugable.math.graph.store.address
+  - modules-plugable.math.graph.store.side_structural
+  - modules-plugable.math.graph.codecs.layout_value
+  - modules-plugable.math.graph.store.codecs.layout_value
+  - modules-plugable.math.graph.store.errors.errors
+  - modules-plugable.math.graph.store.graph
+  - modules-plugable.math.graph.store.layout_value
+  - modules-plugable.math.graph.store.scoped_store
+  - modules.identity.identifier.adopt
+  - modules.identity.identifier.errors.invalid_value
+  - modules.identity.identifier.errors.value
+  - modules.identity.identifier.identifier
+  - modules.identity.identifier.spelling
+  - modules.knowledge.label.labels.Label
+  - modules.knowledge.label.labels.label_of
+  - modules.management.agency.labels.Act
+  - modules.management.task
+  - modules.management.task.edges.task.relation
+  - modules.knowledge.content.edges.preparation.graph_types
+  - modules.knowledge.content.services.prepare.prepare
+  - modules.knowledge.content.services.provenance.graph_types
+  - modules.knowledge.content.services.provenance.provenance
+  - modules.knowledge.label.edges.label-allowed.relation
+  - modules.knowledge.text.primitive.text_item
+  - modules.knowledge.text.primitive.text_link
+  - modules.knowledge.text.primitive.text_section
+  - modules.knowledge.text.primitive.text_span
+  - modules.management.timeline.services.timeline_types

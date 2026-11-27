@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Invocation_Route in "./invocation-route.kh"
+
+mt Summary (self Invocation_Route) () (s String) {
+    CharacterRun_From.FromCharacterRun("one face alias pair bound to one exact handler registration")(s, VoidError)
+}
+
+mt Overview (self Invocation_Route) () (s String) {
+    CharacterRun_From.FromCharacterRun("The route holds CLI words and an MCP tool alias as the two public names for a call. Its Handler_Registration is the only source of canonical Service_Call_Name, codecs, handler and concurrency declaration. A route declares no independent service-call name, so alias resolution cannot pair a name from one service with a handler from another.")(s, VoidError)
+}

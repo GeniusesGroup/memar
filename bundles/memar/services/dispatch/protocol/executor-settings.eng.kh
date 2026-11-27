@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Dispatch_Executor_Settings in "./executor-settings.kh"
+
+mt Domain (self Dispatch_Executor_Settings) () (s String) {
+    CharacterRun_From.FromCharacterRun("Dispatch executor settings")(s, VoidError)
+}
+
+mt Summary (self Dispatch_Executor_Settings) () (s String) {
+    CharacterRun_From.FromCharacterRun("Resident invocation admission limits")(s, VoidError)
+}
+
+mt Overview (self Dispatch_Executor_Settings) () (s String) {
+    CharacterRun_From.FromCharacterRun("These abstraction methods do not currently back runtime settings. The live gateway admits at most 64 active CLI connections; excess CLI connections are refused while capacity is full. HTTP MCP uses the same 64-request bound and returns service unavailable at capacity. Each accepted call runs as a resident thread with request-owned context; no process pool or per-call worker is configured. MEMAR_SERVER_IDLE controls only resident lifecycle and defaults to keeping the server warm.")(s, VoidError)
+}

@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp MCP_Relay_Response in "./response.kh"
+
+tp Observer_Response_MCP_Relay ab
+tp GetResponse mt (self Observer_Response_MCP_Relay) () (response MCP_Relay_Response)
+

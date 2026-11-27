@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Resolve_Memar_Repo in "bundles/memar/services/location/services/resolve-memar-repo/protocol/resolve-memar-repo.kh"
+
+tp Domain mt (self Resolve_Memar_Repo) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Location")(s, VoidError)
+}
+
+tp Summary mt (self Resolve_Memar_Repo) () (s String) {
+    CharacterRun_From.FromCharacterRun("Resolve the Memar root directory for the current call")(s, VoidError)
+}
+
+tp Overview mt (self Resolve_Memar_Repo) () (s String) {
+    CharacterRun_From.FromCharacterRun("Takes the effective configured MEMAR_REPO, if present, and the working Directory for a Memar call. The caller resolves the setting through the machine environment owner: the persisted user setting is authoritative and the process environment is its fallback. When a setting is present, the service validates and returns that Memar repository; an invalid configured value refuses with Error_Memar_Location_NoRepository and never falls back to the working Directory. When no setting exists, it returns the nearest Memar repository containing the working Directory. It does not resolve an arbitrary consumer project's root or guess a path outside those sources.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Resolve_Memar_Repo) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Resolve_Memar_Repo) () (s String) {
+    CharacterRun_From.FromCharacterRun("The machine environment owner supplies the effective configured setting; the filesystem owner supplies Directory and the repository-marker reads. The service owns the Memar-specific resolution policy and imports both owners' concepts rather than redeclaring them.")(s, VoidError)
+}

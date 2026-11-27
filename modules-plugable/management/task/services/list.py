@@ -67,7 +67,7 @@ rank_of = import_module('modules-plugable.management.task.services.task_thing_se
 _m_things = import_module('modules-plugable.management.task.services.task_thing_services')
 read_status_key = _m_things.read_status_key
 project_for = _m_things.project_for
-labels_of = import_module('modules-plugable.knowledge.documentation.plan.services.plan_front').labels_of
+read_labels = import_module('modules-plugable.management.task.services.task_thing_services').read_labels
 _m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
 PLAN = _m_record.PLAN
 _m_report_text = import_module('modules-plugable.knowledge.documentation.report.services.report_text')
@@ -169,43 +169,55 @@ def find_tasks(text: str | None=None, status: str | None=None, conversation: str
         tasks = [task for task in tasks if task.conversation == wanted]
     return grouped(tasks)
 
-def print_task(task: Task, *, idle: float | None=None, reader: Reader | None=None, everyone: list[Task] | None=None) -> None:
+def print_task(task: Task, *, idle: float | None=None, reader: Reader | None=None, everyone: list[Task] | None=None,
+               stdout=None, stderr=None) -> None:
     """One list line and its notes; IDLE when measured; with READER, the task's dependencies and who depends on it, among EVERYONE."""
+    import sys
+    stdout = sys.stdout if stdout is None else stdout
+    stderr = sys.stderr if stderr is None else stderr
+    def say(message: str) -> None:
+        print(f'    {message}', file=stderr)
     if not task.has_plan:
-        print(f'{task.id}  {NO_PLAN}')
+        print(f'{task.id}  {NO_PLAN}', file=stdout)
     elif not task.readable:
-        print(f'{task.id}  {UNREADABLE_PLAN}')
+        print(f'{task.id}  {UNREADABLE_PLAN}', file=stdout)
     elif task.front is None:
-        print(f'{task.id}  {NO_FRONT_MATTER}')
+        print(f'{task.id}  {NO_FRONT_MATTER}', file=stdout)
     else:
-        print(f"{task.id}  {task.front.get('title', '')}")
-        note(f"project: {task.front.get('project', '')}")
+        print(f"{task.id}  {task.front.get('title', '')}", file=stdout)
+        say(f"project: {task.front.get('project', '')}")
     if task.has_plan and task.readable:
         held_status = read_status_key(task.id, project_for(task))
-        note(f"status: {held_status or 'none'}")
-        note(f'priority: {rank_of(task.id, project_for(task))}')
-        if labels_of(task.front):
-            note(f"labels: {', '.join((label.title for label in labels_of(task.front)))}")
+        say(f"status: {held_status or 'none'}")
+        say(f'priority: {rank_of(task.id, project_for(task))}')
+        status_ids = {member.id for member in Label_Status.members()}
+        labels = tuple(label for label in read_labels(task.id, project_for(task)) if label.id not in status_ids)
+        if labels:
+            say(f"labels: {', '.join((label.title for label in labels))}")
         why = disagreement(held_status, read_report_status(task.path))
         if why:
-            note(f'{DISAGREES} {why}')
+            say(f'{DISAGREES} {why}')
         for concern in concerns(task):
-            note(f'{CONCERNS} {concern}')
+            say(f'{CONCERNS} {concern}')
         if reader is not None:
             for line in notes_for(task, reader, everyone or []):
-                note(line)
+                say(line)
             for concern in concerns_for(task, reader):
-                note(f'{CONCERNS} {concern}')
+                say(f'{CONCERNS} {concern}')
     if task.parent:
-        note(f'parent: {task.parent}')
+        say(f'parent: {task.parent}')
     if task.conversation != task.id:
-        note(f'conversation: {task.conversation}')
+        say(f'conversation: {task.conversation}')
     if idle is not None:
-        note(f'idle: {idle:.1f} days')
-    note(f'path: {task.path}')
+        say(f'idle: {idle:.1f} days')
+    say(f'path: {task.path}')
 
-def list_tasks(text: str | None=None, status: str | None=None, idle_days: float | None=None, conversation: str | None=None, project: str | None=None) -> None:
+def list_tasks(text: str | None=None, status: str | None=None, idle_days: float | None=None, conversation: str | None=None, project: str | None=None,
+               *, stdout=None, stderr=None) -> None:
     """`list`: print the tasks asked for, or say that none matches; PROJECT empty is the current one."""
+    import sys
+    stdout = sys.stdout if stdout is None else stdout
+    stderr = sys.stderr if stderr is None else stderr
     if idle_days is not None and idle_days < 0:
         fail('--idle-days counts days waited; it cannot be negative')
     shown = 0
@@ -219,11 +231,11 @@ def list_tasks(text: str | None=None, status: str | None=None, idle_days: float 
         idle = measured_idle(task.path) if idle_days is not None else None
         if idle_days is not None and (idle is None or idle < idle_days):
             continue
-        print_task(task, idle=idle, reader=reader, everyone=everyone)
+        print_task(task, idle=idle, reader=reader, everyone=everyone, stdout=stdout, stderr=stderr)
         shown += 1
     if not shown:
         asked = text or status is not None or idle_days is not None or (conversation is not None) or (project is not None)
-        note('no task folder matches' if asked else 'no task folder')
+        print('    no task folder matches' if asked else '    no task folder', file=stderr)
 
 def describe(verbs) -> Callable[[argparse.Namespace], None]:
     """`memar task_list`."""

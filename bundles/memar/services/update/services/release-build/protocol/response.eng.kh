@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Build_Response in "bundles/memar/services/update/services/release-build/protocol/response.kh"
+
+tp Domain mt (self Memar_Release_Build_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Release_Build_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar_Release_Build_Response")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Release_Build_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("The response exposes the verified Memar_Release_Identifier for the complete versioned release under MEMAR_APP. Release_Build returns it only after the resident artifact passes CLI, resident, MCP bridge and HTTP gateway checks; resident-routed calls succeed; concurrent request isolation holds; process display naming is correct; and the resident shuts down and reaps its owned children. The release is not current until a separate activation succeeds.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Release_Build_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Release_Build_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("The identifier is meaningful only on success. Build failures and verification failures use the Service handler's Error result.")(s, VoidError)
+}

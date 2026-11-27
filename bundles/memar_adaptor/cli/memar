@@ -3,13 +3,14 @@
 
 """memar — the one command a person or an agent types to reach Memar.
 
-    memar <verb>              what it routes to; run `memar --help`
-    memar --help              what Memar is, and the verbs its services declare
+    memar <call>              a Memar operation
+    memar --help              what Memar is and where to find available operations
 
-This program is small on purpose and knows no verb. It sends the words it was given, the folder, the environment
-and the standard input to the server (the one process that holds Memar loaded), prints what the server answers and
-ends with its status, so a call costs the machine one short process and a local round trip. The verbs are composed,
-parsed and run in the server (`router.py` and `served.py` beside this file); a verb is declared by its own module
+This program is small on purpose and knows no call. It sends the words it was given, the folder and environment
+to the resident (the one process that holds Memar loaded), supplies standard input on demand, prints the answer and
+ends with its status. The resident executes requests in-process and shares imported service caches. Each call owns
+its invocation context; dispatch does not install process-global cwd, environment or streams. The call catalog is composed,
+parsed and run in the server (`router.py` beside this file); a verb is declared by its own module
 with `describe(verbs)` and nothing is restated here.
 
 - **No server running:** the program starts it, waits for it, and sends the call. A first call after the server
@@ -17,15 +18,16 @@ with `describe(verbs)` and nothing is restated here.
 - **A few calls are not sent as words** (`face_policy.py` lists them): an agent app's messages are relayed to the
   server one line at a time, the server can be run in this terminal, and two calls about a running server do not
   start one.
-- **`MEMAR_SERVER=0`:** a source run does the call in its own process, with the router imported here. A release
-  holds no router, so there the variable is refused.
+- **`MEMAR_SERVER=0`:** retained as a refused legacy setting. Source and installed calls use the resident so
+  CLI, MCP and other faces share one lifecycle.
 
 The name is the whole of the design. A framework whose entry point is a path into a scripts folder asks every caller
 to know where it lives and what it is called; `memar` asks for neither, so the same word works in a shell, in an
 agent's command, in a CI step, and in a document that tells a reader what to type.
 
-The active shell entry after install is `bin/memar` / `bin/memar.cmd`, which starts the compiled release; this file
-is its entry, and a development entry when no release exists.
+The active shell entry after install is `MEMAR_APP/memar` / `MEMAR_APP/memar.cmd`,
+which starts the compiled release under `MEMAR_APP/current`; this file is its
+entry, and a development entry when no release exists.
 """
 
 from __future__ import annotations
@@ -45,14 +47,14 @@ if SOURCE:
             sys.path.insert(0, str(folder))
 
 from machine.console import fail, use_utf8_stdio
-from machine.env_location import recorded_root
+from machine.env_location import recorded_repo
 from machine.resident import ENABLE, ask, await_server, served_call, server_command, start
 from bundles.memar.services.location.repository import enclosing_repository
 from face_policy import kind_of
-from bundles.memar_adaptor.mcp import control as mcp_control
 
 OFF = "0"
 NEWLINE = chr(10)
+ROOT_HELP = "memar [--help]\n\nRun `memar WORDS --help` for one call.\n"
 
 
 def __getattr__(name: str):
@@ -63,10 +65,11 @@ def __getattr__(name: str):
 
 
 def project() -> Path | None:
-    recorded = recorded_root()
+    recorded = recorded_repo()
     if recorded is not None:
         return recorded
-    return enclosing_repository(Path.cwd().resolve())
+    found = enclosing_repository(Path.cwd().resolve())
+    return found if found is not None else TOP if SOURCE else None
 
 
 def standard_input() -> str:
@@ -106,13 +109,7 @@ def relay(top: Path) -> int:
     for line in iter(incoming.readline, b""):
         if not line.strip():
             continue
-        message = {"kind": "relay", "relay": line.decode("utf-8", errors="replace").strip()}
-        local = mcp_control.answer(message["relay"])
-        if local is not mcp_control.NOT_HANDLED:
-            if local is not None:
-                outgoing.write(local.encode("utf-8") + b"\n")
-                outgoing.flush()
-            continue
+        message = {"kind": "relay", "relay": line.decode("utf-8", errors="replace").strip(), "cwd": os.getcwd(), "env": dict(os.environ), "stdin": ""}
         answer = ask(top, message, timeout=None)
         if answer is None and await_server(top):
             answer = ask(top, message, timeout=None)
@@ -133,15 +130,20 @@ def relay(top: Path) -> int:
 def command() -> int:
     use_utf8_stdio()
     argv = list(sys.argv[1:])
+    if argv in ([], ["--help"], ["-h"], ["help"]):
+        sys.stdout.write(ROOT_HELP)
+        return 0
+    if argv == ["--version"]:
+        stamp = Path(sys.executable).resolve().parent.name if getattr(sys, "frozen", False) else "source"
+        print(f"Memar {stamp} client")
+        return 0
     if os.environ.get(ENABLE) == OFF:
-        if not SOURCE:
-            fail("this release has no router to run a call in place; unset MEMAR_SERVER.")
-        return in_place(argv)
+        fail("MEMAR_SERVER=0 is no longer supported; Memar calls must use the resident server.")
     top = project()
     if top is None:
         if SOURCE:
             return in_place(argv)
-        fail("no project is found from here: MEMAR_ROOT names no Memar repository and the folder is inside none. Record one or run from inside a Memar repository.")
+        fail("no project is found from here: MEMAR_REPO names no Memar repository and the folder is inside none. Record one or run from inside a Memar repository.")
     kind = kind_of(argv)
     if kind == "relay":
         return relay(top)
@@ -156,9 +158,6 @@ def command() -> int:
     code = served_call(call, top, stdin=standard_input)
     if code is not None:
         return code
-    if SOURCE:
-        start(top)
-        return in_place(argv)
     if await_server(top):
         code = served_call(call, top, stdin=standard_input)
     if code is None:

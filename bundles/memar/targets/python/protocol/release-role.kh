@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+tp Memar_Release_Role ab
+tp GetRoleArgument mt (self Memar_Release_Role) () (argument String)
+

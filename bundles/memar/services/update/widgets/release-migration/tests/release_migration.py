@@ -109,7 +109,7 @@ class WorkerRole(unittest.TestCase):
         import os
         with tempfile.TemporaryDirectory(dir=suite_scratch()) as scratch:
             root = Path(scratch)
-            executable = root / "bin" / "release" / ("Memar.exe" if os.name == "nt" else "Memar")
+            executable = root / "release" / ("Memar.exe" if os.name == "nt" else "Memar")
             executable.parent.mkdir(parents=True, exist_ok=True)
             executable.touch()
             command = worker.worker_command(root, "release", Path("project"), 12)

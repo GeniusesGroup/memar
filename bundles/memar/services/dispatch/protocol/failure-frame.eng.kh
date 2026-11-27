@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Dispatch_Failure_Frame in "./failure-frame.kh"
+
+mt Summary (self Dispatch_Failure_Frame) () (s str) {
+    return "one versioned failure frame containing a typed Handler Error"
+}
+
+mt Overview (self Dispatch_Failure_Frame) () (s str) {
+    return "The frame contains Dispatch_Wire_Version and exactly one Handler Error with its concrete Error Type and declared Codec. It contains no Server_Answer or Process_Response member. Handler.Process returning Error selects this frame; a successful Process_Response selects Dispatch_Success_Frame. Each frame line is encoded by the fixed release JSONL codec, and its nested typed body uses the registered Type and Codec."
+}
+

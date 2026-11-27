@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Activate_Request in "bundles/memar/services/update/services/release-activate/protocol/request.kh"
+
+tp Domain mt (self Memar_Release_Activate_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Release_Activate_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar_Release_Activate_Request")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Release_Activate_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("GetMemarAppDirectory supplies the installed application directory that owns current. GetReleaseIdentifier names the already-built and verified release directly beneath that directory.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Release_Activate_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Release_Activate_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Activation refuses through the Service Error result if the release does not exist or the pointer cannot be updated.")(s, VoidError)
+}

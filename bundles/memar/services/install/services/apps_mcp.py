@@ -4,12 +4,11 @@
 from __future__ import annotations
 from importlib import import_module
 import json
-import os
 import re
 import sys
 from pathlib import Path
 from machine import mcp_endpoint
-from machine.env_location import resolve_memar_app
+from machine.env_location import URI_Path, application_location
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 SERVER_NAME = 'memar'
@@ -17,7 +16,7 @@ REFRESH = 'memar memar_update --apply'
 
 def server_command() -> dict:
     """Return the shared resident HTTP endpoint; agent apps start no Memar process."""
-    root = resolve_memar_app()  # Validate the configured installed root before registering its service.
+    root = application_location(URI_Path(''))  # Validate the configured installed root before registering its service.
     resident = import_module('bundles.memar.services.machine.resident')
     state = resident.state_of(root)
     if not state or not state.get('token'):
@@ -233,12 +232,17 @@ def stale_settings() -> list[Path]:
 
 def warn_stale() -> None:
     """One line per stale MCP registration, naming the command that refreshes them."""
-    for setting in stale_settings():
-        print(f'stale: the MCP server in {setting} is not the command the checkout would register; refresh with: {REFRESH}')
+    for line in stale_lines():
+        print(line)
+
+def stale_lines() -> list[str]:
+    """One request-owned line per stale MCP registration."""
+    return [f'stale: the MCP server in {setting} is not the command the checkout would register; refresh with: {REFRESH}'
+            for setting in stale_settings()]
 
 def into_apps(*, dry_run: bool=False) -> None:
     """Register the server in every agent app found that has a user-level MCP setting."""
-    root = resolve_memar_app()
+    root = application_location(URI_Path(''))
     resident = import_module('bundles.memar.services.machine.resident')
     if not dry_run and not resident.await_gateway(root):
         print('not registered: the Memar resident gateway did not start; agent-app MCP settings were left as they are')
@@ -257,7 +261,6 @@ def into_apps(*, dry_run: bool=False) -> None:
         # The resident owns the capability; remove only the obsolete token
         # after a current gateway answered and its MCP registration was refreshed.
         location = import_module('machine.env_location')
-        os.environ.pop('MEMAR_MCP_TOKEN', None)
         location.remove_user_variable('MEMAR_MCP_TOKEN')
     if not found:
         print('no agent app with an MCP setting is on this machine; nothing registered')

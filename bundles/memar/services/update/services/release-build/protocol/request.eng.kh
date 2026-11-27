@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Build_Request in "bundles/memar/services/update/services/release-build/protocol/request.kh"
+
+tp Domain mt (self Memar_Release_Build_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Release_Build_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar_Release_Build_Request")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Release_Build_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("The source Directory contains the Memar client, resident, bundles, and manifest used as build input. GetMemarAppDirectory is the configured installed application directory that owns the versioned releases directly. The source is read as input; the app directory is the sole release destination.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Release_Build_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Release_Build_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("The caller supplies explicit source and installation directories. The installation root is not inferred from the source directory or process working directory.")(s, VoidError)
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""resident/services/status.py — `memar resident status`: whether the resident process runs, and how many calls it has answered."""
+"""resident/services/status.py — `memar resident_status`: whether the resident process runs, and how many calls it has answered."""
 from __future__ import annotations
 import argparse
 import sys
@@ -16,11 +16,15 @@ def describe(verbs):
     return run
 
 def run(args: argparse.Namespace) -> int:
-    top = _m_memar_location.project_root()
+    context = getattr(args, 'context', None)
+    top = (_m_memar_location.workspace_location(_m_memar_location.URI_Path('')) if context is None else
+           _m_memar_location.workspace_location(_m_memar_location.URI_Path(''), context.cwd, environ=context.env))
+    stdout = sys.stdout if context is None else context.stdout
+    stderr = sys.stderr if context is None else context.stderr
     answer = ask(top, {'ping': True})
     if answer is None:
-        print('memar: no resident process is running.', file=sys.stderr)
+        print('memar: no resident process is running.', file=stderr)
         return 1
     state = state_of(top) or {}
-    print(f"running: pid {answer.get('pid')}, port {state.get('port')}, {answer.get('calls')} calls answered, {answer.get('workers')} workers, state in {folder(top)}")
+    print(f"running: pid {answer.get('pid')}, port {state.get('port')}, {answer.get('calls')} calls answered, {answer.get('workers')} request processes, state in {folder(top)}", file=stdout)
     return 0

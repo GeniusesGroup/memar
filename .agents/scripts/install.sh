@@ -33,7 +33,7 @@
 #                    earlier registration, and a project is never named by a word here
 #   --help           print this text
 #
-# Exit status: 0 when MEMAR_ROOT points at a Memar repository, 1 otherwise.
+# Exit status: 0 when MEMAR_REPO points at a Memar repository, 1 otherwise.
 
 # The rest of this file is addressed to whoever opens it, and --help stops at the
 # blank line above. Everything below is why the run is shaped this way; a person
@@ -71,7 +71,7 @@
 # it — and refresh the skill copies and editor extensions the install is
 # writing at the same moment.
 #
-# One mechanism decides where Memar lives: the MEMAR_ROOT environment variable,
+# One mechanism decides where Memar lives: the MEMAR_REPO environment variable,
 # written at install time by the installer and read literally by everything. No
 # per-OS location, no second resolution order, no fallback — this script decides
 # where the checkout is, and never whether one is a Memar repository nor what the
@@ -93,7 +93,7 @@ BOOTSTRAP_URL="https://raw.githubusercontent.com/GeniusesGroup/memar/main/.agent
 # Where the launcher the installer is reached through lives inside a checkout,
 # and where this bootstrap lives inside one. The pair is what makes "the
 # architecture is here" one question.
-ARCHITECTURE_ENTRY="bundles/memar/memar"
+ARCHITECTURE_ENTRY="bundles/memar_adaptor/cli/memar"
 BOOTSTRAP_ENTRY="install.sh"
 # The folder a run with no arguments obtains the architecture into. The installer's
 # own target module holds the same name, and the two are pinned to each other.
@@ -305,7 +305,7 @@ holds_architecture() {
 
 # An architecture this run can name without obtaining one, for a mode that must
 # not obtain: the checkout this script is in, or the one the variable names.
-recorded="${MEMAR_ROOT:-}"
+recorded="${MEMAR_REPO:-}"
 at_hand=""
 if holds_architecture "$own_checkout"; then
     at_hand="$own_checkout"
@@ -395,7 +395,7 @@ if [ -n "$project" ] && [ "$mode" != "check" ]; then
     set -- "$@" --project-path "$(absolute_path "$project")"
 fi
 code=0
-MEMAR_NO_AUTO_UPDATE=1 "$PYTHON" "$checkout/$ARCHITECTURE_ENTRY" install "$@" || code=$?
+MEMAR_NO_AUTO_UPDATE=1 "$PYTHON" "$checkout/$ARCHITECTURE_ENTRY" memar_install "$@" || code=$?
 if [ "$code" -eq 0 ] && [ "$mode" != "check" ]; then
 cat <<END
 This program can go on without a restart. Load the skill by running the next line on its own:

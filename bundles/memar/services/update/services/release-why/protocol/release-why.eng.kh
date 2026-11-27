@@ -1,0 +1,28 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Why in "bundles/memar/services/update/services/release-why/protocol/release-why.kh"
+
+tp Domain mt (self Memar_Release_Why) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Release_Why) () (s String) {
+    CharacterRun_From.FromCharacterRun("Explain whether the installed Memar release is older than its source")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Release_Why) () (s String) {
+    CharacterRun_From.FromCharacterRun("Takes the source directory and Memar root directory. Compares the installed release build time, taken from its timestamped name or folder modification time, with the modification times of the client and server entry files and every declared Memar bundle module. The response separately states whether a release is installed, whether it is current, whether a newer source file exists, and that file's filesystem-owned File_URI. When there is no installed release, current and newer-source are both false and the URI has no meaning; when current, newer-source is false and the URI has no meaning. It does not build, install, or update a release. It may refuse only through the Service handler's generic Error result if the source inventory cannot be read.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Release_Why) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Release_Why) () (s String) {
+    CharacterRun_From.FromCharacterRun("The daily updater uses this answer to decide whether to build. Every declared source module and both executable entry files participate in the comparison.")(s, VoidError)
+}
+
+

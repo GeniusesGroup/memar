@@ -61,6 +61,13 @@ What is pinned, and what each pin is for:
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
 from __future__ import annotations
+TIER = 'system'
+BUDGET_SECONDS = 120
+import sys
+from pathlib import Path
+TESTS = Path(__file__).resolve().parent
+SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()) / 'bundles' / 'memar'
+sys.path[:0] = [str(SCRIPTS / 'services'), str(SCRIPTS), str(SCRIPTS.parent.parent)]
 from importlib import import_module
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
@@ -71,16 +78,11 @@ import contextlib
 import io
 import os
 import subprocess
-import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 import unittest.mock
-from pathlib import Path
-TESTS = Path(__file__).resolve().parent
-SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()) / 'bundles' / 'memar'
-sys.path.insert(0, str(SCRIPTS))
-sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 import modules.computer.software.services.project_find as project_find
 import modules.computer.software.services.project_registry as registry
@@ -127,7 +129,7 @@ class Fixture(unittest.TestCase):
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
         self.fake_root = Path(self.scratch.name)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.fake_root)
         patched.start()
         self.addCleanup(patched.stop)
 
@@ -150,7 +152,7 @@ class Fixture(unittest.TestCase):
         return out.getvalue()
 
     def run_cli(self, *argv: str) -> str:
-        """`memar task list ARGV` as the router runs it: the flags parsed, a name resolved, then the listing."""
+        """`memar task_list ARGV` as the router runs it: the flags parsed, a name resolved, then the listing."""
         parser = argparse.ArgumentParser()
         command = task_find.describe(parser.add_subparsers())
         out = io.StringIO()
@@ -163,6 +165,33 @@ class Fixture(unittest.TestCase):
         return [line.split()[0] for line in text.splitlines() if line and (not line.startswith(' '))]
 
 class Listed(Fixture):
+
+    def test_list_lines_and_notes_use_request_owned_streams(self) -> None:
+        task = SimpleNamespace(id=NEWEST, has_plan=True, readable=True,
+                               front={'title': 'Context result', 'project': '/work'},
+                               path=Path('task-path'), parent=None, conversation=NEWEST)
+        out, err = io.StringIO(), io.StringIO()
+        patches = (
+            unittest.mock.patch.object(task_find, 'find_tasks', return_value=[task]),
+            unittest.mock.patch.object(task_find, 'project_of', return_value=None),
+            unittest.mock.patch.object(task_find, 'reconcile_all'),
+            unittest.mock.patch.object(task_find, 'grouped', return_value=[task]),
+            unittest.mock.patch.object(task_find, 'project_for', return_value=None),
+            unittest.mock.patch.object(task_find, 'read_status_key', return_value='active'),
+            unittest.mock.patch.object(task_find, 'rank_of', return_value=3),
+            unittest.mock.patch.object(task_find, 'read_labels', return_value=()),
+            unittest.mock.patch.object(task_find, 'read_report_status', return_value=None),
+            unittest.mock.patch.object(task_find, 'disagreement', return_value=None),
+            unittest.mock.patch.object(task_find, 'concerns', return_value=()),
+            unittest.mock.patch.object(task_find, 'notes_for', return_value=()),
+            unittest.mock.patch.object(task_find, 'concerns_for', return_value=()),
+        )
+        with contextlib.ExitStack() as stack:
+            for patcher in patches:
+                stack.enter_context(patcher)
+            task_find.list_tasks(stdout=out, stderr=err)
+        self.assertIn(f'{NEWEST}  Context result', out.getvalue())
+        self.assertIn('status:', err.getvalue())
 
     def test_tasks_are_listed_newest_first_and_only_tasks(self) -> None:
         for sid in (MIDDLE, EARLIER_FORM, NEWEST, OLDEST):

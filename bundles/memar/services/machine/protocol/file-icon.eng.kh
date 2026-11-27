@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Machine_File_Icon in "bundles/memar/services/machine/protocol/file-icon.kh"
+
+tp Domain mt (self Memar_Machine_File_Icon) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Machine")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Machine_File_Icon) () (s String) {
+    CharacterRun_From.FromCharacterRun("Associate a file extension with its installed icon")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Machine_File_Icon) () (s String) {
+    CharacterRun_From.FromCharacterRun("GetExtension returns the suffix without its separator. GetIcon returns the URI of its icon asset. On Windows the machine installer registers the icon on the extension itself and leaves the selected open handler unchanged.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Machine_File_Icon) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Machine_File_Icon) () (s String) {
+    CharacterRun_From.FromCharacterRun("The icon URI resolves from the installed Memar root, so changing the installed root is handled by rerunning the machine installer.")(s, VoidError)
+}

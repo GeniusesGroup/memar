@@ -11,6 +11,8 @@ the answer; it holds none of this.
 from __future__ import annotations
 
 from importlib import import_module
+import io
+from types import MappingProxyType
 from typing import Any
 
 KIND = 'words'
@@ -30,12 +32,14 @@ def answer(call: dict) -> dict[str, Any]:
     if not (isinstance(call.get('stdin', ''), str) or callable(call['stdin'])):
         raise dispatch.Refused('stdin is text, or a function that returns it')
     argv = list(words)
-    return dispatch.captured(call.get('cwd') or '.', call.get('env') or {}, call.get('stdin', ''), lambda: router.apply(router.parsed_of(argv)))
-
-
-def elsewhere(call: dict) -> dict | None:
-    """Where else the call can be run when the process that answers is busy: the program given the words, in a process of its own; None when it cannot (it reads standard input, which only the client holds)."""
-    if call.get('stdin_lazy') or not isinstance(call.get(ARGV), list):
-        return None
-    location = import_module('bundles.memar.services.location.memar_location')
-    return {'command': [*location.program(), *call[ARGV]], 'cwd': call.get('cwd') or '.', 'env': call.get('env') or {}}
+    stdout, stderr = io.StringIO(), io.StringIO()
+    context = dispatch.InvocationContext(
+        cwd=call.get('cwd') or '.',
+        env=MappingProxyType({str(key): str(value) for key, value in call.get('env', {}).items()}),
+        stdin=dispatch.Input(call.get('stdin', '')),
+        stdout=stdout,
+        stderr=stderr,
+        identity=call.get('identity'),
+        session=call.get('session'),
+    )
+    return dispatch.invoke(context, lambda active: router.apply(router.parsed_of(argv, context=active), context=active))

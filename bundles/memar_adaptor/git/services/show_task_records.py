@@ -107,7 +107,8 @@ def _read_blob(folder: Path, task_id: str, project_path: Path, name: str) -> tup
         return (f'{reference(task_id)}{name}', data)
     return None
 
-def show(task_id: str, project_path: Path, files: list[str]) -> None:
+def show(task_id: str, project_path: Path, files: list[str], *, stdout=None) -> None:
+    stdout = sys.stdout if stdout is None else stdout
     folder = folder_of(task_id)
     if not files:
         printed = 0
@@ -121,15 +122,15 @@ def show(task_id: str, project_path: Path, files: list[str]) -> None:
                 text = data.decode('utf-8-sig')
             except UnicodeDecodeError:
                 fail(f'{label} of task {task_id} is not text, so it is not printed')
-            sys.stdout.write(f'=== {label} ===\n{text}')
+            stdout.write(f'=== {label} ===\n{text}')
             if not text.endswith('\n'):
-                sys.stdout.write('\n')
-            sys.stdout.write('\n')
+                stdout.write('\n')
+            stdout.write('\n')
             printed += 1
         if printed == 0:
             fail(f'no plan or report content for task {task_id} on {RECORDS_BRANCH} of {project_path}; `show --list` names what it has')
         if has_task(folder) or has_task(task_id):
-            dependency_lines(read_task(task_id), project_path)
+            dependency_lines(read_task(task_id), project_path, stdout=stdout)
         return
     for raw in files:
         kind = _kind_label(raw)
@@ -151,19 +152,21 @@ def show(task_id: str, project_path: Path, files: list[str]) -> None:
             text = data.decode('utf-8-sig')
         except UnicodeDecodeError:
             fail(f'{raw} of task {task_id} is not text, so it is not printed')
-        sys.stdout.write(f'{header}\n{text}')
+        stdout.write(f'{header}\n{text}')
         if not text.endswith('\n'):
-            sys.stdout.write('\n')
-        sys.stdout.write('\n')
+            stdout.write('\n')
+        stdout.write('\n')
 
-def dependency_lines(task, project_path: Path) -> None:
+def dependency_lines(task, project_path: Path, *, stdout=None) -> None:
+    stdout = sys.stdout if stdout is None else stdout
     reader = Reader(home_of(task) or project_path)
     everyone = {each.id: each for each in [*find_tasks(), *find_tasks(project=project_path)]}
     lines = [*notes_for(task, reader, everyone.values()), *(f'concerns: {each}' for each in concerns_for(task, reader))]
     if lines:
-        sys.stdout.write('=== dependencies\n' + '\n'.join(lines) + '\n\n')
+        stdout.write('=== dependencies\n' + '\n'.join(lines) + '\n\n')
 
-def hand_back(task_id: str) -> None:
+def hand_back(task_id: str, *, stdout=None) -> None:
+    stdout = sys.stdout if stdout is None else stdout
     folder = folder_of(task_id)
     task = read_task(folder) if folder.is_dir() else read_task(task_id)
     if not task.has_plan:
@@ -176,26 +179,28 @@ def hand_back(task_id: str) -> None:
         lines.append(f'Not a hand-back: {problem}')
     else:
         lines.extend(decisions_needed(folder))
-    sys.stdout.write('\n'.join(lines) + '\n')
+    stdout.write('\n'.join(lines) + '\n')
 
 report_hand_back = hand_back
 
 def show_records(*, task_id: str, project: Path, file: tuple[Path, ...] | None = None,
-                 list: bool = False, hand_back: bool = False) -> None:
+                 list: bool = False, hand_back: bool = False, context=None) -> None:
+    stdout = sys.stdout if context is None else context.stdout
     if project is None:
         fail(PROJECT_REQUIRED)
     if hand_back:
-        report_hand_back(task_id)
+        report_hand_back(task_id, stdout=stdout)
         return
     if list:
         for name in listing(task_id, project):
-            sys.stdout.write(f'{name}\n')
+            stdout.write(f'{name}\n')
         return
-    show(task_id, project, tuple(str(path) for path in (file or ())))
+    show(task_id, project, tuple(str(path) for path in (file or ())), stdout=stdout)
 
 declare = import_module('modules.process.service.primitive.declaration').declare
 DECLARATIONS = (
     declare(show_records, name=SHOW_COMMAND, summary="print a task's latest plan and report by kind, or named files, from the records branch",
+            takes=('task_id', 'project', 'file', 'list', 'hand_back'),
             description=f"Print the latest **plan** and **report** contents of TASK_ID (found by kind on its\ntimeline, not by a filename), or the files named with --file, each under a line\nsaying where it came from. Prefer no --file: agents read plan and report as kinds.\n`--file plan` or `--file report` select by kind; a rare blob may still be named as a\npath under the task's tree. Material is read from the branch {RECORDS_BRANCH} of the\nproject (required). --list prints the raw tree names for debugging, not for ordinary\nagent work.\n\nA task that waits on another resumes when the owner says a task it waits for is done, or when\nevery task its Depends_on cites is Complete. It reads the hand-back alone (--hand-back),\nand no more of the report unless a step names a part; a task not Complete, or one holding\ndecisions, has its decisions answered as `memar agency_get_task_questions_answer_brief` says, and what that leaves goes to the owner, before the plan goes on. The decisions made are consumed, not\nargued again, unless the chat's own work meets a problem with one. A report is a claim: read the passages it cites, at the cited lines, before\nbuilding on it.",
             help={'task_id': 'the task whose records to print', 'file': 'optional: `plan` or `report` (by kind), or a rare path under the task tree; without it, latest plan and report', 'list': 'print the names of the files the task has, one a line, instead of their text', 'hand_back': "print only the task's hand-back: Status, timeline place, and Decisions needed lines — never a content filename"}),
 )

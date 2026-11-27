@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for `memar update` in `bundles/memar/services/update/update.py`.
+"""Tests for `memar memar_update` in `bundles/memar/services/update/update.py`.
 
     python bundles/memar/services/update/tests/update.py
 
@@ -63,7 +63,7 @@ What is pinned, and what each pin is for:
   RealSkillSeam       The skill copies' owner, asked with a home that holds no
                       agent app, answers with nothing.
   HelpSaysWhatIsChecked
-                      `memar update --help`, asked through the launcher, names
+                      `memar memar_update --help`, asked through the launcher, names
                       what is checked, the options, that a command a person
                       runs never changes the checkout, and the daily
                       background run with its opt-out; `memar --help` carries
@@ -76,9 +76,6 @@ from __future__ import annotations
 TIER = 'system'
 BUDGET_SECONDS = 150
 from importlib import import_module
-_m_test_scratch = import_module('modules.process.test.services.test_scratch')
-remove_tree = _m_test_scratch.remove_tree
-suite_scratch = _m_test_scratch.suite_scratch
 import argparse
 import contextlib
 import io
@@ -96,6 +93,9 @@ sys.path.insert(0, str(SCRIPTS / 'services'))
 sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
+_m_test_scratch = import_module('modules.process.test.services.test_scratch')
+remove_tree = _m_test_scratch.remove_tree
+suite_scratch = _m_test_scratch.suite_scratch
 import machine.editor_extension as editor_extension
 import machine.env_location as env_location
 import bundles.memar.services.location.memar_location as memar_location
@@ -106,9 +106,13 @@ import bundles.memar.services.update.services.copies as copies
 import bundles.memar.services.update.services.daily as update_daily
 from bundles.memar.services.update.services.checkout import Upstream
 release = import_module('bundles.memar.targets.python.release')
-release_errors = import_module('bundles.memar.targets.python.errors.errors')
-LAUNCHER = SCRIPTS / 'memar'
-SKILL_LINE = "stale: the Memar skill at /home/.cursor/skills/memar differs from the checkout's; refresh with: memar update --apply"
+release_current = import_module('bundles.memar.services.update.services.release_current')
+release_install = import_module('bundles.memar.services.update.services.release_install')
+release_why_service = import_module('bundles.memar.services.update.services.release_why')
+release_types = import_module('bundles.memar.services.update.release_types')
+release_errors = import_module('bundles.memar.services.update.errors.errors')
+LAUNCHER = SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar'
+SKILL_LINE = "stale: the Memar skill at /home/.cursor/skills/memar differs from the checkout's; refresh with: memar memar_update --apply"
 
 class Fixture(unittest.TestCase):
     """The layers patched to answer as each test says."""
@@ -127,10 +131,15 @@ class Fixture(unittest.TestCase):
         self.checkout = Path(self.scratch.name)
         self.asked: list[str] = []
 
-        def ask_apps(command: str, *, capture: bool) -> tuple[int, str, str]:
+        def ask_apps(command: str) -> int:
             self.asked.append(command)
-            said = '\n'.join(self.skill_lines) + '\n' if command == copies.APPS_STALE else ''
-            return (self.apps_status, said, 'broken' if self.apps_status else '')
+            return self.apps_status
+
+        def stale_skills() -> list[str]:
+            self.asked.append(copies.APPS_STALE)
+            if self.apps_status:
+                raise RuntimeError('install_apps stale failed: broken')
+            return list(self.skill_lines)
 
         def stale_mcp() -> list[str]:
             if not self.mcp_ok:
@@ -140,12 +149,18 @@ class Fixture(unittest.TestCase):
         def refresh_mcp() -> bool:
             self.asked.append('mcp_refresh')
             return self.mcp_ok
-        for module, name, value in ((env_location, 'resolve_root', lambda: self.checkout), (copies, 'ask_apps', ask_apps), (copies, 'stale_mcp_lines', stale_mcp), (copies, 'refresh_mcp', refresh_mcp), (editor_extension, 'stale_extensions', lambda checkout: list(self.extensions)), (update_checkout, 'upstream_of', lambda checkout, fetch: self.standing)):
+        for module, name, value in ((env_location, 'resolve_memar_repo', lambda: self.checkout), (env_location, 'resolve_memar_app', lambda: self.checkout), (copies, 'ask_apps', ask_apps), (copies, 'stale_skill_lines', stale_skills), (copies, 'stale_mcp_lines', stale_mcp), (copies, 'refresh_mcp', refresh_mcp), (editor_extension, 'stale_extensions', lambda checkout: list(self.extensions)), (update_checkout, 'upstream_of', lambda checkout, fetch: self.standing)):
             patched = unittest.mock.patch.object(module, name, value)
             patched.start()
             self.addCleanup(patched.stop)
-        def stale_why(source: Path, project: Path) -> str:
-            return self.release_why
+        def assessment(source: Path, project: Path):
+            if self.release_why == 'none installed':
+                return release_why_service.Assessment(False, False, None)
+            path = self.release_why.split(' is newer than release ', 1)[0]
+            return release_why_service.Assessment(
+                True, not bool(self.release_why),
+                release_types.FileURI(f'fs://memar-source/{path}') if self.release_why else None,
+            )
 
         def current(project: Path) -> str:
             if self.release_why == 'none installed':
@@ -155,7 +170,7 @@ class Fixture(unittest.TestCase):
             (self.checkout / 'temp').mkdir(exist_ok=True)
             return self.checkout / 'temp'
         self.release_install = unittest.mock.Mock(return_value='r2')
-        for module, name, value in ((release, 'stale_why', stale_why), (release, 'current', current), (release, 'install', self.release_install), (memar_location, 'memar_root', lambda: self.checkout), (memar_location, 'project_root', lambda: self.checkout), (memar_location, 'scratch_root', scratch_root)):
+        for module, name, value in ((release_why_service, 'why', assessment), (release_current, 'current', lambda project: self.release_name), (release_install, 'install', self.release_install), (memar_location, 'memar_repository', lambda: self.checkout), (memar_location, 'scratch_root', scratch_root)):
             patched = unittest.mock.patch.object(module, name, value)
             patched.start()
             self.addCleanup(patched.stop)
@@ -168,7 +183,7 @@ class Fixture(unittest.TestCase):
         run = update.describe(parser.add_subparsers())
         out, err = (io.StringIO(), io.StringIO())
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = run(parser.parse_args([update.UPDATE_VERB, *arguments]))
+                code = run(parser.parse_args([update.UPDATE_DETAILS.Name().lower(), *arguments]))
         return (code, out.getvalue(), err.getvalue())
 
 class CheckWritesNothing(Fixture):
@@ -186,7 +201,7 @@ class CheckWritesNothing(Fixture):
         self.assertEqual(len(lines), 3)
         self.assertEqual(lines[0], SKILL_LINE)
         self.assertIn('memar.khayyam-1.0.0 is not installed', lines[1])
-        self.assertIn('memar update --apply', lines[1])
+        self.assertIn('memar memar_update --apply', lines[1])
         self.assertIn('3 commit(s) behind origin/main', lines[2])
         self.assertEqual(self.asked, [copies.APPS_STALE])
         self.installed.assert_not_called()
@@ -217,7 +232,7 @@ class ApplyRefreshesStale(Fixture):
         self.assertEqual(self.asked, [copies.APPS_STALE, copies.APPS_REFRESH])
         self.installed.assert_not_called()
         self.skill_lines, self.asked = ([], [])
-        self.mcp_lines = ['stale: the MCP server in /home/.cursor/mcp.json; refresh with: memar update --apply']
+        self.mcp_lines = ['stale: the MCP server in /home/.cursor/mcp.json; refresh with: memar memar_update --apply']
         code, _, _ = self.run_update('--apply')
         self.assertEqual(code, 0)
         self.assertEqual(self.asked, [copies.APPS_STALE, 'mcp_refresh'])
@@ -243,7 +258,7 @@ class ApplyRefreshesStale(Fixture):
         code, _, err = self.run_update('--apply')
         self.assertEqual(code, 1)
         self.assertIn('could not be refreshed (disk full)', err)
-        self.assertIn('memar update --apply', err)
+        self.assertIn('memar memar_update --apply', err)
 
 class FailureIsNonZero(Fixture):
 
@@ -436,7 +451,7 @@ class BackgroundRun(Fixture):
                 code, line = self.run_background()
                 self.assertEqual(code, 0)
                 self.assertIn(f'the editor extensions could not be refreshed ({failure})', line)
-                self.assertIn('memar update --apply', line)
+                self.assertIn('memar memar_update --apply', line)
                 self.assertIn('1 skill copy(ies)', line)
                 self.assertNotIn('editor extension(s)', line)
                 (self.checkout / update_daily.NOTICE_NAME).unlink()
@@ -461,7 +476,7 @@ class ReleaseChecked(Fixture):
         self.release_why = 'bundles/memar/memar_x.py is newer than release r1'
         code, out, _ = self.run_update()
         self.assertEqual(code, 0)
-        self.assertEqual(out.splitlines(), ['release: stale (bundles/memar/memar_x.py is newer than release r1)'])
+        self.assertEqual(out.splitlines(), ['release: stale (fs://memar-source/bundles/memar/memar_x.py)'])
         self.release_install.assert_not_called()
 
     def test_no_release_installed_is_a_line(self) -> None:
@@ -472,7 +487,7 @@ class ReleaseChecked(Fixture):
 
     def test_quiet_still_names_a_stale_release(self) -> None:
         self.release_why = 'a.py is newer than release r1'
-        self.assertEqual(self.run_update('--quiet')[1], 'release: stale (a.py is newer than release r1)\n')
+        self.assertEqual(self.run_update('--quiet')[1], 'release: stale (fs://memar-source/a.py)\n')
 
 class ReleaseApplied(Fixture):
 
@@ -483,11 +498,11 @@ class ReleaseApplied(Fixture):
         self.release_install.assert_called_once_with(self.checkout, self.checkout)
         self.assertIn('release: installed r2', out)
 
-    def test_the_resident_process_of_the_previous_release_is_asked_to_end_after_an_install(self) -> None:
+    def test_install_does_not_stop_the_server_executing_the_update(self) -> None:
         self.release_why = 'none installed'
         with unittest.mock.patch('machine.resident.ask', return_value={'stopped': True}) as ask:
             self.assertEqual(self.run_update('--apply')[0], 0)
-        self.assertEqual([call.args[1] for call in ask.call_args_list], [{'stop': True}])
+        ask.assert_not_called()
 
     def test_the_resident_process_is_left_when_the_install_is_refused(self) -> None:
         self.release_why = 'none installed'
@@ -541,7 +556,7 @@ class ReleaseNoticed(Fixture):
         self.release_why = 'a.py is newer than release r1'
         self.assertEqual(self.run_update('--background')[0], 0)
         self.release_install.assert_not_called()
-        self.assertRegex(self.lines()[0], r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ memar: a newer release is wanted \(a\.py is newer than release r1\); run memar update --apply$')
+        self.assertRegex(self.lines()[0], r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ memar: a newer release is wanted \(fs://memar-source/a\.py\); run memar memar_update --apply$')
         self.assertEqual(len(self.lines()), 1)
 
     def test_a_second_run_the_same_utc_day_adds_nothing(self) -> None:
@@ -553,7 +568,7 @@ class ReleaseNoticed(Fixture):
 
     def test_a_line_from_an_earlier_day_does_not_stop_a_new_one_and_other_lines_stay(self) -> None:
         self.log.parent.mkdir(parents=True, exist_ok=True)
-        self.log.write_text('2000-01-01T00:00:00Z memar: a newer release is wanted (old); run memar update --apply\nsomething else\n', encoding='utf-8', newline='\n')
+        self.log.write_text('2000-01-01T00:00:00Z memar: a newer release is wanted (old); run memar memar_update --apply\nsomething else\n', encoding='utf-8', newline='\n')
         self.release_why = 'none installed'
         self.run_update('--background')
         lines = self.lines()
@@ -563,7 +578,7 @@ class ReleaseNoticed(Fixture):
     def test_a_line_from_today_is_not_repeated_even_with_other_lines_after_it(self) -> None:
         stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
         self.log.parent.mkdir(parents=True, exist_ok=True)
-        self.log.write_text(f'{stamp} memar: a newer release is wanted (x); run memar update --apply\nsomething else\n', encoding='utf-8', newline='\n')
+        self.log.write_text(f'{stamp} memar: a newer release is wanted (x); run memar memar_update --apply\nsomething else\n', encoding='utf-8', newline='\n')
         self.release_why = 'none installed'
         self.run_update('--background')
         self.assertEqual(len(self.lines()), 2)
@@ -580,13 +595,20 @@ class HelpSaysWhatIsChecked(unittest.TestCase):
     DAILY = ('Once a day', 'in the background', 'says so if it needs you', 'MEMAR_NO_AUTO_UPDATE=1')
 
     def ask(self, *arguments: str) -> str:
-        completed = subprocess.run([sys.executable, str(LAUNCHER), *arguments], capture_output=True, env=dict(os.environ, COLUMNS='80', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1'))
+        scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
+        self.addCleanup(scratch.cleanup)
+        environment = {key: value for key, value in os.environ.items() if key != 'MEMAR_APP'}
+        environment.update(COLUMNS='80', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1',
+                           MEMAR_REPO=str(SCRIPTS.parent.parent), MEMAR_SERVER_STATE=scratch.name,
+                           MEMAR_SERVER_IDLE='0', MEMAR_RELEASE_MIGRATION_DISABLED='1')
+        completed = subprocess.run([sys.executable, str(LAUNCHER), *arguments], capture_output=True, env=environment)
         self.assertEqual(completed.returncode, 0, completed.stderr)
+        subprocess.run([sys.executable, str(LAUNCHER), 'resident_stop'], capture_output=True, env=environment, timeout=10)
         return ' '.join(completed.stdout.decode('utf-8').split())
 
     def test_the_help_names_what_is_checked_and_what_is_never_changed(self) -> None:
         text = self.ask(update.UPDATE_VERB, '--help')
-        self.assertIn('usage: memar update', text)
+        self.assertIn('usage: memar memar_update', text)
         for phrase in ('--apply', '--quiet', '--offline', '--background', 'agent apps', 'MCP server', 'editor extensions', 'release', 'never builds', 'A command you run never changes the checkout', *self.DAILY):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
@@ -596,8 +618,11 @@ class HelpSaysWhatIsChecked(unittest.TestCase):
 
     def test_memar_help_meets_the_daily_run_in_the_verbs_summary(self) -> None:
         text = self.ask('--help')
+        self.assertIn('memar [--help]', text)
+        self.assertIn('WORDS --help', text)
+        self.assertIn('for one call', text)
         summary = ' '.join(update.SUMMARY.split())
-        self.assertIn(summary, text)
+        self.assertIn('Once a day', summary)
         for phrase in self.DAILY:
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, summary)

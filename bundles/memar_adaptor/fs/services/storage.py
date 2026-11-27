@@ -5,7 +5,7 @@ import os
 import threading
 import time
 from pathlib import Path, PureWindowsPath
-from typing import Iterator
+from typing import Iterator, NewType
 from .file_content_cache import File_Content_Cache, file_content_cache
 
 def _child_name(name: str) -> str:
@@ -68,6 +68,15 @@ class URI_Path(str):
 
     def summary(self) -> str:
         return 'A URI path'
+
+Host_Path = NewType('Host_Path', Path)
+
+def host_path_at(root: Path | str, uri_path: URI_Path) -> Host_Path:
+    """Resolve a relative URI_Path beneath ROOT and return its typed host path."""
+    base = Path(root).resolve(strict=False)
+    parts = _relative_path_parts(uri_path)
+    candidate = base.joinpath(*(_host_segment(part) for part in parts))
+    return Host_Path(_contained_path(base, candidate))
 
 class Storage_File:
 

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for the installer, `memar install` in `bundles/memar/services/install/install.py`, the modules it is split into, and the bootstrap.
+"""Tests for the installer, `memar memar_install` in `bundles/memar/services/install/install.py`, the modules it is split into, and the bootstrap.
 
     python bundles/memar/services/install/tests/install.py
 
 Nothing here writes outside its scratch folder. The scratch folder is made
 under the one `modules/process/test/services/test_scratch.py` names, and is removed again; every
 subprocess runs a path that stops before any write, and
-the platform's own record of MEMAR_ROOT is read but never written.
+the platform's existing environment records are read without modifying them.
 
 What is pinned, and what each pin is for:
 
@@ -40,7 +40,7 @@ SiblingSurface    Each layer imports the module that owns the concern it needs,
                       architecture is fetched over the network or run from
                       memory to stand in for a checkout.
   StartsFromTheCheckout
-                      The installer is started one way only, as `memar install`
+                      The installer is started one way only, as `memar memar_install`
                       through the launcher inside the checkout, so the run has
                       the siblings on disk that it imports, and with the daily
                       update kept from starting under it; and the folder the
@@ -48,7 +48,7 @@ SiblingSurface    Each layer imports the module that owns the concern it needs,
                       are named by one rule.
   FirstRunInterface  A first-time user's first command: no arguments installs,
                       the documented ways of naming a folder are still accepted,
-                      a check through either bootstrap reaches `memar install`,
+                      a check through either bootstrap reaches `memar memar_install`,
                       which asks its question and writes nothing, and
                       the help says what to run and what is owed afterwards
                       rather than walking through which step clones. A
@@ -85,16 +85,6 @@ from __future__ import annotations
 TIER = 'system'
 BUDGET_SECONDS = 150
 from importlib import import_module
-_m_test_scratch = import_module('modules.process.test.services.test_scratch')
-suite_scratch = _m_test_scratch.suite_scratch
-_m_target = import_module('bundles.memar.services.install.services.target')
-target = _m_target
-_m_repository = import_module('bundles.memar.services.location.repository')
-SKILL_MARKER = _m_repository.SKILL_MARKER
-_m_memar_location = import_module('bundles.memar.services.location.memar_location')
-memar_fs = _m_memar_location
-memar_fs = _m_memar_location
-memar_fs = _m_memar_location
 import argparse
 import contextlib
 import io
@@ -116,6 +106,14 @@ SCRIPTS = LAUNCHER_SHELF
 sys.path.insert(0, str(SERVICES_SHELF))
 sys.path.insert(1, str(LAUNCHER_SHELF))
 sys.path.insert(2, str(TOP))
+_m_target = import_module('bundles.memar.services.install.services.target')
+target = _m_target
+_m_repository = import_module('bundles.memar.services.location.repository')
+SKILL_MARKER = _m_repository.SKILL_MARKER
+_m_memar_location = import_module('bundles.memar.services.location.memar_location')
+memar_fs = _m_memar_location
+_m_test_scratch = import_module('modules.process.test.services.test_scratch')
+suite_scratch = _m_test_scratch.suite_scratch
 sys.dont_write_bytecode = True
 import machine.env_location as location
 import bundles.memar.services.install.install as memar_install
@@ -124,7 +122,7 @@ import bundles.memar.services.install.services.apps_mcp as apps_mcp_layer
 import bundles.memar.services.install.services.machine as machine_layer
 import bundles.memar.services.install.services.project as project_layer
 import bundles.memar.services.update.services.checkout as update_checkout
-LAUNCHER = LAUNCHER_SHELF / 'memar'
+LAUNCHER = TOP / 'bundles' / 'memar_adaptor' / 'cli' / 'memar'
 INSTALLER_OPTIONS = (('--register', 'PATH'), ('--check', 'PATH'), ('--root', ''), ('--developer', ''), ('--project', 'NAME'), ('--project-path', 'PATH'), ('--machine-only', ''), ('--dry-run', ''))
 INTO_PROJECT = 'bundles/memar/services/install/services/project.py'
 INTO_APPS = 'bundles/memar/services/install/services/apps.py'
@@ -134,27 +132,36 @@ STDLIB = frozenset(sys.stdlib_module_names) | {'__future__'}
 BOOTSTRAPS = ('install.sh', 'install.ps1')
 DOCUMENTED_STEP = re.compile('^(?:#\\s+|\\s+)(\\d+)\\. (.+?)\\s*(?:—|-)\\s', re.MULTILINE)
 EXECUTED_STEP = re.compile('^(?:step|Write-Step) "([^"]+)"$', re.MULTILINE)
-ARCHITECTURE_ENTRY = 'bundles/memar_cli/memar'
+ARCHITECTURE_ENTRY = 'bundles/memar_adaptor/cli/memar'
 CLONE = re.compile('^(?:\\s*&\\s*|\\s*)git clone[^\\n]*$', re.MULTILINE)
 NETWORK_FETCH = re.compile('urlopen|urllib|Invoke-WebRequest|Invoke-RestMethod|\\birm\\b|\\bcurl\\b|\\bwget\\b')
 IN_MEMORY = re.compile('sys\\.modules|ModuleType|exec\\(compile')
-SH_RUN = re.compile('^MEMAR_NO_AUTO_UPDATE=1 "\\$PYTHON" "\\$checkout/\\$ARCHITECTURE_ENTRY" install "\\$@" \\|\\| code=\\$\\?$', re.MULTILINE)
+SH_RUN = re.compile('^MEMAR_NO_AUTO_UPDATE=1 "\\$PYTHON" "\\$checkout/\\$ARCHITECTURE_ENTRY" memar_install "\\$@" \\|\\| code=\\$\\?$', re.MULTILINE)
 CONTINUATION = 'This program can go on without a restart. Load the skill by running the next line on its own:'
-PS_RUN = re.compile('^\\$env:MEMAR_NO_AUTO_UPDATE = \\"1\\"\\ntry \\{\\n    & \\$python \\(Join-Path \\$checkout \\$ArchitectureEntry\\) install @forwarded\\n(?:.*\\n)*?\\} finally \\{\\n    \\$env:MEMAR_NO_AUTO_UPDATE = \\$autoUpdate\\n\\}$', re.MULTILINE | re.IGNORECASE)
+PS_RUN = re.compile('^\\$env:MEMAR_NO_AUTO_UPDATE = \\"1\\"\\ntry \\{\\n    & \\$python \\(Join-Path \\$checkout \\$ArchitectureEntry\\) memar_install @forwarded\\n(?:.*\\n)*?\\} finally \\{\\n    \\$env:MEMAR_NO_AUTO_UPDATE = \\$autoUpdate\\n\\}$', re.MULTILINE | re.IGNORECASE)
 REACHED_THE_INSTALLER = '==> Checking a target'
 EXPANSION = re.compile("'(import os,sys;from pathlib import Path;print\\(Path\\(os\\.path\\.expandvars\\(sys\\.argv\\[1\\]\\)\\)\\.expanduser\\(\\)\\.absolute\\(\\)\\))'")
 
 def run_install(*arguments: str, temp: str | None=None) -> subprocess.CompletedProcess:
-    """Run `memar install` with a fixed console width, encoding, and byte-code policy.
+    """Run `memar memar_install` with a fixed console width, encoding, and byte-code policy.
 
     COLUMNS is fixed because argparse wraps its help to the terminal width, and
     an environment variable in the child is fixed because that width is the one
     thing that would make a byte-for-byte comparison of --help meaningless.
     """
-    environment = dict(os.environ, COLUMNS='80', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1')
-    if temp is not None:
-        environment['TEMP'] = temp
-    return subprocess.run([sys.executable, str(LAUNCHER), 'install', *arguments], capture_output=True, env=environment)
+    scratch = tempfile.TemporaryDirectory(dir=temp or suite_scratch())
+    try:
+        environment = {key: value for key, value in os.environ.items() if key != 'MEMAR_APP'}
+        environment.update(COLUMNS='80', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1',
+                           MEMAR_REPO=str(TOP), MEMAR_SERVER_STATE=scratch.name,
+                           MEMAR_SERVER_IDLE='0', MEMAR_RELEASE_MIGRATION_DISABLED='1')
+        if temp is not None:
+            environment['TEMP'] = temp
+        completed = subprocess.run([sys.executable, str(LAUNCHER), 'memar_install', *arguments], capture_output=True, env=environment)
+        subprocess.run([sys.executable, str(LAUNCHER), 'resident_stop'], capture_output=True, env=environment, timeout=10)
+        return completed
+    finally:
+        scratch.cleanup()
 
 def printed(completed: subprocess.CompletedProcess, stream: str='stdout') -> str:
     """What a run said, as text.
@@ -202,10 +209,15 @@ class CheckAsksNothing(unittest.TestCase):
         self.assertEqual(self.scratch_entries(), [])
 
     def test_checking_needs_no_temporary_directory_variable_at_all(self):
-        environment = dict(os.environ, COLUMNS='80', PYTHONIOENCODING='utf-8')
+        scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
+        self.addCleanup(scratch.cleanup)
+        environment = {key: value for key, value in os.environ.items() if key != 'MEMAR_APP'}
+        environment.update(COLUMNS='80', PYTHONIOENCODING='utf-8', MEMAR_REPO=str(TOP),
+                           MEMAR_SERVER_STATE=scratch.name, MEMAR_SERVER_IDLE='0',
+                           MEMAR_RELEASE_MIGRATION_DISABLED='1')
         environment.pop('TEMP', None)
         environment.pop('TMPDIR', None)
-        asked = subprocess.run([sys.executable, str(LAUNCHER), 'install', '--check', str(self.kept)], capture_output=True, env=environment)
+        asked = subprocess.run([sys.executable, str(LAUNCHER), 'memar_install', '--check', str(self.kept)], capture_output=True, env=environment)
         self.assertEqual(asked.returncode, 0)
         self.assertFalse(self.kept.exists())
 
@@ -223,13 +235,13 @@ class SiblingSurface(unittest.TestCase):
         expected = {
             INTO_PROJECT: {
                 'is_memar_repository': 'bundles.memar.services.location.repository',
-                'recorded_value': 'machine.env_location',
+                'recorded_repo_value': 'machine.env_location',
             },
             INTO_APPS: {
-                'soft_delete': 'bundles.memar_fs.services.fs_trash',
+                'soft_delete': 'bundles.memar_adaptor.fs.services.fs_trash',
                 'WINDOWS_BOOTSTRAP': 'bundles.memar.services.install.services.project',
                 'POSIX_BOOTSTRAP': 'bundles.memar.services.install.services.project',
-                'resolve_root': 'machine.env_location',
+                'resolve_memar_repo': 'machine.env_location',
             },
         }
         for name, wanted in expected.items():
@@ -237,7 +249,7 @@ class SiblingSurface(unittest.TestCase):
             imports = [(owner, symbol.strip()) for owner, line in IMPORT_LINE.findall(text) for symbol in line.split(',')]
             for symbol, owner in wanted.items():
                 with self.subTest(name=name, symbol=symbol):
-                    if owner.startswith(('modules-plugable', 'bundles.memar_fs')):
+                    if owner.startswith(('modules-plugable', 'bundles.memar_adaptor.fs', 'bundles.memar.services.location')):
                         self.assertIn(owner, text, f'{symbol} must be loaded from {owner}')
                         self.assertRegex(
                             text,
@@ -426,6 +438,8 @@ class FirstRunInterface(unittest.TestCase):
     def setUp(self) -> None:
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
+        self.service_scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
+        self.addCleanup(self.service_scratch.cleanup)
         self.saved_temp = os.environ.get('TEMP')
         self.addCleanup(self.restore_temp)
         os.environ['TEMP'] = self.scratch.name
@@ -440,13 +454,21 @@ class FirstRunInterface(unittest.TestCase):
         shell = shutil.which('sh') or 'C:\\Program Files\\Git\\bin\\sh.exe'
         if not Path(shell).is_file():
             self.skipTest('no POSIX shell on this machine')
-        return subprocess.run([shell, str(BOOTSTRAP_DIR / 'install.sh'), *arguments], capture_output=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+        return subprocess.run([shell, str(BOOTSTRAP_DIR / 'install.sh'), *arguments], capture_output=True, env=self.bootstrap_environment())
 
     def ps(self, *arguments: str) -> subprocess.CompletedProcess:
         shell = shutil.which('powershell') or shutil.which('pwsh')
         if not shell:
             self.skipTest('no PowerShell on this machine')
-        return subprocess.run([shell, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(BOOTSTRAP_DIR / 'install.ps1'), *arguments], capture_output=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+        return subprocess.run([shell, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(BOOTSTRAP_DIR / 'install.ps1'), *arguments], capture_output=True, env=self.bootstrap_environment())
+
+    def bootstrap_environment(self) -> dict[str, str]:
+        state = Path(self.service_scratch.name) / 'resident-state'
+        environment = {key: value for key, value in os.environ.items() if key != 'MEMAR_APP'}
+        environment.update(PYTHONDONTWRITEBYTECODE='1', MEMAR_REPO=str(TOP),
+                           MEMAR_SERVER_STATE=str(state), MEMAR_SERVER_IDLE='0',
+                           MEMAR_RELEASE_MIGRATION_DISABLED='1')
+        return environment
 
     def test_the_posix_bootstrap_parses(self):
         shell = shutil.which('sh') or 'C:\\Program Files\\Git\\bin\\sh.exe'
@@ -597,6 +619,7 @@ class DeveloperIsMarked(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.checkout = Path(scratch.name) / 'memar'
         (self.checkout / 'docs').mkdir(parents=True)
+        (self.checkout / 'modules').mkdir()
         (self.checkout / 'README.md').write_text('# Memar\n', encoding='utf-8')
         (self.checkout / SKILL_MARKER).parent.mkdir(parents=True)
         (self.checkout / SKILL_MARKER).write_text('skill\n', encoding='utf-8')
@@ -607,7 +630,7 @@ class DeveloperIsMarked(unittest.TestCase):
 
     def test_the_recorded_checkout_is_marked_and_its_tree_is_unchanged(self) -> None:
         before = self.git('status', '--porcelain')
-        with unittest.mock.patch.object(machine_layer, 'recorded_root', return_value=self.checkout):
+        with unittest.mock.patch.object(machine_layer, 'recorded_repo', return_value=self.checkout):
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 machine_layer.mark_developer()
         self.assertTrue(update_checkout.is_marked_development(self.checkout))
@@ -617,11 +640,34 @@ class DeveloperIsMarked(unittest.TestCase):
 
     def test_a_folder_that_is_not_a_memar_repository_is_refused(self) -> None:
         (self.checkout / 'README.md').unlink()
-        with unittest.mock.patch.object(machine_layer, 'recorded_root', return_value=None), unittest.mock.patch.object(machine_layer, 'project_root', return_value=self.checkout):
+        with unittest.mock.patch.object(machine_layer, 'recorded_repo', return_value=None), unittest.mock.patch.object(machine_layer._m_memar_location, 'memar_repository', return_value=self.checkout):
             with self.assertRaises(SystemExit) as refused:
                 machine_layer.mark_developer()
         self.assertIn('nothing was marked', str(refused.exception))
         self.assertFalse(update_checkout.is_marked_development(self.checkout))
+
+class RecordDoesNotChangeResidentEnvironment(unittest.TestCase):
+
+    def test_recording_machine_paths_does_not_mutate_the_server_process_environment(self) -> None:
+        with tempfile.TemporaryDirectory(dir=suite_scratch()) as scratch:
+            target = Path(scratch) / 'checkout'
+            target.mkdir()
+            app = Path(scratch) / 'application'
+            release_install = import_module('bundles.memar.services.update.services.release_install')
+            with unittest.mock.patch.dict(os.environ, {machine_layer.REPO_VARIABLE: 'before-repo',
+                                                       machine_layer.APP_VARIABLE: 'before-app'}):
+                with unittest.mock.patch.object(machine_layer, 'is_memar_repository', return_value=True), \
+                     unittest.mock.patch.object(machine_layer, '_application_target', return_value=app), \
+                     unittest.mock.patch.object(machine_layer, 'write_user_variable', return_value=Path('record')), \
+                     unittest.mock.patch.object(release_install, 'install', return_value='release'), \
+                     unittest.mock.patch.object(machine_layer, 'ensure_resident_startup'), \
+                     unittest.mock.patch.object(machine_layer, 'ensure_command_on_path', return_value=()), \
+                     unittest.mock.patch.object(machine_layer, 'install_extensions'), \
+                     unittest.mock.patch.object(machine_layer, 'install_khayyam_file_icon'), \
+                     contextlib.redirect_stdout(io.StringIO()):
+                    machine_layer.record(target)
+                self.assertEqual(os.environ[machine_layer.REPO_VARIABLE], 'before-repo')
+                self.assertEqual(os.environ[machine_layer.APP_VARIABLE], 'before-app')
 
 class HelpUnchanged(unittest.TestCase):
     """The refactoring changed no consumer's interface.
@@ -637,7 +683,7 @@ class HelpUnchanged(unittest.TestCase):
 
     def test_the_installer_answers_a_help_request_as_a_memar_verb(self):
         shown = printed(run_install('--help'))
-        self.assertTrue(shown.startswith('usage: memar install '), shown[:80])
+        self.assertTrue(shown.startswith('usage: memar memar_install '), shown[:80])
 
     def test_the_layers_declare_no_command_line_of_their_own(self):
         for layer in (machine_layer, project_layer, apps_layer, apps_mcp_layer):
@@ -657,7 +703,7 @@ class HelpUnchanged(unittest.TestCase):
 
     def test_the_installer_help_carries_no_mechanism(self):
         shown = printed(run_install('--help'))
-        for phrase in ('bundles/memar/services/location/repository.py', 'bundles/memar/services/update/services/checkout.py', 'machine/env_location.py', 'bundles/memar_fs/services/fs_lock.py', 'advisory', 'idempotent'):
+        for phrase in ('bundles/memar/services/location/repository.py', 'bundles/memar/services/update/services/checkout.py', 'machine/env_location.py', 'bundles/memar_adaptor/fs/services/fs_lock.py', 'advisory', 'idempotent'):
             with self.subTest(phrase=phrase):
                 self.assertNotIn(phrase, shown)
 
@@ -683,7 +729,7 @@ class InstallingRegistersTheProject(unittest.TestCase):
         self.base = Path(self.scratch.name).resolve()
         self.memar = self.base / 'memar'
         (self.memar / 'temp').mkdir(parents=True)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.memar)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.memar)
         patched.start()
         self.addCleanup(patched.stop)
 
@@ -769,7 +815,7 @@ class InstallingRegistersTheProject(unittest.TestCase):
         folder = self.project()
         parser = argparse.ArgumentParser()
         command = memar_install.describe(parser.add_subparsers())
-        with unittest.mock.patch.object(location, 'recorded_root', return_value=SCRIPTS), unittest.mock.patch.object(machine_layer, 'report_installed'), unittest.mock.patch.object(apps_layer, 'into_apps'), unittest.mock.patch.object(apps_mcp_layer, 'into_apps'), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        with unittest.mock.patch.object(location, 'recorded_repo', return_value=SCRIPTS), unittest.mock.patch.object(machine_layer, 'report_installed'), unittest.mock.patch.object(apps_layer, 'into_apps'), unittest.mock.patch.object(apps_mcp_layer, 'into_apps'), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(command(parser.parse_args(['install', '--project-path', str(folder)])), 0)
         self.assertEqual(self.entry_of(folder).names, ('work-app',))
 
@@ -790,11 +836,11 @@ class BareRunInstallsEveryLayer(unittest.TestCase):
             self.addCleanup(patched.stop)
 
     def run_verb(self, *arguments: str, recorded: Path | None=None) -> tuple[int, str, str]:
-        """`memar install ARGUMENTS` as the router runs it, with RECORDED as the recorded root."""
+        """`memar memar_install ARGUMENTS` as the router runs it, with RECORDED as the recorded root."""
         parser = argparse.ArgumentParser()
         command = memar_install.describe(parser.add_subparsers())
         out, err = (io.StringIO(), io.StringIO())
-        with unittest.mock.patch.object(location, 'recorded_root', return_value=recorded), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        with unittest.mock.patch.object(location, 'recorded_repo', return_value=recorded), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = command(parser.parse_args(['install', *arguments]))
         return (code, out.getvalue(), err.getvalue())
 

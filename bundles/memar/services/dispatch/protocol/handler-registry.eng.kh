@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Handler_Registry in "./handler-registry.kh"
+
+mt Summary (self Handler_Registry) () (s str) {
+	return "the closed release-declared mapping of exact request/response codecs and concurrency-checked handler"
+}
+
+mt Overview (self Handler_Registry) () (s str) {
+	return "This closed Handler_Registry is the target abstraction for a typed service-call catalog; the current Python compatibility dispatcher does not implement it. Runtime CLI and named MCP calls use the shared legacy catalog. The retained `run` compatibility face accepts module:attr references only from a caller holding the resident's local capability token. The resident does not accept an executable path or create a request process. Each handler receives an Invocation_Context; concurrent safety and any serialization remain service-owned until typed registrations replace the bridge."
+}
+

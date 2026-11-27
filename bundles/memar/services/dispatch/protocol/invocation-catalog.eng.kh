@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Invocation_Catalog in "./invocation-catalog.kh"
+
+mt Domain (self Invocation_Catalog) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Dispatch")(s, VoidError)
+}
+
+mt Summary (self Invocation_Catalog) () (s String) {
+    CharacterRun_From.FromCharacterRun("Resolve release-fixed CLI and MCP aliases to exact handler registrations")(s, VoidError)
+}
+
+mt Overview (self Invocation_Catalog) () (s String) {
+    CharacterRun_From.FromCharacterRun("The catalog is a closed release table. Each route has one CLI alias, one MCP tool alias and one exact Handler_Registration. Validation refuses duplicate aliases within a face and any registration not present in the release registry. ResolveInvocation matches both face identity and alias. GetMCPToolCount and GetMCPToolAt expose that same table to tools/list; list output cannot introduce a call absent from dispatch. New routes are a release change, never caller registration.")(s, VoidError)
+}
+
+mt UserActionNote (self Invocation_Catalog) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+mt DevActionNote (self Invocation_Catalog) () (s String) {
+    CharacterRun_From.FromCharacterRun("Catalog routes reference the same Handler_Registration values held by Handler_Registry. The registration's canonical Service_Call_Name is never copied onto a route.")(s, VoidError)
+}

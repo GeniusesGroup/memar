@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp Invocation_Route in "./invocation-route.kh"
+tp Invocation_Selector in "./invocation-selector.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp Unsigned in "modules/math/integer/protocol/unsigned.kh"
+
+tp Invocation_Catalog ab
+
+tp ValidateCatalog mt (self Invocation_Catalog) () (valid Boolean, err Error)
+tp ResolveInvocation mt (self Invocation_Catalog) (selector Invocation_Selector) (route Invocation_Route, found Boolean, err Error)
+tp GetMCPToolCount mt (self Invocation_Catalog) () (count Unsigned)
+tp GetMCPToolAt mt (self Invocation_Catalog) (index Unsigned) (route Invocation_Route, found Boolean, err Error)

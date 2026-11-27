@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Dispatch_Request_Frame in "./request-frame.kh"
+
+mt Summary (self Dispatch_Request_Frame) () (s str) {
+    return "one newline-delimited resident request"
+}
+
+mt Overview (self Dispatch_Request_Frame) () (s str) {
+    return "The live transport is newline-delimited JSON. The resident reads one line, decodes an object and checks its capability token. It has no Dispatch_Wire_Version, typed Codec envelope or admission queue. The accepted compatibility kinds are `words`, `relay`, and `run`; `run` still accepts module:attr references and should be treated as a local compatibility surface. Input reads stop at the resident's 64 MiB line limit. Malformed or unauthenticated messages are refused; requests accepted by a handler are not retried after disconnect."
+}

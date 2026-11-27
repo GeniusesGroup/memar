@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import io
 import sys
+from types import SimpleNamespace
 import unittest
 from typing import Literal
 import contextlib
@@ -53,6 +54,10 @@ def reserved(*, from_: str, as_: tuple[str, ...] | None = None, message_file: Pa
 
 def in_project(*, project):
     return project
+
+
+def context_writer(*, context=None):
+    context.stdout.write('owned output')
 
 
 def parser_of(declaration):
@@ -141,6 +146,22 @@ class RunCallsFunction(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             run(parsed)
         self.assertEqual(out.getvalue().strip(), "Ada 2 False ('a', 'b', 'c') None")
+
+    def test_service_answer_uses_the_invocation_output_stream_when_present(self) -> None:
+        top, run = parser_of(declare(greet, name='say hello', summary='greet', takes=('name', 'times', 'loud', 'tags')))
+        parsed = top.parse_args(['say-hello', 'Ada'])
+        out = io.StringIO()
+        parsed.context = SimpleNamespace(stdout=out)
+        run(parsed)
+        self.assertEqual(out.getvalue(), 'Ada 2 False None None\n')
+
+    def test_context_parameter_is_passed_to_the_service_function(self) -> None:
+        top, run = parser_of(declare(context_writer, name='context writer', summary='s', takes=()))
+        parsed = top.parse_args(['context-writer'])
+        out = io.StringIO()
+        parsed.context = SimpleNamespace(stdout=out)
+        run(parsed)
+        self.assertEqual(out.getvalue(), 'owned output')
 
 
 class RealStatusVerb(unittest.TestCase):

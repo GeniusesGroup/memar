@@ -18,11 +18,11 @@ def use_utf8_stdio() -> None:
         if reconfigure is not None:
             reconfigure(encoding='utf-8', errors='replace')
 
-def step(message: str) -> None:
-    print(f'==> {message}')
+def step(message: str, *, file=None) -> None:
+    print(f'==> {message}', file=file)
 
-def note(message: str) -> None:
-    print(f'    {message}')
+def note(message: str, *, file=None) -> None:
+    print(f'    {message}', file=file)
 
 CALLER_ENV = 'MEMAR_CALLER'
 MCP_CALLER = 'mcp'
@@ -32,5 +32,8 @@ def called_through_mcp() -> bool:
     import os
     return os.environ.get(CALLER_ENV) == MCP_CALLER
 
-def fail(message: str) -> NoReturn:
+def fail(message: str, *, file=None) -> NoReturn:
+    if file is not None:
+        print(f'error: {message}', file=file)
+        raise SystemExit(1)
     sys.exit(f'error: {message}')

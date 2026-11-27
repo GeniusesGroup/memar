@@ -3,10 +3,6 @@
 
 from __future__ import annotations
 
-from importlib import import_module
-
-_m_test_scratch = import_module('modules.process.test.services.test_scratch')
-suite_scratch = _m_test_scratch.suite_scratch
 import ast
 import os
 import re
@@ -17,12 +13,17 @@ from pathlib import Path
 TESTS = Path(__file__).resolve().parent
 SCRIPTS = TESTS.parent
 TOP = SCRIPTS.parent.parent
+sys.path.insert(0, str(TOP))
+sys.path.insert(0, str(TOP / 'bundles' / 'memar' / 'services'))
 sys.dont_write_bytecode = True
+from importlib import import_module
+_m_test_scratch = import_module('modules.process.test.services.test_scratch')
+suite_scratch = _m_test_scratch.suite_scratch
 BUDGET_SECONDS = 60
 SOURCES = ('modules', 'modules-plugable', 'bundles')
 SKIPPED_FOLDERS = ('__pycache__', 'node_modules', 'tests')
 GENERATION_TOKEN = re.compile(r'(_new|_old|_legacy|_v\d+)$|^(v\d+)$|(_new|_old|_legacy|_v\d+)_', re.IGNORECASE)
-STAMP_NAMES = ('writer_of', 'WRITER_FACT', 'FIRST_GENERATION_TYPE_UUID', 'count_written_by')
+STAMP_NAMES = ('writer_of', 'WRITER_FACT', 'FIRST_GENERATION_IDENTIFIER', 'count_written_by')
 READERS_OF_THE_STAMP = (
     'modules-plugable/management/task/services/task_generation.py',
     'modules-plugable/management/task/services/task_memory.py',
@@ -30,8 +31,7 @@ READERS_OF_THE_STAMP = (
     'modules-plugable/management/task/services/task_conversion.py',
 )
 OWED_NAMES = (
-
-
+    ('modules-plugable/management/agency/widgets/new_chats_ask/new_chats_ask.py', 'get_new_chats_ask'),
     ('modules-plugable/management/task/services/new.py', '_m_new_chats'),
 )
 

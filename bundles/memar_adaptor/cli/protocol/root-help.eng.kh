@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_CLI_Root_Help in "bundles/memar_adaptor/cli/protocol/root-help.kh"
+
+tp Domain mt (self Memar_CLI_Root_Help) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar CLI")(s, VoidError)
+}
+
+tp Summary mt (self Memar_CLI_Root_Help) () (s String) {
+    CharacterRun_From.FromCharacterRun("The concise root help for the Memar command-line client")(s, VoidError)
+}
+
+tp Overview mt (self Memar_CLI_Root_Help) () (s String) {
+    CharacterRun_From.FromCharacterRun("Root help gives the client invocation form. It does not print a service catalog.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_CLI_Root_Help) () (s String) {
+    CharacterRun_From.FromCharacterRun("Run memar WORDS --help for one call's interface.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_CLI_Root_Help) () (s String) {
+    CharacterRun_From.FromCharacterRun("There is no dump-all-commands face; one call detail is memar WORDS --help. Domain listing is List_Services / List_Services_By_Labels.")(s, VoidError)
+}

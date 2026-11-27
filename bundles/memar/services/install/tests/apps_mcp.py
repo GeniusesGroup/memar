@@ -129,13 +129,13 @@ class NamesTheResidentRelay(Home):
             command = layer.server_command()
             self.assertEqual(command['headers']['Authorization'], 'Bearer test-capability')
 
-    def test_registration_removes_the_obsolete_user_token(self):
+    def test_registration_removes_the_obsolete_user_token_without_changing_resident_environment(self):
         import os
         location = layer.import_module('machine.env_location')
         with unittest.mock.patch.dict(os.environ, {'MEMAR_MCP_TOKEN': 'obsolete'}):
             with unittest.mock.patch.object(location, 'remove_user_variable') as remove:
                 self.install()
-                self.assertNotIn('MEMAR_MCP_TOKEN', os.environ)
+                self.assertEqual(os.environ.get('MEMAR_MCP_TOKEN'), 'obsolete')
                 remove.assert_called_once_with('MEMAR_MCP_TOKEN')
 
     def test_the_registered_entry_names_the_release_artifact(self):

@@ -49,14 +49,14 @@ class ScratchFolder(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory(dir=suite_scratch(), prefix='tmp-fs-', ignore_cleanup_errors=True)
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
-        self.memar_root = self.root / 'memar'
-        self.memar_root.mkdir()
-        patched = unittest.mock.patch.object(memar_location, 'memar_root', return_value=self.memar_root)
+        self.memar_repository = self.root / 'memar'
+        self.memar_repository.mkdir()
+        patched = unittest.mock.patch.object(memar_location, 'memar_repository', return_value=self.memar_repository)
         patched.start()
         self.addCleanup(patched.stop)
 
     def held_locks(self) -> list[Path]:
-        return list((self.memar_root / 'temp').rglob('*.lock'))
+        return list((self.memar_repository / 'temp').rglob('*.lock'))
 
     def blocked_while_locked(self, target: Path, act) -> None:
         outcome: dict = {}

@@ -26,7 +26,7 @@ run at once, so it does not need a restart to load the skill, and you still
 restart your shell and your editor before they see `memar` on PATH, because a
 program already running when the variable was written does not read it.
 
-Exit status: 0 when MEMAR_ROOT points at a Memar repository, 1 otherwise.
+Exit status: 0 when MEMAR_REPO points at a Memar repository, 1 otherwise.
 
 .PARAMETER Path
 Clone Memar into this folder and register it. Default: Memar in your home
@@ -35,7 +35,7 @@ instead of fetching one.
 
 .PARAMETER Register
 Register this existing folder instead of cloning. It must be a Memar
-repository; anything else is refused, so MEMAR_ROOT is never pointed at an
+repository; anything else is refused, so MEMAR_REPO is never pointed at an
 arbitrary directory.
 
 .PARAMETER Check
@@ -88,7 +88,7 @@ mid-install would fetch into a checkout the install has not recorded yet - or
 into the one recorded before it - and refresh the skill copies and editor
 extensions the install is writing at the same moment.
 
-One mechanism decides where Memar lives: the MEMAR_ROOT environment variable,
+One mechanism decides where Memar lives: the MEMAR_REPO environment variable,
 written at install time by the installer and read literally by everything. No
 per-OS location, no second resolution order, no fallback - this script decides
 where the checkout is, and never whether one is a Memar repository nor what the
@@ -120,7 +120,7 @@ $BootstrapUrl = "https://raw.githubusercontent.com/GeniusesGroup/memar/main/.age
 # Where the launcher the installer is reached through lives inside a checkout,
 # and where this bootstrap lives inside one. The pair is what makes "the
 # architecture is here" one question.
-$ArchitectureEntry = "bundles/memar/memar"
+$ArchitectureEntry = "bundles/memar_adaptor/cli/memar"
 $BootstrapEntry = "install.ps1"
 # The folder a run that named none obtains the architecture into. The installer's
 # own target module holds the same name, and the two are pinned to each other.
@@ -278,7 +278,7 @@ function Test-Architecture([string]$Root) {
 
 # An architecture this run can name without obtaining one, for a mode that must
 # not obtain: the checkout this script is in, or the one the variable names.
-$Recorded = $env:MEMAR_ROOT
+$Recorded = $env:MEMAR_REPO
 $AtHand = $null
 if (Test-Architecture $OwnCheckout) { $AtHand = $OwnCheckout }
 elseif (Test-Architecture $Recorded) { $AtHand = $Recorded }
@@ -373,7 +373,7 @@ if ($ProjectPath -and $Mode -ne "check") {
 $autoUpdate = $env:MEMAR_NO_AUTO_UPDATE
 $env:MEMAR_NO_AUTO_UPDATE = "1"
 try {
-    & $python (Join-Path $Checkout $ArchitectureEntry) install @forwarded
+    & $python (Join-Path $Checkout $ArchitectureEntry) memar_install @forwarded
     $code = $LASTEXITCODE
 } finally {
     $env:MEMAR_NO_AUTO_UPDATE = $autoUpdate

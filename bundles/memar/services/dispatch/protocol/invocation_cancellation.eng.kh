@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Invocation_Cancellation in "./invocation_cancellation.kh"
+
+mt Domain (self Invocation_Cancellation) () (s String) {
+    CharacterRun_From.FromCharacterRun("Invocation cancellation")(s, VoidError)
+}
+
+mt Summary (self Invocation_Cancellation) () (s String) {
+    CharacterRun_From.FromCharacterRun("Whether a request accepted by the resident has been cancelled by its caller or shutdown")(s, VoidError)
+}
+
+mt Overview (self Invocation_Cancellation) () (s String) {
+    CharacterRun_From.FromCharacterRun("Cancellation is cooperative. A handler checks the request-owned signal at safe points. Before acceptance, a disconnected call may be refused; after acceptance, the resident does not retry a call whose effects may have started.")(s, VoidError)
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""bundles/memar/services/update/services/check.py — `memar update` as a person runs it: what is stale, and with --apply, refreshed.
+"""bundles/memar/services/update/services/check.py — `memar memar_update` as a person runs it: what is stale, and with --apply, refreshed.
 
 The question is asked in one place, as one command, rather than as a warning
 scattered into whichever verbs happen to run often: each scattered check is
@@ -45,32 +45,32 @@ def checkout_line(checkout: Path, *, fetch: bool) -> tuple[str | None, str]:
     return (None, f'the checkout at {checkout} is not behind {standing.branch}{ahead}{as_of}')
 
 def release_line() -> tuple[str | None, str]:
-    from bundles.memar.services.location.memar_location import memar_root, project_root
-    release = import_module('bundles.memar.targets.python.release')
-    why = release.stale_why(memar_root(), project_root())
-    if why == 'none installed':
+    from machine.env_location import URI_Path, application_location, source_location
+    assessment = import_module('bundles.memar.services.update.services.release_why').why(
+        source_location(URI_Path('')), application_location(URI_Path(''))
+    )
+    if not assessment.has_installed_release:
         return ('release: none installed', '')
-    if why:
-        return (f'release: stale ({why})', '')
-    return (None, f'release: current {release.current(project_root())}')
+    if assessment.newer_source_file_uri is not None:
+        return (f'release: stale ({assessment.newer_source_file_uri})', '')
+    current = import_module('bundles.memar.services.update.services.release_current').current(
+        application_location(URI_Path(''))
+    )
+    return (None, f'release: current {current}')
 
 def install_release() -> bool:
-    from bundles.memar.services.location.memar_location import memar_root, project_root
-    release = import_module('bundles.memar.targets.python.release')
-    refused = import_module('bundles.memar.targets.python.errors.errors').ReleaseRefused
-    from machine.resident import ask
+    """Build the next release while the resident answering this request keeps running."""
+    from machine.env_location import URI_Path, application_location, source_location
+    install = import_module('bundles.memar.services.update.services.release_install').install
+    refused = import_module('bundles.memar.services.update.errors.errors').ReleaseRefused
     try:
-        ask(project_root(), {'stop': True})
-    except OSError:
-        pass
-    try:
-        name = release.install(memar_root(), project_root())
+        name = install(source_location(URI_Path('')), application_location(URI_Path('')))
     except refused as error:
         print(f'error: the release could not be installed: {error}', file=sys.stderr)
         return False
     print(f'release: installed {name}')
     from bundles.memar.services.install.services.machine import ensure_command_on_path
-    for line in ensure_command_on_path(project_root()):
+    for line in ensure_command_on_path(application_location(URI_Path('')), source_location(URI_Path(''))):
         print(f'path: {line}')
     return True
 

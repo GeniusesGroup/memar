@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Codec in "modules/computer/codec/protocol/codec.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp Handler_Registration in "./handler-registration.kh"
+tp Type in "modules/computer/type/protocol/type.kh"
+
+tp Handler_Registry ab
+
+tp ValidateRegisteredRequest mt (self Handler_Registry) (registration Handler_Registration, requestType Type, codec Codec) (accepted Boolean, err Error)
+tp ValidateRegisteredSuccess mt (self Handler_Registry) (registration Handler_Registration, responseType Type, codec Codec) (accepted Boolean, err Error)
+tp ValidateRegisteredFailure mt (self Handler_Registry) (registration Handler_Registration, errorType Type, codec Codec) (accepted Boolean, err Error)
+tp SupportsConcurrentInvocation mt (self Handler_Registry) (registration Handler_Registration) (supported Boolean, found Boolean, err Error)
+

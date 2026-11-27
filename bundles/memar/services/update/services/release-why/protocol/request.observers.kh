@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memar_Release_Why_Request in "bundles/memar/services/update/services/release-why/protocol/request.kh"
+
+tp Observer_Request_Memar_Release_Why ab
+tp GetRequest mt (self Observer_Request_Memar_Release_Why) () (value Memar_Release_Why_Request)

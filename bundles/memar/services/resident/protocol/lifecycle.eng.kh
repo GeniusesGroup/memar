@@ -1,0 +1,32 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Resident_Lifecycle in "./lifecycle.kh"
+
+mt Domain (self Memar_Resident_Lifecycle) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Resident")(s, VoidError)
+}
+
+mt Summary (self Memar_Resident_Lifecycle) () (s String) {
+    CharacterRun_From.FromCharacterRun("The resident lifecycle, bounded admission and server dispatch")(s, VoidError)
+}
+
+mt Overview (self Memar_Resident_Lifecycle) () (s String) {
+    CharacterRun_From.FromCharacterRun("CLI requests use one resident server. Agent applications connect to its authenticated loopback Streamable HTTP endpoint; the stdio MCP bridge remains only as a compatibility entry point. The server owns the CLI socket, MCP HTTP listener, handler catalog, imported modules and service caches in the same process. It starts no backend child and no process for an ordinary invocation. A transitional release may start checkpointed isolated maintenance children for task-data migration; the resident owns, stops and reaps them during shutdown. MCP requests are stateless JSON-RPC exchanges.
+
+The server remains alive by default. Release activation changes MEMAR_APP/current; on the next ingress, an old resident closes admission, drains accepted requests and exits before the selected release starts. An accepted invocation is never retried after a client disconnect because its effects may already have begun. Each accepted socket has a handler thread. CLI requests carry request-owned cwd, environment and stdin. HTTP requests use a supplied `_meta.cwd` workspace hint when present, then `MEMAR_MCP_CWD`, `MEMAR_REPO`, and finally the app root. Dispatch does not change process cwd, environment or standard streams; a handler that needs those values consumes its explicit Invocation_Context. Stop drains accepted work. No unrelated or host-owned process is stopped.
+
+Installed execution resolves only under the configured `MEMAR_APP` application root. The resident server is the visible Memar process. Its executable artifact is named Memar.exe on Windows or Memar on Linux; the OS process display is Memar on both systems. These are separate file and process display facts. The one-shot CLI client finds or starts this resident before forwarding a call.")(s, VoidError)
+}
+
+mt UserActionNote (self Memar_Resident_Lifecycle) () (s String) {
+    CharacterRun_FromCharacterRun("")(s, VoidError)
+}
+
+mt DevActionNote (self Memar_Resident_Lifecycle) () (s String) {
+    CharacterRun_From.FromCharacterRun("MEMAR_SERVER_IDLE configures only resident lifetime. The resident is warm by default; zero exits after accepted work drains. There is no request-worker idle setting because ordinary invocation workers were removed.")(s, VoidError)
+}
+}
+

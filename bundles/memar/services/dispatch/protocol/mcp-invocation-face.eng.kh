@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp MCP_Invocation_Face in "./mcp-invocation-face.kh"
+
+mt Summary (self MCP_Invocation_Face) () (s String) {
+    CharacterRun_From.FromCharacterRun("the MCP tool alias namespace")(s, VoidError)
+}
+
+mt Overview (self MCP_Invocation_Face) () (s String) {
+    CharacterRun_From.FromCharacterRun("The MCP relay keeps JSON-RPC identifiers and session state at its bridge, then resolves tools/call through this face and the resident Invocation_Catalog. tools/list enumerates the same catalog.")(s, VoidError)
+}

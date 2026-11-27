@@ -1,0 +1,21 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error_Memar_Dispatch_Refusal in "./errors.kh"
+tp Error_Memar_Dispatch_UnknownCall in "./errors.kh"
+tp Error_Memar_Dispatch_UnknownRequestKind in "./errors.kh"
+tp Error_Memar_Dispatch_UnsupportedVersion in "./errors.kh"
+tp Error_Memar_Dispatch_UnsupportedType in "./errors.kh"
+tp Error_Memar_Dispatch_UnsupportedCodec in "./errors.kh"
+tp Error_Memar_Dispatch_InvalidRequest in "./errors.kh"
+tp Error_Memar_Dispatch_InteractiveInputUnsupported in "./errors.kh"
+tp Error_Memar_Dispatch_InputTooLarge in "./errors.kh"
+tp Error_Memar_Dispatch_Overloaded in "./errors.kh"
+tp Error_Memar_Dispatch_WorkerUnavailable in "./errors.kh"
+
+mt Summary (self Error_Memar_Dispatch_Refusal) () (s str) {
+    return "a request refused before execution"
+}
+
+mt Overview (self Error_Memar_Dispatch_Refusal) () (s str) {
+    return "The compatibility dispatcher validates request object fields and refuses malformed requests or a request kind with no loaded handler. CLI parse errors and MCP protocol errors are returned by their face handlers; CLI overload is a busy refusal and HTTP overload is status 503. The resident does not emit typed overload, input-too-large, unsupported-version, or worker-pool errors; the similarly named model types are reserved and do not describe live behavior. A refused or failed handler is not successful output."
+}

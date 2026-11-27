@@ -1,68 +1,76 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""machine/resident.py — the `memar` command's side of the resident process: ask it, or start it, or do the work in place.
+"""machine/resident.py — the `memar` program's side of the server: ask it, start it, hand a call to it.
 
-**Why it is here.** Every call of the command is a new process that finds the verbs (a walk of the checkout), imports
-them all and only then does its work; a process that stays does that once. The router asks this file first, before
-it imports anything of Memar's, so the whole cost of a call that the resident process answers is this interpreter's
-start and a local round trip.
+**Why it is here.** The server holds Memar loaded once; a call of the command is a small process that sends its
+words to it and prints what comes back, so the whole cost of a call is this interpreter's start and a local round
+trip. This file imports nothing of Memar's that is heavy, because the program that uses it is built without the
+rest.
 
-**It is on unless `MEMAR_SERVER=0`** (owner, 2026-10-20): the router is the one command every chat and agent calls, so
-the off switch is one variable, and nothing here may make a call worse than the call in place:
+Every call uses the resident; `MEMAR_SERVER=0` is refused so source and installed use cannot silently
+diverge. The resident stays available between calls by default.
 
-- Any failure before a call is handed over — no state file, a refused connection, a refused token — leaves the call to
-  the router, which does it in its own process as it always did. A state file that is missing, or a connection
-  that is refused, also starts the resident process (detached, at most once in `START_BACKOFF` seconds), so the next
-  call finds it; this call is not made to wait for it.
-- A call is handed over only when its answer does not depend on this process's standard input: stdin is a console or the
-  null device, not a pipe or a file. The verbs of `mcp`, `resident`, `install` and `update` are never handed over
-  (the first two are the process itself; the others change what the process is made of).
-- A call the process does not take up within `TAKEN_SECONDS` (it is busy with another, or stuck) is done in place, and the
-  process, finding the connection closed when it gets to it, does not run it.
-- Once a call is taken up it is not run again in place: a verb may have changed files, and running it twice
-  is worse than saying that the answer was lost.
+- A server that is not running is started under a cross-process startup lock and the call waits
+  for it, up to `START_WAIT_SECONDS`.
+- A call the server does not take up within `TAKEN_SECONDS` (it is busy with another, or stuck) is not run by it:
+  the server, finding the connection closed when it gets to it, does not run it.
+- Once a call is taken up it is not run again: a verb may have changed files, and running it twice is worse than
+  saying that the answer was lost.
 
-**What is sent**: the arguments, this process's folder and environment, and a token from the state file. **What comes
-back**: the verb's stdout and stderr, whole, and its status, which are written as the command would have written them.
-The state file, `temp/resident/state.json` of the checkout, holds the port (on 127.0.0.1 only), the token made when the
-process started, and its id; it is the whole of the way to find the process, and whoever can read the file as the
-person can reach the process as the person does, which is the protection a local socket has.
+**What is sent**: the words as typed, this process's folder and environment, what it was given on standard input,
+and a token from the state file. **What comes back**: the verb's stdout and stderr, whole, and its status, which
+are written as the command would have written them. Installed releases share one locator under
+`MEMAR_APP/.resident/state.json`; a source run uses `MEMAR_REPO/temp/resident/state.json`.
+The locator remains after shutdown and is authenticated against a live local socket before a client uses it.
 """
 from __future__ import annotations
+import importlib
 import json
 import os
-import stat
 import subprocess
 import sys
 import time
 from pathlib import Path
 ENABLE = 'MEMAR_SERVER'
 OFF = '0'
-STATE_ENV = 'MEMAR_SERVER_STATE'
 FOLDER = ('temp', 'resident')
 STATE = 'state.json'
 STARTING = 'starting'
-START_BACKOFF = 15
+START_WAIT_SECONDS = 60
 CONNECT_SECONDS = 0.5
 TAKEN_SECONDS = 5.0
 MOST_BYTES = 64 * 1024 * 1024
 CREATION_FLAGS = 512 | 134217728
 
 def folder(top: Path) -> Path:
-    """Where the state file is: the checkout's scratch, or the folder MEMAR_SERVER_STATE names (a test's own, so it never meets the owner's process).
+    state = os.environ.get('MEMAR_SERVER_STATE', '').strip()
+    if state:
+        return Path(state).expanduser().resolve()
+    application = _application_top(top)
+    if application != Path(top) or getattr(sys, 'frozen', False) or (Path(top) / 'current').is_file():
+        return application / '.resident'
+    return Path(top).joinpath(*FOLDER)
 
-    When the checkout temp is not writable to this process, the state lives under
-    the same runtime scratch the release uses for other short-lived files.
-    """
-    named = os.environ.get(STATE_ENV)
-    if named:
-        return Path(named)
-    candidate = Path(top).joinpath(*FOLDER)
-    from bundles.memar.services.location.memar_location import _writable_dir, scratch_root
-    if _writable_dir(candidate):
+def _application_top(top: Path) -> Path:
+    source = Path(top)
+    if not getattr(sys, 'frozen', False) and (source / 'bundles' / 'memar' / 'manifest.yaml').is_file():
+        return source
+    if getattr(sys, 'frozen', False):
+        candidate = Path(sys.executable).resolve().parents[1]
+        locations = importlib.import_module('machine.env_location')
+        configured = os.environ.get(locations.APP_VARIABLE, '').strip()
+        if configured and Path(configured).expanduser().resolve() != candidate:
+            raise RuntimeError(f'installed Memar executable is outside {locations.APP_VARIABLE} releases: {sys.executable}')
         return candidate
-    return scratch_root() / FOLDER[-1]
+    try:
+        locations = importlib.import_module('machine.env_location')
+        candidate = locations.application_location(locations.URI_Path(''))
+        if candidate.is_dir():
+            return candidate
+    except (Exception, SystemExit):
+        pass
+    return Path(top)
 
 def read_line(connection) -> bytes:
     """One line from CONNECTION, without its end; b"" when the other side closed before sending one."""
@@ -84,19 +92,39 @@ def state_of(top: Path) -> dict | None:
         return None
     return state if isinstance(state, dict) and {'port', 'token'} <= state.keys() else None
 
-def stdin_allows() -> bool:
-    """Whether the answer cannot depend on what is on stdin: it is a console or the null device."""
+def current_release(top: Path) -> str | None:
+    if not getattr(sys, 'frozen', False) and (Path(top) / 'bundles' / 'memar' / 'manifest.yaml').is_file():
+        return None
+    if getattr(sys, 'frozen', False) or _application_top(top) != Path(top):
+        try:
+            top = _application_top(top)
+            identifier = (top / 'current').read_text(encoding='utf-8').strip()
+            if not identifier or identifier in ('.', '..') or '/' in identifier or '\\' in identifier:
+                return None
+            return identifier if (top / identifier).is_dir() else None
+        except OSError:
+            return None
     try:
-        return stat.S_ISCHR(os.fstat(0).st_mode)
-    except OSError:
-        return False
+        return str(importlib.import_module('bundles.memar.services.update.services.release_current').current(top))
+    except Exception:
+        return None
 
-def ask(top: Path, request: dict, timeout: float | None=None) -> dict | None:
+def ask(top: Path, request: dict, timeout: float | None=None, stdin=None, *, endpoint: dict | None=None, check_release: bool=True) -> dict | None:
     """The resident process's answer to REQUEST; None when nothing was handed over (no state, no connection, a refusal)."""
     import socket
-    state = state_of(top)
+    state = endpoint if isinstance(endpoint, dict) else state_of(top)
     if state is None:
         return None
+    if check_release and state.get('release') is not None:
+        current = current_release(top)
+        if current is not None and str(state['release']) != current:
+            try:
+                connection = socket.create_connection(('127.0.0.1', int(state['port'])), timeout=CONNECT_SECONDS)
+                with connection:
+                    connection.sendall(json.dumps({'token': state['token'], 'stop': True}).encode('utf-8') + b'\n')
+            except (OSError, ValueError):
+                pass
+            return None
     try:
         connection = socket.create_connection(('127.0.0.1', int(state['port'])), timeout=CONNECT_SECONDS)
     except (OSError, ValueError):
@@ -116,6 +144,10 @@ def ask(top: Path, request: dict, timeout: float | None=None) -> dict | None:
             connection.settimeout(timeout)
             try:
                 answer = _decoded(reader.readline())
+                while answer is not None and answer.get('need') == 'stdin':
+                    text = stdin() if callable(stdin) else ''
+                    connection.sendall(json.dumps({'stdin': text}, ensure_ascii=False).encode('utf-8') + bytes([10]))
+                    answer = _decoded(reader.readline())
             except OSError:
                 return {'lost': True}
     return answer if answer is not None else {'lost': True}
@@ -127,44 +159,106 @@ def _decoded(line: bytes) -> dict | None:
         return None
     return answer if isinstance(answer, dict) else None
 
-def start(top: Path) -> None:
-    """Start the resident process, detached, unless a call started one a moment ago.
+def server_command(top: Path) -> tuple[str, ...] | None:
+    """The resident role of the artifact currently selected under MEMAR_APP."""
+    source = Path(top)
+    if not getattr(sys, 'frozen', False):
+        entry = source / 'bundles' / 'memar' / 'memar'
+        if (source / 'bundles' / 'memar' / 'manifest.yaml').is_file() and entry.is_file():
+            return (sys.executable, str(entry), '--resident')
+    top = _application_top(source)
+    identifier = current_release(top)
+    # Keep the server's process identity consistent across platforms. Windows
+    # APIs commonly report ProcessName without the .exe suffix.
+    name = 'Memar.exe' if os.name == 'nt' else 'Memar'
+    installed_path = Path(top) / str(identifier) / name if identifier else None
+    installed = (str(installed_path), '--resident') if installed_path is not None and installed_path.is_file() else None
+    if installed is not None:
+        return installed
+    if getattr(sys, 'frozen', False):
+        return None
+    entry = Path(top) / 'bundles' / 'memar' / 'memar'
+    return (sys.executable, str(entry), '--resident') if entry.is_file() else None
 
-    Prefer the installed release binary so the process list names `memar`, not the
-    development interpreter; fall back to the entry that started this call when
-    no release is installed yet.
-    """
-    from bundles.memar.services.location.memar_location import program
-    from bundles.memar.targets.python.release import program_of, server_program_of
+def start(top: Path) -> bool:
+    """Start the current server once and keep the startup lock until it answers or exits."""
+    command = server_command(top)
+    if command is None:
+        return False
     marker = folder(top) / STARTING
     try:
-        if time.time() - marker.stat().st_mtime < START_BACKOFF:
-            return
-    except OSError:
-        pass
-    try:
         marker.parent.mkdir(parents=True, exist_ok=True)
-        marker.write_text(str(os.getpid()), encoding='utf-8')
-        options = {'creationflags': CREATION_FLAGS} if os.name == 'nt' else {'start_new_session': True}
-        server = server_program_of(top)
-        if server is not None:
-            command = list(server)
-        else:
-            command = [*(program_of(top) or program()), 'resident', 'serve']
-        subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True, **options)
+        with marker.open('a+b') as lock:
+            if os.name == 'nt':
+                import msvcrt
+                try:
+                    lock.seek(0)
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                except OSError:
+                    return True
+            else:
+                import fcntl
+                try:
+                    fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except OSError:
+                    return True
+            if ask(top, {'ping': True}) is not None:
+                return True
+            lock.seek(0)
+            lock.truncate()
+            lock.write(str(os.getpid()).encode('ascii'))
+            lock.flush()
+            options = {'creationflags': CREATION_FLAGS} if os.name == 'nt' else {'start_new_session': True}
+            process = subprocess.Popen(list(command), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True, **options)
+            deadline = time.monotonic() + START_WAIT_SECONDS
+            while time.monotonic() < deadline:
+                if ask(top, {'ping': True}) is not None:
+                    return True
+                if process.poll() is not None:
+                    return False
+                time.sleep(0.1)
+            return False
     except OSError:
-        pass
+        return False
 
-def served_call(call: dict, top: Path) -> int | None:
-    """The status of a face-neutral Server_Call when the resident answered it; None when the face is to run it here."""
-    if os.environ.get(ENABLE) == OFF or (not stdin_allows()):
-        return None
-    answer = ask(top, call)
+def await_server(top: Path) -> bool:
+    """Whether the server answers within START_WAIT_SECONDS, started if it was not running."""
+    return await_gateway(top)
+
+def await_gateway(top: Path) -> bool:
+    """Upgrade an older resident in place, then require the stable HTTP gateway."""
+    state = state_of(top)
+    if state is not None:
+        live = ask(top, {'ping': True})
+        wanted_release = current_release(top)
+        if live is not None and state.get('gateway') and (
+            wanted_release is None or state.get('release') == wanted_release
+        ):
+            return True
+        if live is not None:
+            ask(top, {'stop': True}, endpoint=state, check_release=False)
+            until = time.monotonic() + START_WAIT_SECONDS
+            while time.monotonic() < until:
+                if ask(top, {'ping': True}, endpoint=state, check_release=False) is None:
+                    break
+                time.sleep(0.1)
+    if not start(top):
+        return False
+    end = time.monotonic() + START_WAIT_SECONDS
+    while time.monotonic() < end:
+        current = state_of(top)
+        if current is not None and current.get('gateway') and ask(top, {'ping': True}, endpoint=current, check_release=False) is not None:
+            return True
+        time.sleep(0.1)
+    return False
+
+def served_call(call: dict, top: Path, stdin=None) -> int | None:
+    """The status of CALL when the server answered it, its output written here; None when no server took it up."""
+    answer = ask(top, call, stdin=stdin)
     if answer is None:
-        start(top)
         return None
     if 'stdout' not in answer:
-        sys.stderr.write('memar: the resident process stopped before it answered; the call may or may not have run.\n')
+        sys.stderr.write('memar: the server stopped before it answered' + (': ' + str(answer['failed']) if 'failed' in answer else '; the call may or may not have run') + '.' + chr(10))
         return 1
     for stream, text in ((sys.stdout, answer['stdout']), (sys.stderr, answer.get('stderr', ''))):
         if text:

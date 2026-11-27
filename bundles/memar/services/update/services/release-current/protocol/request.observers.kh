@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memar_Release_Current_Request in "bundles/memar/services/update/services/release-current/protocol/request.kh"
+
+tp Observer_Request_Memar_Release_Current ab
+tp GetRequest mt (self Observer_Request_Memar_Release_Current) () (value Memar_Release_Current_Request)

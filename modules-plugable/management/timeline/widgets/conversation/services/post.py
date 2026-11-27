@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 from importlib import import_module
+_m_memar_location = import_module('bundles.memar.services.location.memar_location')
 import argparse
 import importlib.util
 import sys
@@ -19,17 +20,12 @@ _m_structure = import_module('modules.knowledge.text.errors.structure')
 _m_task_files = import_module('modules-plugable.management.task.services.task_memory')
 AUTHOR = _m_task_files.AUTHOR
 read_facts = _m_task_files.read_facts
-_m_plan_front = import_module('modules-plugable.knowledge.documentation.plan.services.plan-front.plan_front')
-TOPIC = _m_plan_front.TOPIC
-_m_plan_registry = import_module('modules-plugable.knowledge.documentation.plan.services.plan-registry.plan_registry')
-checked_label = import_module('modules-plugable.knowledge.documentation.plan.widgets.plan-label.plan-label').checked_label
-_m_acts = import_module('modules.management.agency.labels.acts')
-Acts = _m_acts.Acts
 _m_task_id = import_module('modules-plugable.management.task.primitive.task_id')
 TaskId = _m_task_id.TaskId
-from modules.knowledge.label.primitive.label import LabelProblem
 POST_COMMAND = 'post'
 FIXED_KINDS = ('message',)
+
+
 TEMPLATE_HOME = Path(__file__).resolve().parents[5] / 'knowledge' / 'documentation'
 
 
@@ -37,9 +33,8 @@ def template_home() -> Path:
     """Where the documentation module's templates are: beside this code in a checkout, else in the checkout the project is, because a release holds the code and none of the documents."""
     if TEMPLATE_HOME.is_dir():
         return TEMPLATE_HOME
-    from machine.env_location import recorded_root
-    from bundles.memar.services.location.memar_location import project_root
-    root = recorded_root() or project_root()
+    from machine.env_location import recorded_repo
+    root = recorded_repo() or _m_memar_location.workspace_location(_m_memar_location.URI_Path(''))
     return root / 'modules-plugable' / 'knowledge' / 'documentation'
 
 
@@ -56,29 +51,21 @@ BYTE_REFUSALS = tuple(getattr(_m_bytes, name) for name in dir(_m_bytes) if name.
 
 
 def checked_kind(kind: str, project: Path | None) -> str:
+    del project
     word = kind.strip()
-    if word in FIXED_KINDS or word in template_kinds() or word in Acts.titles():
+    if word in FIXED_KINDS or word in template_kinds():
         return word
-    held = _m_plan_registry.read(project)
-    registry = held.registry
-    for name in registry.kinds:
-        try:
-            label, fresh = registry.resolve(f'{name}={word}')
-        except LabelProblem:
-            continue
-        if fresh is None:
-            return label.title
-    checked_label(f'{TOPIC}={word}', held, project)
-    return word
+    fail(f'{word!r} is not a declared Content template; use --label for Labels')
 
 
-def read_text(content_file: str | None) -> str:
+def read_text(content_file: str | None, stdin=None) -> str:
     if content_file:
         try:
             return _m_check.decode_text(Path(content_file).read_bytes())
         except OSError as problem:
             fail(f'{content_file} cannot be read: {problem}')
-    return _m_check.decode_text(sys.stdin.buffer.read() if hasattr(sys.stdin, 'buffer') else sys.stdin.read().encode('utf-8'))
+    source = sys.stdin if stdin is None else stdin
+    return _m_check.decode_text(source.buffer.read() if hasattr(source, 'buffer') else source.read().encode('utf-8'))
 
 
 def checked_refs(values, timeline: str) -> tuple:
@@ -91,17 +78,53 @@ def checked_refs(values, timeline: str) -> tuple:
     return tuple(found)
 
 
-def post_text(timeline: str, kind: str, content_file: str | None, author: str | None, refs=(), provenance=None) -> int:
+def post_text(timeline: str, kind: str, content_file: str | None, author: str | None, refs=(), provenance=None, labels=(), *, stdin=None, stdout=None) -> int:
+    stdout = sys.stdout if stdout is None else stdout
     held = checked_refs(refs, timeline)
-    files = _m_conversation.file_timeline(timeline, held)
-    store = import_module('bundles.memar_adaptor.git.services.task_store')
     facts = read_facts(timeline) or {}
     project = (facts.get('project') or '').strip()
+    files = _m_conversation.file_timeline(timeline, held, project=Path(project) if project else None)
+    store = import_module('bundles.memar_adaptor.git.services.task_store')
     word = checked_kind(kind, Path(project) if project else None)
+    services = import_module('modules.process.services.composition').process_services()
+    content_type = import_module('modules.knowledge.content.content_type')
+    _m_policy = import_module('modules-plugable.knowledge.label.widgets.ensure-allowed-label-kinds.ensure_allowed_label_kinds')
+    _m_label_resolve = import_module('modules-plugable.knowledge.label.services.resolve-label-for-subject.resolve_label_for_subject')
+    _m_label_attach = import_module('modules-plugable.knowledge.label.services.attach-label-service.attach_label_service')
+    _m_label_detach = import_module('modules-plugable.knowledge.label.services.detach-label-service.detach_label_service')
+    resolve_service = services.get_by_id(_m_label_resolve.SERVICE_IDENTIFIER)
+    policy_service = services.get_by_id(_m_policy.SERVICE_IDENTIFIER)
+    label_service = services.get_by_id(_m_label_attach.SERVICE_IDENTIFIER)
+    detach_service = services.get_by_id(_m_label_detach.SERVICE_IDENTIFIER)
+    if labels and (policy_service is None or resolve_service is None or label_service is None or detach_service is None):
+        fail('the Label domain policy, resolution, attachment, and detachment services are required to label Content')
+    if labels:
+        if not project:
+            fail('a Content Label needs the named project so Label policy can be provisioned and checked before writing')
+        policy_response, policy_error = policy_service.Do(_m_policy.Ensure_Allowed_Label_Kinds_Request(
+            subject=content_type.CONTENT_TYPE_IDENTIFIER,
+            project=Path(project),
+        ))
+        if policy_error is not None:
+            fail(str(policy_error))
+        if policy_response is None:
+            fail('Label policy provisioning returned neither a response nor an error')
+    def resolve(word):
+        request = _m_label_resolve.Label_Resolve_For_Subject_Request(
+            subject=content_type.CONTENT_TYPE_IDENTIFIER,
+            word=word,
+            project=Path(project) if project else None,
+        )
+        response, error = resolve_service.Do(request)
+        if error is not None:
+            fail(str(error))
+        return str(response.GetLabel())
+    attach = lambda identifier, label: label_service.do(thing=identifier, word=label, project=Path(project) if project else None)
+    detach = lambda identifier, label: detach_service.do(thing=identifier, word=label, project=Path(project) if project else None)
     try:
-        text = read_text(content_file)
+        text = read_text(content_file, stdin=stdin)
         number, _, found = _m_latest.read_latest(files, timeline, word)
-        placed = Conversation().post(files, files, timeline, text, word, author or AUTHOR, number if found else 0, provenance=provenance)
+        placed = Conversation().post(files, files, timeline, text, word, author or AUTHOR, number if found else 0, provenance=provenance, labels=tuple(labels), resolve_label=resolve, attach_label=attach, detach_label=detach)
     except _m_structure.Text_Error_Structure_Empty as problem:
         fail(f'the text is refused, so nothing was written: {problem}')
     except BYTE_REFUSALS as problem:
@@ -113,14 +136,15 @@ def post_text(timeline: str, kind: str, content_file: str | None, author: str | 
     except _m_errors.Timeline_Error_NotFound:
         fail(_m_conversation.not_found_reason(timeline))
     del store
-    print(f'{timeline}  posted content {placed} of kind {word}')
+    print(f'{timeline}  posted content {placed} of kind {word}', file=stdout)
     return placed
 
 
 def describe(verbs) -> Callable[[argparse.Namespace], None]:
-    poster = verbs.add_parser(POST_COMMAND, help='post a text to a timeline as a content of a kind', description=f"Post a text into the timeline TIMELINE as a content of the kind KIND, and print the number of\nits placement. The text is checked for its bytes (a byte-order mark, bytes that are not UTF-8, a\nreplacement character, mojibake, mixed line endings, no final newline) and refused, with nothing\nwritten, when they are wrong. KIND is a word of the label module: plan, report, changelog, message,\nan act word, or a word the project declares; any other word is refused as the\nlabel module refuses an undeclared one. A task kind (design, implement, ...) names the act this\ncontent does: the kind belongs to a content and not to the task, a design needed again is a new\ncontent of kind design and not a reply to the earlier one, and a reply names what it replies to\nwith --refs. The text is read from --content-file, or from standard\ninput when none is given. The placer defaults to the agent name '{AUTHOR}', never to a person. A\nplacement is added and never written over: the current plan of a task is its latest content of kind\nplan, so to change it post a new one. When the text equals the latest content of the kind already placed, nothing is written and the call is refused,\nnaming that placement. When another content of the kind is placed between the read\nand the write, nothing is written and the call is refused: post it again. A timeline in the old\nshape (fixed plan/report filenames) is refused and nothing is written to it.")
+    poster = verbs.add_parser(POST_COMMAND, help='post a text to a timeline as a content of a kind', description=f"Post a text into timeline TIMELINE as a Content of template KIND and print its placement number. The text is checked for bytes and substance before writing. KIND is a declared Content template, such as plan, report, changelog, question, decision, assumption, anticipated-work, research, approval, or message. Act Labels such as implement belong on the Content Identifier with repeatable --label flags; they are not Content kinds and are never task labels or front matter. The text is read from --content-file, or from standard input when none is given. The placer defaults to the agent name '{AUTHOR}', never to a person. A placement is added and never written over: the current plan of a task is its latest content of kind plan, so to change it post a new one. When the text equals the latest content of the kind already placed, nothing is written and the call is refused, naming that placement. When another content of the kind is placed between the read and the write, nothing is written and the call is refused: post it again. A timeline in the old shape (fixed plan/report filenames) is refused and nothing is written to it.")
     poster.add_argument('--timeline', required=True, metavar='UUID', help='the UUID of the timeline; the UUID of a task is the UUID of its timeline')
-    poster.add_argument('--kind', required=True, metavar='KIND', help='the label word of the template the text is written to: message, a kind a documentation module declares for its template (plan, report, changelog, question, decision, assumption, anticipated-work, research), or a word the project declares')
+    poster.add_argument('--kind', required=True, metavar='KIND', help='the Content template: message, a documentation template kind (plan, report, changelog, question, decision, assumption, anticipated-work, research), or a word the project declares')
+    poster.add_argument('--label', dest='labels', action='append', default=None, metavar='LABEL', help='a Label attached to the new Content Identifier; repeat for more than one')
     poster.add_argument('--content-file', default=None, metavar='FILE', help='the file holding the text; standard input when not given')
     poster.add_argument('--author', default=None, metavar='USERUUID', help=f"who places the text; the agent name '{AUTHOR}' when not given")
     poster.add_argument('--refs', action='append', default=None, metavar='TIMELINE:NUMBER', help='a content this one refers to, written to its refs; TIMELINE:NUMBER, or only NUMBER for a content of this timeline; give the flag again for each reference')
@@ -128,4 +152,10 @@ def describe(verbs) -> Callable[[argparse.Namespace], None]:
 
 
 def run(args: argparse.Namespace) -> None:
-    post_text(args.timeline, args.kind, args.content_file, args.author, tuple(args.refs or ()))
+    context = getattr(args, 'context', None)
+    post_text(
+        args.timeline, args.kind, args.content_file, args.author, tuple(args.refs or ()),
+        labels=tuple(args.labels or ()),
+        stdin=None if context is None else context.stdin,
+        stdout=None if context is None else context.stdout,
+    )

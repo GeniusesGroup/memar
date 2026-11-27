@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Details in "modules/computer/type/protocol/detail.kh"
+tp Directory in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/directory.kh"
+
+tp Memar_Machine_Installation_Locations ab {
+    Details
+}
+
+tp GetRepositoryDirectory mt (self Memar_Machine_Installation_Locations) () (directory Directory)
+tp GetMemarAppDirectory mt (self Memar_Machine_Installation_Locations) () (directory Directory)

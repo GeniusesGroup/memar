@@ -101,11 +101,18 @@ def describer(declaration) -> Callable:
         def run(args: argparse.Namespace) -> int | None:
             values = {each.name: value_of(args, each, found) for each in declaration.fields}
             parameters = inspect.signature(declaration.function).parameters
+            context = getattr(args, 'context', None)
+            if context is not None and 'context' in parameters and 'context' not in values:
+                values['context'] = context
             positional = [values.pop(name, parameter.default) for name, parameter in parameters.items()
                           if parameter.kind is inspect.Parameter.POSITIONAL_ONLY]
             result = declaration.function(*positional, **values)
             if result is not None:
-                print(result)
+                context = getattr(args, 'context', None)
+                if context is None:
+                    print(result)
+                else:
+                    context.stdout.write(f'{result}\n')
             return None
         return run
     return describe

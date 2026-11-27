@@ -74,7 +74,7 @@ import re
 import sys
 from pathlib import Path
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
-from machine.env_location import VARIABLE, recorded_value
+from machine.env_location import REPO_VARIABLE, recorded_repo_value
 from modules.computer.software.edges.manifest.services.preferences import BLOCK_KEY, PREFERENCES_RELATIVE
 from modules.computer.software.services.project_registry import add_project, ensure_memar_entry, normalized, path_key, read_entries
 from modules.computer.software.primitive.project_name import ProjectName
@@ -232,8 +232,8 @@ def into_project(project: Path | None=None, *, dry_run: bool=False) -> None:
     ignore_temp(target, dry_run=dry_run)
     register_project(target, dry_run=dry_run)
     if not dry_run:
-        recorded = recorded_value()
+        recorded = recorded_repo_value()
         if not recorded:
-            print(f'{VARIABLE} is not set, so Memar is not on this machine yet; the bootstrap this project now points at installs it', file=sys.stderr)
+            print(f'{REPO_VARIABLE} is not set, so Memar is not on this machine yet; the bootstrap this project now points at installs it', file=sys.stderr)
         else:
-            print(f'{VARIABLE} is set to {recorded}')
+            print(f'{REPO_VARIABLE} is set to {recorded}')

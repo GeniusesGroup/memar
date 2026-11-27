@@ -13,8 +13,8 @@ spelled out in three files that each had a copy — the shelf the `memar` router
 lives on, the bootstrap folder under `.agents/scripts`, the skill folder the app
 layer copies, the extensions folder the editor layer writes — and a rename in
 one would have left the others pointing at a folder that no longer exists. The
-active command on PATH is the release `bin` folder (see `targets/python/release.py`),
-not that router shelf.
+active command on PATH is the stable launcher under `MEMAR_APP` (see
+`targets/python/release.py`), not a release `bin` folder or that router shelf.
 """
 from __future__ import annotations
 
@@ -22,9 +22,13 @@ from importlib import import_module
 import sys
 from pathlib import Path
 from machine.console import fail
-from machine.env_location import recorded_root
+from machine.env_location import recorded_repo_value
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
+Host_Path = _m_fs_storage.Host_Path
+URI_Path = _m_fs_storage.URI_Path
 
 _m_repository = import_module("bundles.memar.services.location.repository")
+_m_errors = import_module("bundles.memar.services.location.errors.errors")
 is_memar_repository = _m_repository.is_memar_repository
 enclosing_repository = _m_repository.enclosing_repository
 
@@ -41,7 +45,7 @@ TASKS_DIRNAME = TASKS_DIRNAME  # older import name; same folder
 PROJECT_TASKS_NAME = 'tasks.projects'
 PROJECTS_LOG_NAME = 'projects.log'
 SCRIPTS_RELATIVE = Path(AGENTS_DIRNAME) / 'scripts'
-LAUNCHER_RELATIVE = Path('bundles') / 'memar_cli'
+LAUNCHER_RELATIVE = Path('bundles') / 'memar_adaptor' / 'cli'
 SKILL_RELATIVE = Path(AGENTS_DIRNAME) / 'skills' / 'memar'
 EXTENSIONS_RELATIVE = Path(AGENTS_DIRNAME) / 'vscode' / 'extensions'
 CONSUMER_README_RELATIVE = Path(AGENTS_DIRNAME) / 'memar' / 'README.md'
@@ -85,15 +89,22 @@ def checkout_root(start: Path | None=None) -> Path:
         if folder.name == PLUGABLE_ROOT:
             return folder.parent
     fail(f'{here} stands under no {PLUGABLE_ROOT} folder, so no checkout is found from it.')
-def project_root(working: Path | None=None) -> Path:
-    recorded = recorded_root()
-    if recorded is not None:
-        return recorded
-    start = Path(working if working is not None else Path.cwd()).resolve()
-    found = enclosing_repository(start)
-    if found is not None:
-        return found
-    fail(f'no project is found from {start}: MEMAR_ROOT names no Memar repository and the folder is inside none. Record one (memar install) or run from inside a Memar repository; nothing was guessed.')
+def memar_repository(working: Path | None=None, *, environ=None) -> Path:
+    configured = recorded_repo_value() if environ is None else recorded_repo_value(environ)
+    resolver = import_module('bundles.memar.services.location.services.resolve_memar_repo')
+    try:
+        return resolver.resolve_memar_repo(
+            bool(configured),
+            Path(configured) if configured else None,
+            Path(working if working is not None else Path.cwd()),
+        )
+    except _m_errors.NoMemarRepository as error:
+        fail(str(error))
+
+def workspace_location(relative: URI_Path = URI_Path(''), working: Path | None=None, *, environ=None) -> Host_Path:
+    """Resolve a workspace-relative address once, returning a typed host location."""
+    root = memar_repository(working, environ=environ)
+    return _m_fs_storage.host_path_at(root, relative)
 
 _PROGRAM: tuple[str, ...] | None = None
 
@@ -111,35 +122,20 @@ def program() -> tuple[str, ...]:
         fail('no program is declared: the entry that started this process names itself with declare_program, and nothing is guessed.')
     return _PROGRAM
 
-def memar_root() -> Path:
-    return project_root()
-
 def _writable_dir(folder: Path) -> bool:
-    """Whether this process can create and remove a file in FOLDER (making it if needed)."""
     import os
     try:
         folder.mkdir(parents=True, exist_ok=True)
-        probe = folder / f'.write-{os.getpid()}'
-        probe.write_text('', encoding='utf-8')
-        probe.unlink()
-        return True
+        return os.access(folder, os.W_OK)
     except OSError:
         return False
 
-def scratch_root() -> Path:
-    """The ONE scratch root for locks and short-lived work.
-
-    Prefer `<project>/temp/`. When this process cannot write there (a Sync Low-
-    integrity checkout while the release runs from a Medium LocalAppData mirror),
-    use the per-project folder under the machine runtime home instead.
-    """
-    root = memar_root() / TEMP_DIRNAME
+def scratch_root(working: Path | None=None, *, environ=None) -> Path:
+    """The one scratch root for locks and short-lived work: the repository temp folder."""
+    root = workspace_location(URI_Path(TEMP_DIRNAME), working, environ=environ)
     if _writable_dir(root):
         return root
-    release = import_module('bundles.memar.targets.python.release')
-    fallback = release.runtime_scratch(memar_root())
-    fallback.mkdir(parents=True, exist_ok=True)
-    return fallback
+    fail(f'{root} is not writable; Memar scratch stays under the repository root and no machine-local fallback is used.')
 
 def tasks_root() -> Path:
     """Retired: tasks are not folders. Prefer `RECORDS_BRANCH` via task_store.
@@ -155,11 +151,11 @@ tasks_root = tasks_root
 
 def legacy_tasks_root() -> Path:
     """The retired worktree path <root>/.agents/tasks/, for cutover trash only."""
-    return memar_root() / RECORDS_RELATIVE
+    return workspace_location(URI_Path(RECORDS_RELATIVE.as_posix()))
 
 def project_tasks_registry() -> Path:
     """The earlier file listing the project folders task folders were made in."""
-    return legacy_tasks_root() / PROJECT_TASKS_NAME
+    return workspace_location(URI_Path((RECORDS_RELATIVE / PROJECT_TASKS_NAME).as_posix()))
 
 def projects_log() -> Path:
     """The registry of projects and their names: <root>/temp/projects.log.
@@ -168,7 +164,7 @@ def projects_log() -> Path:
     script keeps a default project or reads the calling folder. Asking for the
     path makes the missing temp folder and nothing else.
     """
-    return scratch_root() / PROJECTS_LOG_NAME
+    return workspace_location(URI_Path(f'{TEMP_DIRNAME}/{PROJECTS_LOG_NAME}'))
 
 def task_dir(task_id: str, *, create: bool=False) -> Path:
     """Path handle for TASK_ID under the retired scratch tasks root — never cwd.
@@ -181,7 +177,7 @@ def task_dir(task_id: str, *, create: bool=False) -> Path:
     """
     if not task_id or task_id in ('.', '..') or '/' in task_id or ('\\' in task_id):
         fail(f'refusing task id {task_id!r}: name one folder segment, not a path.')
-    path = tasks_root() / task_id
+    path = workspace_location(URI_Path(f'{TEMP_DIRNAME}/task-store-retired/{task_id}'))
     if create:
         path.mkdir(parents=True, exist_ok=True)
     return path

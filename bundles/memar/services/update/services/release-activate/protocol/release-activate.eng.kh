@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Activate in "bundles/memar/services/update/services/release-activate/protocol/release-activate.kh"
+
+tp Domain mt (self Memar_Release_Activate) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Release_Activate) () (s String) {
+    CharacterRun_From.FromCharacterRun("Make one completed release the current Memar release")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Release_Activate) () (s String) {
+    CharacterRun_From.FromCharacterRun("Takes MEMAR_APP and a Memar_Release_Identifier. Confirms that the named release exists under MEMAR_APP, then atomically writes MEMAR_APP/current to name it. It may refuse with Error_Memar_Release_Refused through the Service handler's Error result when the release is absent or the pointer cannot be written. It does not build a release or write launcher shims.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Release_Activate) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Release_Activate) () (s String) {
+    CharacterRun_From.FromCharacterRun("Activation changes the current pointer only after a complete release already exists.")(s, VoidError)
+}
+

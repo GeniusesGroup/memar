@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+# For license and copyright information please see the LEGAL file in the code repository
+
+"""memar — the single release artifact for the Memar client and resident server roles.
+
+Role arguments select the client, MCP bridge, or resident server. The resident owns listeners, service imports and caches; ordinary calls execute in that same process.
+"""
+
+from __future__ import annotations
+
+import importlib
+import runpy
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+TOP = HERE.parent.parent
+for folder in (TOP, HERE, HERE / "services"):
+    if str(folder) not in sys.path:
+        sys.path.insert(0, str(folder))
+
+def own_program() -> tuple[str, ...]:
+    """The command a child of this process starts to run a verb in place: this program, given the words."""
+    if getattr(sys, "frozen", False):
+        return (sys.executable,)
+    return (sys.executable, str(Path(__file__).resolve()))
+
+
+importlib.import_module("bundles.memar.services.location.memar_location").declare_program(own_program())
+importlib.import_module("modules.knowledge.label.primitive.declared_label").DeclaredLabel.declare_modules(
+    importlib.import_module("modules.computer.software.edges.manifest.services.bundle_modules").modules_of(HERE)
+)
+
+
+def main() -> int:
+    arguments = list(sys.argv[1:])
+    if arguments and arguments[-1] == "--version":
+        role = arguments[0].removeprefix("--") if arguments[0].startswith("--") else "client"
+        version = Path(sys.executable).resolve().parent.name if getattr(sys, "frozen", False) else "source"
+        print(f"Memar {version} {role}")
+        return 0
+    if arguments and arguments[0] == "--worker":
+        print("memar: the invocation worker role was removed; requests run in the resident", file=sys.stderr)
+        return 2
+    if arguments and arguments[0] == "--resident":
+        return importlib.import_module("bundles.memar.services.resident.services.serve").serve_forever()
+    if arguments and arguments[0] == "--migration-worker":
+        if len(arguments) != 3:
+            print("memar: migration worker needs PROJECT and BATCH", file=sys.stderr)
+            return 2
+        migration = importlib.import_module(
+            "bundles.memar.services.update.widgets.release-migration.release_migration"
+        )
+        if not migration.migration_worker_available():
+            print("memar: this release does not contain the migration worker", file=sys.stderr)
+            return 2
+        try:
+            batch = int(arguments[2])
+            if batch < 1:
+                raise ValueError()
+        except ValueError:
+            print("memar: migration worker BATCH must be a positive integer", file=sys.stderr)
+            return 2
+        importlib.import_module(migration.WORKER_MODULE).run_worker(Path(arguments[1]), batch)
+        return 0
+    if arguments and arguments[0] in ("--client", "--mcp"):
+        role, *remaining = arguments
+        sys.argv = [sys.argv[0], *remaining]
+        bundled_root = Path(getattr(sys, "_MEIPASS", TOP))
+        entry = bundled_root / "bundles" / "memar_adaptor" / "cli" / "memar"
+        if role == "--mcp":
+            client = runpy.run_path(str(entry), run_name="memar_mcp_bridge")
+            return client["relay"](client["project"]())
+        runpy.run_path(str(entry), run_name="__main__")
+        return 0
+    if arguments:
+        return importlib.import_module("bundles.memar_adaptor.cli.router").in_place(arguments)
+    from resident.services.serve import serve_forever
+
+    return serve_forever()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

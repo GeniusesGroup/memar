@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Server_Dispatch in "./request.observers.kh"
+tp Observer_Response_Server_Dispatch in "./response.observers.kh"
+tp Handler_Registry in "./handler-registry.kh"
+tp Resident_Invocation_Executor in "./executor.kh"
+tp Invocation_Catalog in "./invocation-catalog.kh"
+
+tp Server_Dispatch ab {
+    Service
+    Observer_Request_Server_Dispatch
+    Observer_Response_Server_Dispatch
+    Handler_Registry
+    Invocation_Catalog
+    Resident_Invocation_Executor
+}

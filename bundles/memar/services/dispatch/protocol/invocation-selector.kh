@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Invocation_Face in "./invocation-face.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+tp Invocation_Selector ab {
+    Observer_Invocation_Face
+    Observer_Invocation_Alias
+}
+
+tp Observer_Invocation_Alias ab
+tp GetInvocationAlias mt (self Observer_Invocation_Alias) () (alias String)
+
+tp Observer_Invocation_Face ab
+tp GetInvocationFace mt (self Observer_Invocation_Face) () (face Invocation_Face)

@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Details in "modules/computer/type/protocol/detail.kh"
+tp Observer_Request_Resolve_Memar_Repo in "bundles/memar/services/location/services/resolve-memar-repo/protocol/request.observers.kh"
+tp Observer_Response_Resolve_Memar_Repo in "bundles/memar/services/location/services/resolve-memar-repo/protocol/response.observers.kh"
+
+tp Resolve_Memar_Repo ab {
+    Service
+    Details
+    Observer_Request_Resolve_Memar_Repo
+    Observer_Response_Resolve_Memar_Repo
+}

@@ -13,11 +13,14 @@ fills in what the record does not say. MEMAR_REPO names the source checkout;
 MEMAR_APP names the installed executable root.
 """
 from __future__ import annotations
+from collections.abc import Mapping
 from importlib import import_module
 _m_repository = import_module('bundles.memar.services.location.repository')
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 is_memar_repository = _m_repository.is_memar_repository
 not_a_repository = _m_repository.not_a_repository
+URI_Path = _m_fs_storage.URI_Path
+Host_Path = _m_fs_storage.Host_Path
 import os
 import re
 import sys
@@ -186,7 +189,7 @@ def report_stale_task(record: str, task: str) -> None:
     NOTICE_REPORTED = True
     note(f"warning: {REPO_VARIABLE} in this task's environment disagrees with the record, so the record is used: recorded {record}, this task {task or 'unset'}")
 
-def recorded_repo_value() -> str:
+def recorded_repo_value(environ: Mapping[str, str] | None=None) -> str:
     """What the variable says, or nothing. The only read of it in this folder.
 
     The record answers whenever it has an answer, including when this process
@@ -196,7 +199,7 @@ def recorded_repo_value() -> str:
     it. The two are never merged, and never averaged.
     """
     record = persisted_value(REPO_VARIABLE)
-    task = os.environ.get(REPO_VARIABLE, '').strip()
+    task = (os.environ if environ is None else environ).get(REPO_VARIABLE, '').strip()
     if record and record != task:
         report_stale_task(record, task)
     return record or task
@@ -251,6 +254,16 @@ def resolve_memar_app() -> Path:
     if not path.is_dir():
         fail(f'{APP_VARIABLE} points at {path}, which is not an installed application directory. Nothing else is tried; run memar memar_install to install the executable root.')
     return path
+
+def source_location(relative: URI_Path = URI_Path('')) -> Host_Path:
+    """Resolve a repository-relative address at the machine/filesystem boundary."""
+    source_root = resolve_memar_repo()
+    return _m_fs_storage.host_path_at(source_root, relative)
+
+def application_location(relative: URI_Path = URI_Path('')) -> Host_Path:
+    """Resolve an application-relative address at the machine/filesystem boundary."""
+    application_root = resolve_memar_app()
+    return _m_fs_storage.host_path_at(application_root, relative)
 
 def refuse_bogus_value() -> None:
     """A value that is set but names no Memar repository is reported, never

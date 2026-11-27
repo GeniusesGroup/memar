@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Signed in "modules/math/integer/protocol/signed.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+tp Observer_Invocation_Status ab
+tp GetStatus mt (self Observer_Invocation_Status) () (status Signed)
+
+tp Observer_Standard_Output_Text ab
+tp GetStandardOutput mt (self Observer_Standard_Output_Text) () (text String)
+
+tp Observer_Standard_Error_Text ab
+tp GetStandardErrorOutput mt (self Observer_Standard_Error_Text) () (text String)
+

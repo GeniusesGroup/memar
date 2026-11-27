@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Server_Dispatch in "./dispatch.kh"
+
+mt Summary (self Server_Dispatch) () (s str) {
+	return "the resident's shared in-process invocation lifecycle"
+}
+
+mt Overview (self Server_Dispatch) () (s str) {
+	return "The resident authenticates each local request using the token in its locator. CLI words and MCP JSON-RPC relays use the shared service catalog; the compatibility `run` face still accepts module:attr references from a caller that holds the local capability token, and is not the ordinary CLI/MCP path. The existing JSONL request envelope remains compatible while each handler receives its own Invocation_Context and returns separate stdout/stderr or relay output. Dispatch never changes process-wide cwd, environment, stdin, stdout or stderr. An invocation that needs a folder, environment variable or stream uses the values in its context. Handler execution is bounded by resident admission limits; service-owned shared mutable state must be serialized by that service. The resident shares imports and caches, creates no process for an ordinary invocation, and stays warm by default."
+}
+

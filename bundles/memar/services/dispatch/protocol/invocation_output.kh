@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+tp Invocation_Output ab
+
+tp Write mt (self Invocation_Output) (text String) (err Error)
+

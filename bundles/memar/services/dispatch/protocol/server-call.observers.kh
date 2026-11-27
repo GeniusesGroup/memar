@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Server_Call in "./request.kh"
+
+tp Observer_Server_Call ab
+tp GetServerCall mt (self Observer_Server_Call) () (call Server_Call)

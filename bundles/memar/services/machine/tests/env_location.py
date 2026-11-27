@@ -114,6 +114,12 @@ class RecordOverTask(unittest.TestCase):
             location.recorded_repo_value()
         self.assertEqual(printed.getvalue(), '')
 
+    def test_record_lookup_reads_the_invocation_environment_when_supplied(self):
+        location.persisted_value = lambda variable=location.REPO_VARIABLE: ''
+        os.environ[REPO_VARIABLE] = 'C:\\server\\Memar'
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(location.recorded_repo_value({REPO_VARIABLE: 'D:\\request\\Memar'}), 'D:\\request\\Memar')
+
 class ProfileRoundTrip(unittest.TestCase):
     """What writes the record on POSIX is what reads it back."""
 

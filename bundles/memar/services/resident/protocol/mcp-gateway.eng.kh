@@ -1,0 +1,20 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp MCP_Resident_Gateway in "./mcp-gateway.kh"
+
+mt Domain (self MCP_Resident_Gateway) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar MCP Resident Gateway")(s, VoidError)
+}
+
+mt Summary (self MCP_Resident_Gateway) () (s String) {
+    CharacterRun_From.FromCharacterRun("The stable local MCP ingress and release gateway owned by the resident")(s, VoidError)
+}
+
+mt Overview (self MCP_Resident_Gateway) () (s String) {
+	CharacterRun_From.FromCharacterRun("Agent applications connect to one authenticated loopback Streamable HTTP endpoint owned by the resident server. The same process accepts CLI socket calls and MCP HTTP calls, loads the handler catalog once, and owns service caches. It starts no backend child or per-request execution process. MCP transport requests are stateless JSON-RPC exchanges; request identity and session data stay on the invocation context.
+
+An installed release update changes MEMAR_APP/current. The next CLI, MCP or HTTP ingress detects a resident from an older release, asks it to stop, waits for accepted calls to drain, and starts the selected release. A request accepted by the old resident is never retried automatically because its effects may already have begun.")(s, VoidError)
+}

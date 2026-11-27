@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Directory in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/directory.kh"
+tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/protocol/file-uri.kh"
+tp Memar_Release_Role in "./release-role.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+tp Memar_Python_Release_Layout ab
+
+tp GetArtifactName mt (self Memar_Python_Release_Layout) (windows Boolean) (name String)
+tp GetProcessDisplayName mt (self Memar_Python_Release_Layout) (windows Boolean) (name String)
+tp GetArtifact mt (self Memar_Python_Release_Layout) (root Directory, release String, windows Boolean) (uri File_URI)
+tp GetInstalledRoot mt (self Memar_Python_Release_Layout) (root Directory) (directory Directory)
+tp GetClientRole mt (self Memar_Python_Release_Layout) () (role Memar_Release_Role)
+tp GetResidentRole mt (self Memar_Python_Release_Layout) () (role Memar_Release_Role)
+tp GetMCPBridgeRole mt (self Memar_Python_Release_Layout) () (role Memar_Release_Role)
+tp GetMigrationWorkerRole mt (self Memar_Python_Release_Layout) () (role Memar_Release_Role)
+

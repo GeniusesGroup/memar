@@ -24,8 +24,8 @@ What is pinned, and what each pin is for:
                       `before` asks with the first word typed, asks nothing
                       for the background run itself, and fails no verb.
   OnceADay            The first verb of a day starts the run, through the
-                      launcher as `memar update --background`, and every later
-                      one does not; `memar update` itself never starts it.
+                      launcher as `memar memar_update --background`, and every later
+                      one does not; `memar memar_update` itself never starts it.
   OneRunAtATime       A run that finds another holding the lock is told so and
                       takes nothing; the lock is released when a run ends.
   OptOut              MEMAR_NO_AUTO_UPDATE set to anything but empty or 0
@@ -40,8 +40,8 @@ What is pinned, and what each pin is for:
                       subject keeps its own, and an added line follows.
   NeverFailsTheVerb   A state folder that cannot be made, or a start that
                       fails, raises nothing and prints nothing.
-  DetachedChildRuns   The detached start really starts its command, with its
-                      output in the log.
+  ResidentSchedule    The update is scheduled on the existing resident and
+                      starts no helper process.
 
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
@@ -54,6 +54,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 import unittest.mock
 from importlib import import_module
@@ -78,21 +79,27 @@ class Fixture(unittest.TestCase):
     def setUp(self) -> None:
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=Path(self.scratch.name))
-        patched.start()
-        self.addCleanup(patched.stop)
-        self.started: list[list[str]] = []
-        starting = unittest.mock.patch.object(daily, 'detach', lambda command, log: self.started.append(command))
+        root = Path(self.scratch.name)
+        temp_root = root / memar_fs.TEMP_DIRNAME
+        temp_root.mkdir()
+        self.env = dict(AWAKE, MEMAR_REPO=str(root))
+        for name, value in (('memar_repository', root), ('scratch_root', temp_root)):
+            patched = unittest.mock.patch.object(daily, name, return_value=value)
+            patched.start()
+            self.addCleanup(patched.stop)
+        self.scheduled: list[tuple[Path, dict]] = []
+        starting = unittest.mock.patch(
+            'bundles.memar.services.machine.resident.ask',
+            lambda root, request: self.scheduled.append((root, request)) or {'scheduled': True},
+        )
         starting.start()
         self.addCleanup(starting.stop)
-        naming = unittest.mock.patch.object(daily, 'program', lambda: ('the-program', 'entry'), create=True)
-        naming.start()
-        self.addCleanup(naming.stop)
 
     def ask(self, verb: str | None, environ: dict[str, str] | None=None, testing: bool=False) -> tuple[str, str]:
         out, err = (io.StringIO(), io.StringIO())
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            daily.before_verb(verb, environ=AWAKE if environ is None else environ, testing=testing)
+            daily.before_verb(verb, environ=self.env if environ is None else environ, testing=testing,
+                              working=self.scratch.name, error=err)
         return (out.getvalue(), err.getvalue())
 
 class DeclaredAsAHook(unittest.TestCase):
@@ -117,6 +124,12 @@ class DeclaredAsAHook(unittest.TestCase):
                 daily.before(argv)
         self.assertEqual(asked, ['content', '--help', None, daily.UPDATE_VERB])
 
+    def test_before_passes_request_context_to_its_operation(self) -> None:
+        context = SimpleNamespace(cwd='C:/request', env={'MEMAR_REPO': 'C:/repo'}, stderr=io.StringIO())
+        with unittest.mock.patch.object(daily, 'before_verb') as before_verb:
+            daily.before(['content', 'search'], context=context)
+        before_verb.assert_called_once_with('content', environ=context.env, working=context.cwd, error=context.stderr)
+
     def test_the_background_run_itself_is_asked_nothing(self) -> None:
         asked: list[str | None] = []
         with unittest.mock.patch.object(daily, 'before_verb', asked.append):
@@ -136,19 +149,25 @@ class OnceADay(Fixture):
     def test_the_first_verb_of_the_day_starts_the_run_and_no_later_one_does(self) -> None:
         for verb in ('content', 'task', None, 'install'):
             self.assertEqual(self.ask(verb), ('', ''))
-        self.assertEqual(self.started, [['the-program', 'entry', daily.UPDATE_VERB, daily.BACKGROUND_FLAG]])
+        self.assertEqual(len(self.scheduled), 1)
+        root, schedule = self.scheduled[0]
+        request = schedule['schedule']
+        self.assertEqual(root, Path(self.scratch.name))
+        self.assertEqual(request['kind'], 'words')
+        self.assertEqual(request['argv'], [daily.UPDATE_VERB, daily.BACKGROUND_FLAG])
+        self.assertEqual(request['env'], self.env)
 
     def test_a_marker_from_yesterday_starts_it_again(self) -> None:
         self.ask('content')
         (daily.state_dir() / daily.DAILY_MARKER_NAME).write_text('2000-01-01\n', encoding='utf-8')
         self.ask('content')
-        self.assertEqual(len(self.started), 2)
+        self.assertEqual(len(self.scheduled), 2)
 
     def test_memar_update_itself_does_not_start_it_or_spend_the_day(self) -> None:
-        self.ask('update')
-        self.assertEqual(self.started, [])
+        self.ask(daily.UPDATE_VERB)
+        self.assertEqual(self.scheduled, [])
         self.ask('content')
-        self.assertEqual(len(self.started), 1)
+        self.assertEqual(len(self.scheduled), 1)
 
     def test_the_state_lives_under_temp_update(self) -> None:
         self.ask('content')
@@ -174,15 +193,15 @@ class OptOut(Fixture):
         for value in ('1', 'yes', 'true'):
             with self.subTest(value=value):
                 self.assertEqual(self.ask('content', {daily.OPT_OUT_VARIABLE: value}), ('', ''))
-        self.assertEqual(self.started, [])
-        self.assertFalse((memar_fs.scratch_root() / daily.UPDATE_DIRNAME).exists())
+        self.assertEqual(self.scheduled, [])
+        self.assertFalse((Path(self.scratch.name) / memar_fs.TEMP_DIRNAME / daily.UPDATE_DIRNAME).exists())
 
     def test_a_notice_left_is_still_printed_once_under_the_opt_out(self) -> None:
         daily.leave_notice(daily.state_dir(), "another service's line")
         stopped = {daily.OPT_OUT_VARIABLE: '1'}
         self.assertEqual(self.ask('content', stopped), ('', "memar: another service's line\n"))
         self.assertEqual(self.ask('content', stopped), ('', ''))
-        self.assertEqual(self.started, [])
+        self.assertEqual(self.scheduled, [])
         self.assertFalse((daily.state_dir() / daily.DAILY_MARKER_NAME).exists())
 
     def test_empty_or_zero_is_not_an_opt_out(self) -> None:
@@ -190,7 +209,7 @@ class OptOut(Fixture):
             with self.subTest(value=value):
                 self.assertIsNone(daily.suppressed({daily.OPT_OUT_VARIABLE: value}, testing=False))
         self.ask('content', {daily.OPT_OUT_VARIABLE: '0'})
-        self.assertEqual(len(self.started), 1)
+        self.assertEqual(len(self.scheduled), 1)
 
 class TestRunsAreSuppressed(Fixture):
 
@@ -203,14 +222,14 @@ class TestRunsAreSuppressed(Fixture):
     def test_a_test_run_starts_nothing_on_the_days_first_verb(self) -> None:
         daily.leave_notice(daily.state_dir(), 'Memar was updated')
         self.assertEqual(self.ask('content', testing=True), ('', ''))
-        self.assertEqual(self.started, [])
+        self.assertEqual(self.scheduled, [])
         self.assertTrue((daily.state_dir() / daily.NOTICE_NAME).exists())
 
     def test_the_launchers_default_asks_whether_this_is_a_test_run(self) -> None:
         out, err = (io.StringIO(), io.StringIO())
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             daily.before_verb('content', environ=AWAKE)
-        self.assertEqual((out.getvalue(), err.getvalue(), self.started), ('', '', []))
+        self.assertEqual((out.getvalue(), err.getvalue(), self.scheduled), ('', '', []))
 
 class NoticeIsPrintedOnce(Fixture):
 
@@ -225,7 +244,7 @@ class NoticeIsPrintedOnce(Fixture):
     def test_a_newer_line_replaces_one_not_yet_printed(self) -> None:
         daily.leave_notice(daily.state_dir(), 'first')
         daily.leave_notice(daily.state_dir(), 'second')
-        self.assertEqual(self.ask('update'), ('', 'memar: second\n'))
+        self.assertEqual(self.ask(daily.UPDATE_VERB), ('', 'memar: second\n'))
 
     def test_the_line_takes_no_subject_and_no_add(self) -> None:
         with self.assertRaises(TypeError):
@@ -242,18 +261,15 @@ class NeverFailsTheVerb(Fixture):
             self.assertEqual(self.ask('content'), ('', ''))
 
     def test_a_start_that_fails_is_silent(self) -> None:
-        with unittest.mock.patch.object(daily, 'detach', side_effect=OSError('no python')):
+        with unittest.mock.patch('bundles.memar.services.machine.resident.ask', side_effect=OSError('resident unavailable')):
             self.assertEqual(self.ask('content'), ('', ''))
 
-class DetachedChildRuns(unittest.TestCase):
+class ResidentSchedule(Fixture):
 
-    def test_the_detached_command_runs_with_its_output_in_the_log(self) -> None:
-        with tempfile.TemporaryDirectory(dir=suite_scratch()) as folder:
-            log = Path(folder) / daily.LOG_NAME
-            done = Path(folder) / 'done'
-            child = daily.detach([sys.executable, '-c', f"import pathlib; print('ran'); pathlib.Path({str(done)!r}).write_text('x')"], log)
-            self.assertEqual(child.wait(timeout=30), 0)
-            self.assertTrue(done.exists())
-            self.assertIn('ran', log.read_text(encoding='utf-8'))
+    def test_background_update_is_scheduled_on_the_resident_without_a_helper_process(self) -> None:
+        with unittest.mock.patch.object(subprocess, 'Popen', side_effect=AssertionError('background update started a helper process')):
+            self.ask('content')
+        self.assertEqual(len(self.scheduled), 1)
+        self.assertEqual(self.scheduled[0][1]['schedule']['argv'], [daily.UPDATE_VERB, daily.BACKGROUND_FLAG])
 if __name__ == '__main__':
     unittest.main(verbosity=2)

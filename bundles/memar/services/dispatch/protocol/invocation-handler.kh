@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error_Memar_Dispatch_Error in "../errors/errors.kh"
+tp Server_Call in "./request.kh"
+tp Server_Answer in "./response.kh"
+
+tp Invocation_Handler ab
+tp HandleInvocation mt (self Invocation_Handler) (call Server_Call) (answer Server_Answer, err Error_Memar_Dispatch_Error)
+

@@ -42,6 +42,11 @@ What is pinned, and what each pin is for:
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
 from __future__ import annotations
+import sys
+from pathlib import Path
+TESTS = Path(__file__).resolve().parent
+SCRIPTS = next(p for p in TESTS.parents if p.name == 'bundles').parent / 'bundles' / 'memar'
+sys.path[:0] = [str(SCRIPTS / 'services'), str(SCRIPTS), str(SCRIPTS.parent.parent)]
 from importlib import import_module
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
@@ -53,15 +58,9 @@ import io
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 import unittest.mock
-from pathlib import Path
-TESTS = Path(__file__).resolve().parent
-SCRIPTS = next(p for p in TESTS.parents if p.name == 'bundles').parent / 'bundles' / 'memar'
-sys.path.insert(0, str(SCRIPTS))
-sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 _m_memar_location.declare_program(_m_memar_location.entry_program(str(SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar')))
@@ -84,7 +83,7 @@ class Fixture(unittest.TestCase):
         status = unittest.mock.patch.object(things, 'read_status_key', return_value='complete')
         status.start()
         self.addCleanup(status.stop)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.fake_root)
         patched.start()
         self.addCleanup(patched.stop)
         self.project = self.fake_root / 'work' / NAME
@@ -132,6 +131,18 @@ class Fixture(unittest.TestCase):
         return (out.getvalue(), None)
 
 class ReadsTempFirst(Fixture):
+
+    def test_record_content_is_written_to_the_request_context(self) -> None:
+        self.task()
+        parser = argparse.ArgumentParser()
+        run = import_module('bundles.memar_adaptor.cli.derive').describer(task_show.DECLARATIONS[0])(parser.add_subparsers())
+        args = ['show-task-records', '--task-id', SID, '--project-path', str(self.project)]
+        parsed = parser.parse_args(args)
+        context = type('Context', (), {'stdout': io.StringIO(), 'stderr': io.StringIO()})()
+        parsed.context = context
+        run(parsed)
+        self.assertIn('Plan text.', context.stdout.getvalue())
+        self.assertIn('Branch report.', context.stdout.getvalue())
 
     def test_a_folder_still_in_temp_is_read_from_the_folder_even_where_the_branch_has_an_older_copy(self) -> None:
         folder = self.task()

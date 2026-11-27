@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Why_Request in "bundles/memar/services/update/services/release-why/protocol/request.kh"
+
+tp Domain mt (self Memar_Release_Why_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Release_Why_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar_Release_Why_Request")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Release_Why_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("GetSourceDirectory supplies the declared Memar source tree whose entry files and modules are compared. GetMemarAppDirectory supplies the installed application directory whose current release is compared.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Release_Why_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Release_Why_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("The source inventory is read only. The installation root is explicit and is never inferred from source or working-directory state.")(s, VoidError)
+}

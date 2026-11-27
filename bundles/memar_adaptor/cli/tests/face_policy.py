@@ -31,14 +31,14 @@ class RunRef(unittest.TestCase):
 
 class FlatEntryPolicy(unittest.TestCase):
     def test_the_flat_transport_and_resident_calls_keep_their_special_entry(self):
-        for name, kind in (('mcp_serve', 'relay'), ('resident_serve', 'server'),
+        for name, kind in (('mcp_serve', 'relay'), ('mcp_worker', 'relay'), ('resident_serve', 'server'),
                            ('resident_status', 'only-if-running'), ('resident_stop', 'only-if-running'),
                            ('memar_update', 'send')):
             with self.subTest(name=name):
                 self.assertEqual(face_policy.kind_of([name]), kind)
 
     def test_help_for_a_special_call_is_a_help_request_not_a_started_transport(self):
-        for name in ('mcp_serve', 'resident_serve', 'resident_status', 'resident_stop'):
+        for name in ('mcp_serve', 'mcp_worker', 'resident_serve', 'resident_status', 'resident_stop'):
             for help_flag in ('--help', '-h'):
                 self.assertEqual(face_policy.kind_of([name, help_flag]), 'send')
 

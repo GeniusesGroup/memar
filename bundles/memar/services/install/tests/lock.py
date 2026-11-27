@@ -5,7 +5,7 @@
 
     python bundles/memar/services/install/tests/lock.py
 
-The take itself is pinned beside the file that writes it, `bundles/memar_fs/tests/fs_lock.py`;
+The take itself is pinned beside the file that writes it, `bundles/memar_adaptor/fs/tests/fs_lock.py`;
 what is pinned here is what the install lock is called, where it lies, and that a held one is waited for and then refused.
 
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
@@ -15,7 +15,7 @@ from importlib import import_module
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
 _m_lock = import_module('bundles.memar.services.install.services.lock')
-_m_fs_lock = import_module('bundles.memar_fs.services.fs_lock')
+_m_fs_lock = import_module('bundles.memar_adaptor.fs.services.fs_lock')
 import contextlib
 import io
 import sys

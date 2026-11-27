@@ -5,7 +5,7 @@
 
 The mark is `memar.development` in the checkout's own git configuration, and
 `mark_development` is the one write of it. It is the installer's, because a
-developer sets it by installing (`memar install --developer`), and the update
+developer sets it by installing (`memar memar_install --developer`), and the update
 reads it to leave such a checkout alone (`bundles/memar/services/update/services/checkout.py`):
 the update depends on the install and not the other way round. A mark in git's
 configuration of a clone travels with nothing, is never tracked, never shows in

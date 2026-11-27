@@ -98,7 +98,7 @@ def translated(call, subject: str):
         raise SystemExit(f'error: {said(failure, subject)}') from None
 
 
-def replace_text(file: str, old: str | None=None, new: str | None=None, old_file: str | None=None, new_file: str | None=None, every: bool=False, newline: str | None=None) -> int:
+def replace_text(file: str, old: str | None=None, new: str | None=None, old_file: str | None=None, new_file: str | None=None, every: bool=False, newline: str | None=None, stdout=None) -> int:
     if old is None and old_file is None:
         raise NotNamed('edit needs the text to replace')
     if new is None and new_file is None:
@@ -113,7 +113,7 @@ def replace_text(file: str, old: str | None=None, new: str | None=None, old_file
         return _m_text_edit.Text_Edit().replace(stored(path), old_text, new_text, every, Choice(newline), _m_rule.Text_LineEnding_Rule(), _m_codec.UTF8_Codec(), _m_lock.Text_Edit_Lock_Held(), Limits(), _m_file_text.writer_id())
     found, had_mark = translated(act, path.name)
     if had_mark:
-        print(f'note: {path.name} had a BOM; the write removes it')
+        print(f'note: {path.name} had a BOM; the write removes it', file=sys.stdout if stdout is None else stdout)
     return found
 
 
@@ -130,11 +130,14 @@ def describe_edit(verbs):
 
 
 def run_edit(args: argparse.Namespace) -> None:
-    found = replace_text(args.file, old=args.old, new=args.new, old_file=args.old_file, new_file=args.new_file, every=args.all, newline=args.newline)
-    print(f"edited {plain(args.file)} ({found} replacement{('s' if found > 1 else '')})")
+    context = getattr(args, 'context', None)
+    stdout = sys.stdout if context is None else context.stdout
+    found = replace_text(args.file, old=args.old, new=args.new, old_file=args.old_file, new_file=args.new_file, every=args.all, newline=args.newline, stdout=stdout)
+    print(f"edited {plain(args.file)} ({found} replacement{('s' if found > 1 else '')})", file=stdout)
 
 
-def write_text(file: str, text: str | None=None, source: str | None=None, newline: str | None=None, create: bool=False) -> int:
+def write_text(file: str, text: str | None=None, source: str | None=None, newline: str | None=None, create: bool=False, stdout=None) -> int:
+    stdout = sys.stdout if stdout is None else stdout
     path = plain(file)
     if is_content_file(path):
         raise ContentOfTask(f'{path.name} is a content of a task: a text of a task is added as a new content, never written over. Nothing was written.')
@@ -154,9 +157,9 @@ def write_text(file: str, text: str | None=None, source: str | None=None, newlin
         return service.write(target, text, Choice(newline), create, rule, codec, _m_lock.Text_Edit_Lock_Held(), Limits(), _m_file_text.writer_id())
     size, had_mark = translated(act, path.name if source is None else f'{source} or {path.name}')
     if had_mark:
-        print(f'note: {path.name} had a BOM; the write removes it')
+        print(f'note: {path.name} had a BOM; the write removes it', file=stdout)
     chosen = rule.detect(codec.decode_bare(target.get_bytes())).get_sequence()
-    print(f"{('rewrote' if existed else 'wrote')} {path} ({size} bytes, utf-8, no BOM, {chosen!r} newlines)")
+    print(f"{('rewrote' if existed else 'wrote')} {path} ({size} bytes, utf-8, no BOM, {chosen!r} newlines)", file=stdout)
     return size
 
 
@@ -169,6 +172,9 @@ def describe_write(verbs):
     return guarded(run_write)
 
 
-def run_write(args: argparse.Namespace) -> None:
-    text = None if args.content_file else sys.stdin.read()
-    write_text(args.file, text=text, source=args.content_file, newline=args.newline, create=args.create)
+def run_write(args: argparse.Namespace, context=None) -> None:
+    context = context if context is not None else getattr(args, 'context', None)
+    stdin = sys.stdin if context is None else context.stdin
+    stdout = sys.stdout if context is None else context.stdout
+    text = None if args.content_file else stdin.read()
+    write_text(args.file, text=text, source=args.content_file, newline=args.newline, create=args.create, stdout=stdout)

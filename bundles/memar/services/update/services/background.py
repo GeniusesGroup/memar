@@ -3,7 +3,7 @@
 
 """bundles/memar/services/update/services/background.py — the daily run: the checkout fast-forwarded, the copies refreshed, one line left.
 
-`memar update --background` is the run the launcher starts once a day through
+`memar memar_update --background` is the run the launcher starts once a day through
 `update_daily`, which owns when it starts, its lock, and the line it leaves
 for the next command. It does what `--apply` does, through `update_copies`,
 and before that asks `update_checkout.fast_forward` to bring the checkout up
@@ -37,7 +37,7 @@ def background_update(checkout: Path, *, fetch: bool) -> str:
     if forwarded.moved:
         said.append(f'Memar was updated: {checkout} moved {forwarded.moved} commit(s) forward to {standing.branch}')
     elif standing.behind:
-        said.append(f"Memar is {standing.behind} commit(s) behind {standing.branch} and was not updated because {' and '.join(forwarded.refused)}; `memar update` says what to run")
+        said.append(f"Memar is {standing.behind} commit(s) behind {standing.branch} and was not updated because {' and '.join(forwarded.refused)}; `memar memar_update` says what to run")
     print(f"checkout: {standing}; moved {forwarded.moved}; refused: {forwarded.refused or 'nothing'}")
     refreshed = []
     try:
@@ -48,7 +48,7 @@ def background_update(checkout: Path, *, fetch: bool) -> str:
             said.append(f'the stale skill copies could not be refreshed; run `{REFRESH}`')
     except (OSError, subprocess.SubprocessError, RuntimeError) as error:
         print(f'error: the skill copies could not be checked or refreshed: {error}')
-        said.append('the daily update could not check the skill copies; run `memar update`')
+        said.append('the daily update could not check the skill copies; run `memar memar_update`')
     try:
         mcp = stale_mcp_lines()
         if mcp and refresh_mcp():
@@ -57,7 +57,7 @@ def background_update(checkout: Path, *, fetch: bool) -> str:
             said.append(f'the stale MCP registrations could not be refreshed; run `{REFRESH}`')
     except (OSError, subprocess.SubprocessError, RuntimeError) as error:
         print(f'error: the MCP registrations could not be checked or refreshed: {error}')
-        said.append('the daily update could not check the MCP registrations; run `memar update`')
+        said.append('the daily update could not check the MCP registrations; run `memar memar_update`')
     extensions = stale_extensions(checkout)
     if extensions:
         trouble = refresh_extensions(checkout, extensions)
@@ -71,11 +71,14 @@ def background_update(checkout: Path, *, fetch: bool) -> str:
     return '; '.join(said)
 
 def release_wanted() -> None:
-    from bundles.memar.services.location.memar_location import memar_root, project_root, scratch_root
-    release = import_module('bundles.memar.targets.python.release')
-    why = release.stale_why(memar_root(), project_root())
-    if not why:
+    from bundles.memar.services.location.memar_location import scratch_root
+    from machine.env_location import URI_Path, application_location, source_location
+    assessment = import_module('bundles.memar.services.update.services.release_why').why(
+        source_location(URI_Path('')), application_location(URI_Path(''))
+    )
+    if assessment.has_installed_release and assessment.installed_release_is_current:
         return
+    why = 'none installed' if not assessment.has_installed_release else str(assessment.newer_source_file_uri)
     log = scratch_root() / RELEASE_LOG
     try:
         said = [line for line in log.read_text(encoding='utf-8').splitlines() if f'memar: {WANTED}' in line]
@@ -86,7 +89,7 @@ def release_wanted() -> None:
         return
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     with log.open('a', encoding='utf-8', newline='\n') as output:
-        output.write(f'{stamp} memar: {WANTED} ({why}); run memar update --apply\n')
+        output.write(f'{stamp} memar: {WANTED} ({why}); run memar memar_update --apply\n')
 
 def run_in_background(checkout: Path, *, fetch: bool) -> int:
     """The daily run on CHECKOUT: one at a time, its line left for the next `memar` command."""

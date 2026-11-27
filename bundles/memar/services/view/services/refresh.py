@@ -15,8 +15,8 @@ def refresh(project):
     errors = import_module('bundles.memar.services.view.errors.errors')
     if project is None:
         return errors.RefreshRefused(errors.RefreshRefusal.NO_PROJECT, 'name the project with --project or --project-path')
-    view = import_module('modules-plugable.computer.memory.store.view.view')
-    view_errors = import_module('modules-plugable.computer.memory.store.view.errors.errors')
+    view = import_module('modules-plugable.computer.memory.view.view')
+    view_errors = import_module('modules-plugable.computer.memory.view.errors.errors')
     preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
     where = preferences.preferences_path(project)
     chosen = view.view_preference(project)
@@ -29,30 +29,35 @@ def refresh(project):
     if shown is None:
         return errors.RefreshRefused(errors.RefreshRefusal.NO_PRESENTATION, f'the class `{class_name}` has none, so nothing can show its nodes')
     memory = import_module('bundles.memar.services.memory.memory')
-    record = import_module('modules-plugable.computer.memory.store.record.record')
+    record = import_module('modules-plugable.computer.memory.record.record')
     opened = memory.open(project, class_name, record.Needs())
     if isinstance(opened, memory.OpenRefused):
         return opened
     try:
-        guard = import_module('bundles.memar_git.memar_git').unignored
+        guard = import_module('bundles.memar_adaptor.git.git').unignored
         return view.build(opened, shown, project / folder, guard=guard)
     finally:
         opened.close()
 
-def _refuse(said: str) -> int:
-    print(f'memar view refresh: {said}', file=sys.stderr)
+def _write(args: argparse.Namespace, message: str, *, error: bool=False) -> None:
+    context = getattr(args, 'context', None)
+    stream = (context.stderr if error else context.stdout) if context is not None else (sys.stderr if error else sys.stdout)
+    stream.write(message + '\n')
+
+def _refuse(args: argparse.Namespace, said: str) -> int:
+    _write(args, f'memar view refresh: {said}', error=True)
     return 1
 
 def run(args: argparse.Namespace) -> int:
     find = import_module('modules.computer.software.services.project_find')
-    view = import_module('modules-plugable.computer.memory.store.view.view')
+    view = import_module('modules-plugable.computer.memory.view.view')
     memory = import_module('bundles.memar.services.memory.memory')
     project = find.project_from_args(args)
     answer = refresh(project)
     if isinstance(answer, view.Built):
         (folder,) = view.view_preference(project).values()
-        print(f'{project / folder}: {answer.summary()}')
+        _write(args, f'{project / folder}: {answer.summary()}')
         return 0
     if isinstance(answer, memory.OpenRefused):
-        return _refuse(answer.detail or answer.reason.summary())
-    return _refuse(answer.summary())
+        return _refuse(args, answer.detail or answer.reason.summary())
+    return _refuse(args, answer.summary())

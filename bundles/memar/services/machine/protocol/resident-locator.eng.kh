@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Machine_Resident_Locator in "bundles/memar/services/machine/protocol/resident-locator.kh"
+
+tp Domain mt (self Memar_Machine_Resident_Locator) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Machine")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Machine_Resident_Locator) () (s String) {
+    CharacterRun_From.FromCharacterRun("Resolve the one filesystem locator shared by every installed release so all callers reach the current resident")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Machine_Resident_Locator) () (s String) {
+    CharacterRun_From.FromCharacterRun("GetCompiledLocator takes the configured application Directory and returns the File_URI at MEMAR_APP/.resident/state.json, shared by all installed releases. GetSourceLocator takes the repository Directory and returns the File_URI at MEMAR_REPO/temp/resident/state.json. This machine adapter owns the filesystem location; the resident lifecycle contract names no path.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Machine_Resident_Locator) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Machine_Resident_Locator) () (s String) {
+    CharacterRun_From.FromCharacterRun("The locator is a stable File_URI. Every installed release resolves the same compiled locator so clients cannot split across per-release residents. The adapter writes it atomically when a resident starts and leaves it after shutdown. Its presence does not establish liveness: clients verify a live connection and token, and a later start replaces the stale locator.")(s, VoidError)
+}

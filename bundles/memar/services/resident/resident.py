@@ -11,5 +11,5 @@ import argparse
 COMMAND = 'resident'
 
 def describe(verbs):
-    verbs.add_parser(COMMAND, help='the resident process that answers `memar` calls without starting Memar again', description='The resident process: Memar loaded once, answering the `memar` command from a local socket.\nA call hands itself over to it, starting it if none runs and doing that one call in\nplace; MEMAR_SERVER=0 keeps a call in its own process. It ends after\na while without a call, and the next call starts it again.', formatter_class=argparse.RawDescriptionHelpFormatter)
+    verbs.add_parser(COMMAND, help='the resident process that answers `memar` calls without starting Memar again', description='The resident process: Memar loaded once, answering CLI and MCP calls from local listeners.\nHandlers execute in the resident, share its imported modules and caches, and receive request-owned context. Dispatch does not change process-wide cwd, environment or standard streams.\nThe resident stays warm by default (`MEMAR_SERVER_IDLE=-1`) and can be stopped with `memar resident_stop`.', formatter_class=argparse.RawDescriptionHelpFormatter)
     return None

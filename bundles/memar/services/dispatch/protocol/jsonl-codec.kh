@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp JSON_Codec in "modules-plugable/computer/codec/json/protocol/json.kh"
+
+tp Dispatch_JSONL_Codec ab {
+    JSON_Codec
+}
+

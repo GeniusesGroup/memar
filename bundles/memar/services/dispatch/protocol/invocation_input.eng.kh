@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Invocation_Input in "./invocation_input.kh"
+
+mt Summary (self Invocation_Input) () (s str) {
+    return "a request-owned input value, fetched lazily when a CLI verb needs it"
+}
+
+mt Overview (self Invocation_Input) () (s str) {
+    return "The client sends argv, cwd and environment first. After the resident accepts the call, it asks the client for stdin only if the invocation reads it; the client's input is then sent as one request-owned text value. The resident does not read or replace process stdin. A live interactive terminal is not accepted; the caller must supply a complete value."
+}
+

@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Details in "modules/computer/type/protocol/detail.kh"
+tp Directory in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/directory.kh"
+tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/protocol/file-uri.kh"
+
+tp Memar_Machine_Resident_Locator ab {
+    Details
+}
+
+tp GetCompiledLocator mt (self Memar_Machine_Resident_Locator) (root Directory) (locator File_URI)
+tp GetSourceLocator mt (self Memar_Machine_Resident_Locator) (root Directory) (locator File_URI)

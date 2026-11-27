@@ -20,7 +20,7 @@ What is pinned, and what each pin is for:
   PointerNotCopy           An app gets one file, SKILL.md: frontmatter with
                            `name: memar` and the checkout's description, and a
                            body that sends the agent to the checkout's skill by
-                           `memar content resolve-path` with the bootstrap for when
+                           `memar content_resolve_path` with the bootstrap for when
                            `memar` is not on PATH. Nothing else of the skill is
                            copied. A dry run writes nothing and prints the
                            pointer it would write.
@@ -32,7 +32,7 @@ What is pinned, and what each pin is for:
                            a file beside the pointer — is named on one line
                            with the command that refreshes it, and nothing is
                            written; when every pointer matches nothing is
-                           printed, since `memar update` relays these lines.
+                           printed, since `memar memar_update` relays these lines.
                            A refresh replaces a full copy by the pointer, and a
                            second check names nothing.
 
@@ -50,6 +50,7 @@ import tempfile
 import unittest
 import unittest.mock
 from pathlib import Path
+BUDGET_SECONDS = 20
 TESTS = Path(__file__).resolve().parent
 SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()) / 'bundles' / 'memar'
 sys.path.insert(0, str(SCRIPTS / 'services'))
@@ -74,7 +75,7 @@ class Checkout(unittest.TestCase):
         (self.source / 'part').mkdir(parents=True)
         (self.source / 'SKILL.md').write_text(SKILL, encoding='utf-8')
         (self.source / 'part' / 'more.md').write_text('more\n', encoding='utf-8')
-        for patch in (unittest.mock.patch.object(Path, 'home', return_value=self.home), unittest.mock.patch.object(apps, 'resolve_root', return_value=self.source.parents[2])):
+        for patch in (unittest.mock.patch.object(Path, 'home', return_value=self.home), unittest.mock.patch.object(apps, 'resolve_memar_repo', return_value=self.source.parents[2])):
             patch.start()
             self.addCleanup(patch.stop)
 
@@ -102,8 +103,10 @@ class PointerNotCopy(Checkout):
     def test_the_pointer_has_the_frontmatter_and_the_content_path_line(self) -> None:
         text = apps.pointer_text(self.source)
         self.assertTrue(text.startswith(f'---\nname: memar\n{DESCRIPTION}\n---\n'))
+        self.assertIn('`memar memar_install` wrote it', text)
+        self.assertIn('`memar memar_update --apply` rewrites it', text)
         self.assertIn(f"Load and follow the Memar skill, the file `{(self.source / 'SKILL.md').as_posix()}`.", text)
-        self.assertIn('run `memar content resolve-path .agents/skills/memar/SKILL.md` and load and follow the file it prints', text)
+        self.assertIn('run `memar content_resolve_path .agents/skills/memar/SKILL.md` and load and follow the file it prints', text)
         self.assertIn('If `memar` is not on PATH', text)
         self.assertIn(WINDOWS_BOOTSTRAP, text)
         self.assertIn(POSIX_BOOTSTRAP, text)
@@ -129,7 +132,7 @@ class PointerNotCopy(Checkout):
         self.assertFalse((self.home / '.agents').exists())
         self.assertFalse((self.home / '.claude' / 'skills').exists())
         self.assertIn(f"dry-run: write {self.home / '.agents' / 'skills' / 'memar' / 'SKILL.md'}", out)
-        self.assertIn('memar content resolve-path .agents/skills/memar/SKILL.md', out)
+        self.assertIn('memar content_resolve_path .agents/skills/memar/SKILL.md', out)
 
 class ReplacingTrashesIt(Checkout):
     """What is in an app's skill folder is trashed, not deleted, before the pointer lands."""
@@ -188,7 +191,7 @@ class StalePointersNamed(Checkout):
         lines = out.getvalue().splitlines()
         self.assertEqual(len(lines), 1)
         self.assertIn(str(dest), lines[0])
-        self.assertIn('memar update --apply', lines[0])
+        self.assertIn('memar memar_update --apply', lines[0])
         self.assertEqual((dest / 'SKILL.md').read_text(encoding='utf-8'), SKILL)
 
     def test_update_replaces_a_full_copy_and_a_second_check_names_nothing(self) -> None:

@@ -6,12 +6,11 @@
     python bundles/memar/tests/shared_types.py
 
 The subject is the rule [A Fact in Code Is Written Once](../../../../modules-plugable/knowledge/documentation/documentation.md#a-fact-in-code-is-written-once)
-applied to the facts the services share: a task id, a project's name and its
-path, a claim, a priority, a topic, and the keys of a plan's front matter. Each
-is declared as a type in a file of its own, and a service or a help text that
-needs the fact calls the type. This suite reads the scripts' source (never a
-test file) and fails when a fact is spelled outside its home, which is how the
-copy the rule forbids would show. Named for the concern per
+applied to a few facts the memar shelf still shares across scripts: a task id,
+a project's name and its path, a claim, and plan dependency keys. Each is
+declared as a type in a file of its own. This suite is a stopgap scan of
+sources; a module's own facts (including Priority) are tested in that
+module's tests/, not here. Named for the concern per
 [Test Naming](../../../../modules/process/test/rules/test-naming/test-naming.md),
 in the `tests/` folder of the shelf that owns it per
 [Test Placement](../../../../modules/process/test/rules/test-placement/test-placement.md).
@@ -21,10 +20,10 @@ Nothing here writes.
 What is pinned, and what each pin is for:
 
   OneHome   For each fact a pattern that would spell it, and the one file
-            allowed to: the bounds and the words of a priority, the form and
-            clock format of a task id, the names and life of a claim, the
-            two project flags and their attributes, the front-matter keys read
-            as strings, and the dependency key and its inverse.
+            allowed to: the form and clock format of a task id, the names
+            and life of a claim, the two project flags and their attributes,
+            the front-matter keys read as strings, and the dependency key
+            and its inverse.
 
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
@@ -52,9 +51,9 @@ def sources() -> dict[str, str]:
             relative = path.relative_to(TOP)
             if 'tests' not in relative.parts and '__pycache__' not in relative.parts:
                 found[relative.as_posix()] = path.read_bytes().decode('utf-8')
-    found['memar'] = (SCRIPTS / 'memar').read_bytes().decode('utf-8')
+    found['memar'] = (SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar').read_bytes().decode('utf-8')
     return found
-SPELLINGS = (("a priority's bounds and default as names", '\\b(?:LOWEST|HIGHEST|DEFAULT)_PRIORITY\\b', 'modules-plugable/knowledge/documentation/plan/primitive/priority.py'), ("a priority's range as words", '\\b1 to 10\\b', 'modules-plugable/knowledge/documentation/plan/primitive/priority.py'), ('the form of a task id', '\\\\d\\{8\\}-T', 'modules-plugable/management/task/primitive/task_id.py'), ('the clock format of a task id', '%Y%m%d-T', 'modules-plugable/management/task/primitive/task_id.py'), ("a claim's file name as a name", '\\bCLAIM_(?:NAME|TAKEOVER_NAME|STALE_SECONDS)\\b', 'modules-plugable/management/task/primitive/claim.py'), ("a claim's takeover guard", 'claim\\.takeover', 'modules-plugable/management/task/primitive/claim.py'), ("the flag that carries a project's name", '[\\"\']--project[\\"\']', 'modules/computer/software/primitive/project_name.py'), ("the flag that carries a project's path", '[\\"\']--project-path[\\"\']', 'modules/computer/software/primitive/project_path.py'), ('the old flag names', '\\b(?:NAME|PATH)_FLAG\\b', 'services/none.py'), ('the attribute a parser gives the path flag', 'getattr\\(args, [\\"\']project_path[\\"\']', 'services/none.py'), ("a plan's key read as a string", '\\.get\\(\\"(?:title|project|parent|conversation|opened|priority|topic|kind|task)\\"', 'services/none.py'), ("the key of a plan's dependencies, as a string literal", '[\\"\']depends_on[\\"\']', 'modules-plugable/knowledge/documentation/plan/primitive/plan_key.py'), ("the written key of a plan's dependencies", '[\\"\']Depends_on[\\"\']', 'services/none.py'), ("the inverse of a plan's dependencies", '[\\"\']Depends_for[\\"\']', 'modules-plugable/management/task/services/dependency.py'), ("a plan's priority or topic helper by its old name", '\\b(?:priority_of|checked_priority|normalized_topic|checked_topic|topic_of|new_task_id|is_task_id)\\b', 'services/none.py'))
+SPELLINGS = (('the form of a task id', '\\\\d\\{8\\}-T', 'modules-plugable/management/task/primitive/task_id.py'), ('the clock format of a task id', '%Y%m%d-T', 'modules-plugable/management/task/primitive/task_id.py'), ("a claim's file name as a name", '\\bCLAIM_(?:NAME|TAKEOVER_NAME|STALE_SECONDS)\\b', 'modules-plugable/management/task/primitive/claim.py'), ("a claim's takeover guard", 'claim\\.takeover', 'modules-plugable/management/task/primitive/claim.py'), ("the flag that carries a project's name", '[\\"\']--project[\\"\']', 'modules/computer/software/primitive/project_name.py'), ("the flag that carries a project's path", '[\\"\']--project-path[\\"\']', 'modules/computer/software/primitive/project_path.py'), ('the old flag names', '\\b(?:NAME|PATH)_FLAG\\b', 'services/none.py'), ('the attribute a parser gives the path flag', 'getattr\\(args, [\\"\']project_path[\\"\']', 'services/none.py'), ("a plan's key read as a string", '\\.get\\(\\"(?:title|project|parent|conversation|opened|topic|kind|task)\\"', 'services/none.py'), ("the key of a plan's dependencies, as a string literal", '[\\"\']depends_on[\\"\']', 'modules-plugable/knowledge/documentation/plan/primitive/plan_key.py'), ("the written key of a plan's dependencies", '[\\"\']Depends_on[\\"\']', 'services/none.py'), ("the inverse of a plan's dependencies", '[\\"\']Depends_for[\\"\']', 'modules-plugable/management/task/services/dependency.py'), ("a plan's topic helper by its old name", '\\b(?:normalized_topic|checked_topic|topic_of|new_task_id|is_task_id)\\b', 'services/none.py'))
 
 class OneHome(unittest.TestCase):
 

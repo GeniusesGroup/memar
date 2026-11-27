@@ -40,7 +40,7 @@ _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 soft_delete = _m_fs_trash.soft_delete
 import sys
 from pathlib import Path
-from machine.env_location import resolve_root
+from machine.env_location import URI_Path, source_location
 from bundles.memar.services.install.services.project import POSIX_BOOTSTRAP, WINDOWS_BOOTSTRAP
 APP_DIRS = {'agents': lambda: Path.home() / '.agents', 'cursor': lambda: Path.home() / '.cursor', 'claude': lambda: Path.home() / '.claude', 'codex': lambda: Path.home() / '.codex', 'opencode': lambda: Path.home() / '.config' / 'opencode'}
 POINTER_NAME = 'SKILL.md'
@@ -141,12 +141,17 @@ def checkout_skill() -> Path:
     names no repository, because a task that quietly put a checkout on the
     machine would produce a location nothing else agrees on.
     """
-    return resolve_root() / '.agents' / 'skills' / 'memar'
+    return source_location(URI_Path('.agents/skills/memar'))
 
 def warn_stale(source: Path) -> None:
     """One line per stale pointer or full copy, naming the command that refreshes them."""
-    for dest in stale_copies(source):
-        print(f'stale: the Memar skill at {dest} is not the pointer the checkout would write; refresh with: {REFRESH}')
+    for line in stale_lines(source):
+        print(line)
+
+def stale_lines(source: Path) -> list[str]:
+    """One request-owned line per stale pointer or full copy."""
+    return [f'stale: the Memar skill at {dest} is not the pointer the checkout would write; refresh with: {REFRESH}'
+            for dest in stale_copies(source)]
 
 def into_apps(*, dry_run: bool=False, app: str | None=None, existing_only: bool=False) -> None:
     """Write the skill pointer into every agent app found, or into APP only, leaving one already current; with EXISTING_ONLY only where a skill folder exists."""

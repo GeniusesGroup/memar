@@ -1,0 +1,43 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Directory in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/directory.kh"
+tp Invocation_Environment in "./invocation_environment.kh"
+tp Invocation_Input in "./invocation_input.kh"
+tp Invocation_Output in "./invocation_output.kh"
+tp Invocation_Cancellation in "./invocation_cancellation.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+tp Invocation_Context ab {
+	Observer_Working_Directory
+	Observer_Invocation_Environment
+	Observer_Invocation_Input
+	Observer_Invocation_Standard_Output
+	Observer_Invocation_Standard_Error
+	Observer_Invocation_Identity
+	Observer_Invocation_Session
+	Invocation_Cancellation
+}
+
+tp GetCancellation mt (self Invocation_Context) () (cancellation Invocation_Cancellation)
+
+tp Observer_Working_Directory ab
+tp GetWorkingDirectory mt (self Observer_Working_Directory) () (directory Directory)
+
+tp Observer_Invocation_Environment ab
+tp GetInvocationEnvironment mt (self Observer_Invocation_Environment) () (environment Invocation_Environment)
+
+tp Observer_Invocation_Input ab
+tp GetStandardInput mt (self Observer_Invocation_Input) () (input Invocation_Input)
+
+tp Observer_Invocation_Standard_Output ab
+tp GetStandardOutput mt (self Observer_Invocation_Standard_Output) () (output Invocation_Output)
+
+tp Observer_Invocation_Standard_Error ab
+tp GetStandardError mt (self Observer_Invocation_Standard_Error) () (error Invocation_Output)
+
+tp Observer_Invocation_Identity ab
+tp GetInvocationIdentity mt (self Observer_Invocation_Identity) () (identity String, found Boolean)
+
+tp Observer_Invocation_Session ab
+tp GetInvocationSession mt (self Observer_Invocation_Session) () (session String, found Boolean)

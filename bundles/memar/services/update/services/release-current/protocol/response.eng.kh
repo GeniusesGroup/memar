@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Current_Response in "bundles/memar/services/update/services/release-current/protocol/response.kh"
+
+tp Domain mt (self Memar_Release_Current_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Release_Current_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar_Release_Current_Response")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Release_Current_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("The response exposes the Memar_Release_Identifier named by MEMAR_APP/current and verified as an existing release under MEMAR_APP.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Release_Current_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Release_Current_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("The identifier is meaningful only on success. A missing, invalid, or dangling pointer uses the Service handler's Error result.")(s, VoidError)
+}

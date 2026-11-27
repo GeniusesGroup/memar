@@ -60,10 +60,12 @@ def _parent_parameters(parser):
     return inherited
 
 
-def flat_parser(parser):
-    flat = argparse.ArgumentParser(prog=parser.prog, description=parser.description,
-                                   epilog=parser.epilog, formatter_class=parser.formatter_class)
-    verbs = flat.add_subparsers(title='services', dest='_memar_call', metavar='<verb>', required=True)
+def flat_parser(parser, *, parser_class=argparse.ArgumentParser):
+    flat = parser_class(prog=parser.prog, description=parser.description,
+                                   epilog=parser.epilog, formatter_class=parser.formatter_class,
+                                   usage='memar [--help]')
+    verbs = flat.add_subparsers(dest='_memar_call', metavar='CALL', parser_class=parser_class,
+                                help=argparse.SUPPRESS, required=True)
     known = {}
     visited = set()
     groups = []
@@ -86,7 +88,7 @@ def flat_parser(parser):
             raise CallNameCollision(f'service call name {name!r} is declared by both {known[name]!r} and {words!r}')
         known[name] = words
         leaf = verbs.add_parser(name, parents=[*(_parent_parameters(p) for p in parents), current],
-                                add_help=False, help=summary, description=current.description,
+                                add_help=False, help=argparse.SUPPRESS, description=current.description,
                                 epilog=current.epilog, formatter_class=current.formatter_class)
         leaf._memar_details = details
         leaf._memar_call_name = name
@@ -114,4 +116,7 @@ def flat_parser(parser):
             action.help = rendered(action.help)
     for action in verbs._choices_actions:
         action.help = rendered(action.help)
+    # Root help is deliberately not a second catalog. The dispatch action keeps
+    # every parser for actual calls; root help is not a second catalog.
+    verbs._choices_actions.clear()
     return flat

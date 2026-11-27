@@ -9,6 +9,7 @@ import io
 import sys
 import unittest
 import unittest.mock
+from types import SimpleNamespace
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _scratch import ScratchFolder, bundle
@@ -198,6 +199,13 @@ class WritePutsAWholeText(ScratchFolder):
         self.assertEqual(done.code, 0)
         self.assertEqual(data, '# Ünï\n'.encode('utf-8'))
         self.assertEqual(done.out.strip(), f"rewrote {self.target.resolve()} ({len(data)} bytes, utf-8, no BOM, '\\n' newlines)")
+
+    def test_write_reads_and_answers_through_the_invocation_context(self) -> None:
+        arguments = argparse.Namespace(file=str(self.target), content_file=None, newline=None, create=False)
+        context = SimpleNamespace(stdin=io.StringIO('# Request input\n'), stdout=io.StringIO())
+        command().run_write(arguments, context=context)
+        self.assertEqual(self.target.read_text(encoding='utf-8'), '# Request input\n')
+        self.assertIn('rewrote ', context.stdout.getvalue())
 
     def test_a_final_newline_is_added(self) -> None:
         invoke('write', str(self.target), stdin='# A')

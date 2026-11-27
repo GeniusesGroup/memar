@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp CLI_Invocation_Face in "./cli-invocation-face.kh"
+
+mt Summary (self CLI_Invocation_Face) () (s String) {
+    CharacterRun_From.FromCharacterRun("the command-line alias namespace")(s, VoidError)
+}
+
+mt Overview (self CLI_Invocation_Face) () (s String) {
+    CharacterRun_From.FromCharacterRun("CLI words are selected through this face and resolved by the resident Invocation_Catalog. This selector never runs a handler in the short-lived client.")(s, VoidError)
+}

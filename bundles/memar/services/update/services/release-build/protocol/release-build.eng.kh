@@ -14,7 +14,7 @@ mt Summary (self Memar_Release_Build) () (s String) {
 }
 
 mt Overview (self Memar_Release_Build) () (s String) {
-	CharacterRun_From.FromCharacterRun("Takes source Directory and MEMAR_APP Directory. Builds the single Memar artifact described by Memar_Python_Release_Layout into a complete versioned release under MEMAR_APP. The stable resident owns the CLI and Streamable HTTP MCP listeners and starts the selected release backend as its child; no per-connection MCP or per-request worker executable is emitted. Every runtime dynamic import resolves in the artifact, including a namespace module whose source path contains a hyphen. Verifies gateway startup, resident-routed CLI and MCP service calls, process ownership and clean shutdown before returning its Memar_Release_Identifier. A failed check leaves current unchanged. Build does not write launcher shims or activate the release.")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Takes source Directory and MEMAR_APP Directory. Builds the single Memar artifact described by Memar_Python_Release_Layout into a complete versioned release under MEMAR_APP. The resident artifact itself owns the CLI and Streamable HTTP MCP listeners, service handlers and caches; it creates no backend or request worker. Every runtime dynamic import resolves in the artifact, including a namespace module whose source path contains a hyphen. Verifies resident startup, resident-routed CLI, MCP and HTTP service calls, concurrent request isolation, process display naming and clean shutdown/reap before returning its Memar_Release_Identifier. A failed check leaves current unchanged. Build does not write launcher shims or activate the release.")(s, VoidError)
 }
 
 mt UserActionNote (self Memar_Release_Build) () (s String) {
@@ -22,6 +22,6 @@ mt UserActionNote (self Memar_Release_Build) () (s String) {
 }
 
 mt DevActionNote (self Memar_Release_Build) () (s String) {
-	CharacterRun_FromCharacterRun("The builder uses one artifact and verifies gateway and backend roles, shared HTTP MCP ingress, concurrent CLI/MCP dispatch and clean resident shutdown before activation. Dynamic imports beneath hyphenated namespace paths retain their source in the matching runtime folder when the freezer cannot preserve those paths.")(s, VoidError)
+	CharacterRun_FromCharacterRun("The builder uses one resident artifact and verifies CLI, shared HTTP MCP ingress, concurrent in-process dispatch, process display name and clean resident shutdown before activation. A release-migration helper may remain as a distinct maintenance operation when replacing an active artifact requires it; it is not a request worker. Dynamic imports beneath hyphenated namespace paths retain their source in the matching runtime folder when the freezer cannot preserve those paths.")(s, VoidError)
 }
 

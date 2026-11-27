@@ -1,0 +1,21 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Codec in "modules/computer/codec/protocol/codec.kh"
+tp Invocation_Handler in "./invocation-handler.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Service_Call_Name in "modules/process/service/services/call-name/protocol/call-name.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp Type in "modules/computer/type/protocol/type.kh"
+
+tp Handler_Registration ab
+
+tp GetRegisteredServiceCallName mt (self Handler_Registration) () (name Service_Call_Name)
+tp GetRegisteredRequestType mt (self Handler_Registration) () (requestType Type)
+tp GetRegisteredRequestCodec mt (self Handler_Registration) () (codec Codec)
+tp GetRegisteredResponseType mt (self Handler_Registration) () (responseType Type)
+tp GetRegisteredResponseCodec mt (self Handler_Registration) () (codec Codec)
+tp GetRegisteredErrorType mt (self Handler_Registration) () (errorType Type)
+tp GetRegisteredErrorCodec mt (self Handler_Registration) () (codec Codec)
+tp GetRegisteredHandler mt (self Handler_Registration) () (handler Invocation_Handler)
+tp SupportsConcurrentInvocation mt (self Handler_Registration) () (supported Boolean)
+

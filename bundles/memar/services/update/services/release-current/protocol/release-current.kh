@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Details in "modules/computer/type/protocol/detail.kh"
+tp Observer_Request_Memar_Release_Current in "bundles/memar/services/update/services/release-current/protocol/request.observers.kh"
+tp Observer_Response_Memar_Release_Current in "bundles/memar/services/update/services/release-current/protocol/response.observers.kh"
+
+tp Memar_Release_Current ab {
+    Service
+    Details
+    Observer_Request_Memar_Release_Current
+    Observer_Response_Memar_Release_Current
+}
+

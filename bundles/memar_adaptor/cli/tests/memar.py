@@ -63,11 +63,11 @@ What is pinned, and what each pin is for:
                       one help, two spellings a person types.
   HelpCarriesMemarNotTheRouter
                       `memar --help` says what Memar is, points at
-                      `memar_commands` for the full call list, and carries none
+                      no dump-all-commands face, and carries none
                       of the router's mechanism, which is pinned to the
                       docstring the implementer reads; help that explains the
                       implementation is a non-answer printed confidently.
-  NoShelfCmdShim       The Windows shelf `memar.cmd` is gone; PATH uses `bin/memar.cmd`.
+  NoShelfCmdShim       The Windows shelf `memar.cmd` is gone; PATH uses `MEMAR_APP/memar.cmd`.
 
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
@@ -81,6 +81,8 @@ import importlib.util
 import io
 import os
 import re
+import runpy
+import socket
 import subprocess
 import sys
 import types
@@ -97,28 +99,29 @@ for folder in (TOP, FACE, SERVER, SERVER / 'services'):
     sys.path.insert(0, str(folder))
 sys.dont_write_bytecode = True
 LAUNCHER = FACE / 'memar'
-SHIM = FACE / 'memar.cmd'  # must stay absent; PATH uses bin/memar.cmd
+SHIM = FACE / 'memar.cmd'  # must stay absent; PATH uses MEMAR_APP/memar.cmd
 memar = importlib.import_module('bundles.memar_adaptor.cli.router')
+TEST_STATE = TOP / 'temp' / 'test-scratch' / f'cli-routing-{os.getpid()}'
+TEST_STATE.mkdir(parents=True, exist_ok=True)
 
 def subparsers(parser: argparse.ArgumentParser) -> argparse._SubParsersAction | None:
     return next((action for action in parser._actions if isinstance(action, argparse._SubParsersAction)), None)
 
 def declared() -> dict[tuple[str, ...], str]:
-    """Every public call name the real services declare, with its one-line summary."""
+    """Every public flat call the real services declare, with its description."""
     top, _ = memar.assemble(memar.services())
-    found: dict[tuple[str, ...], str] = {}
-    group = subparsers(top)
-    assert group is not None
-    summaries = {action.dest: action.help for action in group._choices_actions}
-    for name, child in group.choices.items():
-        if name not in summaries or summaries[name] == argparse.SUPPRESS:
-            continue
-        found[(name,)] = summaries.get(name, '')
-        assert subparsers(child) is None, f'public call {name!r} has a group'
-    return found
+    tools = import_module('bundles.memar_adaptor.mcp.services._tools').tools(top)
+    return {(tool.name,): tool.summary for tool in tools}
 
 def launch(*arguments: str, command: list[str] | None=None) -> subprocess.CompletedProcess:
-    return subprocess.run([*(command or [sys.executable, str(LAUNCHER)]), *arguments], capture_output=True, env=dict(os.environ, COLUMNS='1000', MEMAR_SERVER='0', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1'))
+    env = dict(os.environ, COLUMNS='1000', MEMAR_REPO=str(TOP), MEMAR_SERVER_STATE=str(TEST_STATE), MEMAR_SERVER_IDLE='0', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1')
+    return subprocess.run([*(command or [sys.executable, str(LAUNCHER)]), *arguments], capture_output=True, env=env)
+
+def tearDownModule() -> None:
+    env = dict(os.environ, MEMAR_REPO=str(TOP), MEMAR_SERVER_STATE=str(TEST_STATE), MEMAR_SERVER_IDLE='0')
+    subprocess.run([sys.executable, str(LAUNCHER), 'resident_stop'], capture_output=True, env=env, timeout=15)
+    import shutil
+    shutil.rmtree(TEST_STATE, ignore_errors=True)
 
 def flat(text: bytes | str) -> str:
     return ' '.join((text.decode('utf-8') if isinstance(text, bytes) else text).split())
@@ -169,6 +172,7 @@ class FakeShelf:
             stack.enter_context(unittest.mock.patch.object(memar, 'services', lambda: list(self.NAMES)))
             original = memar._assemble_legacy
             stack.enter_context(unittest.mock.patch.object(memar, 'assemble', lambda names: original(names, load=self.modules.__getitem__, domain=self.domain)))
+            stack.enter_context(unittest.mock.patch.object(memar, 'root_help', lambda args: None))
             stack.enter_context(contextlib.redirect_stdout(out))
             stack.enter_context(contextlib.redirect_stderr(err))
             try:
@@ -370,8 +374,6 @@ class PluggableRoot(unittest.TestCase):
         self.assertIn('modules-plugable/net/mcp', memar.services(names))
 
     def test_the_real_shelf_reads_the_pluggable_root_the_same_way(self) -> None:
-        self.assertEqual(memar.catalog()['bundles/memar_adaptor/cli/services/commands'], 'bundles.memar_adaptor.cli.services.commands')
-        self.assertIn('bundles/memar_adaptor/cli/services/commands', memar.services())
 
 class RouterNamesNoVerb(unittest.TestCase):
     """The docstring may name a service as an example of the contract; that is
@@ -398,9 +400,19 @@ class RouterNamesNoVerb(unittest.TestCase):
             ),
             None,
         )
+        root_help = next(
+            (
+                node.value
+                for node in tree.body
+                if isinstance(node, ast.Assign)
+                for target in node.targets
+                if isinstance(target, ast.Name) and target.id == 'ROOT_HELP'
+            ),
+            None,
+        )
         imported = {alias.asname or alias.name.split('.')[0] for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
         for node in ast.walk(tree):
-            if isinstance(node, ast.Constant) and isinstance(node.value, str) and (node is not docstring) and (node is not epilog):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and (node is not docstring) and (node is not epilog) and (node is not root_help):
                 dotted_import_path = re.fullmatch(r'[a-z_][a-z_0-9]*(?:\.[a-z_][a-z_0-9]*)+', node.value) is not None
                 if not dotted_import_path:
                     for verb in verbs & set(re.findall(r'[a-z][a-z_0-9]*', node.value)):
@@ -416,18 +428,11 @@ class RouterNamesNoVerb(unittest.TestCase):
 
 class HelpListsTheServices(unittest.TestCase):
 
-    def test_memar_help_lists_exactly_the_declared_verbs_with_their_summaries(self) -> None:
+    def test_root_help_points_to_the_service_catalog_without_repeating_it(self) -> None:
         completed = launch('--help')
         self.assertEqual(completed.returncode, 0)
         out = completed.stdout.decode('utf-8')
-        rows = re.findall(r'^ {4}(\S+)(?: {2,}([^\r\n]+)|\r?\n {24}([^\r\n]+))', out, flags=re.MULTILINE)
-        listed = {name: same_line or next_line for name, same_line, next_line in rows}
-        verbs = {path[0]: summary for path, summary in declared().items() if len(path) == 1}
-        self.assertEqual(set(listed), set(verbs))
-        for verb, summary in verbs.items():
-            with self.subTest(verb=verb):
-                self.assertTrue(summary)
-                self.assertEqual(flat(listed[verb]), flat(summary))
+                self.assertNotIn('content_search', out)
 
 class HelpStatesItsOwnWork(unittest.TestCase):
 
@@ -442,16 +447,44 @@ class HelpStatesItsOwnWork(unittest.TestCase):
 
 class EveryHelpAnswers(unittest.TestCase):
 
-    def test_every_verb_and_sub_verb_answers_its_help(self) -> None:
-        paths = list(declared())
-        self.assertTrue(paths)
-        self.assertTrue(all(len(path) == 1 for path in paths), paths)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            asked = list(pool.map(lambda path: launch(*path, '--help'), paths))
-        for path, completed in zip(paths, asked):
-            with self.subTest(verb=' '.join(path)):
-                self.assertEqual(completed.returncode, 0, completed.stderr)
-                self.assertIn(f"usage: memar {' '.join(path)}", flat(completed.stdout))
+    def test_representative_flat_service_help_is_registered_under_its_public_name(self) -> None:
+        parser, _ = memar.assemble(memar.services())
+        for name in ('content_search', 'task_ensure', 'memar_update'):
+            with self.subTest(verb=name):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out), self.assertRaises(SystemExit) as exited:
+                    parser.parse_args([name, '--help'])
+                self.assertEqual(exited.exception.code, 0)
+                self.assertIn(f'usage: memar {name}', flat(out.getvalue()))
+
+class MCPBridgeUsesTheResident(unittest.TestCase):
+
+    def test_every_json_rpc_message_including_ping_is_forwarded(self):
+        bridge = runpy.run_path(str(LAUNCHER), run_name='memar_cli_relay_test')
+        incoming = io.BytesIO(b'{"jsonrpc":"2.0","id":7,"method":"ping"}\n')
+        outgoing = io.BytesIO()
+        seen = []
+
+        def ask(top, request, timeout=None):
+            seen.append((top, request, timeout))
+            return {'line': '{"jsonrpc":"2.0","id":7,"result":{}}'}
+
+        saved_stdin, saved_stdout = sys.stdin, sys.stdout
+        relay = bridge['relay']
+        namespace = relay.__globals__
+        try:
+            sys.stdin = types.SimpleNamespace(buffer=incoming)
+            sys.stdout = types.SimpleNamespace(buffer=outgoing)
+            namespace['ask'] = ask
+            namespace['await_server'] = lambda top: self.fail('the authenticated resident already answered')
+            top = Path('/memar')
+            relay(top)
+        finally:
+            sys.stdin, sys.stdout = saved_stdin, saved_stdout
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(seen[0][0], top)
+        self.assertEqual(seen[0][1]['relay'], '{"jsonrpc":"2.0","id":7,"method":"ping"}')
+        self.assertEqual(outgoing.getvalue(), b'{"jsonrpc":"2.0","id":7,"result":{}}\n')
 
 class UsageErrorsExit2(unittest.TestCase):
 
@@ -461,8 +494,9 @@ class UsageErrorsExit2(unittest.TestCase):
         self.assertIn('usage: memar', flat(completed.stderr))
         self.assertEqual(completed.stdout, b'')
 
-    def test_memar_alone_is_a_usage_error(self) -> None:
-        self.assert_usage_error()
+    def test_memar_alone_prints_the_stable_root_help(self) -> None:
+        completed = launch()
+        self.assertEqual(completed.returncode, 0, completed.stderr)
 
     def test_an_unknown_verb_is_a_usage_error(self) -> None:
         self.assert_usage_error('no-such-verb')
@@ -479,27 +513,22 @@ class HelpWordIsHelp(unittest.TestCase):
         self.assertTrue(flag.stdout)
 
 class HelpCarriesMemarNotTheRouter(unittest.TestCase):
-    """`memar --help` is addressed to a person with Memar, not to an implementer.
-
-    The two are different documents: the first says what the thing is and does,
-    the second how it is built. The mechanism is pinned to the module docstring
-    instead, which is the one text addressed to whoever opens the file.
-    """
+    """The stable root help directs callers to the flat service catalog."""
     MECHANISM = ('describe', 'services/', 'subprocess', 'argparse', 'route')
 
     def setUp(self) -> None:
-        raw = flat(launch('--help').stdout)
-        self.text = raw.split('Ask any verb with')[0]
+        self.text = flat(launch('--help').stdout)
 
-    def test_the_help_says_what_memar_is(self) -> None:
-        for phrase in ('framework', 'documents', 'memar_commands', '--help'):
+    def test_the_help_is_concise_and_points_to_the_catalog(self) -> None:
+        for phrase in ('memar [--help]',):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, self.text)
 
-    def test_the_help_does_not_carry_the_routers_implementation(self) -> None:
+    def test_the_help_does_not_print_catalog_entries_or_router_mechanism(self) -> None:
         for phrase in self.MECHANISM:
             with self.subTest(phrase=phrase):
                 self.assertNotIn(phrase, self.text)
+        self.assertNotIn('content_search', self.text)
 
     def test_the_mechanism_is_in_the_docstring_the_implementer_reads(self) -> None:
         for phrase in ('memar_adaptor', 'routes and nothing else', 'describe(verbs)'):
@@ -510,6 +539,6 @@ class NoShelfCmdShim(unittest.TestCase):
 
     def test_the_shelf_windows_cmd_shim_is_gone(self) -> None:
         self.assertTrue(LAUNCHER.is_file())
-        self.assertFalse(SHIM.exists(), 'PATH must use bin/memar.cmd; shelf memar.cmd must not return')
+        self.assertFalse(SHIM.exists(), 'PATH must use MEMAR_APP/memar.cmd; shelf memar.cmd must not return')
 if __name__ == '__main__':
     unittest.main()

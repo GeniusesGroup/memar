@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memar_Release_Write_Response in "bundles/memar/services/update/services/release-write/protocol/response.kh"
+
+tp Observer_Response_Memar_Release_Write ab
+tp GetResponse mt (self Observer_Response_Memar_Release_Write) () (value Memar_Release_Write_Response)

@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Dispatch_Wire_Header in "./wire-header.kh"
+tp Observer_Server_Call in "./server-call.observers.kh"
+
+tp Dispatch_Request_Frame ab {
+    Dispatch_Wire_Header
+    Observer_Server_Call
+}
+

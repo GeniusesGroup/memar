@@ -1,42 +1,17 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for `memar resident`, the process that answers the `memar` command, and the command's side of it.
+"""Tests for the shared resident, request isolation, and in-process dispatch.
 
     python bundles/memar/services/resident/tests/resident.py
 
-The subject is the resident process `resident/services/serve.py` starts and the client `machine/resident.py`
-the router asks first, named for the file that holds the verb per
-[Test Naming](../../../../modules/process/test/rules/test-naming/test-naming.md). Its defining document is the
-verbs' own help and the plan of task 20261020-T061848Z-22132; the expectations below are the plan's.
-
-Every process here keeps its state in a folder of its own (MEMAR_SERVER_STATE), so none meets the owner's resident
-process, and every child has the null device for stdin, which is what an agent's shell call has.
-
-What is pinned:
-
-  FallsBackAndStarts   With none running, a call is answered in place exactly as with MEMAR_SERVER=0 and starts the
-                       process, which a later call finds.
-  AnswersAsTheCli      A handed-over call's stdout, stderr and status are byte for byte the command's own, for a
-                       verb, a refusal by the verb and a refusal by the parser.
-  SwitchedOff          With MEMAR_SERVER=0 nothing is handed over and nothing is started.
-  PipedStdinStaysHome  A call whose stdin is a pipe is done in place, never handed over.
-  CallsOverlap         A slow call does not hold a fast one; nine calls at once each get the command's own answer;
-                       a connection that sends nothing holds only itself.
-  BusyIsDoneInPlace    With every worker busy, a call is done in place and the process does not run it afterwards.
-  RefusesAWrongToken   A request without the process's token is refused and runs nothing.
-  EndsWhenIdleOrAsked  The process ends after MEMAR_SERVER_IDLE seconds without a call, and on `resident stop`,
-                       removing its state file; a second `serve` finds the first and ends at once.
-  FilesDoNotReplaceWorkers
-                       A change of a Python file leaves the pool's idle worker in it; a worker that died is ended and the next call gets another.
+The installed artifact, direct-root startup and process display name are exercised by
+`targets/python/tests/release.py`'s real build test. These tests isolate their resident
+locator so they never contact or stop another session's server.
 """
 from __future__ import annotations
 TIER = 'system'
 BUDGET_SECONDS = 150
-from importlib import import_module
-_m_test_scratch = import_module('modules.process.test.services.test_scratch')
-remove_tree = _m_test_scratch.remove_tree
-suite_scratch = _m_test_scratch.suite_scratch
 import json
 import os
 import socket
@@ -45,36 +20,43 @@ import sys
 import tempfile
 import threading
 import time
+import types
 import unittest
 from pathlib import Path
 TESTS = Path(__file__).resolve().parent
 TOP = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir())
 SERVER = TOP / 'bundles' / 'memar'
-FACE = TOP / 'bundles' / 'memar_cli'
+FACE = TOP / 'bundles' / 'memar_adaptor' / 'cli'
 for folder in (TOP, FACE, SERVER, SERVER / 'services'):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
+from importlib import import_module
+_scratch = import_module('modules.process.test.services.test_scratch')
+remove_tree = _scratch.remove_tree
+suite_scratch = _scratch.suite_scratch
 sys.dont_write_bytecode = True
 ROUTER = FACE / 'memar'
 
-def environment(state: Path | None, on: bool, idle: int=600) -> dict:
-    found = {key: value for key, value in os.environ.items() if key not in ('MEMAR_SERVER', 'MEMAR_SERVER_STATE', 'MEMAR_SERVER_IDLE')}
-    if state is not None:
-        found['MEMAR_SERVER_STATE'] = str(state)
-    if on:
-        found['MEMAR_SERVER_IDLE'] = str(idle)
-    else:
-        found['MEMAR_SERVER'] = '0'
+
+def environment(state: Path, *, server_idle: int=-1) -> dict:
+    found = {key: value for key, value in os.environ.items()
+             if key not in ('MEMAR_APP', 'MEMAR_SERVER', 'MEMAR_SERVER_STATE', 'MEMAR_SERVER_IDLE')}
+    found.update(MEMAR_REPO=str(TOP), MEMAR_SERVER_STATE=str(state),
+                 MEMAR_SERVER_IDLE=str(server_idle), MEMAR_RELEASE_MIGRATION_DISABLED='1')
     return found
 
-def cli(argv: list[str], env: dict, stdin=subprocess.DEVNULL, input: bytes | None=None) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(ROUTER), *argv], env=env, stdin=None if input is not None else stdin, input=input, capture_output=True, timeout=120)
+
+def cli(argv: list[str], env: dict, input: bytes | None=None) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, str(ROUTER), *argv], env=env, stdin=subprocess.DEVNULL if input is None else None,
+                          input=input, capture_output=True, timeout=120)
+
 
 def state_file(state: Path) -> dict | None:
     try:
         return json.loads((state / 'state.json').read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return None
+
 
 def wait_for(check, seconds: float=30.0):
     end = time.monotonic() + seconds
@@ -85,220 +67,211 @@ def wait_for(check, seconds: float=30.0):
         time.sleep(0.2)
     return None
 
-def stop(state: Path) -> None:
-    cli(['resident', 'stop'], environment(state, False))
-    wait_for(lambda: state_file(state) is None, 15)
 
-class WithState(unittest.TestCase):
+def stop(state: Path, env: dict) -> None:
+    if state_file(state) is not None and cli(['resident_status'], env).returncode == 0:
+        cli(['resident_stop'], env)
+        wait_for(lambda: cli(['resident_status'], env).returncode != 0, 15)
+
+
+class WithResident(unittest.TestCase):
 
     def setUp(self) -> None:
         self.state = Path(tempfile.mkdtemp(prefix='resident-', dir=suite_scratch()))
+        self.env = environment(self.state)
         self.addCleanup(remove_tree, self.state)
-        self.addCleanup(stop, self.state)
+        self.addCleanup(stop, self.state, self.env)
 
-    def start(self, idle: int=600) -> dict:
-        found = cli(['content', 'hour-id'], environment(self.state, True, idle))
+    def start(self, *, server_idle: int=-1) -> dict:
+        self.env = environment(self.state, server_idle=server_idle)
+        found = cli(['content_get_section', 'bundles/memar/memar.md', 'Abstract'], self.env)
         self.assertEqual(found.returncode, 0, found.stderr)
         state = wait_for(lambda: state_file(self.state))
-        self.assertIsNotNone(state, 'the first call did not start the process')
+        self.assertIsNotNone(state, 'the first call did not start the resident')
         return state
 
     def count(self) -> int:
-        status = cli(['resident', 'status'], environment(self.state, False))
+        status = cli(['resident_status'], self.env)
         self.assertEqual(status.returncode, 0, status.stderr)
         return int(status.stdout.decode().split(' calls answered')[0].split(', ')[-1])
 
-class FallsBackAndStarts(WithState):
 
-    def test_the_first_call_is_answered_in_place_and_starts_the_process(self) -> None:
-        plain = cli(['content', 'hour-id'], environment(None, False))
-        first = cli(['content', 'hour-id'], environment(self.state, True))
-        self.assertEqual((first.stdout, first.stderr, first.returncode), (plain.stdout, plain.stderr, plain.returncode))
-        self.assertIsNotNone(wait_for(lambda: state_file(self.state)), 'the process did not start')
+class ResidentServesConcurrentCalls(WithResident):
 
-    def test_a_stale_state_file_is_answered_in_place(self) -> None:
-        self.state.mkdir(parents=True, exist_ok=True)
-        (self.state / 'state.json').write_text(json.dumps({'port': 1, 'token': 'x', 'pid': 1}), encoding='utf-8')
-        found = cli(['content', 'hour-id'], environment(self.state, True))
-        self.assertEqual(found.returncode, 0)
-        self.assertTrue(found.stdout.strip().isdigit())
-
-class AnswersAsTheCli(WithState):
-
-    def test_stdout_stderr_and_status_are_the_commands_own(self) -> None:
-        self.start()
-        for argv in (['commands'], ['content', 'hour-id'], ['content', 'section', 'docs/cognition.md', 'Abstract'], ['content', 'section', 'docs/cognition.md', 'No such heading anywhere'], ['task', 'nonsense'], ['--help']):
-            with self.subTest(argv=argv):
-                before = self.count()
-                plain = cli(argv, environment(None, False))
-                handed = cli(argv, environment(self.state, True))
-                self.assertEqual((handed.stdout, handed.stderr, handed.returncode), (plain.stdout, plain.stderr, plain.returncode))
-                self.assertEqual(self.count(), before + 1, 'the call was not answered by the process')
-
-class SwitchedOff(WithState):
-
-    def test_nothing_is_handed_over_or_started(self) -> None:
-        found = cli(['content', 'hour-id'], environment(self.state, False))
-        self.assertEqual(found.returncode, 0)
-        time.sleep(2)
-        self.assertIsNone(state_file(self.state))
-
-class PipedStdinStaysHome(WithState):
-
-    def test_a_pipe_is_done_in_place(self) -> None:
-        self.start()
+    def test_calls_have_their_own_context_and_reuse_the_resident(self) -> None:
+        state = self.start()
         before = self.count()
-        found = cli(['content', 'hour-id'], environment(self.state, True), input=b'')
-        self.assertEqual(found.returncode, 0)
-        self.assertEqual(self.count(), before)
-
-class CallsOverlap(WithState):
-
-    def test_a_slow_call_does_not_hold_a_fast_one(self) -> None:
-        self.start()
-        results: dict = {}
-
-        def slow() -> None:
-            started = time.monotonic()
-            results['slow'] = (cli(['content', 'find', 'tasks'], environment(self.state, True)), time.monotonic() - started)
-        thread = threading.Thread(target=slow)
-        thread.start()
-        time.sleep(0.5)
-        started = time.monotonic()
-        fast = cli(['content', 'hour-id'], environment(self.state, True))
-        fast_time = time.monotonic() - started
-        thread.join(timeout=120)
-        self.assertEqual(fast.returncode, 0)
-        self.assertTrue(fast.stdout.strip().isdigit())
-        self.assertIn('slow', results)
-        self.assertLess(fast_time, results['slow'][1], 'the fast call waited for the slow one')
-
-    def test_many_at_once_each_get_the_commands_own_answer(self) -> None:
-        self.start()
-        argvs = [['content', 'hour-id'], ['commands'], ['content', 'section', 'docs/cognition.md', 'Abstract']] * 3
-        plain = {tuple(argv): cli(argv, environment(None, False)) for argv in argvs}
-        found: list = []
+        requests = [(['content_get_section', 'bundles/memar/memar.md', 'Abstract'], None)] * 8
+        answers: list[tuple[list[str], subprocess.CompletedProcess]] = []
         guard = threading.Lock()
 
-        def one(argv: list[str]) -> None:
-            result = cli(argv, environment(self.state, True))
+        def one(argv: list[str], data: bytes | None) -> None:
+            result = cli(argv, self.env, data)
             with guard:
-                found.append((argv, result))
-        threads = [threading.Thread(target=one, args=(argv,)) for argv in argvs]
+                answers.append((argv, result))
+
+        threads = [threading.Thread(target=one, args=request) for request in requests]
         for thread in threads:
             thread.start()
         for thread in threads:
-            thread.join(timeout=180)
-        self.assertEqual(len(found), len(argvs))
-        for argv, result in found:
-            expected = plain[tuple(argv)]
-            self.assertEqual((result.stdout, result.stderr, result.returncode), (expected.stdout, expected.stderr, expected.returncode), argv)
+            thread.join(timeout=90)
+        self.assertTrue(all(not thread.is_alive() for thread in threads))
+        self.assertEqual(len(answers), len(requests))
+        for argv, result in answers:
+            self.assertEqual(result.returncode, 0, (argv, result.stderr))
+            self.assertIn(b'## Abstract', result.stdout)
+        after = cli(['resident_status'], self.env)
+        self.assertEqual(after.returncode, 0, after.stderr)
+        self.assertEqual(state['pid'], state_file(self.state)['pid'])
+        self.assertEqual(self.count(), before + len(requests) + 2)
+        self.assertIn('0 request processes', after.stdout.decode('utf-8'))
 
-    def test_a_silent_connection_holds_only_itself(self) -> None:
-        state = self.start()
-        with socket.create_connection(('127.0.0.1', state['port']), timeout=10):
-            before = self.count()
-            found = cli(['content', 'hour-id'], environment(self.state, True))
-            self.assertEqual(found.returncode, 0)
-            self.assertEqual(self.count(), before + 1, 'the call was not answered by the process')
-
-class BusyIsDoneInPlace(WithState):
-
-    def test_with_every_worker_busy_a_call_is_done_in_place_and_not_run_twice(self) -> None:
-        env = environment(self.state, True)
-        env['MEMAR_SERVER_WORKERS'] = '1'
-        first = cli(['content', 'hour-id'], env)
-        self.assertEqual(first.returncode, 0)
-        self.assertIsNotNone(wait_for(lambda: state_file(self.state)))
-        wait_for(lambda: cli(['resident', 'status'], environment(self.state, False)).returncode == 0)
-        holder = threading.Thread(target=lambda: cli(['content', 'find', 'tasks'], env))
-        holder.start()
-        time.sleep(0.5)
-        before = self.count()
-        started = time.monotonic()
-        found = cli(['content', 'hour-id'], env)
-        spent = time.monotonic() - started
-        holder.join(timeout=120)
-        self.assertEqual(found.returncode, 0)
-        self.assertTrue(found.stdout.strip().isdigit())
-        self.assertLess(spent, 30)
-        self.assertLessEqual(self.count() - before, 1)
-
-class RefusesAWrongToken(WithState):
-
-    def test_nothing_runs(self) -> None:
-        state = self.start()
-        before = self.count()
-        with socket.create_connection(('127.0.0.1', state['port']), timeout=10) as connection:
-            connection.sendall(json.dumps({'token': 'wrong', 'argv': ['content', 'hour-id'], 'cwd': str(TOP), 'env': {}}).encode() + b'\n')
-            answer = json.loads(connection.makefile('rb').readline())
-        self.assertEqual(answer, {'refused': 'not allowed'})
-        self.assertEqual(self.count(), before)
-
-class EndsWhenIdleOrAsked(WithState):
-
-    def test_idle_ends_it_and_removes_the_state(self) -> None:
-        self.start(idle=3)
-        self.assertTrue(wait_for(lambda: state_file(self.state) is None, 30), 'the process did not end when idle')
-
-    def test_stop_ends_it_and_a_second_serve_ends_at_once(self) -> None:
+    def test_input_reaches_only_the_call_that_reads_it(self) -> None:
         self.start()
-        again = cli(['resident', 'serve'], environment(self.state, False))
-        self.assertEqual(again.returncode, 0)
-        self.assertIn(b'already running', again.stderr)
-        self.assertEqual(cli(['resident', 'stop'], environment(self.state, False)).returncode, 0)
-        self.assertTrue(wait_for(lambda: state_file(self.state) is None, 15))
-        self.assertEqual(cli(['resident', 'status'], environment(self.state, False)).returncode, 1)
+        target = self.state / 'piped.txt'
+        result = cli(['content_write', '--create', str(target)], self.env, b'from a pipe\n')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(target.read_text(encoding='utf-8').strip(), 'from a pipe')
 
-def pool_module():
-    """`_pool.py` loaded by its path: this file is itself named `resident`, so the package of that name is not reachable by import."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location('resident_pool', SCRIPTS / 'services' / 'resident' / 'services' / '_pool.py')
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
+class ResidentLifecycleIsIndependent(WithResident):
 
-class FakeWorker:
+    def test_server_stays_resident_independently_of_invocation_execution(self) -> None:
+        serve = import_module('bundles.memar.services.resident.services.serve')
+        self.assertEqual(serve.IDLE_SECONDS, -1)
+        self.assertEqual(serve.IDLE_ENV, 'MEMAR_SERVER_IDLE')
+        state = self.start(server_idle=-1)
+        time.sleep(2)
+        self.assertIsNotNone(state_file(self.state))
+        self.assertEqual(state['pid'], state_file(self.state)['pid'])
 
-    def __init__(self) -> None:
-        self.stopped = False
+    def test_registered_handler_runs_in_the_resident_with_its_explicit_context(self) -> None:
+        import unittest.mock
+        serve = import_module('bundles.memar.services.resident.services.serve')
+        resident = serve.Resident(top=TOP)
+        seen = []
+        resident.handlers = {'direct': types.SimpleNamespace(KIND='direct', answer=lambda call: seen.append(call) or {'stdout': call['stdin'], 'stderr': '', 'status': 0})}
+        request = {'kind': 'direct', 'cwd': str(TOP), 'env': {'SCOPE': 'call'}, 'stdin': 'input', 'identity': 'rpc-7', 'session': 'mcp-a'}
+        with unittest.mock.patch('subprocess.Popen', side_effect=AssertionError('ordinary invocation started a process')):
+            answer = resident.run(request, lambda: 'unused')
+        self.assertEqual(answer, {'stdout': 'input', 'stderr': '', 'status': 0})
+        self.assertEqual(seen, [request])
+        self.assertFalse(hasattr(resident, 'pool'))
 
-    def stop(self) -> None:
-        self.stopped = True
+    def test_gateway_invokes_loaded_handler_without_starting_a_backend_process(self) -> None:
+        from unittest.mock import patch
+        gateway = import_module('bundles.memar.services.resident.services.gateway').Gateway(TOP)
+        request = {'kind': 'direct', 'fields': {}, 'runs': [], 'cwd': str(TOP), 'env': {}, 'stdin': ''}
+        with patch('subprocess.Popen', side_effect=AssertionError('request execution started a process')):
+            with patch.object(gateway.resident, 'run', return_value={'status': 0, 'stdout': '', 'stderr': ''}) as run:
+                self.assertEqual(gateway.invoke(request), {'status': 0, 'stdout': '', 'stderr': ''})
+        run.assert_called_once_with(request, unittest.mock.ANY)
+        self.assertFalse(hasattr(gateway, 'backend'))
 
-class FilesDoNotReplaceWorkers(unittest.TestCase):
+    def test_gateway_bounds_active_cli_connections_inside_the_resident(self) -> None:
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        gateway = gateway_module.Gateway(TOP)
+        gateway.connections_active = gateway_module.MAX_CONNECTIONS
+        self.assertFalse(gateway._reserve_connection())
+        gateway.connections_active -= 1
+        self.assertTrue(gateway._reserve_connection())
+        self.assertEqual(gateway.connections_active, gateway_module.MAX_CONNECTIONS)
 
-    def setUp(self) -> None:
-        self.project = suite_scratch() / f'resident-pool-{os.getpid()}-{time.time_ns()}'
-        (self.project / 'modules' / 'one').mkdir(parents=True)
-        self.code = self.project / 'modules' / 'one' / 'one.py'
-        self.code.write_text('A = 1\n', encoding='utf-8')
+    def test_gateway_terminates_and_reaps_its_owned_maintenance_children(self) -> None:
+        from unittest.mock import Mock
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        gateway = gateway_module.Gateway(TOP)
+        child = Mock()
+        child.poll.return_value = None
+        child.wait.side_effect = [subprocess.TimeoutExpired('migration', 5), 0]
+        gateway.maintenance_children.append(child)
+        gateway._reap_maintenance_children()
+        child.terminate.assert_called_once_with()
+        child.kill.assert_called_once_with()
+        child.wait.assert_has_calls([unittest.mock.call(timeout=5), unittest.mock.call()])
+        self.assertEqual(gateway.maintenance_children, [])
 
-    def tearDown(self) -> None:
-        remove_tree(self.project)
+    def test_http_context_uses_request_cwd_and_keeps_face_metadata_separate(self) -> None:
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        context = gateway_module.http_invocation_context(
+            {'_meta': {'cwd': 'C:/request/project'}},
+            {'MEMAR_MCP_CWD': 'C:/configured/project', 'TASK_ENV': 'resident'},
+            'C:/server', '127.0.0.1', 'session-9',
+        )
+        self.assertEqual(context, {
+            'cwd': 'C:/request/project',
+            'env': {'MEMAR_MCP_CWD': 'C:/configured/project', 'TASK_ENV': 'resident'},
+            'stdin': '', 'identity': '127.0.0.1', 'session': 'session-9',
+        })
 
-    def pool(self):
-        _pool = pool_module()
-        _pool.Worker = FakeWorker
-        return _pool.Pool(1)
+    def test_http_default_cwd_precedence_is_configuration_repository_then_app_root(self) -> None:
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        configured = gateway_module.http_invocation_context(
+            {}, {'MEMAR_MCP_CWD': 'C:/configured', 'MEMAR_REPO': 'C:/repo'},
+            'C:/process-working', '127.0.0.1', '',
+        )
+        repository = gateway_module.http_invocation_context(
+            {}, {'MEMAR_REPO': 'C:/repo'}, 'C:/application-root',
+            '127.0.0.1', '',
+        )
+        app_root = gateway_module.http_invocation_context(
+            {}, {}, 'C:/application-root', '127.0.0.1', '',
+        )
+        self.assertEqual(configured['cwd'], 'C:/configured')
+        self.assertEqual(repository['cwd'], 'C:/repo')
+        self.assertEqual(app_root['cwd'], 'C:/application-root')
 
-    def test_a_changed_python_file_leaves_the_idle_worker_in_the_pool(self) -> None:
-        pool = self.pool()
-        worker = pool.acquire()
-        pool.release(worker, True)
-        self.code.write_text('A = 22\n', encoding='utf-8')
-        (self.project / 'modules' / 'one' / 'two.py').write_text('', encoding='utf-8')
-        again = pool.acquire()
-        self.assertIs(again, worker)
-        self.assertFalse(worker.stopped)
+    def test_gateway_rejects_excess_http_requests_with_503_and_reaps_server_thread(self) -> None:
+        from unittest.mock import patch
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        endpoint = import_module('machine.mcp_endpoint')
+        gateway = gateway_module.Gateway(TOP)
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            port = probe.getsockname()[1]
+        with patch.object(endpoint, 'port', return_value=port):
+            server = gateway._start_http()
+        for _ in range(gateway_module.MAX_CONNECTIONS):
+            self.assertTrue(gateway.http_slots.acquire(blocking=False))
+        try:
+            with socket.create_connection(('127.0.0.1', port), timeout=3) as connection:
+                connection.sendall(b'POST /mcp HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n')
+                response = connection.recv(128)
+            self.assertTrue(response.startswith(b'HTTP/1.1 503 Service Unavailable'))
+        finally:
+            for _ in range(gateway_module.MAX_CONNECTIONS):
+                gateway.http_slots.release()
+            server.shutdown()
+            server.server_close()
+            gateway.http_thread.join(timeout=5)
+        self.assertFalse(gateway.http_thread.is_alive())
 
-    def test_a_worker_that_died_is_ended_and_the_next_call_gets_another(self) -> None:
-        pool = self.pool()
-        worker = pool.acquire()
-        pool.release(worker, False)
-        self.assertTrue(worker.stopped)
-        other = pool.acquire()
-        self.assertIsNot(other, worker)
+    def test_http_response_closes_idle_keep_alive_connection(self) -> None:
+        import json
+        from unittest.mock import patch
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        endpoint = import_module('machine.mcp_endpoint')
+        gateway = gateway_module.Gateway(TOP)
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            port = probe.getsockname()[1]
+        with patch.object(endpoint, 'port', return_value=port):
+            server = gateway._start_http()
+        message = json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'ping'}).encode('utf-8')
+        request = (b'POST /mcp HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer ' +
+                   gateway.token.encode('ascii') + b'\r\nContent-Type: application/json\r\nContent-Length: ' +
+                   str(len(message)).encode('ascii') + b'\r\n\r\n' + message)
+        try:
+            with patch.object(gateway, 'invoke', return_value={'line': '{"jsonrpc":"2.0","id":1,"result":{}}'}):
+                with socket.create_connection(('127.0.0.1', port), timeout=3) as connection:
+                    connection.sendall(request)
+                    response = connection.recv(4096)
+            self.assertIn(b'Connection: close', response)
+        finally:
+            server.shutdown()
+            server.server_close()
+            gateway.http_thread.join(timeout=5)
+        self.assertFalse(gateway.http_thread.is_alive())
+
+
 if __name__ == '__main__':
     unittest.main()

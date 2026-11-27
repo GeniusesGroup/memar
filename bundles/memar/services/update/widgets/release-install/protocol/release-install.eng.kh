@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Install in "bundles/memar/services/update/widgets/release-install/protocol/release-install.kh"
+
+mt Domain (self Memar_Release_Install) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+mt Summary (self Memar_Release_Install) () (s String) {
+    CharacterRun_From.FromCharacterRun("Build, prepare, and activate one Memar release")(s, VoidError)
+}
+
+mt Overview (self Memar_Release_Install) () (s String) {
+    CharacterRun_From.FromCharacterRun("Takes the Memar source Directory and MEMAR_APP Directory. It composes Release_Build, Release_Write, and Release_Activate in that order. Release_Build verifies the one Memar artifact in client, resident, and MCP-bridge modes, resident-routed CLI/MCP service calls, process naming, concurrent request isolation, and clean resident shutdown before returning. The widget writes and preserves the root launchers, migrates existing MCP app registrations to the MEMAR_APP launcher while preserving unrelated settings, and leaves active sessions undisturbed. It returns the Memar_Release_Identifier only when the pointer is activated; failure before activation keeps the prior release. Executable lookup and registration use MEMAR_APP only; LocalAppData is not an executable root.")(s, VoidError)
+}
+
+mt UserActionNote (self Memar_Release_Install) () (s String) {
+    CharacterRun_FromCharacterRun("")(s, VoidError)
+}
+
+mt DevActionNote (self Memar_Release_Install) () (s String) {
+    CharacterRun_FromCharacterRun("The widget is the caller-facing installation operation because it composes release services.")(s, VoidError)
+}
+

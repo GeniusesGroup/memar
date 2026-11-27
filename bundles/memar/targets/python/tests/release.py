@@ -170,6 +170,16 @@ class StaleRelease(unittest.TestCase):
         self.assertEqual(release.module_file(self.source, 'absent.one'), None)
         self.assertFalse(release.stale(self.source, self.project))
 
+    def test_a_declared_service_alias_is_checked_at_its_bundled_source_path(self) -> None:
+        alias = self.source / 'bundles' / 'memar' / 'services' / 'machine' / 'resident.py'
+        alias.parent.mkdir(parents=True, exist_ok=True)
+        alias.write_text('new = True\n', encoding='utf-8')
+        self.touch(alias, 3000)
+        manifest = self.source / 'bundles' / 'memar' / 'manifest.yaml'
+        manifest.write_text(manifest.read_text(encoding='utf-8') + '  - machine.resident\n', encoding='utf-8')
+        self.assertEqual(release.module_file(self.source, 'machine.resident'), alias)
+        self.assertIn('resident.py', release.stale_why(self.source, self.project))
+
     def test_a_file_no_module_declares_does_not_matter(self) -> None:
         other = self.source / 'other.py'
         other.write_text('y = 1\n', encoding='utf-8')
@@ -342,7 +352,8 @@ class RealBuild(unittest.TestCase):
             executable = folder / release.ARTIFACT_NAME
             self.assertTrue(executable.is_file())
             self.assertEqual(release.current(project), name)
-            environment = {**os.environ, 'MEMAR_APP': str(project), 'MEMAR_REPO': str(TOP), 'MEMAR_SERVER_IDLE': '-1'}
+            environment = {**os.environ, 'MEMAR_APP': str(project), 'MEMAR_REPO': str(TOP),
+                           'MEMAR_SERVER_IDLE': '-1', 'MEMAR_RELEASE_MIGRATION_DISABLED': '1'}
             with socket.socket() as reservation:
                 reservation.bind(('127.0.0.1', 0))
                 environment['MEMAR_MCP_PORT'] = str(reservation.getsockname()[1])
@@ -362,7 +373,9 @@ class RealBuild(unittest.TestCase):
 
             def children(parent: int) -> list[int]:
                 if os.name == 'nt':
-                    found = subprocess.run(['powershell', '-NoProfile', '-Command', f'(Get-CimInstance Win32_Process -Filter "ParentProcessId = {parent}").ProcessId'], capture_output=True, text=True, timeout=10)
+                    # Windows creates a console host for a console subsystem
+                    # executable; it is OS console plumbing, not a Memar worker.
+                    found = subprocess.run(['powershell', '-NoProfile', '-Command', f'(Get-CimInstance Win32_Process -Filter "ParentProcessId = {parent}" | Where-Object Name -ne "conhost.exe").ProcessId'], capture_output=True, text=True, timeout=10)
                     self.assertEqual(found.returncode, 0, found.stderr)
                     return [int(line) for line in found.stdout.splitlines() if line.strip().isdigit()]
                 result = []

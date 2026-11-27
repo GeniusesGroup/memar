@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Memar_Release_Current in "bundles/memar/services/update/services/release-current/protocol/release-current.kh"
+
+tp Domain mt (self Memar_Release_Current) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+}
+
+tp Summary mt (self Memar_Release_Current) () (s String) {
+    CharacterRun_From.FromCharacterRun("Read the installed Memar release name")(s, VoidError)
+}
+
+tp Overview mt (self Memar_Release_Current) () (s String) {
+    CharacterRun_From.FromCharacterRun("Takes the Memar application directory and reads MEMAR_APP/current, then confirms that the named release directory exists under MEMAR_APP. Returns its Memar_Release_Identifier. It may refuse with Error_Memar_Release_NoneInstalled through the Service handler's Error result when the pointer or named release is absent or invalid. It does not inspect other release folders to guess a current one.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Memar_Release_Current) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Memar_Release_Current) () (s String) {
+    CharacterRun_From.FromCharacterRun("The current pointer is the only authority; no directory listing or machine-local fallback is used.")(s, VoidError)
+}
+

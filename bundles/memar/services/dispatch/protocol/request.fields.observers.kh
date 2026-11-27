@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Invocation_Context in "./invocation_context.kh"
+tp Invocation_Selector in "./invocation-selector.kh"
+
+tp Observer_Request_Invocation_Selector ab
+tp GetRequestInvocationSelector mt (self Observer_Request_Invocation_Selector) () (selector Invocation_Selector)
+
+tp Observer_Invocation_Context ab
+tp GetInvocationContext mt (self Observer_Invocation_Context) () (context Invocation_Context)
+

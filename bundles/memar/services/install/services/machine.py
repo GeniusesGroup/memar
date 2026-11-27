@@ -48,10 +48,10 @@ finds the work already done.
 
 MEMAR_REPO and MEMAR_APP take effect for programs started *after* they are written. Other
 programs — your editor, your shell, this task's parent — must be restarted
-before they see it: a running program does not read a new value. This process
-sets it for itself, so the layers `bundles/memar/services/install/install.py` asks after this one, in
-this same process, see it. When this process's own copy disagrees with the
-record, the record is used and the disagreement is printed.
+before they see it: a running program does not read a new value. The resident
+does not change its environment; the current call passes the paths it just
+wrote to the layers it invokes, and later calls resolve the persisted machine
+record independently of their request environment.
 """
 from __future__ import annotations
 from importlib import import_module
@@ -131,7 +131,6 @@ def report_installed(path: Path, *, dry_run: bool=False) -> None:
     app = _application_target()
     app.mkdir(parents=True, exist_ok=True)
     where = write_user_variable(str(app), APP_VARIABLE)
-    os.environ[APP_VARIABLE] = str(app)
     note(f'{APP_VARIABLE} = {app}; written to {where}')
     assessment = import_module('bundles.memar.services.update.services.release_why').why(path, app)
     if not assessment.has_installed_release or not assessment.installed_release_is_current:
@@ -152,8 +151,6 @@ def record(target: Path) -> None:
     app.mkdir(parents=True, exist_ok=True)
     where = write_user_variable(str(target), REPO_VARIABLE)
     app_where = write_user_variable(str(app), APP_VARIABLE)
-    os.environ[REPO_VARIABLE] = str(target)
-    os.environ[APP_VARIABLE] = str(app)
     note(f'{REPO_VARIABLE} = {target}')
     note(f'written to {where}')
     note(f'{APP_VARIABLE} = {app}')
@@ -197,7 +194,7 @@ def register(path: str) -> None:
     finally:
         release_lock(lock)
 
-def check(path: str) -> None:
+def check(path: str, *, stdout=None, stderr=None) -> None:
     """Ask the temporary-directory check a question, and stop.
 
     The refusal printed here is the refusal a record would print, because it is
@@ -206,11 +203,11 @@ def check(path: str) -> None:
     machine that already has Memar on it.
     """
     target = full_path(path)
-    step('Checking a target')
-    note(f'target: {target}')
-    note(f'temporary directory: {temporary_directory()}')
-    refuse_temporary(target, temporary_consequence())
-    note('not refused: that folder is not under the temporary directory')
+    step('Checking a target', file=stdout)
+    note(f'target: {target}', file=stdout)
+    note(f'temporary directory: {temporary_directory()}', file=stdout)
+    refuse_temporary(target, temporary_consequence(), stderr=stderr)
+    note('not refused: that folder is not under the temporary directory', file=stdout)
 
 def print_root() -> None:
     """Print where Memar is, and nothing else.
@@ -239,7 +236,7 @@ def mark_developer() -> None:
     checkout, which is not a project to install into. What the mark is, and where
     it is kept, is `bundles/memar/services/install/services/development.py`'s.
     """
-    checkout = recorded_repo() or _m_memar_location.memar_repository()
+    checkout = recorded_repo() or _m_memar_location.workspace_location(_m_memar_location.URI_Path(''))
     if not is_memar_repository(checkout):
         fail(f'{not_a_repository(checkout)}, so nothing was marked')
     try:

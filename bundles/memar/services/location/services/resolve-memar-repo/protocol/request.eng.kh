@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Resolve_Memar_Repo_Request in "bundles/memar/services/location/services/resolve-memar-repo/protocol/request.kh"
+
+tp Domain mt (self Resolve_Memar_Repo_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Location")(s, VoidError)
+}
+
+tp Summary mt (self Resolve_Memar_Repo_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("The working Directory for a Memar call")(s, VoidError)
+}
+
+tp Overview mt (self Resolve_Memar_Repo_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("Carries the effective configured MEMAR_REPO, when one is present, and the working Directory for the Memar call. The caller resolves setting precedence through the machine environment owner: the persisted user setting is authoritative and the process environment is its fallback. When no setting exists, the resolver searches from the working Directory for a Memar repository. A configured value that is invalid is never treated as absent.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Resolve_Memar_Repo_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Resolve_Memar_Repo_Request) () (s String) {
+    CharacterRun_From.FromCharacterRun("The Directory is supplied through the filesystem-facing adapter.")(s, VoidError)
+}

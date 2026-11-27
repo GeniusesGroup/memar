@@ -22,8 +22,6 @@ Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
 from __future__ import annotations
 from importlib import import_module
-_m_test_scratch = import_module('modules.process.test.services.test_scratch')
-suite_scratch = _m_test_scratch.suite_scratch
 import contextlib
 import io
 import os
@@ -38,11 +36,13 @@ CHECKOUT = SCRIPTS.parent.parent.parent
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(CHECKOUT))
 sys.dont_write_bytecode = True
+_m_test_scratch = import_module('modules.process.test.services.test_scratch')
+suite_scratch = _m_test_scratch.suite_scratch
 import machine.env_path as env_path
 import bundles.memar.services.install.services.machine as machine_layer
 
 class RecordPutsTheCommandOnPath(unittest.TestCase):
-    """The installer asks for the release bin folder and nowhere else."""
+    """The installer asks for the application root and nowhere else."""
 
     def setUp(self) -> None:
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
@@ -70,17 +70,30 @@ class RecordPutsTheCommandOnPath(unittest.TestCase):
         machine_layer.ensure_on_path = fake_ensure
         self.addCleanup(setattr, machine_layer, 'ensure_on_path', saved_ensure)
         saved_write = machine_layer.write_user_variable
-        machine_layer.write_user_variable = lambda value: 'stubbed'
+        machine_layer.write_user_variable = lambda value, variable=None: 'stubbed'
         self.addCleanup(setattr, machine_layer, 'write_user_variable', saved_write)
         saved_extensions = machine_layer.install_extensions
         machine_layer.install_extensions = lambda target: None
         self.addCleanup(setattr, machine_layer, 'install_extensions', saved_extensions)
+        saved_target = machine_layer._application_target
+        machine_layer._application_target = lambda: self.checkout
+        self.addCleanup(setattr, machine_layer, '_application_target', saved_target)
+        saved_startup = machine_layer.ensure_resident_startup
+        machine_layer.ensure_resident_startup = lambda root: None
+        self.addCleanup(setattr, machine_layer, 'ensure_resident_startup', saved_startup)
+        saved_icon = machine_layer.install_khayyam_file_icon
+        machine_layer.install_khayyam_file_icon = lambda target: None
+        self.addCleanup(setattr, machine_layer, 'install_khayyam_file_icon', saved_icon)
+        release_install = import_module('bundles.memar.services.update.services.release_install')
+        saved_install = release_install.install
+        release_install.install = lambda source, app: 'test-release'
+        self.addCleanup(setattr, release_install, 'install', saved_install)
 
     def record_it(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):
             machine_layer.record(self.checkout)
 
-    def test_recording_asks_for_the_release_bin_to_go_on_path(self):
+    def test_recording_asks_for_the_application_root_to_go_on_path(self):
         self.record_it()
         self.assertTrue(self.asked, 'record() never reached the PATH step')
         releases = import_module('bundles.memar.targets.python.release')

@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Dispatch_Success_Frame in "./success-frame.kh"
+
+mt Summary (self Dispatch_Success_Frame) () (s str) {
+    return "the versioned successful invocation answer"
+}
+
+mt Overview (self Dispatch_Success_Frame) () (s str) {
+    return "A success line contains one Dispatch_Wire_Version and one Server_Answer encoded with the declared frame Codec. Server_Answer contains Process_Response, whose Type and Codec identify the response payload, plus invocation status and distinct standard-output and standard-error text. It contains no Handler Error. A client accepts exactly one success or one failure frame for a request identifier."
+}
+

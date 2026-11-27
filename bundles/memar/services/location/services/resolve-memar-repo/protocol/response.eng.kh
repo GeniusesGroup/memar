@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Resolve_Memar_Repo_Response in "bundles/memar/services/location/services/resolve-memar-repo/protocol/response.kh"
+
+tp Domain mt (self Resolve_Memar_Repo_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Location")(s, VoidError)
+}
+
+tp Summary mt (self Resolve_Memar_Repo_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("The resolved Memar root Directory")(s, VoidError)
+}
+
+tp Overview mt (self Resolve_Memar_Repo_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("Returns the configured MEMAR_REPO Directory when one is present and valid, or the nearest Memar repository Directory found from the request's working Directory when no setting is present. An invalid configured value is an error and never causes fallback. The response identifies the Memar source repository, not a consumer project's root.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Resolve_Memar_Repo_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Resolve_Memar_Repo_Response) () (s String) {
+    CharacterRun_From.FromCharacterRun("The returned Directory abstraction belongs to the filesystem module.")(s, VoidError)
+}

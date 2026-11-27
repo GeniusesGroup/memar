@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Release_Migration in "bundles/memar/services/update/widgets/release-migration/protocol/release-migration.kh"
+
+tp Domain mt (self Release_Migration) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memar Update")(s, VoidError)
+}
+
+tp Summary mt (self Release_Migration) () (s String) {
+    CharacterRun_From.FromCharacterRun("Schedules bounded release migration work outside the request-serving process and gates later release retirement")(s, VoidError)
+}
+
+tp Overview mt (self Release_Migration) () (s String) {
+    CharacterRun_From.FromCharacterRun("The active resident calls Schedule after its server role starts. In a transitional artifact, Schedule enumerates registered projects through Software's structured project-list API, starts a checkpointed migration process for each project, and returns immediately; request serving continues in the resident. These children use the same verified artifact and active release code. They are maintenance jobs, never request workers. The resident tracks each child and terminates and reaps unfinished jobs during orderly shutdown; interruption is safe because migration state persists per project. Task_MigrateContentLabels stores its phase and opaque cursors in each project's existing Graph_Store, the same store that holds Type_Is and Label relations. Task Timeline text remains in its existing Task Store and is accessed only through Task/Timeline APIs. Conversion, full verification and targeted acceptance each advance in bounded pages. Full verification restarts if Graph_Store changes before completion. Can_Retire_Legacy_Read is checked before retirement; it reads each registered project's accepted checkpoint and compares the current Graph_Store fingerprint. An unavailable or newly registered project keeps the gate closed. A candidate is either a complete transitional runtime or a retired runtime with no decoder, migrator or migration job module; partial combinations are refused. The retired artifact retains the checkpoint reader and gate but contains no migration role, so startup scheduling is a no-op. The release introducing migration keeps the parser only in the migration job and never uses it for ordinary reads. Isolation is retained for this single maintenance operation because it migrates legacy graph data while the resident continues serving requests; it creates no process per call.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Release_Migration) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Release_Migration) () (s String) {
+    CharacterRun_From.FromCharacterRun("The maintenance job is scheduled from the resident's active release after the listener is ready, not from code still building or activating another release. It resolves its executable at MEMAR_APP/<release>/Memar.exe or MEMAR_APP/<release>/Memar and is supervised by the persisted per-project migration phase; it is not a request worker, a new executable or a data store.")(s, VoidError)
+}

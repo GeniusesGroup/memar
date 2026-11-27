@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""resident/services/serve.py — `memar resident serve`: the resident process, which answers the command's calls over a local socket.
+"""resident/services/serve.py — `memar resident_serve`: the server, which answers requests over a local socket.
 
-**What it is.** Workers of `memar mcp serve` (`mcp/services/_worker.py`) behind a socket on 127.0.0.1 instead of an agent
-app's stdio: each worker holds Memar loaded and runs a call through the router's own `main` as the command would. The
-process itself loads none of that, so it is small. The command's side, `machine/resident.py`, says when a call is handed
-to it and when it is not; `_pool.py` says how calls overlap, in workers of their own.
+**What it is.** A request has a kind. The server finds the handler of that kind among the modules the release
+declares as `<bundle>.<part>.handler`, gives it the request and sends back what it answers; a request of the kind
+`run` is the face-neutral one (fields and the names of the runs), answered by `dispatch.py`. The server knows no
+kind by name: what a kind means, a command line or a relayed message or any other way of asking, is the handler's,
+and a new way of asking is a new handler, not a change here. The command's side, `machine/resident.py`, says
+how a client finds the server and starts it.
 
-**One process a checkout.** It writes `temp/resident/state.json` (port, token, process id) once it listens, and
-removes it when it ends; one that finds a live process behind an existing state file ends at once. The token is
-made at start and is sent back by every client; a request without it is refused and nothing runs.
+**One resident server per installed application.** The resident writes a stable local locator (port, token, process
+id) once it listens and owns the CLI request socket, MCP HTTP listener, imported service modules and their caches.
+Requests execute in this same process; there is no backend process behind the resident.
+Installed releases share `MEMAR_APP/.resident/state.json`; a source run uses
+`MEMAR_REPO/temp/resident/state.json` when no installed `MEMAR_APP/current` exists. The locator remains after shutdown and is overwritten at the next start;
+a client must connect and authenticate, so a stale locator does not mean the process is live. A request without
+the token is refused and nothing runs.
 
-**Every connection has a thread**, so a slow call, a silent connection or a stuck worker holds only its own. A call that
-finds no worker free within a few seconds is refused as busy, and the command does it in its own process. **It ends**
-after `IDLE_SECONDS` without a call (`MEMAR_SERVER_IDLE` sets another, in seconds), when asked to by `memar resident
-stop`, or when its state file is gone or names another process. `MEMAR_SERVER_WORKERS` sets the most workers (4).
+**Every admitted connection has a thread** to read its request, up to the gateway's 64-connection limit for each face.
+Handlers execute in the resident, so imported service modules and caches are shared. Each request carries cwd,
+environment, stdin, identity, and session explicitly. Dispatch does not alter process-wide cwd, environment or
+standard streams. The resident stays warm by default
+(`MEMAR_SERVER_IDLE=-1`); `0` exits after active work drains. Stop closes admission and drains accepted work.
 """
 from __future__ import annotations
 import argparse
@@ -29,31 +36,36 @@ import threading
 import time
 from pathlib import Path
 from machine.resident import STATE, ask, folder, read_line, state_of
-from resident.services._pool import Pool
 from importlib import import_module
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
-project_root = _m_memar_location.project_root
 COMMAND = 'serve'
-IDLE_SECONDS = 30 * 60
+IDLE_SECONDS = -1
 IDLE_ENV = 'MEMAR_SERVER_IDLE'
-WORKERS = 4
-WORKERS_ENV = 'MEMAR_SERVER_WORKERS'
-TICK_SECONDS = 2.0
-RUN = 'memar/run'
+TICK_SECONDS = 0.25
+RUN_KIND = 'run'
 SLOW_LOG = 'slow.log'
 SLOW_SECONDS = 5.0
 REQUEST_SECONDS = 30
 FINISH_SECONDS = 10
 
 def describe(verbs):
-    verbs.add_parser(COMMAND, help='run the resident process in this terminal until it ends', description="Run the resident process: listen on 127.0.0.1, answer the `memar` command's calls, end after\na while without one (MEMAR_SERVER_IDLE seconds, 1800 by default) or on `memar resident stop`.\nA call starts it by itself, detached, unless MEMAR_SERVER=0; a person runs this to watch it.", formatter_class=argparse.RawDescriptionHelpFormatter)
+    verbs.add_parser(COMMAND, help='run the resident process in this terminal until stopped', description="Run the resident process: listen on 127.0.0.1 and answer the `memar` command's calls.\nMEMAR_SERVER_IDLE is seconds: -1 keeps the resident warm (default), 0 exits after active work drains,\nand a positive number sets its idle lifetime. The resident drains accepted calls before stopping.", formatter_class=argparse.RawDescriptionHelpFormatter)
     return run
 
-def write_state(top: Path, port: int, token: str) -> Path:
+def release_of(top: Path) -> str | None:
+    if getattr(sys, 'frozen', False):
+        return Path(sys.executable).resolve().parent.name
+    try:
+        return str(import_module('bundles.memar.services.update.services.release_current').current(top))
+    except Exception:
+        return None
+
+def write_state(top: Path, port: int, token: str, release: str | None) -> Path:
     path = folder(top) / STATE
     path.parent.mkdir(parents=True, exist_ok=True)
     scratch = path.with_suffix(f'.{os.getpid()}.tmp')
-    scratch.write_text(json.dumps({'pid': os.getpid(), 'port': port, 'token': token, 'started': time.time()}), encoding='utf-8')
+    scratch.write_text(json.dumps({'pid': os.getpid(), 'port': port, 'token': token, 'release': release,
+                                   'gateway': True, 'started': time.time()}), encoding='utf-8')
     os.replace(scratch, path)
     return path
 
@@ -75,35 +87,73 @@ def ours(top: Path, token: str) -> bool:
 def sent(connection, message: dict) -> None:
     connection.sendall(json.dumps(message, ensure_ascii=False).encode('utf-8') + b'\n')
 
+
 class Resident:
 
-    def __init__(self, top: Path | None=None, workers: int=WORKERS) -> None:
-        self.top = project_root() if top is None else top
-        self.pool = Pool(workers)
-        self.token = secrets.token_hex(16)
+    def __init__(self, top: Path | None=None, token: str | None=None) -> None:
+        if top is not None:
+            self.top = top
+        elif getattr(sys, 'frozen', False):
+            self.top = Path(sys.executable).resolve().parents[1]
+        else:
+            self.top = _m_memar_location.workspace_location(_m_memar_location.URI_Path(''))
+        self.token = token or secrets.token_hex(16)
         self.stopping = False
         self.answered = 0
         self.active = 0
         self.last = time.monotonic()
+        self.cwd = os.getcwd()
+        self.env = dict(os.environ)
+        self.release = release_of(self.top)
         self.guard = threading.Lock()
+        self.handlers_lock = threading.Lock()
+        self.handlers = None
 
-    def run(self, worker, call: dict) -> dict:
-        """The answer to one Server_Call (fields, runs, cwd, env, stdin) run by WORKER."""
+    def handler_of(self, call: dict):
+        """The module that answers the kind of CALL: None for the face-neutral kind, a refusal for a kind nobody handles."""
+        kind = call.get('kind', RUN_KIND)
+        if kind in (RUN_KIND, 'words'):
+            return None
+        if self.handlers is None:
+            with self.handlers_lock:
+                if self.handlers is None:
+                    names = import_module('modules.knowledge.label.primitive.declared_label').DeclaredLabel.declared_modules()
+                    handlers = {}
+                    for name in names:
+                        if name.startswith('bundles.') and name.endswith('.handler'):
+                            module = import_module(name)
+                            handlers[module.KIND] = module
+                    self.handlers = handlers
+        if kind not in self.handlers:
+            raise KeyError(kind)
+        return self.handlers[kind]
+
+    def run(self, call: dict, fetch_stdin) -> dict:
+        """Run an accepted request in this resident, with explicit request context."""
         with self.guard:
             self.answered += 1
-            identity = self.answered
-        params = {key: call[key] for key in ('fields', 'runs', 'cwd', 'env', 'stdin') if key in call}
-        request = {'jsonrpc': '2.0', 'id': identity, 'method': RUN, 'params': params}
-        line = self.pool.ask(worker, json.dumps(request, ensure_ascii=False).encode('utf-8'))
-        if line is None:
-            return {'failed': 'the worker stopped before it answered'}
-        answer = json.loads(line)
-        if 'result' in answer:
-            return answer['result']
-        return {'failed': answer.get('error', {}).get('message', 'the worker failed')}
+        try:
+            handler = self.handler_of(call)
+        except KeyError as kind:
+            return {'failed': f'no handler answers a request of kind {kind}'}
+        request = dict(call)
+        request.setdefault('cwd', self.cwd)
+        request.setdefault('env', dict(self.env))
+        if request.get('stdin_lazy'):
+            request['stdin'] = fetch_stdin
+        else:
+            request.setdefault('stdin', '')
+        try:
+            if request.get('kind') == 'words':
+                return import_module('bundles.memar_adaptor.cli.handler').answer(request)
+            if handler is None:
+                return import_module('bundles.memar.services.dispatch.dispatch').handle(request)
+            return handler.answer(request)
+        except Exception as failure:
+            return {'failed': f'{type(failure).__name__}: {failure}'}
 
     def handle(self, connection) -> None:
-        """One connection: a request line, then its answer; each call with a worker to itself."""
+        """One connection: a request line, then its answer from the resident."""
         with self.guard:
             self.active += 1
         try:
@@ -128,37 +178,62 @@ class Resident:
             sent(connection, {'refused': 'not allowed'})
             return
         if call.get('ping'):
-            sent(connection, {'pid': os.getpid(), 'calls': self.answered, 'workers': self.pool.live})
+            sent(connection, {'pid': os.getpid(), 'calls': self.answered, 'workers': 0})
             return
         if call.get('stop'):
             self.stopping = True
             sent(connection, {'stopped': True})
             return
-        if not isinstance(call.get('fields'), dict) or not isinstance(call.get('runs'), list):
-            sent(connection, {'refused': 'a Server_Call has fields and runs'})
+        scheduled = call.get('schedule')
+        if isinstance(scheduled, dict):
+            try:
+                self.handler_of(scheduled)
+            except KeyError:
+                sent(connection, {'refused': 'no handler answers the scheduled request kind'})
+                return
+            if scheduled.get('kind', RUN_KIND) == RUN_KIND and not (isinstance(scheduled.get('fields'), dict) and isinstance(scheduled.get('runs'), list)):
+                sent(connection, {'refused': 'a scheduled request of the kind run has fields and runs'})
+                return
+            with self.guard:
+                self.active += 1
+            sent(connection, {'scheduled': True})
+            threading.Thread(target=self.run_scheduled, args=(scheduled,), daemon=True).start()
+            return
+        try:
+            self.handler_of(call)
+        except KeyError:
+            sent(connection, {'refused': 'no handler answers that kind of request'})
+            return
+        if call.get('kind', RUN_KIND) == RUN_KIND and not (isinstance(call.get('fields'), dict) and isinstance(call.get('runs'), list)):
+            sent(connection, {'refused': 'a request of the kind run has fields and runs'})
             return
         if gone(connection):
             return
-        worker = self.pool.acquire()
-        if worker is None:
-            sent(connection, {'refused': 'busy'})
-            return
-        healthy = False
+        connection.settimeout(None)
+        sent(connection, {'taken': True})
+        started = time.monotonic()
+        answer = self.run(call, lambda: self.fetch_stdin(connection))
+        sent(connection, answer)
+        spent = time.monotonic() - started
+        if spent > SLOW_SECONDS:
+            self.note(f"{spent:.1f}s for a request of kind {call.get('kind', RUN_KIND)}")
+
+    def run_scheduled(self, call: dict) -> None:
         try:
-            if gone(connection):
-                healthy = True
-                return
-            connection.settimeout(None)
-            sent(connection, {'taken': True})
-            started = time.monotonic()
-            answer = self.run(worker, call)
-            healthy = 'failed' not in answer
-            sent(connection, answer)
-            spent = time.monotonic() - started
-            if spent > SLOW_SECONDS:
-                self.note(f"{spent:.1f}s for {call.get('runs')!r}")
+            self.run(call, lambda: '')
         finally:
-            self.pool.release(worker, healthy)
+            with self.guard:
+                self.active -= 1
+                self.last = time.monotonic()
+
+    def fetch_stdin(self, connection) -> str:
+        """The client's standard input, asked for when a run first reads it: the client reads it then, not before."""
+        sent(connection, {'need': 'stdin'})
+        try:
+            reply = json.loads(read_line(connection))
+        except ValueError:
+            return ''
+        return reply.get('stdin', '') if isinstance(reply, dict) and isinstance(reply.get('stdin', ''), str) else ''
 
     def note(self, message: str) -> None:
         """A line in `slow.log` beside the state file, for the next person who wonders why a call took long."""
@@ -168,52 +243,34 @@ class Resident:
         except OSError:
             pass
 
-    def serve(self, idle: float) -> None:
+    def serve(self, idle: float, *, port: int=0, publish: bool=True, after_listen=None) -> None:
         listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        listener.bind(('127.0.0.1', 0))
+        listener.bind(('127.0.0.1', port))
         listener.listen(64)
+        if after_listen is not None:
+            after_listen()
         listener.settimeout(TICK_SECONDS)
-        write_state(self.top, listener.getsockname()[1], self.token)
-        threading.Thread(target=self.pool.warm, daemon=True).start()
+        if publish:
+            write_state(self.top, listener.getsockname()[1], self.token, None)
         try:
             while not self.stopping:
                 try:
                     connection, _ = listener.accept()
                 except socket.timeout:
-                    self.pool.reap()
                     with self.guard:
-                        quiet = self.active == 0 and time.monotonic() - self.last > idle
-                    if quiet or not ours(self.top, self.token):
+                        quiet = idle >= 0 and self.answered > 0 and self.active == 0 and (idle == 0 or time.monotonic() - self.last >= idle)
+                    if quiet or (publish and not ours(self.top, self.token)):
                         return
                     continue
                 threading.Thread(target=self.handle, args=(connection,), daemon=True).start()
         finally:
             listener.close()
-            end = time.monotonic() + FINISH_SECONDS
-            while self.active and time.monotonic() < end:
+            while self.active:
                 time.sleep(0.05)
-            self.pool.close()
-            if ours(self.top, self.token):
-                try:
-                    (folder(self.top) / STATE).unlink()
-                except OSError:
-                    pass
 
 def serve_forever() -> int:
-    """The process: what `memar resident serve` runs, and what the command starts without the router."""
-    if ask(project_root(), {'ping': True}) is not None:
-        print('memar: a resident process is already running.', file=sys.stderr)
-        return 0
-    try:
-        idle = float(os.environ.get(IDLE_ENV, IDLE_SECONDS))
-    except ValueError:
-        idle = IDLE_SECONDS
-    try:
-        workers = int(os.environ.get(WORKERS_ENV, WORKERS))
-    except ValueError:
-        workers = WORKERS
-    Resident(workers=workers).serve(idle)
-    return 0
+    """Run the single resident process that owns the CLI and MCP listeners and request handlers."""
+    return import_module('bundles.memar.services.resident.services.gateway').serve_forever()
 
 def run(args: argparse.Namespace) -> int:
     return serve_forever()

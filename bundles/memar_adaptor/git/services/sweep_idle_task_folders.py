@@ -9,7 +9,6 @@ scratch_root = _m_memar_location.scratch_root
 _m_fs_lock = import_module('bundles.memar_adaptor.fs.services.fs_lock')
 claim_today = _m_fs_lock.claim_today
 _m_fs_trash = import_module('bundles.memar_adaptor.fs.services.fs_trash')
-import contextlib
 import io
 import os
 import sys
@@ -67,8 +66,7 @@ def trim_log() -> None:
         print(f'warning: the task log could not be trimmed ({error})', file=sys.stderr)
         return
     try:
-        with contextlib.redirect_stderr(io.StringIO()):
-            _m_fs_trash.soft_delete(aside)
+        _m_fs_trash.soft_delete(aside, stderr=io.StringIO())
     except (OSError, SystemExit):
         pass
 

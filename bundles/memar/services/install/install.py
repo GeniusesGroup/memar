@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""bundles/memar/services/install/install.py — `memar install`: record where Memar lives, then settle the machine and everything around it.
+"""bundles/memar/services/install/install.py — `memar memar_install`: record where Memar lives, then settle the machine and everything around it.
 
 **Two audiences, two texts, and this file is where each lives.** `description`
-below is what `memar install --help` prints: it is addressed to whoever is
+below is what `memar memar_install --help` prints: it is addressed to whoever is
 putting Memar on a machine, and it says what the run does and what the person
 must do afterwards, and stops. Everything from here down is addressed to whoever
 opens this file, and it is here rather than in the help output because the
@@ -15,7 +15,7 @@ twice.
 
 This verb is the bootstrap's only step once it holds the architecture:
 `install.sh` and `install.ps1` obtain Memar — the repository is a git checkout,
-so obtaining it is a clone — and then hand the run to `memar install` in that
+so obtaining it is a clone — and then hand the run to `memar memar_install` in that
 checkout, where the rest of the architecture sits on disk.
 
 **A bare run installs everything, in the only order that works.** Three layers,
@@ -46,7 +46,7 @@ install. Its output reaches the reader as it happens, uncaptured. The location
 the machine layer records is set in this process's environment, so the layers
 after it see it as the children saw it in theirs.
 
-With neither a folder nor a question named: with MEMAR_ROOT already naming a
+With neither a folder nor a question named: with MEMAR_REPO already naming a
 Memar repository, this says where Memar is and stops, so re-running costs
 nothing; with nothing recorded, this records the checkout this file is in, which
 is the one the bootstrap obtained and the only one a file in this folder can
@@ -62,7 +62,6 @@ Usage is the interface. Do not duplicate these recipes as prose catalogs.
 from __future__ import annotations
 from importlib import import_module
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
-project_root = _m_memar_location.project_root
 import argparse
 import sys
 import traceback
@@ -71,10 +70,10 @@ VERB = 'install'
 SUMMARY = 'put Memar on this machine, and into the project you name'
 
 def description() -> str:
-    """What `memar install --help` prints; built when the verb runs, so the two project flags come from their types without a top-level import."""
+    """What `memar memar_install --help` prints; built when the verb runs, so the two project flags come from their types without a top-level import."""
     from modules.computer.software.primitive.project_name import ProjectName
     from modules.computer.software.primitive.project_path import ProjectPath
-    return f"memar install — put Memar on this machine, and into the project you name\n\nOne run installs three layers, in the only order that works:\n\n  - onto this machine: where Memar lives, the `memar` command on your PATH, and\n    the editor extensions this checkout ships;\n  - into the project you name with {ProjectName.either_words()}, if it is one,\n    and the project is registered with Memar under its folder's name (a project\n    already registered is left as it is; a name another project holds is\n    reported, and nothing is renamed);\n    the folder you run it from is never read, so with none named this layer says so;\n  - into the AI agent apps this machine has.\n\nEach layer prints what it did. Running it again is safe and costs nothing: a\nlayer with nothing to do says so.\n\nIf Memar is already installed, a bare run says where it is and stops.\n\nWhat you must do afterwards: **restart your shell and your editor.** Where Memar\nlives is written as an environment variable, and a program that was already\nrunning when it was written does not read it.\n\nThis needs Python 3 and a Memar checkout. If you do not have one, run\n`install.sh` (POSIX) or `install.ps1` (Windows) first — those fetch the\ncheckout, and this runs from inside it.\n\nGetting Memar somewhere else, or asking whether a folder would be accepted:\n\n    memar install --register ~/src/memar   point Memar at a checkout you already have\n    memar install --check /tmp/Memar       would an install there be refused? writes nothing\n    memar install --root                  print where Memar is, one line\n    memar install {ProjectName.FLAG} {ProjectName.METAVAR}           also put Memar into that project: a name `memar software`\n                                          knows\n    memar install {ProjectPath.FLAG} {ProjectPath.METAVAR}     also put Memar into the project whose folder is {ProjectPath.METAVAR}\n    memar install --machine-only          settle this machine and skip the project and the apps\n    memar install --developer             you develop Memar in this checkout: no update moves it\n"
+    return f"memar memar_install — put Memar on this machine, and into the project you name\n\nOne run installs three layers, in the only order that works:\n\n  - onto this machine: where Memar lives, the `memar` command on your PATH, and\n    the editor extensions this checkout ships;\n  - into the project you name with {ProjectName.either_words()}, if it is one,\n    and the project is registered with Memar under its folder's name (a project\n    already registered is left as it is; a name another project holds is\n    reported, and nothing is renamed);\n    the folder you run it from is never read, so with none named this layer says so;\n  - into the AI agent apps this machine has.\n\nEach layer prints what it did. Running it again is safe and costs nothing: a\nlayer with nothing to do says so.\n\nIf Memar is already installed, a bare run says where it is and stops.\n\nWhat you must do afterwards: **restart your shell and your editor.** Where Memar\nlives is written as an environment variable, and a program that was already\nrunning when it was written does not read it.\n\nThis needs Python 3 and a Memar checkout. If you do not have one, run\n`install.sh` (POSIX) or `install.ps1` (Windows) first — those fetch the\ncheckout, and this runs from inside it.\n\nGetting Memar somewhere else, or asking whether a folder would be accepted:\n\n    memar memar_install --register ~/src/memar   point Memar at a checkout you already have\n    memar memar_install --check /tmp/Memar       would an install there be refused? writes nothing\n    memar memar_install --root                  print where Memar is, one line\n    memar memar_install {ProjectName.FLAG} {ProjectName.METAVAR}           also put Memar into that project: a name `memar software`\n                                          knows\n    memar memar_install {ProjectPath.FLAG} {ProjectPath.METAVAR}     also put Memar into the project whose folder is {ProjectPath.METAVAR}\n    memar memar_install --machine-only          settle this machine and skip the project and the apps\n    memar memar_install --developer             you develop Memar in this checkout: no update moves it\n"
 
 def ask_layer(answer: Callable[[], object]) -> int:
     """Run one layer in this process; the exit status it would have ended a process with.
@@ -117,12 +116,13 @@ def into_project_and_apps(project=None, *, dry_run: bool=False) -> None:
     ask_layer(lambda: install_apps_mcp.into_apps(dry_run=dry_run))
 
 def run(args: argparse.Namespace) -> int:
-    from machine.env_location import recorded_root
+    from machine.env_location import recorded_repo
     from bundles.memar.services.install.services import machine
     from modules.computer.software.services.project_find import project_from_args
     project = project_from_args(args)
     if args.check:
-        machine.check(args.check)
+        context = getattr(args, 'context', None)
+        machine.check(args.check, stdout=getattr(context, 'stdout', None), stderr=getattr(context, 'stderr', None))
         return 0
     if args.root:
         machine.print_root()
@@ -134,13 +134,13 @@ def run(args: argparse.Namespace) -> int:
         machine.register(args.register)
         into_project_and_apps(project, dry_run=args.dry_run)
         return 0
-    installed = recorded_root()
+    installed = recorded_repo()
     if installed is not None:
         machine.report_installed(installed, dry_run=args.dry_run)
         if not args.machine_only:
             into_project_and_apps(project, dry_run=args.dry_run)
         return 0
-    machine.register(str(project_root()))
+    machine.register(str(_m_memar_location.workspace_location(_m_memar_location.URI_Path(''))))
     into_project_and_apps(project, dry_run=args.dry_run)
     return 0
 

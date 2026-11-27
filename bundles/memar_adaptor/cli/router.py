@@ -8,8 +8,8 @@ The describe/group contract below describes the internal compatibility bridge on
 or the intended Khayyam implementation. Explicit service Details take precedence over provisional legacy details;
 the shared call-name operation owns the public lookup key. Loading this bridge in the Python server remains debt.
 
-    memar <verb>              what it routes to; run `memar --help`
-    memar --help              what Memar is, and the verbs its services declare
+    memar <call>              a Memar operation
+    memar --help              what Memar is and where to find available operations
 
 This file routes and nothing else, and it knows no verb: only which module holds
 each domain. Every module of a domain, its own file and each file in its
@@ -40,9 +40,9 @@ that declares imports nothing heavy at module level, because every invocation
 imports every service to assemble the command line.
 
 **Two audiences, two texts.** `memar --help` is addressed to a person who has
-Memar and wants to know what it is and what it does for them: it says what
-Memar is, which is the command's own and so held here, and lists what the
-services declare. The design above is addressed to whoever opens this file.
+Memar and wants to know what it is and where to find available operations. It
+does not reproduce the service catalog. The design above is addressed to
+whoever opens this file.
 
 **Each help states its own work, and no sub-verb's** (owner, 2026-10-14). A
 domain verb's overview says what the domain is, the words its sub-verbs share,
@@ -64,9 +64,9 @@ type.
 constrains a host tool the framework has no claim to does not belong on the
 shelf — each `git_*` call's `--help` says why those verbs are a bundle's and not a path-invoked constraint script.
 
-The active shell entry after install is `bin/memar` / `bin/memar.cmd`, which
-starts the compiled release. This file is what the current release build still
-copies as its entry, and a development entry when no release exists. The
+The active shell entry after install is `MEMAR_APP/memar` / `MEMAR_APP/memar.cmd`,
+which starts the compiled release under `MEMAR_APP/current`. This file is what
+the current release build still copies as its entry, and a development entry when no release exists. The
 command-line face lives in the `cli` part of the `memar_adaptor` bundle so the
 server carries none of the shell surface.
 
@@ -78,7 +78,9 @@ from __future__ import annotations
 import argparse
 import functools
 import importlib
+import inspect
 import sys
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Callable, Iterable, NamedTuple
 
@@ -114,7 +116,7 @@ DESCRIBE = "describe"
 DECLARATIONS = "DECLARATIONS"
 ROOTS = ("modules", "modules-plugable", "bundles")
 SHELF = ("bundles", "memar", SERVICES)
-# The face's own services (`memar memar_commands`) are verbs of the root, not of a domain.
+# The face's own services (`memar_install`, `memar_update`, …) are verbs of the root, not of a domain.
 FACE_HOME = "bundles/memar_adaptor/cli"
 NOT_MODULES = frozenset({*CAPABILITY_ROLES, *role_folders(), "node_modules", "__pycache__"})
 RUN_REF_PREFIX = "_memar_run_ref_"
@@ -128,23 +130,15 @@ from face_policy import NOT_HANDED_OVER, run_ref
 # the flat service name (`module_ensure_folders`), never a nested `memar <domain> <verb>`. Debt: a domain twin file still
 # lets a stem prefix pick an owner here; a redesign should place each service by its own declared Domain and Name alone.
 DOMAIN_SEPARATOR = "_"
-VERB_METAVAR = "<verb>"
+VERB_METAVAR = "CALL"
 HELP_WORDS = ("help",)
 RUN_PREFIX = "_memar_run_"
 
 ABOUT = """memar — Memar, a development framework whose model is written down
 
-Memar keeps its design model, its rules, and its language sources as documents
-in a checkout, and this is the one command that reaches them.
+Memar keeps its design model, rules, and language sources as documents in a checkout."""
 
-List every call with `memar memar_commands` (one flat name each, the same for CLI and MCP).
-Each call's own `--help` defines the words that are its own."""
-
-EPILOG = """List every call with `memar memar_commands`. Ask one call with `--help` for what it accepts.
-
-Before deleting, moving, restoring, or committing files, read the applicable git or
-filesystem service's help from the calls `memar memar_commands` lists.
-For putting text into a file, use `memar content_write` and `memar content_edit`."""
+EPILOG = """Run `memar WORDS --help` for one call. There is no dump-all-commands face."""
 
 
 class Verbs:
@@ -173,6 +167,30 @@ class Verbs:
     def registered(self) -> dict[str, argparse.ArgumentParser]:
         return dict(self.group.choices) if self.group is not None else {}
 
+_ACTIVE_CONTEXT = ContextVar('memar_cli_invocation_context', default=None)
+
+
+class InvocationArgumentParser(argparse.ArgumentParser):
+    """An argparse parser whose help and errors write to the active invocation's streams."""
+
+    def _print_message(self, message, file=None):
+        context = _ACTIVE_CONTEXT.get()
+        if context is not None:
+            target = sys.stderr if file is None else file
+            if target is sys.stdout:
+                file = context.stdout
+            elif target is sys.stderr:
+                file = context.stderr
+        super()._print_message(message, file)
+
+
+def parse_in_context(parser: argparse.ArgumentParser, args: list[str], context=None):
+    token = _ACTIVE_CONTEXT.set(context)
+    try:
+        return parser.parse_args(args)
+    finally:
+        _ACTIVE_CONTEXT.reset(token)
+
 
 class Entry(NamedTuple):
     """One file that may declare verbs: where it is imported from, which domain it goes under, and how it is shown to a reader."""
@@ -187,6 +205,11 @@ def placed(name: str) -> tuple[tuple[str, ...], str | None] | None:
     parts = name.split(".")
     if parts[0] not in ROOTS:
         return None
+    nested_widget_service = (
+        len(parts) > 5
+        and parts[-2] == SERVICES
+        and parts[-4] == WIDGETS
+    )
     # Capability package: …/services|widgets/<name>/<name>.py — before twin detection,
     # because those role folders would refuse a twin whose path holds them.
     # Not under the memar shelf: bundles/memar/services/<module>/<module>.py is a
@@ -206,7 +229,10 @@ def placed(name: str) -> tuple[tuple[str, ...], str | None] | None:
     else:
         return None
     inside = folder[len(SHELF):] if tuple(folder[:len(SHELF)]) == SHELF else folder
-    if len(folder) < 2 or NOT_MODULES.intersection(inside):
+    invalid = set(NOT_MODULES.intersection(inside))
+    if nested_widget_service:
+        invalid.discard(WIDGETS)
+    if len(folder) < 2 or invalid:
         return None
     return tuple(folder), stem
 
@@ -310,7 +336,7 @@ def _assemble_legacy(
     Domain twin files need not declare a public group: a silent group is made so
     flat call names keep Details.Domain from the folder leaf.
     """
-    top = argparse.ArgumentParser(
+    top = InvocationArgumentParser(
         prog="memar",
         description=ABOUT,
         epilog=EPILOG,
@@ -374,7 +400,7 @@ def assemble(
 ) -> tuple[argparse.ArgumentParser, list[Callable[[list[str]], None]]]:
     from bundles.memar_adaptor.cli.call_names import flat_parser
     parser, before = _assemble_legacy(names, load, domain)
-    return flat_parser(parser), before
+    return flat_parser(parser, parser_class=InvocationArgumentParser), before
 
 
 def runs(parsed: argparse.Namespace) -> list[Callable[[argparse.Namespace], int | None]]:
@@ -418,7 +444,9 @@ def server_call(parsed: argparse.Namespace, *, cwd: str | None = None, env: dict
     }
 
 
-def apply(parsed: argparse.Namespace) -> int:
+def apply(parsed: argparse.Namespace, *, context=None) -> int:
+    if context is not None:
+        parsed.context = context
     for run in runs(parsed):
         code = run(parsed)
         if code:
@@ -426,9 +454,28 @@ def apply(parsed: argparse.Namespace) -> int:
     return 0
 
 
+def root_help(args: list[str], *, context=None) -> int | None:
+    """Render the stable root help without loading the service catalog."""
+    if args not in (['--help'], ['-h']):
+        return None
+    parser = InvocationArgumentParser(
+        prog='memar', description=ABOUT, epilog=EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        usage='memar [--help]',
+    )
+    parse_in_context(parser, args, context)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     use_utf8_stdio()
     args = list(sys.argv[1:] if argv is None else argv)
+    if args == ["--version"]:
+        print(version_text())
+        return 0
+    help_result = root_help(args)
+    if help_result is not None:
+        return help_result
     top, before = assemble(services())
     for step in before:
         step(args)
@@ -443,20 +490,45 @@ def assembled() -> tuple[argparse.ArgumentParser, list[Callable[[list[str]], Non
     return assemble(services())
 
 
-def parsed_of(args: list[str]) -> argparse.Namespace:
+def parsed_of(args: list[str], *, context=None) -> argparse.Namespace:
     """The namespace the command line PARSES ARGS into; `--help` and a wrong call end in SystemExit, as argparse does."""
-    top, before = assembled()
-    args = list(args)
-    for step in before:
-        step(args)
-    if args[:1] and args[0] in HELP_WORDS:
-        args = ["--help", *args[1:]]
-    return top.parse_args(args)
+    token = _ACTIVE_CONTEXT.set(context)
+    try:
+        help_result = root_help(list(args), context=context)
+        if help_result is not None:
+            return argparse.Namespace()
+        top, before = assembled()
+        args = list(args)
+        for step in before:
+            if context is not None and 'context' in inspect.signature(step).parameters:
+                step(args, context=context)
+            else:
+                step(args)
+        if args[:1] and args[0] in HELP_WORDS:
+            args = ["--help", *args[1:]]
+        return top.parse_args(args)
+    finally:
+        _ACTIVE_CONTEXT.reset(token)
 
 
 def in_place(args: list[str]) -> int:
     """The call as typed, run in this process."""
     use_utf8_stdio()
+    if list(args) == ["--version"]:
+        print(version_text())
+        return 0
+    help_result = root_help(list(args))
+    if help_result is not None:
+        return help_result
     return apply(parsed_of(args))
+
+
+def version_text() -> str:
+    stamp = "source"
+    if getattr(sys, "frozen", False):
+        executable = Path(sys.executable).resolve()
+        release = executable.parent.parent if executable.parent.name == "server" else executable.parent
+        stamp = release.name
+    return f"Memar {stamp} server"
 
 

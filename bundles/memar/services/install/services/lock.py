@@ -14,14 +14,14 @@ once: that act is the bootstrap's, and two clones into one folder means the
 second reports a failed clone rather than waiting.
 
 The take itself, atomic by exclusive creation with a stale takeover and a
-deadline, is written once in `bundles/memar_fs/services/fs_lock.py`; this file
+deadline, is written once in `bundles/memar_adaptor/fs/services/fs_lock.py`; this file
 says only what the install lock is called, where it lies and how long it is
 waited for. Releasing it is that file's `release_lock`.
 """
 from __future__ import annotations
 from importlib import import_module
 from pathlib import Path
-_m_fs_lock = import_module('bundles.memar_fs.services.fs_lock')
+_m_fs_lock = import_module('bundles.memar_adaptor.fs.services.fs_lock')
 INSTALL_LOCK_NAME = '.memar-install.lock'
 LOCK_WAIT_SECONDS = 600
 

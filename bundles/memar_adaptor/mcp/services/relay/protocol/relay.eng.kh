@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp MCP_Relay in "./relay.kh"
+
+mt Summary (self MCP_Relay) () (s str) {
+    return "the registered resident handler that maps bounded JSON-RPC calls to Memar services"
+}
+
+mt Overview (self MCP_Relay) () (s str) {
+    return "The request carries one complete JSON-RPC request text with its original request identifier, cwd, environment and input. The MCP application bridge forwards every line to the shared resident; it launches no nested worker. The resident handler answers initialize and ping, emits the shared flat service catalog for tools/list, and translates tools/call through the same CLI service registration used by CLI dispatch. The handler returns one complete JSON-RPC response text with the original identifier; notifications return no response. A legacy `mcp_worker` entry is retained as an alias for the resident relay and starts no worker."
+}
+

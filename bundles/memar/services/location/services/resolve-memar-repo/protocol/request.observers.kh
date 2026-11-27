@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Resolve_Memar_Repo_Request in "bundles/memar/services/location/services/resolve-memar-repo/protocol/request.kh"
+
+tp Observer_Request_Resolve_Memar_Repo ab
+tp GetRequest mt (self Observer_Request_Resolve_Memar_Repo) () (value Resolve_Memar_Repo_Request)

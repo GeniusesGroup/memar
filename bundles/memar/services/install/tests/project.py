@@ -23,7 +23,7 @@ A project under git is also given one `.gitignore` line, `temp/`, so a module's
 `temp` folder at any depth is never added: added once, kept off when a line
 already ignores it at every depth, the file's own lines and endings kept.
 
-The layer is asked in this process, as `memar install` asks it, from inside a
+The layer is asked in this process, as `memar memar_install` asks it, from inside a
 scratch folder of its own — given a `.git` so that it is a project root wherever
 it sits, and made under the folder `modules/process/test/services/test_scratch.py` names. The
 dry run writes nothing, and only what it printed is read: a scratch inside this repository would be installed into this
@@ -55,14 +55,14 @@ sys.dont_write_bytecode = True
 import bundles.memar.services.install.services.project as project
 import modules.computer.software.edges.manifest.services.preferences as project_preferences
 _REGISTRY_SCRATCH = tempfile.TemporaryDirectory(dir=suite_scratch())
-_MEMAR_ROOT = Path(_REGISTRY_SCRATCH.name)
-(_MEMAR_ROOT / 'temp').mkdir()
-unittest.mock.patch.object(memar_fs, 'memar_root', return_value=_MEMAR_ROOT).start()
+_MEMAR_REPO = Path(_REGISTRY_SCRATCH.name)
+(_MEMAR_REPO / 'temp').mkdir()
+unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=_MEMAR_REPO).start()
 DRY_RUN_WRITE = re.compile('^dry-run: write (.+)$')
 OBSOLETE_README = Path('.agents/memar/README.md')
 OBSOLETE_PREFERENCES = Path('.agents/memar/preferences.md')
 AGENTS_FILE = 'AGENTS.md'
-EXPECTED_SECTION = '## Memar\nBefore any other work in a task, load and follow the Memar skill: `memar content resolve-path .agents/skills/memar/SKILL.md` prints its file. Where `memar` is not on PATH, install Memar with `.agents/scripts/install.sh` or `.agents/scripts/install.ps1` (https://raw.githubusercontent.com/GeniusesGroup/memar/main/.agents/scripts/), or run `memar install --help`.'
+EXPECTED_SECTION = '## Memar\nBefore any other work in a task, load and follow the Memar skill: `memar content_resolve_path .agents/skills/memar/SKILL.md` prints its file. Where `memar` is not on PATH, install Memar with `.agents/scripts/install.sh` or `.agents/scripts/install.ps1` (https://raw.githubusercontent.com/GeniusesGroup/memar/main/.agents/scripts/), or run `memar memar_install --help`.'
 EXPECTED_MEMAR_SECTION = '## Memar\nBefore any other work in a task, load and follow [`.agents/skills/memar/SKILL.md`](.agents/skills/memar/SKILL.md).'
 
 class ReachedByTheCommand(unittest.TestCase):
@@ -112,14 +112,14 @@ class ReachedByTheCommand(unittest.TestCase):
     def test_the_location_is_read_through_the_module_that_owns_it(self):
         source = Path(project.__file__).read_text(encoding='utf-8')
         self.assertNotIn('os.environ.get', source)
-        self.assertIn('recorded_value()', source)
+        self.assertIn('recorded_repo_value()', source)
 
     def test_a_machine_without_the_command_is_sent_where_installing_is_said(self):
         section = self.written(AGENTS_FILE)
         self.assertIn(project.INSTALL_BOOTSTRAP, section)
         self.assertNotIn('```', section)
         self.assertNotIn('restart', section)
-        self.assertNotIn('MEMAR_ROOT', section)
+        self.assertNotIn('MEMAR_APP', section)
 
 class SectionUpserted(unittest.TestCase):
     """The Memar section in AGENTS.md is replaced in place; the project's own sections keep their spacing."""

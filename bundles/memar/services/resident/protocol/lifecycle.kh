@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Details in "modules/computer/type/protocol/detail.kh"
+tp Resident_Connection_Admission in "./admission.kh"
+tp Server_Dispatch in "bundles/memar/services/dispatch/protocol/dispatch.kh"
+tp MCP_Resident_Gateway in "./mcp-gateway.kh"
+
+tp Memar_Resident_Lifecycle ab {
+    Details
+    Resident_Connection_Admission
+    Server_Dispatch
+    MCP_Resident_Gateway
+}
+

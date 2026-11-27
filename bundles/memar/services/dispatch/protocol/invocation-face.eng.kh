@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Invocation_Face in "./invocation-face.kh"
+
+mt Summary (self Invocation_Face) () (s String) {
+    CharacterRun_From.FromCharacterRun("a closed alias namespace used to select an invocation route")(s, VoidError)
+}
+
+mt Overview (self Invocation_Face) () (s String) {
+    CharacterRun_From.FromCharacterRun("The release has only the modeled CLI and MCP faces. A face chooses an alias namespace; it is not a caller identity and does not change which registration a resolved route uses.")(s, VoidError)
+}
