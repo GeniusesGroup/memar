@@ -34,6 +34,8 @@ Expressions can be incomplete, ambiguous, novel, or even malformed. These cases 
 
 Conventions make interpretation possible, but they do not guarantee one fixed meaning for every expression. A sign or expression can be ambiguous; context, shared history, purpose, and the interpreter's knowledge can affect what is understood. Two people can use the same language and still disagree about an expression, and the same idea can require different expressions in different languages.
 
+Language describes shared signs and conventions; perceiving an expression, understanding it, and deciding what a speaker meant are acts performed by an interpreter in a situation. Those acts depend on the language without being parts of the language itself.
+
 Language is a means for making thought or information available in a shareable form. In communication, it helps one participant form an expression another can interpret. It is not the thought itself, and it does not ensure that the receiver reconstructs the sender's intention. Communication depends on enough alignment in conventions and context for an interpretation to be reached.
 
 Calling language a *medium* is understandable in everyday speech, but it blurs two roles. Language is the conventional system that organizes signs and expressions; a carrier or channel is what bears a particular realization. The same language can be realized through different carriers, and the same carrier can contain expressions from different languages.
