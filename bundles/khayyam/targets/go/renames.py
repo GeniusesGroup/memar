@@ -44,7 +44,8 @@ from khayyam_source import (
     khayyam_head,
     tidy_paths,
 )
-from khayyam_frontend import frontend_outcomes
+from khayyam_frontend import KhayyamFrontend
+from source_catalog import RepositorySourceCatalog
 from tidy import TIDY_EXCLUDES
 
 
@@ -457,16 +458,16 @@ def rename_tokens(text: str, renames: dict[str, str]) -> str:
 
 
 def run_observer_names(
-    memar_root: Path,
+    repository_root: Path,
     values: Sequence[str] = (),
     excludes: Sequence[str] = TIDY_EXCLUDES,
     write: bool = False,
     frontend: bool = True,
 ) -> dict:
-    memar_root = memar_root.resolve()
+    repository_sources = RepositorySourceCatalog(repository_root)
     originals: dict[str, str] = {}
-    for relative in tidy_paths(values, memar_root, excludes):
-        with (memar_root / relative).open(encoding="utf-8", newline="") as handle:
+    for relative in tidy_paths(values, repository_sources, excludes):
+        with repository_sources.path_for(relative).open(encoding="utf-8", newline="") as handle:
             originals[relative] = handle.read()
     texts = {relative: text.replace("\r\n", "\n") for relative, text in originals.items()}
     plan = observer_names_plan(texts)
@@ -486,8 +487,9 @@ def run_observer_names(
     }
     if frontend:
         every = sorted(texts)
-        before = frontend_outcomes(memar_root, every, {})
-        after = frontend_outcomes(memar_root, every, changed)
+        frontend_analyzer = KhayyamFrontend(repository_sources.read_all())
+        before = frontend_analyzer.outcomes(every, {})
+        after = frontend_analyzer.outcomes(every, changed)
         refused_before = {path for path, outcome in before.items() if outcome.get("outcome") == "refuse"}
         refused_after = {path for path, outcome in after.items() if outcome.get("outcome") == "refuse"}
         summary["frontend"] = {
@@ -500,7 +502,7 @@ def run_observer_names(
             return summary
     if write:
         for relative, text in changed.items():
-            with (memar_root / relative).open("w", encoding="utf-8", newline="") as handle:
+            with repository_sources.path_for(relative).open("w", encoding="utf-8", newline="") as handle:
                 handle.write(text)
     summary["written"] = write
     return summary
@@ -512,7 +514,7 @@ def build_observer_names_parser() -> argparse.ArgumentParser:
         description="Rename observer abstractions to Observer_<X> and their methods to the value they return.",
     )
     parser.add_argument("paths", nargs="*", help="repository-relative .kh files or directories (default: modules)")
-    parser.add_argument("--memar-root", default=".", help="repository root (default: current directory)")
+    parser.add_argument("--repository-root", default=".", help="repository to update (default: current directory)")
     parser.add_argument(
         "--exclude",
         action="append",
@@ -530,7 +532,7 @@ def observer_names_main(argv: Sequence[str]) -> int:
     arguments = build_observer_names_parser().parse_args(list(argv))
     try:
         summary = run_observer_names(
-            Path(arguments.memar_root),
+            Path(arguments.repository_root),
             arguments.paths,
             TIDY_EXCLUDES if arguments.exclude is None else arguments.exclude,
             arguments.write,
@@ -567,16 +569,16 @@ def observer_names_main(argv: Sequence[str]) -> int:
 
 
 def run_bare_names(
-    memar_root: Path,
+    repository_root: Path,
     values: Sequence[str] = (),
     excludes: Sequence[str] = TIDY_EXCLUDES,
     write: bool = False,
     frontend: bool = True,
 ) -> dict:
-    memar_root = memar_root.resolve()
+    repository_sources = RepositorySourceCatalog(repository_root)
     originals: dict[str, str] = {}
-    for relative in tidy_paths(values, memar_root, excludes):
-        with (memar_root / relative).open(encoding="utf-8", newline="") as handle:
+    for relative in tidy_paths(values, repository_sources, excludes):
+        with repository_sources.path_for(relative).open(encoding="utf-8", newline="") as handle:
             originals[relative] = handle.read()
     texts = {relative: text.replace("\r\n", "\n") for relative, text in originals.items()}
     totals = {"abstractions": {}, "methods": {}, "skipped": {}, "collisions": []}
@@ -609,8 +611,9 @@ def run_bare_names(
     }
     if frontend:
         every = sorted(texts)
-        before = frontend_outcomes(memar_root, every, {})
-        after = frontend_outcomes(memar_root, every, changed)
+        frontend_analyzer = KhayyamFrontend(repository_sources.read_all())
+        before = frontend_analyzer.outcomes(every, {})
+        after = frontend_analyzer.outcomes(every, changed)
         refused_before = {path for path, outcome in before.items() if outcome.get("outcome") == "refuse"}
         refused_after = {path for path, outcome in after.items() if outcome.get("outcome") == "refuse"}
         summary["frontend"] = {
@@ -623,7 +626,7 @@ def run_bare_names(
             return summary
     if write:
         for relative, text in changed.items():
-            with (memar_root / relative).open("w", encoding="utf-8", newline="") as handle:
+            with repository_sources.path_for(relative).open("w", encoding="utf-8", newline="") as handle:
                 handle.write(text)
     summary["written"] = write
     return summary
@@ -635,7 +638,7 @@ def build_bare_names_parser() -> argparse.ArgumentParser:
         description="Strip module and owner prefixes when the bare name is unique.",
     )
     parser.add_argument("paths", nargs="*", help="repository-relative .kh files or directories (default: modules)")
-    parser.add_argument("--memar-root", default=".", help="repository root (default: current directory)")
+    parser.add_argument("--repository-root", default=".", help="repository to update (default: current directory)")
     parser.add_argument(
         "--exclude",
         action="append",
@@ -653,7 +656,7 @@ def bare_names_main(argv: Sequence[str]) -> int:
     arguments = build_bare_names_parser().parse_args(list(argv))
     try:
         summary = run_bare_names(
-            Path(arguments.memar_root),
+            Path(arguments.repository_root),
             arguments.paths,
             TIDY_EXCLUDES if arguments.exclude is None else arguments.exclude,
             arguments.write,

@@ -2,11 +2,11 @@
 Usage:
   python abstraction_bridge.py go-to-khayyam [--mode 1|2|promote|refuse] [--only Interface[.Method]] PATH [PATH ...]
   python abstraction_bridge.py khayyam-to-go [--mode 1|2|promote|refuse] PATH [PATH ...]
-  python abstraction_bridge.py reemit --go-root PATH --memar-root PATH [--only FILE] [--exclude FILE] [--dry-run] [--report FILE]
-  python abstraction_bridge.py transfer SOURCE DEST [--memar-root PATH] [--go-root PATH] [--recursive] [--exclude PREFIX] [--write] [--verify] [--report FILE]
-  python abstraction_bridge.py tidy [PATH ...] [--memar-root PATH] [--exclude PREFIX] [--rule NAME] [--write] [--report FILE]
-  python abstraction_bridge.py observer-names [PATH ...] [--memar-root PATH] [--exclude PREFIX] [--write] [--no-frontend] [--report FILE]
-  python abstraction_bridge.py bare-names [PATH ...] [--memar-root PATH] [--exclude PREFIX] [--write] [--no-frontend] [--report FILE]
+  python abstraction_bridge.py reemit --go-root PATH --repository-root PATH [--only FILE] [--exclude FILE] [--dry-run] [--report FILE]
+  python abstraction_bridge.py transfer SOURCE DEST [--repository-root PATH] [--go-root PATH] [--recursive] [--exclude PREFIX] [--write] [--verify] [--report FILE]
+  python abstraction_bridge.py tidy [PATH ...] [--repository-root PATH] [--exclude PREFIX] [--rule NAME] [--write] [--report FILE]
+  python abstraction_bridge.py observer-names [PATH ...] [--repository-root PATH] [--exclude PREFIX] [--write] [--no-frontend] [--report FILE]
+  python abstraction_bridge.py bare-names [PATH ...] [--repository-root PATH] [--exclude PREFIX] [--write] [--no-frontend] [--report FILE]
 
 PATH may be a source file or a directory. Go mode 1 promotes referenced
 non-interface types and mode 2 refuses them. --only narrows the Go direction
@@ -101,7 +101,7 @@ from transfer import transfer_main
 # when its caller names the module that owns it.
 from corpus_port import CorpusPort  # noqa: F401
 from khayyam_source import end_blocks, khayyam_head, tidy_paths  # noqa: F401
-from khayyam_frontend import frontend_outcomes, FRONTEND_CHECK  # noqa: F401
+from khayyam_frontend import KhayyamFrontend, FRONTEND_CHECK  # noqa: F401
 from names import CORPUS_MODULE_ROOTS, split_field_name  # noqa: F401
 from comments import strip_comments  # noqa: F401
 from tidy import TIDY_EXCLUDES, shrink_go_lines  # noqa: F401

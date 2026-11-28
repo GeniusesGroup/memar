@@ -14,10 +14,7 @@ never a guess."""
 import re
 import argparse
 import json
-import shutil
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from dataclasses import dataclass
 from typing import Sequence
@@ -78,7 +75,8 @@ from go_source_block import (
     source_blocks,
     verify_source_block,
 )
-from khayyam_frontend import FRONTEND_CHECK
+from khayyam_frontend import KhayyamFrontend
+from source_catalog import RepositorySourceCatalog
 from corpus_port import (
     CorpusDecl,
     CorpusPort,
@@ -166,13 +164,13 @@ class GoTransfer:
     def __init__(
         self,
         items: Sequence[TransferItem],
-        memar_root: Path,
+        repository: RepositorySourceCatalog,
         go_root: Path | None = None,
         frontend: bool = True,
         source_only: bool = False,
     ) -> None:
         self.items = list(items)
-        self.memar_root = memar_root.resolve()
+        self.repository_catalog = repository
         self.go_root = go_root.resolve() if go_root else None
         self.frontend = frontend
         self.source_only = source_only
@@ -180,6 +178,8 @@ class GoTransfer:
         self.sources: dict[str, GoSource] = {}
         self.code_lines: dict[str, list[str]] = {}
         self.constructs: dict[str, list[GoConstruct]] = {}
+        self.repository_sources: dict[str, str] = {}
+        self.frontend_analyzer: KhayyamFrontend | None = None
         self.texts: dict[str, str | None] = {}
         self.newlines: dict[str, str] = {}
         self.holders: dict[str, set[str]] = {}
@@ -225,13 +225,11 @@ class GoTransfer:
                 continue
             self.sources[item.label] = source
             self.code_lines[item.label] = strip_comments(text).split("\n")
-        modules = self.memar_root / "modules"
-        for path in sorted(modules.rglob("*.kh")) if modules.exists() else []:
-            if "node_modules" in path.parts:
-                continue
-            relative = path.relative_to(self.memar_root).as_posix()
-            text = path.read_text(encoding="utf-8", errors="replace")
-            self.index(relative, text)
+        self.repository_sources = self.repository_catalog.read_all()
+        for relative, text in sorted(self.repository_sources.items()):
+            if Path(relative).parts[0] == "modules":
+                self.index(relative, text)
+        self.frontend_analyzer = KhayyamFrontend(self.repository_sources)
         for item in self.items:
             if item.skip or item.dest_relative in self.texts:
                 continue
@@ -243,7 +241,7 @@ class GoTransfer:
             else:
                 self.texts[item.dest_relative] = None
         if self.go_root is not None and (self.go_root / "go.mod").exists():
-            self.port = CorpusPort(self.go_root, self.memar_root)
+            self.port = CorpusPort(self.go_root, self.repository_catalog)
             self.port.prepare()
             self.module_name = self.port.module_name
             self.go_types = dict(self.port.declarations)
@@ -414,7 +412,7 @@ class GoTransfer:
         if value in UNMAPPED_PRIMITIVE_CAPSULES:
             return (
                 f"Go {value!r}: the integer/float capsule mapping is an owner decision "
-                "(migration-plan.md, decision 1)"
+                "(migration plan document, decision 1)"
             )
         if value in {"any", "interface{}", "interface {}", "comparable"}:
             return f"Go {value!r} has no Khayyam form"
@@ -863,27 +861,12 @@ class GoTransfer:
 
     # -- frontend -----------------------------------------------------------
 
-    def check(self, overrides: dict[str, str], paths: Sequence[str]) -> dict[str, dict]:
-        if not paths:
+    def check(self, overrides: dict[str, str], uris: Sequence[str]) -> dict[str, dict]:
+        if not uris:
             return {}
-        node = shutil.which("node")
-        if node is None:
-            raise BridgeFailure(["node is not on PATH; run with --no-frontend to skip the Khayyam frontend"])
-        with tempfile.TemporaryDirectory() as directory:
-            request = Path(directory) / "request.json"
-            request.write_text(
-                json.dumps({"root": str(self.memar_root), "paths": list(paths), "overrides": overrides}),
-                encoding="utf-8",
-            )
-            completed = subprocess.run(
-                [node, str(FRONTEND_CHECK), str(request)],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-            )
-        if completed.returncode != 0:
-            raise BridgeFailure([f"frontend check failed: {completed.stderr.strip()[:400]}"])
-        return json.loads(completed.stdout)
+        if self.frontend_analyzer is None:
+            raise RuntimeError("the frontend source catalog is not loaded")
+        return self.frontend_analyzer.outcomes(uris, overrides)
 
     def check_dependents(self, changed: dict[str, str]) -> None:
         """Record untouched archive files whose frontend outcome a created file changes.
@@ -895,11 +878,11 @@ class GoTransfer:
         if not created:
             return
         importers = []
-        for path in sorted((self.memar_root / "modules").rglob("*.kh")):
-            relative = path.relative_to(self.memar_root).as_posix()
+        for relative, text in sorted(self.repository_sources.items()):
+            if Path(relative).parts[0] != "modules":
+                continue
             if relative in changed:
                 continue
-            text = path.read_text(encoding="utf-8", errors="replace")
             if any(uri in created for uri in KHAYYAM_INCLUSION.findall(text)):
                 importers.append(relative)
         if not importers:
@@ -968,7 +951,7 @@ class GoTransfer:
                 continue
             state = "created" if original is None else "appended"
             if write:
-                path = self.memar_root / dest
+                path = self.repository_catalog.path_for(dest)
                 if path.exists():
                     with path.open(encoding="utf-8", newline="") as handle:
                         on_disk: str | None = handle.read().replace("\r\n", "\n")
@@ -1035,14 +1018,14 @@ class GoTransfer:
 def transfer_items(
     source: Path,
     dest: Path,
-    memar_root: Path,
+    repository_root: Path,
     go_root: Path | None,
     recursive: bool,
     excludes: Sequence[str] = (),
 ) -> list[TransferItem]:
     source = source.resolve()
     dest = dest.resolve() if dest.is_absolute() else (Path.cwd() / dest).resolve()
-    memar_root = memar_root.resolve()
+    repository_root = repository_root.resolve()
     go_root = go_root.resolve() if go_root else None
     if source.is_file():
         files = [source]
@@ -1053,13 +1036,13 @@ def transfer_items(
     items: list[TransferItem] = []
     for path in files:
         base = next(
-            (root for root in (go_root, memar_root) if root is not None and path.is_relative_to(root)),
+            (root for root in (go_root, repository_root) if root is not None and path.is_relative_to(root)),
             None,
         )
         relative = path.relative_to(base).as_posix() if base else path.name
         label = f"{base.name}/{relative}" if base else path.name
         parent = Path(relative).parent.as_posix()
-        in_archive = base is not None and base == memar_root and base != go_root
+        in_archive = base is not None and base == repository_root and base != go_root
         relocate = archive_module if in_archive else normalize_module
         module = relocate("" if parent == "." else parent)
         if source.is_file():
@@ -1068,18 +1051,18 @@ def transfer_items(
             inner = path.parent.relative_to(source).as_posix()
             inner = "" if inner == "." else inner
             if in_archive:
-                placed = archive_module(inner) if source == memar_root else inner
+                placed = archive_module(inner) if source == repository_root else inner
             else:
                 placed = normalize_module(inner)
             target = (dest / placed if placed else dest) / f"{path.stem}.kh"
         else:
             target = dest / f"{path.stem}.kh"
         skip = ""
-        if not target.is_relative_to(memar_root):
-            skip = "destination outside --memar-root"
-        elif go_root is not None and go_root != memar_root and target.is_relative_to(go_root):
+        if not target.is_relative_to(repository_root):
+            skip = "destination outside --repository-root"
+        elif go_root is not None and go_root != repository_root and target.is_relative_to(go_root):
             skip = "destination inside the Go root; transfer never writes into it"
-        dest_relative = target.relative_to(memar_root).as_posix() if target.is_relative_to(memar_root) else str(target)
+        dest_relative = target.relative_to(repository_root).as_posix() if target.is_relative_to(repository_root) else str(target)
         for excluded in excludes:
             clean = excluded.strip("/")
             if dest_relative == clean or dest_relative.startswith(clean + "/") or relative == clean or relative.startswith(clean + "/"):
@@ -1099,7 +1082,7 @@ def build_transfer_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("source", help="a .go file, a package directory, or with --recursive a tree")
     parser.add_argument("dest", help="a .kh file or a directory")
-    parser.add_argument("--memar-root", help="repository that receives the .kh files (default: current directory)")
+    parser.add_argument("--repository-root", help="repository that receives the .kh files (default: current directory)")
     parser.add_argument("--go-root", help="Go module root (holds go.mod); resolves imports and archive names")
     parser.add_argument("--recursive", action="store_true", help="walk SOURCE and place files by CORPUS_MODULE_ROOTS")
     parser.add_argument("--exclude", action="append", default=[], help="destination or source prefix to leave alone (repeatable)")
@@ -1121,10 +1104,10 @@ def transfer_main(argv: Sequence[str]) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         # Go comments carry §, Persian and math symbols; a console code page must not lose them.
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    memar_root = Path(arguments.memar_root or ".").resolve()
+    repository_root = Path(arguments.repository_root or ".").resolve()
     go_root = Path(arguments.go_root).resolve() if arguments.go_root else None
     items = transfer_items(
-        Path(arguments.source), Path(arguments.dest), memar_root, go_root, arguments.recursive, arguments.exclude
+        Path(arguments.source), Path(arguments.dest), repository_root, go_root, arguments.recursive, arguments.exclude
     )
     if arguments.verify:
         problems = 0
@@ -1153,7 +1136,8 @@ def transfer_main(argv: Sequence[str]) -> int:
         print(f"verified {verified} of {len(results)}  skipped {skipped}  problems {problems}")
         return 1 if problems else 0
     transfer = GoTransfer(
-        items, memar_root, go_root, frontend=not arguments.no_frontend, source_only=arguments.source_only
+        items, RepositorySourceCatalog(repository_root), go_root,
+        frontend=not arguments.no_frontend, source_only=arguments.source_only
     )
     try:
         summary = transfer.run(write=arguments.write)

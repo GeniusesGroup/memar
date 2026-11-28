@@ -66,6 +66,7 @@ from khayyam_source import (
     khayyam_uri,
     render_khayyam_method,
 )
+from source_catalog import RepositorySourceCatalog
 from go_source_block import preserve_transfer_text
 
 
@@ -338,12 +339,15 @@ class CorpusPort:
     def __init__(
         self,
         go_root: Path,
-        memar_root: Path,
+        repository: Path | RepositorySourceCatalog,
         excludes: Sequence[str] = (),
         only: Sequence[str] = (),
     ) -> None:
         self.go_root = go_root
-        self.memar_root = memar_root
+        self.repository_sources = (
+            repository if isinstance(repository, RepositorySourceCatalog)
+            else RepositorySourceCatalog(repository)
+        )
         self.excludes = set(excludes)
         self.only = set(only)
         self.module_name = self.read_module_name()
@@ -462,7 +466,7 @@ class CorpusPort:
 
     def reserve_pre_existing(self) -> None:
         for relative in PRE_EXISTING_KHAYYAM:
-            path = self.memar_root / relative
+            path = self.repository_sources.path_for(relative)
             if not path.exists():
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
@@ -475,9 +479,8 @@ class CorpusPort:
             }
 
     def load_targets(self) -> None:
-        modules = self.memar_root / "modules"
-        for path in sorted(modules.rglob("*.kh")):
-            relative = path.relative_to(self.memar_root).as_posix()
+        for path in self.repository_sources.paths_under("modules", "*.kh"):
+            relative = str(self.repository_sources.relative_to_repository(path))
             if "/protocol/" not in f"/{relative}":
                 continue
             if relative in PRE_EXISTING_KHAYYAM:
@@ -1611,7 +1614,7 @@ def build_reemit_parser() -> argparse.ArgumentParser:
         description="Re-emit the archived Go abstraction corpus as Khayyam abstractions.",
     )
     parser.add_argument("--go-root", required=True, help="path of the Go corpus root (holds go.mod)")
-    parser.add_argument("--memar-root", required=True, help="path of the Khayyam archive root")
+    parser.add_argument("--repository-root", required=True, help="repository containing the Khayyam archive")
     parser.add_argument(
         "--exclude",
         action="append",
@@ -1636,7 +1639,7 @@ def reemit_main(argv: Sequence[str]) -> int:
     arguments = build_reemit_parser().parse_args(list(argv))
     port = CorpusPort(
         Path(arguments.go_root),
-        Path(arguments.memar_root),
+        Path(arguments.repository_root),
         excludes=arguments.exclude,
         only=arguments.only,
     )

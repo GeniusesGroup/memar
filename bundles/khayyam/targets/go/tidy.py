@@ -62,6 +62,7 @@ from khayyam_source import (
     tidy_paths,
 )
 from go_source_block import CORPUS_LICENSE_TEXT
+from source_catalog import RepositorySourceCatalog
 
 
 # ---------------------------------------------------------------------------
@@ -547,7 +548,7 @@ def resolve_go_reference(
     reference: str,
     imports: dict[str, str],
     relative: str,
-    memar_root: Path,
+    repository_sources: RepositorySourceCatalog,
 ) -> tuple[tuple[str, str] | None, str]:
     """((Khayyam name, repository-relative file), "") for a Go type reference
     `pkg.Name` or `Name`, found among the abstractions of the module the
@@ -565,7 +566,7 @@ def resolve_go_reference(
         module = kh_module(relative)
     if not identifier[:1].isupper():
         return None, f"`{identifier}` is a Go predeclared or unexported type"
-    directory = memar_root / "modules" / module
+    directory = Path(repository_sources.path_for(f"modules/{module}"))
     homes: dict[str, list[str]] = {}
     for path in sorted(directory.glob("*.kh")) if directory.is_dir() else []:
         lines = path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").split("\n")
@@ -573,7 +574,7 @@ def resolve_go_reference(
         head = lines[: blocks[0].marker] if blocks else lines
         for declaration in khayyam_head(head):
             if declaration.kind == "ab":
-                homes.setdefault(declaration.name, []).append(path.relative_to(memar_root).as_posix())
+                homes.setdefault(declaration.name, []).append(str(repository_sources.relative_to_repository(path)))
     for tier in counterpart_tiers(identifier, homes, module):
         unique = sorted(set(tier))
         if len(unique) == 1:
@@ -638,7 +639,7 @@ def realize_generic_methods(
     head: list[str],
     blocks: Sequence[GoBlock],
     relative: str,
-    memar_root: Path,
+    repository_sources: RepositorySourceCatalog,
     report: TidyReport,
 ) -> list[str]:
     """The commented-generic-bindings rule: a Go interface method that names a
@@ -715,7 +716,7 @@ def realize_generic_methods(
                     else:
                         failure = f"`{text}` has no Khayyam form here"
                         break
-                    found, reason = resolve_go_reference(reference, block.imports, relative, memar_root)
+                    found, reason = resolve_go_reference(reference, block.imports, relative, repository_sources)
                     if found is None:
                         failure = f"`{reference}`: {reason}"
                         break
@@ -864,7 +865,7 @@ def separate_methods(head: list[str], report: TidyReport) -> list[str]:
 def tidy_text(
     text: str,
     relative: str,
-    memar_root: Path,
+    repository_sources: RepositorySourceCatalog,
     rules: Sequence[str] = TIDY_RULES,
 ) -> tuple[str, TidyReport]:
     """Apply `rules` to one Khayyam file's text; newline style is the caller's."""
@@ -883,7 +884,7 @@ def tidy_text(
             report.skipped.append(f"go block at line {block.marker + 1} does not parse: {error}")
     if "commented-generic-bindings" in rules:
         head = realize_generic_methods(
-            head, [go for _, go in parsed if go is not None], relative, memar_root, report
+            head, [go for _, go in parsed if go is not None], relative, repository_sources, report
         )
     if "go-clue-residue" in rules:
         for block, go in reversed(parsed):
@@ -924,21 +925,21 @@ def tidy_text(
 
 
 def run_tidy(
-    memar_root: Path,
+    repository_root: Path,
     values: Sequence[str] = (),
     excludes: Sequence[str] = TIDY_EXCLUDES,
     rules: Sequence[str] = TIDY_RULES,
     write: bool = False,
 ) -> dict:
-    memar_root = memar_root.resolve()
+    repository_sources = RepositorySourceCatalog(repository_root)
     reports: list[TidyReport] = []
     changed: list[str] = []
-    for relative in tidy_paths(values, memar_root, excludes):
-        path = memar_root / relative
+    for relative in tidy_paths(values, repository_sources, excludes):
+        path = repository_sources.path_for(relative)
         with path.open(encoding="utf-8", newline="") as handle:
             original = handle.read()
         newline = "\r\n" if "\r\n" in original else "\n"
-        text, report = tidy_text(original.replace("\r\n", "\n"), relative, memar_root, rules)
+        text, report = tidy_text(original.replace("\r\n", "\n"), relative, repository_sources, rules)
         reports.append(report)
         text = text.replace("\n", newline)
         if text != original:
@@ -980,7 +981,7 @@ def build_tidy_parser() -> argparse.ArgumentParser:
         description="Apply the source-rewrite rules of bundles/khayyam/rules/ to the ported sources.",
     )
     parser.add_argument("paths", nargs="*", help="repository-relative .kh files or directories (default: modules)")
-    parser.add_argument("--memar-root", default=".", help="repository root (default: current directory)")
+    parser.add_argument("--repository-root", default=".", help="repository to tidy (default: current directory)")
     parser.add_argument(
         "--exclude",
         action="append",
@@ -997,7 +998,7 @@ def tidy_main(argv: Sequence[str]) -> int:
     arguments = build_tidy_parser().parse_args(list(argv))
     rules = tuple(rule for rule in TIDY_RULES if not arguments.rule or rule in arguments.rule)
     summary = run_tidy(
-        Path(arguments.memar_root),
+        Path(arguments.repository_root),
         arguments.paths,
         TIDY_EXCLUDES if arguments.exclude is None else arguments.exclude,
         rules,

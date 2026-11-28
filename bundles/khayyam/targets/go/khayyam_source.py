@@ -530,15 +530,15 @@ def kh_module(relative: str) -> str:
     return archive_module(parent)
 
 
-def tidy_paths(values: Sequence[str], memar_root: Path, excludes: Sequence[str]) -> list[str]:
+def tidy_paths(values: Sequence[str], repository_sources: "RepositorySourceCatalog", excludes: Sequence[str]) -> list[str]:
     found: set[str] = set()
     for value in values or ["modules"]:
-        path = (memar_root / value).resolve()
+        path = Path(repository_sources.path_for(value))
         candidates = [path] if path.is_file() else sorted(path.rglob("*.kh")) if path.is_dir() else []
         for candidate in candidates:
             if candidate.suffix != ".kh" or "node_modules" in candidate.parts:
                 continue
-            relative = candidate.relative_to(memar_root).as_posix()
+            relative = str(repository_sources.relative_to_repository(candidate))
             if any(relative.startswith(prefix) for prefix in excludes):
                 continue
             found.add(relative)
