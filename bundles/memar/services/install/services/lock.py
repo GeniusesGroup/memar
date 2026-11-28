@@ -20,14 +20,14 @@ waited for. Releasing it is that file's `release_lock`.
 """
 from __future__ import annotations
 from importlib import import_module
-from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, host_path_at
 _m_fs_lock = import_module('bundles.memar_adaptor.fs.services.fs_lock')
 INSTALL_LOCK_NAME = '.memar-install.lock'
 LOCK_WAIT_SECONDS = 600
 
-def lock_path(target: Path) -> Path:
-    return target.parent / INSTALL_LOCK_NAME
+def lock_path(target: Host_Path) -> Host_Path:
+    return host_path_at(Host_Path(target.parent), URI_Path(INSTALL_LOCK_NAME))
 
-def take_lock(path: Path) -> int:
+def take_lock(path: Host_Path) -> int:
     _m_fs_lock.take_advisory_lock(path, wait_seconds=LOCK_WAIT_SECONDS, stale_seconds=LOCK_WAIT_SECONDS, poll_seconds=2, waiting_message=f'another Memar install is running; waiting for it (lock: {path})\n', timeout_message=f'waited {LOCK_WAIT_SECONDS}s for the Memar install lock ({path}) and it is still held; if no install is running, remove that file and run this again.')
     return 0

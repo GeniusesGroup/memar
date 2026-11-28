@@ -37,40 +37,47 @@ from __future__ import annotations
 from importlib import import_module
 _m_fs_trash = import_module('bundles.memar_adaptor.fs.services.fs_trash')
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
+Host_Path = _m_fs_storage.Host_Path
+URI_Path = _m_fs_storage.URI_Path
+Storage_Directory = _m_fs_storage.Storage_Directory
+host_path_at = _m_fs_storage.host_path_at
 soft_delete = _m_fs_trash.soft_delete
 import sys
 from pathlib import Path
-from machine.env_location import URI_Path, source_location
+from machine.env_location import source_location
 from bundles.memar.services.install.services.project import POSIX_BOOTSTRAP, WINDOWS_BOOTSTRAP
-APP_DIRS = {'agents': lambda: Path.home() / '.agents', 'cursor': lambda: Path.home() / '.cursor', 'claude': lambda: Path.home() / '.claude', 'codex': lambda: Path.home() / '.codex', 'opencode': lambda: Path.home() / '.config' / 'opencode'}
+APP_DIRS = {'agents': URI_Path('.agents'), 'cursor': URI_Path('.cursor'), 'claude': URI_Path('.claude'), 'codex': URI_Path('.codex'), 'opencode': URI_Path('.config/opencode')}
 POINTER_NAME = 'SKILL.md'
 SKILL_RELATIVE = '.agents/skills/memar/SKILL.md'
 POINTER_HEAD = '# Memar\nThis file points to the Memar skill; it is not the skill. `memar memar_install` wrote it, and `memar memar_update --apply` rewrites it.\n\n'
 POINTER_BODY = f'Where that file is not there, run `memar content_resolve_path {SKILL_RELATIVE}` and load and follow the file it prints.\n\nIf `memar` is not on PATH, Memar is not available to this program yet. Run the bootstrap for your platform:\n\nWindows:\n\n```powershell\n{WINDOWS_BOOTSTRAP}\n```\n\nmacOS or Linux:\n\n```sh\n{POSIX_BOOTSTRAP}\n```\n'
 
-def skill_dest_for_app(app: str) -> Path:
-    return APP_DIRS[app]() / 'skills' / 'memar'
+def app_home(app: str) -> Host_Path:
+    return host_path_at(Host_Path(Path.home()), APP_DIRS[app])
 
-def skill_destinations(*, existing_only: bool, app: str | None) -> list[Path]:
+def skill_dest_for_app(app: str) -> Host_Path:
+    return host_path_at(app_home(app), URI_Path('skills/memar'))
+
+def skill_destinations(*, existing_only: bool, app: str | None) -> list[Host_Path]:
     if app is not None:
-        app_dir = APP_DIRS[app]()
+        app_dir = app_home(app)
         dest = skill_dest_for_app(app)
         if existing_only:
-            if not dest.is_dir():
+            if not Storage_Directory(dest).exists():
                 sys.exit(f'error: no existing Memar skill pointer at {dest}')
             return [dest]
-        if not app_dir.is_dir():
+        if not Storage_Directory(app_dir).exists():
             sys.exit(f'error: {app} does not appear to be installed ({app_dir} is missing)')
         return [dest]
     dests = [skill_dest_for_app('agents')]
     for name in ('cursor', 'claude', 'codex', 'opencode'):
-        app_dir = APP_DIRS[name]()
-        if app_dir.is_dir():
+        app_dir = app_home(name)
+        if Storage_Directory(app_dir).exists():
             dests.append(skill_dest_for_app(name))
     if existing_only:
-        dests = [d for d in dests if d.is_dir()]
-    seen: set[Path] = set()
-    unique: list[Path] = []
+        dests = [d for d in dests if Storage_Directory(d).exists()]
+    seen: set[Host_Path] = set()
+    unique: list[Host_Path] = []
     for dest in dests:
         if dest in seen:
             continue
@@ -78,9 +85,9 @@ def skill_destinations(*, existing_only: bool, app: str | None) -> list[Path]:
         unique.append(dest)
     return unique
 
-def skill_description(source: Path) -> str:
+def skill_description(source: Host_Path) -> str:
     """The `description` entry of SOURCE's SKILL.md frontmatter, as written there, continuation lines included."""
-    skill = source / POINTER_NAME
+    skill = host_path_at(source, URI_Path(POINTER_NAME))
     lines = _m_fs_storage.Storage_File(skill).get_file_data().decode('utf-8').splitlines()
     if not lines or lines[0].strip() != '---':
         sys.exit(f"error: {skill} has no frontmatter to take the skill's description from")
@@ -98,43 +105,43 @@ def skill_description(source: Path) -> str:
         sys.exit(f'error: {skill} has no description in its frontmatter')
     return '\n'.join(entry)
 
-def pointer_text(source: Path) -> str:
+def pointer_text(source: Host_Path) -> str:
     """The SKILL.md an agent app gets: the checkout's name and description, and the way to the checkout's skill."""
-    skill = (source / POINTER_NAME).as_posix()
+    skill = host_path_at(source, URI_Path(POINTER_NAME)).as_posix()
     return f'---\nname: memar\n{skill_description(source)}\n---\n\n{POINTER_HEAD}Load and follow the Memar skill, the file `{skill}`. {POINTER_BODY}'
 
-def pointer_current(dest: Path, text: str) -> bool:
+def pointer_current(dest: Host_Path, text: str) -> bool:
     """Whether DEST holds TEXT as its only file — no full copy, no other file beside it."""
     try:
-        if sorted((p.name for p in dest.iterdir())) != [POINTER_NAME]:
+        if Storage_Directory(dest).child_names() != (POINTER_NAME,):
             return False
-        return _m_fs_storage.Storage_File(dest / POINTER_NAME).get_file_data() == text.encode('utf-8')
+        return _m_fs_storage.Storage_File(host_path_at(dest, URI_Path(POINTER_NAME))).get_file_data() == text.encode('utf-8')
     except OSError:
         return False
 
-def write_pointer(text: str, dest: Path, *, dry_run: bool) -> None:
-    pointer = dest / POINTER_NAME
+def write_pointer(text: str, dest: Host_Path, *, dry_run: bool) -> None:
+    pointer = host_path_at(dest, URI_Path(POINTER_NAME))
     if dry_run:
         print(f'dry-run: write {pointer}:')
         for line in text.splitlines():
             print(f'    {line}')
         return
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if dest.exists():
+    Storage_Directory(Host_Path(dest.parent)).ensure()
+    if Storage_Directory(dest).exists():
         soft_delete(dest)
-    dest.mkdir()
+    Storage_Directory(dest).ensure()
     _m_fs_storage.Storage_File(pointer).replace_bytes(text.encode('utf-8'))
     print(f'wrote skill pointer -> {pointer}')
 
-def stale_copies(source: Path) -> list[Path]:
+def stale_copies(source: Host_Path) -> list[Host_Path]:
     """The skill folders already in agent apps that are not the pointer SOURCE would now write; none when SOURCE has no skill."""
-    if not (source / POINTER_NAME).is_file():
+    if not _m_fs_storage.Storage_File(host_path_at(source, URI_Path(POINTER_NAME))).exists():
         return []
     text = pointer_text(source)
     return [dest for dest in skill_destinations(existing_only=True, app=None) if not pointer_current(dest, text)]
 REFRESH = 'memar memar_update --apply'
 
-def checkout_skill() -> Path:
+def checkout_skill() -> Host_Path:
     """The skill folder in the checkout the location variable names, which the pointer is made from.
 
     Asked of the module that owns the variable and refuses to guess when it
@@ -143,12 +150,12 @@ def checkout_skill() -> Path:
     """
     return source_location(URI_Path('.agents/skills/memar'))
 
-def warn_stale(source: Path) -> None:
+def warn_stale(source: Host_Path) -> None:
     """One line per stale pointer or full copy, naming the command that refreshes them."""
     for line in stale_lines(source):
         print(line)
 
-def stale_lines(source: Path) -> list[str]:
+def stale_lines(source: Host_Path) -> list[str]:
     """One request-owned line per stale pointer or full copy."""
     return [f'stale: the Memar skill at {dest} is not the pointer the checkout would write; refresh with: {REFRESH}'
             for dest in stale_copies(source)]
@@ -159,7 +166,7 @@ def into_apps(*, dry_run: bool=False, app: str | None=None, existing_only: bool=
     if existing_only and (not dests):
         sys.exit('error: no existing Memar skill pointers found to update')
     source = checkout_skill()
-    print(f'Memar resolves to {source.parents[2]}')
+    print(f'Memar resolves to {source_location(URI_Path(""))}')
     text = pointer_text(source)
     for dest in dests:
         if pointer_current(dest, text):

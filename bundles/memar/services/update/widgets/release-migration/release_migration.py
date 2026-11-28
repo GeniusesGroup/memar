@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path
 from typing import Callable
 
 
@@ -46,8 +47,8 @@ def migration_worker_available() -> bool:
     return importlib.util.find_spec(WORKER_MODULE) is not None
 
 
-def schedule(root: Path | None = None, *, release: str | None = None, batch: int = DEFAULT_BATCH,
-             project_folders: Callable[[], tuple[Path, ...]] | None = None,
+def schedule(root: Host_Path | None = None, *, release: str | None = None, batch: int = DEFAULT_BATCH,
+             project_folders: Callable[[], tuple[Host_Path, ...]] | None = None,
              launch: Callable[..., object] | None = None) -> int:
     """Schedule migration only in artifacts that retain the complete worker runtime."""
     if not migration_worker_available():

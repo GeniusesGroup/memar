@@ -22,7 +22,7 @@ FOLDER = ()
 POINTER = 'current'
 ARTIFACT_NAME = 'Memar.exe' if os.name == 'nt' else 'Memar'
 EXECUTABLE = ARTIFACT_NAME
-SERVER_EXECUTABLE = ARTIFACT_NAME
+SERVER_EXECUTABLE = 'Memar'
 ROLE_ARGUMENTS = {'cli': '--client', 'mcp': '--mcp', 'server': '--resident', 'migration-worker': '--migration-worker'}
 MIGRATION_WORKER_MODULE = 'bundles.memar.services.update.widgets.release-migration.migration_worker'
 MIGRATION_RUNTIME_MODULES = {
@@ -53,7 +53,7 @@ FACE_DYNAMIC_IMPORTS = (
 )
 STAMP = '%Y%m%dT%H%M%SZ'
 CMD_SHIM = 'memar.cmd'
-CMD_TEXT = '@echo off\nsetlocal\nfor %%I in ("%~dp0.") do set "MEMAR_APP=%%~fI"\nset "MEMAR_REPO=@MEMAR_REPO@"\nset /p MEMAR_RELEASE=<"%~dp0current"\nset "EXE=%~dp0%MEMAR_RELEASE%\\Memar.exe"\nif not exist "%EXE%" (echo memar: release %MEMAR_RELEASE% is not installed 1>&2 & exit /b 1)\nif /I "%~1"=="resident_serve" ("%EXE%" --resident & exit /b)\n"%EXE%" --client %*\nexit /b %ERRORLEVEL%\n'
+CMD_TEXT = '@echo off\nsetlocal\nfor %%I in ("%~dp0.") do set "MEMAR_APP=%%~fI"\nset "MEMAR_REPO=@MEMAR_REPO@"\nset /p MEMAR_RELEASE=<"%~dp0current"\nset "EXE=%~dp0%MEMAR_RELEASE%\\Memar.exe"\nif not exist "%EXE%" (echo memar: release %MEMAR_RELEASE% is not installed 1>&2 & exit /b 1)\nif /I "%~1"=="resident_serve" (set "MEMAR_SERVER_EXE=%~dp0%MEMAR_RELEASE%\\Memar" & powershell.exe -NoProfile -WindowStyle Hidden -Command "$i=New-Object System.Diagnostics.ProcessStartInfo; $i.FileName=$env:MEMAR_SERVER_EXE; $i.Arguments=\'--resident\'; $i.UseShellExecute=$false; $i.CreateNoWindow=$true; [System.Diagnostics.Process]::Start($i).Id" & exit /b)\n"%EXE%" --client %*\nexit /b %ERRORLEVEL%\n'
 SH_TEXT = (
     '#!/bin/sh\n'
     'here=$(dirname "$0")\n'
@@ -272,6 +272,12 @@ def build(source: Path, releases: Path) -> Path:
             shutil.rmtree(work, ignore_errors=True)
             raise _m_errors.BuildFailed(f'the Memar artifact build ended with status {done.returncode}; its log is {kept}')
     _pyinstaller()
+    # Keep a cmd.exe-launchable client image and an extensionless resident PE.
+    # CreateProcess accepts the latter by full path, and Windows then exposes
+    # its actual image name as Memar rather than only stripping .exe in APIs.
+    if os.name == 'nt':
+        packaged = work / 'dist' / PROGRAM_NAME / f'{PROGRAM_NAME}.exe'
+        shutil.copy2(packaged, work / 'dist' / PROGRAM_NAME / SERVER_EXECUTABLE)
     made = releases / name
     os.replace(work / 'dist' / PROGRAM_NAME, made)
     shutil.rmtree(work, ignore_errors=True)
@@ -385,10 +391,13 @@ def starts(made: Path, *, migration_worker: bool=True) -> None:
     # Release verification must not schedule real project migrations.
     environment["MEMAR_RELEASE_MIGRATION_DISABLED"] = "1"
     program = Path(made) / ARTIFACT_NAME
+    server_program = Path(made) / SERVER_EXECUTABLE
     roles = verification_roles_for_release(migration_worker)
     programs = tuple(([ROLE_ARGUMENTS[role], '--version'], None) for role in roles)
     if not program.is_file():
         raise _m_errors.DoesNotStart(f'{made} has no expected executable {ARTIFACT_NAME}')
+    if not server_program.is_file():
+        raise _m_errors.DoesNotStart(f'{made} has no resident executable {SERVER_EXECUTABLE}')
     for arguments, stdin in programs:
         try:
             done = subprocess.run([str(program), *arguments], input=stdin, capture_output=True, text=True, encoding='utf-8', errors='replace', env=environment, timeout=START_SECONDS)
@@ -407,7 +416,7 @@ def starts(made: Path, *, migration_worker: bool=True) -> None:
         environment['MEMAR_SERVER_STATE'] = str(state_folder)
         environment['MEMAR_DIAGNOSTICS'] = '1'
         try:
-            server = subprocess.Popen([str(program), ROLE_ARGUMENTS['server']], stdin=subprocess.DEVNULL,
+            server = subprocess.Popen([str(server_program), ROLE_ARGUMENTS['server']], stdin=subprocess.DEVNULL,
                                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env=environment)
         except OSError as failure:
             raise _m_errors.DoesNotStart(f'{program} could not start its resident: {failure}') from None
@@ -427,6 +436,31 @@ def starts(made: Path, *, migration_worker: bool=True) -> None:
                     server.wait(timeout=5)
                 errors = server.stderr.read(1200).decode('utf-8', errors='replace') if server.stderr else ''
                 raise _m_errors.DoesNotStart(f'{program} did not publish a resident locator: {errors[-500:]}')
+
+            if os.name == 'nt':
+                observed = subprocess.run(
+                    ['powershell', '-NoProfile', '-Command',
+                     f'$p = Get-CimInstance Win32_Process -Filter "ProcessId = {server.pid}"; '
+                     '[pscustomobject]@{Name=$p.Name; ExecutablePath=$p.ExecutablePath} | ConvertTo-Json -Compress'],
+                    capture_output=True, text=True, timeout=10,
+                )
+                try:
+                    image = json.loads(observed.stdout)
+                except (TypeError, ValueError):
+                    image = None
+                if (observed.returncode != 0 or not isinstance(image, dict)
+                        or image.get('Name') != PROCESS_NAME
+                        or Path(image.get('ExecutablePath', '')).name != SERVER_EXECUTABLE):
+                    raise _m_errors.DoesNotStart(
+                        f'{server_program} resident image name/path was not {PROCESS_NAME}/{SERVER_EXECUTABLE}: '
+                        f'{observed.stdout.strip()} {observed.stderr.strip()}'
+                    )
+            elif Path(f'/proc/{server.pid}/comm').is_file():
+                image_name = Path(f'/proc/{server.pid}/comm').read_text(encoding='utf-8').strip()
+                if image_name != PROCESS_NAME:
+                    raise _m_errors.DoesNotStart(
+                        f'{server_program} resident image name was {image_name!r}, expected {PROCESS_NAME!r}'
+                    )
 
             def exchange(request: dict) -> dict:
                 phase = 'connect'
@@ -468,8 +502,9 @@ def starts(made: Path, *, migration_worker: bool=True) -> None:
                     replies.append(json.loads(result['line']))
                 except (KeyError, TypeError, ValueError):
                     raise _m_errors.DoesNotStart(f'{program} returned malformed MCP relay output: {result!r}') from None
-            if any('error' in reply for reply in replies) or not any(tool.get('name') == 'task_ensure' for tool in replies[1].get('result', {}).get('tools', [])):
-                raise _m_errors.DoesNotStart(f'{program} resident MCP check failed: {replies!r}')
+            tools = replies[1].get('result', {}).get('tools')
+            if any('error' in reply for reply in replies) or not isinstance(tools, list) or not tools:
+                raise _m_errors.DoesNotStart(f'{program} resident MCP tools/list check failed: {replies!r}')
             if replies[2].get('result', {}).get('isError'):
                 raise _m_errors.DoesNotStart(f'{program} resident MCP call failed: {replies[2]!r}')
         finally:

@@ -9,15 +9,16 @@ import plistlib
 import shutil
 import subprocess
 from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, Storage_Directory, Storage_File, host_path_at
 
 
-def _launcher(root: Path) -> Path:
-    return Path(root) / ("memar.cmd" if os.name == "nt" else "memar")
+def _launcher(root: Host_Path) -> Host_Path:
+    return host_path_at(root, URI_Path("memar.cmd" if os.name == "nt" else "memar"))
 
 
-def ensure(root: Path) -> str:
+def ensure(root: Host_Path) -> str:
     launcher = _launcher(root)
-    if not launcher.is_file():
+    if not Storage_File(launcher).exists():
         raise FileNotFoundError(f"the stable Memar launcher is missing: {launcher}")
     if os.name == "nt":
         import winreg
@@ -33,31 +34,30 @@ def ensure(root: Path) -> str:
                 winreg.SetValueEx(key, "MemarResident", 0, winreg.REG_SZ, command)
         return "registered the Memar resident to start at this user's Windows sign-in"
     if sys_platform() == "darwin":
-        folder = Path.home() / "Library" / "LaunchAgents"
-        folder.mkdir(parents=True, exist_ok=True)
-        destination = folder / "group.memar.resident.plist"
+        folder = host_path_at(Host_Path(Path.home()), URI_Path("Library/LaunchAgents"))
+        Storage_Directory(folder).ensure()
+        destination = host_path_at(folder, URI_Path("group.memar.resident.plist"))
         data = {
             "Label": "group.memar.resident",
             "ProgramArguments": [str(launcher), "resident_serve"],
             "RunAtLoad": True,
             "KeepAlive": True,
         }
-        with destination.open("wb") as stream:
-            plistlib.dump(data, stream, sort_keys=True)
+        Storage_File(destination).replace_bytes(plistlib.dumps(data, sort_keys=True))
         subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", str(destination)],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
         return f"registered the Memar resident in {destination}"
     systemctl = shutil.which("systemctl")
     if systemctl:
-        folder = Path.home() / ".config" / "systemd" / "user"
-        folder.mkdir(parents=True, exist_ok=True)
-        destination = folder / "memar-resident.service"
+        folder = host_path_at(Host_Path(Path.home()), URI_Path(".config/systemd/user"))
+        Storage_Directory(folder).ensure()
+        destination = host_path_at(folder, URI_Path("memar-resident.service"))
         content = "\n".join((
             "[Unit]", "Description=Memar resident gateway", "",
             "[Service]", f"ExecStart=\"{launcher}\" resident_serve", "Restart=on-failure", "",
             "[Install]", "WantedBy=default.target", "",
         ))
-        destination.write_text(content, encoding="utf-8", newline="\n")
+        Storage_File(destination).replace_bytes(content.encode("utf-8"))
         subprocess.run([systemctl, "--user", "daemon-reload"], stdout=subprocess.DEVNULL,
                        stderr=subprocess.DEVNULL, check=False)
         subprocess.run([systemctl, "--user", "enable", "--now", "memar-resident.service"],

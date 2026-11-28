@@ -35,6 +35,7 @@ import sys
 import threading
 import time
 from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, host_path_at
 from machine.resident import STATE, ask, folder, read_line, state_of
 from importlib import import_module
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
@@ -52,7 +53,7 @@ def describe(verbs):
     verbs.add_parser(COMMAND, help='run the resident process in this terminal until stopped', description="Run the resident process: listen on 127.0.0.1 and answer the `memar` command's calls.\nMEMAR_SERVER_IDLE is seconds: -1 keeps the resident warm (default), 0 exits after active work drains,\nand a positive number sets its idle lifetime. The resident drains accepted calls before stopping.", formatter_class=argparse.RawDescriptionHelpFormatter)
     return run
 
-def release_of(top: Path) -> str | None:
+def release_of(top: Host_Path) -> str | None:
     if getattr(sys, 'frozen', False):
         return Path(sys.executable).resolve().parent.name
     try:
@@ -60,8 +61,8 @@ def release_of(top: Path) -> str | None:
     except Exception:
         return None
 
-def write_state(top: Path, port: int, token: str, release: str | None) -> Path:
-    path = folder(top) / STATE
+def write_state(top: Host_Path, port: int, token: str, release: str | None) -> Host_Path:
+    path = host_path_at(folder(top), URI_Path(STATE))
     path.parent.mkdir(parents=True, exist_ok=True)
     scratch = path.with_suffix(f'.{os.getpid()}.tmp')
     scratch.write_text(json.dumps({'pid': os.getpid(), 'port': port, 'token': token, 'release': release,
@@ -80,7 +81,7 @@ def gone(connection) -> bool:
     except OSError:
         return True
 
-def ours(top: Path, token: str) -> bool:
+def ours(top: Host_Path, token: str) -> bool:
     state = state_of(top)
     return state is not None and state.get('token') == token
 
@@ -90,11 +91,11 @@ def sent(connection, message: dict) -> None:
 
 class Resident:
 
-    def __init__(self, top: Path | None=None, token: str | None=None) -> None:
+    def __init__(self, top: Host_Path | None=None, token: str | None=None) -> None:
         if top is not None:
             self.top = top
         elif getattr(sys, 'frozen', False):
-            self.top = Path(sys.executable).resolve().parents[1]
+            self.top = Host_Path(Path(sys.executable).resolve().parents[1])
         else:
             self.top = _m_memar_location.workspace_location(_m_memar_location.URI_Path(''))
         self.token = token or secrets.token_hex(16)
@@ -238,7 +239,7 @@ class Resident:
     def note(self, message: str) -> None:
         """A line in `slow.log` beside the state file, for the next person who wonders why a call took long."""
         try:
-            with self.guard, (folder(self.top) / SLOW_LOG).open('a', encoding='utf-8') as log:
+            with self.guard, host_path_at(folder(self.top), URI_Path(SLOW_LOG)).open('a', encoding='utf-8') as log:
                 log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {message}\n")
         except OSError:
             pass

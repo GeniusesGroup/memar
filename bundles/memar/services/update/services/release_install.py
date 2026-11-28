@@ -2,15 +2,14 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 from importlib import import_module
-from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, host_path_at
 from bundles.memar.services.update.release_types import ReleaseIdentifier
 
 
-def install(source: Path, root: Path) -> ReleaseIdentifier:
+def install(source: Host_Path, root: Host_Path) -> ReleaseIdentifier:
     """Build, write launchers, and activate a verified release as one installation operation."""
-    source, root = Path(source), Path(root)
     modules = import_module('modules.computer.software.edges.manifest.services.bundle_modules').modules_of(
-        source / 'bundles' / 'memar'
+        host_path_at(source, URI_Path('bundles/memar'))
     )
     migration = import_module('bundles.memar.services.update.widgets.release-migration.release_migration')
     try:

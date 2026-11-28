@@ -32,6 +32,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, host_path_at
 ENABLE = 'MEMAR_SERVER'
 OFF = '0'
 FOLDER = ('temp', 'resident')
@@ -43,24 +44,24 @@ TAKEN_SECONDS = 5.0
 MOST_BYTES = 64 * 1024 * 1024
 CREATION_FLAGS = 512 | 134217728
 
-def folder(top: Path) -> Path:
+def folder(top: Host_Path) -> Host_Path:
     state = os.environ.get('MEMAR_SERVER_STATE', '').strip()
     if state:
-        return Path(state).expanduser().resolve()
+        return Host_Path(Path(state).expanduser().resolve())
     application = _application_top(top)
-    if application != Path(top) or getattr(sys, 'frozen', False) or (Path(top) / 'current').is_file():
-        return application / '.resident'
-    return Path(top).joinpath(*FOLDER)
+    if application != top or getattr(sys, 'frozen', False) or host_path_at(top, URI_Path('current')).is_file():
+        return host_path_at(application, URI_Path('.resident'))
+    return host_path_at(top, URI_Path('/'.join(FOLDER)))
 
-def _application_top(top: Path) -> Path:
-    source = Path(top)
-    if not getattr(sys, 'frozen', False) and (source / 'bundles' / 'memar' / 'manifest.yaml').is_file():
+def _application_top(top: Host_Path) -> Host_Path:
+    source = top
+    if not getattr(sys, 'frozen', False) and host_path_at(source, URI_Path('bundles/memar/manifest.yaml')).is_file():
         return source
     if getattr(sys, 'frozen', False):
-        candidate = Path(sys.executable).resolve().parents[1]
+        candidate = Host_Path(Path(sys.executable).resolve().parents[1])
         locations = importlib.import_module('machine.env_location')
         configured = os.environ.get(locations.APP_VARIABLE, '').strip()
-        if configured and Path(configured).expanduser().resolve() != candidate:
+        if configured and Host_Path(Path(configured).expanduser().resolve()) != candidate:
             raise RuntimeError(f'installed Memar executable is outside {locations.APP_VARIABLE} releases: {sys.executable}')
         return candidate
     try:
@@ -70,7 +71,7 @@ def _application_top(top: Path) -> Path:
             return candidate
     except (Exception, SystemExit):
         pass
-    return Path(top)
+    return top
 
 def read_line(connection) -> bytes:
     """One line from CONNECTION, without its end; b"" when the other side closed before sending one."""
@@ -85,31 +86,31 @@ def read_line(connection) -> bytes:
             break
     return b''.join(chunks).rstrip(b'\r\n')
 
-def state_of(top: Path) -> dict | None:
+def state_of(top: Host_Path) -> dict | None:
     try:
-        state = json.loads((folder(top) / STATE).read_text(encoding='utf-8'))
+        state = json.loads(host_path_at(folder(top), URI_Path(STATE)).read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return None
     return state if isinstance(state, dict) and {'port', 'token'} <= state.keys() else None
 
-def current_release(top: Path) -> str | None:
-    if not getattr(sys, 'frozen', False) and (Path(top) / 'bundles' / 'memar' / 'manifest.yaml').is_file():
+def current_release(top: Host_Path) -> str | None:
+    if not getattr(sys, 'frozen', False) and host_path_at(top, URI_Path('bundles/memar/manifest.yaml')).is_file():
         return None
-    if getattr(sys, 'frozen', False) or _application_top(top) != Path(top):
+    if getattr(sys, 'frozen', False) or _application_top(top) != top:
         try:
             top = _application_top(top)
-            identifier = (top / 'current').read_text(encoding='utf-8').strip()
+            identifier = host_path_at(top, URI_Path('current')).read_text(encoding='utf-8').strip()
             if not identifier or identifier in ('.', '..') or '/' in identifier or '\\' in identifier:
                 return None
-            return identifier if (top / identifier).is_dir() else None
-        except OSError:
+            return identifier if host_path_at(top, URI_Path(identifier)).is_dir() else None
+        except (OSError, ValueError):
             return None
     try:
         return str(importlib.import_module('bundles.memar.services.update.services.release_current').current(top))
     except Exception:
         return None
 
-def ask(top: Path, request: dict, timeout: float | None=None, stdin=None, *, endpoint: dict | None=None, check_release: bool=True) -> dict | None:
+def ask(top: Host_Path, request: dict, timeout: float | None=None, stdin=None, *, endpoint: dict | None=None, check_release: bool=True) -> dict | None:
     """The resident process's answer to REQUEST; None when nothing was handed over (no state, no connection, a refusal)."""
     import socket
     state = endpoint if isinstance(endpoint, dict) else state_of(top)
@@ -159,33 +160,33 @@ def _decoded(line: bytes) -> dict | None:
         return None
     return answer if isinstance(answer, dict) else None
 
-def server_command(top: Path) -> tuple[str, ...] | None:
+def server_command(top: Host_Path) -> tuple[str, ...] | None:
     """The resident role of the artifact currently selected under MEMAR_APP."""
-    source = Path(top)
+    source = top
     if not getattr(sys, 'frozen', False):
-        entry = source / 'bundles' / 'memar' / 'memar'
-        if (source / 'bundles' / 'memar' / 'manifest.yaml').is_file() and entry.is_file():
+        entry = host_path_at(source, URI_Path('bundles/memar/memar'))
+        if host_path_at(source, URI_Path('bundles/memar/manifest.yaml')).is_file() and entry.is_file():
             return (sys.executable, str(entry), '--resident')
     top = _application_top(source)
     identifier = current_release(top)
-    # Keep the server's process identity consistent across platforms. Windows
-    # APIs commonly report ProcessName without the .exe suffix.
-    name = 'Memar.exe' if os.name == 'nt' else 'Memar'
-    installed_path = Path(top) / str(identifier) / name if identifier else None
+    # The extensionless PE artifact makes the actual Windows image name match
+    # the visible process identity instead of relying on APIs that strip .exe.
+    name = 'Memar'
+    installed_path = host_path_at(top, URI_Path(f'{identifier}/{name}')) if identifier else None
     installed = (str(installed_path), '--resident') if installed_path is not None and installed_path.is_file() else None
     if installed is not None:
         return installed
     if getattr(sys, 'frozen', False):
         return None
-    entry = Path(top) / 'bundles' / 'memar' / 'memar'
+    entry = host_path_at(top, URI_Path('bundles/memar/memar'))
     return (sys.executable, str(entry), '--resident') if entry.is_file() else None
 
-def start(top: Path) -> bool:
+def start(top: Host_Path) -> bool:
     """Start the current server once and keep the startup lock until it answers or exits."""
     command = server_command(top)
     if command is None:
         return False
-    marker = folder(top) / STARTING
+    marker = host_path_at(folder(top), URI_Path(STARTING))
     try:
         marker.parent.mkdir(parents=True, exist_ok=True)
         with marker.open('a+b') as lock:
@@ -221,11 +222,11 @@ def start(top: Path) -> bool:
     except OSError:
         return False
 
-def await_server(top: Path) -> bool:
+def await_server(top: Host_Path) -> bool:
     """Whether the server answers within START_WAIT_SECONDS, started if it was not running."""
     return await_gateway(top)
 
-def await_gateway(top: Path) -> bool:
+def await_gateway(top: Host_Path) -> bool:
     """Upgrade an older resident in place, then require the stable HTTP gateway."""
     state = state_of(top)
     if state is not None:
@@ -252,7 +253,7 @@ def await_gateway(top: Path) -> bool:
         time.sleep(0.1)
     return False
 
-def served_call(call: dict, top: Path, stdin=None) -> int | None:
+def served_call(call: dict, top: Host_Path, stdin=None) -> int | None:
     """The status of CALL when the server answered it, its output written here; None when no server took it up."""
     answer = ask(top, call, stdin=stdin)
     if answer is None:

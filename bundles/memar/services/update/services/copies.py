@@ -33,7 +33,7 @@ when one is asked.
 """
 from __future__ import annotations
 from collections.abc import Collection
-from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path
 APPS_STALE = 'stale'
 APPS_REFRESH = 'update'
 REFRESH = 'memar memar_update --apply'
@@ -83,7 +83,7 @@ def refresh_mcp() -> bool:
     from bundles.memar.services.install.install import ask_layer
     return ask_layer(mcp_refresh) == 0
 
-def extension_lines(stale: Collection[Path]) -> list[str]:
+def extension_lines(stale: Collection[Host_Path]) -> list[str]:
     """One line per editor extension in STALE, missing or different from the checkout's."""
     lines = []
     for target in stale:
@@ -91,7 +91,7 @@ def extension_lines(stale: Collection[Path]) -> list[str]:
         lines.append(f'stale: the editor extension at {target} {state}; refresh with: {REFRESH}')
     return lines
 
-def refresh_extensions(checkout: Path, stale: Collection[Path]) -> str | None:
+def refresh_extensions(checkout: Host_Path, stale: Collection[Host_Path]) -> str | None:
     """Refresh the editor extensions in STALE from CHECKOUT; what to tell a person when that failed, else None."""
     from machine.editor_extension import install_extensions
     try:

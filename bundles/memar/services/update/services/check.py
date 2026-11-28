@@ -26,9 +26,9 @@ only the check needs is imported inside it.
 from __future__ import annotations
 import sys
 from importlib import import_module
-from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path
 
-def checkout_line(checkout: Path, *, fetch: bool) -> tuple[str | None, str]:
+def checkout_line(checkout: Host_Path, *, fetch: bool) -> tuple[str | None, str]:
     """A stale line when CHECKOUT is behind its upstream, and what to say when it is not."""
     from bundles.memar.services.update.services.checkout import upstream_of
     standing = upstream_of(checkout, fetch=fetch)
@@ -74,7 +74,7 @@ def install_release() -> bool:
         print(f'path: {line}')
     return True
 
-def check(checkout: Path, *, apply: bool, quiet: bool, fetch: bool) -> int:
+def check(checkout: Host_Path, *, apply: bool, quiet: bool, fetch: bool) -> int:
     """Name each stale thing, and with APPLY refresh the copies; the exit status."""
     import subprocess
     from machine.editor_extension import stale_extensions

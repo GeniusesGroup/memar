@@ -49,12 +49,10 @@ where it is used.
 from __future__ import annotations
 from importlib import import_module
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
-scratch_root = _m_memar_location.scratch_root
 _m_fs_lock = import_module('bundles.memar_adaptor.fs.services.fs_lock')
 claim_today = _m_fs_lock.claim_today
 release_lock = _m_fs_lock.release_lock
 try_lock = _m_fs_lock.try_lock
-scratch_root = _m_memar_location.scratch_root
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 in_test_run = _m_test_scratch.in_test_run
 import contextlib
@@ -63,6 +61,7 @@ import sys
 from collections.abc import Iterator, Mapping
 from pathlib import Path
 from typing import Callable
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, Storage_Directory, Storage_File, host_path_at
 OPT_OUT_VARIABLE = 'MEMAR_NO_AUTO_UPDATE'
 from modules.process.service.primitive.call_name import call_name
 from bundles.memar_adaptor.cli.call_names import LegacyDetails
@@ -77,10 +76,14 @@ UPDATE_SUBJECT = 'update'
 NOTICE_NAME = f'{UPDATE_SUBJECT}{NOTICE_SUFFIX}'
 LOCK_STALE_SECONDS = 15 * 60
 
-def state_dir(working: str | Path | None=None, *, environ: Mapping[str, str] | None=None) -> Path:
+def state_dir(working: str | Path | None=None, *, environ: Mapping[str, str] | None=None) -> Host_Path:
     """Where the day's marker, the lock, the notice, and the log live: temp/update/."""
-    directory = scratch_root(None if working is None else Path(working), environ=environ) / UPDATE_DIRNAME
-    directory.mkdir(exist_ok=True)
+    directory = _m_memar_location.workspace_location(
+        URI_Path(f'{_m_memar_location.TEMP_DIRNAME}/{UPDATE_DIRNAME}'),
+        None if working is None else Path(working),
+        environ=environ,
+    )
+    Storage_Directory(directory).ensure()
     return directory
 
 def suppressed(environ: Mapping[str, str], *, testing: bool) -> str | None:
@@ -91,9 +94,9 @@ def suppressed(environ: Mapping[str, str], *, testing: bool) -> str | None:
         return f'{OPT_OUT_VARIABLE} is set'
     return None
 
-def start_daily(directory: Path, *, working: str | None=None, environ: Mapping[str, str] | None=None) -> bool:
+def start_daily(directory: Host_Path, *, working: str | None=None, environ: Mapping[str, str] | None=None) -> bool:
     """Start today's background run if this is the first ask today; whether it was started."""
-    marker = directory / DAILY_MARKER_NAME
+    marker = host_path_at(directory, URI_Path(DAILY_MARKER_NAME))
     if not claim_today(marker):
         return False
     from bundles.memar.services.machine.resident import ask
@@ -110,42 +113,47 @@ def start_daily(directory: Path, *, working: str | None=None, environ: Mapping[s
         {'schedule': request},
     )
     if answer is None or answer.get('scheduled') is not True:
-        marker.unlink(missing_ok=True)
+        Storage_File(marker).delete()
         return False
     return True
 
-def take_notice(directory: Path) -> str | None:
+def take_notice(directory: Host_Path) -> str | None:
     """The lines left for the next command, each subject's removed as it is read, so each is printed once."""
     said = []
     try:
-        notices = sorted(directory.glob(f'*{NOTICE_SUFFIX}'))
+        notices = sorted(
+            (relative, file)
+            for relative, file in Storage_Directory(directory).iter_files()
+            if '/' not in str(relative) and str(relative).endswith(NOTICE_SUFFIX)
+        )
     except OSError:
         return None
-    for notice in notices:
-        taken = notice.with_name(f'{notice.name}.{os.getpid()}')
+    for relative, notice in notices:
+        taken = Storage_Directory(directory).get_file_by_path(URI_Path(f'{relative}.{os.getpid()}'))
         try:
-            os.replace(notice, taken)
+            notice.move_to(taken)
         except OSError:
             continue
         try:
-            said.append(taken.read_text(encoding='utf-8').strip())
+            said.append(taken.get_file_data().decode('utf-8').strip())
         except OSError:
             pass
         finally:
-            taken.unlink(missing_ok=True)
+            taken.delete()
     return '\n'.join((line for line in said if line)) or None
 
-def leave_notice(directory: Path, line: str) -> None:
+def leave_notice(directory: Host_Path, line: str) -> None:
     """Leave LINE for the next `memar` command to print, replacing the one not yet printed."""
-    notice = directory / f'{UPDATE_SUBJECT}{NOTICE_SUFFIX}'
-    written = notice.with_name(f'{notice.name}.new.{os.getpid()}')
-    written.write_text(line.strip() + '\n', encoding='utf-8', newline='\n')
-    os.replace(written, notice)
+    store = Storage_Directory(directory)
+    notice = store.get_file_by_path(URI_Path(NOTICE_NAME))
+    written = store.get_file_by_path(URI_Path(f'{NOTICE_NAME}.new.{os.getpid()}'))
+    written.replace_bytes((line.strip() + '\n').encode('utf-8'))
+    written.move_to(notice)
 
 @contextlib.contextmanager
-def daily_run(directory: Path) -> Iterator[bool]:
+def daily_run(directory: Host_Path) -> Iterator[bool]:
     """Hold the run's lock for its length; yields False when another run holds it."""
-    lock = directory / LOCK_NAME
+    lock = host_path_at(directory, URI_Path(LOCK_NAME))
     held = try_lock(lock, LOCK_STALE_SECONDS)
     try:
         yield held
@@ -166,7 +174,11 @@ def before_verb(verb: str | None, *, environ: Mapping[str, str]=os.environ, test
         if in_test_run() if testing is None else testing:
             return
         if suppressed(environ, testing=False):
-            directory = scratch_root(None if working is None else Path(working), environ=environ) / UPDATE_DIRNAME
+            directory = _m_memar_location.workspace_location(
+                URI_Path(f'{_m_memar_location.TEMP_DIRNAME}/{UPDATE_DIRNAME}'),
+                None if working is None else Path(working),
+                environ=environ,
+            )
             notice = take_notice(directory)
         else:
             directory = state_dir(working, environ=environ)

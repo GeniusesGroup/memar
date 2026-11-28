@@ -3,8 +3,8 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from importlib import import_module
-from pathlib import Path
 from urllib.parse import quote
+from bundles.memar_adaptor.fs.services.storage import Host_Path
 from bundles.memar.services.update.release_types import FileURI
 
 
@@ -15,18 +15,18 @@ class Assessment:
     newer_source_file_uri: FileURI | None
 
 
-def why(source: Path, root: Path) -> Assessment:
+def why(source: Host_Path, root: Host_Path) -> Assessment:
     """Return installation state separately from the identity of a newer source file."""
     release = import_module('bundles.memar.targets.python.release')
     errors = import_module('bundles.memar.services.update.errors.errors')
     try:
-        release.current(Path(root))
+        release.current(root)
     except errors.NoneInstalled:
         return Assessment(False, False, None)
-    newer_source = release.newer_source_file(Path(source), Path(root))
+    newer_source = release.newer_source_file(source, root)
     if newer_source is None:
         return Assessment(True, True, None)
-    path = Path(newer_source).resolve()
-    path_from_source = path.relative_to(Path(source).resolve())
+    path = Host_Path(newer_source).resolve()
+    path_from_source = path.relative_to(source.resolve())
     encoded = '/'.join(quote(part, safe='-._~') for part in path_from_source.parts)
     return Assessment(True, False, FileURI(f'fs://memar-source/{encoded}'))

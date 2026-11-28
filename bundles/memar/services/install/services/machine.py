@@ -70,45 +70,43 @@ full_path = _m_target.full_path
 refuse_temporary = _m_target.refuse_temporary
 temporary_directory = _m_target.temporary_directory
 import os
-from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, host_path_at
 from machine.console import fail, note, step
 from machine.editor_extension import install_extensions
 from machine.file_icon import install_khayyam_file_icon
-from machine.env_location import APP_VARIABLE, REPO_VARIABLE, memar_app_value, recorded_repo, remove_user_variable, write_user_variable
+from machine.env_location import APP_VARIABLE, REPO_VARIABLE, configured_application_root, recorded_repo, remove_user_variable, write_user_variable
 from machine.env_path import ensure_on_path, remove_from_path
 from bundles.memar.services.install.services.development import DEVELOPMENT_KEY, mark_development
-is_memar_repository = _m_memar_location.is_memar_repository
-not_a_repository = import_module('bundles.memar.services.location.repository').not_a_repository
+
 def _command_shim_name() -> str:
     return 'memar.cmd' if os.name == 'nt' else 'memar'
 
-def _application_target() -> Path:
-    value = memar_app_value()
-    target = Path(value).expanduser() if value and not is_memar_repository(Path(value).expanduser()) else default_target()
+def _application_target() -> Host_Path:
+    target = configured_application_root() or default_target()
     if not target.is_absolute():
         fail(f'{APP_VARIABLE} must be an absolute path; got {str(target)!r}. Nothing was changed.')
-    return target.resolve()
+    return Host_Path(target.resolve())
 
-def ensure_resident_startup(root: Path) -> None:
+def ensure_resident_startup(root: Host_Path) -> None:
     startup = import_module('bundles.memar.services.machine.resident_startup')
-    note(startup.ensure(Path(root)))
+    note(startup.ensure(root))
 
-def ensure_command_on_path(root: Path, repository: Path | None=None) -> list[str]:
+def ensure_command_on_path(root: Host_Path, repository: Host_Path | None=None) -> list[str]:
     """Prepend the application root when its stable launcher is present."""
-    folder = Path(root)
+    folder = root
     shim = _command_shim_name()
-    lines = ensure_on_path(folder, lambda d: (d / shim).is_file())
-    lines.extend(remove_from_path(Path(root) / 'bin'))
+    lines = ensure_on_path(folder, lambda d: host_path_at(d, URI_Path(shim)).is_file())
+    lines.extend(remove_from_path(host_path_at(root, URI_Path('bin'))))
     if repository is not None:
-        lines.extend(remove_from_path(Path(repository) / 'bin'))
-        lines.extend(remove_from_path(Path(repository) / 'bundles' / 'memar'))
+        lines.extend(remove_from_path(host_path_at(repository, URI_Path('bin'))))
+        lines.extend(remove_from_path(host_path_at(repository, URI_Path('bundles/memar'))))
     return lines
 
 def temporary_consequence() -> str:
     """What refusing an install's target under the temporary directory says."""
     return f'Memar installed there would be machine-local and would not survive. Name a folder that persists, such as {default_target()}.'
 
-def report_installed(path: Path, *, dry_run: bool=False) -> None:
+def report_installed(path: Host_Path, *, dry_run: bool=False) -> None:
     """Say where Memar is already, and bring the machine up to that checkout.
 
     The bootstrap scripts used to make this decision in their own dialect, before
@@ -143,7 +141,7 @@ def report_installed(path: Path, *, dry_run: bool=False) -> None:
     install_extensions(path, dry_run=dry_run)
     install_khayyam_file_icon(path)
 
-def record(target: Path) -> None:
+def record(target: Host_Path) -> None:
     if not is_memar_repository(target):
         fail(f'{not_a_repository(target)}, so {REPO_VARIABLE} was not written. Nothing was deleted.')
     step('Recorded the location')

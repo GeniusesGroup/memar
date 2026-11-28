@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import sys
 from importlib import import_module
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, host_path_at
 COMMAND = 'refresh'
 
 def describe(verbs):
@@ -35,7 +36,8 @@ def refresh(project):
         return opened
     try:
         guard = import_module('bundles.memar_adaptor.git.git').unignored
-        return view.build(opened, shown, project / folder, guard=guard)
+        destination = host_path_at(Host_Path(project), URI_Path(folder))
+        return view.build(opened, shown, destination, guard=guard)
     finally:
         opened.close()
 
@@ -56,7 +58,8 @@ def run(args: argparse.Namespace) -> int:
     answer = refresh(project)
     if isinstance(answer, view.Built):
         (folder,) = view.view_preference(project).values()
-        _write(args, f'{project / folder}: {answer.summary()}')
+        destination = host_path_at(Host_Path(project), URI_Path(folder))
+        _write(args, f'{destination}: {answer.summary()}')
         return 0
     if isinstance(answer, memory.OpenRefused):
         return _refuse(args, answer.detail or answer.reason.summary())

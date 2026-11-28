@@ -21,11 +21,11 @@ only the run needs is imported inside it.
 from __future__ import annotations
 import time
 from importlib import import_module
-from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, Storage_File
 RELEASE_LOG = 'memar.log'
 WANTED = 'a newer release is wanted'
 
-def background_update(checkout: Path, *, fetch: bool) -> str:
+def background_update(checkout: Host_Path, *, fetch: bool) -> str:
     """Bring a consumer's CHECKOUT up to date, refresh what is stale, and return the line a person needs, or ''."""
     import subprocess
     from machine.editor_extension import stale_extensions
@@ -71,7 +71,6 @@ def background_update(checkout: Path, *, fetch: bool) -> str:
     return '; '.join(said)
 
 def release_wanted() -> None:
-    from bundles.memar.services.location.memar_location import scratch_root
     from machine.env_location import URI_Path, application_location, source_location
     assessment = import_module('bundles.memar.services.update.services.release_why').why(
         source_location(URI_Path('')), application_location(URI_Path(''))
@@ -79,19 +78,20 @@ def release_wanted() -> None:
     if assessment.has_installed_release and assessment.installed_release_is_current:
         return
     why = 'none installed' if not assessment.has_installed_release else str(assessment.newer_source_file_uri)
-    log = scratch_root() / RELEASE_LOG
+    from bundles.memar.services.location.memar_location import workspace_location, TEMP_DIRNAME
+    log = workspace_location(URI_Path(f'{TEMP_DIRNAME}/{RELEASE_LOG}'))
     try:
-        said = [line for line in log.read_text(encoding='utf-8').splitlines() if f'memar: {WANTED}' in line]
+        said = [line for line in Storage_File(log).get_file_data().decode('utf-8').splitlines()
+                if f'memar: {WANTED}' in line]
     except OSError:
         said = []
     today = time.strftime('%Y-%m-%d', time.gmtime())
     if said and said[-1].startswith(today):
         return
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
-    with log.open('a', encoding='utf-8', newline='\n') as output:
-        output.write(f'{stamp} memar: {WANTED} ({why}); run memar memar_update --apply\n')
+    Storage_File(log).append_bytes(f'{stamp} memar: {WANTED} ({why}); run memar memar_update --apply\n'.encode('utf-8'))
 
-def run_in_background(checkout: Path, *, fetch: bool) -> int:
+def run_in_background(checkout: Host_Path, *, fetch: bool) -> int:
     """The daily run on CHECKOUT: one at a time, its line left for the next `memar` command."""
     from bundles.memar.services.update.services.daily import daily_run, leave_notice, state_dir
     directory = state_dir()

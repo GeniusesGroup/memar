@@ -15,6 +15,7 @@ import threading
 import time
 from importlib import import_module
 from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path, URI_Path, Storage_File, host_path_at
 
 from machine import resident as resident_client
 
@@ -25,26 +26,27 @@ IDLE_DEFAULT = -1.0
 MAX_CONNECTIONS = 64
 
 
-def _root() -> Path:
+def _root() -> Host_Path:
     locations = import_module("machine.env_location")
     if getattr(sys, "frozen", False):
-        candidate = Path(sys.executable).resolve().parents[1]
+        candidate = Host_Path(Path(sys.executable).resolve().parents[1])
         configured = os.environ.get(locations.APP_VARIABLE, "").strip()
-        if configured and Path(configured).expanduser().resolve() != candidate:
+        if configured and Host_Path(Path(configured).expanduser().resolve()) != candidate:
             raise RuntimeError(f"installed Memar executable is outside {locations.APP_VARIABLE} releases: {sys.executable}")
         return candidate
     executable = Path(sys.argv[0]).resolve()
     for source in executable.parents:
-        if (source / "bundles" / "memar" / "manifest.yaml").is_file():
-            return source
+        root = Host_Path(source)
+        if host_path_at(root, URI_Path("bundles/memar/manifest.yaml")).is_file():
+            return root
     try:
         application = locations.application_location(locations.URI_Path(''))
-        if (application / "current").is_file():
+        if host_path_at(application, URI_Path("current")).is_file():
             return application
     except (Exception, SystemExit):
         pass
     location = import_module("bundles.memar.services.location.memar_location")
-    return Path(location.workspace_location(location.URI_Path('')))
+    return location.workspace_location(location.URI_Path(''))
 
 
 def _sent(connection: socket.socket, message: dict) -> None:
@@ -65,7 +67,7 @@ def http_invocation_context(message: dict, environment: dict[str, str], working:
 class Gateway:
     """A resident with request handlers and caches loaded in this same process."""
 
-    def __init__(self, root: Path) -> None:
+    def __init__(self, root: Host_Path) -> None:
         from bundles.memar.services.resident.services.serve import Resident
 
         self.root = root
@@ -151,8 +153,8 @@ class Gateway:
             return
         try:
             from bundles.memar.services.resident.services.serve import folder
-            with (folder(self.root) / "gateway.log").open("a", encoding="utf-8") as log:
-                log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {message}\n")
+            path = host_path_at(folder(self.root), URI_Path("gateway.log"))
+            Storage_File(path).append_bytes(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {message}\n".encode("utf-8"))
         except OSError:
             pass
 

@@ -16,21 +16,22 @@ from __future__ import annotations
 import os
 import sys
 from pathlib import Path
+from bundles.memar_adaptor.fs.services.storage import Host_Path
 from machine.console import fail
 INSTALL_DIRNAME = 'Memar'
 
-def full_path(value: str) -> Path:
-    return Path(os.path.expandvars(value)).expanduser().absolute()
+def full_path(value: str) -> Host_Path:
+    return Host_Path(Path(os.path.expandvars(value)).expanduser().absolute())
 
-def default_target() -> Path:
+def default_target() -> Host_Path:
     """The application install root, separate from its source checkout."""
-    return Path.home() / INSTALL_DIRNAME
+    return Host_Path(Path.home() / INSTALL_DIRNAME)
 
-def temporary_directory() -> Path:
+def temporary_directory() -> Host_Path:
     """The directory this platform calls temporary, asked once per refusal."""
-    return Path(os.environ.get('TEMP') or os.environ.get('TMPDIR') or '/tmp')
+    return Host_Path(Path(os.environ.get('TEMP') or os.environ.get('TMPDIR') or '/tmp'))
 
-def is_temporary(path: Path, directory: Path) -> bool:
+def is_temporary(path: Host_Path, directory: Host_Path) -> bool:
     """True when PATH is under DIRECTORY, which the caller has already asked for."""
     try:
         path.resolve().relative_to(directory.resolve())
@@ -38,7 +39,7 @@ def is_temporary(path: Path, directory: Path) -> bool:
         return False
     return True
 
-def refuse_temporary(path: Path, consequence: str, *, stderr=None) -> None:
+def refuse_temporary(path: Host_Path, consequence: str, *, stderr=None) -> None:
     """Refuse a folder under the temporary directory, naming that directory.
 
     The consequence of putting Memar there is the same for every caller; what

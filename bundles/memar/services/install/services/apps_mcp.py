@@ -9,8 +9,10 @@ import sys
 from pathlib import Path
 from machine import mcp_endpoint
 from machine.env_location import URI_Path, application_location
-_m_memar_location = import_module('bundles.memar.services.location.memar_location')
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
+Host_Path = _m_fs_storage.Host_Path
+host_path_at = _m_fs_storage.host_path_at
+Storage_Directory = _m_fs_storage.Storage_Directory
 SERVER_NAME = 'memar'
 REFRESH = 'memar memar_update --apply'
 
@@ -24,41 +26,41 @@ def server_command() -> dict:
     return {'url': mcp_endpoint.url(), 'headers': {'Authorization': f"Bearer {state['token']}"}}
 
 def _claude(command):
-    return (Path.home() / '.claude.json', ('mcpServers',), {'type': 'http', **command})
+    return (host_path_at(Host_Path(Path.home()), URI_Path('.claude.json')), ('mcpServers',), {'type': 'http', **command})
 
 def _cursor(command):
-    return (Path.home() / '.cursor' / 'mcp.json', ('mcpServers',), command)
+    return (host_path_at(Host_Path(Path.home()), URI_Path('.cursor/mcp.json')), ('mcpServers',), command)
 
 def _opencode(command):
-    return (Path.home() / '.config' / 'opencode' / 'opencode.json', ('mcp', 'servers'),
+    return (host_path_at(Host_Path(Path.home()), URI_Path('.config/opencode/opencode.json')), ('mcp', 'servers'),
             {'type': 'remote', 'url': command['url'], 'headers': command['headers'], 'oauth': False})
-JSON_APPS = {'claude': (lambda: Path.home() / '.claude', _claude), 'cursor': (lambda: Path.home() / '.cursor', _cursor), 'opencode': (lambda: Path.home() / '.config' / 'opencode', _opencode)}
-CODEX_SETTING = 'config.toml'
+JSON_APPS = {'claude': (lambda: host_path_at(Host_Path(Path.home()), URI_Path('.claude')), _claude), 'cursor': (lambda: host_path_at(Host_Path(Path.home()), URI_Path('.cursor')), _cursor), 'opencode': (lambda: host_path_at(Host_Path(Path.home()), URI_Path('.config/opencode')), _opencode)}
+CODEX_SETTING = URI_Path('config.toml')
 CODEX_TABLE = f'mcp_servers.{SERVER_NAME}'
 _TOML_TABLE = re.compile(rf'(?m)^\[{re.escape(CODEX_TABLE)}\]\r?\n(?:(?!^\[).*\r?\n?)*')
 
-def codex_dir() -> Path:
+def codex_dir() -> Host_Path:
     """The folder that says Codex is installed; it keeps its setting as TOML."""
-    return Path.home() / '.codex'
+    return host_path_at(Host_Path(Path.home()), URI_Path('.codex'))
 
-def _show(dry_run: bool, setting: Path, text: str) -> None:
+def _show(dry_run: bool, setting: Host_Path, text: str) -> None:
     verb = 'dry-run: register the MCP server in' if dry_run else 'registered the MCP server in'
     print(f'{verb} {setting}:')
     safe = re.sub(r'(?i)(Bearer\s+)[^\'"\s,}]+', r'\1<redacted>', text)
     for line in safe.splitlines():
         print(f'    {line}')
 
-def _read_setting(setting: Path) -> str | None:
+def _read_setting(setting: Host_Path) -> str | None:
     """Read a user setting through the shared filesystem adapter; None means absent."""
     try:
         return _m_fs_storage.Storage_File(setting).get_file_data().decode('utf-8')
     except FileNotFoundError:
         return None
 
-def _replace_setting(setting: Path, text: str) -> None:
+def _replace_setting(setting: Host_Path, text: str) -> None:
     _m_fs_storage.Storage_File(setting).replace_bytes(text.encode('utf-8'))
 
-def _append_setting(setting: Path, text: str) -> None:
+def _append_setting(setting: Host_Path, text: str) -> None:
     _m_fs_storage.Storage_File(setting).append_bytes(text.encode('utf-8'))
 
 def _toml_table(command: dict) -> str:
@@ -103,15 +105,16 @@ def _replace_toml_table(text: str, table: str) -> str:
     replacement = table.rstrip('\r\n').replace('\n', newline) + newline
     return _TOML_TABLE.sub(lambda _match: replacement, text, count=1)
 
-def into_json(setting: Path, keys: tuple[str, ...], entry: dict, *, dry_run: bool) -> None:
+def into_json(setting: Host_Path, keys: tuple[str, ...], entry: dict, *, dry_run: bool) -> None:
     """Set ENTRY under KEYS and the server's name in the JSON file SETTING, leaving the rest as it was read."""
     try:
         current = _read_setting(setting)
     except (OSError, ValueError) as unread:
         print(f'not registered: {setting} could not be read as JSON ({unread}); left as it is')
         return
-    if current is None and _m_fs_storage.Storage_File(setting.with_suffix('.jsonc')).exists():
-        print(f"not registered: {setting.with_suffix('.jsonc')} is JSON with comments, which this does not rewrite; add under")
+    jsonc = host_path_at(Host_Path(setting.parent), URI_Path(setting.stem + '.jsonc'))
+    if current is None and _m_fs_storage.Storage_File(jsonc).exists():
+        print(f"not registered: {jsonc} is JSON with comments, which this does not rewrite; add under")
         shown_entry = dict(entry)
         headers = shown_entry.get('headers')
         if isinstance(headers, dict) and headers.get('Authorization', '').startswith('Bearer '):
@@ -138,7 +141,7 @@ def into_json(setting: Path, keys: tuple[str, ...], entry: dict, *, dry_run: boo
         _replace_setting(setting, json.dumps(whole, indent=2, ensure_ascii=False) + '\n')
     _show(dry_run, setting, shown)
 
-def into_toml(setting: Path, command: dict, *, dry_run: bool) -> None:
+def into_toml(setting: Host_Path, command: dict, *, dry_run: bool) -> None:
     """Append or replace the server's table in the TOML file SETTING; leave a file that cannot be read."""
     import tomllib
     try:
@@ -179,7 +182,7 @@ def into_toml(setting: Path, command: dict, *, dry_run: bool) -> None:
         _append_setting(setting, separator + table)
     _show(dry_run, setting, table)
 
-def _json_entry(setting: Path, keys: tuple[str, ...]) -> dict | None:
+def _json_entry(setting: Host_Path, keys: tuple[str, ...]) -> dict | None:
     """Memar's entry in SETTING, or None when the file has none or cannot be read for a compare."""
     try:
         text = _read_setting(setting)
@@ -198,7 +201,7 @@ def _json_entry(setting: Path, keys: tuple[str, ...]) -> dict | None:
     found = place.get(SERVER_NAME)
     return found if isinstance(found, dict) else None
 
-def _toml_entry(setting: Path) -> dict | None:
+def _toml_entry(setting: Host_Path) -> dict | None:
     """Memar's table in SETTING, or None when the file has none or cannot be read for a compare."""
     import tomllib
     try:
@@ -211,19 +214,19 @@ def _toml_entry(setting: Path) -> dict | None:
     found = whole.get('mcp_servers', {}).get(SERVER_NAME)
     return found if isinstance(found, dict) else None
 
-def stale_settings() -> list[Path]:
+def stale_settings() -> list[Host_Path]:
     """Each user-level setting that holds Memar's MCP entry with a command that is not current."""
     command = server_command()
-    stale: list[Path] = []
+    stale: list[Host_Path] = []
     for folder, place in JSON_APPS.values():
-        if not folder().is_dir():
+        if not Storage_Directory(folder()).exists():
             continue
         setting, keys, entry = place(command)
         found = _json_entry(setting, keys)
         if found is not None and found != entry:
             stale.append(setting)
-    if codex_dir().is_dir():
-        setting = codex_dir() / CODEX_SETTING
+    if Storage_Directory(codex_dir()).exists():
+        setting = host_path_at(codex_dir(), CODEX_SETTING)
         found = _toml_entry(setting)
         wanted = {'url': command['url'], 'http_headers': command.get('headers', {})}
         if found is not None and found != wanted:
@@ -250,13 +253,13 @@ def into_apps(*, dry_run: bool=False) -> None:
     command = server_command()
     found = False
     for folder, place in JSON_APPS.values():
-        if folder().is_dir():
+        if Storage_Directory(folder()).exists():
             found = True
             setting, keys, entry = place(command)
             into_json(setting, keys, entry, dry_run=dry_run)
-    if codex_dir().is_dir():
+    if Storage_Directory(codex_dir()).exists():
         found = True
-        into_toml(codex_dir() / CODEX_SETTING, command, dry_run=dry_run)
+        into_toml(host_path_at(codex_dir(), CODEX_SETTING), command, dry_run=dry_run)
     if not dry_run:
         # The resident owns the capability; remove only the obsolete token
         # after a current gateway answered and its MCP registration was refreshed.

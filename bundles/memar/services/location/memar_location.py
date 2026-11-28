@@ -22,13 +22,12 @@ from importlib import import_module
 import sys
 from pathlib import Path
 from machine.console import fail
-from machine.env_location import recorded_repo_value
+from machine.env_location import workspace_location as _workspace_location
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 Host_Path = _m_fs_storage.Host_Path
 URI_Path = _m_fs_storage.URI_Path
 
 _m_repository = import_module("bundles.memar.services.location.repository")
-_m_errors = import_module("bundles.memar.services.location.errors.errors")
 is_memar_repository = _m_repository.is_memar_repository
 enclosing_repository = _m_repository.enclosing_repository
 
@@ -44,13 +43,13 @@ TASKS_DIRNAME = 'tasks'
 TASKS_DIRNAME = TASKS_DIRNAME  # older import name; same folder
 PROJECT_TASKS_NAME = 'tasks.projects'
 PROJECTS_LOG_NAME = 'projects.log'
-SCRIPTS_RELATIVE = Path(AGENTS_DIRNAME) / 'scripts'
-LAUNCHER_RELATIVE = Path('bundles') / 'memar_adaptor' / 'cli'
-SKILL_RELATIVE = Path(AGENTS_DIRNAME) / 'skills' / 'memar'
-EXTENSIONS_RELATIVE = Path(AGENTS_DIRNAME) / 'vscode' / 'extensions'
-CONSUMER_README_RELATIVE = Path(AGENTS_DIRNAME) / 'memar' / 'README.md'
-AGENTS_INDEX_RELATIVE = Path(AGENTS_DIRNAME) / 'README.md'
-RECORDS_RELATIVE = Path(AGENTS_DIRNAME) / TASKS_DIRNAME
+SCRIPTS_RELATIVE = URI_Path('.agents/scripts')
+LAUNCHER_RELATIVE = URI_Path('bundles/memar_adaptor/cli')
+SKILL_RELATIVE = URI_Path('.agents/skills/memar')
+EXTENSIONS_RELATIVE = URI_Path('.agents/vscode/extensions')
+CONSUMER_README_RELATIVE = URI_Path('.agents/memar/README.md')
+AGENTS_INDEX_RELATIVE = URI_Path('.agents/README.md')
+RECORDS_RELATIVE = URI_Path(f'{AGENTS_DIRNAME}/{TASKS_DIRNAME}')
 # Task trees live only on this branch. Agents never check it out, push it, or
 # make it HEAD; services write it through `record` without touching the worktree.
 RECORDS_BRANCH = 'memar'
@@ -89,22 +88,12 @@ def checkout_root(start: Path | None=None) -> Path:
         if folder.name == PLUGABLE_ROOT:
             return folder.parent
     fail(f'{here} stands under no {PLUGABLE_ROOT} folder, so no checkout is found from it.')
-def memar_repository(working: Path | None=None, *, environ=None) -> Path:
-    configured = recorded_repo_value() if environ is None else recorded_repo_value(environ)
-    resolver = import_module('bundles.memar.services.location.services.resolve_memar_repo')
-    try:
-        return resolver.resolve_memar_repo(
-            bool(configured),
-            Path(configured) if configured else None,
-            Path(working if working is not None else Path.cwd()),
-        )
-    except _m_errors.NoMemarRepository as error:
-        fail(str(error))
+def memar_repository(working: Path | None=None, *, environ=None) -> Host_Path:
+    return _workspace_location(URI_Path(''), working, environ=environ)
 
 def workspace_location(relative: URI_Path = URI_Path(''), working: Path | None=None, *, environ=None) -> Host_Path:
     """Resolve a workspace-relative address once, returning a typed host location."""
-    root = memar_repository(working, environ=environ)
-    return _m_fs_storage.host_path_at(root, relative)
+    return _workspace_location(relative, working, environ=environ)
 
 _PROGRAM: tuple[str, ...] | None = None
 
@@ -130,34 +119,34 @@ def _writable_dir(folder: Path) -> bool:
     except OSError:
         return False
 
-def scratch_root(working: Path | None=None, *, environ=None) -> Path:
+def scratch_root(working: Path | None=None, *, environ=None) -> Host_Path:
     """The one scratch root for locks and short-lived work: the repository temp folder."""
     root = workspace_location(URI_Path(TEMP_DIRNAME), working, environ=environ)
     if _writable_dir(root):
         return root
     fail(f'{root} is not writable; Memar scratch stays under the repository root and no machine-local fallback is used.')
 
-def tasks_root() -> Path:
+def tasks_root() -> Host_Path:
     """Retired: tasks are not folders. Prefer `RECORDS_BRANCH` via task_store.
 
     Still returns a path under scratch so old tests that mkdir under a patched
     root do not explode; services must not treat it as the task store.
     """
-    root = scratch_root() / 'task-store-retired'
+    root = workspace_location(URI_Path(f'{TEMP_DIRNAME}/task-store-retired'))
     root.mkdir(parents=True, exist_ok=True)
     return root
 
 tasks_root = tasks_root
 
-def legacy_tasks_root() -> Path:
+def legacy_tasks_root() -> Host_Path:
     """The retired worktree path <root>/.agents/tasks/, for cutover trash only."""
-    return workspace_location(URI_Path(RECORDS_RELATIVE.as_posix()))
+    return workspace_location(RECORDS_RELATIVE)
 
-def project_tasks_registry() -> Path:
+def project_tasks_registry() -> Host_Path:
     """The earlier file listing the project folders task folders were made in."""
-    return workspace_location(URI_Path((RECORDS_RELATIVE / PROJECT_TASKS_NAME).as_posix()))
+    return workspace_location(URI_Path(f'{RECORDS_RELATIVE}/{PROJECT_TASKS_NAME}'))
 
-def projects_log() -> Path:
+def projects_log() -> Host_Path:
     """The registry of projects and their names: <root>/temp/projects.log.
 
     The one place a project's short name is turned into its folder, so no
@@ -166,7 +155,7 @@ def projects_log() -> Path:
     """
     return workspace_location(URI_Path(f'{TEMP_DIRNAME}/{PROJECTS_LOG_NAME}'))
 
-def task_dir(task_id: str, *, create: bool=False) -> Path:
+def task_dir(task_id: str, *, create: bool=False) -> Host_Path:
     """Path handle for TASK_ID under the retired scratch tasks root — never cwd.
 
     Durable task trees live on `RECORDS_BRANCH` via task_store. This Path's

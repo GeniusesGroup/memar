@@ -204,7 +204,7 @@ def recorded_repo_value(environ: Mapping[str, str] | None=None) -> str:
         report_stale_task(record, task)
     return record or task
 
-def recorded_repo() -> Path | None:
+def recorded_repo() -> Host_Path | None:
     """The checkout the variable names, or None.
 
     None covers both ways it fails to be an answer: unset, and set to something
@@ -217,9 +217,9 @@ def recorded_repo() -> Path | None:
     path = Path(value).expanduser()
     if not path.is_absolute():
         return None
-    return path if is_memar_repository(path) else None
+    return Host_Path(path) if is_memar_repository(path) else None
 
-def resolve_memar_repo() -> Path:
+def resolve_memar_repo() -> Host_Path:
     """The checkout the variable names, or stop saying what to do about it.
 
     Never installs and never falls back to a location of its own: a task that
@@ -234,7 +234,7 @@ def resolve_memar_repo() -> Path:
         fail(f'{REPO_VARIABLE} must be an absolute path; got {value!r}. Nothing else is tried.')
     if not is_memar_repository(path):
         fail(f'{REPO_VARIABLE} points at {value}, and {not_a_repository(path)}. Nothing else is tried: {INSTALL_HINT}; to keep it, point {REPO_VARIABLE} at a Memar repository you already have.')
-    return path.resolve()
+    return Host_Path(path.resolve())
 
 def memar_app_value() -> str:
     record = persisted_value(APP_VARIABLE)
@@ -243,7 +243,15 @@ def memar_app_value() -> str:
         note(f"warning: {APP_VARIABLE} in this task's environment disagrees with the record, so the record is used: recorded {record}, this task {task or 'unset'}")
     return record or task
 
-def resolve_memar_app() -> Path:
+def configured_application_root() -> Host_Path | None:
+    """Return the configured host location for install-target selection, if usable."""
+    value = memar_app_value()
+    if not value:
+        return None
+    path = Path(value).expanduser()
+    return None if is_memar_repository(path) else Host_Path(path)
+
+def resolve_memar_app() -> Host_Path:
     value = memar_app_value()
     if not value:
         fail(f'{APP_VARIABLE} is not set; the installed executable root is not recorded. Run memar memar_install to register it.')
@@ -253,7 +261,7 @@ def resolve_memar_app() -> Path:
     path = path.resolve()
     if not path.is_dir():
         fail(f'{APP_VARIABLE} points at {path}, which is not an installed application directory. Nothing else is tried; run memar memar_install to install the executable root.')
-    return path
+    return Host_Path(path)
 
 def source_location(relative: URI_Path = URI_Path('')) -> Host_Path:
     """Resolve a repository-relative address at the machine/filesystem boundary."""
@@ -264,6 +272,26 @@ def application_location(relative: URI_Path = URI_Path('')) -> Host_Path:
     """Resolve an application-relative address at the machine/filesystem boundary."""
     application_root = resolve_memar_app()
     return _m_fs_storage.host_path_at(application_root, relative)
+
+def workspace_location(relative: URI_Path = URI_Path(''), working: Path | None=None, *, environ=None) -> Host_Path:
+    """Resolve a workspace-relative address at the machine/filesystem boundary.
+
+    A recorded source root is authoritative. When none is recorded, the request's
+    working directory may identify the checkout that owns the workspace.
+    """
+    from importlib import import_module
+    from bundles.memar.services.location.errors.errors import NoMemarRepository
+    configured = recorded_repo_value() if environ is None else recorded_repo_value(environ)
+    resolver = import_module('bundles.memar.services.location.services.resolve_memar_repo')
+    try:
+        root = resolver.resolve_memar_repo(
+            bool(configured),
+            Path(configured) if configured else None,
+            Path(working if working is not None else Path.cwd()),
+        )
+    except NoMemarRepository as error:
+        fail(str(error))
+    return _m_fs_storage.host_path_at(Host_Path(root), relative)
 
 def refuse_bogus_value() -> None:
     """A value that is set but names no Memar repository is reported, never

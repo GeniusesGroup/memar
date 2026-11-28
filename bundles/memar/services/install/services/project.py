@@ -74,6 +74,9 @@ import re
 import sys
 from pathlib import Path
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
+Host_Path = _m_fs_storage.Host_Path
+URI_Path = _m_fs_storage.URI_Path
+host_path_at = _m_fs_storage.host_path_at
 from machine.env_location import REPO_VARIABLE, recorded_repo_value
 from modules.computer.software.edges.manifest.services.preferences import BLOCK_KEY, PREFERENCES_RELATIVE
 from modules.computer.software.services.project_registry import add_project, ensure_memar_entry, normalized, path_key, read_entries
@@ -83,8 +86,8 @@ SCRIPTS_RAW = f'https://raw.githubusercontent.com/{PUBLISHED_REPOSITORY}/{PUBLIS
 WINDOWS_BOOTSTRAP = f'powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm {SCRIPTS_RAW}/install.ps1)))"'
 POSIX_BOOTSTRAP = f"""sh -c 'c=$(curl -fsSL {SCRIPTS_RAW}/install.sh); test -n "$c" && exec sh -c "$c" install.sh'"""
 INSTALL_BOOTSTRAP = f'`{SCRIPTS_RELATIVE.as_posix()}/install.sh` or `{SCRIPTS_RELATIVE.as_posix()}/install.ps1` ({SCRIPTS_RAW}/)'
-OBSOLETE_README = Path('.agents') / 'memar' / 'README.md'
-OBSOLETE_PREFERENCES = OBSOLETE_README.with_name('preferences.md')
+OBSOLETE_README = URI_Path('.agents/memar/README.md')
+OBSOLETE_PREFERENCES = URI_Path('.agents/memar/preferences.md')
 MEMAR_HEADING = '## Memar'
 AGENTS_H1 = '# Repository instructions'
 AGENTS_SECTION_BODY = f'Before any other work in a task, load and follow the Memar skill: `memar content_resolve_path {SKILL_RELATIVE.as_posix()}/SKILL.md` prints its file. Where `memar` is not on PATH, install Memar with {INSTALL_BOOTSTRAP}, or run `memar memar_install --help`.'
@@ -96,17 +99,17 @@ TEMP_IGNORE_LINE = f'{TEMP_FOLDER}/'
 TEMP_IGNORED_BY = {TEMP_FOLDER, TEMP_IGNORE_LINE, f'**/{TEMP_FOLDER}', f'**/{TEMP_IGNORE_LINE}'}
 VCS_MARKERS = ('.git', '.hg', '.svn', '.fossil', '.bzr', '_darcs', '.pijul')
 
-def _has_vcs_marker(path: Path) -> bool:
-    return any(((path / name).exists() for name in VCS_MARKERS))
+def _has_vcs_marker(path: Host_Path) -> bool:
+    return any((host_path_at(path, URI_Path(name)).exists() for name in VCS_MARKERS))
 
-def _vcs_root(start: Path) -> Path | None:
+def _vcs_root(start: Host_Path) -> Host_Path | None:
     for candidate in [start, *start.parents]:
         if _has_vcs_marker(candidate):
             return candidate
     return None
 
-def resolve_project_dir(given: Path) -> Path:
-    given = given.resolve()
+def resolve_project_dir(given: Host_Path) -> Host_Path:
+    given = Host_Path(given.resolve())
     if given == Path.home().resolve() or given.parent == given:
         sys.exit(f'error: {given} is not a project directory; name the version-controlled project you want Memar in')
     root = _vcs_root(given)
@@ -146,7 +149,7 @@ def upsert_memar_section(content: str, *, memar: bool=False) -> str:
         return middle.rstrip() + '\n\n' + suffix
     return middle
 
-def write_text(path: Path, text: str, *, dry_run: bool) -> None:
+def write_text(path: Host_Path, text: str, *, dry_run: bool) -> None:
     if not text.endswith('\n'):
         text += '\n'
     if dry_run:
@@ -156,16 +159,16 @@ def write_text(path: Path, text: str, *, dry_run: bool) -> None:
     _m_fs_storage.Storage_File(path).replace_bytes(text.encode('utf-8'))
     print(f'wrote {path}')
 
-def ignore_temp(target: Path, *, dry_run: bool=False) -> None:
+def ignore_temp(target: Host_Path, *, dry_run: bool=False) -> None:
     """Add TEMP_IGNORE_LINE to TARGET's .gitignore unless a line there already ignores `temp` at every depth; only under git.
 
     TODO (owner, 2026-10-15): git only for now; a project under another VCS gets no ignore file written. Write that VCS's
     own ignore file (for example .hgignore) when a project of Memar's uses one. A `temp` folder's content must never reach
     version control, in the root or in any module.
     """
-    if not (target / '.git').exists():
+    if not host_path_at(target, URI_Path('.git')).exists():
         return
-    path = target / GITIGNORE
+    path = host_path_at(target, URI_Path(GITIGNORE))
     text = ''
     if path.is_file():
         text = _m_fs_storage.Storage_File(path).get_file_data().decode('utf-8')
@@ -176,7 +179,7 @@ def ignore_temp(target: Path, *, dry_run: bool=False) -> None:
         text += ending
     write_text(path, text + TEMP_IGNORE_LINE + ending, dry_run=dry_run)
 
-def register_project(target: Path, *, dry_run: bool=False) -> None:
+def register_project(target: Host_Path, *, dry_run: bool=False) -> None:
     """Make Memar know TARGET, the project root, under its folder name; see the module docstring for the cases."""
     name = target.name
     if dry_run:
@@ -200,9 +203,9 @@ def register_project(target: Path, *, dry_run: bool=False) -> None:
         return
     print(f'registered the project {name} at {target}; `memar software add --alias` gives it another name')
 
-def remove_obsolete(target: Path, *, dry_run: bool=False) -> None:
+def remove_obsolete(target: Host_Path, *, dry_run: bool=False) -> None:
     """Remove the README an earlier install wrote into TARGET, and name the preferences file it no longer reads."""
-    readme = target / OBSOLETE_README
+    readme = host_path_at(target, OBSOLETE_README)
     if readme.is_file():
         if dry_run:
             print(f'dry-run: remove {readme}')
@@ -211,17 +214,18 @@ def remove_obsolete(target: Path, *, dry_run: bool=False) -> None:
             print(f'moved {readme} to the trash: AGENTS.md now says what it said')
             with contextlib.suppress(OSError):
                 readme.parent.rmdir()
-    preferences = target / OBSOLETE_PREFERENCES
+    preferences = host_path_at(target, OBSOLETE_PREFERENCES)
     if preferences.is_file():
-        print(f'{preferences} is not read any more: write what its front matter sets as a `{BLOCK_KEY}:` block in {target / PREFERENCES_RELATIVE}, and anything written for agents in AGENTS.md, then delete it', file=sys.stderr)
+        current_preferences = host_path_at(target, URI_Path(PREFERENCES_RELATIVE.as_posix()))
+        print(f'{preferences} is not read any more: write what its front matter sets as a `{BLOCK_KEY}:` block in {current_preferences}, and anything written for agents in AGENTS.md, then delete it', file=sys.stderr)
 
-def into_project(project: Path | None=None, *, dry_run: bool=False) -> None:
+def into_project(project: Host_Path | None=None, *, dry_run: bool=False) -> None:
     """Put Memar into PROJECT, a folder the caller named; the folder the process is in is never read."""
     if project is None:
         print(f'no project was named, so Memar was not put into one; run `memar memar_install {ProjectName.FLAG} {ProjectName.METAVAR}` or `memar memar_install {ProjectPath.FLAG} {ProjectPath.METAVAR}` to name it', file=sys.stderr)
         return
     target = resolve_project_dir(project)
-    agents = target / 'AGENTS.md'
+    agents = host_path_at(target, URI_Path('AGENTS.md'))
     memar = is_memar_repository(target)
     if agents.is_file():
         updated = upsert_memar_section(_m_fs_storage.Storage_File(agents).get_file_data().decode('utf-8'), memar=memar)

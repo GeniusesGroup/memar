@@ -38,19 +38,23 @@ differs = _m_fs_copy.copy
 _m_fs_trash = import_module('bundles.memar_adaptor.fs.services.fs_trash')
 soft_delete = _m_fs_trash.soft_delete
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
+Host_Path = _m_fs_storage.Host_Path
+URI_Path = _m_fs_storage.URI_Path
+host_path_at = _m_fs_storage.host_path_at
+Storage_Directory = _m_fs_storage.Storage_Directory
+Storage_File = _m_fs_storage.Storage_File
 import json
-import shutil
 from collections.abc import Collection
 from pathlib import Path
 from machine.console import fail, note
-EXTENSIONS_RELATIVE = Path('.agents') / 'vscode' / 'extensions'
+EXTENSIONS_RELATIVE = URI_Path('.agents/vscode/extensions')
 MANIFEST_NAME = 'package.json'
 
-def editor_extensions_dir() -> Path:
+def editor_extensions_dir() -> Host_Path:
     """Where this platform's editor keeps the extensions it has installed."""
-    return Path.home() / '.vscode' / 'extensions'
+    return host_path_at(Host_Path(Path.home()), URI_Path('.vscode/extensions'))
 
-def extension_folder_name(manifest: Path) -> str:
+def extension_folder_name(manifest: Host_Path) -> str:
     """The name the editor expects a folder to have, read from the manifest.
 
     <publisher>.<name>-<version> is the editor's own form and the marketplace's.
@@ -58,7 +62,7 @@ def extension_folder_name(manifest: Path) -> str:
     rather than guessed around.
     """
     try:
-        fields = json.loads(_m_fs_storage.Storage_File(manifest).get_file_data().decode('utf-8'))
+        fields = json.loads(Storage_File(manifest).get_file_data().decode('utf-8'))
     except (OSError, ValueError) as error:
         fail(f'{manifest} cannot be read as an extension manifest ({error})')
     try:
@@ -69,37 +73,38 @@ def extension_folder_name(manifest: Path) -> str:
         fail(f'{manifest} declares no {missing}, so it names no installable extension')
     return f'{publisher}.{name}-{version}'
 
-def shipped_extensions(source_root: Path) -> list[tuple[Path, str]]:
+def shipped_extensions(source_root: Host_Path) -> list[tuple[Host_Path, str]]:
     """Each extension folder under SOURCE_ROOT that has a manifest, with the folder name it installs under."""
-    shipped: list[tuple[Path, str]] = []
-    for source in sorted(source_root.iterdir()):
-        manifest = source / MANIFEST_NAME
-        if manifest.is_file():
+    shipped: list[tuple[Host_Path, str]] = []
+    for name in Storage_Directory(source_root).child_names():
+        source = host_path_at(source_root, URI_Path(name))
+        manifest = host_path_at(source, URI_Path(MANIFEST_NAME))
+        if Storage_File(manifest).exists():
             shipped.append((source, extension_folder_name(manifest)))
     return shipped
 
-def stale_extensions(checkout: Path) -> list[Path]:
+def stale_extensions(checkout: Host_Path) -> list[Host_Path]:
     """Where an extension CHECKOUT ships is missing from the editor or differs from the checkout's.
 
     Empty when the checkout ships none or this machine has no editor, the two
     cases `install_extensions` skips; a folder that cannot be read counts as
     stale, since refreshing it is what would settle it.
     """
-    source_root = checkout / EXTENSIONS_RELATIVE
+    source_root = host_path_at(checkout, EXTENSIONS_RELATIVE)
     installed = editor_extensions_dir()
-    if not source_root.is_dir() or not installed.is_dir():
+    if not Storage_Directory(source_root).exists() or not Storage_Directory(installed).exists():
         return []
-    stale: list[Path] = []
+    stale: list[Host_Path] = []
     for source, name in shipped_extensions(source_root):
-        target = installed / name
+        target = host_path_at(installed, URI_Path(name))
         try:
-            if not target.is_dir() or differs(source, target, NEVER_COPIED):
+            if not Storage_Directory(target).exists() or differs(source, target, NEVER_COPIED):
                 stale.append(target)
         except OSError:
             stale.append(target)
     return stale
 
-def install_extensions(checkout: Path, only: Collection[Path] | None=None, *, dry_run: bool=False) -> None:
+def install_extensions(checkout: Host_Path, only: Collection[Host_Path] | None=None, *, dry_run: bool=False) -> None:
     """Put the editor extensions this checkout ships into the editor; with ONLY, those landing there.
 
     With DRY_RUN it says what it would install or refresh and moves and writes nothing.
@@ -112,26 +117,26 @@ def install_extensions(checkout: Path, only: Collection[Path] | None=None, *, dr
     instead of only on the first. ONLY is what `stale_extensions` returned, so
     a refresh moves nothing that is current.
     """
-    source_root = checkout / EXTENSIONS_RELATIVE
-    if not source_root.is_dir():
+    source_root = host_path_at(checkout, EXTENSIONS_RELATIVE)
+    if not Storage_Directory(source_root).exists():
         note(f'no editor extension to install: {source_root} is not there')
         return
     installed = editor_extensions_dir()
-    if not installed.is_dir():
+    if not Storage_Directory(installed).exists():
         note(f'no editor on this machine: {installed} is not there, so skipped')
         return
     for source, name in shipped_extensions(source_root):
-        target = installed / name
+        target = host_path_at(installed, URI_Path(name))
         if only is not None and target not in only:
             continue
-        first_time = not target.is_dir()
+        first_time = not Storage_Directory(target).exists()
         if dry_run:
             would = 'install' if first_time else 'refresh (the old folder to the trash)'
             note(f'dry-run: {would} {name} at {target}')
             continue
         if not first_time:
             soft_delete(target)
-        shutil.copytree(source, target, ignore=NEVER_COPIED)
+        _m_fs_copy.copy_tree(source, target, NEVER_COPIED)
         verb = 'installed' if first_time else 'refreshed'
         note(f'{name} {verb} at {target}')
         note(f'from {source}')

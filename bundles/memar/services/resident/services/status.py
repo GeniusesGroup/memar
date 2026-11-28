@@ -5,7 +5,6 @@
 from __future__ import annotations
 import argparse
 import sys
-from pathlib import Path
 from machine.resident import ask, folder, state_of
 from importlib import import_module
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
