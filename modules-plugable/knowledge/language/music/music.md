@@ -10,3 +10,7 @@ This optional capability describes identifiable systems used to represent or int
 - A notation is a representation of musical structure; paper, audio, or a digital score is a medium that carries a representation.
 - Some musical systems may function as languages because their signs and conventions support structured interpretation. The module records those systems without claiming that every musical experience has a grammar or a single agreed meaning.
 - Music theory, composition practice, performance, audio representation, and musical language are related concerns with their own boundaries. This capability does not absorb all of them.
+
+## Model boundary
+
+A named notation or musical vocabulary can use the core `Language_Identifier` before its full conventions are modeled. This extension currently defines the family boundary in documentation; a protocol belongs here when a musical-language responsibility has a common, checkable contract. A notation-specific representation can be added without claiming that every performance or sound is itself a language.

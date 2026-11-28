@@ -18,3 +18,7 @@ It owns human-language concerns such as locale association and the conditions un
 Each human language uses the shared `Language_Identifier` owned by the core [Language](../../../../modules/knowledge/language/language.md) module. Human classification adds a family membership; it does not create a parallel identity. An authority-specific identifier such as a locale tag can be added when a human-language service needs it, while remaining distinct from the shared identity.
 
 The human family may own human-specific errors, locale interpretation, writing-system concerns, and other human-facing classifications. The core identifier stays in Language so Text and other kernel modules can refer to a language without depending on this optional family.
+
+## Model boundary
+
+This extension currently contributes its conceptual boundary, not a second identity protocol. Its concrete family-specific contract should be added when a shared human-language responsibility such as locale interpretation or writing-system compatibility is modeled; the general Text-to-Language relation remains usable with the core identity alone.

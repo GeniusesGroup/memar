@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Language_Identifier in "modules/knowledge/language/protocol/identifier.observers.kh"
+
+tp LanguageModel ab {
+    Observer_Language_Identifier
+}
