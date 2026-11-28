@@ -66,6 +66,9 @@ def _lexically_contained_path(root: Path, candidate: Path) -> Path:
 
 class URI_Path(str):
 
+    def as_posix(self) -> str:
+        return str(self)
+
     def summary(self) -> str:
         return 'A URI path'
 
@@ -134,6 +137,15 @@ class Storage_File:
         with self._path.open('ab') as output:
             output.write(data)
 
+    def move_to(self, destination: 'Storage_File') -> None:
+        """Move this file to another adapter-owned location and invalidate both cache entries."""
+        _contained_path(self._watch_root, self._path)
+        _contained_path(destination._watch_root, destination._path)
+        destination._path.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(self._path, destination._path)
+        self._cache.invalidate(self._path)
+        destination._cache.invalidate(destination._path)
+
     def delete(self) -> None:
         _contained_path(self._watch_root, self._path)
         if self._path.is_file():
@@ -152,6 +164,17 @@ class Storage_Directory:
 
     def resource_key(self) -> str:
         return os.path.normcase(os.path.abspath(os.fspath(self._path)))
+
+    def exists(self) -> bool:
+        _contained_path(self._watch_root, self._path)
+        return self._path.is_dir()
+
+    def child_names(self) -> tuple[str, ...]:
+        _contained_path(self._watch_root, self._path)
+        try:
+            return tuple(sorted(child.name for child in self._path.iterdir()))
+        except FileNotFoundError:
+            return ()
 
     def ensure(self) -> 'Storage_Directory':
         _contained_path(self._watch_root, self._path)

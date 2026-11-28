@@ -5,10 +5,10 @@ import os
 import sys
 import time
 from datetime import date
-from pathlib import Path
 from machine.console import fail
+from bundles.memar_adaptor.fs.services.storage import Host_Path
 
-def take_advisory_lock(path: Path, *, wait_seconds: float, stale_seconds: float, poll_seconds: float, waiting_message: str, timeout_message: str) -> None:
+def take_advisory_lock(path: Host_Path, *, wait_seconds: float, stale_seconds: float, poll_seconds: float, waiting_message: str, timeout_message: str) -> None:
     deadline = time.monotonic() + wait_seconds
     announced = False
     while not try_lock(path, stale_seconds):
@@ -20,7 +20,7 @@ def take_advisory_lock(path: Path, *, wait_seconds: float, stale_seconds: float,
         time.sleep(poll_seconds)
     return None
 
-def try_lock(path: Path, stale_seconds: float) -> bool:
+def try_lock(path: Host_Path, stale_seconds: float) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     while True:
         try:
@@ -40,7 +40,7 @@ def try_lock(path: Path, stale_seconds: float) -> bool:
         os.close(handle)
         return True
 
-def claim_today(marker: Path) -> bool:
+def claim_today(marker: Host_Path) -> bool:
     today = date.today().isoformat()
     try:
         if marker.read_text(encoding='utf-8').strip() == today:
@@ -54,7 +54,7 @@ def claim_today(marker: Path) -> bool:
         print(f'warning: the daily marker {marker} could not be written ({error})', file=sys.stderr)
     return True
 
-def release_lock(path: Path) -> None:
+def release_lock(path: Host_Path) -> None:
     try:
         path.unlink()
     except OSError:
