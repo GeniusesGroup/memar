@@ -17,6 +17,7 @@ Artificial Intelligence (AI) is the domain of artificial computational systems a
 - [`AI_Model_Family`](protocol/model-family.kh) uses the shared User identity for a model family.
 - [`AI_Model_Artifact`](protocol/model-artifact.kh) identifies a released model as Content associated with its family.
 - [`AI_Corpus_Model`](protocol/corpus-model.kh) and [`AI_Executive_Model`](protocol/executive-model.kh) are distinct model roles.
+- [`AI_Corpus_Preparation`](protocol/corpus-preparation.kh) is derived Content with source provenance; [`AI_Corpus_Model_Training`](protocol/corpus-model-training.kh) relates it to the corpus model built from it.
 - [`AI_Model_State`](protocol/model-state.kh) identifies model-produced state with Content provenance.
 - Optional [corpus query](../../../modules-plugable/knowledge/ai/corpus-query/README.md) explicitly receives both corpus and executive models and returns answer Text with supporting Content identities.
 

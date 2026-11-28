@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp ContentModel in "modules/knowledge/content/protocol/model.kh"
+tp Content_Provenance_Attachment in "modules/knowledge/content/services/provenance/protocol/attachment.kh"
+
+tp AI_Corpus_Preparation ab {
+    ContentModel
+    Content_Provenance_Attachment
+}
