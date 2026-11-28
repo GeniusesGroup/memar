@@ -23,4 +23,4 @@ It does not own service behavior; that stays in the modules the call names.
 - **Source run:** `python bundles/memar_adaptor/cli/memar …` finds or starts the same source resident and executes handlers inside the resident.
 
 ## Relation to the server
-[`bundles/memar`](../../memar/memar.md) is the server. One release artifact named `Memar.exe` on Windows or `Memar` on Linux supports client, resident and MCP bridge roles through arguments. The stable client shim lives under `MEMAR_APP`; each ordinary service call reaches the shared resident.
+[`bundles/memar`](../../memar/memar.md) is the server. One release carries a Windows `Memar.exe` client artifact for `cmd.exe` and a same-content extensionless `Memar` resident artifact; Linux uses one executable named `Memar`. Role is selected through arguments, and the resident process image is `Memar` on both platforms. The stable client shim is `MEMAR_APP/memar.cmd` on Windows and `MEMAR_APP/memar` on Linux; the installer writes only the host platform shim. Each ordinary service call reaches the shared resident.

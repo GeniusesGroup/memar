@@ -47,6 +47,40 @@ class Pointer(unittest.TestCase):
         with self.assertRaises(errors.NoneInstalled):
             release.current(project)
 
+class ReleasePruning(unittest.TestCase):
+
+    def test_default_pruning_keeps_only_current_and_live_releases(self) -> None:
+        project = project_with('20260101T000000Z', '20260202T000000Z', '20260303T000000Z')
+        release.point(project, '20260303T000000Z')
+        with unittest.mock.patch.object(release, '_active_resident_releases', return_value={'20260101T000000Z'}):
+            removed = release.prune_releases(project)
+        self.assertEqual(set(removed), {'20260202T000000Z'})
+        self.assertTrue((project / '20260101T000000Z').is_dir())
+        self.assertTrue((project / '20260303T000000Z').is_dir())
+        self.assertFalse((project / '20260202T000000Z').exists())
+
+    def test_pruning_removes_inactive_legacy_and_failed_release_trees(self) -> None:
+        project = project_with('20260303T000000Z', '.failed-20260101T000000Z', 'releases', 'temp')
+        (project / 'releases' / '20260101T000000Z').mkdir()
+        (project / 'temp' / 'resident').mkdir()
+        (project / 'temp' / 'resident' / 'starting').write_text('stale', encoding='utf-8')
+        release.point(project, '20260303T000000Z')
+        with unittest.mock.patch.object(release, '_active_resident_releases', return_value=set()):
+            removed = release.prune_releases(project)
+        self.assertEqual(set(removed), {'.failed-20260101T000000Z', 'releases', 'temp'})
+        self.assertFalse((project / '.failed-20260101T000000Z').exists())
+        self.assertFalse((project / 'releases').exists())
+        self.assertFalse((project / 'temp').exists())
+
+    def test_pruning_preserves_a_legacy_release_that_is_still_active(self) -> None:
+        project = project_with('20260303T000000Z', 'releases')
+        (project / 'releases' / '20260101T000000Z').mkdir()
+        release.point(project, '20260303T000000Z')
+        with unittest.mock.patch.object(release, '_active_resident_releases', return_value={'20260101T000000Z'}):
+            removed = release.prune_releases(project)
+        self.assertNotIn('releases', removed)
+        self.assertTrue((project / 'releases' / '20260101T000000Z').is_dir())
+
 class Install(unittest.TestCase):
 
     def test_the_pointer_moves_only_after_the_release_starts(self) -> None:
@@ -196,14 +230,19 @@ class Shims(unittest.TestCase):
 
         release.install(TOP, project, build=build, starts=lambda made: None)
 
-    def test_install_writes_both_shims_beside_the_pointer(self) -> None:
+    def test_install_writes_only_the_host_launcher(self) -> None:
         project = project_with()
         self.install(project, 'rel-one')
         folder = project
-        cmd = (folder / 'memar.cmd').read_bytes().decode('utf-8')
-        sh = (folder / 'memar').read_bytes().decode('utf-8')
+        self.assertEqual((folder / 'memar.cmd').exists(), os.name == 'nt')
+        self.assertEqual((folder / 'memar').exists(), os.name != 'nt')
+        cmd = (folder / 'memar.cmd').read_bytes().decode('utf-8') if os.name == 'nt' else release.CMD_TEXT
+        sh = (folder / 'memar').read_bytes().decode('utf-8') if os.name != 'nt' else release.SH_TEXT
         self.assertIn('%~dp0current', cmd)
         self.assertIn('%~dp0%MEMAR_RELEASE%\\Memar.exe', cmd)
+        self.assertIn('ProcessStartInfo', cmd)
+        self.assertIn('$i.UseShellExecute=$false', cmd)
+        self.assertIn('-WindowStyle Hidden', cmd)
         self.assertIn('MEMAR_APP', cmd)
         self.assertNotIn('LOCALAPPDATA', cmd)
         self.assertIn('%*', cmd)
@@ -220,23 +259,26 @@ class Shims(unittest.TestCase):
         project = project_with()
         self.install(project, 'rel-one')
         folder = project
-        before = ((folder / 'memar.cmd').read_bytes(), (folder / 'memar').read_bytes())
-        self.assertNotIn(b'rel-one', before[0] + before[1])
+        shim_names = ('memar.cmd',) if os.name == 'nt' else ('memar',)
+        before = tuple((folder / name).read_bytes() for name in shim_names)
+        self.assertNotIn(b'rel-one', b''.join(before))
         self.assertEqual((folder / release.POINTER).read_text(encoding='utf-8').strip(), 'rel-one')
         self.install(project, 'rel-two')
         self.assertEqual((folder / release.POINTER).read_text(encoding='utf-8').strip(), 'rel-two')
-        self.assertEqual(((folder / 'memar.cmd').read_bytes(), (folder / 'memar').read_bytes()), before)
+        self.assertEqual(tuple((folder / name).read_bytes() for name in shim_names), before)
 
     def test_shims_are_rewritten_on_every_install_and_leave_no_scratch(self) -> None:
         project = project_with()
         self.install(project, 'rel-one')
         folder = project
-        (folder / 'memar.cmd').write_text('stale', encoding='utf-8')
-        (folder / 'memar').write_text('stale', encoding='utf-8')
+        active_shim = 'memar.cmd' if os.name == 'nt' else 'memar'
+        wrong_shim = 'memar' if os.name == 'nt' else 'memar.cmd'
+        (folder / active_shim).write_text('stale', encoding='utf-8')
+        (folder / wrong_shim).write_text('stale', encoding='utf-8')
         self.install(project, 'rel-two')
-        self.assertIn('%*', (folder / 'memar.cmd').read_text(encoding='utf-8'))
-        self.assertIn('"$@"', (folder / 'memar').read_text(encoding='utf-8'))
-        self.assertEqual(sorted(each.name for each in folder.iterdir() if each.is_file()), ['current', 'memar', 'memar.cmd'])
+        self.assertIn('%*' if os.name == 'nt' else 'MEMAR_APP', (folder / active_shim).read_text(encoding='utf-8'))
+        self.assertFalse((folder / wrong_shim).exists())
+        self.assertEqual(sorted(each.name for each in folder.iterdir() if each.is_file()), ['current', active_shim])
 
     @unittest.skipIf(os.name == 'nt', 'the executable bit is not kept on Windows')
     def test_the_posix_shim_is_executable(self) -> None:
@@ -268,17 +310,21 @@ class ProgramOf(unittest.TestCase):
     def test_names_the_release_executable_when_present(self) -> None:
         project = project_with('20260101T000000Z')
         release.point(project, '20260101T000000Z')
-        exe = project / '20260101T000000Z' / release.EXECUTABLE
-        exe.write_text('x', encoding='utf-8')
-        self.assertEqual(release.program_of(project), (str(exe), '--client'))
-        self.assertEqual(release.server_program_of(project), (str(exe), '--resident'))
-        self.assertEqual(release.mcp_program_of(project), (str(exe), '--mcp'))
+        folder = project / '20260101T000000Z'
+        client = folder / release.EXECUTABLE
+        server = folder / release.SERVER_EXECUTABLE
+        client.write_text('client', encoding='utf-8')
+        server.write_text('server', encoding='utf-8')
+        self.assertEqual(release.program_of(project), (str(client), '--client'))
+        self.assertEqual(release.server_program_of(project), (str(server), '--resident'))
+        self.assertEqual(release.mcp_program_of(project), (str(server), '--mcp'))
 
     def test_process_and_artifact_names_are_separate(self) -> None:
         self.assertEqual(release.ARTIFACT_NAME, 'Memar.exe' if os.name == 'nt' else 'Memar')
+        self.assertEqual(release.SERVER_EXECUTABLE, 'Memar')
         self.assertEqual(release.PROCESS_NAME, 'Memar')
 
-    def test_the_single_artifact_declares_dynamic_client_and_mcp_imports(self) -> None:
+    def test_the_release_artifact_declares_dynamic_client_and_mcp_imports(self) -> None:
         self.assertIn('face_policy', release.FACE_DYNAMIC_IMPORTS)
         self.assertIn('bundles.memar_adaptor.cli.call_names', release.FACE_DYNAMIC_IMPORTS)
 
@@ -350,7 +396,9 @@ class RealBuild(unittest.TestCase):
             name = release.install(TOP, project)
             folder = project / name
             executable = folder / release.ARTIFACT_NAME
+            server_executable = folder / release.SERVER_EXECUTABLE
             self.assertTrue(executable.is_file())
+            self.assertTrue(server_executable.is_file())
             self.assertEqual(release.current(project), name)
             environment = {**os.environ, 'MEMAR_APP': str(project), 'MEMAR_REPO': str(TOP),
                            'MEMAR_SERVER_IDLE': '-1', 'MEMAR_RELEASE_MIGRATION_DISABLED': '1'}
@@ -359,8 +407,29 @@ class RealBuild(unittest.TestCase):
                 environment['MEMAR_MCP_PORT'] = str(reservation.getsockname()[1])
             environment.pop('MEMAR_SERVER', None)
             environment.pop('MEMAR_SERVER_STATE', None)
-            server = subprocess.Popen([str(executable), '--resident'], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=environment)
+            server = None
             state_file = project / '.resident' / 'state.json'
+            shim_path = project / 'memar.cmd'
+            if os.name == 'nt':
+                startup = subprocess.run(
+                    ['cmd.exe', '/d', '/c', f'{shim_path} resident_serve'],
+                    env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30,
+                )
+                self.assertEqual(startup.returncode, 0)
+                until = time.monotonic() + 30
+                server_state = None
+                while time.monotonic() < until:
+                    try:
+                        server_state = json.loads(state_file.read_text(encoding='utf-8'))
+                        break
+                    except (OSError, ValueError):
+                        time.sleep(0.05)
+                self.assertIsNotNone(server_state, 'the Windows startup shim did not publish a resident locator')
+                server_pid = int(server_state['pid'])
+            else:
+                server = subprocess.Popen([str(server_executable), '--resident'], stdin=subprocess.DEVNULL,
+                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=environment)
+                server_pid = server.pid
 
             def exchange(request: dict) -> dict | None:
                 try:
@@ -410,6 +479,12 @@ class RealBuild(unittest.TestCase):
                     done = subprocess.run([str(executable), '--client', 'content_get_section', 'bundles/memar/memar.md', 'Abstract'], cwd=other_folder, env=environment, capture_output=True, timeout=60)
                     self.assertEqual(done.returncode, 0, done.stderr.decode('utf-8', errors='replace'))
                     self.assertIn(b'## Abstract', done.stdout)
+                if os.name == 'nt':
+                    shim_command = f'call {shim_path} content_get_section bundles/memar/memar.md Abstract'
+                    shim = subprocess.run(['cmd.exe', '/d', '/c', shim_command], cwd=other_folder,
+                                          env=environment, capture_output=True, timeout=30)
+                    self.assertEqual(shim.returncode, 0, shim.stderr.decode('utf-8', errors='replace'))
+                    self.assertIn(b'## Abstract', shim.stdout)
                 from concurrent.futures import ThreadPoolExecutor
                 folders = [Path(scratch) / f'parallel-{number}' for number in range(4)]
                 for folder in folders:
@@ -452,21 +527,35 @@ class RealBuild(unittest.TestCase):
                 self.assertEqual(mcp.returncode, 0, mcp.stderr.decode('utf-8', errors='replace'))
                 replies = [json.loads(line) for line in mcp.stdout.decode('utf-8').splitlines()]
                 self.assertEqual([reply['id'] for reply in replies], [1, 2, 3])
-                self.assertIn('task_ensure', {tool['name'] for tool in replies[1]['result']['tools']})
+                self.assertIn('content_get_section', {tool['name'] for tool in replies[1]['result']['tools']})
                 self.assertFalse(replies[2]['result']['isError'])
                 self.assertIn('## Abstract', replies[2]['result']['content'][0]['text'])
                 self.assertEqual(exchange({'ping': True})['workers'], 0)
-                child_ids = children(server.pid)
+                child_ids = children(server_pid)
                 self.assertEqual(child_ids, [], 'ordinary CLI and MCP requests execute in the resident process')
                 if os.name == 'nt':
-                    observed = subprocess.run(['powershell', '-NoProfile', '-Command', f'(Get-Process -Id {server.pid}).ProcessName'], capture_output=True, text=True, timeout=10)
+                    observed = subprocess.run(
+                        ['powershell', '-NoProfile', '-Command',
+                         f'$process = Get-CimInstance Win32_Process -Filter "ProcessId = {server_pid}"; '
+                         '[pscustomobject]@{Name=$process.Name; ExecutablePath=$process.ExecutablePath; '
+                         'ParentProcessId=$process.ParentProcessId} | ConvertTo-Json -Compress'],
+                        capture_output=True, text=True, timeout=10,
+                    )
                     self.assertEqual(observed.returncode, 0, observed.stderr)
-                    self.assertEqual(observed.stdout.strip(), release.PROCESS_NAME)
+                    process = json.loads(observed.stdout)
+                    self.assertEqual(process['Name'], release.PROCESS_NAME, process)
+                    self.assertEqual(Path(process['ExecutablePath']).name, release.SERVER_EXECUTABLE)
                 elif Path(f'/proc/{server.pid}/comm').is_file():
                     self.assertEqual(Path(f'/proc/{server.pid}/comm').read_text(encoding='utf-8').strip(), release.PROCESS_NAME)
             finally:
                 exchange({'stop': True})
-                server.wait(timeout=30)
+                if server is not None:
+                    server.wait(timeout=30)
+                else:
+                    until = time.monotonic() + 30
+                    while alive(server_pid) and time.monotonic() < until:
+                        time.sleep(0.05)
+                    self.assertFalse(alive(server_pid), f'resident process {server_pid} did not exit')
             self.assertTrue(all(not alive(pid) for pid in child_ids), f'resident left child processes alive: {child_ids}')
 
 if __name__ == '__main__':

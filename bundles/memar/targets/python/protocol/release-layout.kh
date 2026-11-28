@@ -9,8 +9,10 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 tp Memar_Python_Release_Layout ab
 
 tp GetArtifactName mt (self Memar_Python_Release_Layout) (windows Boolean) (name String)
+tp GetServerArtifactName mt (self Memar_Python_Release_Layout) (windows Boolean) (name String)
 tp GetProcessDisplayName mt (self Memar_Python_Release_Layout) (windows Boolean) (name String)
 tp GetArtifact mt (self Memar_Python_Release_Layout) (root Directory, release String, windows Boolean) (uri File_URI)
+tp GetServerArtifact mt (self Memar_Python_Release_Layout) (root Directory, release String, windows Boolean) (uri File_URI)
 tp GetInstalledRoot mt (self Memar_Python_Release_Layout) (root Directory) (directory Directory)
 tp GetClientRole mt (self Memar_Python_Release_Layout) () (role Memar_Release_Role)
 tp GetResidentRole mt (self Memar_Python_Release_Layout) () (role Memar_Release_Role)

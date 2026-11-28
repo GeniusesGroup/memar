@@ -64,12 +64,11 @@ class Home(unittest.TestCase):
         self.release = '20261126T000000Z'
         self.release_folder = self.project / self.release
         self.release_folder.mkdir(parents=True)
-        (self.release_folder / 'Memar.exe').touch()
+        (self.release_folder / 'Memar').touch()
         (self.project / 'current').write_text(self.release, encoding='utf-8')
         release = layer.import_module('bundles.memar.targets.python.release')
         resident = layer.import_module('bundles.memar.services.machine.resident')
-        location = layer.import_module('machine.env_location')
-        for patched in (unittest.mock.patch.object(Path, 'home', return_value=self.home), unittest.mock.patch.object(layer, 'resolve_memar_app', return_value=self.project), unittest.mock.patch.object(layer.mcp_endpoint, 'url', return_value='http://127.0.0.1:49371/mcp'), unittest.mock.patch.object(resident, 'state_of', return_value={'token': 'test-capability'}), unittest.mock.patch.object(resident, 'await_gateway', return_value=True), unittest.mock.patch.object(location, 'memar_app_value', return_value=str(self.project))):
+        for patched in (unittest.mock.patch.object(Path, 'home', return_value=self.home), unittest.mock.patch.object(layer, 'application_location', return_value=self.project), unittest.mock.patch.object(layer.mcp_endpoint, 'url', return_value='http://127.0.0.1:49371/mcp'), unittest.mock.patch.object(resident, 'state_of', return_value={'token': 'test-capability'}), unittest.mock.patch.object(resident, 'await_gateway', return_value=True)):
             patched.start()
             self.addCleanup(patched.stop)
 

@@ -22,5 +22,5 @@ tp UserActionNote mt (self Release_Migration) () (s String) {
 }
 
 tp DevActionNote mt (self Release_Migration) () (s String) {
-    CharacterRun_From.FromCharacterRun("The maintenance job is scheduled from the resident's active release after the listener is ready, not from code still building or activating another release. It resolves its executable at MEMAR_APP/<release>/Memar.exe or MEMAR_APP/<release>/Memar and is supervised by the persisted per-project migration phase; it is not a request worker, a new executable or a data store.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The maintenance job is scheduled from the resident's active release after the listener is ready, not from code still building or activating another release. It resolves the extensionless Memar executable at MEMAR_APP/<release>/Memar on Windows and Linux and is supervised by the persisted per-project migration phase; it is not a request worker, a new executable or a data store.")(s, VoidError)
 }

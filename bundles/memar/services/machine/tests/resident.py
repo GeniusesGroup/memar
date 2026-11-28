@@ -91,7 +91,7 @@ class Start(unittest.TestCase):
     def test_explicit_state_folder_overrides_release_identity(self) -> None:
         with tempfile.TemporaryDirectory(dir=suite_scratch()) as scratch:
             explicit = Path(scratch) / 'explicit-state'
-            with unittest.mock.patch.dict(resident.os.environ, {'MEMAR_SERVER_STATE': str(explicit)}), unittest.mock.patch.object(resident.sys, 'frozen', True, create=True), unittest.mock.patch.object(resident.sys, 'executable', str(Path(scratch) / 'release' / 'Memar.exe')):
+            with unittest.mock.patch.dict(resident.os.environ, {'MEMAR_SERVER_STATE': str(explicit)}), unittest.mock.patch.object(resident.sys, 'frozen', True, create=True), unittest.mock.patch.object(resident.sys, 'executable', str(Path(scratch) / 'release' / 'Memar')):
                 self.assertEqual(resident.folder(Path(scratch)), explicit)
 
     def test_state_lookup_never_falls_back_to_the_removed_bin_layout(self) -> None:
@@ -136,7 +136,7 @@ class Start(unittest.TestCase):
     def test_a_release_binary_is_preferred_over_the_declared_program(self) -> None:
         with tempfile.TemporaryDirectory(dir=suite_scratch()) as scratch:
             root = Path(scratch)
-            executable = root / 'old' / _m_release.ARTIFACT_NAME
+            executable = root / 'old' / _m_release.SERVER_EXECUTABLE
             executable.parent.mkdir(parents=True)
             executable.write_text('x', encoding='utf-8')
             _m_release.point(root, 'old')

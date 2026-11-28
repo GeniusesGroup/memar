@@ -68,7 +68,7 @@ SH_TEXT = (
 )
 START_SECONDS = 120
 BUILD_SECONDS = 540
-RELEASES_TO_KEEP = 3
+RELEASES_TO_KEEP = 1
 
 def releases_of(project: Path) -> Path:
     return Path(project).joinpath(*FOLDER)
@@ -129,7 +129,7 @@ def _active_resident_release(project: Path) -> str | None:
         return None
 
 def prune_releases(project: Path, keep: int=RELEASES_TO_KEEP) -> tuple[str, ...]:
-    """Keep the current and newest releases; preserve any release still serving requests."""
+    """Keep the current release and any still serving requests; remove inactive legacy artifacts."""
     if keep < 1:
         raise ValueError('at least the current release must be kept')
     folder = releases_of(project)
@@ -158,6 +158,32 @@ def prune_releases(project: Path, keep: int=RELEASES_TO_KEEP) -> tuple[str, ...]
             refused.append(f'{candidate.name} ({denied})')
             continue
         removed.append(candidate.name)
+    legacy = Path(project) / 'releases'
+    if legacy.is_dir():
+        nested_active = _active_resident_releases(project).intersection(
+            candidate.name for candidate in legacy.iterdir() if candidate.is_dir()
+        )
+        if not nested_active:
+            try:
+                shutil.rmtree(legacy)
+                removed.append('releases')
+            except OSError as denied:
+                refused.append(f'releases ({denied})')
+    legacy_temp = folder / 'temp'
+    if legacy_temp.is_dir():
+        try:
+            shutil.rmtree(legacy_temp)
+            removed.append('temp')
+        except OSError as denied:
+            refused.append(f'temp ({denied})')
+    for failed in folder.glob('.failed-*'):
+        if not failed.is_dir():
+            continue
+        try:
+            shutil.rmtree(failed)
+            removed.append(failed.name)
+        except OSError as denied:
+            refused.append(f'{failed.name} ({denied})')
     if refused:
         print('warning: release retention could not remove: ' + '; '.join(refused), file=sys.stderr)
     return tuple(removed)
@@ -573,12 +599,14 @@ def write_shims(project: Path, repository: Path | None=None) -> None:
     if os.name != 'nt':
         import shlex
         repository_text = shlex.quote(repository_text)
-    for old in ('memar_server', 'memar_server.cmd'):
+    for old in ('memar_server', 'memar_server.cmd', SHIM_NAME if os.name == 'nt' else CMD_SHIM):
         (folder / old).unlink(missing_ok=True)
     for name, text, newline, mode in (
         (CMD_SHIM, CMD_TEXT, CRLF, 0o644),
         (SHIM_NAME, SH_TEXT, LF, 0o755),
     ):
+        if (name == CMD_SHIM) != (os.name == 'nt'):
+            continue
         rendered = text.replace('@MEMAR_REPO@', repository_text)
         wanted = rendered.replace(LF, newline)
         try:
