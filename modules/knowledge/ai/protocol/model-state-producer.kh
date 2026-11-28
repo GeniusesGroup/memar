@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_AI_Model_State in "modules/knowledge/ai/protocol/model-state.observers.kh"
+tp Observer_AI_Model_Artifact in "modules/knowledge/ai/protocol/model-artifact.observers.kh"
+
+tp AI_Model_State_Producer ab {
+    Observer_AI_Model_State
+    Observer_AI_Model_Artifact
+}

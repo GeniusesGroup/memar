@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_AI_Corpus_Preparation in "modules/knowledge/ai/protocol/corpus-preparation.observers.kh"
+tp Observer_AI_Corpus_Generator_Model in "modules/knowledge/ai/protocol/corpus-generator-model.observers.kh"
+
+tp AI_Corpus_Preparation_Generation ab {
+    Observer_AI_Corpus_Preparation
+    Observer_AI_Corpus_Generator_Model
+}

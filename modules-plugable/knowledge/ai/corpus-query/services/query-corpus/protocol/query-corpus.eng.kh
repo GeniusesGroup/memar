@@ -14,9 +14,9 @@ tp Name mt (self Query_Corpus) () (s String) {
 }
 
 tp Summary mt (self Query_Corpus) () (s String) {
-    CharacterRun_From.FromCharacterRun("use an executive model with one corpus model and return an answer with source Content identities")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("query one corpus model for an answer to one Text query")(s, VoidError)
 }
 
 tp Overview mt (self Query_Corpus) () (s String) {
-    CharacterRun_From.FromCharacterRun("Takes an executive model, one corpus-model artifact, and a Text query. The response carries answer Text and Content identifiers that support it; corpus preparation, model training, and multi-step orchestration are outside this service.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Takes one corpus-model artifact and a Text query, returning an answer as Text. The service does not assert answer-to-source attribution or own multi-step query orchestration.")(s, VoidError)
 }

@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp AI_Corpus_Preparation in "modules/knowledge/ai/protocol/corpus-preparation.kh"
+
+tp Observer_AI_Corpus_Preparation ab
+
+tp GetAICorpusPreparation mt (self Observer_AI_Corpus_Preparation) () (value AI_Corpus_Preparation)

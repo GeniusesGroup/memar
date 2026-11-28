@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp AI_Model_State in "modules/knowledge/ai/protocol/model-state.kh"
+
+tp Observer_AI_Model_State ab
+
+tp GetAIModelState mt (self Observer_AI_Model_State) () (value AI_Model_State)

@@ -1,31 +1,57 @@
 # Language
 
-## Definition
+## Abstract
 
-A **Language** is an identifiable system of signs and conventions that enables structured expressions to be formed and interpreted. Its conventions constrain which expressions can be formed and how they may be interpreted. A language is the system; a sentence, program, score, diagram, or gesture may be an expression formed under it.
+A **language** is a shared, repeatable system of signs and conventions through which structured expressions can be formed and interpreted. The system can outlast any one expression; an expression is one use of it. A language is therefore neither a particular sentence, score, diagram, or gesture nor the physical or digital carrier on which one appears.
 
-The definition includes human languages, programming languages, musical notation systems, and other named systems that meet the same test. It does not turn every patterned, information-bearing, or machine-readable thing into a language. A representation qualifies when it has identifiable signs and repeatable conventions that support the formation and interpretation of structured expressions; pattern alone is insufficient. In a design language, colors may serve as signs alongside layout, shape, and interaction conventions. Sound can also carry expressions formed under a musical notation or another convention-governed musical system.
+## Motivation
 
-## Model surface
+In ordinary conversation, *language* often stands for the human tongues most familiar to the speaker. That shortcut hides a more general structure. Mathematical notation, programming languages, musical notation, and designed symbol systems can also organize signs under conventions so that people or machines can form and interpret expressions.
 
-The core model is declared by [`LanguageModel`](protocol/model.kh), [`SignModel`](protocol/sign-model.kh), [`ConventionModel`](protocol/convention-model.kh), and [`ExpressionModel`](protocol/expression-model.kh). [`Language_Sign`](protocol/language-sign.kh), [`Language_Convention`](protocol/language-convention.kh), and [`Language_Expression`](protocol/language-expression.kh) state which signs, conventions, and expressions relate to a language. Textual forms use the optional [`Sign_Written_Form`](../../../modules-plugable/knowledge/language/written-form/protocol/sign-written-form.kh), which represents a sign with a `CharacterRun` rather than equating a semantic sign with one computer `Character`.
+Recognizing this shared structure does not make these practices interchangeable. A programming language has operational rules that a conversational language does not; musical notation constrains a score in ways that colors in an interface do not. The general concept is useful because it lets us compare the right properties while preserving the differences that give each system its character.
 
-## Identity and membership
+## The parts that make a language
 
-- A `Language` has one stable identity in the Language domain. The core protocol declares `Language_Identifier`, backed by Memar's common identity, at [`protocol/identifier.kh`](protocol/identifier.kh).
-- That identifier belongs to the language system, not to an utterance, document, source file, score, or channel that uses it.
-- A language can be recorded before its complete rules, history, or implementations are modeled. Identifying it says that the system has a stable referent; it does not certify every claim about its scope.
-- Optional family modules classify or extend a language using the same core identity. A language can belong to more than one family. Family membership does not create a second Language identity.
-- A family may later need its own identifier for a family-specific entity or an external standard. Such an identifier is distinct from the shared identity of the language and is introduced only when the family has a concrete need for it.
+### Sign
 
-This gives the model a low-friction start: name a candidate language and give it a stable identifier, then add family membership when there is enough evidence. The threshold stays meaningful because the candidate still needs to be a sign system with repeatable conventions for forming or interpreting expressions; an isolated symbol, file format, or collection of data does not qualify by name alone.
+A **sign** is a distinguishable unit that a language treats as significant. Its identity is not the same as one particular appearance, sound, gesture, or mark. The same sign may have several realizations, and similar realizations may stand for different signs under different conventions.
 
-## Membership and Extension
+An occurrence of a sign is one use of it in an expression. The distinction matters: a sign can be reused in many expressions, and the same sign can occur more than once in one expression. A written sign can take several marks to represent it; some signs have no written form at all.
 
-The core identity can be classified by optional language-family modules without introducing a second identity. A family adds only the distinctions its own members require. Family membership is classification, not proof that all members have identical signs, conventions, or interpretation. A candidate family or a particular language can be named before its full rule set is modeled; its membership remains revisable as evidence about its conventions is gathered.
+### Convention
 
-Human communication, programming, music, visual design, mathematics, and other structured practices provide candidates to examine. Each candidate must meet the same test: identifiable signs and repeatable conventions that support forming and interpreting structured expressions. A notation, format, style, data structure, or patterned signal is not promoted to Language by its name alone.
+A **convention** is a repeatable regularity that participants use to recognize signs, combine them, distinguish acceptable from unacceptable forms, or interpret an expression. Conventions may be formal and explicit, as in a programming language specification, or learned through shared practice. They need not settle every possible interpretation.
 
-## Current implementation
+A language can contain several kinds of convention at once: which forms count as signs, how signs may be arranged, what an arrangement denotes, and how context changes its force. The conventions are part of the system; they are not the same thing as the people, machines, or procedures that apply them.
 
-The shared [`Language_Identifier`](protocol/identifier.kh) composes the common `Identifier`; its observer contract is [`Observer_Language_Identifier`](protocol/identifier.observers.kh). `LanguageModel` exposes identity and the Sign, Convention, and Expression collections. The [Text language edge](../text/edges/language/language.md) associates a textual value with the same identity; textual and other media remain owned by their respective domains.
+### Expression
+
+An **expression** is a structured use of signs under a language's conventions. It is not necessarily a line of text. Its parts may be ordered in time, arranged in space, nested, or connected by a structure particular to the language. A linear string is one possible form, not the universal shape of expression.
+
+Expressions can be incomplete, ambiguous, novel, or even malformed. These cases do not erase the language; the language supplies the conventions by which participants can recognize the attempt and judge what it does or does not express.
+
+## Language, meaning, and communication
+
+Conventions make interpretation possible, but they do not guarantee one fixed meaning for every expression. A sign or expression can be ambiguous; context, shared history, purpose, and the interpreter's knowledge can affect what is understood. Two people can use the same language and still disagree about an expression, and the same idea can require different expressions in different languages.
+
+Language is a means for making thought or information available in a shareable form. In communication, it helps one participant form an expression another can interpret. It is not the thought itself, and it does not ensure that the receiver reconstructs the sender's intention. Communication depends on enough alignment in conventions and context for an interpretation to be reached.
+
+Calling language a *medium* is understandable in everyday speech, but it blurs two roles. Language is the conventional system that organizes signs and expressions; a carrier or channel is what bears a particular realization. The same language can be realized through different carriers, and the same carrier can contain expressions from different languages.
+
+## Language and its realization
+
+A written sequence, a spoken signal, a signed movement, and a spatial arrangement can each realize an expression. None is automatically a language by itself. A written passage is an expression when some language's conventions organize it; an arbitrary sequence of marks does not become a language merely because it can be stored or transmitted.
+
+The same distinction answers whether *text* is a language: a text is a value or representation, not the system that gives signs and expressions their conventions. A particular text can itself be an expression formed under a language; it can also contain another representation or marks that have not been interpreted as an expression. The language is the system under which an expression is formed and read, not the written value alone. Likewise, a color palette is not automatically a design language; it participates in one when shared conventions let its signs and arrangements be interpreted consistently.
+
+The boundary is not a test of whether a system looks like speech. Ask whether it has distinguishable signs, repeatable conventions, and a capacity to form expressions that participants can interpret. A system with only a pattern but no convention-governed expression or interpretation does not meet that test. A small system can meet it; size and complexity are not requirements.
+
+## Families of language
+
+Human languages can be spoken, signed, written, or used across several forms; writing is not a requirement for being a human language. Programming languages use conventions that determine which expressions count as programs and what computations those programs specify. Mathematical systems organize signs for expressing relations and operations. Musical notation systems organize marks and relations into scores, while music as a whole also includes practices that do not reduce to notation. Design languages use visual signs and arrangement conventions when those conventions support shared interpretation.
+
+These examples share a useful abstraction, not a single grammar or a single kind of meaning. Each family adds its own questions: what counts as a valid expression, how signs are realized, who or what interprets them, and how stable the conventions are. A candidate may be named before every one of its rules is understood; classification remains revisable as those rules become clearer.
+
+## What the distinction lets us see
+
+Once language is separated from its most familiar examples, a model can ask about signs, expression structure, and conventions across domains without mistaking a carrier for the system it carries. It also becomes possible to ask carefully whether a new patterned practice is a language, instead of deciding from its name, its medium, or its resemblance to human speech.

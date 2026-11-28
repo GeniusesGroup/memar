@@ -2,12 +2,10 @@
 
 tp Process_Request in "modules/process/request/protocol/request.kh"
 tp AI_Corpus_Model in "modules/knowledge/ai/protocol/corpus-model.kh"
-tp AI_Executive_Model in "modules/knowledge/ai/protocol/executive-model.kh"
 tp Text in "modules/knowledge/text/protocol/dt-text.kh"
 
 tp Query_Corpus_Request ab {
     Process_Request
     AI_Corpus_Model
-    AI_Executive_Model
     Text
 }

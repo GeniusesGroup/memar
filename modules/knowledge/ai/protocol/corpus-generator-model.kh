@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp AI_Model_Artifact in "modules/knowledge/ai/protocol/model-artifact.kh"
+
+tp AI_Corpus_Generator_Model ab {
+    AI_Model_Artifact
+}

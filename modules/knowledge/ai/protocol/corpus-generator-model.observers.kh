@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp AI_Corpus_Generator_Model in "modules/knowledge/ai/protocol/corpus-generator-model.kh"
+
+tp Observer_AI_Corpus_Generator_Model ab
+
+tp GetAICorpusGeneratorModel mt (self Observer_AI_Corpus_Generator_Model) () (value AI_Corpus_Generator_Model)

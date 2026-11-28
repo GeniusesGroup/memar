@@ -2,10 +2,8 @@
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp Text in "modules/knowledge/text/protocol/dt-text.kh"
-tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
 
 tp Query_Corpus_Response ab {
     Process_Response
     Text
-    Content_Identifiers
 }

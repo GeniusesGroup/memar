@@ -1,16 +1,17 @@
 # Musical Language
 
-## Scope
+## Abstract
 
-This optional capability describes identifiable systems used to represent or interpret musical structure, including a notation system or a named musical vocabulary with conventions. A concrete system can receive its own `Language` identifier before all of its rules have been modeled.
+A **musical language** is a convention-governed system that lets people form and interpret musical expressions. A notation system or a shared musical vocabulary can be such a language; music as a whole is not thereby one universal language.
 
-## Boundaries
+## Score, performance, and sound
 
-- Music as a whole is not automatically one language. A composition, performance, instrument, recording, or sound is not the language system that may be used to create or interpret it.
-- A notation is a representation of musical structure; paper, audio, or a digital score is a medium that carries a representation.
-- Some musical systems may function as languages because their signs and conventions support structured interpretation. The module records those systems without claiming that every musical experience has a grammar or a single agreed meaning.
-- Music theory, composition practice, performance, audio representation, and musical language are related concerns with their own boundaries. This capability does not absorb all of them.
+A score is an expression within a notation system. It can constrain pitches, timing, dynamics, or relations among parts while leaving choices to performers. A performance realizes an interpretation of the score; a recording carries the sound of that performance. The score, the performance, and the recording are related but distinct.
 
-## Model contract
+Some musical practices rely on written notation, while others are learned and transmitted through listening, movement, memory, or improvisation. A single mark can be interpreted differently across notation systems, and a score can leave substantial room for interpretation. These differences are part of the system rather than evidence that one form is not musical.
 
-[`Musical_Language`](protocol/musical-language.kh) specializes the shared `LanguageModel`. A named notation or musical vocabulary can therefore use the core identity and add signs and conventions incrementally, without classifying every performance or sound as a language.
+## When music is a language
+
+A musical system qualifies as a language when its signs and conventions support the formation and interpretation of structured expressions. This may hold for a notation, a vocabulary, or a specific practice. The presence of sound, rhythm, or repetition alone is not enough to establish a language; nor does uncertainty or expressive openness disqualify a system whose conventions are shared.
+
+Musical languages share the general organization of signs and conventions with other languages. Their expressions may be temporal, layered, and performance-dependent, so they should not be forced into a model that assumes every expression is a linear sequence of written characters.

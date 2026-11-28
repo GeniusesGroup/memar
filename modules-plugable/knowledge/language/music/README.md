@@ -1,1 +1,3 @@
-music.md
+# Musical Language
+
+[Musical Language](music.md)
