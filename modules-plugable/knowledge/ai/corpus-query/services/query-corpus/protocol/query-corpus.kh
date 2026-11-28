@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Query_Corpus in "modules-plugable/knowledge/ai/corpus-query/services/query-corpus/protocol/request.observers.kh"
+tp Observer_Response_Query_Corpus in "modules-plugable/knowledge/ai/corpus-query/services/query-corpus/protocol/response.observers.kh"
+
+tp Query_Corpus ab {
+    Service
+    Observer_Request_Query_Corpus
+    Observer_Response_Query_Corpus
+}

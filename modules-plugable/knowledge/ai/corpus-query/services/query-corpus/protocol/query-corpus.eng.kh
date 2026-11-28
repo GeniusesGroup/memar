@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Query_Corpus in "modules-plugable/knowledge/ai/corpus-query/services/query-corpus/protocol/query-corpus.kh"
+
+tp Domain mt (self Query_Corpus) () (s String) {
+    CharacterRun_From.FromCharacterRun("AI corpus model")(s, VoidError)
+}
+
+tp Name mt (self Query_Corpus) () (s String) {
+    CharacterRun_From.FromCharacterRun("query corpus")(s, VoidError)
+}
+
+tp Summary mt (self Query_Corpus) () (s String) {
+    CharacterRun_From.FromCharacterRun("use an executive model with one corpus model and return an answer with source Content identities")(s, VoidError)
+}
+
+tp Overview mt (self Query_Corpus) () (s String) {
+    CharacterRun_From.FromCharacterRun("Takes an executive model, one corpus-model artifact, and a Text query. The response carries answer Text and Content identifiers that support it; corpus preparation, model training, and multi-step orchestration are outside this service.")(s, VoidError)
+}

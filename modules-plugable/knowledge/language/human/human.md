@@ -19,6 +19,6 @@ Each human language uses the shared `Language_Identifier` owned by the core [Lan
 
 The human family may own human-specific errors, locale interpretation, writing-system concerns, and other human-facing classifications. The core identifier stays in Language so Text and other kernel modules can refer to a language without depending on this optional family.
 
-## Model boundary
+## Model contract
 
-This extension currently contributes its conceptual boundary, not a second identity protocol. Its concrete family-specific contract should be added when a shared human-language responsibility such as locale interpretation or writing-system compatibility is modeled; the general Text-to-Language relation remains usable with the core identity alone.
+[`Human_Language`](protocol/human-language.kh) specializes the shared `LanguageModel`. It keeps the core `Language_Identifier`; human-specific properties can compose onto this contract without duplicating that identity.

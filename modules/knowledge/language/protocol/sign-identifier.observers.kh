@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sign_Identifier in "modules/knowledge/language/protocol/sign-identifier.kh"
+
+tp Observer_Sign_Identifier ab
+
+tp GetSignIdentifier mt (self Observer_Sign_Identifier) () (identifier Sign_Identifier)
