@@ -166,11 +166,45 @@ export class Parser {
     return token.text;
   }
 
+  private expectTypeParameters(): string[] {
+    if (this.peek().kind !== "punct" || this.peek().text !== "[") return [];
+    this.index += 1;
+    const parameters: string[] = [];
+    for (;;) {
+      const parameter = this.expectName();
+      if (parameters.includes(parameter)) this.refuse("declaration-form", this.peek());
+      parameters.push(parameter);
+      const token = this.peek();
+      if (token.kind === "punct" && token.text === ",") {
+        this.index += 1;
+        continue;
+      }
+      break;
+    }
+    this.expectPunct("]");
+    return parameters;
+  }
+
   private expectTypeReference(): string {
     let text = this.expectName();
     while (this.peek().kind === "punct" && this.peek().text === ".") {
       this.index += 1;
       text += `.${this.expectName()}`;
+    }
+    if (this.peek().kind === "punct" && this.peek().text === "[") {
+      this.index += 1;
+      const arguments_: string[] = [];
+      for (;;) {
+        arguments_.push(this.expectTypeReference());
+        const token = this.peek();
+        if (token.kind === "punct" && token.text === ",") {
+          this.index += 1;
+          continue;
+        }
+        break;
+      }
+      this.expectPunct("]");
+      text += `[${arguments_.join(",")}]`;
     }
     return text;
   }
@@ -229,7 +263,7 @@ export class Parser {
         depth -= 1;
         if (depth === 0) break;
       }
-      parts.push(current.kind === "newline" ? "\n" : current.text);
+      parts.push(current.kind === "newline" ? "\n" : current.kind === "string" ? `"${current.text}"` : current.text);
     }
     return parts.join(" ");
   }
@@ -262,6 +296,11 @@ export class Parser {
         composition.push(name);
         continue;
       }
+      if (following.kind === "punct" && (following.text === "[" || following.text === ".")) {
+        this.index -= 1;
+        composition.push(this.expectTypeReference());
+        continue;
+      }
       this.refuse("declaration-form", following);
     }
   }
@@ -280,7 +319,7 @@ export class Parser {
         this.index += 1;
         continue;
       }
-      composition.push(this.expectName());
+      composition.push(this.expectTypeReference());
       const following = this.peek();
       if (
         following.kind !== "newline" &&
@@ -294,7 +333,11 @@ export class Parser {
   private parseType(): Declaration {
     const start = this.peek();
     const name = this.expectName();
+    const typeParameters = this.expectTypeParameters();
     const subtype = this.expectSubtype();
+    if (typeParameters.length > 0 && subtype !== "ab") {
+      this.refuse("declaration-form", this.peek());
+    }
     const line = start.line;
     switch (subtype) {
       case "in": {
@@ -322,7 +365,7 @@ export class Parser {
           this.peek().kind === "punct" && this.peek().text === "{"
             ? this.parseCompositionBlock()
             : [];
-        return { form: "tp-ab", name, line, composition };
+        return { form: "tp-ab", name, line, typeParameters, composition };
       }
       case "mt": {
         const owner = this.parseParamList();

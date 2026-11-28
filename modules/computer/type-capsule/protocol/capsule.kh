@@ -5,6 +5,10 @@ tp Observer_Fields in "modules/computer/field/protocol/fields.observers.kh"
 tp Observer_Methods in "modules/computer/type-method/protocol/methods.observers.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
 
+// Computer_Capsule exposes live Field values through the shared Fields contract.
+// Concrete Field Types carry their own value contract; Type_Identifier is their identity.
+// A second Capsule_Field schema would duplicate those definitions. Type-level usage policy
+// and Field_Exclusion remain optional roles supplied by their owning domains.
 tp Computer_Capsule ab {
 	Observer_Fields
 	Observer_Methods

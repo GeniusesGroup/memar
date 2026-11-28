@@ -6,15 +6,15 @@ vr VoidError in "modules/process/error/protocol/void-error.kh"
 tp Fields in "modules/computer/field/protocol/fields.kh"
 
 tp Domain mt (self Fields) () (s String) {
-	CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
 }
 
 tp Summary mt (self Fields) () (s String) {
-	CharacterRun_From.FromCharacterRun("Type-identified collection of Fields")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Type-identified collection of Fields")(s, VoidError)
 }
 
 tp Overview mt (self Fields) () (s String) {
-	CharacterRun_From.FromCharacterRun("Fields is an ordered collection keyed by each Field's Type_Identifier. Each Type_Identifier occurs at most once. GetElement returns a Field; GetFieldByTypeIdentifier returns the Field for one Type_Identifier; GetOccupiedLength is the count. A realization may use any collection representation.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Fields is an ordered collection keyed by each Field's Type_Identifier. Each Type_Identifier occurs at most once. GetElement returns a Field; GetFieldByTypeIdentifier returns the Field for one Type_Identifier; GetOccupiedLength is the count. This uniqueness rule concerns Field entries only: it does not set the number of members within one Field value, decide whether a Field entry may be absent, or impose Type-level exclusion. A realization may use any collection representation.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Fields) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Fields) () (s String) {
 }
 
 tp DevActionNote mt (self Fields) () (s String) {
-	CharacterRun_From.FromCharacterRun("Return Fields from a subject that exposes its field collection.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Return Fields from a subject that exposes its field collection.")(s, VoidError)
 }

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Field_Cardinality in "modules/computer/field/protocol/cardinality.kh"
+
+tp Domain mt (self Field_Cardinality) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Field_Cardinality) () (s String) {
+    CharacterRun_From.FromCharacterRun("How many values a Field may hold")(s, VoidError)
+}
+
+tp Overview mt (self Field_Cardinality) () (s String) {
+    CharacterRun_From.FromCharacterRun("Field_Cardinality is the family for the number of values represented by a Field. One, Optional, Many, and Some are distinct Type identities. This value cardinality is separate from Fields, which contains at most one Field per Type_Identifier.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Field_Cardinality) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Field_Cardinality) () (s String) {
+    CharacterRun_From.FromCharacterRun("Choose the specific cardinality abstraction on the Field Type where that property is needed.")(s, VoidError)
+}

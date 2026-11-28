@@ -43,6 +43,7 @@ export interface AbstractionDecl {
   form: "tp-ab";
   name: string;
   line: number;
+  typeParameters?: string[];
   composition: string[];
 }
 
@@ -104,7 +105,8 @@ export type RefusalReason =
   | "kind-mismatch"
   | "unbound-type-name"
   | "capsule-in-abstraction-signature"
-  | "unresolved-type-declaration";
+  | "unresolved-type-declaration"
+  | "generic-arity";
 
 export function declaredName(declaration: Declaration): string {
   return declaration.name;
@@ -112,6 +114,36 @@ export function declaredName(declaration: Declaration): string {
 
 export function declarationKind(declaration: Declaration): "tp" | "vr" {
   return declaration.form === "vr" ? "vr" : "tp";
+}
+
+/** The base and arguments of a normalized type reference such as `Box[Key,Value]`. */
+export function typeReferenceParts(reference: string): { name: string; arguments: string[] } {
+  const open = reference.indexOf("[");
+  if (open < 0) return { name: reference, arguments: [] };
+  const name = reference.slice(0, open);
+  const arguments_: string[] = [];
+  let depth = 0;
+  let start = open + 1;
+  for (let index = open + 1; index < reference.length; index += 1) {
+    const character = reference[index]!;
+    if (character === "[") depth += 1;
+    else if (character === "]") {
+      if (depth === 0) {
+        arguments_.push(reference.slice(start, index));
+        return { name, arguments: arguments_ };
+      }
+      depth -= 1;
+    } else if (character === "," && depth === 0) {
+      arguments_.push(reference.slice(start, index));
+      start = index + 1;
+    }
+  }
+  return { name: reference, arguments: [] };
+}
+
+export function typeReferenceNames(reference: string): string[] {
+  const { name, arguments: arguments_ } = typeReferenceParts(reference);
+  return [name, ...arguments_.flatMap(typeReferenceNames)];
 }
 
 export function referencedTypes(declaration: Declaration): string[] {

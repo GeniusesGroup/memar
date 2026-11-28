@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Field_Exclusion in "modules/computer/field/protocol/exclusion.kh"
+
+tp Domain mt (self Field_Exclusion) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Field_Exclusion) () (s String) {
+    CharacterRun_From.FromCharacterRun("A Type-level constraint on pairs of Field identities")(s, VoidError)
+}
+
+tp Overview mt (self Field_Exclusion) () (s String) {
+    CharacterRun_From.FromCharacterRun("Field_Exclusion describes a schema constraint: a Type reports whether two Field Type_Identifiers may not both be present. The queried pair is unordered, and an identifier the Type does not use is not excluded. It does not constrain values inside a Field or group fields for presentation.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Field_Exclusion) () (s String) {
+    CharacterRun_From.FromCharacterRun("Do not provide both fields in an excluded pair.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Field_Exclusion) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use canonical Field Type_Identifiers; keep schema-level exclusion separate from Field value cardinality and Field set presence.")(s, VoidError)
+}

@@ -9,7 +9,7 @@
 // a body reaches the slot and not the signature line as a whole.
 import { placeOf, type Item, type Place } from "./document-items.ts";
 import type { Emitter } from "./role-emitter.ts";
-import type { MethodDecl } from "../../core/src/sr.ts";
+import { typeReferenceParts, type MethodDecl } from "../../core/src/sr.ts";
 
 export function signatureRoles(
   declaration: MethodDecl,
@@ -24,6 +24,8 @@ export function signatureRoles(
   for (const param of [...declaration.influencing, ...declaration.influenced]) {
     parameters.set(param.name, undefined);
   }
+  const receiver = declaration.owner.find((param) => param.name === "self") ?? declaration.owner[0];
+  const ownerTypeName = receiver === undefined ? "" : typeReferenceParts(receiver.type).name;
   let depth = 0;
   let group = 0;
   for (let at = 3; at < items.length; at += 1) {
@@ -39,7 +41,7 @@ export function signatureRoles(
     }
     if (item.kind !== "ident") continue;
     const next = items[at + 1];
-    const isOwnerType = group === 1 && (next === undefined || next.text === ")");
+    const isOwnerType = group === 1 && item.text === ownerTypeName;
     const isType = next !== undefined && next.kind === "ident";
     if (isOwnerType) {
       // A type named in a signature is still that type. The position role is what a

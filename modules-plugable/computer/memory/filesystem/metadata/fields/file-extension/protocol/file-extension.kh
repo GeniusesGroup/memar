@@ -1,15 +1,19 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Field in "modules/computer/field/protocol/field.kh"
+tp Field_Cardinality_One in "modules/computer/field/protocol/cardinality-one.kh"
+tp Field_Optional in "modules/computer/field/protocol/optional.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 // File_Extension is the primary filename's Metadata suffix without its separator. When deriving
 // fields from a complete name, only a final period after at least one preceding character is the
 // separator; earlier periods remain in File_Name. File_Name stores the stem and excludes this
-// extension. URI aliases may
-// use different path names or suffixes; a URI-specific suffix is not this File field.
+// extension. URI aliases may use different path names or suffixes; a URI-specific suffix is not
+// this File field. The File_Extension entry may be absent; when present it contains one String.
 tp File_Extension ab {
     Field
+    Field_Optional
+    Field_Cardinality_One
     String
 }
 

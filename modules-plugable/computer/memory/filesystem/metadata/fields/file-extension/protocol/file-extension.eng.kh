@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp File_Extension in "modules-plugable/computer/memory/filesystem/metadata/fields/file-extension/protocol/file-extension.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+tp Domain mt (self File_Extension) () (s String) {
+    CharacterRun_From.FromCharacterRun("Filesystem Metadata field for the primary filename suffix, without its separator.")(s, VoidError)
+}
+
+tp Summary mt (self File_Extension) () (s String) {
+    CharacterRun_From.FromCharacterRun("Optional primary filename extension")(s, VoidError)
+}
+
+tp Overview mt (self File_Extension) () (s String) {
+    CharacterRun_From.FromCharacterRun("The File_Extension entry may be absent from Fields. When present, it contains exactly one String: an empty String means the primary name is explicitly extensionless, while absence means no extension value was recorded. URI aliases may use different path names or suffixes.")(s, VoidError)
+}
+
+tp UserActionNote mt (self File_Extension) () (s String) {
+    CharacterRun_From.FromCharacterRun("Store the suffix only, without its separator.")(s, VoidError)
+}
+
+tp DevActionNote mt (self File_Extension) () (s String) {
+    CharacterRun_From.FromCharacterRun("Keep entry presence and one-value cardinality as separate compositions.")(s, VoidError)
+}

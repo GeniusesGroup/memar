@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Field_Cardinality_Optional in "modules/computer/field/protocol/cardinality-optional.kh"
+
+tp Domain mt (self Field_Cardinality_Optional) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Field_Cardinality_Optional) () (s String) {
+    CharacterRun_From.FromCharacterRun("Zero or one value when the Field is present")(s, VoidError)
+}
+
+tp Overview mt (self Field_Cardinality_Optional) () (s String) {
+    CharacterRun_From.FromCharacterRun("The present Field value may contain zero or one member. This does not say whether the Field entry itself may be absent; that is described by Field_Optional, and service failure tolerance is a separate process policy.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Field_Cardinality_Optional) () (s String) {
+    CharacterRun_From.FromCharacterRun("When the Field is present, supply zero or one value.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Field_Cardinality_Optional) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use when a present Field may hold no value or one value; use Field_Optional for entry absence.")(s, VoidError)
+}

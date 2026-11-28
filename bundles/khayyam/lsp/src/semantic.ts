@@ -100,9 +100,15 @@ function walk(
             bindings.nameStandsAt(declaration),
             included(declaration) ? declaration.path : undefined,
           );
-          const subtype = items[2];
+          const subtype = items.slice(2).find((item) => item.kind === "ident" && isKeyword(item.text));
           if (subtype && subtype.kind === "ident" && isKeyword(subtype.text)) {
             emitter.at(subtype, "subtype", `the ${subtype.text} subtype`);
+          }
+          if (declaration.form === "tp-ab") {
+            for (const parameter of declaration.typeParameters ?? []) {
+              const item = items.find((candidate) => candidate.text === parameter && candidate.startChar > name.startChar);
+              if (item) emitter.at(item, "type-parameter", `type parameter of ${declaration.name}`);
+            }
           }
           if (included(declaration)) {
             const path = items.find((item) => item.kind === "string");

@@ -1,6 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Field in "modules/computer/field/protocol/field.kh"
+tp Field_Cardinality_One in "modules/computer/field/protocol/cardinality-one.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 // The File's primary name stem, stored as a Type_Identifier-keyed Metadata field.
@@ -10,6 +11,7 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 // names; resolving disagreement is an upper-layer policy.
 tp File_Name ab {
     Field
+    Field_Cardinality_One
     String
 }
 

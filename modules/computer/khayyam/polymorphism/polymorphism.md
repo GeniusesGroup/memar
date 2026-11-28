@@ -6,14 +6,14 @@ ID: 495494
 # Polymorphism in Khayyam
 
 ## Abstract
-Khayyam provides inclusion polymorphism through abstraction conformance: code written against an abstraction can use the behavior of each conforming capsule. This document explains that mechanism, abstraction extension, the syntax the language rejects and the boundaries of the resulting reuse. Generic type-parameter syntax, function overloading and implicit coercion are absent. Behavioral reuse through abstractions does not by itself establish full parametric expressiveness or relations requiring multiple positions to share a concrete type; [Relationship to Parametric Polymorphism](#relationship-to-parametric-polymorphism) states the limit of the theoretical comparison. The compiler consuming the grammar determines how a call through an abstraction is performed.
+Khayyam provides inclusion polymorphism through abstraction conformance: code written against an abstraction can use the behavior of each conforming capsule. This document explains that mechanism, abstraction extension, the parameterized abstractions it admits, other syntax it rejects, and the boundaries of reuse. Type parameters are supported on abstractions when signatures must preserve a shared type relation; generic capsules, generic methods, function overloading and implicit coercion are absent. Behavioral reuse through abstractions does not by itself establish full parametric expressiveness or same-type relations across multiple positions; [Relationship to Parametric Polymorphism](#relationship-to-parametric-polymorphism) states the limit of the theoretical comparison. The compiler consuming the grammar determines how a call through an abstraction is performed.
 
 Domain-specific capsules express public behavioral boundaries for collections and algorithms. Their public signatures alone do not prove the type safety of retrieval from raw storage; [Domain-Specific Containers](#domain-specific-containers) identifies the separate contract that such an implementation requires.
 
 ## Introduction
 
 ### Assumptions and constraints
-This document assumes familiarity with [Explicit Behavior Ownership](../../type/type.md#explicit-behavior-ownership). The rejection of generic syntax follows from EBO's ownership model; it is not an independent preference about syntax aesthetics. Without that model, the arguments below can be mistaken for a stylistic rejection rather than a consequence of the rule that every behavior has one visible owner.
+This document assumes familiarity with [Explicit Behavior Ownership](../../type/type.md#explicit-behavior-ownership). Type parameters state a relation among values, while each required behavior still has one visible owner. A parameterized abstraction therefore supplements behavior-based modeling only where its signatures need the same selected type in multiple positions.
 
 ### Motivation
 
@@ -40,7 +40,7 @@ The problem is structural, not incidental. A `List<Connection>` cannot carry any
 ## Explanation
 
 ### What Is Polymorphism?
-Polymorphism lets code operate on values of different types through a stated interface. Khayyam's abstraction conformance supports that reuse by admitting conforming capsules at abstraction-typed positions, while abstraction extension relates broader and narrower behavioral requirements. These mechanisms do not by themselves establish every type relation expressible in a parametric type system. The absence of generic syntax therefore does not establish equivalence to parametric polymorphism; the required behavior and relations must be checked for each proposed use.
+Polymorphism lets code operate on values of different types through a stated interface. Khayyam's abstraction conformance supports that reuse by admitting conforming capsules at abstraction-typed positions, while abstraction extension relates broader and narrower behavioral requirements. These mechanisms do not by themselves establish every type relation expressible in a parametric type system. The limited parameterized-abstraction form does not establish equivalence to a full parametric type system; the required behavior and relations must be checked for each proposed use.
 
 ### The Two Polymorphism Mechanisms
 1. **Writing code that accepts any abstraction-conforming capsule (Inclusion/Subtype Polymorphism)**
@@ -84,13 +84,27 @@ A developer (or a code generator/AI assistant) therefore defines a domain-specif
 This is not a workaround for the absence of generics — it is the principled approach. The domain-specific capsule does more than a generic container ever could: it enforces domain invariants, provides domain-meaningful method names, and keeps all logic related to a collection of connections inside the type that represents that concept. The raw list or map is an implementation detail inside the capsule, not the public abstraction that application code interacts with.
 
 ### What the Grammar Does Not Admit
-- No generic syntax: there is no `fn` keyword ([Method → No Dedicated fn/func Keyword](../method/method.md#no-dedicated-fnfunc-keyword)) and no type parameter to write, so a reusable behavior is written as an ordinary method taking the abstraction it requires — `tp Process mt (self Service) (h Hasher, data Bytes) (d Digest, err Error)`.
+- No generic methods: a reusable operation whose type relation is behavioral is written as an ordinary method taking the abstraction it requires. Where the same selected type must occupy multiple positions, a parameterized abstraction may state that relation — `tp Process mt (self Service) (h Hasher, data Bytes) (d Digest, err Error)`.
 - No method overloading: each method name has exactly one signature.
 - No implicit type coercion: an `Int32` does not silently become an `Int64`, or any other type. A change of type is an explicit method call.
 - No generic collection types: there is no `List<T>`, `Map<K, V>`, or `Set<T>` to name. [Domain-Specific Containers](#domain-specific-containers) below states what a collection of domain values is instead.
 
+### Parameterized Abstractions
+A type parameter belongs to an abstraction declaration and is available in that abstraction's composition and method signatures:
+
+```khayyam
+ tp Assignment[T] ab
+ tp Set mt (self Assignment[T]) (new T) (err Error)
+```
+
+A use such as `Assignment[File_Name]` binds `T` to the declared `File_Name` type. The parameter preserves the same selected type wherever `T` appears. A parameterized abstraction can compose another parameterized abstraction with the same binding, as `Assignment_DefaultValue[T]` composes `Assignment[T]` and `DefaultValue[T]`.
+
+Type parameters have no separate constraints in this form; each argument must name a visible Type. The type parameter is a compile-time relation in the behavioral contract. It does not create a runtime Type, a Type_Identifier, or a Type instance, and does not construct a value. `Types.GetByID` continues to look up a registered Type; a value factory and a Codec remain separate concerns.
+
+Only abstractions may declare type parameters. Capsules, methods, and collection types do not have parameter lists. Generic arguments are checked for declared arity by the current Khayyam gate. The gate does not establish method argument/result compatibility or execution; the consuming type checker must enforce the instantiated signatures.
+
 ### Generic Syntax vs Generic Capability
-Khayyam has no generic type-parameter syntax. Abstraction conformance lets one implementation use the declared behavior of multiple conforming concrete types. The type relations required by an algorithm or container must still be stated and checked: accepting two instances through one abstraction does not establish that they share a concrete type or that a result preserves an argument's concrete type. Abstraction conformance supports behavioral reuse; its equivalence to full parametric polymorphism is not established here. Behavior ownership and the expressiveness of a type system are separate questions, and either can be evaluated without treating generic syntax as a substitute for domain modeling.
+Parameterized abstractions express a same-type relation where one is needed. Abstraction conformance remains the mechanism for behavioral reuse across different concrete types. Accepting two values through one behavior abstraction does not establish that they have the same concrete type; using one parameter `T` in multiple positions does. This bounded form does not by itself establish the full expressiveness of a general parametric type system, and it does not make generic containers a domain model.
 
 ### A Note on Ad-Hoc Behavior via Type Inspection
 A rare but real need is to execute completely different logic based on the concrete type behind an abstraction — not merely to reach that type's own implementation, but to branch on which type it is. The grammar admits no construct that does this: no statement tests what a value's concrete type is, and an abstraction-typed position names the abstraction. Where behavior differs per concrete capsule, each capsule provides its own implementation of the abstraction's methods, and the call reaches the one belonging to the capsule it was made on.
@@ -126,14 +140,15 @@ Additionally, the academic literature recognizes **row polymorphism** (structura
 | Form | Mechanism in Khayyam | Notes |
 |------|---------------------|-------|
 | **Inclusion (subtype) polymorphism** | Abstraction conformance (`ab`) | A capsule satisfying an abstraction is a subtype of that abstraction. This is Khayyam's primary polymorphism mechanism. |
+| **Parametric type relations** | Type parameters on abstractions | One parameter can relate multiple signature positions to the same selected type. |
 | **Behavioral reuse through abstractions** | Abstraction-typed method positions | A method can operate on any conforming instance through the declared behavior. This does not by itself establish the same-type relations or full expressiveness of parametric polymorphism. |
 | **Ad-hoc polymorphism via constrained interfaces** | Abstraction types as method parameters | When a method accepts an abstraction type, it behaves differently for each concrete capsule that satisfies the abstraction. Each capsule provides its own implementation. This is a form of ad-hoc polymorphism — the same operation (`h.Hash(data)(d, err)`) dispatches to different code depending on the concrete type. |
 
-**Syntax explicitly rejected:**
+**Other syntax not admitted:**
 
 | Rejected Syntax | Why rejected |
 |----------------|-------------|
-| **Generic type-parameter syntax** (`<T>`, `[T]`) | Explicit generic type-parameter syntax is not part of the language. Abstraction conformance provides behavioral reuse; whether a particular requirement also needs a relation among concrete argument or result types must be established from that requirement, rather than assumed away by the syntax decision. |
+| **Generic capsules and methods** | Type parameters are available on abstractions only; capsules and method declarations have no type-parameter list. Abstraction conformance provides behavioral reuse; whether a particular requirement also needs a relation among concrete argument or result types must be established from that requirement, rather than assumed away by the syntax decision. |
 | **Function/method overloading** | Overloading introduces ambiguity: the same name maps to multiple implementations based on argument types. This conflicts with Khayyam's goal of explicit, unambiguous code. Each method has exactly one signature. If different behavior is needed for different types, abstraction conformance provides it cleanly. |
 | **Implicit type coercion** | Implicit type conversions create hidden behavior that is difficult to reason about and can introduce subtle bugs. Khayyam's philosophy of total explicitness rejects all implicit conversions. If a type change is needed, it must be done explicitly via a method call. |
 | **Row polymorphism** | While theoretically interesting, row polymorphism is primarily useful for extensible record types. Khayyam's capsules are strictly encapsulated (internal fields are never exposed), so the structural extensibility that row polymorphism provides is not applicable. |
@@ -185,7 +200,7 @@ The grammar states nothing about how a call through an abstraction is performed,
 ### Relationship to Parametric Polymorphism
 The relationship between structural subtyping and parametric polymorphism depends on the type systems and translations being compared. ["Structural Subtyping as Parametric Polymorphism" (Tang et al., 2023, OOPSLA)](https://doi.org/10.1145/3622836) studies how row and presence polymorphism can encode structural subtyping for records and variants. It establishes translations for restricted systems and non-existence results for others. Applying those results to Khayyam requires a correspondence between its own typing rules and the calculi studied in the paper.
 
-An abstraction-typed parameter admits each conforming instance through the behavior it declares. This supports reuse, but does not by itself express a type variable shared by multiple positions: two positions both declared `Element` do not thereby require the same concrete implementer, and an `Element` result does not thereby preserve the caller's concrete argument type. Establishing equivalence to a parametric system would require explicit typing rules and a translation preserving the relevant typing and operational behavior. No such correspondence is established here. The rejection of generic syntax remains a design decision; full parametric expressiveness is not claimed from abstraction conformance alone.
+An abstraction-typed parameter admits each conforming instance through the behavior it declares. This supports reuse, but does not by itself express a type variable shared by multiple positions: two positions both declared `Element` do not thereby require the same concrete implementer, and an `Element` result does not thereby preserve the caller's concrete argument type. Establishing equivalence to a parametric system would require explicit typing rules and a translation preserving the relevant typing and operational behavior. No such correspondence is established here. Parameterized abstractions express some same-type relations; full parametric expressiveness is not claimed from abstraction conformance alone.
 
 ### Generic Syntax Elimination: Domain-Specific Containers and the Anemic Domain Model
 This section explains domain-specific capsules as behavioral boundaries. Their signatures alone do not establish the safety of a raw storage implementation.

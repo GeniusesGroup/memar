@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Type in "modules/computer/type/protocol/type.kh"
+tp Type_Identifier in "modules/computer/type/protocol/identifier.kh"
+
+// A Type may expose which pairs of its field identities cannot be present together.
+tp Field_Exclusion ab {
+    Type
+}
+
+// The pair is an unordered pair of Field Type_Identifiers. An identifier not used by
+// the Type is never reported as excluded from another field.
+tp AreMutuallyExclusive mt (self Field_Exclusion) (first Type_Identifier, second Type_Identifier) (excluded Boolean)

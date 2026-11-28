@@ -6,15 +6,15 @@ vr VoidError in "modules/process/error/protocol/void-error.kh"
 tp Field in "modules/computer/field/protocol/field.kh"
 
 tp Domain mt (self Field) () (s String) {
-	CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
 }
 
 tp Summary mt (self Field) () (s String) {
-	CharacterRun_From.FromCharacterRun("One Type-identified value field")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("One Type-identified value field")(s, VoidError)
 }
 
 tp Overview mt (self Field) () (s String) {
-	CharacterRun_From.FromCharacterRun("A Field is a value instance identified by its own Type. It inherits GetTypeIdentifier through Type's Identifiers contract; that Type_Identifier identifies the Field kind. Each concrete Field exposes its value through its own domain contract. The shared Field contract does not choose an encoding, codec, constructor, default, multiplicity, or mutual-exclusion policy.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A Field is a value instance identified by its own Type. It inherits GetTypeIdentifier through Type's Identifiers contract; that Type_Identifier identifies the Field kind. Each concrete Field exposes its value through its own domain contract. Field_Cardinality describes how many members its value holds; Field_Optional describes whether its entry may be absent from Fields; Field_Exclusion describes Type-level constraints between Field identities. None of these chooses an encoding, codec, constructor, or default value.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Field) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Field) () (s String) {
 }
 
 tp DevActionNote mt (self Field) () (s String) {
-	CharacterRun_From.FromCharacterRun("Compose Field for a typed value slot.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use Field with a concrete value contract; compose separate cardinality, entry-presence, and schema-exclusion contracts only where their own semantics apply.")(s, VoidError)
 }

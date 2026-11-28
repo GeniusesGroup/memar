@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Field in "modules/computer/field/protocol/field.kh"
+
+tp Field_Optional ab {
+    Field
+}
+
+// Optional means the Field may be absent from a value's set of Fields.
+tp Optional mt (self Field_Optional) () (b Boolean)

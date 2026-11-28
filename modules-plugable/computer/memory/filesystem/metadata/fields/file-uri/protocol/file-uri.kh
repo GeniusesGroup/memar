@@ -1,12 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Field in "modules/computer/field/protocol/field.kh"
+tp Field_Cardinality_One in "modules/computer/field/protocol/cardinality-one.kh"
 tp URI in "modules-plugable/net/uri/protocol/uri.kh"
 tp MemoryAddress in "modules/computer/memory/address/protocol/address.kh"
 tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
 
 tp File_URI ab {
     Field
+    Field_Cardinality_One
     URI
     MemoryAddress
     Container_Element

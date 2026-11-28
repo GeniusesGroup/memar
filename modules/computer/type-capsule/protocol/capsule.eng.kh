@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Computer_Capsule in "modules/computer/type-capsule/protocol/capsule.kh"
+
+tp Domain mt (self Computer_Capsule) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Computer_Capsule) () (s String) {
+    CharacterRun_From.FromCharacterRun("A Type with live Fields and Methods")(s, VoidError)
+}
+
+tp Overview mt (self Computer_Capsule) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer_Capsule exposes its live Field values through the shared Fields observer contract, alongside Methods and Type behavior. Concrete Field Types define their own value contracts and carry their Type_Identifiers. Type lookup identifies those definitions; it does not construct a value. A Capsule_Field schema would repeat the concrete Field Type declarations, so schema constraints such as Field_Exclusion remain optional roles on the Type that owns them. Type_Use_Authorization is an independent optional Type policy, not service-invocation authorization or a required part of every Type.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Computer_Capsule) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Computer_Capsule) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use the shared Field and Fields contracts for live values. Keep Field value type, Type identity, persistence Codec, and value construction as separate responsibilities.")(s, VoidError)
+}

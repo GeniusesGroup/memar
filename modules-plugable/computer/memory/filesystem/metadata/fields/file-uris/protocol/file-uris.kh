@@ -3,14 +3,17 @@
 tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp Field in "modules/computer/field/protocol/field.kh"
+tp Field_Cardinality_Many in "modules/computer/field/protocol/cardinality-many.kh"
 tp READONLY in "modules/computer/adt/container/protocol/container.kh"
 tp Observer_Container_OccupiedLength in "modules/computer/adt/container/protocol/length.observers.kh"
 tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/protocol/file-uri.kh"
 
 // One Metadata field keyed by this collection type's Type_Identifier. Its value is a
-// duplicate-free read-only collection of File_URI locator values. Ordering is not semantic.
+// duplicate-free read-only collection of zero or more File_URI locator values. Ordering is not
+// semantic; an empty collection represents no URI values.
 tp File_URIs ab {
     Field
+    Field_Cardinality_Many
     READONLY
     Observer_Container_OccupiedLength
 }

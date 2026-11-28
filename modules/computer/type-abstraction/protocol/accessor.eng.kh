@@ -3,18 +3,18 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 vr VoidError in "modules/process/error/protocol/void-error.kh"
-tp Type_Accessor in "modules/computer/type-accessor/protocol/type-accessor.kh"
+tp Type_Accessor in "modules/computer/type-abstraction/protocol/accessor.kh"
 
 tp Domain mt (self Type_Accessor) () (s String) {
-    CharacterRun_From.FromCharacterRun("Capsule")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
 }
 
 tp Summary mt (self Type_Accessor) () (s String) {
-    CharacterRun_From.FromCharacterRun("Readable access to a value")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Read a value of the chosen type T")(s, VoidError)
 }
 
 tp Overview mt (self Type_Accessor) () (s String) {
-    CharacterRun_From.FromCharacterRun("Type_Accessor is the concept of reading a value through a method. The Go residue declares Accessor with Get returning a type parameter; that binding is not yet expressed in Khayyam and remains under TODO(go-migrate) in accessor.kh. Do not invent per-type accessor abstractions or prefix Get with the abstraction name. The Go block is the authority for what is still owed.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Type_Accessor[T] is a parameterized behavioral contract. The implementing subject's Get method returns the same T selected at composition; T is not a new runtime Type_Identifier or a Codec format.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Type_Accessor) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Type_Accessor) () (s String) {
 }
 
 tp DevActionNote mt (self Type_Accessor) () (s String) {
-    CharacterRun_From.FromCharacterRun("Keep the TODO(go-migrate) block until Accessor Get is expressed; write bare Get on the value's capsule when realizing.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Compose Type_Accessor[T] when a subject can return that same value type.")(s, VoidError)
 }

@@ -10,11 +10,11 @@ tp Domain mt (self File_Name) () (s String) {
 }
 
 tp Summary mt (self File_Name) () (s String) {
-    CharacterRun_From.FromCharacterRun("Primary File name stem without its extension.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Primary File name stem without its extension")(s, VoidError)
 }
 
 tp Overview mt (self File_Name) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_Name is keyed by its Type_Identifier and stores the primary name stem. It excludes the file extension, which is a separate File_Extension Metadata field. URI locations may carry other names; conflict resolution belongs to upper-layer policy.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_Name is keyed by its Type_Identifier, carries exactly one String value, and stores the primary name stem. It excludes the file extension, which is a separate File_Extension Metadata field. URI locations may carry other names; conflict resolution belongs to upper-layer policy.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_Name) () (s String) {

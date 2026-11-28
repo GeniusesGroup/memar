@@ -1,20 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Type in "modules/computer/type/protocol/type.kh"
+// T is the value type exposed by the implementing subject.
+tp Type_Accessor[T] ab
 
-tp Type_Accessor ab {
-	Type
-}
-
-// TODO(go-migrate):
-/*
-package capsule_p
-
-type Accessor[T any] interface {
-	Get() T
-
-	// LOAD use in assembly languages
-	// LOAD()
-	// LDR()
-}
-*/
+tp Get mt (self Type_Accessor[T]) () (value T)

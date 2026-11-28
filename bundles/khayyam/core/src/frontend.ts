@@ -6,13 +6,17 @@ import {
   declaredName,
   declarationKind,
   referencedTypes,
+  typeReferenceParts,
+  typeReferenceNames,
+
   type Declaration,
   type RefusalReason,
   type Unit,
 } from "./sr.ts";
 
-export interface FileSystem {
-  read(path: string): string | undefined;
+/** Supplies text for a Khayyam import URI; the backing source medium is external. */
+export interface SourceResolver {
+  read(uri: string): string | undefined;
 }
 
 export interface Accepted {
@@ -42,13 +46,13 @@ function findDeclaration(unit: Unit, name: string): Declaration | undefined {
 
 export function visibleNames(
   unit: Unit,
-  fileSystem: FileSystem,
+  sourceResolver: SourceResolver,
 ): { visible: Map<string, "tp" | "vr">; refusal?: Refused } {
   const visible = new Map<string, "tp" | "vr">();
 
   for (const declaration of unit.declarations) {
     if (declaration.form === "tp-in" || declaration.form === "vr-in") {
-      const source = fileSystem.read(declaration.path);
+      const source = sourceResolver.read(declaration.path);
       if (source === undefined) return { visible, refusal: { outcome: "refuse", reason: "unresolved-import" } };
       const parsed = parseUnit(declaration.path, source);
       if (!parsed.ok) {
@@ -77,16 +81,31 @@ export function visibleNames(
 
 function analyzeImports(
   unit: Unit,
-  fileSystem: FileSystem,
+  sourceResolver: SourceResolver,
 ): Refused | undefined {
-  const { visible, refusal } = visibleNames(unit, fileSystem);
+  const { visible, refusal } = visibleNames(unit, sourceResolver);
   if (refusal) return refusal;
 
   for (const declaration of unit.declarations) {
+    const bindings = new Set<string>();
+    if (declaration.form === "tp-ab") {
+      for (const parameter of declaration.typeParameters ?? []) bindings.add(parameter);
+    } else if (declaration.form === "tp-mt") {
+      const receiver = declaration.owner.find((parameter) => parameter.name === "self") ?? declaration.owner[0];
+      if (receiver) {
+        const ownerName = typeReferenceParts(receiver.type).name;
+        const owner = unit.declarations.find((candidate) => candidate.form === "tp-ab" && candidate.name === ownerName);
+        if (owner?.form === "tp-ab") {
+          for (const parameter of owner.typeParameters ?? []) bindings.add(parameter);
+        }
+      }
+    }
     for (const reference of referencedTypes(declaration)) {
-      if (reference.includes(".")) continue;
-      if (!visible.has(reference)) {
-        return { outcome: "refuse", reason: "unbound-type-name" };
+      for (const name of typeReferenceNames(reference)) {
+        if (name.includes(".") || bindings.has(name)) continue;
+        if (!visible.has(name)) {
+          return { outcome: "refuse", reason: "unbound-type-name" };
+        }
       }
     }
   }
@@ -95,17 +114,17 @@ function analyzeImports(
 }
 
 export function analyze(
-  path: string,
+  uri: string,
   source: string,
-  fileSystem: FileSystem,
+  sourceResolver: SourceResolver,
 ): Analysis {
-  const parsed = parseUnit(path, source);
+  const parsed = parseUnit(uri, source);
   if (!parsed.ok) {
     return { outcome: "refuse", reason: parsed.fault.reason, line: parsed.fault.line };
   }
-  const refused = analyzeImports(parsed.unit, fileSystem);
+  const refused = analyzeImports(parsed.unit, sourceResolver);
   if (refused) return refused;
-  const signatureRefused = checkAbstractionSignatures(parsed.unit, fileSystem);
+  const signatureRefused = checkAbstractionSignatures(parsed.unit, sourceResolver);
   if (signatureRefused) return signatureRefused;
   return { outcome: "accept", unit: parsed.unit };
 }

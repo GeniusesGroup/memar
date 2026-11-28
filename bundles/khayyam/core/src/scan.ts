@@ -42,7 +42,7 @@ export type ScanResult = ScanSuccess | ScanFailure;
 
 const IDENT_START = /[\p{L}_]/u;
 const IDENT_PART = /[\p{L}\p{Nd}_]/u;
-const PUNCTUATION = "{}().,;";
+const PUNCTUATION = "{}().,;[]";
 
 export function isKeyword(text: string): text is Keyword {
   return (KEYWORDS as readonly string[]).includes(text);

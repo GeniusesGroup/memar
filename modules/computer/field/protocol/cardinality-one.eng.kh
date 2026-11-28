@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Field_Cardinality_One in "modules/computer/field/protocol/cardinality-one.kh"
+
+tp Domain mt (self Field_Cardinality_One) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Field_Cardinality_One) () (s String) {
+    CharacterRun_From.FromCharacterRun("Exactly one value when the Field is present")(s, VoidError)
+}
+
+tp Overview mt (self Field_Cardinality_One) () (s String) {
+    CharacterRun_From.FromCharacterRun("When present, the Field represents exactly one value. Whether the Field entry itself may be absent is a separate Field_Optional policy.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Field_Cardinality_One) () (s String) {
+    CharacterRun_From.FromCharacterRun("Supply exactly one value whenever the Field is present.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Field_Cardinality_One) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use when a present Field has exactly one value; use Field_Optional to describe whether its entry may be absent.")(s, VoidError)
+}

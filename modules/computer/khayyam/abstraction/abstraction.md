@@ -12,7 +12,7 @@ This document consolidates all design decisions and resolved policies related to
 Khayyam's abstraction (`ab`) is a **pure behavioral specification** with four resolved design properties:
 
 1. **No executable logic.** An abstraction contains no method bodies — it describes *what* is required, never supplies *how*. Default implementations (as in Rust traits or Java `default` interface methods) are explicitly rejected.
-2. **No generic syntax.** Abstractions carry no type parameters. Polymorphism classification and the rejection of generic syntax are documented in [Polymorphism in Khayyam](../polymorphism/polymorphism.md).
+2. **Parameterized abstractions only.** An abstraction may bind type parameters and preserve them across signatures; generic capsules and generic methods are not admitted. Polymorphism classification and the limits of parameterized abstractions are documented in [Polymorphism in Khayyam](../polymorphism/polymorphism.md).
 3. **Implicit structural satisfaction.** A capsule satisfies an abstraction if it implements all required methods with matching signatures. No explicit `impl` or `implements` keyword exists.
 4. **No language-level intent marker.** Satisfaction stays structural. A capsule that wants its satisfaction of an abstraction to read as deliberate composes an intent abstraction into its own definition and explicitly delegates the methods the abstraction it declares requires; the check applied to it is the ordinary structural one (see *Deliberate Satisfaction Is Composed, Not Declared*).
 
@@ -27,14 +27,14 @@ Abstractions are the primary mechanism for polymorphism and decoupled architectu
 
 Khayyam needs a single, coherent abstraction model that is consistent with its core philosophy of *Grammar Atomicity*, *Zero-Magic Core*, and *Strict Separation of Concerns*. Specifically, the abstraction system must:
 
-- **Preserve syntactic minimalism.** Introducing generic syntax, explicit implementation keywords, or inheritance-like mechanisms adds grammar surface area that conflicts with the language's design goals.
+- **Preserve syntactic minimalism.** Keeping type parameters scoped to abstractions preserves a small grammar; extending them to capsules, methods, or containers needs its own domain justification.
 - **Maintain the pure-specification invariant.** An abstraction must never silently provide behavior, as this reintroduces the implicit routing and inheritance problems that Khayyam was designed to avoid.
 - **Support organizational scalability.** In large codebases, developers need tooling assistance (scaffolding, validation, proactive warnings) to work with abstractions without the language itself growing heavier.
 
 #### Concrete Pain Points Addressed
 - **Go's accidental satisfaction problem.** In Go's structural typing system, any type with matching method signatures accidentally satisfies an interface. For marker-like abstractions (e.g., a small `Error` interface), an unrelated capsule can qualify without its author ever intending this. Khayyam keeps structural satisfaction and answers this risk by composition and explicit delegation rather than by grammar — see *Deliberate Satisfaction Is Composed, Not Declared*, below.
 - **Rust's `impl` ceremony.** Rust requires explicit `impl Trait for Type` declarations at every implementation site. While this eliminates accidental satisfaction, it adds boilerplate that scales linearly with the number of abstraction-capsule pairs — in tension with Khayyam's minimalism goals for the common case.
-- **Java/C# generic syntax complexity.** Explicit type parameters (`<T>`) force developers to expose implementation details that violate the principle of information hiding. Khayyam avoids this by carrying no type parameters on abstractions — see [Polymorphism in Khayyam](../polymorphism/polymorphism.md) for the full polymorphism classification and rationale.
+- **Java/C# generic syntax complexity.** Unbounded generic machinery can expose irrelevant implementation details; the supported abstraction parameter is retained only where signatures need one shared type relation. Khayyam limits type parameters to abstractions whose signatures need a shared type relation — see [Polymorphism in Khayyam](../polymorphism/polymorphism.md) for the full polymorphism classification and rationale.
 - **Default method inheritance confusion.** Rust's default trait methods and Java's `default` interface methods silently provide behavior from an abstraction, blurring the line between specification and implementation and making the execution path harder to reason about at compile time.
 
 ## Explanation
@@ -167,4 +167,4 @@ This may be the most important principle to have emerged from Khayyam's polymorp
 #### A Note on Parametric Polymorphism
 Many canonical examples of parametric polymorphism are historically tied to limitations of other languages rather than to fundamental architectural requirements. `identity<T>()`, `swap<T>()`, `Option<T>`, and `Result<T,E>` exist, in several cases, primarily because of constraints such as single-return-value functions, nullability problems, exception models, and weak domain modeling. Where Khayyam removes those constraints — multiple influenced variables per method, no null/exception model of the kind that motivates `Option`/`Result` — some of these patterns become significantly less necessary in the first place, not merely re-solvable with different syntax.
 
-This suggests generics discussions in Khayyam should not open with "how do we support generic syntax?" but with "why does this requirement exist in the first place, and does it still exist once Khayyam's own constraints are accounted for?" The specific compilation mechanism that follows once a real requirement is identified — how Khayyam's inclusion-based approach actually works and compiles — remains [Polymorphism in Khayyam](../polymorphism/polymorphism.md)'s own subject, not this document's.
+Generics discussions in Khayyam should begin by naming the type relation a requirement needs and checking whether a parameterized abstraction expresses it. If the needed relation falls outside that bounded form, the gap belongs to the language and type-checking model, not to an invented per-domain wrapper. The concrete typing and compilation semantics are owned by [Polymorphism in Khayyam](../polymorphism/polymorphism.md).

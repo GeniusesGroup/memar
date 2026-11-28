@@ -1,5 +1,5 @@
-import { analyze, type FileSystem } from "../../../core/src/frontend.ts";
-import type { Declaration, MethodDecl, Param, Unit } from "../../../core/src/sr.ts";
+import { analyze, type SourceResolver } from "../../../core/src/frontend.ts";
+import { typeReferenceParts, type Declaration, type MethodDecl, type Param, type Unit } from "../../../core/src/sr.ts";
 import { readCommands, type Command } from "../../../core/src/body.ts";
 import { resolveImports, UnresolvedName } from "./emit.ts";
 import { artifactPath } from "./layout.ts";
@@ -69,7 +69,7 @@ export interface CompiledProgram {
 export interface CompileRequest {
   /** The URI of the unit the program starts from. */
   root: string;
-  files: FileSystem;
+  files: SourceResolver;
   links: LinkMap;
   /** Where artifacts are written, as a path from the repository root. */
   buildRoot: string;
@@ -106,7 +106,7 @@ function methodKey(owner: string, name: string): string {
 
 class Builder {
   private readonly request: CompileRequest;
-  private readonly files: FileSystem;
+  private readonly files: SourceResolver;
   private readonly links: LinkMap;
   private readonly buildRoot: string;
   private readonly units: CompiledUnit[] = [];
@@ -279,7 +279,8 @@ class Builder {
       }
       body = commands.commands;
     }
-    const key = methodKey(owner.type, declaration.name);
+    const ownerType = typeReferenceParts(owner.type).name;
+    const key = methodKey(ownerType, declaration.name);
     // A body-less method is the language's contract form on an abstraction and
     // its link form on a concrete capsule (docs/khayyam/khayyam.md → Method). A
     // contract is a statement about an implementing capsule rather than a
@@ -289,13 +290,13 @@ class Builder {
     const kind: MethodKind =
       body !== null
         ? "implemented"
-        : unit.types[owner.type]?.kind === "abstraction"
+        : unit.types[ownerType]?.kind === "abstraction"
           ? "contract"
           : "supplied";
     unit.methods[key] = {
       kind,
       exportedAs: key,
-      owner: owner.type,
+      owner: ownerType,
       ownerParameter: owner.name,
       influencing: declaration.influencing.map((parameter) => ({ ...parameter })),
       influenced: declaration.influenced.map((parameter) => ({ ...parameter })),
