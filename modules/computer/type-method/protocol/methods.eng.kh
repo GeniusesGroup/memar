@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Methods in "modules/computer/type-method/protocol/methods.kh"
+
+tp Domain mt (self Methods) () (s String) {
+	CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Methods) () (s String) {
+	CharacterRun_From.FromCharacterRun("Ordered collection of Methods")(s, VoidError)
+}
+
+tp Overview mt (self Methods) () (s String) {
+	CharacterRun_From.FromCharacterRun("Methods exposes an ordered, typed view of Method values. The occupied elements form a stable index range [0, GetOccupiedLength()) during one observation. GetElement returns a Method by Container_ElementIndex; an offset outside that range returns Error. The collection representation is private to its realization.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Methods) () (s String) {
+	CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Methods) () (s String) {
+	CharacterRun_From.FromCharacterRun("Return Methods from a type that exposes callable behavior.")(s, VoidError)
+}

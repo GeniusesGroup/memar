@@ -3,21 +3,16 @@
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Function_Access in "modules/computer/function/protocol/access.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Domain ab
-//memar:impl computer/capsule/protocol.Accessor
 tp App_Domain_Get mt (self Domain) () (s String)
 
-//memar:impl computer/capsule/protocol.Assignment
 tp App_Domain_Set mt (self Domain) (value String) ()
 
 tp App_Domain_Name mt (self Domain) () (s String)
 
 tp Abbreviation mt (self Domain) () (s String)
-
-tp App_Domain_Access mt (self Domain) () (a Function_Access)
 
 tp App_Domain_Optional mt (self Domain) () (b Boolean)
 
@@ -39,21 +34,16 @@ package ap
 
 import (
 	container_p "memar/adt/container/protocol"
-	function_p "memar/computer/function/protocol"
 	error_p "memar/process/error/protocol"
 )
 
 type Domain string
 
-//memar:impl computer/capsule/protocol.Accessor
 func (f *Domain) Get() string      { return string(*f) }
-//memar:impl computer/capsule/protocol.Assignment
 func (f *Domain) Set(value string) { *f = Domain(value) }
 
 func (f *Domain) Name() string         { return "location" }
 func (f *Domain) Abbreviation() string { return "loc" }
-
-func (f *Domain) Access() function_p.Access { return function_p.Access_Unset }
 
 func (f *Domain) Optional() bool          { return false }
 func (f *Domain) Validate() error_p.Error { return nil }

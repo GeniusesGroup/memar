@@ -1,15 +1,13 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp ADT in "modules/computer/adt/protocol/adt.kh"
-tp Authorization in "modules/computer/capsule/protocol/authorization.kh"
-tp Observer_Capsule_Fields in "modules/computer/capsule/protocol/fields.observers.kh"
-tp Observer_Function_Methods in "modules/computer/function/protocol/method.observers.kh"
+tp Observer_Fields in "modules/computer/field/protocol/fields.observers.kh"
+tp Observer_Methods in "modules/computer/type-method/protocol/methods.observers.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
 
 tp Computer_Capsule ab {
-	Observer_Capsule_Fields
-	Observer_Function_Methods
+	Observer_Fields
+	Observer_Methods
 	Type
-	Authorization
 	ADT
 }

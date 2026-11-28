@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Capsule_LifeCycle in "modules/computer/type-capsule/protocol/life_cycle.kh"
+
+tp Domain mt (self Capsule_LifeCycle) () (s String) {
+	CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Capsule_LifeCycle) () (s String) {
+	CharacterRun_From.FromCharacterRun("Optional capsule teardown capability")(s, VoidError)
+}
+
+tp Overview mt (self Capsule_LifeCycle) () (s String) {
+	CharacterRun_From.FromCharacterRun("Capsule_LifeCycle exposes Deinit for a capsule whose acquisition requires release. Initialization and re-initialization remain methods of the concrete capsule because they need domain-specific arguments. Pooling and reuse guarantees belong to the pooling contract.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Capsule_LifeCycle) () (s String) {
+	CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Capsule_LifeCycle) () (s String) {
+	CharacterRun_From.FromCharacterRun("Compose this capability only when the capsule exposes teardown.")(s, VoidError)
+}

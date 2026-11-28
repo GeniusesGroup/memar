@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Capsule_LifeCycle in "modules/computer/capsule/protocol/life_cycle_contract.kh"
+tp Capsule_LifeCycle in "modules/computer/type-capsule/protocol/life_cycle.kh"
 
 tp Type in "modules/computer/type/protocol/type.kh"
 

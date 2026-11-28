@@ -37,13 +37,13 @@ A concrete error composes `Error` — the exact mechanics of how a concrete caps
 
 In a realization that makes forwarding explicit, each concrete error's forwarding methods are written explicitly. That model keeps behavior visible: no implicit resolution chain needs tracing, no complex inheritance relationship forms behind a developer's back, and a capsule's actual behavior is directly readable in its own file. Code generation and other tooling can supply the repetitive work while preserving that visibility.
 
-#### The four composed abstractions
+#### The composed abstractions
 Each embedded abstraction contributes a specific, non-overlapping responsibility to `Error`'s contract:
 
 - **`Type`** supplies the type-level identity machinery — the complete UUID exposed by `Identifiers`, `Field_LifeCycle` (recording whether a type is `Experimental`, `Stable`, `Deprecated`, or `EndOfLife`), the `Detail` and `Quiddity` text bundles, and the optional `ExpireInFavorOf` pointer discussed under [Identity and equality](#identity-and-equality). Without `Type`, `Error` would have no canonical identifier to compare across processes.
 - **`Field_MediaType`** supplies the serialization envelope label used when an error's `Type_Identifier` (and nothing else) is transmitted across a network boundary. It is what allows a remote receiver to dispatch on the *kind* of error without needing the full concrete type's method set in scope.
-- **`ADT`** supplies the null-state family (`IsNil` / `IsNull` / `IsEmpty`). The canonical `Error` contract supplies all three; the question of what `IsNull`/`IsEmpty` should mean for a value whose entire purpose is identity (rather than data) is left to a dedicated ADT session and tracked in this document's handoff.
-- **Implementation intent** is not part of `Error`'s composed contract. A capsule that wants tooling to discover its intent to become an `Error` before structural satisfaction is complete implements `DeclaredAbstractions` and `Push`es `Error`, as [`Abstraction_Implements`](../../computer/abstraction/implements/implements.md) requires — see [Implementation intent](#implementation-intent--tooling-facing-not-a-safety-mechanism).
+- Error occurrences do not compose `Nil`, `Null`, or `Empty`. Those describe reference, optional-value, and type-defined empty states. The absence of an Error result belongs to the method-result convention, not to the Error occurrence itself.
+- **Implementation intent** is not part of `Error`'s composed contract. A capsule that wants tooling to discover its intent to become an `Error` before structural satisfaction is complete implements `DeclaredAbstractions` and `Push`es `Error`, as [`Type_Implementation_Intent`](../../computer/type-implements/implements.md) requires — see [Implementation intent](#implementation-intent--tooling-facing-not-a-safety-mechanism).
 
 ### Optional capability interfaces
 A concrete error MAY additionally implement any of a small set of independent, orthogonal capability contracts. Generic infrastructure can recognize those capabilities through the realization's type system; the capability set remains separate from `Error`'s mandatory contract. The Khayyam source below is one realization example:
@@ -210,16 +210,14 @@ A companion document specifying the concrete API of the recommended Memar loggin
 
 `Aliases` and `Abbreviation` are human-lookup conveniences only, never unique and never usable for dispatch or equality — `Type_Identifier` is the only identifier with that guarantee. A concrete, confirmed use case for `Aliases` on `Error` specifically: a support agent searching for an error by a user's vaguely-remembered wording over the phone.
 
-### ADT composition — the full `ADT` family at the canonical level
-`Error`'s canonical composition embeds the full `ADT` family (`IsNil`/`IsNull`/`IsEmpty`), not just `Nil`. Each realization supplies that family; the host language determines how absence is represented without changing the canonical contract.
-
-What genuinely remains open, and is **not** resolved by this correction, is the deeper semantic question: what `IsNull`/`IsEmpty` actually *mean* for a value whose entire purpose is identity, not data. That question belongs to the `ADT` capsule family's own dedicated document, tracked separately (see this document's handoff), and this document does not attempt to answer it — only to state that the canonical `Error` contract requires all three methods.
+### Error results and the absence of an error
+An `Error` value describes an error occurrence. A method that returns `err Error` may use the absence of that result to mean that no error occurred, but this is a convention of the method's result surface; it does not make an Error occurrence a Nil reference, Null optional value, or Empty object. Khayyam currently lacks a distinct result type that would make this outcome explicit. The archived Go implementation's `IsNil`, `IsNull`, and `IsEmpty` methods are legacy text, not requirements of the current Error contract.
 
 ### Implementation intent — tooling-facing, not a safety mechanism
-`Error` does not compose a domain-specific intent marker. A capsule that wants tooling to discover its intent to become an `Error` before it structurally qualifies implements [`DeclaredAbstractions`](../../computer/abstraction/implements/protocol/implements.kh) and `Push`es `Error` into the influenced [`Abstractions`](../../computer/abstraction/protocol/abstractions.kh) slot, per [Intent via Abstraction_Implements](../../computer/abstraction/implements/rules/intent-via-implements/intent-via-implements.md). The caller (or tooling) supplies that slot; the body does not construct it. `Push`'s `Error` path is typed like any other; tooling-facing bodies commonly hand [`VoidError`](./protocol/void-error.kh) when they disregard it.
+`Error` does not compose a domain-specific intent marker. A capsule that wants tooling to discover its intent to become an `Error` before it structurally qualifies implements [`DeclaredAbstractions`](../../computer/type-implements/protocol/implements.kh) and `Push`es `Error` into the influenced [`Abstractions`](../../computer/type-abstraction/protocol/abstractions.kh) slot, per [Intent via Type_Implementation_Intent](../../computer/type-implements/rules/intent-via-implements/intent-via-implements.md). The caller (or tooling) supplies that slot; the body does not construct it. `Push`'s `Error` path is typed like any other; tooling-facing bodies commonly hand [`VoidError`](./protocol/void-error.kh) when they disregard it.
 
 ```khayyam
-tp Abstractions in "modules/computer/abstraction/protocol/abstractions.kh"
+tp Abstractions in "modules/computer/type-abstraction/protocol/abstractions.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 vr VoidError in "modules/process/error/protocol/void-error.kh"
 
@@ -232,7 +230,7 @@ tp DeclaredAbstractions mt (self ErrServiceNotFound) () (abstractions Abstractio
 }
 ```
 
-This declaration provides **no safety or "sealed interface" guarantee**. It exists purely to help tooling, not to guard against misuse. Do not compose `Abstraction_Implements` into the capsule body.
+This declaration provides **no safety or "sealed interface" guarantee**. It exists purely to help tooling, not to guard against misuse. Do not compose `Type_Implementation_Intent` into the capsule body.
 
 ### Enforcement of the "each Error is its own type" rule
 Per the [Type](../../computer/type/type.md) identity principle, every concrete error is its own distinct type, generated (not hand-authored, in the common case) by a code generator that reads incomplete capsules whose `DeclaredAbstractions` lists `Error` and scaffolds the remaining `Error` methods. The suggested (non-binding) naming convention for this family is the `Err` prefix with the remainder in PascalCase (`ErrServiceNotFound`, `ErrTransactionUnavailable`); this document is that convention's home. Its status — a topic's explicitly non-binding convention, enforced if at all by per-organization linter configuration — is the kind defined in [explanation.md → Conventions](../../../modules-plugable/knowledge/documentation/explanation/explanation.md#conventions).

@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Capsule_LifeCycle in "modules/computer/capsule/protocol/life_cycle_contract.kh"
+tp Capsule_LifeCycle in "modules/computer/type-capsule/protocol/life_cycle.kh"
 tp Observer_FrameType in "modules/net/protocol/frame-type.observers.kh"
 tp Observer_NetworkAddresses in "modules/net/protocol/address.observers.kh"
 tp FrameWriter in "modules/net/protocol/frame-writer.kh"
@@ -27,7 +27,7 @@ tp OSI_Transport_LowLevelAPIs ab {
 package net_p
 
 import (
-	capsule_p "memar/computer/capsule/protocol"
+	capsule_p "memar/computer/type-capsule/protocol"
 	error_p "memar/process/error/protocol"
 	"memar/time/duration"
 )

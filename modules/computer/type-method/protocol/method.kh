@@ -1,10 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Computer_Function in "modules/computer/function/protocol/function.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
 
-// Method
 tp Method ab {
-    Computer_Function
+    Type
 }
+
 tp Receiver mt (self Method) () (d Type)

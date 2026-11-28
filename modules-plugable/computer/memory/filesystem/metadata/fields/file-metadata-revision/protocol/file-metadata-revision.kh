@@ -1,12 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Capsule_Field in "modules/computer/capsule/protocol/field.kh"
+tp Field in "modules/computer/field/protocol/field.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 // Reserved Metadata field used to detect changes to the field set. The filesystem updates it
 // with each successful field mutation; callers cannot set or remove it directly.
 tp File_Metadata_Revision ab {
-    Capsule_Field
+    Field
     String
 }
 

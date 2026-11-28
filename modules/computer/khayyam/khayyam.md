@@ -51,7 +51,7 @@ Khayyam treats the URI that names a source as the ultimate source of truth (a fi
 
 - **Type Inclusion:** `tp {name} in "{path}"`
   - *Example:* `tp TcpConn in "net/tcp.kh"` (Imports a capsule, abstraction, or method type)
-  - *Example:* `tp ErrServiceNotFound in "modules/process/services/errors/service-not-found.kh"` without need to indicate a name to call them, e.g. `err.CopyFrom(ErrServiceNotFound)(err)` (statement form; `=` does not exist in Khayyam)
+  - *Example:* `tp ErrServiceNotFound in "modules/process/services/errors/service-not-found.kh"` without need to indicate a name to call them, e.g. `err.CopyFrom(ErrServiceNotFound)()` (statement form; `=` does not exist in Khayyam)
 - **Variable Inclusion:** `vr {name} in "{path}"`
   - *Example:* `vr MaxTimeout in "net/config.kh"` (Imports a specific variable, constant, or singleton)
 

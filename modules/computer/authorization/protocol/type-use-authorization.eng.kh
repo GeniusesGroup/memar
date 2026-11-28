@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Type_Use_Authorization in "modules/computer/authorization/protocol/type-use-authorization.kh"
+
+tp Domain mt (self Type_Use_Authorization) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Type_Use_Authorization) () (s String) {
+    CharacterRun_From.FromCharacterRun("Policy limiting which Types may use a subject")(s, VoidError)
+}
+
+tp Overview mt (self Type_Use_Authorization) () (s String) {
+    CharacterRun_From.FromCharacterRun("Type_Use_Authorization is an optional policy role for Type use. LimitToUseBy returns the complete set of caller Types allowed to use the subject. Membership is determined by Type_Identifier; an empty set permits no caller Type. This role exposes policy data and does not itself enforce the policy. Service invocation authorization is a separate concern.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Type_Use_Authorization) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Type_Use_Authorization) () (s String) {
+    CharacterRun_From.FromCharacterRun("Compose the role only where Type-use policy data is required.")(s, VoidError)
+}

@@ -2,7 +2,7 @@
 
 tp Type in "modules/computer/type/protocol/type.kh"
 
-tp DefaultValue ab {
+tp Type_DefaultValue ab {
 	Type
 }
 

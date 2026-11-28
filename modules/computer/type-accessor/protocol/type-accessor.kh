@@ -2,7 +2,7 @@
 
 tp Type in "modules/computer/type/protocol/type.kh"
 
-tp Capsule_Accessor ab {
+tp Type_Accessor ab {
 	Type
 }
 

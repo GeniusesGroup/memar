@@ -1,11 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Codec in "modules/computer/codec/protocol/codec.kh"
-tp Observer_Capsule_Fields in "modules/computer/capsule/protocol/fields.observers.kh"
+tp Observer_Fields in "modules/computer/field/protocol/fields.observers.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
 
 tp Process_Response ab {
 	Type
 	Codec
-	Observer_Capsule_Fields
+	Observer_Fields
 }

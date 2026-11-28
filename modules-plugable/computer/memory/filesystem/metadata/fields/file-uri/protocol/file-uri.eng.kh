@@ -10,11 +10,11 @@ tp Domain mt (self File_URI) () (s String) {
 }
 
 tp Summary mt (self File_URI) () (s String) {
-    CharacterRun_From.FromCharacterRun("One URI locator value, stored directly as a Capsule_Field in a File's Capsule_Fields")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("One URI locator value, stored directly as a Field in a File's Fields")(s, VoidError)
 }
 
 tp Overview mt (self File_URI) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_URI is a Capsule_Field stored in a File's Capsule_Fields. Its Type_Identifier is the key; its URI/MemoryAddress value identifies a location, not the File resource. Multiple File_URI values may resolve to one File_Identifier, and a File may have none. The File's File_Name is a separate primary-name field; URI path names may differ, with conflict policy owned by higher layers.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_URI is a Field stored in a File's Fields. Its Type_Identifier is the key; its URI/MemoryAddress value identifies a location, not the File resource. Multiple File_URI values may resolve to one File_Identifier, and a File may have none. The File's File_Name is a separate primary-name field; URI path names may differ, with conflict policy owned by higher layers.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_URI) () (s String) {

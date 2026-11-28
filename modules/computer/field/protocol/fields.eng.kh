@@ -3,24 +3,24 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 vr VoidError in "modules/process/error/protocol/void-error.kh"
-tp Capsule_Fields in "modules/computer/capsule/protocol/fields.kh"
+tp Fields in "modules/computer/field/protocol/fields.kh"
 
-tp Domain mt (self Capsule_Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Capsule")(s, VoidError)
+tp Domain mt (self Fields) () (s String) {
+	CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
 }
 
-tp Summary mt (self Capsule_Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Ordered Capsule_Field values of a capsule")(s, VoidError)
+tp Summary mt (self Fields) () (s String) {
+	CharacterRun_From.FromCharacterRun("Type-identified collection of Fields")(s, VoidError)
 }
 
-tp Overview mt (self Capsule_Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Capsule_Fields is the named collection of a capsule's fields. GetElement returns a Capsule_Field; GetOccupiedLength is the count. A realization may hold an Array_Dynamic internally; callers never receive Array_Dynamic as the domain result of GetFields.")(s, VoidError)
+tp Overview mt (self Fields) () (s String) {
+	CharacterRun_From.FromCharacterRun("Fields is an ordered collection keyed by each Field's Type_Identifier. Each Type_Identifier occurs at most once. GetElement returns a Field; GetFieldByTypeIdentifier returns the Field for one Type_Identifier; GetOccupiedLength is the count. A realization may use any collection representation.")(s, VoidError)
 }
 
-tp UserActionNote mt (self Capsule_Fields) () (s String) {
+tp UserActionNote mt (self Fields) () (s String) {
     CharacterRun_From.FromCharacterRun("")(s, VoidError)
 }
 
-tp DevActionNote mt (self Capsule_Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Return Capsule_Fields from GetFields; do not return Array_Dynamic from a domain method.")(s, VoidError)
+tp DevActionNote mt (self Fields) () (s String) {
+	CharacterRun_From.FromCharacterRun("Return Fields from a subject that exposes its field collection.")(s, VoidError)
 }

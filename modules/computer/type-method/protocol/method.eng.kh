@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp Method in "modules/computer/type-method/protocol/method.kh"
+
+tp Domain mt (self Method) () (s String) {
+	CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Method) () (s String) {
+	CharacterRun_From.FromCharacterRun("Callable Type with a declared receiver")(s, VoidError)
+}
+
+tp Overview mt (self Method) () (s String) {
+	CharacterRun_From.FromCharacterRun("Method is the Type role for callable behavior in Khayyam. A Method has a declared receiver and signature. Khayyam has no separate function construct; a function is expressed as a Method attached to an owner Type.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Method) () (s String) {
+	CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Method) () (s String) {
+	CharacterRun_From.FromCharacterRun("Use Method for callable behavior instead of a separate Function category.")(s, VoidError)
+}

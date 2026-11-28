@@ -3,7 +3,7 @@
 tp Observer_Buffer_Indexes in "modules/computer/buffer/protocol/index.observers.kh"
 tp Observer_Buffer_Lengths in "modules/computer/buffer/protocol/length.observers.kh"
 tp Mutator_Indexes in "modules/computer/buffer/protocol/index.mutators.kh"
-tp Capsule_LifeCycle in "modules/computer/capsule/protocol/life_cycle.kh"
+tp Capsule_LifeCycle in "modules/computer/type-capsule/protocol/life_cycle.kh"
 tp Compare in "modules/computer/adt/container/protocol/compare.kh"
 tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
 tp Concat_Computer_Buffer in "modules/computer/adt/container/protocol/concat.kh"
@@ -42,7 +42,7 @@ package buffer_p
 import (
 	container_p "memar/computer/adt/container/protocol"
 	marker_p "memar/computer/adt/marker/protocol"
-	capsule_p "memar/computer/capsule/protocol"
+	capsule_p "memar/computer/type-capsule/protocol"
 	datatype_p "memar/computer/datatype/protocol"
 )
 

@@ -4,7 +4,7 @@
 // If a capsule not provide this interface it means it is `Readonly`.
 //
 // https://en.wikipedia.org/wiki/Assignment_(computer_science)
-tp Capsule_Assignment ab
+tp Type_Assignment ab
 
 // TODO(go-migrate):
 /*

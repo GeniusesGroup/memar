@@ -2,6 +2,6 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 
-tp Assignment_DefaultValue ab
+tp Type_Assignment_DefaultValue ab
 // SetDefaultValue CAN return some types of error e.g. READONLY capsule.
-tp SetDefaultValue mt (self Assignment_DefaultValue) () (err Error)
+tp SetDefaultValue mt (self Type_Assignment_DefaultValue) () (err Error)
