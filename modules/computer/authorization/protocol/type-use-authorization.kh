@@ -2,6 +2,6 @@
 
 tp Types in "modules/computer/types/protocol/types.kh"
 
-tp Authorization ab
-// LimitToUseBy or ImportableBy
-tp Capsule_Authorization_LimitToUseBy mt (self Authorization) () (d Types)
+tp Type_Use_Authorization ab
+
+tp LimitToUseBy mt (self Type_Use_Authorization) () (d Types)
