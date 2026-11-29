@@ -604,6 +604,14 @@ class Refusal(Fixture):
             task_start.get_task_init_context('a/b')
         self.assertEqual(nothing.getvalue(), '')
 
+    def test_command_writes_the_text_to_its_invocation_stream(self) -> None:
+        self.task(plan_with())
+        out = io.StringIO()
+        context = type('Context', (), {'stdout': out})()
+        with unittest.mock.patch.object(task_start, 'ensure_task'):
+            task_start.task_init_context(task_id=SID, context=context)
+        self.assertTrue(out.getvalue().startswith(MARK))
+
 class StartHelp(unittest.TestCase):
 
     def test_the_help_says_what_it_prints_names_the_kinds_and_offers_without_skill(self) -> None:

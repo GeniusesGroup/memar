@@ -186,9 +186,17 @@ class Refused(Fixture):
             command(parser.parse_args(['list']))
         self.assertEqual(out.getvalue(), '')
 
-    def test_the_refusal_names_every_way_that_finds(self) -> None:
+    def test_list_help_explains_that_unbounded_listing_is_refused(self) -> None:
+        parser = argparse.ArgumentParser()
+        task_list.describe(parser.add_subparsers())
+        help_text = parser._subparsers._group_actions[0].choices['list'].format_help()
+        self.assertIn('Unbounded task listing is refused', help_text)
+        self.assertIn('memar task_ids --words W', help_text)
+        self.assertIn('memar content_find --from tasks', help_text)
+
+    def test_the_refusal_names_every_way_that_finds(self) -> None
         message = str(task_ids.ListRefused())
-        for way in ('content find', 'task ids', '--label', '--parent', '--conversation', 'task claims', 'task claim'):
+        for way in ('content_find', 'task_ids', '--label', '--parent', '--conversation', 'task_claims', 'task_claim'):
             self.assertIn(way, message)
         self.assertNotIn('--status', message)
 

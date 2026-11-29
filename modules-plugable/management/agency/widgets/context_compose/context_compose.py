@@ -311,17 +311,18 @@ def start_passages(task_id: str, with_skill: bool=True) -> list[str]:
 def start_text(task_id: str, with_skill: bool=True) -> str:
     return ''.join(start_passages(task_id, with_skill))
 
-def get_task_init_context(task_id: str, with_skill: bool=True, part: int=1, most: int | None=None) -> None:
+def get_task_init_context(task_id: str, with_skill: bool=True, part: int=1, most: int | None=None, stdout=None) -> None:
     words = ['memar', *_flat_words(('agency', START_COMMAND)), TaskId.FLAG, task_id, *([] if with_skill else ['--without-skill'])]
     passages = start_passages(task_id, with_skill)
     limit = bound(most, most_characters_preference(plan_project(task_id)))
-    sys.stdout.write(parted(passages, part, limit, next_command(words, most)))
+    (sys.stdout if stdout is None else stdout).write(parted(passages, part, limit, next_command(words, most)))
 
 SKILL_FILE = _storage.skill_relative()
 
 
-def task_init_context(*, task_id: str, without_skill: bool = False, part: int = 1, most_characters: int | None = None) -> None:
-    get_task_init_context(task_id, not without_skill, part, most_characters)
+def task_init_context(*, task_id: str, without_skill: bool = False, part: int = 1, most_characters: int | None = None, context=None) -> None:
+    stdout = None if context is None else context.stdout
+    get_task_init_context(task_id, not without_skill, part, most_characters, stdout)
 
 declare = import_module('modules.process.service.primitive.declaration').declare
 DECLARATIONS = (

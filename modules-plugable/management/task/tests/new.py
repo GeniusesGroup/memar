@@ -649,6 +649,20 @@ class ProjectNamed(Fixture):
             command(parser.parse_args(['ensure', *argv]))
         return out.getvalue()
 
+    def test_cli_writes_the_task_id_to_its_invocation_stream(self) -> None:
+        parser = argparse.ArgumentParser()
+        command = task_new.describe(parser.add_subparsers())
+        args = parser.parse_args(['ensure', '--title', TITLE, '--project-path', str(self.fake_root)])
+        request_stdout = io.StringIO()
+        args.context = type('Context', (), {'stdout': request_stdout})()
+        process_stdout = io.StringIO()
+        ensure_widget = import_module('modules-plugable.management.task.widgets.ensure.ensure')
+        with unittest.mock.patch.object(ensure_widget, 'open', return_value=('20261129-T000000.000000000Z-1', self.fake_root)):
+            with contextlib.redirect_stdout(process_stdout):
+                command(args)
+        self.assertIn('task_id: ', request_stdout.getvalue())
+        self.assertEqual(process_stdout.getvalue(), '')
+
     def test_a_new_task_without_a_project_is_refused_with_the_reason_and_nothing_is_made(self) -> None:
         for options in ({}, {'project': ''}, {'project': '  '}):
             for sid in (None, 's-fresh'):
