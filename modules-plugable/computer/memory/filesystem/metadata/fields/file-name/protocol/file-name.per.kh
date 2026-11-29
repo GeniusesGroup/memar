@@ -14,7 +14,7 @@ tp Summary mt (self File_Name) () (s String) {
 }
 
 tp Overview mt (self File_Name) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_Name با Type_Identifier خودش کلید می‌خورد و بخش اصلی نام File را نگه می‌دارد. پسوند فایل را شامل نمی‌شود و پسوند در فیلد مستقل File_Extension ذخیره می‌شود. URIها ممکن است نام دیگری داشته باشند؛ حل تعارض سیاست لایه بالاتر است.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_Name یک Type از Variable_Declaration است که Type مقدار ارجاع‌شده‌اش String است. Type_Identifier اعلان از Type_Identifier رشته و Variable_Identifier هر رخداد runtime جداست. هر File دقیقاً یک رخداد Variable برای این اعلان دارد. File_Name بخش اصلی نام را نگه می‌دارد و پسوند را شامل نمی‌شود؛ پسوند اعلان مستقل File_Extension است. URIها ممکن است نام دیگری داشته باشند؛ حل تعارض سیاست لایه بالاتر است.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_Name) () (s String) {

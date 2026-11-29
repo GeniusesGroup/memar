@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Fields in "modules/computer/field/protocol/fields.kh"
+tp Observer_Fields in "modules/computer/field/protocol/fields.observers.kh"
 
 tp File_Metadata ab {
-    Fields
+	Observer_Fields
 }

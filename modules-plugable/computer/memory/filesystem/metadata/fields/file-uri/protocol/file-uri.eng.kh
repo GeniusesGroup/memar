@@ -10,11 +10,11 @@ tp Domain mt (self File_URI) () (s String) {
 }
 
 tp Summary mt (self File_URI) () (s String) {
-    CharacterRun_From.FromCharacterRun("One URI locator value, stored directly as a Field in a File's Fields")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A Variable declaration whose runtime occurrences refer to URI locator values")(s, VoidError)
 }
 
 tp Overview mt (self File_URI) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_URI is a Field stored in a File's Fields. Its Type_Identifier is the key; its URI/MemoryAddress value identifies a location, not the File resource. Multiple File_URI values may resolve to one File_Identifier, and a File may have none. The File's File_Name is a separate primary-name field; URI path names may differ, with conflict policy owned by higher layers.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_URI is a Variable_Declaration Type. Its declaration Type_Identifier identifies this schema member; its declared-value Type is URI, whose URI/MemoryAddress value identifies a location rather than the File resource. A File may have zero or more runtime Variable occurrences for this declaration, each with its own Variable_Identifier. The File_Name declaration is separate; URI path names may differ, with conflict policy owned by higher layers.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_URI) () (s String) {

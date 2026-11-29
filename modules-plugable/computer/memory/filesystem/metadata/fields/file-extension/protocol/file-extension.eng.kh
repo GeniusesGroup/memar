@@ -14,7 +14,7 @@ tp Summary mt (self File_Extension) () (s String) {
 }
 
 tp Overview mt (self File_Extension) () (s String) {
-    CharacterRun_From.FromCharacterRun("The File_Extension entry may be absent from Fields. When present, it contains exactly one String: an empty String means the primary name is explicitly extensionless, while absence means no extension value was recorded. URI aliases may use different path names or suffixes.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_Extension is a Variable_Declaration whose declared value Type is String and whose Field_Cardinality_Optional policy permits zero or one runtime Variable occurrence per File. An empty String means the primary name is explicitly extensionless, while zero occurrences means no extension value was recorded. URI aliases may use different path names or suffixes.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_Extension) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self File_Extension) () (s String) {
 }
 
 tp DevActionNote mt (self File_Extension) () (s String) {
-    CharacterRun_From.FromCharacterRun("Keep entry presence and one-value cardinality as separate compositions.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use the zero-or-one cardinality range; no separate optional-presence policy is needed.")(s, VoidError)
 }

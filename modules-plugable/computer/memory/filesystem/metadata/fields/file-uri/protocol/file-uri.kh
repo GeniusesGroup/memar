@@ -1,17 +1,16 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Field in "modules/computer/field/protocol/field.kh"
-tp Field_Cardinality_One in "modules/computer/field/protocol/cardinality-one.kh"
+tp Variable_Declaration in "modules/computer/variable/protocol/variable-declaration.kh"
+tp Field_Cardinality_Many in "modules/computer/field/protocol/cardinality-many.kh"
 tp URI in "modules-plugable/net/uri/protocol/uri.kh"
 tp MemoryAddress in "modules/computer/memory/address/protocol/address.kh"
 tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
 
 tp File_URI ab {
-    Field
-    Field_Cardinality_One
+    Variable_Declaration
+    Field_Cardinality_Many
     URI
     MemoryAddress
     Container_Element
 }
 
-tp GetFileURI mt (self File_URI) () (uri URI)
