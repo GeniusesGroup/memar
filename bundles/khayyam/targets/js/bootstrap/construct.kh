@@ -3,7 +3,7 @@
 // What a Khayyam-written compiler needs third: an instance it made itself. The
 // language states that declaring a variable does not say how the capsule is
 // created or initialized — "creation and initialization remain responsibilities
-// of capsule behavior" (modules/computer/khayyam/variable/variable.md → Overview) — and a method body
+// of capsule behavior" (modules/computer/variable/variable.md → Overview) — and a method body
 // can only call methods, declare variables, and declare scopes, so what
 // a body does to satisfy that responsibility is the question.
 //

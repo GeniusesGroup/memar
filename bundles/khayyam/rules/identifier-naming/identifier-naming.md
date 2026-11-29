@@ -11,7 +11,7 @@ This is the rule for the convention an organization holds its identifiers to —
 The grammar's identifier admits any script; this repository holds itself to the conventions below. An organization may state different conventions, or none.
 
 - **PascalCase** for capsule names, abstraction names, method names, and field names inside capsules.
-- **Domain-meaningful names**: a variable or type name states a domain concept, not a machine representation or type detail. Because every `vr` carries an explicit type annotation, the name is free to state the *why* rather than the *what* ([Variable in Khayyam → Self-Documenting Code and No Magic Numbers](../../../../modules/computer/khayyam/variable/variable.md#self-documenting-code-and-no-magic-numbers)).
+- **Domain-meaningful names**: a variable or type name states a domain concept, not a machine representation or type detail. Because every `vr` carries an explicit type annotation, the name is free to state the *why* rather than the *what* ([Variable in Khayyam → Self-Documenting Code and No Magic Numbers](../../../../modules/computer/khayyam/khayyam.md#self-documenting-code-and-naming)).
 - **No type-redundant prefixes**: Hungarian-notation-style prefixes (`intCount`, `strName`) are unnecessary and discouraged.
 - **Module-constant variables**: file-level `vr` names that serve as module constants use PascalCase (e.g. `MaxTimeout`), matching capsule naming.
 - **Avoid generic capsule names**: names such as `Manager`, `Handler`, and `Helper` indicate missing domain specificity and are discouraged.

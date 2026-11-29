@@ -29,7 +29,7 @@ The grammar ships no control-flow keyword, no operator, and no literal of its ow
 
 | Command | Form | Stated by |
 | --- | --- | --- |
-| `declare` | `vr {name} {type}` | [Variable in Khayyam](../../../../modules/computer/khayyam/variable/variable.md) — variables may be declared in files and in method bodies |
+| `declare` | `vr {name} {type}` | [Variable in Khayyam](../../../../modules/computer/variable/variable.md) — variables may be declared in files and in method bodies |
 | `scope` | `tp {name} sc { … }` | [Khayyam → Scope](../../../../modules/computer/khayyam/khayyam.md#scope) — a code scope is inert until a library method drives it |
 | `invoke` | `recv.Name(a, b)(c)` | [Khayyam → Method Invocation Rules](../../../../modules/computer/khayyam/khayyam.md#method-invocation-rules) — one dot, both call groups written |
 | `return` | `return` | [Khayyam → Scope](../../../../modules/computer/khayyam/khayyam.md#scope) — an IR marker that ends with a line break and carries nothing on its line |
