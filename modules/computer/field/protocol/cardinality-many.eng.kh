@@ -10,17 +10,17 @@ tp Domain mt (self Field_Cardinality_Many) () (s String) {
 }
 
 tp Summary mt (self Field_Cardinality_Many) () (s String) {
-    CharacterRun_From.FromCharacterRun("Zero or more values when the Field is present")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Zero or more runtime Variable occurrences for this declaration")(s, VoidError)
 }
 
 tp Overview mt (self Field_Cardinality_Many) () (s String) {
-    CharacterRun_From.FromCharacterRun("When present, the Field value may hold zero or more members. Each member belongs to the Field's own value collection, rather than being another Field entry in Fields. Entry absence is a separate Field_Optional policy.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A Capsule instance may contain zero or more runtime Variable occurrences for this declaration. Each occurrence is a Variable with its own Variable_Identifier; repeated declaration Type_Identifiers are valid.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Field_Cardinality_Many) () (s String) {
-    CharacterRun_From.FromCharacterRun("When the Field is present, supply any number of values.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Supply any number of runtime Variable occurrences for this declaration.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Field_Cardinality_Many) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use when a present Field value can hold zero or more members; use Field_Optional for entry absence.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use when any number of runtime Variable occurrences, including zero, is permitted per owning Capsule instance.")(s, VoidError)
 }

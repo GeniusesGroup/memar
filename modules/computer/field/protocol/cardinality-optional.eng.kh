@@ -10,17 +10,17 @@ tp Domain mt (self Field_Cardinality_Optional) () (s String) {
 }
 
 tp Summary mt (self Field_Cardinality_Optional) () (s String) {
-    CharacterRun_From.FromCharacterRun("Zero or one value when the Field is present")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Zero or one runtime Variable occurrence for this declaration")(s, VoidError)
 }
 
 tp Overview mt (self Field_Cardinality_Optional) () (s String) {
-    CharacterRun_From.FromCharacterRun("The present Field value may contain zero or one member. This does not say whether the Field entry itself may be absent; that is described by Field_Optional, and service failure tolerance is a separate process policy.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A Capsule instance may contain zero or one runtime Variable occurrence for this declaration. This range expresses schema-level optionality. Service failure tolerance is a separate process policy.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Field_Cardinality_Optional) () (s String) {
-    CharacterRun_From.FromCharacterRun("When the Field is present, supply zero or one value.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Supply at most one runtime Variable occurrence for this declaration.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Field_Cardinality_Optional) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use when a present Field may hold no value or one value; use Field_Optional for entry absence.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use when a declaration allows zero or one runtime Variable occurrence per owning Capsule instance.")(s, VoidError)
 }

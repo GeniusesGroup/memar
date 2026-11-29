@@ -10,17 +10,17 @@ tp Domain mt (self Field_Cardinality_One) () (s String) {
 }
 
 tp Summary mt (self Field_Cardinality_One) () (s String) {
-    CharacterRun_From.FromCharacterRun("Exactly one value when the Field is present")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Exactly one runtime Variable occurrence for this declaration")(s, VoidError)
 }
 
 tp Overview mt (self Field_Cardinality_One) () (s String) {
-    CharacterRun_From.FromCharacterRun("When present, the Field represents exactly one value. Whether the Field entry itself may be absent is a separate Field_Optional policy.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A Capsule instance has exactly one runtime Variable occurrence for this declaration.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Field_Cardinality_One) () (s String) {
-    CharacterRun_From.FromCharacterRun("Supply exactly one value whenever the Field is present.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Provide exactly one runtime Variable occurrence for each present declaration.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Field_Cardinality_One) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use when a present Field has exactly one value; use Field_Optional to describe whether its entry may be absent.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use when each owning Capsule instance must have exactly one runtime Variable occurrence for this declaration.")(s, VoidError)
 }

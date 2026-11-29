@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Declared_Fields in "modules/computer/field/protocol/declared-fields.kh"
+
+tp Observer_Declared_Fields ab
+
+tp GetDeclaredFields mt (self Observer_Declared_Fields) () (fields Declared_Fields)

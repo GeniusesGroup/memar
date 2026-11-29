@@ -88,8 +88,40 @@ Every call is written with the single dot and both call groups, on the parent ty
 - What may fill an argument position, a type passed as an argument included, is [Method in Khayyam → Type-level arguments for `sc` and `mt`](./method/method.md#type-level-arguments-for-sc-and-mt).
 
 ### Variable
-`vr` declares a variable. Its form, where it may be declared, the absence of assignment operators and implicit copies, and its standing as a logical reference to a type's instance are defined in [Variable in Khayyam](./variable/variable.md) — [Variable Declaration Syntax](./variable/variable.md#variable-declaration-syntax), [No Assignment Operators](./variable/variable.md#no-assignment-operators), [Variable as Logical Reference](./variable/variable.md#variable-as-logical-reference). A variable is never the raw data block and never a raw machine pointer.
+Khayyam's `vr` statement is the language realization of the [Variable domain](../variable/variable.md). It declares one explicitly named Variable against one previously defined or imported Type:
+
+#### Variable Declaration Syntax
+
+```khayyam
+vr {name} {type}
+```
+
+The name must be a valid identifier and the Type must be previously defined or imported. A `vr` declaration names a Capsule or Abstraction Type; Method and Scope values in method type-level arguments follow their own rules. One statement declares one Variable, with no comma-separated names and no inline initializer.
+
+#### Explicit Types
+
+Every `vr` declaration names its Type explicitly. Khayyam does not infer this declaration's Type from an initializer; declaration and initialization are separate. The language keeps the author's declared contract visible in source.
+
+#### Variable Scope and Visibility
+
+The declaration may appear at file scope or in a method body. A file-scope declaration may be imported by name with `in`; local declarations are limited to their method body. The import names one declaration directly, so the imported source and local name remain visible at the use site.
+
+#### No Assignment Operators
+
+`vr` establishes the source name and declared Type. A named Capsule method provides initialization or later state changes; Khayyam has no assignment operator and no inline initializer. The declaration alone does not choose allocation, reference-target resolution, storage lifetime, or whether the reference may be replaced; those contracts belong to the named operation, Memory/Reference, the owner, and the applicable toolchain policy.
+
+The source name is declared through the Type/Quiddity naming model. It is distinct from the Variable declaration's `Type_Identifier`, the declared-value Type's `Type_Identifier`, the runtime `Variable_Identifier`, and any reference target. See [Variable → Definition and runtime identities](../variable/variable.md#definition-and-runtime-identities) and [Variable → Variable as logical reference](../variable/variable.md#variable-as-logical-reference).
 - **No `nil` / `null` keyword:** the grammar has no universal nullability token. Absence, when a type can represent it, is [Memory → Absence is a type's contract](../memory/memory.md#absence-is-a-types-contract-not-a-universal-machine-condition).
+
+## Domain-Driven Arithmetic
+
+Khayyam has no built-in arithmetic or comparison operators. Such operations are explicit methods on the Type that owns their behavior and can expose failure through their declared results. A formula evaluator may offer its own expression language as a library contract; that does not add operators to Khayyam's grammar. This language rule is independent of Variable identity.
+
+### Mechanism Summary
+
+- Arithmetic and comparison are named methods, not grammar operators.
+- A fallible operation exposes its error through its method contract.
+- A library's formula syntax remains that library's contract.
 
 ### How Khayyam realizes Memory
 [Memory](../memory/memory.md) owns the language-independent requirements. This language meets them without growing memory-management syntax:
@@ -153,7 +185,7 @@ Khayyam asks what capabilities are required rather than what concrete type a val
 ### Type Principles Realized
 The principles stated in [Type](../type/type.md) — Type as semantic entity, nominal identity, four categories of Type, owned rules — are realized in this language's constructs. Khayyam is currently the first and most concrete realization of these principles, so most readers meet Type through this language's syntax before they meet it as a modeling concept; that is a fact about where the principles were first put into practice, not about where Type originates. Each principle's realization is stated by the document that owns it:
 
-- **No primitive types**, every value wrapped in a named capsule: [Type → Type vs Implementation Type](../type/type.md#type-vs-implementation-type), [Variable in Khayyam → No Privileged Types](./variable/variable.md#no-privileged-types).
+- **No primitive types**, every value wrapped in a named capsule: [Type → Type vs Implementation Type](../type/type.md#type-vs-implementation-type).
 - **Sovereign encapsulation**: [Encapsulation in Khayyam → Sovereign Encapsulation](./encapsulation/encapsulation.md#sovereign-encapsulation).
 - **One category-agnostic `tp` keyword, and fewer top-level constructs**: [Type → Categories of Type](../type/type.md#categories-of-type), [Type → Type Categories vs Language Keywords](../type/type.md#type-categories-vs-language-keywords).
 - **No keywords for Type metadata**: [Type → Type Metadata](../type/type.md#type-metadata).

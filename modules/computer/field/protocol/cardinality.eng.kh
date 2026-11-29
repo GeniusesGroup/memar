@@ -10,11 +10,11 @@ tp Domain mt (self Field_Cardinality) () (s String) {
 }
 
 tp Summary mt (self Field_Cardinality) () (s String) {
-    CharacterRun_From.FromCharacterRun("How many values a Field may hold")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The allowed multiplicity of runtime Variables for one schema declaration")(s, VoidError)
 }
 
 tp Overview mt (self Field_Cardinality) () (s String) {
-    CharacterRun_From.FromCharacterRun("Field_Cardinality is the family for the number of values represented by a Field. One, Optional, Many, and Some are distinct Type identities. This value cardinality is separate from Fields, which contains at most one Field per Type_Identifier.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Field_Cardinality is a schema policy owned by the Field domain. It constrains the number of runtime Variable occurrences associated with one Variable_Declaration in an owning Capsule instance: One means exactly one, Optional means zero or one, Many means zero or more, and Some means one or more. Fields may contain several Variables with the same declaration Type_Identifier; their Variable_Identifiers remain distinct. This collection-relation measure is separate from intrinsic String character length and encoded byte length. There is no separate Field_Optional policy: Optional is the zero-or-one range.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Field_Cardinality) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Field_Cardinality) () (s String) {
 }
 
 tp DevActionNote mt (self Field_Cardinality) () (s String) {
-    CharacterRun_From.FromCharacterRun("Choose the specific cardinality abstraction on the Field Type where that property is needed.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Compose one cardinality range on a schema Variable_Declaration to constrain its runtime occurrence count in each owning Capsule instance.")(s, VoidError)
 }

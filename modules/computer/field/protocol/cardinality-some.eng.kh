@@ -10,17 +10,17 @@ tp Domain mt (self Field_Cardinality_Some) () (s String) {
 }
 
 tp Summary mt (self Field_Cardinality_Some) () (s String) {
-    CharacterRun_From.FromCharacterRun("One or more values when the Field is present")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("One or more runtime Variable occurrences for this declaration")(s, VoidError)
 }
 
 tp Overview mt (self Field_Cardinality_Some) () (s String) {
-    CharacterRun_From.FromCharacterRun("When present, the Field must hold at least one value and may repeat. Its members belong to the Field value, not to duplicate entries in Fields. Entry absence is a separate Field_Optional policy.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A Capsule instance must contain at least one runtime Variable occurrence for this declaration and may contain more. Each occurrence has its own Variable_Identifier.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Field_Cardinality_Some) () (s String) {
-    CharacterRun_From.FromCharacterRun("When the Field is present, supply at least one value.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Supply at least one runtime Variable occurrence for this declaration.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Field_Cardinality_Some) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use when a present Field value requires at least one member; use Field_Optional for entry absence.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use when at least one runtime Variable occurrence is required per owning Capsule instance.")(s, VoidError)
 }

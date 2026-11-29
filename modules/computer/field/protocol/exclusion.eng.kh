@@ -10,11 +10,11 @@ tp Domain mt (self Field_Exclusion) () (s String) {
 }
 
 tp Summary mt (self Field_Exclusion) () (s String) {
-    CharacterRun_From.FromCharacterRun("A Type-level constraint on pairs of Field identities")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A Capsule schema constraint on pairs of Variable declarations")(s, VoidError)
 }
 
 tp Overview mt (self Field_Exclusion) () (s String) {
-    CharacterRun_From.FromCharacterRun("Field_Exclusion describes a schema constraint: a Type reports whether two Field Type_Identifiers may not both be present. The queried pair is unordered, and an identifier the Type does not use is not excluded. It does not constrain values inside a Field or group fields for presentation.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Field_Exclusion describes a schema constraint: an owning Type reports whether runtime Variables from two Variable-declaration Type_Identifiers may not both occur. The queried pair is unordered, and a declaration identifier the Type does not use is not excluded. The identifiers name declarations, not the Types of their referenced values.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Field_Exclusion) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Field_Exclusion) () (s String) {
 }
 
 tp DevActionNote mt (self Field_Exclusion) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use canonical Field Type_Identifiers; keep schema-level exclusion separate from Field value cardinality and Field set presence.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use Variable-declaration Type_Identifiers; keep schema exclusion separate from declaration multiplicity and runtime Variable identity.")(s, VoidError)
 }
