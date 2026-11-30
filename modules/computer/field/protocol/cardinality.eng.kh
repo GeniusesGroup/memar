@@ -14,7 +14,7 @@ tp Summary mt (self Field_Cardinality) () (s String) {
 }
 
 tp Overview mt (self Field_Cardinality) () (s String) {
-    CharacterRun_From.FromCharacterRun("Field_Cardinality is a schema policy owned by the Field domain. It constrains the number of runtime Variable occurrences associated with one Variable_Declaration in an owning Capsule instance: One means exactly one, Optional means zero or one, Many means zero or more, and Some means one or more. Fields may contain several Variables with the same declaration Type_Identifier; their Variable_Identifiers remain distinct. This collection-relation measure is separate from intrinsic String character length and encoded byte length. There is no separate Field_Optional policy: Optional is the zero-or-one range.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Field_Cardinality is a schema policy owned by the Field domain. It constrains the number of runtime Variable occurrences associated with one Variable_Declaration in an owning collection: One means exactly one, Optional means zero or one, Many means zero or more, and Some means one or more. Fields may contain several Variables with the same declaration Type_Identifier; their Variable_Identifiers remain distinct. This collection-relation measure is separate from intrinsic String character length and encoded byte length. The Optional range counts collection members; it does not express whether an individual Variable may remain without a value, which is declared by the Variable contract.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Field_Cardinality) () (s String) {

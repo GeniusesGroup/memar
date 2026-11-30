@@ -3,6 +3,7 @@
 tp Type in "modules/computer/type/protocol/type.kh"
 tp Type_Identifier in "modules/computer/type/protocol/identifier.kh"
 tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
+tp Observer_Variable_Declaration_Policies in "modules/computer/variable/protocol/variable-declaration.observers.kh"
 
 // Each vr declaration is a definition-time Type. Its inherited Type_Identifier
 // and Quiddity.Name identify the declaration; this method identifies the Type
@@ -10,6 +11,7 @@ tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
 tp Variable_Declaration ab {
     Type
     Container_Element
+    Observer_Variable_Declaration_Policies
 }
 
 tp GetDeclaredValueTypeIdentifier mt (self Variable_Declaration) () (id Type_Identifier)

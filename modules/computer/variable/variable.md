@@ -38,6 +38,14 @@ The existing `Types.GetByID` boundary resolves Type definitions. Under this mode
 
 The word *binding* can refer to the association between a source name and the Variable identity, or to the association between a Variable and its referent. Those are different relationships. This domain identifies the Variable; it does not define storage, referent lookup, reference replacement, or permission to replace a reference. Those relations belong to Memory/Reference and to the policy of the owning Type. An organization may require a fresh Variable identity for an immutable update or preserve a binding identity for its lifetime; this protocol does not choose between those policies.
 
+## Value presence and default use
+
+Value presence is a property of a Variable declaration, not of the place where the declaration appears. A method-local Variable, a parameter, and a Capsule member can each permit or require a value. An Optional declaration permits its Variable to remain without a value; a read that is not proven to have a value is rejected by the applicable semantic analysis or guarded by an explicit presence check. This rule can be checked before runtime and does not depend on `Fields` membership.
+
+The declared-value Type and the Variable declaration have separate default responsibilities. A declared-value Type may provide a value of its own Type through [`Type_DefaultValue[T]`](../type-abstraction/protocol/default-value.kh); that capability does not silently initialize every Variable of that Type. An explicitly supplied initial value is used first. If it is absent and the declaration opts into its declared-value Type's default, that Type must provide [`Type_DefaultValue[T]`](../type-abstraction/protocol/default-value.kh) or the declaration is invalid. If no default is selected, Optional permits absence and each read requires a proven presence; a required Variable must be definitely initialized before a read or before a Capsule instance is accepted. Semantic analysis can check method-local Variables across control-flow paths, while Capsule construction checks member values. A selected default resolves initialization only; Optional still permits the Variable to be without a value later, subject to use-time presence checks.
+
+The default-use choice belongs to the Variable declaration because two declarations of the same value Type can make different choices. A custom per-Variable default expression is a separate initialization source and needs an expression contract; the current Variable contract only selects the declared-value Type's [`Type_DefaultValue[T]`](../type-abstraction/protocol/default-value.kh) capability.
+
 ## Collections and ownership
 
 The Field domain owns the collection views in which Variable declarations and runtime Variables participate. See [Field → Two collection views](../field/field.md#two-collection-views) for their membership and traversal contract.
@@ -50,6 +58,7 @@ Variable does not own a global `Variables` registry. A Capsule Type owns its dec
 | --- | --- |
 | Variable declaration Type identity and declared-value Type | Variable declaration / Type |
 | Runtime Variable identity | Variable |
+| Optional presence and default-use choice | Variable declaration; the declared-value Type may supply a default through [`Type_DefaultValue[T]`](../type-abstraction/protocol/default-value.kh) |
 | Capsule declaration membership and runtime Fields views | Field domain, composed by Capsule and its instances |
 | Reference target, target lookup, and reference replacement | Memory/Reference and the owning policy |
 | Access to Capsule Type members | The owning Capsule Type and its access policy |
@@ -59,7 +68,7 @@ Variable does not own a global `Variables` registry. A Capsule Type owns its dec
 ## Runtime integration boundaries
 
 - Memory/Reference and the language runtime define whether `Variable_Identifier` follows an immutable Variable value or a binding that outlives referent changes.
-- The generic `Container_Iterate` interface yields `Container_Element`; the realization and consuming toolchain define how clients obtain the concrete `Variable` or `Variable_Declaration` type.
+- The Field domain owns the membership and traversal views; see [Field → Two collection views](../field/field.md#two-collection-views) for their shared iterator contract and realization boundary.
 - The Field realization enforces the schema cardinality range; value-internal length remains a separate measure.
 - The runtime defines the identity and lifecycle of method-local Variables across repeated activations.
 

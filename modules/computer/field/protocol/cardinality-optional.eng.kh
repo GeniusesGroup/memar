@@ -14,7 +14,7 @@ tp Summary mt (self Field_Cardinality_Optional) () (s String) {
 }
 
 tp Overview mt (self Field_Cardinality_Optional) () (s String) {
-    CharacterRun_From.FromCharacterRun("A Capsule instance may contain zero or one runtime Variable occurrence for this declaration. This range expresses schema-level optionality. Service failure tolerance is a separate process policy.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("An owning collection may contain zero or one runtime Variable occurrence for this declaration. This is the zero-or-one Field_Cardinality range; it is distinct from a Variable declaration permitting its value to remain absent. Service failure tolerance is a separate process policy.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Field_Cardinality_Optional) () (s String) {

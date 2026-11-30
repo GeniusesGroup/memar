@@ -16,7 +16,7 @@ This philosophy ensures the language core remains pure, un-opinionated, and futu
 ### Motivation
 A language that bakes architectural opinions into its grammar forces every project using it to inherit those opinions, whether or not they fit. Khayyam's motivation is to give developers clean, spoken code and high-performance libraries and applications without fighting the compiler — while keeping the language itself small enough that it never becomes the thing a project has to work around. What the language strictly owns (syntax) and what it deliberately hands off (behavior, governance, architectural constraint) is the central design question every section below answers for one specific construct.
 
-Multiple design discussions across Khayyam's evolution converged independently on the same small set of recurring principles — behavior over type identity, domain modeling as a first-class concern, and the separation of syntax from governance — well before they were ever written down together in one place. The sections below are that convergence, made explicit: a single reference point for principles that had previously only existed as separately-rediscovered reasoning across many separate conversations.
+Across Khayyam's evolution, a recurring design question has been which constraints belong in language syntax and which belong in external governance. The sections below show how that separation applies to Khayyam's constructs and link to the domains that own cross-cutting principles.
 
 ### Methodology
 This document gives a general, syntax-level overview of Khayyam — enough to read and write valid code. It is deliberately not exhaustive: the reasoning behind each construct, the alternatives considered, and currently open questions live in companion documents, linked inline wherever a construct has one of its own. The approach has been to keep this specification itself short and link outward, rather than grow one very long document that tries to hold both the syntax and its full justification.
@@ -47,7 +47,7 @@ Khayyam fundamentally relies on only two primary top-level concepts for declarat
 **Identifiers.** An identifier begins with a letter or `_` and continues with letters, digits, or `_`; a letter is a letter in whichever script writes it, so a name in Persian, Chinese, Latin, or any other script has the same shape as any other name. Identifiers are case-sensitive. The seven keywords above name the declaration forms rather than names, so an identifier spells something else.
 
 ### Import Mechanism (`in`)
-Khayyam treats the URI that names a source as the ultimate source of truth (a file URI, a UUID, or another URI form; not a dependency on any particular filesystem's broader feature set — no directory permissions, watches, or other OS-level filesystem semantics are implied), avoiding abstract concepts like `namespace` or `package`. The `in` keyword is used as a routing operator to include entities from other files. Since capsules (`cp`), abstractions (`ab`), and methods (`mt`) are all fundamentally types, the import syntax remains strictly orthogonal:
+Khayyam treats the URI that names a source as the ultimate source of truth (a file URI, an Identifier URI, or another URI form; not a dependency on any particular filesystem's broader feature set — no directory permissions, watches, or other OS-level filesystem semantics are implied), avoiding abstract concepts like `namespace` or `package`. The `in` keyword is used as a routing operator to include entities from other files. Since capsules (`cp`), abstractions (`ab`), and methods (`mt`) are all fundamentally types, the import syntax remains strictly orthogonal:
 
 - **Type Inclusion:** `tp {name} in "{path}"`
   - *Example:* `tp TcpConn in "net/tcp.kh"` (Imports a capsule, abstraction, or method type)
@@ -108,10 +108,10 @@ The declaration may appear at file scope or in a method body. A file-scope decla
 
 #### No Assignment Operators
 
-`vr` establishes the source name and declared Type. A named Capsule method provides initialization or later state changes; Khayyam has no assignment operator and no inline initializer. The declaration alone does not choose allocation, reference-target resolution, storage lifetime, or whether the reference may be replaced; those contracts belong to the named operation, Memory/Reference, the owner, and the applicable toolchain policy.
+`vr` establishes the source name and declared Type. Khayyam has no assignment operator and no inline initializer; the declaration alone does not choose allocation, initialization, reference-target resolution, storage lifetime, or whether a reference may be replaced. Those contracts belong to the Variable domain, named initialization operations, Memory/Reference, the owner, and the applicable toolchain policy. Variable-level Optional and declared-value-Type default-use rules apply to method-local declarations as well as Capsule members; semantic analysis can check their use without making them Capsule-only grammar concepts. See [Variable → Value presence and default use](../variable/variable.md#value-presence-and-default-use).
 
 The source name is declared through the Type/Quiddity naming model. It is distinct from the Variable declaration's `Type_Identifier`, the declared-value Type's `Type_Identifier`, the runtime `Variable_Identifier`, and any reference target. See [Variable → Definition and runtime identities](../variable/variable.md#definition-and-runtime-identities) and [Variable → Variable as logical reference](../variable/variable.md#variable-as-logical-reference).
-- **No `nil` / `null` keyword:** the grammar has no universal nullability token. Absence, when a type can represent it, is [Memory → Absence is a type's contract](../memory/memory.md#absence-is-a-types-contract-not-a-universal-machine-condition).
+- **No universal `nil` / `null` keyword:** the grammar has no universal nullability token. Whether a Variable may remain without a value is stated by its Variable declaration contract and can be checked by semantic analysis; Khayyam does not assign that meaning to a universal token. See [Variable → Value presence and default use](../variable/variable.md#value-presence-and-default-use).
 
 ## Domain-Driven Arithmetic
 
@@ -180,7 +180,7 @@ Every language feature should have explicit execution semantics. Architectural b
 Like the Separation of Syntax and Governance, this is not a topic with a single decision to be made once and filed elsewhere — it is the principle applied every time a construct's interaction with execution (memory, concurrency, boot, teardown) is designed. It stays here for the same reason.
 
 ### Behavior Over Type Identity
-Khayyam asks what capabilities are required rather than what concrete type a value is. Parameterized abstractions remain available where one signature relation must preserve the same concrete type; they do not replace behavior-based abstraction conformance. [Abstraction in Khayyam → Behavior Over Type Identity](./abstraction/abstraction.md#behavior-over-type-identity) states the principle and its reasons.
+The contract-level choice between required behavior and realization-specific Types is owned by [Type → Abstraction Contract and Realization Types](../type/rules/abstraction-contract-types/abstraction-contract-types.md). Khayyam's parameterized-abstraction mechanics and their same-type relation are specified in [Polymorphism → Generic Syntax vs Generic Capability](./polymorphism/polymorphism.md#generic-syntax-vs-generic-capability).
 
 ### Type Principles Realized
 The principles stated in [Type](../type/type.md) — Type as semantic entity, nominal identity, four categories of Type, owned rules — are realized in this language's constructs. Khayyam is currently the first and most concrete realization of these principles, so most readers meet Type through this language's syntax before they meet it as a modeling concept; that is a fact about where the principles were first put into practice, not about where Type originates. Each principle's realization is stated by the document that owns it:
@@ -192,7 +192,7 @@ The principles stated in [Type](../type/type.md) — Type as semantic entity, no
 - **Method as Type**: [Type → Method — Type as Callable Behavior](../type/type.md#method--type-as-callable-behavior), [Method in Khayyam](./method/method.md).
 - **Abstraction as pure specification**, satisfied structurally, with no default implementations: [Abstraction in Khayyam](./abstraction/abstraction.md).
 - **Inheritance is between Abstractions**: [Inheritance in Khayyam](./inheritance/inheritance.md).
-- **Behavior over type identity**: [Polymorphism in Khayyam](./polymorphism/polymorphism.md).
+- **Behavior over type identity**: [Type's Abstraction Contract and Realization Types](../type/rules/abstraction-contract-types/abstraction-contract-types.md); Khayyam's language-specific relation is in [Polymorphism in Khayyam](./polymorphism/polymorphism.md).
 
 ### System-Modeling Language Philosophy
 The more Khayyam evolves, the less it appears to be a traditional programming language and the more it resembles a system-modeling language. This distinction may ultimately become one of Khayyam's defining characteristics.
@@ -221,7 +221,7 @@ The primary goal is semantic clarity rather than AI assistance. By reducing ambi
 Like naming, this is not a topic with a single decision to be made once and filed elsewhere — it is the principle applied every time a new keyword, syntactic form, or grammar rule is proposed for Khayyam. It stays here for the same reason.
 
 ### Domain Modeling Principles
-Khayyam pushes development in the opposite direction of most modern languages when it comes to domain modeling. Where other languages claim to support Domain-Driven Design but whose abstractions frequently collapse into generic containers and primitive types — `List<User>`, `Map<String, Object>`, `Dictionary<string, any>` — Khayyam encourages domain-specific concepts: `UserRegistry`, `ConnectionIndex`, `ServiceCatalog`, `PermissionStore`.
+The cross-language reason to model domain concepts as behavior-owning Types belongs to [Type: Generics and Ownership Ambiguity](../type/type.md#generics-and-ownership-ambiguity). Khayyam's grammar-specific forms and exclusions are stated in [Polymorphism in Khayyam](./polymorphism/polymorphism.md).
 
 How concepts are discovered, and when one deserves an independent abstraction, is [Modeling → Concept Existence vs. Model Existence](../../knowledge/modeling/modeling.md#concept-existence-vs-model-existence)'s subject. The domain modeling approach demands that developers invest time in naming and structuring types before writing behavior. For developers accustomed to starting with functions and extracting types later, this represents a workflow inversion that may slow initial development velocity.
 
