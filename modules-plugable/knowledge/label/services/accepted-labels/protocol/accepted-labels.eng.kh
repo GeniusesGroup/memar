@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Label_Accepted in "modules-plugable/knowledge/label/services/accepted-labels/protocol/accepted-labels.kh"
 
 tp Domain mt (self Label_Accepted) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Label_Accepted) () (s String) {
 }
 
 tp Overview mt (self Label_Accepted) () (s String) {
-    CharacterRun_From.FromCharacterRun("Reads the reverse side of the allowed-label relation for the given subject. The answer is the identifiers of the accepted labels. It does not resolve their text or decide which labels a subject ought to accept.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Reads allowed-label edges on the given Identifier and on every Type identity named by its Type_Is edges. The answer is their union; an absent edge set yields no accepted Labels. It does not resolve Label text or decide which policy a domain ought to declare. Label_Attach and every replace operation pass this set to Label_Resolve_ForSubject, which accepts a candidate only when its identity or one of its directly declared Labels is in the set. This qualification is one step, not recursive. The attach and replace operations enforce that result before any mutation.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Label_Accepted) () (s String) {

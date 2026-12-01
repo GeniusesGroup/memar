@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Attach_Label in "modules-plugable/knowledge/label/services/attach-label-service/protocol/attach-label-service.kh"
 
 tp Domain mt (self Attach_Label) () (s String) {
@@ -14,13 +14,13 @@ tp Summary mt (self Attach_Label) () (s String) {
 }
 
 tp Overview mt (self Attach_Label) () (s String) {
-    CharacterRun_From.FromCharacterRun("The service form of Label_Attach, called by its Service UUID 4b2d85c3-fc90-5183-9a57-6be190163752 with the thing, the word and the project. The thing is a thing id, a UUID, and its labels are held by the graph of the project, chosen as the stores of a thing choose it; text that is not a UUID is refused, because the service knows no task. The word is a declared label named by its id or its title, or a label written title(id). A word that names no label is refused and nothing is written. A thing that already carries the label is left as it is and nothing is written, so a second call writes nothing. The graph is opened by the opener the service was built with.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The Label-domain command accepts any Identifier spelling, a Label word or identity, and a project. It uses Label-owned graph wiring and resolves the Label under the target's effective allowed-label policy. A missing policy edge or an unresolved Label refuses without changing the graph. It delegates the final write to Label_Attach, which repeats the policy check centrally; callers cannot bypass policy by invoking the command directly.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Attach_Label) () (s String) {
-    CharacterRun_From.FromCharacterRun("Give --thing, --word and --project-path.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Give --identifier, --word and --project-path.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Attach_Label) () (s String) {
-    CharacterRun_From.FromCharacterRun("The Service UUID is the uuid5 of the folder path under memar://, as the other services derive theirs.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The Service_Identifier is stable for this URI-bound service location, as for the other services.")(s, VoidError)
 }

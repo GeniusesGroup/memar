@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Remove_Retired in "modules-plugable/knowledge/text/likeness/services/remove-retired/protocol/remove-retired.kh"
 
 tp Domain mt (self Remove_Retired) () (s String) {

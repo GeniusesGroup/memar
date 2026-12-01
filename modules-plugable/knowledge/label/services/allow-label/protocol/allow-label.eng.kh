@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Label_Allow in "modules-plugable/knowledge/label/services/allow-label/protocol/allow-label.kh"
 
 tp Domain mt (self Label_Allow) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Label_Allow) () (s String) {
 }
 
 tp Summary mt (self Label_Allow) () (s String) {
-    CharacterRun_From.FromCharacterRun("Places an allowed-label relation")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Declares an allowed Label relation for an Identifier or Type identity")(s, VoidError)
 }
 
 tp Overview mt (self Label_Allow) () (s String) {
-    CharacterRun_From.FromCharacterRun("Writes the allowed-label edge and its reverse together. A call writes one edge; a caller that requires uniqueness or authorization composes those checks before it calls this service.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Writes the Label-domain allowed-label edge and its reverse together. A subject may be any Identifier, including a Label, or a Type identity. A Type policy applies to identifiers whose Type_Is edge names that Type. This service stores policy data; it does not attach the Label to the subject.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Label_Allow) () (s String) {

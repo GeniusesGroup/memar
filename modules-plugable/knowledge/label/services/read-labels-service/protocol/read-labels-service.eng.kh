@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Read_Labels in "modules-plugable/knowledge/label/services/read-labels-service/protocol/read-labels-service.kh"
 
 tp Domain mt (self Read_Labels) () (s String) {
@@ -14,11 +14,11 @@ tp Summary mt (self Read_Labels) () (s String) {
 }
 
 tp Overview mt (self Read_Labels) () (s String) {
-    CharacterRun_From.FromCharacterRun("A minimal reader added so that a migration can be verified through services only; its Service UUID is 711433c0-7a70-53d7-b53d-ae14c4e1117e. It answers the labels the thing carries, one label written title(id) per line, in the order the store keeps them, and nothing for a thing that carries none. The thing is a thing id chosen in the graph of the project as the stores of a thing choose it; text that is not a UUID is refused. It writes nothing.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A Label-domain reader for any Identifier with its stable Service_Identifier. It answers the Labels attached to that Identifier, one Label identity per line. It reads through Label-owned graph wiring and writes nothing.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Read_Labels) () (s String) {
-    CharacterRun_From.FromCharacterRun("Give --thing and --project-path.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Give --identifier and --project-path.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Read_Labels) () (s String) {
