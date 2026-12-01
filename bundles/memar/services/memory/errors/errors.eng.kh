@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Error_Memar_Memory_Refusal in "bundles/memar/services/memory/errors/errors.kh"
 tp Error_Memar_Memory_NotBound in "bundles/memar/services/memory/errors/errors.kh"
 tp Error_Memar_Memory_LessThanNeeded in "bundles/memar/services/memory/errors/errors.kh"

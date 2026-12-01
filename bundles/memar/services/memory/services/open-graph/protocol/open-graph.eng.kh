@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Memar_Memory_Open_Graph in "bundles/memar/services/memory/services/open-graph/protocol/open-graph.kh"
 
 tp Domain mt (self Memar_Memory_Open_Graph) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Memar_Memory_Open_Graph) () (s String) {
 }
 
 tp Summary mt (self Memar_Memory_Open_Graph) () (s String) {
-    CharacterRun_From.FromCharacterRun("Opens one identified Graph using the project's configured memory realization.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Opens one identified Graph through its bound memory capability.")(s, VoidError)
 }
 
 tp Overview mt (self Memar_Memory_Open_Graph) () (s String) {
-    CharacterRun_From.FromCharacterRun("The request identifies the Graph and declares the lower-memory capabilities required. The successful response provides the core Graph abstraction. The Handler may refuse with Error_Memar_Memory_NotBound when the project does not bind the Graph realization, Error_Memar_Memory_LessThanNeeded when the bound adapter cannot meet the declared needs, Error_Memar_Memory_SharedStore when another class shares its Store, or Error_Memar_Memory_Malformed when project configuration is invalid or names no available adapter. The service does not expose a Graph_Store, storage address, or layout. Project and adapter configuration determine the realization; the returned Graph follows the core Graph contract.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The request identifies the Graph and declares the lower-memory capabilities required. The successful response provides the core Graph abstraction. The Handler may refuse with Error_Memar_Memory_NotBound when no Graph realization is bound, Error_Memar_Memory_LessThanNeeded when the bound adapter cannot meet the declared needs, Error_Memar_Memory_SharedStore when another class shares its Store, or Error_Memar_Memory_Malformed when the memory binding is invalid or names no available adapter. The service does not expose a Graph_Store, storage address, or layout. The bound memory capability determines the realization; the returned Graph follows the core Graph contract.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Memar_Memory_Open_Graph) () (s String) {

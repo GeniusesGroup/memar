@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Memar_Machine_Resident_Locator in "bundles/memar/services/machine/protocol/resident-locator.kh"
 
 tp Domain mt (self Memar_Machine_Resident_Locator) () (s String) {

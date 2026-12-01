@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Error_Memar_Release_Refused in "bundles/memar/services/update/errors/errors.kh"
 tp Error_Memar_Release_NoBuilder in "bundles/memar/services/update/errors/errors.kh"
 tp Error_Memar_Release_BuildFailed in "bundles/memar/services/update/errors/errors.kh"
