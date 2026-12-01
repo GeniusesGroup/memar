@@ -21,5 +21,3 @@ It offers no subject build/parse services. Standard MediaType syntax and parsing
 ### Subject modules
 A Memar URN subject module under `uri/` imports `Memar_NID`, uses net/uri `URN`, and owns its own NSS head and services. Example: [`memar-identifier`](../memar-identifier/memar-identifier.md).
 
-## Changelog
-- Thinned to shared NID after Identifier spelling moved to `uri/memar-identifier` (task `20261118-T122605Z-13576`).
