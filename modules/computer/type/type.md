@@ -47,7 +47,7 @@ Not every concept in a domain should become a Type. The following framework prov
 
 **The gray zone**: Some concepts fall where reasonable modelers disagree. The modeling document addresses this directly: an abstraction is justified by an autonomous responsibility and lifecycle, not by the existence of data. A concept may justify an independent Type only when it represents an autonomous concern with its own rules, behavior, lifecycle, validation requirements, or architectural responsibilities. The mere ability to assign a name to something does not automatically justify introducing a separate Type. This criterion — derived from modeling.md's "Concept Existence vs. Model Existence" principle — provides the boundary: the gray zone is resolved by asking not "can we name this?" but "does this carry an independent responsibility?" Illustration: two apartments differing only in color are one Type; the ownership relation between an apartment and a person may itself be a Type, because it carries independent meaning.
 
-**A note on lifecycle**: The term "lifecycle" in this framework does not exclusively mean runtime creation and destruction (create, persist, destroy). For some Type categories — particularly Method — lifecycle encompasses the stages of definition, composition, specialization, and execution. A Method is defined with a signature, composed with other Methods or Types, specialized through receiver attachment, and executed when invoked. These stages constitute a lifecycle, even though a Method is not "created" or "destroyed" in the same way a Capsule instance is. The framework applies across categories when lifecycle is understood at this level of generality.
+**A note on lifecycle**: The term "lifecycle" in this framework does not exclusively mean runtime creation and destruction (create, persist, destroy). For some Type categories — particularly Method — lifecycle encompasses the stages of definition, composition, specialization, and execution. A Method is defined with a signature, composed with other Methods or Types, specialized through receiver attachment, and executed when invoked. These stages constitute a lifecycle, even though a Method is not "created" or "destroyed" in the same way a runtime instance is managed. The framework applies across categories when lifecycle is understood at this level of generality.
 
 **A note on independent identity**: "Independent identity" is a claim about meaning, not about unconstrained existence, and the two are easily conflated. A concept has independent identity when it is named and reasoned about on its own terms — not when it can exist free of any containing context. A parameter has an identity distinct from the Method that declares it (a `Person` parameter is still recognized and reasoned about as `Person`), even though the parameter cannot exist outside that Method's signature. The same reasoning applies to any Type category whose current usage places it inside another construct: containment constrains where the concept may appear, not what the concept means. This distinction matters when applying the framework to categories such as Scope — see [Scope](#scope--type-as-semantic-boundary).
 
@@ -101,7 +101,7 @@ A context is the [level at which a model is offered](../../knowledge/protocol/pr
 
 **The nominal enforcement requirement**: If `Age` and `Height` are nominally distinct Types, the type system must prevent their conflation — you cannot pass an `Age` where a `Height` is expected, even though both share the same representation. If the type system cannot observe this distinction, nominal identity is merely a naming convention, not a semantic property.
 
-**Interaction with structural satisfaction**: A language may realize Abstraction conformance structurally — a Capsule satisfies an Abstraction when it implements all required methods with matching signatures, without an explicit implementation keyword. Structural satisfaction introduces a tension with nominal identity at the Abstraction layer: a Capsule might accidentally satisfy an Abstraction it was never intended to implement (Go's well-known accidental satisfaction problem). Whether that risk warrants a mitigation mechanism is a language-design question, owned where the conformance mechanism itself is defined. The Type Identity principle stated here — nominal identity within a context — applies at the declaration level; structural satisfaction operates at the conformance level. The two are not contradictory, but their interaction requires careful design.
+**Interaction with structural satisfaction**: A language may realize Abstraction conformance structurally — a Type satisfies an Abstraction when its declared and inherited Methods meet every required signature, without an explicit implementation keyword. Structural satisfaction introduces a tension with nominal identity at the Abstraction layer: a Type might satisfy an Abstraction it was not intended to implement. Nominal identity applies to each Type declaration; structural conformance is a separate relation that may support substitution at an Abstraction-typed position. The language-specific conformance contract owns the signature and intent rules.
 
 ### Type vs Implementation Type
 A programming language type is one possible representation of a modeling Type. They are not the same thing, and conflating them causes two distinct problems:
@@ -146,11 +146,11 @@ Understanding a category should not require understanding its position in a hier
 This principle — graph of semantic relationships, not inheritance hierarchy — extends beyond the Type model. It reflects a foundational modeling decision: concepts are connected through explicit semantic roles, not through taxonomic classification. This same principle is expected to apply across the broader Memar modeling framework and is likely to be reflected in companion documents such as [Modeling](../../../modules/knowledge/modeling/modeling.md) and [Terminology](../../../modules/knowledge/terminology/terminology.md).
 
 #### Capsule — Type with Owned State
-A Capsule is a Type that owns state and the behavior that operates on it.
+A Capsule is a Type role that declares an encapsulation boundary, member Variable Types, and Methods. The declaration does not itself instantiate runtime state or prescribe its representation.
 
-"Owned state" means the Capsule is responsible for the lifecycle and integrity of its data. It controls access to its state and ensures that all modifications preserve its rules. This is ownership in the semantic sense: the Capsule is the authoritative source of truth for the state it contains.
+The Capsule Type governs access to the members named in its schema. Its Methods define the operations through which that state may be read or changed. Runtime state ownership, instance lifecycle, and storage are separate realization contracts.
 
-"Behavior" means the Capsule provides operations that reflect the Type's semantics. A `BankAccount` Capsule does not merely store a balance — it provides `deposit` and `withdraw` operations that enforce business rules. The behavior is part of the Type's contract, not an implementation detail.
+"Behavior" means the Capsule provides operations that reflect the Type's semantics. A `BankAccount` Capsule Type may declare `deposit` and `withdraw` Methods that enforce its business rules. The behavior is part of the Type's contract, not an implementation detail.
 
 #### Method — Type as Callable Behavior
 A Method is a Type that represents executable behavior. It is not a separate concept from Type — it is a Type whose primary semantic role is to be callable.
@@ -167,7 +167,7 @@ The key implications:
 - A body-less Method states a required signature without supplying the behavior.
 - A Method can carry other Methods — one method may compose or delegate to others, forming executable behavior trees.
 
-**Method lifecycle**: A Method has a lifecycle that encompasses definition (signature declaration), composition (attachment to a receiver type and combination with other methods), specialization (override or extension in a satisfying capsule), and execution (invocation). This lifecycle is distinct from the instance lifecycle of a Capsule — a Method is not "created" or "destroyed" at runtime in the same sense — but it constitutes a genuine lifecycle nonetheless: the Method passes through identifiable stages that affect its identity and behavior within the type model.
+**Method lifecycle**: A Method has a lifecycle that encompasses definition (signature declaration), composition (attachment to a receiver type and combination with other methods), specialization (override or extension under an inheriting or conforming Type), and execution (invocation). This lifecycle is distinct from runtime instance lifecycle — a Method is not "created" or "destroyed" at runtime in the same sense — but it constitutes a genuine lifecycle nonetheless: the Method passes through identifiable stages that affect its identity and behavior within the type model.
 
 The "Method as Type" position has consequences for composition of roles: Methods are currently the primary mechanism through which concrete Types satisfy Abstractions. An Abstraction specifies which methods must exist; a concrete Type provides them. Type inheritance may also make a parent's declared methods available on a child without copying their definition or merging Type identity. Whether Methods are the only mechanism through which a concrete Type can satisfy an Abstraction remains open.
 
@@ -180,9 +180,9 @@ An Abstraction can compose other Abstractions, building compound specifications 
 
 Abstractions must use other Abstractions as their arguments and return types — not Capsules — preserving the specification-level abstraction boundary. This ensures that an Abstraction's specification is entirely implementation-agnostic.
 
-Crucially, Abstractions do not contain predefined method bodies. They are pure behavioral specifications. Default implementations (as in Rust traits or Java `default` interface methods) are explicitly rejected — they blur the line between specification and implementation, and introduce implicit behavior routing that contradicts the principle of Explicit Behavior Ownership. This maintains a clean separation: Abstractions define *what*, Capsules define *how*, and Methods are currently the primary mechanism connecting them.
+Crucially, Abstractions do not contain predefined method bodies. They are pure behavioral specifications. Default implementations (as in Rust traits or Java `default` interface methods) are explicitly rejected — they blur the line between specification and implementation, and introduce implicit behavior routing that contradicts the principle of Explicit Behavior Ownership. This maintains a clean separation: Abstractions define *what* is required, and conforming Types provide the required Methods, often through a Capsule's declarations.
 
-A Capsule satisfies an Abstraction by providing every method it requires; how conformance is established is the realizing language's to state. The contract boundary and realization-specific type choices are governed by [Abstraction Contract and Realization Types](./rules/abstraction-contract-types/abstraction-contract-types.md).
+A Type satisfies an Abstraction when its declared and inherited callable Methods meet the required contract; the language defines how conformance is established. The contract boundary and realization-specific Type choices are governed by [Abstraction Contract and Realization Types](./rules/abstraction-contract-types/abstraction-contract-types.md).
 
 #### Scope — Type as Semantic Boundary
 A Scope is a Type that delimits a semantic boundary within which names, relationships, ownership rules, and visibility constraints are established.
@@ -198,24 +198,24 @@ The roles Capsule, Method, Abstraction, Scope, and Variable Type are Type-level 
 
 | Relation | From → To | Nature |
 |---|---|---|
-| satisfies | Capsule → Abstraction | provides all required methods |
+| inherits | Variable Type → declared parent Type | child keeps its identity and gains the parent's declared structure and callable Methods |
 | attaches to | Method → Capsule / Abstraction / Method | receiver binding |
 | extends | Abstraction → Abstraction | requirement inclusion |
-| inherits | Variable Type → Type | child keeps its identity and gains the parent's declared structure and callable methods |
+| substitutes for | child Type → declared parent Type | explicit inheritance permits a child Type to be used where its parent is required |
 | conforms to | Type → Abstraction | meets the Abstraction contract and may substitute where that contract is declared |
 
 These categories share the foundational properties of Type — identity, contract, and composability — but differ in what they own and what role they play. The key relationships:
 
-- **Method currently connects Capsule and Abstraction**: An Abstraction declares required methods; a Capsule provides their implementations. The method is the unit of composition — it is what Abstractions require and what Capsules provide. Whether this is the sole bridging mechanism, or whether other constructs may serve comparable roles in the future, remains open.
-- **Capsule satisfies Abstraction**: By providing all required methods with matching signatures.
+- **Methods connect Types to Abstractions**: An Abstraction declares required Methods; a conforming Type provides them directly or inherits them. The Method is the unit of composition — it is what Abstractions require and what Types provide.
+- **Type conforms to Abstraction**: By providing the required Methods with matching signatures, including Methods inherited from an explicit parent.
 - **Abstraction extends Abstraction**: Via inclusion, requirements flow. This is contract extension, distinct from Type inheritance.
 - **Variable Type inherits from a declared parent Type**: the parent's declared structure and methods are available through the child; each method still has one source owner, and a child may override under compatible signature rules.
-- **Abstraction conformance remains separate**: satisfying an Abstraction permits use at a position whose contract names that Abstraction. It does not make two conforming concrete Types identical, nor does conformance by itself permit a value where a concrete parent Type is required.
+- **Abstraction conformance remains separate from inheritance**: conformance permits use where that Abstraction is required. Explicit inheritance permits use where the declared parent Type is required. Neither relation merges Type identities, and conformance alone does not make two conforming Types interchangeable at a concrete-Type position.
 - **Method can attach to any Type**: Not only Capsules — methods can be defined on Abstractions (defining the required signature) and on other Methods.
 
 Role names do not themselves imply subtyping. A source declaration establishes the parent edge; a conformance judgment establishes Abstraction substitutability. Both preserve the identities of the participating Types.
 
-A Capsule satisfies every Abstraction whose required methods its own definition provides — satisfaction is judged one Abstraction at a time, wherever that Abstraction's type is required, and nothing in the model limits how many a single Capsule satisfies. Where two Abstractions require the same method name, the Capsule's one method of that name answers both when their signatures agree and neither when they differ: a Method is a Type whose identity is its declared name within a context, so two same-named requirements of different structure are a modeling conflict between the two Abstractions, and no mechanism merges them into one method.
+A Type satisfies each Abstraction whose required signatures its declared and inherited callable Methods meet. Satisfaction is judged one Abstraction at a time, wherever that Abstraction is required; a Type may satisfy more than one. If two Abstractions require the same Method name, one Method can meet both when their signatures agree and neither when they differ. A Method is a Type with its own identity, so incompatible same-named requirements remain a modeling conflict; no mechanism merges them.
 
 #### Why These Type Roles?
 Not every concept that participates in the Type model earns its own role. A role is justified when it represents an independent responsibility not already expressed by specialization, composition, or usage of an existing role. Capsule, Method, Abstraction, Scope, and Variable Type are the current roles; the Variable Type role gives a named Type identity to a variable contract while leaving runtime binding and instance creation to their own domains.

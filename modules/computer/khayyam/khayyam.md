@@ -39,7 +39,7 @@ Khayyam source units use `.kh`. An inclusion names a source through a URI; how a
 
 Each declaration form is written on one line; a `vr` parent must be on that line. Braced bodies may span lines, and each command in a method body ends at its line break.
 
-An identifier starts with a Unicode letter or `_`, followed by Unicode letters, decimal digits, or `_`; names are case-sensitive. A quoted form contains no quote or line break. It is used for an inclusion URI or in a call argument position; it is not a general string literal. [Method](./method/method.md#type-level-arguments-for-sc-and-mt) explains quoted call arguments and [Modularity](./modularity/modularity.md#dependency-resolution-and-companion-manifest) explains inclusion URIs.
+An identifier starts with a Unicode letter or `_`, followed by Unicode letters, decimal digits, or `_`; names are case-sensitive. A quoted form contains no quote or line break. It is used for an inclusion URI or in a call argument position; it is not a general string literal. [Method](./method/method.md#type-level-arguments-for-sc-and-mt) explains quoted call arguments, [Compiler](../compiler/compiler.md#what-a-quoted-form-hands-over) defines the value a quoted form hands to a call, and [Modularity](./modularity/modularity.md#dependency-resolution-and-companion-manifest) explains inclusion URIs.
 
 ### Type
 A Type is the named domain contract defined by the [Type module](../type/type.md#definition-of-type). Khayyam’s `tp` forms make those identities and their relationships explicit. A local Type definition has its own `Type_Identifier`; importing it with `in` refers to that same identity rather than creating another. Human-facing names belong to the Type’s naming model ([Quiddity](../type/protocol/quiddity.kh)).
@@ -137,7 +137,7 @@ The grammar expresses general forms such as Types, Methods, Abstractions, Capsul
 The language specification states source forms and their meaning. Tool-specific conventions and framework policies belong to their respective systems; they do not add language syntax or alter a Type identity.
 
 ### Execution Semantics Philosophy
-Khayyam aims to keep source-level behavior explicit, while leaving execution mechanisms to the runtime contract. A source declaration states what a Type or Method means; the runtime selects how it is realized in its environment. This allows one language model to be realized on different hosts without requiring a Khayyam-owned virtual machine.
+Khayyam aims to keep source-level behavior explicit and predictable while leaving execution mechanisms to the runtime contract. A source declaration states what a Type or Method means; the runtime selects how it is realized in its environment. This avoids making operating-system behavior an implicit language contract and permits one language model to be realized on different hosts without requiring a Khayyam-owned virtual machine.
 
 ### Behavior Over Type Identity
 A concrete Type and an Abstraction remain distinct identities. Where a contract names an Abstraction, any conforming Type may satisfy that position under the language’s conformance rules. Where a contract names a concrete Type, substitution follows the explicit inheritance relation and the applicable contract. See [Type](../type/type.md#categories-of-type) and [Polymorphism](./polymorphism/polymorphism.md).
@@ -149,13 +149,13 @@ Khayyam realizes the Type model through five roles: Variable Type, Capsule, Meth
 Khayyam is intended to express a system’s named concepts and the relations among them, rather than provide a large collection of implicit runtime conveniences. The Type model and its owning domains carry that architectural context; this document focuses on the language forms used to express them.
 
 #### Long-Term Architectural Potential
-Whether future constructs belong in the language depends on whether they express a general source-level relationship. Organization-specific policy, a host’s execution mechanism, and one protocol’s vocabulary remain outside the grammar unless they define such a general relationship.
+Khayyam favors architectural longevity over short-term feature completeness, accepting more upfront modeling effort when it makes a long-lived system clearer; this can be costly for a short-lived prototype. Organization-specific policy, a host’s execution mechanism, and one protocol’s vocabulary remain outside the grammar unless they define such a general relationship.
 
 ### Self-Documenting Code and Naming
 A declaration’s Type name identifies the concept it declares. A Method’s name and signature state its operation and contract; language-specific naming conventions and Type human-facing metadata are owned by the [Type naming model](../type/protocol/quiddity.kh) and the organization’s rules. The grammar does not turn comments or prose into declaration identity.
 
 ### Syntactic Atomicity and Semantic Clarity
-Each source form should communicate one semantic role. The declaration table above distinguishes defining a Type, including an existing Type, and declaring a scoped construct; the corresponding Type and runtime identities remain separate in the semantic model.
+Each source form should communicate one semantic role. Clear boundaries reduce overloaded meanings and context-dependent interpretation, making source easier for people and tools to understand, validate, transform, and maintain. This is a design aim whose practical benefit should be assessed through use, not assumed from the principle alone.
 
 ### Domain Modeling Principles
 A Type earns its identity from the domain contract it names, not merely from a convenient syntax keyword. The general modeling method is owned by [Modeling](../../knowledge/modeling/modeling.md); Khayyam supplies the source forms that express the resulting Types and relationships.
