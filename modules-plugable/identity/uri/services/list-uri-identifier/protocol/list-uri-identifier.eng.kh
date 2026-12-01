@@ -10,9 +10,9 @@ tp Domain mt (self List_URI_Identifier) () (value String) {
 }
 
 tp Summary mt (self List_URI_Identifier) () (value String) {
-    CharacterRun_From.FromCharacterRun("Lists a page of URI_Identifier relations for one Identifier")(value, VoidError)
+    CharacterRun_From.FromCharacterRun("Lists a page of DataModel records for one Identifier")(value, VoidError)
 }
 
 tp Overview mt (self List_URI_Identifier) () (value String) {
-    CharacterRun_From.FromCharacterRun("Returns only the URI_Identifier relations whose target is the request's Identifier. The offset and limit page the result; the response carries the version count reported for that relation listing.")(value, VoidError)
+    CharacterRun_From.FromCharacterRun("Returns only the DataModel records whose target is the request's Identifier. The offset and limit page the result; the response carries the version count reported for that listing.")(value, VoidError)
 }

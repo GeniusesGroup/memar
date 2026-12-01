@@ -1,10 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
-tp URI_Identifier in "modules-plugable/identity/uri/protocol/uri_identifier.kh"
+tp DataModel in "modules-plugable/identity/uri/protocol/data_model.kh"
 
 tp Add_URI_Identifier_Response ab {
     Process_Response
 }
 
-tp GetRelation mt (self Add_URI_Identifier_Response) () (relation URI_Identifier)
+tp GetDataModel mt (self Add_URI_Identifier_Response) () (record DataModel)

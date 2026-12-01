@@ -14,5 +14,5 @@ tp Summary mt (self Add_URI_Identifier) () (value String) {
 }
 
 tp Overview mt (self Add_URI_Identifier) () (value String) {
-    CharacterRun_From.FromCharacterRun("Adds one URI_Identifier relation from the request's URI to its Identifier. A spelling already associated with another Identifier is refused. The service records the request identity and asked-at time. It does not mint the Identifier or rewrite an existing association.")(value, VoidError)
+    CharacterRun_From.FromCharacterRun("Adds one DataModel record from the request's URI to its Identifier. A spelling already associated with another Identifier is refused. The service records the request identity and asked-at time. It does not mint the Identifier or rewrite an existing association.")(value, VoidError)
 }

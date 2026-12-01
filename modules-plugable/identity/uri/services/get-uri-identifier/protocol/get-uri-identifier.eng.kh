@@ -10,7 +10,7 @@ tp Domain mt (self Get_URI_Identifier) () (value String) {
 }
 
 tp Summary mt (self Get_URI_Identifier) () (value String) {
-    CharacterRun_From.FromCharacterRun("Gets the URI_Identifier relation for one URI spelling")(value, VoidError)
+    CharacterRun_From.FromCharacterRun("Gets the DataModel record for one URI spelling")(value, VoidError)
 }
 
 tp Overview mt (self Get_URI_Identifier) () (value String) {
