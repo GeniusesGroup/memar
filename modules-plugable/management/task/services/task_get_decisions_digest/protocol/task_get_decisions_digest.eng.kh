@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Task_Get_Decisions_Digest in "./task_get_decisions_digest.kh"
 
 tp Domain mt (self Task_Get_Decisions_Digest) () (s String) {

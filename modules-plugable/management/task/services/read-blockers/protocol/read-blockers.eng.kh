@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Task_ReadBlockers in "modules-plugable/management/task/services/read-blockers/protocol/read-blockers.kh"
 
 tp Domain mt (self Task_ReadBlockers) () (s String) {
@@ -17,5 +17,5 @@ tp UserActionNote mt (self Task_ReadBlockers) () (s String) {
     CharacterRun_From.FromCharacterRun("")(s, VoidError)
 }
 tp DevActionNote mt (self Task_ReadBlockers) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Legacy graph-side simulation only; remove after the corresponding core Graph Task service is realized and its callers are migrated.")(s, VoidError)
 }

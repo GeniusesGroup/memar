@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Write_Rule in "modules-plugable/process/rule/widgets/write-rule/protocol/write-rule.kh"
 
 tp Domain mt (self Write_Rule) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Write_Rule) () (s String) {
 }
 
 tp Overview mt (self Write_Rule) () (s String) {
-	CharacterRun_From.FromCharacterRun("Keeps the title and the labels on the rule's identifier. Reads whether the content has a text, and when it has none asks the text service to create that text and links it. When the content has a text, this call does not write. The stored text is the source from which the rule's services are developed; this call does not run them. A refusal is that service's refusal, and a call that already succeeded remains.")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Creates the Rule_Type_Identifier and Module_Type_Identifier Type_Is facets on the same Rule_Identifier, keeps its title, writes explanatory Text through Text.Write_Text, attaches it to Content through Content.Add_Has_Text, resolves the same identity as a Module through Modularity.Resolve_Module_Identifier, and relates the explanatory Content to that Module through Modularity.Add_Content_To_Module. It does not attach Labels to the Rule identifier. Each owner retains its data and the widget composes the owner services without duplicating writes.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Write_Rule) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Write_Rule) () (s String) {
 }
 
 tp DevActionNote mt (self Write_Rule) () (s String) {
-	CharacterRun_From.FromCharacterRun("Task 20261122-T094649Z-3260. The title and the labels sit on the rule identifier. Pluggable because it composes Title_Keep and because the labels are a choice. The link takes the text identifier Write_Text returns.")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Writes Type_Is(Rule) and Type_Is(Module) for the same identity using their separate stable Type identifiers. Labels belong to Content only. The explanatory Text is part of the Rule Module through the Modularity-owned Content membership relation.")(s, VoidError)
 }

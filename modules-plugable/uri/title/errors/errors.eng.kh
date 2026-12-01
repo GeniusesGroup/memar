@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Title_Error_Empty in "modules-plugable/uri/title/errors/errors.kh"
 tp Title_Error_Multiline in "modules-plugable/uri/title/errors/errors.kh"
 

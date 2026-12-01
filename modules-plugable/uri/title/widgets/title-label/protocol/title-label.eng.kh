@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Title_Label in "modules-plugable/uri/title/widgets/title-label/protocol/title-label.kh"
 
 tp Domain mt (self Title_Label) () (s String) {

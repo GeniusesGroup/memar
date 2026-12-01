@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Task_Writer_Stamp in "modules-plugable/management/task/protocol/task-writer-stamp.kh"
 
 tp Domain mt (self Task_Writer_Stamp) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Task_Writer_Stamp) () (s String) {
 }
 
 tp Overview mt (self Task_Writer_Stamp) () (s String) {
-    CharacterRun_From.FromCharacterRun("The Type_UUID of the module that owns the shape a task was written in. A task with no stamp is counted as written by the first generation. Only the memory model, the adapter and the conversion service read it; the count is what retiring a generation asks.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The Type_Identifier of the module that owns the shape a task was written in. A task with no stamp is counted as written by the first generation. Only the memory model, the adapter and the conversion service read it; the count is what retiring a generation asks.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Task_Writer_Stamp) () (s String) {

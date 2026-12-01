@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Intake in "modules-plugable/management/task/widgets/intake/protocol/intake.kh"
 
 tp Domain mt (self Intake) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Intake) () (s String) {
 }
 
 tp Overview mt (self Intake) () (s String) {
-    CharacterRun_From.FromCharacterRun("Tentative. Asks pluggable Text_Find_Holders (text/retrieval) with text, Type_Identifier field predicates, and a composition-bound Text_Index_Score_Service; prints hits without holding the maker on the first build; then ensure-parts. Retrieval is optional — not kernel Text. No scoring method is fixed here. Agents do not page task ids to hunt duplicates.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Uses pluggable Text_Find_Holders to find bounded, ranked Content identities before ensuring a new Task. It receives identities only; retrieval keeps matched Text identifiers and scores internal. Task Intake consumes the Text and Content owner contracts without reading stored text or enumerating Task records itself.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Intake) () (s String) {
