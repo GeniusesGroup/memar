@@ -7,9 +7,9 @@ Start Date: 2026-11-09
 A rule of this repository, held for [Type](../../type.md), for the operational checks of [Explicit Behavior Ownership](../../type.md#explicit-behavior-ownership). It applies when designing, implementing, or reviewing methods on Types.
 
 ## The rule
-- **Every method has exactly one visible owner.** Before touching shared behavior, answer from source alone: Where was this behavior defined? Why is it available on this component? Who owns it? If any answer needs an inheritance walk, a mental macro expansion, or documentation beyond the source, visibility has already failed.
+- **Every method has exactly one definition owner.** A method inherited through an explicit Type parent remains owned by its declaring Type; the child does not receive a copied definition. The source-level parent relation and method lookup must be navigable so readers and tools can answer where the method was defined and why it is available on the child.
 - **Never default-implement.** If many components share logic, generate their explicit methods from the single source of truth — generated members must be visible and auditable.
-- **Delegate visibly:** the delegating component's source names the target, so what, where, and why are readable in place. Navigating to the target's internals is for depth, not discovery.
+- **Delegate visibly where behavior is forwarded by composition:** the delegating component's source names the target. Inheritance is a separate declared Type relation, not delegation.
 - **Multiple delegation targets are fine** when each relationship is explicit in source.
 - **No runtime injection:** dynamic proxies or reflection-added methods violate ownership — the source must reflect the full method set.
 - **Generation and macro boundary:** if expanded behavior is not readable and navigable without special tooling, reject it or make it transparent.
@@ -22,5 +22,5 @@ Absorbed from the former Type Practice companion; the Explanation states the pri
 An organization may keep implicit behavior transfer and remain outside this rule; it then accepts ownership ambiguity as a standing cost.
 
 ## What this rule does not claim
-- It does not forbid Abstraction extension that transfers requirements without bodies.
+- It does not prohibit explicit Type inheritance or Abstraction extension. Inheritance must preserve independent Type identities, one method definition owner, and navigable lookup.
 - It is enforced by no check this repository runs today.

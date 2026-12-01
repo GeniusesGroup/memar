@@ -2,7 +2,7 @@
 
 tp Abstractions in "modules/computer/type-abstraction/protocol/abstractions.kh"
 tp Type_LifeCycle in "modules/computer/type/protocol/life-cycle.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 
 tp Type_LifeCycle_Alpha cp {
 }

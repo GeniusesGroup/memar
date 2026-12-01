@@ -1,77 +1,81 @@
 ---
-Title: "Variable"
+Title: "Type Variable"
 ---
-# Variable
+# Type Variable
 
 ## Abstract
 
-A Variable is an identified, typed participant through which a program names and accesses an instance. Its declaration, runtime identity, local name, declared value Type, and reference target are distinct facts. Khayyam's `vr` syntax realizes Variable declarations; the meaning of Variable identity and ownership belongs to this domain.
+A Variable is a Type role for a named contract through which a program identifies and accesses an instance. A Variable Type has its own Type identity and may inherit the structure and callable methods of a parent Type. It is not a runtime binding, memory location, reference target, or encoded value.
 
 ## Overview
 
-A Variable declaration describes a named role and a declared-value Type. A runtime Variable is one identified occurrence of that declaration. The declaration Type and the value Type are different identities, and neither is the identity of the runtime Variable or its referent.
+Khayyam realizes this role with a Type declaration such as:
 
-## Variable as logical reference
+```khayyam
+tp left vr { URI }
+tp right vr { URI }
+```
 
-A Variable is not the storage location or encoded bytes of its value. It is the domain-level reference through which a named program role reaches an instance. Storage layout and encoded representation belong to Memory and the value Type's codec. The relation from a Variable to its referent, target lookup, and any replacement of that target belong to Memory/Reference and the authority of the owning Type. The Variable's identity does not by itself grant permission to rebind it.
+`left` and `right` are independent Type identities with the inherited `URI` contract. Their names are Type-level names, carried by the Type naming model ([Quiddity](../type/protocol/quiddity.kh)); they are not names minted for runtime bindings. If two declarations have the same parent and structure, they remain distinct when their Type identities differ. Conversely, importing one declaration into many contexts preserves its identity, as with a shared `Task_Identifier` Type.
 
-## Definition and runtime identities
+The Variable concept itself builds on the general Type contract through the Abstraction declared in [`variable-declaration.kh`](protocol/variable-declaration.kh): `Variable` composes `Type`. This contract-level extension makes Type identity part of the Variable concept; it is distinct from a Khayyam `vr` declaration, which defines a child Type with an explicit parent and its own `Type_Identifier`.
 
-The model distinguishes four identities that source syntax can make easy to conflate:
+The parent relation gives a child Type access to its parent's declared structure and callable method set. The child's identity is not replaced by the parent's identity, and methods remain owned by the Type where they were declared. Where a contract names an Abstraction, any Type satisfying that Abstraction may be used under the Abstraction-conformance rules. Type inheritance and Abstraction conformance are separate relations; neither makes distinct Type identities equal. Khayyam specifies these relations in [Inheritance](../khayyam/inheritance/inheritance.md).
 
-| Identity | Meaning | Current contract |
+## Type, instance, reference, binding and membership
+
+| Concept | Meaning | Owner |
 | --- | --- | --- |
-| Type identity | A Type definition | `Type_Identifier` identifies the definition. |
-| Variable declaration identity | A definition-time Variable declaration | `Variable_Declaration` is a Type and has its own `Type_Identifier`. Its `Quiddity.Name` is the declared local name. |
-| Declared-value Type identity | The Type of the value the declaration describes | `GetDeclaredValueTypeIdentifier` returns this separate `Type_Identifier`; it is not the declaration's identity. |
-| Runtime Variable identity | A runtime Variable occurrence | `Variable_Identifier` identifies the Variable occurrence; the Variable also carries its declaration Type identity. |
+| Type identity | The stable identity of one Type definition, including a Variable Type or its parent | Type domain; addressed by `Type_Identifier` |
+| Instance identity | The identity of one value conforming to a Type | The value's runtime/owning domain; distinct from `Type_Identifier` |
+| Runtime reference identity | The identity of one runtime `Variable_Reference` occurrence | Memory/Reference; addressed by `Variable_Identifier`, distinct from the referenced instance and its Type |
+| Binding identity | The identity of a source-name-to-reference association, if a runtime models one | Scope/runtime or Memory/Reference; not intrinsic to the Variable Type or its `Variable_Identifier` |
+| Capsule membership | The relation declaring a Variable Type as a member of a Capsule Type | Field/Capsule schema relation; it introduces no Field or slot identity |
 
-The local name is not a stable Type identity, and a Type identity is not an instance identity. Two declarations that describe values of the same Type have distinct declaration identities. Runtime Variables created from the same declaration have distinct `Variable_Identifier` values.
+`Type_Identifier` identifies a Type definition. `Types.GetByID` resolves that definition; it does not resolve an instance, runtime reference, source binding, referent, or Capsule membership. Whether a binding remains stable while its reference target changes is a Memory/Reference and runtime contract. This Type role does not own `Variable_Identifier`.
 
-## Variable declaration and Variable
+## Membership in Fields
 
-`Variable_Declaration` is the definition-time contract. It inherits `Type`, so a declaration has a Type identity and the naming supplied through the Type model; it separately names the Type of its declared value. This makes a Variable declaration a Type-level concept without making every runtime `vr` occurrence a new Type definition.
+A Capsule schema may refer to Variable Types declared independently:
 
-The existing `Types.GetByID` boundary resolves Type definitions. Under this model, a Variable declaration's `Type_Identifier` resolves the declaration Type; `GetDeclaredValueTypeIdentifier` names another Type whose identifier is resolved separately. Lookup identifies definitions and does not construct either runtime value. Runtime Variables are not members of a global Type or Variables registry by virtue of their `Variable_Identifier`.
+```khayyam
+tp left vr { URI }
+tp right vr { URI }
 
-`Variable` is the runtime occurrence. It composes `Variable_Declaration`, `Container_Element`, and `Observer_Variable_Identifier`. Thus it carries the declaration's Type identity and the distinct identity of this runtime Variable. A declaration can have multiple runtime occurrences, for example two capsule members declared with the same value Type.
+tp Pair cp {
+    left
+    right
+}
+```
 
-The word *binding* can refer to the association between a source name and the Variable identity, or to the association between a Variable and its referent. Those are different relationships. This domain identifies the Variable; it does not define storage, referent lookup, reference replacement, or permission to replace a reference. Those relations belong to Memory/Reference and to the policy of the owning Type. An organization may require a fresh Variable identity for an immutable update or preserve a binding identity for its lifetime; this protocol does not choose between those policies.
+The two member declarations use distinct Type identities even though both inherit from `URI`. A reusable Variable Type can appear in many Capsule schemas when the model intends the same Type identity to recur. `Fields` is the collection view over these memberships, not a value Type and not a unique lookup by parent Type. Its definition-time view refers to Variable Types; any runtime view over values or references is a different realization of membership and identity. The [Field module](../field/field.md) owns this membership collection contract; the Variable module defines the Type role its elements reference.
 
-## Value presence and default use
+There is no independent `Field` entity in this contract. A member's identity is its Variable Type identity; `Container_ElementIndex` is an iteration position, not an identity. A runtime system may represent a member location or reference separately, but that does not add a domain-level Field identity.
 
-Value presence is a property of a Variable declaration, not of the place where the declaration appears. A method-local Variable, a parameter, and a Capsule member can each permit or require a value. An Optional declaration permits its Variable to remain without a value; a read that is not proven to have a value is rejected by the applicable semantic analysis or guarded by an explicit presence check. This rule can be checked before runtime and does not depend on `Fields` membership.
+## Framework policies
 
-The declared-value Type and the Variable declaration have separate default responsibilities. A declared-value Type may provide a value of its own Type through [`Type_DefaultValue[T]`](../type-abstraction/protocol/default-value.kh); that capability does not silently initialize every Variable of that Type. An explicitly supplied initial value is used first. If it is absent and the declaration opts into its declared-value Type's default, that Type must provide [`Type_DefaultValue[T]`](../type-abstraction/protocol/default-value.kh) or the declaration is invalid. If no default is selected, Optional permits absence and each read requires a proven presence; a required Variable must be definitely initialized before a read or before a Capsule instance is accepted. Semantic analysis can check method-local Variables across control-flow paths, while Capsule construction checks member values. A selected default resolves initialization only; Optional still permits the Variable to be without a value later, subject to use-time presence checks.
+Optional presence and default-use selection are policies of a Variable Type, not runtime-variable methods and not Capsule-only rules. The same Variable Type policy applies whether its declaration is used as a Capsule member, a method parameter, or a local Type declaration. Khayyam has no `IsOptional` method requirement or policy syntax; a framework or static analyzer reads the policy associated with the Type identity.
 
-The default-use choice belongs to the Variable declaration because two declarations of the same value Type can make different choices. A custom per-Variable default expression is a separate initialization source and needs an expression contract; the current Variable contract only selects the declared-value Type's [`Type_DefaultValue[T]`](../type-abstraction/protocol/default-value.kh) capability.
+Optionality means the applicable contract permits a value to be absent. It does not prescribe an absence sentinel or a runtime representation. A read is valid only when the analysis can establish presence or the code follows the owning presence-check contract. A required value must be supplied before use; if analysis cannot prove that, it reports the use as invalid. This applies to method-local and parameter contracts as well as Capsule membership.
 
-## Collections and ownership
+Default selection answers how an initial value is obtained when a caller does not provide one. The selection belongs to the Variable Type policy, because two Variable Types that inherit the same parent may choose differently. The value provider belongs to the inherited/value Type contract. If a default is selected but that Type supplies no compatible default, the Variable Type definition is invalid. If no default is selected, a required value must be supplied by the applicable initialization operation before a read; selecting a default does not mean the Variable remains present forever or define later reference replacement.
 
-The Field domain owns the collection views in which Variable declarations and runtime Variables participate. See [Field → Two collection views](../field/field.md#two-collection-views) for their membership and traversal contract.
+Authorization is also a framework policy, not a Khayyam keyword or an `IsAuthorized` method required on each runtime reference. It identifies the protected Type or operation, the caller, the permitted action, and the enforcement point. A Variable Type may have a use policy distinct from its parent Type while inheriting that Type's structure and methods; authorization for an inherited operation follows the policy that owns that operation and the policy governing the use. The [Authorization domain](../authorization/authorization.md) owns the generic authorization contract.
 
-Variable does not own a global `Variables` registry. A Capsule Type owns its declarations; a Capsule instance or method activation owns its runtime Variables; Memory/Reference owns resolution of Variable references. A registry would need a demonstrated lifecycle and lookup responsibility independent of those owners before it belongs in a separate `Variables` collection domain.
+These policies are attached and enforced through framework-owned Type metadata and analysis. They do not add declaration forms, alter `Type_Identifier`, construct runtime instances, or settle runtime reference initialization. Their storage and enforcement phases belong to the applicable policy and analysis domains.
+
+## Runtime boundary
+
+This domain defines the Type role and its identity. It does not define instance construction, reference initialization, target lookup, rebinding, storage, activation stacks, scheduling, or memory reclamation. Those concerns belong to runtime and Memory/Reference contracts. A companion such as `name.runtime.kh` may bind a Type declaration to a particular realization without adding runtime mechanics to the primary Type declaration. No universal GC, stack, or heap strategy follows from the Variable Type role.
 
 ## Responsibility boundary
 
 | Concern | Owner |
 | --- | --- |
-| Variable declaration Type identity and declared-value Type | Variable declaration / Type |
-| Runtime Variable identity | Variable |
-| Optional presence and default-use choice | Variable declaration; the declared-value Type may supply a default through [`Type_DefaultValue[T]`](../type-abstraction/protocol/default-value.kh) |
-| Capsule declaration membership and runtime Fields views | Field domain, composed by Capsule and its instances |
-| Reference target, target lookup, and reference replacement | Memory/Reference and the owning policy |
-| Access to Capsule Type members | The owning Capsule Type and its access policy |
-| Schema cardinality and exclusion | Field schema policies on Variable declarations |
-| Collection occurrence multiplicity | Field_Cardinality counts collection members; the value Type/codec owns internal length |
-
-## Runtime integration boundaries
-
-- Memory/Reference and the language runtime define whether `Variable_Identifier` follows an immutable Variable value or a binding that outlives referent changes.
-- The Field domain owns the membership and traversal views; see [Field → Two collection views](../field/field.md#two-collection-views) for their shared iterator contract and realization boundary.
-- The Field realization enforces the schema cardinality range; value-internal length remains a separate measure.
-- The runtime defines the identity and lifecycle of method-local Variables across repeated activations.
-
-## Khayyam realization
-
-The language's declaration syntax and its rules for scope, initialization, explicit typing, and assignment are stated by [Khayyam](../khayyam/khayyam.md#variable). They are one realization of this domain's Variable contract, not the definition of the Variable concept itself.
+| Variable Type identity, parent relation, and declared contract | Type / Variable Type role |
+| Type-definition lookup by `Type_Identifier` | Type domain and `Types` service |
+| Capsule member declarations and `Fields` iteration | Field/Capsule schema contract |
+| Instance creation and instance identity | Runtime / applicable value owner |
+| Binding, reference identity, target resolution, and replacement | Scope/runtime and Memory/Reference |
+| Optional, default-use, and authorization policy | Framework policy domains and static analysis |
+| Storage layout and encoded representation | Runtime, Memory, and the value Type's Codec |

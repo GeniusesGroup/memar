@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Store_Parameters in "modules/computer/memory/store/protocol/store-parameters.kh"
 
 tp Domain mt (self Store_Parameters) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Store_Parameters) () (s String) {
 }
 
 tp Summary mt (self Store_Parameters) () (s String) {
-    CharacterRun_From.FromCharacterRun("The kind of address and the properties a store is instantiated with")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The bound MemoryAddress type and the properties of one Store instance")(s, VoidError)
 }
 
 tp Overview mt (self Store_Parameters) () (s String) {
-    CharacterRun_From.FromCharacterRun("The kind of address and the properties a store is instantiated with.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The bound MemoryAddress type and the properties of one Store instance.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Store_Parameters) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Store_Parameters) () (s String) {
 }
 
 tp DevActionNote mt (self Store_Parameters) () (s String) {
-    CharacterRun_From.FromCharacterRun("Address length and value length are fixed or any; a dense store holds a value at every address of its capacity, a sparse store holds what was written; compare and write says whether the medium can compare and write one address atomically, which an expectation needs.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The binding declares the Type_Identifier of the MemoryAddress kind this Store accepts. Address length and value length are fixed or any; a dense store holds a value at every address of its capacity, a sparse store holds what was written; compare and write says whether the medium can compare and write one address atomically, which an expectation needs.")(s, VoidError)
 }
