@@ -1,7 +1,5 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Variable_Declaration in "modules/computer/variable/protocol/variable-declaration.kh"
-tp Field_Cardinality_One in "modules/computer/field/protocol/cardinality-one.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 // The File's primary-name declaration. Its declaration Type_Identifier is distinct from String.
@@ -9,9 +7,5 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 // period after at least one preceding character is the separator: `.env` has an empty extension,
 // while `archive.tar.gz` has stem `archive.tar` and extension `gz`. URI locations may carry other
 // names; resolving disagreement is an upper-layer policy.
-tp File_Name ab {
-    Variable_Declaration
-    Field_Cardinality_One
-    String
-}
+tp File_Name vr { String }
 

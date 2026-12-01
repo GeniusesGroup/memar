@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Display in "modules-plugable/computer/memory/display/protocol/display.kh"
 
 tp Domain mt (self Display) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Display) () (s String) {
 }
 
 tp Summary mt (self Display) () (s String) {
-    CharacterRun_From.FromCharacterRun("Formats Graph and store service answers as text for a human or agent to read")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Formats memory-part service answers as text for a human or agent to read")(s, VoidError)
 }
 
 tp Overview mt (self Display) () (s String) {
-    CharacterRun_From.FromCharacterRun("Formats Graph and store service answers as text for a human or agent to read. Not storage, not Path encoding, not Memory View.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Formats memory-part service answers as text for a human or agent to read. Not storage, not Path encoding, not Memory View.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Display) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Display) () (s String) {
 }
 
 tp DevActionNote mt (self Display) () (s String) {
-    CharacterRun_From.FromCharacterRun("Holds a Display_Text_Codec. FormatSides, FormatSide, FormatGetSide and FormatParts turn typed service answers into text. Fields and part bytes stay opaque. Must not invent dump wrappers. Not Memory_Parts_Format and not Graph_Layout_Value_Codec.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Holds a Display_Text_Codec. FormatParts turns a typed memory-parts answer into text. Part bytes stay opaque. Must not invent dump wrappers. Not Memory_Parts_Format.")(s, VoidError)
 }

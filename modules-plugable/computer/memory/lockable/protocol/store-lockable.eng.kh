@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Store_Lockable in "modules-plugable/computer/memory/lockable/protocol/store-lockable.kh"
 
 tp Domain mt (self Store_Lockable) () (s String) {

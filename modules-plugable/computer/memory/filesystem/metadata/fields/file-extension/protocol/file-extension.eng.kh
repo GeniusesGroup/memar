@@ -2,7 +2,7 @@
 
 tp File_Extension in "modules-plugable/computer/memory/filesystem/metadata/fields/file-extension/protocol/file-extension.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Domain mt (self File_Extension) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self File_Extension) () (s String) {
 }
 
 tp Overview mt (self File_Extension) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_Extension is a Variable_Declaration whose declared value Type is String and whose Field_Cardinality_Optional policy permits zero or one runtime Variable occurrence per File. An empty String means the primary name is explicitly extensionless, while zero occurrences means no extension value was recorded. URI aliases may use different path names or suffixes.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_Extension is a Variable Type that inherits String and keeps an independent Type_Identifier. Optional presence and default-use are framework policies over this Type and are checked by the applicable static analysis. URI aliases may use different path names or suffixes.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_Extension) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self File_Extension) () (s String) {
 }
 
 tp DevActionNote mt (self File_Extension) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use the zero-or-one cardinality range; no separate optional-presence policy is needed.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Keep File_Extension-specific presence and default policies with filesystem metadata; do not impose them on other Fields collections.")(s, VoidError)
 }

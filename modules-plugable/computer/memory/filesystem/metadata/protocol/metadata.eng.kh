@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp File_Metadata in "modules-plugable/computer/memory/filesystem/metadata/protocol/metadata.kh"
 
 tp Domain mt (self File_Metadata) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self File_Metadata) () (s String) {
 }
 
 tp Overview mt (self File_Metadata) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_Metadata exposes runtime Fields, an ordered view of Variable occurrences for one File. A Variable's declaration identity is distinct from its declared-value Type_Identifier and its runtime Variable_Identifier. The Field domain owns the two schema/runtime collection views and schema policies; Filesystem gives them File-specific meaning, including the reserved File_Metadata_Revision declaration.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_Metadata exposes the runtime Fields view for one File. Its definition-time membership names Variable Types; its runtime view contains references to instances of those Types. A Variable Type_Identifier and a runtime reference identifier are distinct identities. The Field domain owns the shared schema/runtime collection views; Filesystem owns File-specific metadata structure and rules, including the reserved File_Metadata_Revision Variable Type.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_Metadata) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self File_Metadata) () (s String) {
 }
 
 tp DevActionNote mt (self File_Metadata) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use runtime Variable occurrences for metadata values and preserve File_Metadata_Revision coherence in File-specific mutation.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use runtime references to Variable-Type instances for metadata values and preserve File_Metadata_Revision coherence in File-specific mutation.")(s, VoidError)
 }

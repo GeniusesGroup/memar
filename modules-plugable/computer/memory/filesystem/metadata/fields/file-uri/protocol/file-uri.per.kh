@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp File_URI in "modules-plugable/computer/memory/filesystem/metadata/fields/file-uri/protocol/file-uri.kh"
 
 tp Domain mt (self File_URI) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self File_URI) () (s String) {
 }
 
 tp Summary mt (self File_URI) () (s String) {
-    CharacterRun_From.FromCharacterRun("اعلان Variable که رخدادهای زمان اجرای آن به مقدارهای URI مکان ارجاع می‌دهند")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Variable Typeای که از URI ارث می‌برد و هویت Type مستقل خود را دارد")(s, VoidError)
 }
 
 tp Overview mt (self File_URI) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_URI یک Type از Variable_Declaration است. Type_Identifier اعلان هویت عضو schema را مشخص می‌کند و Type مقدار ارجاع‌شده URI است؛ مقدار URI/MemoryAddress مکان را مشخص می‌کند، نه خود منبع File را. هر File می‌تواند صفر یا چند رخداد Variable برای این اعلان داشته باشد و هر رخداد Variable_Identifier مستقل دارد. اعلان File_Name جداست؛ نام مسیر URI می‌تواند متفاوت باشد و سیاست تعارض متعلق به لایه‌های بالاتر است.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_URI یک Variable Type است که از URI ارث می‌برد و Type_Identifier مستقل خود را دارد. ساختار و متدهای URI به ارث می‌رسند؛ هویت نمونه و رفرنس را runtime و Memory/Reference تعیین می‌کنند. URI/MemoryAddress مکان را مشخص می‌کند، نه خود منبع File را. File_Name یک Variable Type جداست؛ نام مسیر URI می‌تواند متفاوت باشد و سیاست تعارض متعلق به لایه‌های بالاتر است.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_URI) () (s String) {

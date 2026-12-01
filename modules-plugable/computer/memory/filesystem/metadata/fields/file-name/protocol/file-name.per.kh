@@ -2,7 +2,7 @@
 
 tp File_Name in "modules-plugable/computer/memory/filesystem/metadata/fields/file-name/protocol/file-name.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Domain mt (self File_Name) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self File_Name) () (s String) {
 }
 
 tp Overview mt (self File_Name) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_Name یک Type از Variable_Declaration است که Type مقدار ارجاع‌شده‌اش String است. Type_Identifier اعلان از Type_Identifier رشته و Variable_Identifier هر رخداد runtime جداست. هر File دقیقاً یک رخداد Variable برای این اعلان دارد. File_Name بخش اصلی نام را نگه می‌دارد و پسوند را شامل نمی‌شود؛ پسوند اعلان مستقل File_Extension است. URIها ممکن است نام دیگری داشته باشند؛ حل تعارض سیاست لایه بالاتر است.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_Name یک Variable Type با هویت Type مستقل است که از String ارث می‌برد. File_Name بخش اصلی نام را نگه می‌دارد و پسوند را شامل نمی‌شود؛ File_Extension هویت Variable Type جداگانه دارد. URIها ممکن است نام دیگری داشته باشند؛ حل تعارض سیاست لایه بالاتر است.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_Name) () (s String) {

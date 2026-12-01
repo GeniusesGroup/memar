@@ -2,7 +2,7 @@
 
 tp File_Name in "modules-plugable/computer/memory/filesystem/metadata/fields/file-name/protocol/file-name.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Domain mt (self File_Name) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self File_Name) () (s String) {
 }
 
 tp Overview mt (self File_Name) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_Name is a Variable_Declaration Type whose declared value Type is String. Its declaration Type_Identifier is distinct from the String Type_Identifier and from each runtime Variable_Identifier. A File has exactly one runtime Variable occurrence for this declaration. File_Name stores the primary name stem and excludes the extension, which is a separate File_Extension declaration. URI locations may carry other names; conflict resolution belongs to upper-layer policy.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_Name is a Variable Type that inherits String and keeps an independent Type_Identifier. File_Name stores the primary name stem and excludes the extension, which has its own Variable Type identity. URI locations may carry other names; conflict resolution belongs to upper-layer policy.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_Name) () (s String) {
