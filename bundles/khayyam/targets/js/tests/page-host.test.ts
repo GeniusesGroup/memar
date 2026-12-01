@@ -84,7 +84,7 @@ test("a unit the link map names is compiled from its own source, since the page 
   const map: LinkMap = {
     [LIBRARY]: {
       module: "x/lib/text.js",
-      protocol: "docs/khayyam/khayyam.md",
+      protocol: "modules/computer/khayyam/khayyam.md",
       checked: [{ requirement: "a stand-in", at: "Method" }],
       declares: { Text: { kind: "capsule" } },
       provides: { Text: "Text" },

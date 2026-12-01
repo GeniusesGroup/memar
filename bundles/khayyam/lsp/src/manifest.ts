@@ -8,7 +8,7 @@
 //
 // **The declaring file is the boundary, which is what the earlier two attempts at a boundary
 // were not.** The first stopped at the directory holding `.agents`, which made a walk's end
-// depend on a spelling. The second stopped at this repository's `MEMAR_ROOT`, which names
+// depend on a spelling. The second stopped at this repository's `MEMAR_REPO`, which names
 // where *Memar's source* sits on a machine — so in a project that merely uses Memar, which is
 // what a framework is for, it names nothing about that project at all, and a criterion that
 // answers for the framework rather than for the project is the storage engine's mistake in a
@@ -95,12 +95,12 @@ export interface Walked {
 
 /** Where the walk stops when this project has said so in advance, which is the one thing a
  *  declaring file cannot express: that a project's files live inside another project's tree
- *  and the walk should not leave this subtree. `MEMAR_ROOT` is read because it is the only
+ *  and the walk should not leave this subtree. `MEMAR_REPO` is read because it is the only
  *  such statement that exists, and it is a statement about **this** repository — a project
  *  that uses Memar states its own, or names a subtree of its own.
  */
 export function statedBoundary(): string | undefined {
-  const told = process.env.MEMAR_ROOT;
+  const told = process.env.MEMAR_REPO;
   return told === undefined || told.length === 0 ? undefined : told;
 }
 

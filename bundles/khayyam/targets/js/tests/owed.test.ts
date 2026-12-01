@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 // One pending Test per capability the plan still lists as owed
-// (modules/process/test/test.practice.md#the-cycle → Pending). Each title carries
+// (modules/process/test/rules/test-development-cycle/test-development-cycle.md#development-cycle → Pending). Each title carries
 // `owed:<id>`, the identifier the document's `Owed: <id>` line carries
 // (modules/knowledge/documentation/documentation.md → Owed or planned capability), and each is `todo`: it
 // still runs, and a todo that passes is the runner telling a reader that the
@@ -20,12 +20,12 @@ import { emitUnit } from "../src/emit.ts";
 import { checkLinks, readLinkMap } from "../src/link.ts";
 import { compileProgram } from "../src/program.ts";
 import { run } from "../src/run.ts";
-import type { FileSystem } from "../../../core/src/frontend.ts";
+import type { SourceResolver } from "../../../core/src/frontend.ts";
 
 const REPOSITORY = new URL("../../../../../", import.meta.url);
 const DEMO = "bundles/khayyam/targets/js/demo/greeting.kh";
 
-const repository: FileSystem = {
+const repository: SourceResolver = {
   read: (path) => {
     try {
       return readFileSync(new URL(path, REPOSITORY), "utf8");

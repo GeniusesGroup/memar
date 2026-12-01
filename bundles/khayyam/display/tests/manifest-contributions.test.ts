@@ -284,7 +284,7 @@ test("a manifest that omits a role's super type is refused, and so is one that d
   const declared = manifestWith((manifest) => {
     manifest.contributes.semanticTokenTypes.push({
       id: "scope",
-      description: "A Scope, this language's own fourth category of Type.",
+      description: "A Scope, this language's own fifth role of Type.",
     });
   });
   const rooted = run(CONTRACT, declared);

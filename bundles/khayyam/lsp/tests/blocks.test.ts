@@ -15,9 +15,9 @@ const linesOf = (source: string) => itemsOnLine(source).get(0) ?? [];
 
 /** What a body declaring a name on a line holds for it: the identity, the sentence
  *  saying so, and the place the name stands. A block holds the role as well as the
- *  place because a body holds a `method-local` and a `scope`, which are two identities
+ *  place because a body holds a `variable-type` and a `scope`, which are two identities
  *  and not one name in two positions. */
-const local = (line: number, role = "method-local"): Declared => ({
+const local = (line: number, role = "variable-type"): Declared => ({
   role,
   origin: `the variable on line ${line} declared in this body`,
   place: { line, startChar: 1, length: 4 },

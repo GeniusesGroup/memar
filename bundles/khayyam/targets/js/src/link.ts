@@ -1,4 +1,4 @@
-import type { FileSystem } from "../../../core/src/frontend.ts";
+import type { SourceResolver } from "../../../core/src/frontend.ts";
 
 /** A parameter as a method signature writes it: a name and the type it carries. */
 export interface SignatureParam {
@@ -120,7 +120,7 @@ function entryProblems(uri: string, entry: unknown): string[] {
 function declarationProblems(name: string, declaration: unknown): string[] {
   if (!isRecord(declaration)) return [`${name} is declared with no shape`];
   const kind = declaration["kind"];
-  if (kind === "capsule" || kind === "abstraction") return [];
+  if (kind === "capsule" || kind === "abstraction" || kind === "variable-type") return [];
   if (kind !== "method") return [`${name} is declared as neither a capsule, an abstraction, nor a method`];
   const problems: string[] = [];
   if (typeof declaration["owner"] !== "string" || declaration["owner"] === "") {
@@ -185,7 +185,7 @@ function sectionsOf(document: string): Set<string> {
  *  section the document does not have. A check is only worth recording if the
  *  document can be opened at it, so an anchor no document carries is a fault of
  *  the record and not of the implementation it describes. */
-export function checkLinks(map: LinkMap, files: FileSystem): LinkProblem[] {
+export function checkLinks(map: LinkMap, files: SourceResolver): LinkProblem[] {
   const problems: LinkProblem[] = [];
   for (const [uri, entry] of Object.entries(map)) {
     if (files.read(entry.module) === undefined) {

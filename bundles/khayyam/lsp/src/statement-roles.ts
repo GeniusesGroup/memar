@@ -6,7 +6,7 @@
 // declared, and the dot invocation, where the name before the opening parenthesis is a
 // Method called here — and that knowledge is the scope this is given. The language
 // states that a declaration occupies one line and the line's break terminates it
-// (docs/khayyam/khayyam.md, Declaration separator), so a line that is not a declaration
+// (modules/computer/khayyam/khayyam.md, Declaration separator), so a line that is not a declaration
 // declares nothing: two words standing side by side are not the shape of a `vr`
 // declaration, and reading them as one told a reader that a word this file never declared
 // was a variable of its own.
@@ -25,8 +25,8 @@ export interface StatementScope {
   parameters: Map<string, Place | undefined>;
   /** What a block that is open as the file stands has declared, or undefined when this
    *  file declares no such name. The role travels with it, because a body holds a
-   *  `method-local` and a `scope` and the two are different identities wearing the same
-   *  kind of name. */
+   *  local Variable Type and a `scope`; lexical binding scope does not change the
+   *  Variable Type's declaration role. */
   declares(text: string): Declared | undefined;
   /** Whether this file declares a Method by this name. The dot operator is the
    *  language's only invocation form, so the name before the opening parenthesis is a

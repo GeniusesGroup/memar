@@ -5,6 +5,6 @@ from modules.knowledge.label.primitive.declared_label import DeclaredLabel
 
 class Label_Khayyam(DeclaredLabel):
     title = 'khayyam'
-    id = '01a14a13-19e7-74d9-ba0b-8335ceaab682'
+    id = '20261017-T133528.231001241Z-BA0B8335CEAAB682'
     meaning = 'A reference to the Khayyam language and its toolchain (compiler, language server and targets); not a Topic.'
     labels = ()

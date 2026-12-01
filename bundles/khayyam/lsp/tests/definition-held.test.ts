@@ -15,7 +15,7 @@ import { asking, characterOn, emptyReach, linesOf, URI } from "./definition-fixt
 // This is measured against a reach that states which text a document is read from, and not
 // over the wire: the rule is only observable where an address resolves at all, and today
 // none does, because no manifest declares how an address resolves
-// ([modularity.handoff.md → Dependency Resolution and Companion Manifest](../../../../docs/khayyam/modularity.handoff.md)).
+// ([modularity.handoff.md → Dependency Resolution and Companion Manifest](../../../../modules/computer/khayyam/modularity.handoff.md)).
 // The wire half of the rule is therefore not claimed here and not claimed anywhere; what is
 // claimed is that the rule lives in the reach, so that turning addresses on cannot be the
 // thing that forgets it.

@@ -98,7 +98,7 @@ test("a theme that leaves a role out of its semantic colours is refused, and so 
 
 test("a theme that includes no base is refused, and so is one whose base names no file or resolves outside the extension", () => {
   // A contributed theme REPLACES the active one, so a theme carrying only this extension's
-  // twenty-one roles leaves every other language's tokens uncoloured - measured against
+  // eighteen roles leaves every other language's tokens uncoloured - measured against
   // the real highlighter, 0 of 26 Python tokens kept a colour. A base is what the reader
   // keeps, and a base the reader is not given is not a base: hence all three refusals, one
   // for each way the `include` can fail to name a file the extension ships.
@@ -109,7 +109,7 @@ test("a theme that includes no base is refused, and so is one whose base names n
   assert.ok(
     baseless.refusals.includes(
       "theme 'khayyam-light.json': includes no base theme, so selecting it gives the reader this extension's " +
-        "twenty-one roles and no other language's colours, and every other file in the window is left uncoloured",
+        "eighteen roles and no other language's colours, and every other file in the window is left uncoloured",
     ),
     `the theme with no base was not among what was refused:\n${baseless.refusals.join("\n")}\n${baseless.out}`,
   );
@@ -174,7 +174,7 @@ test("a base's own missing base is refused, and a base this check cannot read is
 });
 
 test("a theme that carries a colour outside the contract's roles is refused", () => {
-  // The theme's own colour contribution is the twenty-one roles, and the base states the
+  // The theme's own colour contribution is the eighteen roles, and the base states the
   // workbench's colours and every other language's. A theme that states a workbench
   // colour of its own is a second copy of one the base already carries, and a second copy
   // drifts; a `tokenColors` rule for a scope no role names is the other shape of the same
@@ -188,7 +188,7 @@ test("a theme that carries a colour outside the contract's roles is refused", ()
   assert.ok(
     stated.refusals.includes(
       "theme 'khayyam-light.json': states the workbench colour 'editor.background', which is no role the contract " +
-        "names: this theme's colours are the twenty-one roles and its base states the workbench's, and a second " +
+        "names: this theme's colours are the eighteen roles and its base states the workbench's, and a second " +
         "statement of one of them is a copy that will drift from it",
     ),
     `the restated workbench colour was not among what was refused:\n${stated.refusals.join("\n")}\n${stated.out}`,

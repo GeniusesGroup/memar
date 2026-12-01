@@ -31,7 +31,7 @@
 // manifest found without a boundary stated for this file was found by walking out of the
 // project, and on a machine holding several projects that is another project's module. The
 // criterion for where a walk stops is a statement the *project being worked on* makes — this
-// repository states one in `MEMAR_ROOT`, and a project that merely uses Memar states its own
+// repository states one in `MEMAR_REPO`, and a project that merely uses Memar states its own
 // somewhere else and does not have one yet. That asymmetry is stated in the answer rather than
 // smoothed over, because a resolver that silently took another project's module for its own
 // would be wrong in a way nothing afterwards could explain.

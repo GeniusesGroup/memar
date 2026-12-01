@@ -54,16 +54,16 @@ test("the check refuses two roles of one kind that differ in hue, and two of dif
   // within 20 degrees of hue AND 12 L* of one another.
   const hues = themesRoot();
   themeIn(hues, "khayyam-dark.json", (theme) => {
-    theme.khayyamDisplay["khayyam.included-variable.color"] = "#86A0D7";
-    theme.semanticTokenColors["included-variable"].foreground = "#86A0D7";
+    theme.khayyamDisplay["khayyam.variable-type.color"] = "#86A0D7";
+    theme.semanticTokenColors["variable-type"].foreground = "#86A0D7";
     for (const rule of theme.tokenColors)
-      if (rule.scope === "variable.other.import.khayyam") rule.settings.foreground = "#86A0D7";
+      if (rule.scope === "entity.name.type.variable.khayyam") rule.settings.foreground = "#86A0D7";
   });
   const drifted = run(CONTRACT, MANIFEST, hues);
   assert.equal(drifted.status, 1, "a kind that drifts in hue cannot pass");
   assert.ok(
     drifted.refusals.some((line) =>
-      /'khayyam-dark.json': '(variable|included-variable)' and '(variable|included-variable)' are one kind \(variable\) and their hues differ by \d+ degrees/.test(
+      /'khayyam-dark.json': '(type-reference|variable-type)' and '(type-reference|variable-type)' are one kind \(type\) and their hues differ by \d+ degrees/.test(
         line,
       ),
     ),

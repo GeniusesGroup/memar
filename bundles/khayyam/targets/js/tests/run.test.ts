@@ -11,7 +11,7 @@ import { build, type BuildEnvironment } from "../src/cache.ts";
 import { compileProgram } from "../src/program.ts";
 import { emitUnit } from "../src/emit.ts";
 import { readLinkMap, type LinkMap } from "../src/link.ts";
-import type { FileSystem } from "../../../core/src/frontend.ts";
+import type { SourceResolver } from "../../../core/src/frontend.ts";
 
 /** The repository, read through its root: a URI is written from the repository
  *  root, so that is the base a build resolves one at
@@ -20,7 +20,7 @@ const REPOSITORY = new URL("../../../../../", import.meta.url);
 const TARGET = new URL("../", import.meta.url);
 const BUILD_ROOT = "bundles/khayyam/targets/js/build";
 
-const files: FileSystem = {
+const files: SourceResolver = {
   read: (path) => {
     try {
       return readFileSync(new URL(path, REPOSITORY), "utf8");

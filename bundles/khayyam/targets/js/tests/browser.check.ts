@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "../src/cache.ts";
 import { compileProgram } from "../src/program.ts";
 import { readLinkMap } from "../src/link.ts";
-import type { FileSystem } from "../../../core/src/frontend.ts";
+import type { SourceResolver } from "../../../core/src/frontend.ts";
 
 /** The repository, served to the browser as it stands: the page is loaded from
  *  the repository root, so every artifact and every linked module is reachable
@@ -24,7 +24,7 @@ const PROFILE = `${BUILD_ROOT}/.browser-profile`;
 
 const at = (path: string): string => join(ROOT, ...path.split("/"));
 
-const files: FileSystem = {
+const files: SourceResolver = {
   read: (path) => {
     try {
       return readFileSync(at(path), "utf8");

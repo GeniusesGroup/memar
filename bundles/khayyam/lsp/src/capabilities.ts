@@ -31,7 +31,7 @@ export interface Change {
  *  (`analyse` scans and parses the whole thing), so there is no state an incremental
  *  update would keep up to date — it would buy a correctness burden and no saving. And
  *  these documents are the language's own unit of reading: a declaration occupies one
- *  line and the line's break terminates it (docs/khayyam/khayyam.md, Declaration
+ *  line and the line's break terminates it (modules/computer/khayyam/khayyam.md, Declaration
  *  separator), so the whole text is what the recovery is defined over.
  *
  *  Full also states one thing the client must honour, and which cannot be honoured by a

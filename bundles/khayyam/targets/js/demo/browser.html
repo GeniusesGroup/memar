@@ -34,10 +34,7 @@
       const urlOf = (path) => new URL(`/${path}`, location.origin);
 
       const program = await import(urlOf(manifest.units[DEMO]));
-      // A field is a variable, so the host hands the value over and the capsule
-      // holds the slot; and every variable of a call is that slot, so the entry
-      // is called with one.
-      const greeting = new program.Text({ text: "Hello, Khayyam" });
+       const greeting = new program.Text({ text: "Hello, Khayyam" });
 
       program.supply({
         "Greeter$Announce": () => {

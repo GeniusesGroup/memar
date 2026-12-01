@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { analyze, type FileSystem } from "../src/frontend.ts";
+import { analyze, type SourceResolver } from "../src/frontend.ts";
 import type { RefusalReason } from "../src/sr.ts";
 
 // One statement of how a row is written, and of the file system a row is handed, because
@@ -12,8 +12,8 @@ import type { RefusalReason } from "../src/sr.ts";
 // say what a row is about — a form in form.test.ts, a refusal in refusal.test.ts, the
 // sources in matrix.test.ts — and this file holds only what all of them write with.
 
-export const memory = (files: Record<string, string> = {}): FileSystem => ({
-  read: (path) => files[path],
+export const memory = (sources: Record<string, string> = {}): SourceResolver => ({
+  read: (uri) => sources[uri],
 });
 
 export function accepts(

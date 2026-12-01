@@ -6,7 +6,7 @@ import test from "node:test";
 
 import { compileProgram, emitUnit } from "../src/program.ts";
 import { readLinkMap } from "../src/link.ts";
-import type { FileSystem } from "../../../core/src/frontend.ts";
+import type { SourceResolver } from "../../../core/src/frontend.ts";
 
 /** The repository, read through its root: a URI is written from the repository
  *  root (bundles/khayyam/rules/import-address/import-address.md). */
@@ -14,7 +14,7 @@ const REPOSITORY = new URL("../../../../../", import.meta.url);
 const BUILD_ROOT = "bundles/khayyam/targets/js/build";
 const PROBES = "bundles/khayyam/targets/js/bootstrap";
 
-const files: FileSystem = {
+const files: SourceResolver = {
   read: (path) => {
     try {
       return readFileSync(new URL(path, REPOSITORY), "utf8");
@@ -78,7 +78,7 @@ test("a program cannot make the value a method was asked to produce", () => {
   assert.match(result.artifact, /return \$supplied\["Holder\$Fill"\]\(self, count\$\);/);
 });
 
-test("a field is a variable: a method reaches its own capsule's field and calls on what it holds", () => {
+test("a Capsule method reaches a declared member and calls on its held value", () => {
   const result = compiles("state");
   assert.equal(result.ok, true, result.ok ? "" : result.problem);
   if (!result.ok) return;

@@ -11,7 +11,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { analyze, type FileSystem } from "../../core/src/frontend.ts";
+import { analyze, type SourceResolver } from "../../core/src/frontend.ts";
 
 export interface CheckRequest {
   /** The folder repository paths resolve against. */
@@ -54,7 +54,7 @@ export function parseCheckArguments(argv: readonly string[]): Parsed<CheckReques
 
 export function checkFiles(request: CheckRequest): CheckResult {
   const locate = (path: string): string => request.drafts.get(path) ?? join(request.root, path);
-  const fileSystem: FileSystem = {
+  const sourceResolver: SourceResolver = {
     read(path) {
       const local = locate(path);
       return existsSync(local) ? readFileSync(local, "utf8") : undefined;
@@ -63,13 +63,13 @@ export function checkFiles(request: CheckRequest): CheckResult {
   const lines: string[] = [];
   let refused = 0;
   for (const path of request.files) {
-    const source = fileSystem.read(path);
+    const source = sourceResolver.read(path);
     if (source === undefined) {
       refused++;
       lines.push(`refuse  ${path}  file not found`);
       continue;
     }
-    const result = analyze(path, source, fileSystem);
+    const result = analyze(path, source, sourceResolver);
     if (result.outcome === "accept") lines.push(`accept  ${path}`);
     else {
       refused++;

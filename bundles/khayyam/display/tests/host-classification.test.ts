@@ -86,12 +86,12 @@ test("a role whose kind names a type the host does not register is refused", () 
 });
 
 test("a role that states no kind at all is refused, and so is one that states two answers", () => {
-  const silent = contractWith((contract) => delete roleNamed(contract, "variable").kind);
+  const silent = contractWith((contract) => delete roleNamed(contract, "variable-type").kind);
   const nameless = run(silent);
   assert.equal(nameless.status, 1);
   assert.equal(
     nameless.refusals[0],
-    "contract: role 'variable' states no kind, so nothing says what kind of thing the name is; a role states the " +
+    "contract: role 'variable-type' states no kind, so nothing says what kind of thing the name is; a role states the " +
       "host's own standard type it is a kind of, or that it is this language's own root with no standard counterpart",
   );
   const both = contractWith((contract) => {

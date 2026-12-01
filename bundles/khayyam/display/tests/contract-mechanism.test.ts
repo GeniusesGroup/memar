@@ -27,13 +27,18 @@ test("a role that is neither a grammar scope nor declared server-only is refused
 });
 
 test("a role declared server-only that does not say why is refused", () => {
-  const path = contractWith((contract) => delete roleNamed(contract, "method-local").serverOnlyBecause);
+  const path = contractWith((contract) => {
+    const role = roleNamed(contract, "variable-type");
+    role.implementedBy = "server-only";
+    role.scopes = [];
+    delete role.serverOnlyBecause;
+  });
   const verdict = run(path);
   assert.equal(verdict.status, 1);
   assert.equal(verdict.refusals.length, 1, `one role is wrong, so one line is refused:\n${verdict.out}`);
   assert.equal(
     verdict.refusals[0],
-    "contract: role 'method-local' is declared server-only and does not say why: 'serverOnlyBecause' is the one " +
+    "contract: role 'variable-type' is declared server-only and does not say why: 'serverOnlyBecause' is the one " +
       "place a reader is told a consumer may not be able to answer this role, so the reason is not optional",
   );
 });
@@ -46,13 +51,16 @@ test("a role declared server-only that names a scope is refused", () => {
   // one line is refused, and this asks for the one about the declaration, which comes
   // first.
   const path = contractWith((contract) => {
-    roleNamed(contract, "method-local").scopes = ["variable.other.khayyam"];
+    const role = roleNamed(contract, "variable-type");
+    role.implementedBy = "server-only";
+    role.serverOnlyBecause = "the test models a role without a grammar scope";
+    role.scopes = ["variable.other.khayyam"];
   });
   const verdict = run(path);
   assert.equal(verdict.status, 1);
   assert.equal(
     verdict.refusals[0],
-    "contract: role 'method-local' is declared server-only but names the scope(s) [variable.other.khayyam], which " +
+    "contract: role 'variable-type' is declared server-only but names the scope(s) [variable.other.khayyam], which " +
       "is what a grammar emits and is exactly what 'server-only' denies",
   );
 });

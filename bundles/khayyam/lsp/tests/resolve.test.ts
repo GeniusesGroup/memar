@@ -179,16 +179,16 @@ test("a boundary stated in advance that is not above the file neither bounds it 
 });
 
 test("this repository's own root is where its documents say it is", (t) => {
-  const told = process.env.MEMAR_ROOT;
+  const told = process.env.MEMAR_REPO;
   t.after(() => {
-    if (told === undefined) delete process.env.MEMAR_ROOT;
-    else process.env.MEMAR_ROOT = told;
+    if (told === undefined) delete process.env.MEMAR_REPO;
+    else process.env.MEMAR_REPO = told;
   });
   const root = tree({ "src/unit.kh": "" });
   t.after(() => drop(root));
-  delete process.env.MEMAR_ROOT;
+  delete process.env.MEMAR_REPO;
   assert.equal(statedBoundary(), undefined, "unset means nothing is stated in advance");
-  process.env.MEMAR_ROOT = root;
+  process.env.MEMAR_REPO = root;
   assert.equal(statedBoundary(), root);
   assert.equal(declaringAbove(join(root, "src"), undefined).stopped, "boundary");
 });

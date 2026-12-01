@@ -1,11 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 import { contradictsDeclaredChange, type Change } from "./capabilities.ts";
 import {
+  compositionKindDiagnostic,
   diagnosticOf,
   inclusionDiagnostic,
   refusalDiagnostic,
   unboundNameDiagnostic,
 } from "./diagnostics.ts";
+import { checkCompositionKinds } from "../../core/src/composition-kinds.ts";
+import { readUnit } from "../../core/src/parse.ts";
 import type { Reach } from "./definition.ts";
 import { inclusionFindings } from "./inclusions.ts";
 import { analyse } from "./semantic.ts";
@@ -30,8 +33,20 @@ export function text(uri: string): string | undefined {
 export function diagnosticsFor(uri: string, reach: Reach): object[] | undefined {
   const held = documents.get(uri);
   if (held === undefined) return undefined;
+  const unit = readUnit(uri, held).unit;
+  const compositionRefusal = checkCompositionKinds(unit, {
+    read: (path, from = uri) => reach.resolve(path, from).found?.text,
+    path: (path, from = uri) => reach.resolve(path, from).found?.uri ?? path,
+  });
+  const compositionDiagnostics = compositionRefusal !== undefined &&
+      compositionRefusal.line !== undefined &&
+      (compositionRefusal.reason === "capsule-member-not-variable-type" ||
+       compositionRefusal.reason === "abstraction-composition-not-abstraction")
+    ? [compositionKindDiagnostic(compositionRefusal.reason, compositionRefusal.line)]
+    : [];
   return [
     ...analyse(held).faults.map(diagnosticOf),
+    ...compositionDiagnostics,
     ...inclusionFindings(uri, held, reach).map(inclusionDiagnostic),
     ...unboundNameFindings(held).map(unboundNameDiagnostic),
   ];

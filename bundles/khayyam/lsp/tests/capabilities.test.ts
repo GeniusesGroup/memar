@@ -28,7 +28,7 @@ test("the legend advertised is the contract's own roles in the contract's own or
   const legend = declaredCapabilities().capabilities.semanticTokensProvider.legend.tokenTypes;
   assert.deepEqual(legend, [...ROLES]);
   assert.equal(new Set(legend).size, legend.length, "no role is advertised twice");
-  assert.equal(legend.indexOf("method-local"), ROLES.indexOf("method-local"), "the order is the contract's");
+  assert.equal(legend.indexOf("variable-type"), ROLES.indexOf("variable-type"), "the order is the contract's");
 });
 
 test("one content change carrying the whole document contradicts nothing", () => {

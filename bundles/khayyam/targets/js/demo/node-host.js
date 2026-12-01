@@ -81,10 +81,7 @@ const urlOf = (path) => new URL(path, REPOSITORY).href;
 const load = (uri) => import(urlOf(paths[uri]));
 
 const { Text } = await load(DEMO);
-// A field is a variable, so a host hands the value over and the capsule holds the
-// slot: what the language owns is the slot, and what a host creates is the value
-// (docs/khayyam/khayyam.md → Separation of Syntax and Governance).
-const greeting = new Text({ text: "Hello, Khayyam" });
+ const greeting = new Text({ text: "Hello, Khayyam" });
 
 await run(
   {
