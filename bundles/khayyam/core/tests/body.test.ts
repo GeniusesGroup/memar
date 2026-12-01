@@ -35,13 +35,13 @@ test("a local Variable Type is a declare command (khayyam.md → Variable Type)"
   ]);
 });
 
-test("a variable declaration keeps a qualified type as written", () => {
+test("a local Variable Type declaration keeps its parent Type as written", () => {
   assert.deepEqual(reads("tp index vr { pkg.W32 }\n"), [
     { form: "declare", name: "index", type: "pkg.W32" },
   ]);
 });
 
-test("a variable declaration does not take a qualified name", () => {
+test("a local Variable Type declaration does not take a qualified name", () => {
   assert.equal(refuses("tp pkg.index vr { W32 }\n", "declaration-form").reason, "declaration-form");
 });
 
@@ -159,7 +159,7 @@ test("a blank line between commands is no command", () => {
   ]);
 });
 
-test("a scope holding a variable declaration and a call is read whole", () => {
+test("a scope holding a Variable Type declaration and a call is read whole", () => {
   assert.deepEqual(reads("tp Body sc {\n    tp inner vr { W32 }\n    outer.Take(inner)()\n}\n"), [
     {
       form: "scope",
