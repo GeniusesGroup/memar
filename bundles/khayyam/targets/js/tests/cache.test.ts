@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { build, keyOf, VERSIONS } from "../src/cache.ts";
 import { readLinkMap, type LinkMap } from "../src/link.ts";
 import type { BuildEnvironment, UnitRecord } from "../src/cache.ts";
-import type { FileSystem } from "../../../core/src/frontend.ts";
+import type { SourceResolver } from "../../../core/src/frontend.ts";
 
 /** A program of this test's own, so what it counts is what it caused. A root that
  *  includes a library is what the dependency cases need: one unit on its own
@@ -38,7 +38,7 @@ const ROOT_SOURCE = [
   "}",
   "",
   "tp Run mt (self Program) () () {",
-  "    vr total Count",
+  "    tp total vr { Count }",
   "    Count.Add(Count, Count)(total)",
   "}",
   "",
@@ -79,7 +79,7 @@ function once(
   linkMap = linkMapSource,
   versions?: { frontend: string; representation: string; backend: string },
 ): Run {
-  const files: FileSystem = { read: (path) => sources[path] };
+  const files: SourceResolver = { read: (path) => sources[path] };
   const written: string[] = [];
   const environment: BuildEnvironment = {
     cache: {

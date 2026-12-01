@@ -58,7 +58,7 @@ tp TargetKeeper ab {
 // Compare names a parameter Target, which is a parameter and not the type.
 tp Compare mt (self TargetKeeper) (Target TargetKeeper) ()
 
-vr Target_Seen Target
+tp Target_Seen vr { Target }
 `;
 
 const DETECTOR = `${LICENSE}
@@ -144,10 +144,10 @@ test("every place that names the declaration is planned, and nothing else is", (
       "modules/e/protocol/Target.kh:5:declaration",
       "modules/e/protocol/Target.kh:8:signature",
       "modules/e/protocol/Target.kh:8:signature",
-      "modules/e/protocol/Target.kh:11:composition",
-      "modules/e/protocol/Target.kh:17:vr-type",
+      "modules/e/protocol/Target.kh:11:abstraction-composition",
+      "modules/e/protocol/Target.kh:17:type-parent",
       "modules/e/protocol/detector.kh:4:inclusion",
-      "modules/e/protocol/detector.kh:7:composition",
+      "modules/e/protocol/detector.kh:7:capsule-member",
       "modules/e/protocol/detector.kh:9:signature",
     ],
   );
@@ -184,7 +184,7 @@ test("the write renames every planned place and nothing else", () => {
   assert.match(target, /\ntp EventTarget ab\n/);
   assert.match(target, /\ntp Fire mt \(self EventTarget\) \(t EventTarget\) \(\)/);
   assert.match(target, /\ntp TargetKeeper ab \{\n {4}EventTarget\n\}/);
-  assert.match(target, /\nvr Target_Seen EventTarget\n/);
+  assert.match(target, /\ntp Target_Seen vr \{ EventTarget \}\n/);
   assert.match(detector, /\ntp EventTarget in "modules\/e\/protocol\/Target\.kh"/);
   assert.match(detector, /\ntp Detector ab \{\n {4}EventTarget\n\}/);
   assert.match(detector, /\ntp Detect mt \(self Detector\) \(t EventTarget\) \(\)/);
@@ -256,7 +256,7 @@ test("a longer name carrying the name is a different declaration, and is reporte
   );
   const target = at(root, "modules/e/protocol/Target.kh");
   assert.match(target, /\ntp TargetKeeper ab \{/);
-  assert.match(target, /\nvr Target_Seen EventTarget\n/);
+  assert.match(target, /\ntp Target_Seen vr \{ EventTarget \}\n/);
 });
 
 test("a parameter named like the declaration is a parameter and not the type", () => {

@@ -21,4 +21,4 @@ tp CharacterAt mt (self Text) (at Count) (character Character)
 tp Count cp {
 }
 
-vr zero Count
+tp zero vr { Count }

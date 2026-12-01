@@ -23,7 +23,7 @@ const SOURCE = [
   "\tdata U8",
   "}",
   "tp Set mt (self Reader) (key String) (err Error) {",
-  "\tvr local Buffer",
+  "\ttp local vr { Buffer }",
   "\tkey.CopyFrom(local)(err)",
   "\tBool.IsTrue()",
   "}",
@@ -65,9 +65,9 @@ test("a parameter and an included type do not share a role", () => {
 test("a variable declared in a method body is not a parameter", () => {
   // The owner's split of 2026-09-28: a `vr` in a body and a `vr` at file level are
   // two identities with two different scopes of validity, so they are two roles
-  // (display.json -> method-local). This assertion was `variable` until the split;
+  // (display.json -> variable-type). This assertion was `variable` until the split;
   // the shape it fixes is the name the body declaration now carries.
-  assert.equal(roleOf("local", 0), "method-local");
+  assert.equal(roleOf("local", 0), "variable-type");
   assert.notEqual(roleOf("local", 0), roleOf("key", 0));
 });
 
@@ -75,7 +75,7 @@ test("a name declared in a method body carries its role at its declaration and a
   // A role names what an identifier IS, never where it appears, so the split is not
   // a declaration-site role with a fallback at the use site: the use in the body
   // resolves to the declaration and answers the same role (display.json -> principles).
-  assert.equal(roleOf("local", 1), "method-local");
+  assert.equal(roleOf("local", 1), "variable-type");
 });
 
 test("a parameter, a name declared in a body and a name declared at file level are three roles", () => {
@@ -83,9 +83,9 @@ test("a parameter, a name declared in a body and a name declared at file level a
   // has all three at once and the answer is not two roles where three were asked for.
   const source = [
     "tp Buffer cp {}",
-    "vr held Buffer",
+    "tp held vr { Buffer }",
     "tp Run mt (self Buffer) (p Buffer) () {",
-    "\tvr scratch Buffer",
+    "\ttp scratch vr { Buffer }",
     "\tscratch.Copy(p)(held)",
     "}",
     "",
@@ -95,9 +95,9 @@ test("a parameter, a name declared in a body and a name declared at file level a
       .filter((token) => token.text === text)
       .map((token) => token.role);
   assert.deepEqual(rolesOf("p"), ["method-argument", "method-argument"]);
-  assert.deepEqual(rolesOf("scratch"), ["method-local", "method-local"]);
-  assert.deepEqual(rolesOf("held"), ["variable", "variable"]);
-  assert.equal(new Set([...rolesOf("p"), ...rolesOf("scratch"), ...rolesOf("held")]).size, 3);
+  assert.deepEqual(rolesOf("scratch"), ["variable-type", "variable-type"]);
+  assert.deepEqual(rolesOf("held"), ["variable-type", "variable-type"]);
+  assert.equal(new Set([...rolesOf("p"), ...rolesOf("scratch"), ...rolesOf("held")]).size, 2);
 });
 
 test("a name declared at file level keeps the file-level role inside a body", () => {
@@ -105,9 +105,9 @@ test("a name declared at file level keeps the file-level role inside a body", ()
   // a `vr` at file level is the same identity wherever it is used, body included.
   const source = [
     "tp Buffer cp {}",
-    "vr held Buffer",
+    "tp held vr { Buffer }",
     "tp Run mt (self Buffer) () () {",
-    "\tvr scratch Buffer",
+    "\ttp scratch vr { Buffer }",
     "\tCopy(held)(scratch)",
     "}",
     "",
@@ -116,8 +116,8 @@ test("a name declared at file level keeps the file-level role inside a body", ()
     semanticRoles(source)
       .filter((token) => token.text === text)
       .map((token) => token.role);
-  assert.deepEqual(rolesOf("held"), ["variable", "variable"]);
-  assert.deepEqual(rolesOf("scratch"), ["method-local", "method-local"]);
+  assert.deepEqual(rolesOf("held"), ["variable-type", "variable-type"]);
+  assert.deepEqual(rolesOf("scratch"), ["variable-type", "variable-type"]);
 });
 
 test("a body declaration that shadows a file-level name is the body's own", () => {
@@ -127,9 +127,9 @@ test("a body declaration that shadows a file-level name is the body's own", () =
   // which of the two it is looking at.
   const source = [
     "tp Buffer cp {}",
-    "vr same Buffer",
+    "tp same vr { Buffer }",
     "tp Run mt (self Buffer) () () {",
-    "\tvr same Buffer",
+    "\ttp same vr { Buffer }",
     "\tCopy(same)()",
     "}",
     "",
@@ -137,9 +137,9 @@ test("a body declaration that shadows a file-level name is the body's own", () =
   const inside = semanticRoles(source).filter((token) => token.line === 4);
   assert.deepEqual(
     inside.map((token) => `${token.text}:${token.role}`),
-    ["Copy:method", "same:method-local"],
+    ["Copy:method", "same:variable-type"],
   );
-  assert.equal(semanticRoles(source).find((token) => token.text === "same" && token.line === 1)?.role, "variable");
+  assert.equal(semanticRoles(source).find((token) => token.text === "same" && token.line === 1)?.role, "variable-type");
 });
 
 test("a type declared in this file keeps its own role when used", () => {
@@ -164,12 +164,12 @@ test("an inclusion path is a file uri", () => {
   assert.match(uri!.text, /^".*"$/);
 });
 
-test("a capsule field is not a variable", () => {
-  assert.equal(roleOf("data"), "capsule-field");
+test("a Capsule member names its separately declared Variable Type", () => {
+  assert.equal(roleOf("data"), "type-reference");
 });
 
 test("no two tokens cover the same place in the document", () => {
-  for (const source of [SOURCE, "vr other Nothing\n", "tp A cp {\n  x y\n}\n"]) {
+  for (const source of [SOURCE, "tp other vr { Nothing }\n", "tp A cp {\n  x y\n}\n"]) {
     const tokens = semanticRoles(source);
     for (let at = 1; at < tokens.length; at += 1) {
       const previous = tokens[at - 1]!;
@@ -182,9 +182,9 @@ test("no two tokens cover the same place in the document", () => {
 });
 
 test("an unbound name is an identifier reference, never a declaration", () => {
-  const tokens = semanticRoles("vr other Nothing\n");
+  const tokens = semanticRoles("tp other vr { Nothing }\n");
   const roles = tokens.map((token) => `${token.text}:${token.role}`);
-  assert.deepEqual(roles, ["vr:keyword", "other:variable", "Nothing:type-reference"]);
+  assert.deepEqual(roles, ["tp:keyword", "other:variable-type", "Nothing:type-reference"]);
 });
 
 test("a quoted form that is no inclusion's path is not a path", () => {

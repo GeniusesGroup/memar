@@ -48,7 +48,7 @@ class KhayyamDeclaration:
 KEYWORDS = {"tp", "vr", "in", "cp", "mt", "ab", "sc"}
 
 
-TP_LINE = re.compile(r"^tp[ \t]+(\S+)[ \t]+(ab|mt|cp|sc|in)\b(.*)$")
+TP_LINE = re.compile(r"^tp[ \t]+(\S+)[ \t]+(ab|mt|cp|sc|vr|in)\b(.*)$")
 GO_MIGRATE_LINE = re.compile(r"^\s*//\s*TODO\(go-migrate\)")
 
 
@@ -81,7 +81,7 @@ class KhayyamParser:
         # A blank line is no declaration and is no fault, wherever it falls. A
         # declaration is ended by the line's break, so a line holding nothing
         # holds none -- the same whether it opens the file, closes it, or sits
-        # between two declarations. `docs/khayyam/khayyam.md`, Declaration
+        # between two declarations. `modules/computer/khayyam/khayyam.md`, Declaration
         # separator.
         while self.current().kind == "newline":
             self.take()
@@ -110,7 +110,7 @@ class KhayyamParser:
         """The URI an `in` names. The path of an inclusion is a URI and not a
         value the reader can resolve: what a URI is written as is the resolver's
         and its manifest's business, and a bare name is not one --
-        `docs/khayyam/khayyam.md`, The path is a URI. So a name there is refused
+        `modules/computer/khayyam/khayyam.md`, The path is a URI. So a name there is refused
         by name, the same answer a type inclusion gives it."""
         token = self.current()
         if token.kind != "string":
@@ -156,29 +156,8 @@ class KhayyamParser:
 
     def declaration(self) -> KhayyamDeclaration:
         token = self.take()
-        if token.text == "vr":
-            name = self.name().text
-            following = self.current()
-            if following.kind == "ident" and following.text == "in":
-                # The Variable Inclusion form, `vr {name} in "{path}"`: a
-                # file-level variable included from another file, and the path is
-                # the URI naming that file rather than a type the name is bound
-                # to -- `docs/khayyam/khayyam.md`, Import Mechanism (`in`),
-                # Variable Inclusion, and `docs/khayyam/variable/variable.md`, Variable
-                # Scope and Visibility. It is read as the inclusion it is, under
-                # the name the frontend's own realization gives it (`vr-in` in
-                # `bundles/khayyam/core/src/sr.ts` and `parse.ts`), which is the
-                # name this module's line scale below already gives it too, so
-                # one declaration of the language is one declaration here. The
-                # URI is the value slot, the way it is for a type inclusion.
-                self.take()
-                return KhayyamDeclaration(
-                    "vr-in", name, self.path, token.line, [], [], [], [], [self.uri()]
-                )
-            type_text = self.type_reference()
-            return KhayyamDeclaration("vr", name, self.path, token.line, [], [], [], [], [type_text])
         if token.text != "tp":
-            raise SourceFailure(f"{self.path}:{token.line}: expected tp or vr")
+            raise SourceFailure(f"{self.path}:{token.line}: expected tp")
         name = self.name().text
         subtype = self.take()
         if subtype.text == "in":
@@ -197,6 +176,15 @@ class KhayyamParser:
                 self.composition(body or []),
                 bool(body is not None),
                 body or [],
+            )
+        if subtype.text == "vr":
+            self.expect("{")
+            parent = self.type_reference()
+            closing = self.expect("}")
+            if closing.line != token.line:
+                raise SourceFailure(f"{self.path}:{token.line}: Variable Type declaration must occupy one line")
+            return KhayyamDeclaration(
+                "vr", name, self.path, token.line, [], [], [], [], [parent]
             )
         if subtype.text == "mt":
             owner = self.params()
@@ -239,8 +227,8 @@ class KhayyamParser:
 def body_is_bodyless(body: Sequence[Token]) -> bool:
     """Whether a method's block holds no content, which is the body-less method
     the language has: `tp {name} mt (self {owner}) (...) (...) { }`, admitted for
-    an abstraction's contract and for FFI -- `docs/khayyam/method/method.md`, Body-less
-    Methods (FFI and Contracts), and `docs/khayyam/khayyam.md`, Method. A block
+    an abstraction's contract and for FFI -- `modules/computer/khayyam/method/method.md`, Body-less
+    Methods (FFI and Contracts), and `modules/computer/khayyam/khayyam.md`, Method. A block
     holding something is a method with a body, and no Go interface method has
     one."""
     return not any(
@@ -288,8 +276,7 @@ def khayyam_uri(relative: str) -> str:
     return relative
 
 
-KHAYYAM_TP = re.compile(r"^[ \t]*tp[ \t]+(\S+)[ \t]+(ab|mt|cp|sc|in)\b(.*)$", re.M)
-KHAYYAM_VR = re.compile(r"^[ \t]*vr[ \t]+(\S+)[ \t]+(\S+)", re.M)
+KHAYYAM_TP = re.compile(r"^[ \t]*tp[ \t]+(\S+)[ \t]+(ab|mt|cp|sc|vr|in)\b(.*)$", re.M)
 KHAYYAM_OWNER = re.compile(r"^\s*\(\s*\S+\s+([^\s,()]+)\s*\)")
 KHAYYAM_URI = re.compile(r'^\s*"([^"]*)"')
 KHAYYAM_INCLUSION = re.compile(r'\bin\s+"([^"]+\.kh)"')
@@ -310,8 +297,6 @@ def khayyam_declarations(text: str) -> list[tuple[str, str, str]]:
             uri = KHAYYAM_URI.match(rest)
             detail = uri.group(1) if uri else ""
         found.append((name, kind, detail))
-    for match in KHAYYAM_VR.finditer(code):
-        found.append((match.group(1), "vr-in" if match.group(2) == "in" else "vr", ""))
     return found
 
 

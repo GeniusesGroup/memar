@@ -7,7 +7,7 @@ import { analyse, semanticRoles } from "../src/semantic.ts";
 
 // What a reader is given for a document the frontend could not read in full: the roles of
 // the part that was read, and the faults that say what the rest cost. The recovery is per
-// declaration and at the line break that ends one (docs/khayyam/khayyam.md → Declaration
+// declaration and at the line break that ends one (modules/computer/khayyam/khayyam.md → Declaration
 // separator), so one unreadable line costs the file that line and nothing else — and a
 // fault that follows another says so, because repairing the first is what takes the
 // second away.
@@ -38,7 +38,7 @@ test("a lexical fault does not take the display of everything before it with it"
 
 /** The shape of the owner's scratch file at the repository root: a method body
  *  holding statements the grammar has no form for. `goto` is not a keyword and the
- *  grammar admits no operator (docs/khayyam/khayyam.md → Scope, and → Method
+ *  grammar admits no operator (modules/computer/khayyam/khayyam.md → Scope, and → Method
  *  Invocation Rules), so the line is refused at the `>`. */
 const UNREADABLE = [
   'tp Error in ""',
@@ -50,13 +50,13 @@ const UNREADABLE = [
   "        }",
   "    }",
   "}",
-  "vr tail Capsule",
+  "tp tail vr { Capsule }",
   "",
 ].join("\n");
 
 test("a file the frontend could not read in full is read for the rest of it", () => {
   // Recovery is per declaration and at the line break that ends one
-  // (docs/khayyam/khayyam.md → Declaration separator), so the unreadable line costs the
+  // (modules/computer/khayyam/khayyam.md → Declaration separator), so the unreadable line costs the
   // file that line and nothing else. A reader is not left looking at a file the
   // toolchain cannot account for.
   const { roles, faults } = analyse(UNREADABLE);
@@ -71,11 +71,11 @@ test("a file the frontend could not read in full is read for the rest of it", ()
   const declared = roles
     .filter((token) => token.role === "keyword")
     .map((token) => `${token.text}:${token.line + 1}`);
-  assert.deepEqual(declared, ["tp:1", "tp:2", "tp:3", "tp:5", "vr:10"]);
+  assert.deepEqual(declared, ["tp:1", "tp:2", "tp:3", "tp:5", "tp:10"]);
   // The declaration after the fault still carries its own roles, which is what a
   // reader pairing declarations by position instead of by the line they stand on
   // would have lost.
-  assert.equal(roles.find((token) => token.text === "tail")?.role, "variable");
+  assert.equal(roles.find((token) => token.text === "tail")?.role, "variable-type");
   assert.equal(roles.find((token) => token.text === "Capsule" && token.line === 9)?.role, "capsule");
 });
 
@@ -135,10 +135,6 @@ test("a fault a gate names is the one met first, and carries no cause", () => {
 });
 
 test("a line that is not a declaration declares nothing", () => {
-  // `goto end` is two words side by side, which is the shape of a `vr` declaration
-  // and not one. Reading it as a declaration told a reader that `goto` was a
-  // variable of this file's own and that `end` was a type it named; neither name is
-  // bound here, so both are what the contract says a bare use is.
   const roles = semanticRoles(UNREADABLE)
     .filter((token) => token.line === 3)
     .map((token) => `${token.text}:${token.role}`);

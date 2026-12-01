@@ -1,3 +1,5 @@
+tp text vr { Text }
+
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 // A program that needs no library control flow, which is what the plan's third
@@ -9,13 +11,15 @@
 // value, and the program supplies the shape of the calls.
 
 tp Text cp {
-    text Text
+    text
 }
 
 tp Print mt (self Text) () ()
+tp greeting vr { Text }
+
 
 tp Greeter cp {
-    greeting Text
+    greeting
 }
 
 tp Announce mt (self Greeter) () ()

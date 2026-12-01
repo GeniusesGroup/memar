@@ -35,15 +35,13 @@ export interface CompiledUnit {
    *  stand in for the unit's own, which is the whole of what link-first means. */
   origin: "compiled" | "linked";
   /** The names this unit can name as types, and the unit that declares each. */
-  types: Record<string, { uri: string; kind: "capsule" | "abstraction" }>;
+  types: Record<string, { uri: string; kind: "capsule" | "abstraction" | "variable-type" }>;
   /** The fields each capsule declares, with the type each was declared as. */
   fields: Record<string, { name: string; type: string }[]>;
   /** The abstractions each composition names. */
   composition: Record<string, string[]>;
   /** Every method of the unit, by the name it is called under. */
   methods: Record<string, CompiledMethod>;
-  /** The unit's variable declarations. */
-  variables: { name: string; type: string }[];
   /** The export each type of the unit is known by outside it. */
   exports: Record<string, string>;
   /** The modules this unit's artifact imports, with the local name each import
@@ -128,7 +126,6 @@ class Builder {
       fields: {},
       composition: {},
       methods: {},
-      variables: [],
       exports: {},
       imports: [],
       supplied: [],
@@ -191,6 +188,12 @@ class Builder {
     for (const declaration of parsed.declarations) {
       this.addDeclaration(unit, declaration, methods);
     }
+    for (const [name, entries] of Object.entries(unit.composition)) {
+      if (unit.types[name]?.kind !== "capsule") continue;
+      unit.fields[name] = entries
+        .filter((entry) => unit.types[entry]?.kind === "variable-type")
+        .map((entry) => ({ name: entry, type: entry }));
+    }
     for (const declaration of methods) this.addMethod(unit, declaration);
     return unit;
   }
@@ -199,7 +202,8 @@ class Builder {
     switch (declaration.form) {
       case "tp-cp":
         unit.types[declaration.name] = { uri: unit.uri, kind: "capsule" };
-        unit.fields[declaration.name] = declaration.fields;
+        unit.fields[declaration.name] = [];
+        unit.composition[declaration.name] = [...declaration.composition];
         unit.exports[declaration.name] = declaration.name;
         return;
       case "tp-ab":
@@ -218,11 +222,10 @@ class Builder {
         if (exported !== undefined) unit.exports[declaration.name] = exported;
         return;
       }
-      case "vr-in":
-        this.include(unit, declaration.path);
-        return;
-      case "vr":
-        unit.variables.push({ name: declaration.name, type: declaration.type });
+      case "tp-vr":
+        unit.types[declaration.name] = { uri: unit.uri, kind: "variable-type" };
+        unit.composition[declaration.name] = [declaration.parent];
+        unit.exports[declaration.name] = declaration.name;
         return;
       case "tp-mt":
         methods.push(declaration);
@@ -278,11 +281,27 @@ class Builder {
         );
       }
       body = commands.commands;
+      const resolveLocalTypes = (items: Command[]): void => {
+        for (const command of items) {
+          if (command.form === "declare") {
+            // The local name is a distinct Variable Type identity. Its explicit
+            // parent must resolve just like the parent of a file-level tp-vr.
+            if (unit.types[command.type] === undefined) {
+              throw new Refusal(
+                `${unit.uri}: line ${declaration.line}: ${command.type} is not a Type this unit can name`,
+              );
+            }
+          } else if (command.form === "scope") {
+            resolveLocalTypes(command.body);
+          }
+        }
+      };
+      resolveLocalTypes(body);
     }
     const ownerType = typeReferenceParts(owner.type).name;
     const key = methodKey(ownerType, declaration.name);
     // A body-less method is the language's contract form on an abstraction and
-    // its link form on a concrete capsule (docs/khayyam/khayyam.md → Method). A
+    // its link form on a concrete capsule (modules/computer/khayyam/khayyam.md → Method). A
     // contract is a statement about an implementing capsule rather than a
     // request for an implementation, so it is neither written into an artifact
     // nor waited on at run time; calling one is the question the backend has no

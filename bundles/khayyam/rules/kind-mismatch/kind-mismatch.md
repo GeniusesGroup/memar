@@ -5,18 +5,18 @@ Start Date: 2026-09-26
 ID: "497334"
 ---
 # Kind Mismatch
-This is the third of the four import-resolution rules. It is a compiler-gate rule of this toolchain, not a statement of the language: [Khayyam → Import Mechanism (`in`)](../../../../modules/computer/khayyam/khayyam.md#import-mechanism-in) offers two line forms, a `tp` form and a `vr` form, and whether the form matches what the target declares is a tool's condition.
+This rule is withdrawn by the unified Type import model. Khayyam has one Type declaration form, `tp`, and one Type import form, `tp … in`; `vr` is a Type subtype and is imported through `tp … in` like every other Type.
 
 ## The rule
-An `in` declaration whose form disagrees with the declared kind of the named entity refuses the unit, with the implementation label `kind-mismatch`: a `tp … in` naming something the target declares with `vr`, or a `vr … in` naming something it declares with `tp`. [core/src/frontend.ts](../../core/src/frontend.ts) checks the declared form of the target declaration against the form of the inclusion.
+The former distinction between a Type import and a Variable import no longer exists. Imports resolve Type identities; the imported Type's role is determined by its own declaration.
 
 ## Why it exists
-The two forms are not interchangeable spellings; they say different things about where the name comes from and what may be done with it. A type is a modeled concept that a signature may name; a variable is a value. Accepting the wrong form would import a name into a position where its meaning was never stated, and the error would surface as a type mismatch at some unrelated use — or, worse, not at all, since a name that resolves to something of the wrong kind can still look like a name.
+This rule records the withdrawn Type-versus-Variable import distinction. Runtime reference semantics are described by runtime companions.
 
 ## Keep it or drop it
-An organization may keep this rule or drop it, and the way to drop it is to widen what an inclusion may name — a `vr` form that may also bring in a type, or a single form that names either. That is a language question, not a tool question, because it changes what a program may say; what a tool may do is decide whether to enforce the distinction its language draws, and an organization whose language draws none has nothing to enforce.
+The content remains for record/history; it no longer governs Khayyam.
 
 ## What this rule does not claim
-- It does not claim the language refuses a mismatched inclusion. It states the two forms and what each includes; whether they may be mixed is not stated.
-- It does not claim a `vr` and a `tp` are the same kind of thing with different syntax. [Type → Type Categories Are Not a Hierarchy](../../../../modules/computer/type/type.md#type-categories-are-not-a-hierarchy) is the level that owns that question.
+- There is no Type-versus-Variable inclusion mismatch in the unified model: every `in` includes a Type identity, and the Type role is determined by its declaration.
+- A Variable Type is included through the same Type import form. Runtime reference initialization is outside `in` and is described by runtime and Memory/Reference contracts.
 - It does not claim a diagnostic message, a code, or a recovery behavior; the diagnostics contract is deferred and the label is an implementation label.

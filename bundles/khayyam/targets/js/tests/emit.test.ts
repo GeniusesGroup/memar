@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { compileProgram, emitUnit } from "../src/program.ts";
-import type { FileSystem } from "../../../core/src/frontend.ts";
+import type { SourceResolver } from "../../../core/src/frontend.ts";
 import type { LinkEntry, LinkMap } from "../src/link.ts";
 
 /** The library the demo program reaches: two units the map says nothing about,
@@ -39,7 +39,7 @@ const CONTROL_FLOW = [
   "}",
   "",
   "tp OnFalse mt (self Flow) (condition Condition, branch Scope) () {",
-  "    vr reversed Condition",
+  "    tp reversed vr { Condition }",
   "    self.Revise(condition)(reversed)",
   "    self.Drive(reversed, branch)()",
   "}",
@@ -67,7 +67,7 @@ const GREETING = [
   "}",
   "",
   "tp Greet mt (self Greeter) (greeting Text, fallback Text, flow Flow) () {",
-  "    vr blank Condition",
+  "    tp blank vr { Condition }",
   "    greeting.IsBlank()(blank)",
   "    flow.OnTrue(blank, OnBlank)()",
   "    tp OnBlank sc {",
@@ -114,7 +114,7 @@ const LINKED: LinkEntry = {
   provides: { Ledger: "Ledger", Sum: "Sum" },
 };
 
-const files: FileSystem = {
+const files: SourceResolver = {
   read: (path) => {
     const table: Record<string, string> = {
       "demo/print.kh": PRINT_ONLY,
@@ -123,7 +123,7 @@ const files: FileSystem = {
           'tp Ledger in "lib/ledger.kh"',
           "",
           "tp Report mt (self Ledger) (a Ledger, b Ledger) () {",
-          "    vr total Ledger",
+          "    tp total vr { Ledger }",
           "    self.Sum(a, b)(total)",
           "}",
           "",
@@ -148,7 +148,7 @@ const PRINT_ARTIFACT = [
   "",
   "// A body-less method's implementation is supplied when the program is linked and",
   "// run: the body-less method is the language's own signal that the implementation",
-  "// comes from the link phase (docs/khayyam/khayyam.md → Method).",
+  "// comes from the link phase (modules/computer/khayyam/khayyam.md → Method).",
   "export function supply(implementations) {",
   "    Object.assign($supplied, implementations);",
   "}",

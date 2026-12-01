@@ -16,13 +16,9 @@ export class UnresolvedName extends Error {
   }
 }
 
-/** A name a body binds. A cell is what every variable is: the language passes
- *  every variable of a call strictly by reference
- *  (docs/khayyam/khayyam.md → Method), so what a call writes into is a slot, and
- *  a slot is one object a caller hands over and a callee writes through. */
 type Local =
   | { kind: "owner"; name: string; type: string }
-  | { kind: "cell"; name: string; type: string }
+  | { kind: "cell"; name: string; type: string; parent?: string }
   | { kind: "scope"; name: string };
 
 interface Block {
@@ -43,7 +39,7 @@ function isParameter(method: CompiledMethod, name: string): boolean {
   return false;
 }
 
-/** What a body binds. Parameters come from the signature; a `vr` and a scope
+/** What a body binds. Parameters come from the signature; a local Variable Type and a scope
  *  come from the commands themselves; a nested scope's names are its own. The
  *  cells and the scopes of a block are lifted out of its command order, because a
  *  scope may be named by a call standing above the line that declares it, and a
@@ -64,7 +60,12 @@ function bind(method: CompiledMethod): Block {
   const walk = (block: Block, commands: Command[]): void => {
     for (const command of commands) {
       if (command.form === "declare") {
-        block.cells.set(command.name, { kind: "cell", name: command.name, type: command.type });
+        block.cells.set(command.name, {
+          kind: "cell",
+          name: command.name,
+          type: command.name,
+          parent: command.type,
+        });
         continue;
       }
       if (command.form === "scope") {
@@ -72,7 +73,7 @@ function bind(method: CompiledMethod): Block {
         block.scopes.push({ name: command.name, block: inner });
         // A scope is a name of the body like any other: a call names it as its
         // own argument, and a scope is what an argument position admits
-        // (docs/khayyam/khayyam.md → Method → Type-level arguments for sc and mt).
+        // (modules/computer/khayyam/khayyam.md → Method → Type-level arguments for sc and mt).
         block.cells.set(command.name, { kind: "scope", name: command.name });
         walk(inner, command.body);
         continue;
@@ -103,11 +104,19 @@ function methodCalled(
   unit: CompiledUnit,
   owner: string,
   name: string,
+  seen = new Set<string>(),
 ): { unit: CompiledUnit; method: CompiledMethod } {
+  const key = `${typeDeclaredIn(unit, owner)}\0${owner}`;
+  if (seen.has(key)) throw new UnresolvedName(owner, "the Type inheritance chain contains a cycle");
+  seen.add(key);
   const holder = unitDeclaring(program, typeDeclaredIn(unit, owner));
   const method = holder.methods[`${owner}$${name}`];
   if (method === undefined) {
-    throw new UnresolvedName(`${owner}$${name}`, `no method of that name on the type ${owner}`);
+    const parent = holder.composition[owner]?.[0];
+    if (parent !== undefined && holder.types[owner]?.kind === "variable-type") {
+      return methodCalled(program, holder, parent, name, seen);
+    }
+    throw new UnresolvedName(`${owner}$${name}`, `no method of that name on the type ${owner} or its declared parent`);
   }
   if (method.kind === "contract") {
     // A contract asks of an implementing capsule what the abstraction requires,
@@ -124,7 +133,7 @@ function methodCalled(
 
 /** The value a type stands for, where a value is required: the receiver of a call
  *  made on the parent type, or a type-level argument
- *  (docs/khayyam/khayyam.md → Scope, and → Method → Type-level arguments). */
+ *  (modules/computer/khayyam/khayyam.md → Scope, and → Method → Type-level arguments). */
 function markerOf(
   program: CompiledProgram,
   unit: CompiledUnit,
@@ -178,13 +187,9 @@ interface Reached {
   exported: string;
 }
 
-/** A field of the capsule a method belongs to, named the way a body reaches it:
- *  the owner parameter, a dot, and the field's name. What a field is, is what a
- *  `vr` is — a slot the program writes through and a call hands over — so this is
- *  the only form of it a body may write: the privacy rule is about a *passed*
- *  capsule's fields (docs/khayyam/encapsulation/encapsulation.md → Capsule Structure and
- *  Privacy), and a method reaching its own capsule's state is what that rule
- *  leaves to the capsule's own methods. */
+/** A member of the Capsule Type a method belongs to, reached through the owner
+ *  parameter and a dot. The schema names a Variable Type directly; the emitted
+ *  cell is this JavaScript target's runtime realization, not a Field identity. */
 function fieldOf(
   program: CompiledProgram,
   unit: CompiledUnit,
@@ -229,9 +234,17 @@ function read(
   const onField = bound === undefined ? fieldOf(program, unit, method, command.receiver) : undefined;
   const marker =
     bound === undefined && onField === undefined ? markerOf(program, unit, command.receiver) : undefined;
-  const owner = bound !== undefined ? bound.type : onField === undefined ? command.receiver : onField.type;
+  const owner =
+    bound !== undefined
+      ? bound.parent ?? bound.type
+      : onField === undefined
+        ? command.receiver
+        : onField.type;
   const called = methodCalled(program, unit, owner, command.method);
   const influencing = command.influencing.map((argument) => {
+    if (typeof argument !== "string") {
+      throw new UnresolvedName("quoted form", "the JavaScript target cannot yet lower a quoted form to a CharacterRun");
+    }
     const held = findLocal(chain, argument);
     const field = held === undefined ? fieldOf(program, unit, method, argument) : undefined;
     return {
@@ -243,11 +256,6 @@ function read(
   for (const argument of command.influenced) {
     if (findLocal(chain, argument) !== undefined) continue;
     if (fieldOf(program, unit, method, argument) !== undefined) {
-      // A field is a variable and a variable is a slot, so the write would be the
-      // shape the language already has. What is open is whether a call may be
-      // given one to write, and that is a rule of this level rather than a claim
-      // about the language, so it stands open here instead of a backend answering
-      // it by translating.
       throw new UnresolvedName(
         argument,
         "a call cannot influence a field: what a call writes is a name the body binds, and whether a field is one of those is what the rules of this level hold open",
@@ -345,13 +353,7 @@ function valueOf(local: Local): string {
   return local.name;
 }
 
-/** What a call hands over where its argument is a variable: the slot itself and
- *  not what is in it. The language passes every variable of a call strictly by
- *  reference (docs/khayyam/khayyam.md → Method) and states that the three groups
- *  are one list of variable references, so a call that received a value would be
- *  handing over something the callee cannot write through — and a field, whose
- *  slot is the capsule's own, is exactly the case that shows it. */
-function referenceOf(local: Local): string {
+ function referenceOf(local: Local): string {
   if (local.kind === "cell") return `${local.name}$`;
   if (local.kind === "scope") return `$${local.name}$`;
   return local.name;
@@ -376,11 +378,6 @@ function emitMethod(
   if (method.kind === "contract") return [];
   if (method.kind === "supplied") {
     const parameters = parametersOf(method);
-    // A call hands over variables, and a variable is a slot, so a supplied
-    // implementation is handed the slots too: the language states that a call
-    // passes every variable of a call strictly by reference, and the owner of a
-    // body-less method is the callee of last resort. The receiver is not one of
-    // them — a call is made on a value.
     const variables = [...method.influencing, ...method.influenced];
     const handed = [
       method.ownerParameter,
@@ -454,10 +451,6 @@ function emitBlock(
     const influenced = reading.influenced
       .map((argument) => `${findLocal(chain, argument)!.name}$`)
       .join(", ");
-    // The three groups are one call: the language separates them so a reader can
-    // see which variables influence and which are influenced
-    // (docs/khayyam/khayyam.md → Method), and states that in the underlying layer
-    // they are the same thing — one list of variable references.
     const arguments_ = [receiver, influencing, influenced]
       .filter((part) => part !== "")
       .join(", ");
@@ -476,7 +469,7 @@ const SUPPLY = [
   "",
   "// A body-less method's implementation is supplied when the program is linked and",
   "// run: the body-less method is the language's own signal that the implementation",
-  "// comes from the link phase (docs/khayyam/khayyam.md → Method).",
+  "// comes from the link phase (modules/computer/khayyam/khayyam.md → Method).",
   "export function supply(implementations) {",
   "    Object.assign($supplied, implementations);",
   "}",
@@ -502,10 +495,6 @@ export function emitUnit(program: CompiledProgram, uri: string): string {
   if (imports.length > 0) lines.push("");
   if (unit.supplied.length > 0) lines.push(...SUPPLY, "");
   for (const [name, fields] of Object.entries(unit.fields)) {
-    // A field is a variable, and a variable is a cell, so the slot is the
-    // language's and what is in it is the host's: a host still creates every
-    // value (docs/khayyam/khayyam.md → Separation of Syntax and Governance), and
-    // it hands the values over rather than the slots.
     lines.push(
       fields.length === 0
         ? `export class ${name} { }`

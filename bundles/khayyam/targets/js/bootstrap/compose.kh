@@ -21,6 +21,6 @@ tp Do mt (self Text) (what Text) () {
     tp Then sc {
         self.Print()()
     }
-    vr askedText Text
+    tp askedText vr { Text }
     self.Ask(what)(askedText)
 }

@@ -7,7 +7,7 @@
 //
 // What lives here and not in the service is Khayyam's: `scan` says what a token is - so
 // a `//` comment, a `/* */` block, and a string literal are not tokens, and an identifier
-// is a whole token rather than a run of characters (`docs/khayyam/khayyam.md`,
+// is a whole token rather than a run of characters (`modules/computer/khayyam/khayyam.md`,
 // Identifiers) - `readUnit` says what a unit declares, `referencePlaces`
 // (`core/src/references.ts`) says where inside a declaration each name it references
 // stands, and `visibleNames` (`core/src/frontend.ts`) says which names a file sees. The
@@ -36,7 +36,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { analyze, type FileSystem, visibleNames } from "../../core/src/frontend.ts";
+import { analyze, type SourceResolver, visibleNames } from "../../core/src/frontend.ts";
 import { referencePlaces, type ReferencePlace } from "../../core/src/references.ts";
 import { readUnit } from "../../core/src/reader.ts";
 import { scan, type Token } from "../../core/src/scan.ts";
@@ -59,7 +59,13 @@ import type {
 
 /** Where a name is written as a name: the declaration itself, the `in` that brings it,
  *  and the positions a declaration references another type in. */
-export type Role = "declaration" | "inclusion" | "signature" | "field" | "composition" | "vr-type";
+export type Role =
+  | "declaration"
+  | "inclusion"
+  | "signature"
+  | "type-parent"
+  | "capsule-member"
+  | "abstraction-composition";
 
 /** Why an identifier token the scanner read is not rewritten. */
 type LeftAlone =
@@ -126,7 +132,7 @@ function lineOf(offsets: number[], at: number): number {
 
 /** One file read: its tokens, its declarations, and where every token stands. A
  *  declaration occupies the lines from its own line to the line before the next
- *  declaration's (`docs/khayyam/khayyam.md`, Declaration separator). */
+ *  declaration's (`modules/computer/khayyam/khayyam.md`, Declaration separator). */
 interface Reading {
   path: string;
   source: string;
@@ -185,39 +191,26 @@ function atToken(token: Token): ReferencePlace {
  *  not: it answers where a name stands and never what shape it took, and the shape is
  *  what this report is written in. A form's own references all take one role; a capsule's
  *  block and an abstraction's are the ones that hold two. */
-function roleOf(reading: Reading, declaration: Declaration, place: ReferencePlace): Role {
+function roleOf(declaration: Declaration): Role {
   switch (declaration.form) {
-    case "vr":
-      // A variable's type stands where a `tp` writes its subtype
-      // (`docs/khayyam/khayyam.md`, Variable).
-      return "vr-type";
+    case "tp-vr":
+      return "type-parent";
     case "tp-mt":
       return "signature";
     case "tp-cp":
+      return "capsule-member";
     case "tp-ab":
-      // A block entry is a field written `name Type` or a composition entry written as a
-      // name alone (`docs/khayyam/khayyam.md`, Capsule; Abstraction), and entries are
-      // newline-separated, so which of the two a place is is what stands beside it on its
-      // own line.
-      return besideNothing(reading, place) ? "composition" : "field";
+      return "abstraction-composition";
     default:
       // The forms that reach no place of a type, and are answered before a role is asked
       // for: an `in` routes a name and a scope's block is opaque text to the reader
-      // (`docs/khayyam/khayyam.md`, Scope).
+      // (`modules/computer/khayyam/khayyam.md`, Scope).
       return "inclusion";
   }
 }
 
-/** Whether nothing stands beside `place` on its own line. */
-function besideNothing(reading: Reading, place: ReferencePlace): boolean {
-  const from = reading.offsets[place.line - 1]!;
-  const to = reading.source.indexOf("\n", from);
-  const entry = reading.source.slice(from, to < 0 ? reading.source.length : to);
-  return entry.replace(place.text, "").trim() === "";
-}
-
 /** The token a method's body begins at: the one after the `)` that closes its third group,
- *  which is where its signature ends (`docs/khayyam/khayyam.md`, Method). The places stop
+ *  which is where its signature ends (`modules/computer/khayyam/khayyam.md`, Method). The places stop
  *  at the groups — a body is opaque text to the reader, so no name in one is a reference
  *  the reader counted — and this is the one place their answer does not reach, and the
  *  whole of what tells an identifier in a body apart from a parameter name. Negative
@@ -253,7 +246,7 @@ function signatureEnd(tokens: Token[]): number {
  *
  *  A refusal arrives beside the set rather than in place of it, and the set is the whole
  *  of what is read here: an `in` whose URI does not resolve, a name the file behind it
- *  does not declare, or a kind that does not match (`docs/khayyam/khayyam.md`, Import
+ *  does not declare, or a kind that does not match (`modules/computer/khayyam/khayyam.md`, Import
  *  Mechanism (`in`)) each stop it at the name that refused, so the names after it were
  *  never laid over this file at all. A name the set does not hold is therefore a name
  *  whose home this run cannot establish, and it stays unbound — the outcome a file with
@@ -275,7 +268,7 @@ function bindings(
   // over, which is what the two collision texts name.
   for (const routed of [true, false]) {
     for (const declaration of reading.declarations) {
-      const inclusion = declaration.form === "tp-in" || declaration.form === "vr-in";
+      const inclusion = declaration.form === "tp-in";
       if (inclusion !== routed) continue;
       const name = declaredName(declaration);
       if (!visible.has(name)) continue;
@@ -335,7 +328,7 @@ function occurrences(
         kind: declarationKind(declaration),
       };
       if (declared === name) {
-        if (declaration.form === "tp-in" || declaration.form === "vr-in") carried.push(place);
+        if (declaration.form === "tp-in") carried.push(place);
         else sameName.push(place);
       } else if (declared.includes(name)) {
         longerNames.push({ name: declared, path: reading.path, line: declaration.line });
@@ -363,7 +356,7 @@ function occurrences(
       `${sameName.length} declarations are named \`${name}\`, so the name does not say which one this run is about: ` +
         sameName.map((place) => `${place.path}:${place.line} (${place.form})`).join(", ") +
         ". The language calls a collision an architecture error rather than a disambiguation problem" +
-        " (`docs/khayyam/khayyam.md`, Import Mechanism (`in`)), so none of them is picked silently; pass" +
+        " (`modules/computer/khayyam/khayyam.md`, Type Inclusion (`in`)), so none of them is picked silently; pass" +
         " --declaration to name the one this run is about.",
     );
   }
@@ -389,11 +382,11 @@ function occurrences(
       const bound = bindings(reading, readings);
       for (const { declaration, tokens } of declarationSlices(reading)) {
         const places = referencePlaces(reading.source, declaration);
-        const isInclusion = declaration.form === "tp-in" || declaration.form === "vr-in";
+        const isInclusion = declaration.form === "tp-in";
         const declaresHere = !isInclusion;
         const home = isInclusion ? declaration.path : reading.path;
-        // The declared name is the second token of the declaration's own line — `tp Name …`,
-        // `vr Name …`, which is the shape the parser reads — and not a reference, so it is
+        // The declared name is the second token of the declaration's own line — `tp Name …` —
+        // and not a reference, so it is
         // not among the places.
         const declared = tokens[1]!;
 
@@ -430,7 +423,7 @@ function occurrences(
 
         // A routed name is the declaration's own name and not a use of a type: an `in`
         // declares the name here and binds it in the file behind it
-        // (`docs/khayyam/khayyam.md`, Import Mechanism (`in`)), so the one place its line
+        // (`modules/computer/khayyam/khayyam.md`, Type Inclusion (`in`)), so the one place its line
         // holds is the place the name is declared, reported above.
         for (const place of places) {
           if (isInclusion) continue;
@@ -463,7 +456,7 @@ function occurrences(
           } else if (where.path !== target.path) {
             leftAlone.push(site(reading, place, "walk", `it names \`${name}\` at ${where.path}`));
           } else {
-            sites.push(site(reading, place, roleOf(reading, declaration, place)));
+            sites.push(site(reading, place, roleOf(declaration)));
           }
         }
 
@@ -613,8 +606,8 @@ export function analyzeWith(
   source: string,
   read: Reader,
 ): Outcome {
-  const fileSystem: FileSystem = { read };
-  const result = analyze(path, source, fileSystem);
+  const sourceResolver: SourceResolver = { read };
+  const result = analyze(path, source, sourceResolver);
   return result.outcome === "accept"
     ? { outcome: "accept" }
     : { outcome: "refuse", reason: result.reason, line: result.line };

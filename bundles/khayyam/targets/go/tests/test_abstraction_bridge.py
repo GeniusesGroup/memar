@@ -219,7 +219,7 @@ class KhayyamToGo(Refusals):
 
     def test_a_file_that_opens_the_way_every_khayyam_file_in_this_repository_opens_is_read(self):
         # A licence comment, the blank line under it, and a blank line between
-        # declarations. `docs/khayyam/khayyam.md` puts a declaration on a line and
+        # declarations. `modules/computer/khayyam/khayyam.md` puts a declaration on a line and
         # lets the line's break end it, so a line holding nothing holds no
         # declaration -- whether it opens the file, closes it, or sits between two.
         self.assertEqual(
@@ -282,25 +282,14 @@ class KhayyamToGo(Refusals):
             ["page.kh:2: cp declaration 'Count' has no Go interface form"],
         )
         self.assertEqual(
-            self.kh("vr Page String\ntp Page ab\n"),
-            ["page.kh:1: vr declaration 'Page' has no Go interface form"],
+            self.kh("tp NamedValue vr { String }\ntp Page ab\n"),
+            ["page.kh:1: vr declaration 'NamedValue' has no Go interface form"],
         )
-        # `vr {name} in "{path}"` is an inclusion, and the inclusion is not what
-        # would give it a Go form here -- the value it names is. A file-level
-        # variable is a module-level constant, singleton or shared configuration
-        # value (`docs/khayyam/variable/variable.md`, Variable Scope and Visibility), and
-        # this direction emits Go interfaces and refuses what has none (this
-        # module's own docstring). A type inclusion earns its Go `import`
-        # because an emitted signature references the name it introduces; no
-        # signature references a variable, so the import a `vr-in` would want is
-        # an import nothing uses, which Go will not compile. The answer is the
-        # refusal its typed neighbour gets, naming it -- `vr-in` being what the
-        # frontend's own realization calls this declaration
-        # (`bundles/khayyam/core/src/sr.ts` and `parse.ts`) -- and not a silent
-        # drop of a declaration that was read.
+        # `in` introduces a Type name regardless of its Variable Type role.
+        # With no signature use, this bridge has no Go import to emit.
         self.assertEqual(
-            self.kh('vr MaxTimeout in "modules/time/timeout.kh"\ntp Page ab\n'),
-            ["page.kh:1: vr-in declaration 'MaxTimeout' has no Go interface form"],
+            self.kh('tp MaxTimeout in "modules/time/timeout.kh"\ntp Page ab\n'),
+            [],
         )
 
     def test_a_primitive_is_not_an_interface_and_cannot_be_composed(self):
@@ -349,10 +338,10 @@ class KhayyamToGo(Refusals):
         )
 
     def test_an_empty_body_is_the_body_less_method_the_language_has_and_is_written(self):
-        # `docs/khayyam/method/method.md`, Body-less Methods (FFI and Contracts): "A method
+        # `modules/computer/khayyam/method/method.md`, Body-less Methods (FFI and Contracts): "A method
         # can be defined without a body (`{}`)"; the same file's Method Structure
         # writes it as `tp {name} mt (self {owner}) (...) (...) { }`, and
-        # `docs/khayyam/khayyam.md` lists it among the syntax rules. A body holding
+        # `modules/computer/khayyam/khayyam.md` lists it among the syntax rules. A body holding
         # nothing is that form, so it is admitted -- and it is the body-less Go
         # interface method it is written as, not a refusal.
         for text in (

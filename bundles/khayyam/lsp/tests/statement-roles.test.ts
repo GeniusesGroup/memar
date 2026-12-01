@@ -30,7 +30,7 @@ const IN_A_BODY: StatementScope = {
   declares: (text) =>
     text === "scratch"
       ? {
-          role: "method-local",
+          role: "variable-type",
           origin: "the variable scratch declared in this body",
           place: { line: 5, startChar: 3, length: 6 },
         }
@@ -65,7 +65,7 @@ test("a parameter keeps the parameter role wherever in the body it is used", () 
 
 test("a name the body declared carries its role at its use", () => {
   const tokens = answered([ident("scratch")], IN_A_BODY);
-  assert.equal(tokens[0]!.role, "method-local");
+  assert.equal(tokens[0]!.role, "variable-type");
   assert.equal(tokens[0]!.resolvedTo, "the variable scratch declared in this body");
   assert.deepEqual(tokens[0]!.declaredAt, { line: 5, startChar: 3, length: 6 });
 });
@@ -77,7 +77,7 @@ test("punctuation is not a name, and the words around it are answered one by one
   );
   assert.deepEqual(
     tokens.map((token) => `${token.text}:${token.role}`),
-    ["vr:keyword", "mt:subtype", '"2":string', "greet:identifier-reference"],
+    ["vr:subtype", "mt:subtype", '"2":string', "greet:identifier-reference"],
   );
   assert.equal(tokens[0]!.resolvedTo, "reserved word");
   assert.equal(tokens[3]!.resolvedTo, "not bound in this file");

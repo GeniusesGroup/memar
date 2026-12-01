@@ -589,7 +589,7 @@ class GoTransfer:
                 add_residue(label, construct.head, block, reason)
                 continue
             if construct.kind == "const":
-                reason = "const: docs/khayyam documents no constant form"
+                reason = "const: modules/computer/khayyam documents no constant form"
                 if construct.value is not None and construct.value.iota:
                     reason += "; the iota sequence is kept as written"
                 add_residue(label, construct.head, residue_block(reason, construct.start, construct.end), reason)
@@ -597,7 +597,7 @@ class GoTransfer:
             if construct.kind == "var":
                 value = construct.value
                 if value is None or value.value_text:
-                    reason = "var with an initial value: docs/khayyam documents no initializer form"
+                    reason = "var with an initial value: modules/computer/khayyam documents no initializer form"
                     add_residue(label, construct.head, residue_block(reason, construct.start, construct.end), reason)
                     continue
                 reference = self.resolve_reference(value.type_text, item) if value.type_text else "var without a type"
@@ -624,14 +624,15 @@ class GoTransfer:
                     # comment forms are Khayyam's too.
                     block: list[str] = list(source_lines[construct.start - 1 : construct.head - 1])
                     reason = (
-                        "Khayyam has no assignment operator, so how this vr is bound to the value "
+                        "Khayyam has no assignment operator, so how this Variable Type's runtime "
+                        "reference is bound to the value "
                         "Go assigned elsewhere is undecided"
                     )
                     binding = residue_block(reason, construct.head, construct.end)
                     add_residue(f"var {name} binding", construct.head, binding, reason, block)
-                    block.append(f"vr {chosen} {reference[0]}")
+                    block.append(f"tp {chosen} vr {{ {reference[0]} }}")
                     visible.add(chosen)
-                    entry(f"var {name}", construct.head, "emitted", f"vr {chosen}")
+                    entry(f"var {name}", construct.head, "emitted", f"tp {chosen} vr {{ {reference[0]} }}")
                     blocks.append(block)
                 continue
             # type

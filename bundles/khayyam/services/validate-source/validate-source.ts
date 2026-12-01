@@ -153,13 +153,17 @@ export function validateSource(request: ValidationQuestion, reach: InspectionRea
           gateAccepted = false;
         }
       }
-      if (declaration.form !== "tp-in" && declaration.form !== "vr-in") continue;
+      if (declaration.form !== "tp-in") continue;
       const resolved = reading.resolve(declaration.path, source.uri);
       if (resolved.found !== undefined) walk(sources.get(resolved.found.uri)!);
     }
     for (const finding of inclusionFindings(source.uri, source.text, reading)) append(inclusionDiagnostic(finding), "gate");
     for (const finding of unboundNameFindings(source.text)) append(unboundNameDiagnostic(finding), "gate");
-    if (analyze(source.uri, source.text, { read: address => reading.resolve(address, source.uri).found?.text }).outcome !== "accept") gateAccepted = false;
+    const resolver = {
+      read: (address: string, from = source.uri) => reading.resolve(address, from).found?.text,
+      path: (address: string, from = source.uri) => reading.resolve(address, from).found?.uri ?? address,
+    };
+    if (analyze(source.uri, source.text, resolver).outcome !== "accept") gateAccepted = false;
   }
   walk(root);
   return {
@@ -169,7 +173,8 @@ export function validateSource(request: ValidationQuestion, reach: InspectionRea
       { subject: "reader-and-gate", state: "complete", reason: "existing reader and gate applied to every reached unit, with each URI pinned once" },
       { subject: "inclusion-resolution", state: inclusions.some(hop => hop.to === undefined) ? "incomplete" : "complete", reason: "uses the supplied reach and reports its resolution provenance; no unresolved address is guessed" },
       { subject: "method-and-argument-types", state: "unsupported", reason: "method existence, arity and argument/result type compatibility are not checked" },
-      { subject: "qualified-and-variable-type-references", state: "unsupported", reason: "the gate skips qualified type names and variable declaration type references" },
+      { subject: "variable-type-parent-references", state: "complete", reason: "Variable Type parent Types are resolved and checked with the same declaration lookup as other Type references" },
+      { subject: "qualified-type-references", state: "unsupported", reason: "the gate skips qualified type names" },
       { subject: "type-safety-and-execution", state: "unsupported", reason: "diagnostic absence does not certify type safety or execution; no code is executed" },
     ],
   };

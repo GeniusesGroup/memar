@@ -11,12 +11,15 @@ This is the rule for where a method stands relative to the type it belongs to. I
 - **A method is declared after the type it belongs to.** `self` names the method's owner ([Method Structure → Key Rules](../../../../modules/computer/khayyam/method/method.md#key-rules)), so a method standing above its owner's declaration meets a reader with a name the file has not introduced:
 
   ```khayyam
+  tp W32 in "modules/math/integer/unsigned-32.kh"
+  tp Event_Sequence vr { W32 }
+  tp Event_Time vr { W32 }
   tp Event cp {
-      dt Type
-      time Time
+      Event_Date
+      Event_Time
   }
 
-  tp GetType mt (self Event) () (d Type)
+  tp GetSequence mt (self Event) () (sequence W32)
   ```
 
 - **The order binds each method to its own owner, and nothing else.** A file may declare several owners, and a method's place is fixed by where the one type its `self` names stands, not by where the file's other declarations stand. A method is also free of any order against a type it does not name.

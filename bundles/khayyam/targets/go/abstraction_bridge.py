@@ -655,7 +655,7 @@ class KhayyamToGo:
         methods_by_owner: dict[str, list[KhayyamDeclaration]] = {}
         for declaration in self.declarations:
             if declaration.kind != "mt":
-                if declaration.kind in {"cp", "sc", "vr", "vr-in"}:
+                if declaration.kind in {"cp", "sc", "vr"}:
                     self.fail(
                         f"{declaration.path}:{declaration.line}: {declaration.kind} declaration {declaration.name!r} has no Go interface form"
                     )

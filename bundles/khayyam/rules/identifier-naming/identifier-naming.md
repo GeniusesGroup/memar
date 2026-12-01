@@ -10,10 +10,10 @@ This is the rule for the convention an organization holds its identifiers to —
 ## The rule
 The grammar's identifier admits any script; this repository holds itself to the conventions below. An organization may state different conventions, or none.
 
-- **PascalCase** for capsule names, abstraction names, method names, and field names inside capsules.
-- **Domain-meaningful names**: a variable or type name states a domain concept, not a machine representation or type detail. Because every `vr` carries an explicit type annotation, the name is free to state the *why* rather than the *what* ([Variable in Khayyam → Self-Documenting Code and No Magic Numbers](../../../../modules/computer/khayyam/khayyam.md#self-documenting-code-and-naming)).
+- **PascalCase** for Type names, including Capsule, Abstraction, Method, and Variable Type names.
+- **Domain-meaningful names**: a Variable Type name states its domain concept rather than its parent Type or implementation representation. The declaration names its own Type identity and states its inherited parent separately, so the name can express the *why* rather than the *what* ([Khayyam → Variable Type](../../../../modules/computer/khayyam/khayyam.md#variable-type-vr)).
 - **No type-redundant prefixes**: Hungarian-notation-style prefixes (`intCount`, `strName`) are unnecessary and discouraged.
-- **Module-constant variables**: file-level `vr` names that serve as module constants use PascalCase (e.g. `MaxTimeout`), matching capsule naming.
+- **Reusable Variable Types** use PascalCase (for example, `Task_Identifier`); Capsule membership refers to the Variable Type name rather than introducing a runtime variable name.
 - **Avoid generic capsule names**: names such as `Manager`, `Handler`, and `Helper` indicate missing domain specificity and are discouraged.
 - **Names without package context**: a name must state its own domain meaning rather than relying on a package or directory prefix to supply missing context ([Modularity in Khayyam → Naming Without Package Context](../../../../modules/computer/khayyam/modularity/modularity.md#naming-without-package-context)); `ParentCommand` is preferred over `Parent` when seen alone.
 - **No throwaway capsule names**: a single-use capsule created only to avoid closure syntax must still receive a domain-meaningful name; a badly named throwaway capsule is a naming-convention concern, not a reason to add closure syntax ([Encapsulation in Khayyam → Closures as Implicit Capsule Syntax](../../../../modules/computer/khayyam/encapsulation/encapsulation.md#closures-as-implicit-capsule-syntax)).

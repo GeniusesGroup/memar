@@ -5,14 +5,14 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { checkLinks, readLinkMap } from "../src/link.ts";
-import type { FileSystem } from "../../../core/src/frontend.ts";
+import type { SourceResolver } from "../../../core/src/frontend.ts";
 import type { LinkEntry } from "../src/link.ts";
 
 /** The repository is read through its root, the base the import-address rule
  *  fixes for a URI (bundles/khayyam/rules/import-address/import-address.md). */
 const REPOSITORY = new URL("../../../../../", import.meta.url);
 
-const repository: FileSystem = {
+const repository: SourceResolver = {
   read: (path) => {
     try {
       return readFileSync(new URL(path, REPOSITORY), "utf8");
@@ -146,7 +146,7 @@ test("every entry of the repository's own map resolves", () => {
 
 /** A repository holding what the entry above names, so each of the three faults
  *  below is the one it is about and not another. */
-const held: FileSystem = {
+const held: SourceResolver = {
   read: (path) => {
     const table: Record<string, string> = {
       "lib/branch.js": "export const IF = {};",
@@ -201,7 +201,7 @@ test("every unit the map stands in for is a unit that declares what the map decl
     const unit = repository.read(uri);
     assert.notEqual(unit, undefined, `${uri} is not a file in the repository`);
     for (const name of Object.keys(entry.declares)) {
-      const declares = new RegExp(`^\\s*(tp|vr)\\s+${name}\\b`, "m");
+      const declares = new RegExp(`^\\s*tp\\s+${name}\\b`, "m");
       assert.match(unit!, declares, `${uri} does not declare ${name}`);
     }
   }

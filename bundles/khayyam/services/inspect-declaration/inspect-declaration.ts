@@ -111,7 +111,7 @@ export function inspectDeclaration(source: SourceSnapshot, position: Position, r
       issues.push({ word: fault.reason, reason: `source could not be read at ${fault.line}:${fault.column}`, uri });
     }
     for (const declaration of read.unit.declarations) {
-      if (declaration.form !== "tp-in" && declaration.form !== "vr-in") continue;
+      if (declaration.form !== "tp-in") continue;
       const resolved = reading.resolve(declaration.path, uri);
       const hop: InclusionHop = { from: uri, address: declaration.path,
         ...(resolved.found === undefined ? {} : { to: resolved.found.uri }),
@@ -129,8 +129,8 @@ export function inspectDeclaration(source: SourceSnapshot, position: Position, r
     const snapshot = snapshots.get(found.uri)!;
     const declaration = units.get(found.uri)?.find(entry => entry.line === found.line + 1 && entry.name === found.name);
     const token = analyse(snapshot.text).roles.find(entry => entry.line === found.line && entry.startChar === found.startChar);
-    const category = declaration === undefined || declaration.form === "tp-in" || declaration.form === "vr-in" ? undefined
-      : declaration.form === "vr" ? "vr" : declaration.form.slice(3) as DeclarationEvidence["category"];
+    const category = declaration === undefined || declaration.form === "tp-in" ? undefined
+      : declaration.form.slice(3) as DeclarationEvidence["category"];
     return {
       name: found.name, ...(category === undefined ? {} : { category }), role: token?.role ?? "identifier-reference",
       location: { uri: found.uri, range: { start: { line: found.line, character: found.startChar }, end: { line: found.line, character: found.startChar + found.length } } },

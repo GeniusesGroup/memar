@@ -160,7 +160,7 @@ class Transfer(unittest.TestCase):
         self.assertRegex(
             text,
             r"// GUI is the default Thing\.\n// TODO\(go-migrate\): Khayyam has no assignment operator[^\n]*\n"
-            r"// var GUI Thing\nvr GUI Thing\n",
+            r"// var GUI Thing\ntp GUI vr { Thing }\n",
         )
 
     def test_constants_iota_and_initialized_vars_are_residue_with_their_text(self):

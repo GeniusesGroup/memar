@@ -17,7 +17,7 @@ import { readUnit } from "../../core/src/parse.ts";
 const SOURCE = [
   'tp Bool in "math/boolean"',
   "tp Reader ab",
-  "vr held Reader",
+  "tp held vr { Reader }",
   "",
 ].join("\n");
 const BY_LINE = itemsOnLine(SOURCE);
@@ -47,9 +47,9 @@ test("a bound name carries its role, what it is, and where it was declared", () 
       line: 2,
       startChar: 3,
       length: 4,
-      role: "variable",
+      role: "variable-type",
       text: "held",
-      resolvedTo: "held is a Variable declared in this file",
+      resolvedTo: "held is a Variable Type declared in this file",
       declaredAt: { line: 2, startChar: 3, length: 4 },
       includedThrough: undefined,
     },
