@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Text_Field_Pred in "modules-plugable/knowledge/text/retrieval/protocol/text-field-pred.kh"
 
 tp Domain mt (self Text_Field_Pred) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Text_Field_Pred) () (s String) {
 }
 
 tp Overview mt (self Text_Field_Pred) () (s String) {
-    CharacterRun_From.FromCharacterRun("Tentative v1. Matches by Thing_Identifier set-membership under GetKey (Exclude false = intersect non-empty; Exclude true = disjoint). Not Graph's type-general field ops; those remain Left open. Not shipped to Task or Status for interpretation.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Tentative v1. Matches by Identifier set-membership under GetKey (Exclude false = intersect non-empty; Exclude true = disjoint). Not Graph's type-general field ops; those remain Left open. Not shipped to Task or Status for interpretation.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Text_Field_Pred) () (s String) {

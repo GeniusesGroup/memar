@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Bag_Discipline_Eval in "./bag_discipline_eval.kh"
 
 tp Domain mt (self Bag_Discipline_Eval) () (s String) {

@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Text_Index_Upsert_Fields in "modules-plugable/knowledge/text/retrieval/services/upsert-text-index-fields/protocol/upsert-text-index-fields.kh"
 
 tp Domain mt (self Text_Index_Upsert_Fields) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Text_Index_Upsert_Fields) () (s String) {
 }
 
 tp Overview mt (self Text_Index_Upsert_Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Tentative. Writes retrieval field-value edges for neighbour-registered Type_Identifier keys with Thing_Identifier values. See edges/field-value. Research 20261103-T100549Z-14796.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Tentative. Writes retrieval field-value edges for neighbour-registered Type_Identifier keys with Identifier values. See edges/field-value. Research 20261103-T100549Z-14796.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Text_Index_Upsert_Fields) () (s String) {

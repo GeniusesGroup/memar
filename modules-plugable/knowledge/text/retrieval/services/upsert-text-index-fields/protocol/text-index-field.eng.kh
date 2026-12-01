@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Text_Index_Field in "modules-plugable/knowledge/text/retrieval/services/upsert-text-index-fields/protocol/text-index-field.kh"
 
 tp Domain mt (self Text_Index_Field) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Text_Index_Field) () (s String) {
 }
 
 tp Overview mt (self Text_Index_Field) () (s String) {
-    CharacterRun_From.FromCharacterRun("Tentative. A filterable pair on a subject-and-text index entry: the key is a Type_Identifier (Memar Type identity, never an English name); the value is a Thing_Identifier. Widen when non-address typed values need the type-registry bind. Text does not interpret what the Type_Identifier means; domains mint keys and supply values.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Tentative. A filterable pair on a subject-and-text index entry: the key is a Type_Identifier (Memar Type identity, never an English name); the value is a Identifier. Widen when non-address typed values need the type-registry bind. Text does not interpret what the Type_Identifier means; domains mint keys and supply values.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Text_Index_Field) () (s String) {

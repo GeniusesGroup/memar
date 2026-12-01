@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Task_Error_WrittenByPredecessor in "modules-plugable/management/task/errors/predecessor.kh"
 
 tp Domain mt (self Task_Error_WrittenByPredecessor) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Task_Error_WrittenByPredecessor) () (s String) {
 }
 
 tp Overview mt (self Task_Error_WrittenByPredecessor) () (s String) {
-    CharacterRun_From.FromCharacterRun("The task was written by a module that is EndOfLife, and this module's shape requires a part the task lacks. It carries the Type_UUID of the writer, of its successor, and the conversion service.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The task was written by a module that is EndOfLife, and this module's shape requires a part the task lacks. It carries the Type_Identifier of the writer, of its successor, and the conversion service.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Task_Error_WrittenByPredecessor) () (s String) {

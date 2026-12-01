@@ -2,17 +2,29 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Step_Compose in "./step_compose.kh"
 
 tp Domain mt (self Step_Compose) () (s String) {
-	CharacterRun_From.FromCharacterRun("agency")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("agency")(s, VoidError)
 }
 
 tp Name mt (self Step_Compose) () (s String) {
-	CharacterRun_From.FromCharacterRun("step compose")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("step compose")(s, VoidError)
 }
 
 tp Summary mt (self Step_Compose) () (s String) {
-	CharacterRun_From.FromCharacterRun("compose a slim Content bag for one Agency step and recognize need-more")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("selects an ordered, bounded Content identity set for one direct Task, Chat-only, or Chat-routed Task invocation")(s, VoidError)
+}
+
+tp Overview mt (self Step_Compose) () (s String) {
+	CharacterRun_From.FromCharacterRun("Compose_Task_Context requires an already-placed trigger Content on the Task Timeline. Compose_Chat_Context requires an already-placed trigger Content on the Group Identifier's Timeline and selects only relevant earlier Chat Contents. Compose_Chat_Task_Context requires the same trigger on both the Chat Group Timeline and the Task Timeline. The caller supplies a maximum additional-candidate count, which caps the total optional references from earlier Timeline content and Select_Related_Content service retrieval; Agency also enforces its independent hard ceiling. The ordered result starts with required anchors (the Task plan where applicable and the trigger) and appends bounded optional context in relevance order. Repeated Content identities are collapsed, retaining required if any occurrence is required. Compose_Chat_Task_Context intersects Task and Chat Timeline identities and orders shared messages by the Chat Timeline; it never includes another Task's history by implication. These references carry no role or Label copy; the later input builder reads all Labels from Content through Label services. The later AI_Transform_Input.Prepare_Transform_Context operation obtains the role-category Label identity from the selected AI_System's transform Label policy and marks matching Content Labels in the AI input bag. Step_Compose reads no Content body, Text, Label catalog or component value. The later input builder reads each retained component once through its owner service; the selected AI system decides serialization and tokenization. Group owns participant membership, Timeline owns placements, and Agency owns this context composition. No Chat-to-Timeline bridge or Task-to-Timeline bridge is introduced.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Step_Compose) () (s String) {
+	CharacterRun_From.FromCharacterRun("Call Compose_Task_Context for a direct Task invocation, Compose_Chat_Context for a Chat-only invocation, or Compose_Chat_Task_Context for one Task invocation routed from a Chat.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Step_Compose) () (s String) {
+    CharacterRun_From.FromCharacterRun("Task and Group nodes use their existing identifiers as Timeline targets. Timeline reads its own event edges; no Type_Is check is required for the Group or Task timeline target.")(s, VoidError)
 }

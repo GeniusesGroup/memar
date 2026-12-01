@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Agency_Transform_Loop in "./transform_loop.kh"
 
 tp Domain mt (self Agency_Transform_Loop) () (s String) {
@@ -10,9 +10,21 @@ tp Domain mt (self Agency_Transform_Loop) () (s String) {
 }
 
 tp Name mt (self Agency_Transform_Loop) () (s String) {
-	CharacterRun_From.FromCharacterRun("transform-loop")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("transform_loop")(s, VoidError)
 }
 
 tp Summary mt (self Agency_Transform_Loop) () (s String) {
-	CharacterRun_From.FromCharacterRun("compose a step bag, invoke AI.transform, expand on need-more and re-invoke until complete or the expand budget ends")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("runs a stateless AI turn and expands outputs marked for additional context through bounded retrieval")(s, VoidError)
+}
+
+tp Overview mt (self Agency_Transform_Loop) () (s String) {
+    CharacterRun_From.FromCharacterRun("Run is an Agency application Widget for an already-composed Task, Chat, or Chat-to-Task turn. It calls the AI Widget's Prepare_Transform_Context operation with ordered Content identifiers and receives an explicit prepared input bag, fit result, and the selected system's Label policy. The AI Widget resolves each Content component and Label through their owner services; Agency receives identities and the prepared projection, not duplicate component bodies. Each Transform call is stateless. For each pass, the Widget calls Transform, generates one fresh Content Identifier for every ordered output, materializes all outputs through Agency_Materialize_Transform_Outputs using the explicitly supplied creator identity, and applies relation proposals against that pass's exact input bag and output order through Agency_Apply_Transform_Relations. An output whose Labels include the selected system's additional-context request Label requests another retrieval pass. The Widget attaches the selected system's retrieval-query Label through Label.Attach and passes only those query Content IDs to Select_Related_Content. Each request output is itself retained as a required Content reference for the next stateless call, with its Labels intact; returned candidate IDs are appended as optional references with duplicates removed. Before the next call, the AI Widget prepares the bounded ordered references and reports whether the input fits. The ordered generated result includes every materialized output from every pass; output purpose remains in each Content's Labels, so no result or relation proposal disappears when another query pass follows. Run stops when a response has no additional-context request Label or maximum_passes is reached. continuation_pending reports whether retrieval remains requested after the final permitted pass. The caller retains the Task/Chat target and decides how returned Content IDs are placed on its Timeline. This Widget never creates a Task-to-Timeline bridge, writes graph edges directly, infers roles from Timeline or creator identity, or stores model history.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Agency_Transform_Loop) () (s String) {
+	CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Agency_Transform_Loop) () (s String) {
+	CharacterRun_From.FromCharacterRun("The role-category Label, additional-context request Label, and retrieval query Label come from the selected AI_System's transform Label policy. The policy returns Label identities only; it does not return names or text. Other Label identifiers remain in the AI input bag. Query output labelling uses the Label owner's Attach service; Agency does not classify or mint Labels.")(s, VoidError)
 }

@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Plan_Brief_Compose in "modules-plugable/management/agency/widgets/plan_carry_out_brief/protocol/compose-plan-brief.kh"
 
 tp Domain mt (self Plan_Brief_Compose) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Plan_Brief_Compose) () (s String) {
 }
 
 tp Overview mt (self Plan_Brief_Compose) () (s String) {
-    CharacterRun_From.FromCharacterRun("Returns the same text for every task, with only the address of the task in it: Your task is task ID. Run the command that gets the task init context with the task id first, before anything else, and follow what it prints; where the tools of Memar are listed, call the tool of the same name with the same arguments instead. The task itself is not in it, it is in the plan the delegating task has written. Whether the plan is there is checked by the caller.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Compose_Plan_Carry_Out_Brief returns the handoff text for an existing Task to the explicit task-intake flow. It does not create or claim a Task. The dedicated Service request and response define its Task input and Text output; this Widget protocol composes that Service with the Widget role.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Plan_Brief_Compose) () (s String) {

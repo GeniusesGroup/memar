@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Text_Index_Score_Service in "modules-plugable/knowledge/text/retrieval/services/score-text-index/protocol/score-text-index.kh"
 
 tp Domain mt (self Text_Index_Score_Service) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Text_Index_Score_Service) () (s String) {
 }
 
 tp Overview mt (self Text_Index_Score_Service) () (s String) {
-    CharacterRun_From.FromCharacterRun("Reads through Get_Label_Postings, Get_Field_Values and Entry_Matches, and writes no edge. The response carries at most one hit per subject, ordered by this bind's Text_Index_Score. Research 20261103-T100549Z-14796.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Reads through Get_Term_Postings, Get_Field_Values and Entry_Matches, and writes no edge. The response carries at most one hit per Content identity, ordered by this bind's Text_Index_Score. The retrieval protocol uses derived Terms and never reads Label-domain records. Research 20261103-T100549Z-14796.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Text_Index_Score_Service) () (s String) {

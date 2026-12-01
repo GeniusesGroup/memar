@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Text_Index_Keeper in "modules-plugable/knowledge/text/retrieval/widgets/text-index-keeper/protocol/text-index-keeper.kh"
 
 tp Domain mt (self Text_Index_Keeper) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Text_Index_Keeper) () (s String) {
 }
 
 tp Summary mt (self Text_Index_Keeper) () (s String) {
-    CharacterRun_From.FromCharacterRun("Keeps the text index true to a Text_Place response")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Maintains a root-Module Text index and exposes whether its synchronized view is ready for retrieval")(s, VoidError)
 }
 
 tp Overview mt (self Text_Index_Keeper) () (s String) {
-    CharacterRun_From.FromCharacterRun("EventHandler on Text_Place response face (WriteText / remove): holders, Terms_From_Text, Text_Index_Upsert_Labels.Do with Label_Postings.Replace, or RetireText. Listens to the writer's own response, not a parallel Text_Made type. Field upserts stay with neighbour registrars. Does not score. Upsert still says Labels; Terms repoint owed.")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("The resident starts NotReady, subscribes to all owner events before accepting requests, and rebuilds from the canonical root Module closure. Text value, Content component, Type_Is, Module membership/dependency, and Content supersedes changes dirty the affected anchor or invalidate the structural generation. One synchronized readiness state stays false through rebuild, event reconciliation, or any callback failure; it becomes true only after the full rescan and dirty generation reconcile under the keeper lock. Text_Find_Holders checks IsReady and refuses with Text_Error_Index_NotReady while false. The index contains derived terms and current Content identities only; it never becomes a second content store and never reads Label catalogs.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Text_Index_Keeper) () (s String) {
