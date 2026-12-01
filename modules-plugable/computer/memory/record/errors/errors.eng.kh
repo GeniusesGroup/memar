@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Error_Record_BadKey in "modules-plugable/computer/memory/record/errors/errors.kh"
 tp Error_Record_BadID in "modules-plugable/computer/memory/record/errors/errors.kh"
 tp Error_Record_BadLabels in "modules-plugable/computer/memory/record/errors/errors.kh"
@@ -37,11 +37,11 @@ tp Domain mt (self Error_Record_BadID) () (s String) {
 }
 
 tp Summary mt (self Error_Record_BadID) () (s String) {
-    CharacterRun_From.FromCharacterRun("An id that is not sixteen bytes of a UUID version 7")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("An id that is not a sixteen-byte Identifier value")(s, VoidError)
 }
 
 tp Overview mt (self Error_Record_BadID) () (s String) {
-    CharacterRun_From.FromCharacterRun("An id that is not sixteen bytes of a UUID version 7.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("An id that is not a sixteen-byte Identifier value.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Error_Record_BadID) () (s String) {
@@ -77,11 +77,11 @@ tp Domain mt (self Error_Record_BadInstant) () (s String) {
 }
 
 tp Summary mt (self Error_Record_BadInstant) () (s String) {
-    CharacterRun_From.FromCharacterRun("An instant that is not a whole number of milliseconds of six bytes")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("An instant that is not the nanosecond issuance coordinate in the first eight Identifier bytes")(s, VoidError)
 }
 
 tp Overview mt (self Error_Record_BadInstant) () (s String) {
-    CharacterRun_From.FromCharacterRun("An instant that is not a whole number of milliseconds of six bytes.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("An instant that is not the nanosecond issuance coordinate in the first eight Identifier bytes.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Error_Record_BadInstant) () (s String) {

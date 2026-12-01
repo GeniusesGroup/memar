@@ -7,7 +7,7 @@ tp Pages in "modules-plugable/computer/ui/gui/protocol/pages.kh"
 // GUI is default global protocol.Application like window global variable in browsers.
 // You must assign to it by any object implement protocol.Application on your main.go file. Suggestion:
 // - GUI App	>> gui_p.GUI = &gui.Application
-vr GUI Application
+tp GUI vr { Application }
 
 // Application is UI (GUI, VUI, ...) specific protocols that include in Application interface
 tp Application ab {

@@ -4,17 +4,23 @@ tp GUI_Information in "modules-plugable/computer/ui/gui/information.kh"
 tp PageState in "modules-plugable/computer/ui/gui/protocol/page-state.kh"
 tp Picture_Image in "modules/computer/codec/picture/protocol/image.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
+tp robots vr { String }
+tp icon vr { Picture_Image }
+tp info vr { GUI_Information }
+tp path vr { String }
+tp activeState vr { PageState }
+
 
 // Page implements gui_p.Page interface
 tp GUI_Page cp {
-    robots String
-    icon Picture_Image
-    info GUI_Information
+    robots
+    icon
+    info
 
     // To route page by path of HTTP-URI
-    path String
+    path
 
-    activeState PageState
+    activeState
 
 }
 

@@ -129,6 +129,11 @@ tp SafeToSilentClose mt (self PageState_Methods) () (b Boolean)
 // But do clean logic after some time e.g. 10sec maybe user close by mistake click action
 
 tp Close mt (self PageState_Methods) () (err Error)
+tp PageState_ActivateOptions_Screen vr { Screen }
+tp Orientation vr { ScreenOrientation }
+tp PageState_ActivateOptions_WindowType vr { WindowType }
+tp PopUp vr { Boolean }
+
 
 
 
@@ -138,17 +143,17 @@ tp Close mt (self PageState_Methods) () (err Error)
 
 tp PageState_ActivateOptions cp {
 
-    Screen Screen
+    PageState_ActivateOptions_Screen
 
     // It will effect just on this app and this page state only, not OS level.
 
-    Orientation ScreenOrientation
+    Orientation
 
-    WindowType WindowType
+    PageState_ActivateOptions_WindowType
 
     // force to bring to front immediately
 
-    PopUp Boolean
+    PopUp
 
 }
 

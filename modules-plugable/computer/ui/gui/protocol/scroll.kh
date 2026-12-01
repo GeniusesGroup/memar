@@ -36,11 +36,13 @@ tp ScrollLeft mt (self Scroll) () (s Signed)
 // 		overflow-y: scroll; 	/* Show vertical scrollbar */
 // 		overflow-x: scroll;		/* Show horizontal scrollbar */
 tp Scrollbars mt (self Scroll) () (x Boolean, y Boolean)
+tp Behavior vr { Scroll_Behavior }
+
 
 // event_p.EventTarget[Scroll]
 
 tp Scroll_Options cp {
-    Behavior Scroll_Behavior
+    Behavior
 }
 
 // TODO(go-migrate): [tp ScrollToID] Scroll_Options is a Go struct (a cp here) and khayyam.md → Abstraction says an abstraction's methods use abstractions, not capsules, as arguments; decide whether Scroll_Options becomes an ab or the signature changes. Proposed `tp GUI_Scroll_Scroll mt (self Scroll) (x Signed, y Signed, options Scroll_Options) ()`.

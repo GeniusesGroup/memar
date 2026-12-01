@@ -1,15 +1,17 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Type in "modules/computer/type/protocol/type.kh"
+tp dt vr { Type }
+
 
 // Event implement memar/process/event/protocol.Event
 //
 //memar:impl memar/process/event/protocol.Event
 tp GUI_Event_Value cp {
-    dt Type
+    dt
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 
 //memar:impl memar/process/event/protocol.Event
 
@@ -36,7 +38,7 @@ type Event struct {
 	time unix.Time
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (self *Event) Init(dt datatype_p.DataType, time unix.Time) {
 	self.dt = dt
 	self.time = time

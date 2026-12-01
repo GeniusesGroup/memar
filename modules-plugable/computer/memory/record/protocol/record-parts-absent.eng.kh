@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Record_PartsAbsent in "modules-plugable/computer/memory/record/protocol/record-parts-absent.kh"
 
 tp Domain mt (self Record_PartsAbsent) () (s String) {

@@ -2,10 +2,10 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
-vr cwd String
+tp cwd vr { String }
 
 	// Executable returns the path name for the executable that started the current process
-vr ed String
+tp ed vr { String }
 
 // TODO(go-migrate):
 /*

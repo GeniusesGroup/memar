@@ -1,11 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
+tp Title vr { String }
+tp Description vr { String }
+
 
 // PageState :
 tp GUI_PageState cp {
-    Title String
-    Description String
+    Title
+    Description
 }
 
 // TODO(go-migrate): [tp GUI_PageState] impl struct gui.PageState satisfies protocol PageState (modules-plugable/computer/ui/gui/protocol/page-state.kh); capsule name is the realization, protocol keeps PageState.

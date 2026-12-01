@@ -1,15 +1,22 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
+tp language vr { String }
+tp name vr { String }
+tp shortName vr { String }
+tp tagline vr { String }
+tp slogan vr { String }
+tp description vr { String }
+
 
 // Information :
 tp GUI_Information cp {
-    language String
-    name String
-    shortName String
-    tagline String
-    slogan String
-    description String
+    language
+    name
+    shortName
+    tagline
+    slogan
+    description
 }
 
 // TODO(go-migrate): [tp GUI_Information] impl struct gui.Information satisfies protocol Information (modules-plugable/computer/ui/gui/protocol/information.kh); capsule name is the realization, protocol keeps Information.

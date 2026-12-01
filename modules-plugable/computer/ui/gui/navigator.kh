@@ -2,11 +2,15 @@
 
 tp GUI_Page in "modules-plugable/computer/ui/gui/page.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
+tp switcherPage vr { GUI_Page }
+tp homePage vr { GUI_Page }
+tp activePage vr { GUI_Page }
+
 
 tp GUI_Navigator cp {
-    switcherPage GUI_Page
-    homePage GUI_Page
-    activePage GUI_Page
+    switcherPage
+    homePage
+    activePage
 }
 
 // Active a page like alt+tab in windows to show Pages() and their states

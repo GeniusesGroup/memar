@@ -2,30 +2,41 @@
 
 tp GUI_Information in "modules-plugable/computer/ui/gui/information.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
+tp Domain vr { String }
+tp LocaleInfo vr { GUI_Information }
+tp ContentPreferences vr { String }
+tp PresentationPreferences vr { String }
+tp GUI_Application_UserPreferences vr { UserPreferences }
+tp DesignLanguageStyles vr { String }
+
 
 // Application store the data to run a GUI application
 // Such to implement phase 1 (compile go to js) to run in webview.
 // https://github.com/webview/webview
 tp GUI_Application cp {
     // full domain name use for gui app like gui.geniuses.group
-    Domain String
-    LocaleInfo GUI_Information
-    ContentPreferences String
-    PresentationPreferences String
+    Domain
+    LocaleInfo
+    ContentPreferences
+    PresentationPreferences
 
-    UserPreferences UserPreferences
-    DesignLanguageStyles String
+    GUI_Application_UserPreferences
+    DesignLanguageStyles
 
 }
+tp UserPreferences_UsersState vr { UsersState }
+
 
 // UserPreferences :
 tp UserPreferences cp {
-    UsersState UsersState
+    UserPreferences_UsersState
 }
+tp activeUserID vr { String }
+
 
 // UsersState :
 tp UsersState cp {
-    activeUserID String
+    activeUserID
 }
 
 // TODO(go-migrate): [tp GUI_Application] impl struct gui.Application satisfies protocol Application (modules-plugable/computer/ui/gui/protocol/application.kh); capsule name is the realization, protocol keeps Application.

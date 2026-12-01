@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Error_View_Refusal in "modules-plugable/computer/memory/view/errors/errors.kh"
 tp Error_View_UnignoredFolder in "modules-plugable/computer/memory/view/errors/errors.kh"
 tp Error_View_ForeignFiles in "modules-plugable/computer/memory/view/errors/errors.kh"
