@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Thing_Supersedes_Relation in "modules/identity/thing/edges/supersedes/protocol/relation.kh"
 
 tp Domain mt (self Thing_Supersedes_Relation) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Thing_Supersedes_Relation) () (s String) {
 }
 
 tp Summary mt (self Thing_Supersedes_Relation) () (s String) {
-    CharacterRun_From.FromCharacterRun("Names the TypeUUIDs of the supersedes and superseded_by edges")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Names the Type_Identifiers of the supersedes and superseded_by edges")(s, VoidError)
 }
 
 tp Overview mt (self Thing_Supersedes_Relation) () (s String) {
-    CharacterRun_From.FromCharacterRun("GetSupersedes and GetSupersededBy are the TypeUUIDs of the declared words. Both sides are written in one batch so what took a record's place is one read. Thing_Put_Supersedes expects superseded_by empty under compare-and-swap; Content maps a refused second write to Content_Error_AlreadySuperseded.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("GetSupersedes and GetSupersededBy are the Type_Identifiers of the declared words. Both sides are written in one batch so what took a record's place is one read. Thing_Put_Supersedes expects superseded_by empty under compare-and-swap; Content maps a refused second write to Content_Error_AlreadySuperseded.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Thing_Supersedes_Relation) () (s String) {

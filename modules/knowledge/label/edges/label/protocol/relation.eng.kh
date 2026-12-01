@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Label_Edge_Relation in "modules/knowledge/label/edges/label/protocol/relation.kh"
 
 tp Domain mt (self Label_Edge_Relation) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Label_Edge_Relation) () (s String) {
 }
 
 tp Summary mt (self Label_Edge_Relation) () (s String) {
-    CharacterRun_From.FromCharacterRun("Names the TypeUUIDs of the label and label_of edges")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Names the Type Identifiers of the label and label_of edges")(s, VoidError)
 }
 
 tp Overview mt (self Label_Edge_Relation) () (s String) {
-    CharacterRun_From.FromCharacterRun("GetLabel is the TypeUUID of the declared label word; GetLabelOf is the TypeUUID of the declared label_of word. Graph stores those bytes as relation keys. Display text is resolved from Label, never from English relation names.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("GetLabel is the Type Identifier of the declared label word; GetLabelOf is the Type Identifier of the declared label_of word. Graph stores those bytes as relation keys. Display text is resolved from Label, never from English relation names.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Label_Edge_Relation) () (s String) {

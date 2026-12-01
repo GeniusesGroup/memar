@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Label_Replace in "modules/knowledge/label/services/replace-label/protocol/replace-label.kh"
 
 tp Domain mt (self Label_Replace) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Label_Replace) () (s String) {
 }
 
 tp Summary mt (self Label_Replace) () (s String) {
-    CharacterRun_From.FromCharacterRun("Takes a label off a thing and puts another on it")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Replaces one Label on any Identifier, subject to the target's Label policy")(s, VoidError)
 }
 
 tp Overview mt (self Label_Replace) () (s String) {
-    CharacterRun_From.FromCharacterRun("The thing keeps every other label, and carries the new label where the old one stood. It is refused with Label_Error_NotCarried when the thing does not carry the old one. A status is a label, so a change of status is this service with the status labels. It knows no kind of thing and no file: the thing is any thing.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Obtains the target Identifier's effective accepted Labels through Label_Accepted and resolves the new Label through Label_Resolve_ForSubject before replacing. A denied Label or an old Label not carried refuses without writing. The target may be any Identifier; Label policy edges decide which Labels it accepts.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Label_Replace) () (s String) {

@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Replace_Labels in "modules/knowledge/label/services/replace-labels/protocol/replace-labels.kh"
 
 tp Domain mt (self Replace_Labels) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Replace_Labels) () (s String) {
 }
 
 tp Summary mt (self Replace_Labels) () (s String) {
-	CharacterRun_From.FromCharacterRun("Replaces the labels a thing carries")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Replaces the Labels carried by an Identifier, subject to its Label policy")(s, VoidError)
 }
 
 tp Overview mt (self Replace_Labels) () (s String) {
-	CharacterRun_From.FromCharacterRun("The thing carries the labels the request names, and no others. When the held labels changed under the write, the write reads again and writes again, so no caller races. A refusal writes nothing.")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Obtains the target Identifier's effective accepted Labels through Label_Accepted and resolves every requested Label through Label_Resolve_ForSubject before replacing anything. A denied Label refuses the whole operation without a partial write. When held Labels changed under the write, it reads again and retries so no caller races.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Replace_Labels) () (s String) {

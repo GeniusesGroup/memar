@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Thing_Put_Supersedes in "modules/identity/thing/services/put-supersedes/protocol/put-supersedes.kh"
 
 tp Domain mt (self Thing_Put_Supersedes) () (s String) {

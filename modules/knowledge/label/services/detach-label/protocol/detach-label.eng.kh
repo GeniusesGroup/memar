@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Label_Detach in "modules/knowledge/label/services/detach-label/protocol/detach-label.kh"
 
 tp Domain mt (self Label_Detach) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Label_Detach) () (s String) {
 }
 
 tp Summary mt (self Label_Detach) () (s String) {
-	CharacterRun_From.FromCharacterRun("Takes a label off a thing")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Detaches a Label from any Identifier")(s, VoidError)
 }
 
 tp Overview mt (self Label_Detach) () (s String) {
-	CharacterRun_From.FromCharacterRun("The thing keeps every other label. A thing that does not carry the label is left as it is and nothing is written.")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Removes the selected Label from any Identifier. Removal is always permitted so policy changes and migrations can clean up labels that are no longer accepted; a missing relation is an idempotent no-op.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Label_Detach) () (s String) {

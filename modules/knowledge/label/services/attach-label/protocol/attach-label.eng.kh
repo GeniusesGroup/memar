@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Label_Attach in "modules/knowledge/label/services/attach-label/protocol/attach-label.kh"
 
 tp Domain mt (self Label_Attach) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Label_Attach) () (s String) {
 }
 
 tp Summary mt (self Label_Attach) () (s String) {
-	CharacterRun_From.FromCharacterRun("Puts a label on a thing")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Attaches an allowed Label to any Identifier")(s, VoidError)
 }
 
 tp Overview mt (self Label_Attach) () (s String) {
-	CharacterRun_From.FromCharacterRun("The thing keeps every label it carries and carries the given label too. A thing that already carries it is left as it is and nothing is written. It knows no kind of thing and no file.")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Before writing, obtains the target Identifier's effective accepted Labels through Label_Accepted and resolves the candidate through Label_Resolve_ForSubject. The candidate is allowed when its identity or one of its directly declared Labels is in the effective set. A missing policy edge or unresolved policy Label refuses without writing. A repeated allowed edge is idempotent. This check belongs to Label_Attach, so no caller can bypass it by skipping a resolver or CLI widget.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Label_Attach) () (s String) {

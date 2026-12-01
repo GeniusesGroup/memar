@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Rule_Delivery in "modules/management/agency/widgets/rule-delivery/protocol/rule-delivery.kh"
 
 tp Domain mt (self Rule_Delivery) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Rule_Delivery) () (s String) {
 }
 
 tp Overview mt (self Rule_Delivery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Takes the subject of the step an agent is about to take, keeps only words that match declared Labels (Label_Declared), and returns the rules that bear on it: each with its document, anchor and Why line. Undeclared surfaces are not minted as Labels. The agent opens the rules that govern the step and follows them.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Legacy Rule_Delivery abstraction. Its current implementation matches subject words against every declared Label title and passes those words to Process.Rule.Find_Rules, which rebuilds Text's private index and returns path-derived hits. The replacement is the optional Agency List_Rule_Modules_For_Subject service at modules-plugable/management/agency/widgets/rule_module_search/protocol/list-rule-modules-for-subject.kh. It returns Module identities only and retires this duplicate protocol after migration and acceptance.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Rule_Delivery) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Rule_Delivery) () (s String) {
 }
 
 tp DevActionNote mt (self Rule_Delivery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Task 20261108-T114321Z-21456. Composes Label_Declared with Find_Rules: subject words that match declared titles become topics; no free-text Label mint (no-mint-from-free-text).")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Legacy only; do not extend the declared-Label catalogue matching or Process.Rule.Find_Rules dependency. See the optional replacement Service contract.")(s, VoidError)
 }
