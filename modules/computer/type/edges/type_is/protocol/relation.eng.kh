@@ -22,5 +22,5 @@ tp UserActionNote mt (self Type_Type_Is_Relation) () (s String) {
 }
 
 tp DevActionNote mt (self Type_Type_Is_Relation) () (s String) {
-    CharacterRun_From.FromCharacterRun("Task 20261107-T131651Z-23216. Moved from Thing; realization reads Label_Type_Is and Label_Classifies.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The realization reads Label_Type_Is and Label_Classifies.")(s, VoidError)
 }

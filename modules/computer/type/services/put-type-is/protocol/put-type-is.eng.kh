@@ -22,5 +22,5 @@ tp UserActionNote mt (self Put_Type_Is) () (s String) {
 }
 
 tp DevActionNote mt (self Put_Type_Is) () (s String) {
-    CharacterRun_From.FromCharacterRun("Task 20261107-T131651Z-23216. Moved from Thing; replaces Thing_Put_Type_Is / Thing_Register.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The Type owner resolves its graph store through a bound capability and writes the type_is relation between an Identifier and a Type_Identifier.")(s, VoidError)
 }

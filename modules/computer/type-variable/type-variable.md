@@ -16,7 +16,7 @@ tp left vr { URI }
 tp right vr { URI }
 ```
 
-`left` and `right` are independent Type identities with the inherited `URI` contract. Their names are Type-level names, carried by the Type naming model ([Quiddity](../type/protocol/quiddity.kh)); they are not names minted for runtime bindings. If two declarations have the same parent and structure, they remain distinct when their Type identities differ. Conversely, importing one declaration into many contexts preserves its identity, as with a shared `Task_Identifier` Type.
+`left` and `right` are independent Type identities with the inherited `URI` contract. Their human-facing names are part of Type Details; they are not names minted for runtime bindings. If two declarations have the same parent and structure, they remain distinct when their Type identities differ. Conversely, importing one declaration into many contexts preserves its identity, as with a shared `Task_Identifier` Type.
 
 The Variable concept itself builds on the general Type contract through the Abstraction declared in [`variable-declaration.kh`](protocol/variable-declaration.kh): `Variable` composes `Type`. This contract-level extension makes Type identity part of the Variable concept; it is distinct from a Khayyam `vr` declaration, which defines a child Type with an explicit parent and its own `Type_Identifier`.
 

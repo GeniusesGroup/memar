@@ -1,11 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
-tp Quiddity in "modules/computer/type/protocol/quiddity.kh"
+tp Strings in "modules/computer/codec/string/protocol/strings.kh"
 
-tp Details ab {
-    Quiddity
-}
+tp Details ab
 
 tp Domain mt (self Details) () (s String)
 
@@ -16,3 +14,9 @@ tp Overview mt (self Details) () (s String)
 tp UserActionNote mt (self Details) () (s String)
 
 tp DevActionNote mt (self Details) () (s String)
+
+tp Name mt (self Details) () (s String)
+
+tp Abbreviation mt (self Details) () (s String)
+
+tp Aliases mt (self Details) () (s Strings)

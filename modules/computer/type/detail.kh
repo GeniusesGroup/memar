@@ -16,7 +16,7 @@ func (self *Detail) UserActionNote() string { return "" }
 func (self *Detail) DevActionNote() string  { return "" }
 func (self *Detail) TAGS() []string         { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/protocol.Details
 func (self *Detail) Name() string         { return "" }
 func (self *Detail) Abbreviation() string { return "" }
 func (self *Detail) Aliases() []string    { return []string{} }

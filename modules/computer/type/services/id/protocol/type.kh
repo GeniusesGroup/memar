@@ -33,7 +33,7 @@ func (dt *DataType) UserActionNote() string { return "" }
 func (dt *DataType) DevActionNote() string  { return "" }
 func (dt *DataType) TAGS() []string         { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/datatype/protocol.DataType_Details
 func (dt *DataType) Name() string         { return "" }
 func (dt *DataType) Abbreviation() string { return "" }
 func (dt *DataType) Aliases() []string    { return []string{} }
