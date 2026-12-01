@@ -2,6 +2,6 @@
 
 tp TextModel in "modules/knowledge/text/protocol/model.kh"
 
-tp URIModel ab {
+tp URI_Model ab {
     TextModel
 }
