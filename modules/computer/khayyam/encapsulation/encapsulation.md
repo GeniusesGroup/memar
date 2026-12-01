@@ -8,14 +8,14 @@ ID: "495592"
 ## Abstract
 This document specifies Khayyam's encapsulation model: the architectural rules governing how capsules own their state and behavior, how interaction occurs exclusively through methods, and how mutability is an intrinsic property of the capsule's own definition rather than a consumer-side keyword. The central principle is Sovereign Encapsulation — all internal fields of a capsule are strictly private, all interaction occurs via method invocation (message passing). The document also covers the rejection of tuples, closures as an inadmissible implicit-capsule syntax, primitive capsule behavioral guarantees, and the capsule-level constant model.
 
-A capsule is an abstraction layered over `vr` (variable) and `mt` (method), not an independent primitive. Accordingly, the mechanical grammar of the method signature itself is specified in [Method in Khayyam](../method/method.md#method-structure), and the `sc` (code scope) mechanism underlying control-flow libraries is specified in [Khayyam](../khayyam.md#scope) — this document references both rather than restating them.
+A Capsule is a Type role whose declared members are Variable Types and whose callable behavior is expressed by Methods. Its state and interaction contract is specified here; the method signature is defined in [Method in Khayyam](../method/method.md#method-structure), and code Scope is introduced in [Khayyam](../khayyam.md#scope).
 
 For a walk-through of the core mechanics before the detailed rules, see the [Guide](#capsules-and-methods-at-a-glance) below.
 
 ## Introduction
 
 ### Motivation
-Languages like Rust, C++, and TypeScript split the burden of managing mutability and lifecycle safety between the definition site and the consumer site, via keywords such as `mut`/`const`. This forces the consumer to explicitly dictate how they intend to treat an instance, and lets a caller override boundaries that should fundamentally belong to the domain model — a form of syntactic band-aid for weak encapsulation, and a source of constant call-site cognitive load. Meanwhile, tuple types and generic containers allow anonymous, positional data groupings that obscure domain meaning, and public field access breaks encapsulation at the structural level.
+Languages like Rust, C++, and TypeScript split responsibility for mutability and lifecycle safety between definition and consumer through constructs such as mut and const. This shifts policy to call sites and can weaken domain boundaries. Tuple types and public field access can also obscure or bypass those boundaries. The cross-language reason for keeping generic storage behind a behavior-owning domain Type belongs to [Type: Generics and Ownership Ambiguity](../../type/type.md#generics-and-ownership-ambiguity).
 
 Khayyam's encapsulation model was designed to address all of these issues simultaneously. By making all fields private, all interaction method-based, all mutability intrinsic to the capsule, and all multi-value groupings named capsules, the language ensures that domain boundaries are expressed at the definition site and cannot be bypassed at the call site. This document records those rules and explains their motivation; the alternatives that were considered and rejected are recorded in the paired changelog.
 
@@ -25,11 +25,16 @@ Khayyam's encapsulation model was designed to address all of these issues simult
 In Khayyam, a capsule is the fundamental unit of encapsulation. It is defined with the `cp` subtype:
 
 ```khayyam
+tp Timeout vr { Duration }
+tp MaxRetries vr { W8 }
+
 tp AppConfig cp {
-    Timeout Duration
-    MaxRetries W8
+    Timeout
+    MaxRetries
 }
 ```
+
+`Timeout` and `MaxRetries` are separately declared Variable Types. The Capsule body names those Type identities directly; it does not repeat a member name and its parent Type on the same line.
 
 All fields inside a capsule are strictly private — there is no public-field syntax. Interaction with a capsule occurs exclusively through its methods, defined with the `mt` subtype:
 
@@ -47,7 +52,7 @@ There are no tuple types — any multi-value grouping must be a named capsule wi
 ### Sovereign Encapsulation
 A capsule is the unit that owns its state and behavior. All internal fields of a capsule are strictly private; there is no public-field syntax; interaction only occurs via method invocation (message passing). Mutability and lifecycle behavior are intrinsic properties of the capsule's own definition, never something a caller can grant or deny at the call site.
 
-This rule is not scoped to capsules as a whole — it governs every reference to an instance, whether that reference is a local variable or a capsule's own field. A field, like a variable, is simply a name bound to an instance of a type; neither the field declaration nor the variable declaration carries behavioral semantics of its own. Asking "is this field immutable?" or "is this variable immutable?" is therefore an ill-posed question in Khayyam — the well-posed question is "does this type expose mutating methods?", answered by inspecting the referenced type's method contract, not the declaration site of the reference that points to it. This is what makes Sovereign Encapsulation a single rule rather than two: the same mechanism that keeps a capsule's fields private also determines whether an instance held by a field, or by a variable, can be mutated. There is no separate field-level or variable-level mutability system that needs to be kept consistent with the capsule-level one — they are the same system, viewed from different call sites.
+This rule is not scoped to Capsules as a whole — it governs every reference to an instance, whether the reference is method-local or belongs to a Capsule's member set. A Capsule member names a Variable Type; it does not introduce a second behavioral Type or a standalone Field value. The Variable Type's inherited method contract determines which operations can mutate its instance. Capsule privacy controls how callers reach member references; runtime binding and reference replacement are Memory/Reference concerns. There is no separate field-level mutability system to keep consistent with Type behavior.
 
 A capsule's public methods are its entire contract. If a capsule exposes no mutating methods, it is inherently immutable — the consumer needs no keyword to promise not to mutate it, because there is no mechanical way to do so. If a consumer needs a differently-behaving variant of a data structure (e.g. a mutable wrapper around an otherwise immutable value), that is treated as a new business domain requirement: a new capsule with a distinct identity (e.g. `TransactionAmount` wrapping a fixed `Decimal_64_64`), not a local syntax trick like declaring `const`.
 
@@ -57,7 +62,7 @@ Every behavioral variant of a value (e.g. a frequently-needed mutable view of an
 
 **Representation exposure is not resolvable by any enforcement policy, and this document does not claim otherwise.** If a capsule's own method surface returns a reference to a sub-capsule that itself exposes mutating methods (e.g. a `Tcp` capsule offering `tp ReceiveBuffer mt (self Tcp) () (buffer Buffer)`, where `Buffer` has its own `Overwrite` method), any caller holding that returned `Buffer` can mutate it through `Buffer`'s own, entirely legitimate contract — outside `Tcp`'s knowledge or control. Nothing here is hidden or type-unsound: `Buffer`'s mutating methods are declared honestly, and `Tcp` chose to return a `Buffer` rather than a narrower, read-only abstraction over it. This is the same failure mode long documented in object-oriented languages as "representation exposure" (returning a mutable reference to internal state defeats encapsulation regardless of how strict the language's field-privacy rules are) — see e.g. the "defensive copying" guidance in *Effective Java*. No amount of compiler or linter policy can distinguish this from a legitimate, intended API, because it is one: whether to return a narrower abstraction (e.g. a read-only `Buffer` view exposing no mutating method) instead of the full `Buffer` capsule is entirely the capsule author's own design discipline, not something Sovereign Encapsulation can enforce from outside. The same applies, more sharply, if a capsule's own field type happens to expose an `unsafe`-style direct-memory-access method: any consumer holding an instance of that field type can mutate the backing memory without the owning capsule ever being called. Sovereign Encapsulation guarantees that *no consumer-side keyword* can force mutation against a type's contract; it does not and cannot guarantee that every capsule author has designed a narrow-enough contract to prevent transitive exposure through capsules they chose to return or expose.
 
-Changing which instance a reference denotes is distinct from changing that instance's state. Field privacy governs changes to a capsule's own fields, including a change of referent. It does not establish a universal local-reference binding policy. Such a policy belongs to the applicable library contract and compiler, linter and organizational rules. An ordinary explicit method can expose duplication or initialization behavior without introducing a constructor declaration form; neither its name nor its argument group establishes allocation, rebinding or independent backing memory. The influencing and influenced groups remain a readability convention, not a read-only, mutation or binding-permission system. See [Variable as Logical Reference](../../variable/variable.md#variable-as-logical-reference). The applicable [copy and ownership requirements](../../memory/memory.md#copy-and-ownership-semantics-are-contract-members) and [boundary copy convention](../../memory/memory.md#the-boundary-copy-convention-stated) are stated in Memory.
+Changing which instance a reference denotes is distinct from changing that instance's state. Field privacy governs changes to a capsule's own fields, including a change of referent. It does not establish a universal local-reference binding policy. Such a policy belongs to the applicable library contract and compiler, linter and organizational rules. An ordinary explicit method can expose duplication or initialization behavior without introducing a constructor declaration form; neither its name nor its argument group establishes allocation, rebinding or independent backing memory. The influencing and influenced groups remain a readability convention, not a read-only, mutation or binding-permission system. See [Variable runtime boundary](../../type-variable/type-variable.md#runtime-boundary). The applicable [copy and ownership requirements](../../memory/memory.md#copy-and-ownership-semantics-are-contract-members) and [boundary copy convention](../../memory/memory.md#the-boundary-copy-convention-stated) are stated in Memory.
 
 This is also how Khayyam meets the rule [Type → The Ownership Graph](../../type/type.md#the-ownership-graph) states: an aggregator grants no abstraction access to another's internal state, and the two are reached only by explicit delegation to methods on them. No route into a capsule's fields exists, so the rule needs no new syntax, and what remains for a linter is the governance diagnostic, not a new check on reachability.
 
@@ -68,20 +73,35 @@ A capsule is declared with the `cp` subtype under the `tp` keyword:
 tp {name} cp { ___ }
 ```
 
-Each field in a capsule is written as `fieldName fieldType` on its own line. Fields are always private — there is no visibility modifier, no `public`/`private` keyword, and no way to expose a field directly. The only way to read or modify a capsule's internal state is through methods attached to that capsule.
+Each Capsule member is written as the name of a separately declared Variable Type on its own line. The Variable Type itself declares its parent, for example:
 
-A one-token line in the same block is a bare abstraction name. The capsule composes that abstraction, the same shape an abstraction block uses when it lists the abstractions it includes. The line allocates no state. What the composition requires — compiler-supplied methods, or the abstraction's own method set — is defined by the abstraction named on that line. Implementation *intent* for tooling is not declared this way: a capsule satisfies [`Type_Implementation_Intent`](../../type-implements/implements.md) by implementing `DeclaredAbstractions`, not by composing that abstraction into the capsule body ([Intent via Type_Implementation_Intent](../../type-implements/rules/intent-via-implements/intent-via-implements.md)). [Metaprogramming → Reflective Programming](../metaprogramming/metaprogramming.md#reflective-programming) remains a composed capability where that document says so.
+```khayyam
+tp Name vr { String }
+
+tp User cp {
+    Name
+}
+```
+
+Capsule members are always private — there is no visibility modifier, no `public`/`private` keyword, and no way to expose a member directly. The only way to read or modify a Capsule's internal state is through methods attached to that Capsule.
+
+Every Capsule body entry names a separately declared Variable Type. An Abstraction name is not a Capsule member: Abstraction composition belongs to `ab` declarations, while a Capsule's structural conformance to an Abstraction is determined by its declared Methods. Neither relation is written by listing an Abstraction in the Capsule body, and listing a Variable Type does not itself create an instance. Implementation *intent* for tooling is expressed through the `DeclaredAbstractions` contract, not Capsule membership ([`Type_Implementation_Intent` protocol](../../type-implements/implements.md)). [Metaprogramming → Reflective Programming](../metaprogramming/metaprogramming.md#reflective-programming) remains a composed capability where that document says so.
 
 This absolute privacy rule is not a default that can be overridden; it is a structural guarantee of the language. A capsule author cannot accidentally expose a field, and a consumer cannot access a field even if the author intended to expose it through some other mechanism. All access must go through methods, making the capsule's public interface its complete and only contract.
 
 A capsule structure can include other data types inside itself, allowing composition:
 
 ```khayyam
+tp ServerConfig_Host vr { String }
+tp ServerConfig_Port vr { W16 }
+tp ServerConfig_Timeout vr { Duration }
+tp ServerConfig_TLSConfig vr { TLSConfig }
+
 tp ServerConfig cp {
-    Host String
-    Port W16
-    Timeout Duration
-    TLSConfig TLSConfig
+    ServerConfig_Host
+    ServerConfig_Port
+    ServerConfig_Timeout
+    ServerConfig_TLSConfig
 }
 ```
 

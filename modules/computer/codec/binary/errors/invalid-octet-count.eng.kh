@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Binary_Error_InvalidOctetCount in "modules/computer/codec/binary/errors/invalid-octet-count.kh"
 
 tp Domain mt (self Binary_Error_InvalidOctetCount) () (s String) {

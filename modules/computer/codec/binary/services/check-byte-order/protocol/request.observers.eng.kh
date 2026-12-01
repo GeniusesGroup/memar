@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Observer_Request_CheckByteOrder in "modules/computer/codec/binary/services/check-byte-order/protocol/request.observers.kh"
 
 tp Domain mt (self Observer_Request_CheckByteOrder) () (s String) {

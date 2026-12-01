@@ -34,8 +34,8 @@ tp {name} mt (self {owner_type}) ({influencing variables}...) ({influenced varia
 
 #### Key Rules
 - The owner group names the method's parent type. `tp Sum mt (self W32) (a W32, b W32) (total W32, err Error)`.
-- **Pass-by-Reference and State Protection**: Every variable passed to a method — the owner, each influencing variable, and each influenced variable alike — is passed strictly by reference. When the owner or a variable is a capsule, even though it is passed by reference, its internal state remains strictly protected because all data fields are entirely hidden: a receiving method cannot directly mutate a passed capsule's fields, and state mutation can only occur if the passed capsule explicitly exposes a behavior (method) that allows it. (See [Influencing and Influenced Variables](#influencing-and-influenced-variables-not-inputs-and-outputs) for why "arguments" and "return values" are not the right names for these two groups.)
-- **Parenthesized Separation**: Developers must separate the owner, influencing variables, and influenced variables by using `()` to indicate all three groups, even if empty. All three are the same at the underlying layers — each is just a variable reference; this rule exists to improve code readability.
+- **Runtime references and Capsule privacy**: The owner and each parameter name are paired with a Type in the signature. At execution, each position reaches an instance through a runtime reference, and the call passes that reference by reference; the reference identity is not the Variable Type identity. Capsule member privacy remains structural: a receiving method cannot directly access a Capsule member, and state changes only through behavior the Capsule exposes. (See [Influencing and Influenced Variables](#influencing-and-influenced-variables-not-inputs-and-outputs) for the call roles of the two parameter groups.)
+- **Parenthesized Separation**: The owner, influencing parameters, and influenced parameters occupy three `()` groups, even when a group is empty. The groups distinguish the call roles of named Type contracts; they do not create different Type identities.
 - **Call on the parent type**: `W32.Sum(a, b)(total, err)`. The name before the dot is the parent type in `self`. Inside the body, `self` is not invoked.
 - **Owner parameter naming**: any name is grammar-valid; which one a project uses is that project's own rule.
 
@@ -66,9 +66,9 @@ k.Set(value)(err)
 When the parent type is itself a method, the receiver is that method, and the call still writes both groups.
 
 #### Type-level arguments for `sc` and `mt`
-A method's influencing group may receive a `vr`, an `sc`, or an `mt`, and what that position then holds is what the called method's behavior is. A `vr` is an instance of a capsule or an abstraction. An `sc` is a code scope: a library method that drives a scope receives that scope here ([Khayyam → Scope](../khayyam.md#scope)). An `mt` is a method.
+A method call may supply a runtime reference to an instance of a declared Type, a code Scope, or a Method Type. A Variable Type is declared with the `vr` role; `vr` names that Type role and is not shorthand for a runtime instance. A code Scope may be received by a library method that drives it ([Khayyam → Scope](../khayyam.md#scope)); a Method Type may be supplied where the receiving contract accepts a Type-level argument. The signature and call contract determine what each position accepts.
 
-Any argument position of a call, in either group, may be filled by a variable or by a type; the grammar limits no position to `sc` or `mt`. Which of the two a position can accept is for the callee's signature to state, and what a compiler must support for both is [Compiler → An argument position may hold a variable or a type](../../compiler/compiler.md#an-argument-position-may-hold-a-variable-or-a-type).
+Any argument position of a call, in either group, may receive a runtime reference or a Type-level argument; the grammar limits no position to `sc` or `mt`. Which form a position accepts is for the callee's signature to state, and what a compiler must support for both is [Compiler → An argument position may hold a variable or a type](../../compiler/compiler.md#an-argument-position-may-hold-a-variable-or-a-type).
 
 A position of the influencing group may also hold a quoted form, whose shape [Khayyam → Keywords](../khayyam.md#keywords) states; what the callee receives is [Compiler → What a quoted form hands over](../../compiler/compiler.md#what-a-quoted-form-hands-over).
 
@@ -82,7 +82,7 @@ A method is body-less when nothing follows its third group, so its line ends at 
 2. **Foreign Function Interface (FFI)**: When the receiver is a concrete capsule (`cp`), a body-less method states that the implementation comes from outside the language — a library, or a foreign object linked into the program.
 
 ### Influencing and Influenced Variables, Not Inputs and Outputs
-"Input" and "output" is a borrowed framing, and it is a poor fit for a language where a type carries its own methods with it and every variable is passed by reference. In a value-oriented language, an "input" really can be treated as read-only by the callee, because the callee has no mechanism to reach back and change it. That guarantee does not hold here, and it does not hold in any language where a real capsule/struct is passed by reference and carries its own mutating methods. Consider C: a function receiving a pointer to a struct is nominally receiving an "argument," but nothing stops that function from calling the struct's own mutating operations on it — developers routinely do exactly this, because the struct's mutating functions are conventionally recognizable and are, in practice, called from inside other functions that also treat the same struct as an "input." The struct was never purely an input to begin with; it was already something else the label just didn't have a name for.
+"Input" and "output" are borrowed framings for the positions a method signature names. A method call may carry runtime references to instances, and an instance's Type may expose mutating methods; the parameter's call role therefore describes its relationship to this call, not an immutable property of its Type or instance.
 
 Khayyam does not repeat this: instead of naming a method's variables by which end of the call they sit on (in vs. out), it names them by the *role they play in that specific call*:
 
@@ -90,7 +90,7 @@ Khayyam does not repeat this: instead of naming a method's variables by which en
 - **Influencing variable** — a variable that influences what the method does. This is what other languages call an "argument" or "input," but named for its actual role (it has *influence* — it affects the outcome) rather than for its position in a call.
 - **Influenced variable** — a variable that is changed by the method as a side effect of the call. This is what other languages call a "return value" or "output," but named for its actual role — it is *impressionable* by this call — rather than for its position in the call.
 
-These are relational categories, not fixed properties of a variable. The same `vr` can be an influencing variable in one method call and an influenced variable in another; the grammar's two parenthesized groups (`(influencing variables...)`, `(influenced variables...)`) declare, per call, which role each variable is playing this time.
+These are relational call roles, not fixed properties of a Type. A runtime reference supplied in an influencing position in one call may be supplied in an influenced position in another; its Type identity does not change. The grammar's two parenthesized groups (`(influencing parameters...)`, `(influenced parameters...)`) declare which role each position has for that call.
 
 #### The Open Question: A Variable That Is Both
 A genuine unresolved case is a variable that plays both roles in the very same call. Consider `sk Socket` in a method that reads configuration values off `sk` (making it an influencing variable for that part of the method) and also calls `sk.Close()()` before returning (making it an influenced variable, since the socket's own internal closed-state has now changed as a side effect of this call). There is currently no settled notation for declaring this dual role explicitly — a variable can only be written into one of the two parenthesized groups today, whichever the author judges primary. Atomic read-modify-write is not a counter-example: that case gets a dedicated method that owns the atomic operation as its own clear abstraction, so the call site never needs dual-role notation for it. No strong concrete example has yet been found where dual role survives as correct modeling; see the paired handoff's Open Questions.
@@ -110,8 +110,8 @@ Once in a while, a behavior really doesn't belong to any existing type — a one
 tp When mt (self TimeHelper) (d NanoSecondDuration) (t MonotonicTime)
 
 // use in this manner:
-vr helper TimeHelper
-vr t1 MonotonicTime
+tp helper vr { TimeHelper }
+tp t1 vr { MonotonicTime }
 helper.When(d)(t1)
 ```
 

@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp CharacterRun_Error_InvalidPosition in "modules/computer/codec/character/errors/character-run-error-invalid-position.kh"
 
 tp Domain mt (self CharacterRun_Error_InvalidPosition) () (s String) {

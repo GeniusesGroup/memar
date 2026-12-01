@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Binary_Error_ByteOrderNotShared in "modules/computer/codec/binary/errors/not-shared.kh"
 
 tp Domain mt (self Binary_Error_ByteOrderNotShared) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Binary_Error_ByteOrderNotShared) () (s String) {
 }
 
 tp Overview mt (self Binary_Error_ByteOrderNotShared) () (s String) {
-    CharacterRun_From.FromCharacterRun("At least one participant's supplied capability snapshot does not permit the proposed complete byte-order declaration UUID.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("At least one participant's supplied capability snapshot does not permit the proposed complete byte-order Type_Identifier.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Binary_Error_ByteOrderNotShared) () (s String) {

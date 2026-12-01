@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Binary_CheckByteOrder in "modules/computer/codec/binary/services/check-byte-order/protocol/check-byte-order.kh"
 
 tp Domain mt (self Binary_CheckByteOrder) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Binary_CheckByteOrder) () (s String) {
 }
 
 tp Overview mt (self Binary_CheckByteOrder) () (s String) {
-    CharacterRun_From.FromCharacterRun("Accepts exactly when both supplied capability snapshots permit the proposed complete declaration UUID. Otherwise returns Binary_Error_ByteOrderNotShared. The caller supplies the candidate; a refusal selects no fallback. This check evaluates the supplied offers only. The enclosing communication protocol owns their exchange, authentication, confirmation, scope and activation. Its initial messages use an already-defined representation so the proposed representation is not needed to decode its own agreement.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Accepts exactly when both supplied capability snapshots permit the proposed complete byte-order Type_Identifier. Otherwise returns Binary_Error_ByteOrderNotShared. The caller supplies the candidate; a refusal selects no fallback. This check evaluates the supplied offers only. The enclosing communication protocol owns their exchange, authentication, confirmation, scope and activation. Its initial messages use an already-defined representation so the proposed representation is not needed to decode its own agreement.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Binary_CheckByteOrder) () (s String) {

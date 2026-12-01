@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Fields in "modules/computer/field/protocol/fields.kh"
 
 tp Domain mt (self Fields) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Fields) () (s String) {
 }
 
 tp Summary mt (self Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Runtime collection of Variable occurrences belonging to a Capsule instance")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Runtime collection of references associated with a Capsule instance's declared Variable Types")(s, VoidError)
 }
 
 tp Overview mt (self Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Fields is the runtime collection view over Variable occurrences belonging to a Capsule instance. It inherits Container_Iterate rather than redeclaring traversal. A Variable carries its declaration Type_Identifier and its own Variable_Identifier; multiple occurrences may share one declaration identity. Container_ElementIndex remains a position in one traversal, not a member identity. The realization determines the concrete element type while satisfying Container_Element. Fields is distinct from Declared_Fields, the definition-time collection view over Variable declarations in a Capsule Type.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Fields is the runtime collection view over references associated with the Variable Types declared by a Capsule Type. It inherits Container_Iterate rather than redeclaring traversal. Container_ElementIndex is a position in one traversal, not a member or reference identity. The realization determines the concrete reference element type while satisfying Container_Element. Fields is distinct from Declared_Fields, the definition-time view over Variable Type identities in a Capsule schema; reference identity belongs to the runtime and Memory/Reference contracts.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Fields) () (s String) {

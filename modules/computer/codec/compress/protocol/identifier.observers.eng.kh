@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Observer_Compression_Identifier in "modules/computer/codec/compress/protocol/identifier.observers.kh"
 
 tp Domain mt (self Observer_Compression_Identifier) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Observer_Compression_Identifier) () (s String) {
 }
 
 tp Overview mt (self Observer_Compression_Identifier) () (s String) {
-    CharacterRun_From.FromCharacterRun("Returns the complete compression UUID carried by the value. Observing this identity requires no local compression declaration or instance. Resolution, availability and execution are separate operations.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Returns the complete Compression Identifier carried by the value. Observing this identity requires no local compression declaration or instance. Resolution, availability and execution are separate operations.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Observer_Compression_Identifier) () (s String) {

@@ -16,7 +16,7 @@ Khayyam's abstraction (`ab`) is a **pure behavioral specification** with four re
 3. **Implicit structural satisfaction.** A capsule satisfies an abstraction if it implements all required methods with matching signatures. No explicit `impl` or `implements` keyword exists.
 4. **No language-level intent marker.** Satisfaction stays structural. A capsule that wants its satisfaction of an abstraction to read as deliberate composes an intent abstraction into its own definition and explicitly delegates the methods the abstraction it declares requires; the check applied to it is the ordinary structural one (see *Deliberate Satisfaction Is Composed, Not Declared*).
 
-This document also states, as of this revision, a broader framing behind these choices than existed when they were first made: Khayyam asks what behavior a piece of code requires, not what concrete type identity it operates on — see *Behavior Over Type Identity*, below.
+The Type module defines Type identities, roles, and their relations; this document specifies how Khayyam's abstraction syntax and structural realization express an Abstraction contract.
 
 ## Introduction
 
@@ -50,14 +50,11 @@ Khayyam treats abstraction as a one-sided declaration of required behavior. An a
 An abstraction is defined with the `ab` subtype keyword. The required methods are defined independently, attached to the abstraction type as their receiver:
 
 ```khayyam
-// Define the abstraction
 tp Reader ab
 
-// Define the methods it requires (body-less signatures)
 tp Read mt (self Reader) () (data Element, err Error)
 tp Close mt (self Reader) () (err Error)
 
-// Abstractions referenced by those signatures
 tp Element ab
 tp Error ab
 ```
@@ -70,15 +67,17 @@ An abstraction can also **compose other abstractions** by listing them inside it
 A capsule satisfies an abstraction simply by implementing all of its required methods with matching signatures. No `implements` keyword is needed. Satisfaction is judged wherever an abstraction type is required — where a value is declared as one, or where it is passed to a position declared with one.
 
 ```khayyam
-// A capsule that happens to satisfy Reader
-tp FileReader cp {
-    handle FileHandle
+tp FileHandle cp {
 }
 
-tp Read mt (self FileReader) () (data Element, err Error) { /* ... */ }
-tp Close mt (self FileReader) () (err Error) { /* ... */ }
+tp FileReader_Handle vr { FileHandle }
+tp FileReader cp {
+    FileReader_Handle
+}
 
-// `myFileReader` may fill a position declared as `Reader`: `FileReader` satisfies `Reader`
+tp Read mt (self FileReader) () (data Element, err Error) {}
+tp Close mt (self FileReader) () (err Error) {}
+
 tp Drain mt (self Archive) (source Reader) (err Error)
 archive.Drain(myFileReader)(err)
 ```
@@ -104,13 +103,10 @@ What a contract names is the concept; the unit or width it is measured in is the
 If multiple capsules need to share common behavior (e.g., a default "presence check" implementation reused by multiple types implementing the same abstraction), Khayyam requires **explicit delegation** rather than default implementations. You define the shared behavior in an ordinary capsule, and each implementing capsule explicitly delegates to it:
 
 ```khayyam
-// Shared behavior lives in an ordinary capsule
-tp PresenceHelper cp { /* ... */ }
-tp CheckPresence mt (self PresenceHelper) () (result Bool, err Error) { /* ... */ }
+tp PresenceHelper cp {}
+tp CheckPresence mt (self PresenceHelper) () (result Bool, err Error) {}
 
-// Each implementer explicitly delegates
 tp CheckPresence mt (self RedisStore) () (result Bool, err Error) {
-   // explicit one-line delegation — no implicit inheritance
    self.helper.CheckPresence()(result, err)
 }
 ```
@@ -129,9 +125,9 @@ Khayyam does not introduce any explicit syntax or keyword (such as `impl` or `im
 This design mirrors Go's interface satisfaction model at the language level. It eliminates the boilerplate of explicit implementation declarations (Rust's `impl Trait for Type`) and keeps the language grammar minimal. However, it also inherits Go's known risk of **accidental satisfaction**: an unrelated capsule can accidentally satisfy a small, marker-like abstraction if its method signatures happen to match. For example, if a `FileLogger` capsule happens to define a `String()` method with the correct signature, it could accidentally qualify as a `Stringer` abstraction without its author ever intending this relationship. The risk is most acute for small abstractions with one or two methods, where signature collision is statistically more likely; for large abstractions with many methods, accidental satisfaction is practically impossible. Khayyam answers this risk with composition and delegation rather than with a nominal declaration: see *Deliberate Satisfaction Is Composed, Not Declared*, below.
 
 ### Deliberate Satisfaction Is Composed, Not Declared
-The language does not intervene in satisfaction. A capsule cannot name the abstraction it satisfies, cannot seal a declaration that only a matching implementation could enter, and the grammar carries no intent marker of any kind. This is the position [Type_Implementation_Intent](../../type-implements/implements.md) already takes at the protocol level, where an intent to implement abstractions is itself an abstraction a capsule satisfies by implementing `DeclaredAbstractions` — see [Intent via Type_Implementation_Intent](../../type-implements/rules/intent-via-implements/intent-via-implements.md).
+The language does not intervene in satisfaction. A capsule cannot name the abstraction it satisfies, cannot seal a declaration that only a matching implementation could enter, and the grammar carries no intent marker of any kind. This is the position [Type_Implementation_Intent](../../type-implements/implements.md) already takes at the protocol level, where an intent to implement abstractions is itself an abstraction a capsule satisfies by implementing `DeclaredAbstractions` — see the [Type_Implementation_Intent protocol](../../type-implements/implements.md).
 
-A capsule that wants its satisfaction of an abstraction to read as deliberate implements the intent method `DeclaredAbstractions` (returning the claimed targets) and explicitly delegates the methods each claimed abstraction requires, naming a capsule that owns the behavior. [*Rejection of Default Implementations*](#rejection-of-default-implementations) already requires each of those methods to be written in the implementing capsule, and [Type → Explicit Behavior Ownership](../../type/type.md#explicit-behavior-ownership) requires every method of a component to be defined in its own source or explicitly delegated by it. The shape is in [Intent via Type_Implementation_Intent](../../type-implements/rules/intent-via-implements/intent-via-implements.md).
+A capsule that wants its satisfaction of an abstraction to read as deliberate implements the intent method `DeclaredAbstractions` (returning the claimed targets) and explicitly delegates the methods each claimed abstraction requires, naming a capsule that owns the behavior. [*Rejection of Default Implementations*](#rejection-of-default-implementations) already requires each of those methods to be written in the implementing capsule, and [Type → Explicit Behavior Ownership](../../type/type.md#explicit-behavior-ownership) requires every method of a component to be defined in its own source or explicitly delegated by it. The intent contract is described by the [Type_Implementation_Intent protocol](../../type-implements/implements.md).
 
 The intent abstraction is then satisfied by the ordinary structural check — wherever an abstraction type is required, the same signature comparison decides, and a missing or unmatched method is the same failure it is for any other abstraction. Declaring the intent grants no exemption from satisfaction and no guarantee beyond it; what it adds is the undertaking itself, written in the capsule's own source beside the delegations that discharge it, where tooling and readers find it.
 
@@ -148,11 +144,9 @@ Khayyam explicitly **rejects** default method implementations (also known as "de
 **The alternative — explicit delegation:** Shared behavior across multiple capsules lives in an ordinary capsule, and each implementer explicitly delegates to it. This is one line of boilerplate per implementation site, but it keeps the execution model completely transparent:
 
 ```khayyam
-// Shared behavior capsule
-tp DefaultValidator cp { /* ... */ }
-tp Validate mt (self DefaultValidator) () (result Bool, err Error) { /* ... */ }
+tp DefaultValidator cp {}
+tp Validate mt (self DefaultValidator) () (result Bool, err Error) {}
 
-// Each implementer writes an explicit delegation line
 tp Validate mt (self UserRecord) () (result Bool, err Error) {
    self.validator.Validate()(result, err)
 }
@@ -162,9 +156,7 @@ tp Validate mt (self UserRecord) () (result Bool, err Error) {
 The grammar has no implementation keyword, so which capsules satisfy a given abstraction is not written at any one place in source; finding them, and generating or verifying delegation, is tooling's work, not the language's.
 
 ### Behavior Over Type Identity
-This may be the most important principle to have emerged from Khayyam's polymorphism discussions generally, not only from this document's own scope. Traditional generic systems frequently focus on type identity — `T`, `K`, `V` — as the central mechanism for abstraction. Khayyam instead emphasizes required behavior: the essential question is "what capabilities are required?" rather than "what concrete type is this?" This is the same question [*What Is an Abstraction in Khayyam?*](#what-is-an-abstraction-in-khayyam), above, already answers for abstraction satisfaction specifically; stated here as the more general principle behind it, since it recurred across discussions of generics, parametric polymorphism, containers, algorithms, and infrastructure components alike, not only abstraction satisfaction. A possible formulation: algorithms should declare the behaviors they require, not the concrete type identities they happen to operate on.
+The general rule for choosing an abstraction's contract types and keeping realization-specific Types with their implementation belongs to [Type](../../type/type.md#categories-of-type). Khayyam's syntax for expressing a same-type relation is specified in [Polymorphism: Generic Syntax vs Generic Capability](../polymorphism/polymorphism.md#generic-syntax-vs-generic-capability).
 
 #### A Note on Parametric Polymorphism
-Many canonical examples of parametric polymorphism are historically tied to limitations of other languages rather than to fundamental architectural requirements. `identity<T>()`, `swap<T>()`, `Option<T>`, and `Result<T,E>` exist, in several cases, primarily because of constraints such as single-return-value functions, nullability problems, exception models, and weak domain modeling. Where Khayyam removes those constraints — multiple influenced variables per method, no null/exception model of the kind that motivates `Option`/`Result` — some of these patterns become significantly less necessary in the first place, not merely re-solvable with different syntax.
-
-Generics discussions in Khayyam should begin by naming the type relation a requirement needs and checking whether a parameterized abstraction expresses it. If the needed relation falls outside that bounded form, the gap belongs to the language and type-checking model, not to an invented per-domain wrapper. The concrete typing and compilation semantics are owned by [Polymorphism in Khayyam](../polymorphism/polymorphism.md).
+The cross-language choice of which type relation belongs in an Abstraction is governed by [Type](../../type/type.md#categories-of-type). Khayyam's supported parameterized forms and their theoretical limits are owned by [Polymorphism in Khayyam](../polymorphism/polymorphism.md).

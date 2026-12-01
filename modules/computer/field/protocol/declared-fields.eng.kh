@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Declared_Fields in "modules/computer/field/protocol/declared-fields.kh"
 
 tp Domain mt (self Declared_Fields) () (s String) {
@@ -10,11 +10,11 @@ tp Domain mt (self Declared_Fields) () (s String) {
 }
 
 tp Summary mt (self Declared_Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Definition-time collection of Variable declarations owned by a Capsule Type")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Definition-time collection of Variable Type identities listed by a Capsule Type")(s, VoidError)
 }
 
 tp Overview mt (self Declared_Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Declared_Fields is the definition-time collection view over Variable declarations owned by a Capsule Type. It inherits Container_Iterate rather than redeclaring traversal. The realization determines the concrete element type while satisfying Container_Element. Each declaration's Type_Identifier distinguishes it from another declaration even when both declare the same value Type. Container_ElementIndex is a position in one traversal, not declaration identity. Runtime Variable occurrences belong to Fields and carry their own Variable_Identifiers.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Declared_Fields is the definition-time collection view over Variable Type identities listed by a Capsule Type. It inherits Container_Iterate rather than redeclaring traversal. The realization determines the concrete element type while satisfying Container_Element. Each Variable Type has its own Type_Identifier, so two members may share a parent Type and remain distinct. Container_ElementIndex is a position in one traversal, not Type identity. Runtime references belong to Fields and their identities are owned by runtime/Memory/Reference.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Declared_Fields) () (s String) {

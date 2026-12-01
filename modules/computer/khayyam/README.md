@@ -7,7 +7,7 @@ These are base documents. Memar's modules are written in the language, and its g
 A document belongs here when it specifies a construct or concern of the Khayyam language itself — its grammar and syntax, and the design decisions and open questions behind its constructs. Compiler, linter, and runtime are not Khayyam's to specify: they are Memar's modules of those names in [`modules/`](../../README.md), written in the language and standing above it. Documents enter at whatever [Status](../../../modules-plugable/knowledge/documentation/explanation/explanation.md#labels) they carry, including Draft, and are developed here in place.
 
 What does **not** belong here:
-- **Concept documents** (System, Type, Modeling, ...) — general concepts stay in their knowledge modules. A concept's definition is owned there even when Khayyam is its first realization; Type's four categories are the standing example, defined in [Type](../type/type.md) and realized here as the `cp`/`mt`/`ab`/`sc` subtypes.
+- **Concept documents** (System, Type, Modeling, ...) — general concepts stay in their knowledge modules. A concept's definition is owned there even when Khayyam is its first realization; Type roles and their relations are defined in [Type](../type/type.md) and realized here through `cp`/`mt`/`ab`/`sc`/`vr` Type declarations.
 - **Module documents** — Memar's module contracts, which bind every realization whatever its language ([Framework → Khayyam and Other Languages](../../knowledge/framework/framework.md#khayyam-and-other-languages)), stay with their modules in [`modules/`](../../README.md). The direction runs one way: a module is written in Khayyam and cites the language down; no module's specification lives here.
 
 ## Citation direction

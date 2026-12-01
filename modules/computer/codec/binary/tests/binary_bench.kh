@@ -2,7 +2,7 @@
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 
-vr boolean Boolean
+tp boolean vr { Boolean }
 
 // TODO(go-migrate):
 /*
