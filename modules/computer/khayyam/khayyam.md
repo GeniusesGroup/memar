@@ -71,15 +71,15 @@ A method body may declare a local Variable Type with the same one-line form. The
 `cp` declares a Capsule Type. Its body lists the names of separately declared Variable Types:
 
 ```khayyam
-tp Reader ab
-tp Reader_Value vr { Reader }
+tp W8 in "modules/math/integer/unsigned-8.kh"
+tp Retry_Count vr { W8 }
 
-tp User cp {
-    Reader_Value
+tp RetryPolicy cp {
+    Retry_Count
 }
 ```
 
-`Reader` is an Abstraction, so it cannot appear directly as a Capsule body entry. `Reader_Value` is a separately declared Variable Type whose parent is `Reader`; the Capsule lists `Reader_Value`, not the Abstraction. Listing the Variable Type declares membership and does not create a runtime instance. Capsule members are private and are reached through methods on the Capsule. The complete member and privacy contract is in [Encapsulation in Khayyam](./encapsulation/encapsulation.md#capsule-structure-and-privacy).
+`W8` is a Capsule Type. `Retry_Count` is a separately declared Variable Type whose parent is `W8`; the Capsule body lists `Retry_Count`. A bare parent Type or Abstraction is not a Capsule body entry. Listing the Variable Type declares membership and does not create a runtime instance. Capsule members are private and are reached through methods on the Capsule. The complete member and privacy contract is in [Encapsulation in Khayyam](./encapsulation/encapsulation.md#capsule-structure-and-privacy).
 
 #### Method
 `mt` declares a callable Type and attaches it to the Type named in its `self` group. Its signature has three groups: the owner, influencing variables, and influenced variables. Each parameter name is paired with its Type:
