@@ -16,7 +16,7 @@ The NID word is one organization choice shared by every Memar URN form. Keeping 
 - [`Memar_NID`](primitive/nid.kh) — the namespace word.
 - [`Memar_URN_Error_WrongNID`](errors/wrong_nid.kh) — shared refusal for a non-Memar NID.
 
-It offers no subject build/parse services. Standard MediaType syntax and parsing are owned by the [Media Type URI module](../media-type/media-type.md); URI-to-Identifier associations remain in `modules/identity/uri`.
+It offers no subject build/parse services. Standard MediaType syntax and parsing are owned by the [Media Type module](../media-type/media-type.md); URI-to-Identifier associations belong to [identifier-uri](../identifier-uri/identifier-uri.md).
 
 ### Subject modules
 A Memar URN subject module under `uri/` imports `Memar_NID`, uses net/uri `URN`, and owns its own NSS head and services. Example: [`memar-identifier`](../memar-identifier/memar-identifier.md).

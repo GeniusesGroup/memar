@@ -1,8 +1,8 @@
 ---
-Title: "Media Type URI"
+Title: "Media Type"
 Labels: Draft
 ---
-# Media Type URI
+# Media Type
 
 ## Meaning
 A media type is a structured text value that labels the format of a representation. `application/json` is one such value. This module owns the media-type syntax, its parsed components, and refusal of invalid spellings. It models the value as a URI spelling; it does not decide which object, if any, that spelling identifies.
@@ -13,4 +13,4 @@ A media type is a structured text value that labels the format of a representati
 `MediaType_Parsed` exposes `MainType`, `SubType`, `Parameters`, and `BaseMediaType`. `BaseMediaType` is the normalized type/subtype spelling without parameters. Parameters describe one representation or its processing; they do not change the base spelling. Their interpretation belongs to the protocol or format that defines them. Invalid syntax produces `MediaType_Error_InvalidSpelling`.
 
 ## Boundary
-`MediaType` composes `QuiddityURI`, the URI value contract. Parsing produces normalized components and a parameter-free value. Association of a URI spelling with an Identifier, any catalog lookup, and the meaning a consumer gives the representation are responsibilities outside this parser. This module has no identity mint, registration table, lookup index, or persistence store.
+`MediaType` is the media-type value contract and composes `String`. The parser accepts it through `Observer_MediaType` and returns normalized components and a parameter-free value. A media type's own `Type_Identifier`, any alias that resolves to it, and the meaning a consumer gives the representation are responsibilities outside this parser. This module has no identity mint, alias table, lookup index, or persistence store.

@@ -370,10 +370,6 @@ This module is realized in this folder; the names of its declarations are that r
 ### Realization folder
 The Khayyam declarations here give semantic entities an identity, a contract, and a place in the type model. The folder was renamed from `datatype/` on 2026-10-08 — a name chosen to dodge Go's `type` keyword, and that reason expired when the units became `.kh` and the language's declaration keywords are `tp` and `vr` ([`bundles/khayyam/core/src/scan.ts`](../../../bundles/khayyam/core/src/scan.ts)). Nothing in Khayyam reserves `type` or `Type`.
 
-## Changelog
-- 2026-12-01: Type identity remains `Type_Identifier`; textual aliases are owned by the generic URI association. Type documentation addresses are exposed as `Details.DocumentationURI`, a descriptive link rather than an identity alias. The MediaType transfer was independently approved under task `20261201-T064748.724964900Z-85F0022E360D6049`.
-- 2026-12-01: Owner correction: Type Details has no `DocumentationURI` member. A URI that links content about a Type is not a Type identity alias or a Type detail; its owning relation is not defined by this module.
-
 #### Membership criterion
 A folder belongs under this module when it carries a Khayyam realization of a Type as this document defines one — a declaration that gives a domain concept an explicit identity and a defined contract — and when the abstractions beside it exist only to describe such a Type: what identifies it, what documents it, and what life cycle it is in. On that criterion the following are members and nothing else is:
 

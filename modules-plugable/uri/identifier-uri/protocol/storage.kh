@@ -5,34 +5,14 @@ tp Container_Limit in "modules/computer/adt/container/protocol/pagination.kh"
 tp Container_Offset in "modules/computer/adt/container/protocol/pagination.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp NumberOfVersion in "modules/computer/memory/version/protocol/version.kh"
-tp QuiddityURI in "modules/identity/uri/ui/quiddity-uri/protocol/dt-uri.kh"
-tp QuiddityURIDataModel in "modules/identity/uri/ui/quiddity-uri/protocol/data_model.kh"
+tp URI in "modules-plugable/net/uri/protocol/uri.kh"
+tp IdentifierURIDataModel in "modules-plugable/uri/identifier-uri/protocol/data_model.kh"
 tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
 
-tp QuiddityURIStorage ab
+tp IdentifierURIStorage ab
 
-tp Save mt (self QuiddityURIStorage) (dm QuiddityURIDataModel) (err Error)
+tp Save mt (self IdentifierURIStorage) (dm IdentifierURIDataModel) (err Error)
 
-tp Get mt (self QuiddityURIStorage) (uri QuiddityURI) (dm QuiddityURIDataModel, err Error)
+tp Get mt (self IdentifierURIStorage) (uri URI) (dm IdentifierURIDataModel, err Error)
 
-tp FindByQuiddity mt (self QuiddityURIStorage) (quiddityID Identifier, offset Container_Offset, limit Container_Limit) (uris Array_Dynamic, nv NumberOfVersion, err Error)
-
-// TODO(go-migrate):
-/*
-package qu_p
-
-import (
-	error_p "memar/process/error/protocol"
-
-	storage_p "memar/storage/protocol"
-	qp "org/modules/identity/thing/protocol"
-)
-
-type StorageServices interface {
-	Save(dm DataModel) (err error_p.Error)
-
-	Get(uri URI) (dm DataModel, err error_p.Error)
-
-	FindByQuiddity(quiddityID qp.UUID, offset, limit uint64) (uris []URI, nv storage_p.NumberOfVersion, err error_p.Error)
-}
-*/
+tp FindByIdentifier mt (self IdentifierURIStorage) (identifier Identifier, offset Container_Offset, limit Container_Limit) (uris Array_Dynamic, nv NumberOfVersion, err Error)

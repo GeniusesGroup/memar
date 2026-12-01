@@ -19,7 +19,6 @@ type DataType struct {
 func (self *DataType) LifeCycle() datatype_p.LifeCycle { return datatype_p.LifeCycle_Unset }
 
 //memar:impl memar/datatype/protocol.DataType_Details
-func (self *DataType) ReferenceURI() string                 { return "" }
 func (self *DataType) IssueDate() string                    { return "" }
 func (self *DataType) ExpiryDate() string                   { return "" }
 func (self *DataType) ExpireInFavorOf() datatype_p.DataType { return nil }

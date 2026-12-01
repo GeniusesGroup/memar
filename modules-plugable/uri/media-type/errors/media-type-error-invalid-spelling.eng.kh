@@ -6,7 +6,7 @@ tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp MediaType_Error_InvalidSpelling in "modules-plugable/uri/media-type/errors/media-type-error-invalid-spelling.kh"
 
 tp Domain mt (self MediaType_Error_InvalidSpelling) () (s String) {
-    CharacterRun_From.FromCharacterRun("Media Type URI")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Media Type")(s, VoidError)
 }
 
 tp Summary mt (self MediaType_Error_InvalidSpelling) () (s String) {

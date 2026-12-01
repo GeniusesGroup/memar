@@ -1,17 +1,13 @@
-# URI
-A [uniform resource identifier](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) is a locale name in the computer world: it names a resource without saying how the resource is reached. The [uniform resource name](https://en.wikipedia.org/wiki/Uniform_Resource_Name) and the [electronic product code](https://en.wikipedia.org/wiki/Electronic_Product_Code) are the other two forms stored under one record.
+---
+Title: "URI to Identifier"
+Labels: Draft
+---
+# URI to Identifier
 
-## What this domain models
-A URI is a [thing](../thing/thing.md) whose text is the URI string, so a URI record is a thing and is a text. Its identity is that thing's identity; this domain mints no identifier of its own. The `uri` label on a text is a loop-edge, and its rules — one URI per text, read-only once created, created by the user — are in [`edges-loop/uri`](edges-loop/uri/uri.md). Showing one as a small rendered widget is the shortcut edge in [`edges-shortcut/preview_link`](edges-shortcut/preview_link/preview_link.md).
+## Meaning
+A URI is a spelling that can be associated with the identity of a subject in Memar. The target of the association is the subject's `Identifier`; the URI spelling does not mint another identity, wrap the target in a second identifier, or depend on a Thing model. URI syntax is owned by [`net/uri`](../../net/uri/).
 
-## Where a URI value comes from
-Not from here. A URI protocol under [`modules-plugable/uri`](../../../modules-plugable/uri/uri.md) — username, iban, isbn, postal code, and the rest — decides what a valid value of its own kind is; this domain stores and hands back the value it was given.
+## Association
+This module owns the optional association between a URI value and an `Identifier`. A spelling may be looked up to recover its associated Identifier, and the URI values associated with an Identifier may be listed. The association record also carries the request and audit time that produced it. Whether a URI kind is valid is decided by its URI protocol; this module does not validate every URI scheme or decide what the target means.
 
-## The quiddity-uri widget
-`widgets/quiddity-uri` is the record that attaches a URI to the quiddity it identifies. Its data model carries exactly four fields and nothing else:
-- the URI value,
-- the Identifier of the quiddity the value identifies,
-- the request that produced the record,
-- the audit time of that request.
-
-Storage over those records saves one, fetches one by its URI value, and lists the URIs of one quiddity inside an offset/limit window, reporting how many versions the query saw.
+The `IdentifierURIStorage` contract saves an association, retrieves one by URI, and lists URI values by Identifier. A URI spelling is an unambiguous lookup key; one Identifier may have several URI spellings. Saved association history is audited, and a spelling is not edited in place. Storage belongs here because binding alternate spellings to identities is a URI capability, not a foundational identity operation. Implementations can be omitted when a system has no need to resolve those spellings.

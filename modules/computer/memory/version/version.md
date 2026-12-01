@@ -6,7 +6,7 @@ ID: 498061
 # Memory Version
 
 ## Abstract
-`version` holds the vocabulary of a versioned value: the number of versions, the offset of one, and the two observers `Versioned` and `MaxVersioned` that a storage service reads them through. It stays a kernel module because three kernel storage services (`rights/delegate`, `identity/uri/ui/quiddity-uri`, `economics/transaction`) name it, and a kernel file may not import a pluggable one ([Placement → The rule](../../../knowledge/modularity/rules/placement/placement.md#the-rule)).
+`version` holds the vocabulary of a versioned value: the number of versions, the offset of one, and the two observers `Versioned` and `MaxVersioned` that a storage service reads them through. It is a kernel module because foundational storage contracts use this vocabulary; the optional URI-to-Identifier association is pluggable and does not establish its placement ([Placement → The rule](../../../knowledge/modularity/rules/placement/placement.md#the-rule)).
 
 ## Explanation
 ### Why it has a module of its own

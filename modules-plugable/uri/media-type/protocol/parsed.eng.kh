@@ -6,7 +6,7 @@ tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp MediaType_Parsed in "modules-plugable/uri/media-type/protocol/parsed.kh"
 
 tp Domain mt (self MediaType_Parsed) () (value String) {
-    CharacterRun_From.FromCharacterRun("URI")(value, VoidError)
+    CharacterRun_From.FromCharacterRun("Type")(value, VoidError)
 }
 
 tp Summary mt (self MediaType_Parsed) () (value String) {

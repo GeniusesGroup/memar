@@ -15,18 +15,12 @@ type DataType struct {
 	identifier.Generated
 }
 
-func (dt *DataType) Init(mediatype string) (err error_p.Error) {
-	dt.Generated.NewHashString(mediatype)
-	return
-}
-
 //memar:impl memar/datatype/protocol.DataType_ID
 func (dt *DataType) DataTypeID() datatype_p.ID { return dt.Generated.ID() }
 func (dt *DataType) DataTypeID_Base64() string { return "" }
 
 //memar:impl memar/datatype/protocol.DataType_Details
 func (dt *DataType) LifeCycle() datatype_p.LifeCycle      { return datatype_p.LifeCycle_Unset }
-func (dt *DataType) ReferenceURI() string                 { return "" }
 func (dt *DataType) IssueDate() string                    { return "" }
 func (dt *DataType) ExpiryDate() string                   { return "" }
 func (dt *DataType) ExpireInFavorOf() datatype_p.DataType { return nil }

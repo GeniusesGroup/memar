@@ -1,14 +1,9 @@
-# URI Edges
-Some labels use just to find a vertex in better human manner and don't add any other useful information in any way e.g. `username` is just a way to find a `user` vertex not anymore information.
+# URI
 
- Any label that use for identifier of any quiddity in the system like `username` or `iban` or ...
+## Meaning
+A URI is a standardized spelling that can identify or locate a resource. Its syntax is defined independently of the identity of any Memar subject and does not itself guarantee that the spelling resolves or that following it accesses the resource.
 
-## URI protocols
+## Ownership
+The generic URI contract is in [`modules-plugable/net/uri`](../net/uri/). URI protocols under this module family define particular spelling forms and their validation. When a URI spelling is used as an alternate name for a Memar subject, [`identifier-uri`](./identifier-uri/identifier-uri.md) associates it directly with that subject's `Identifier`. This association is optional and does not mint or replace identity.
 
-Use related edges to save those protocols output to `identify` any quiddities in system e.g. identify `user` by `username`.
-
-## Idea backlog
-
-### National ID (government-iran-nin)
-- **Idea**: URI-protocol pattern `[text, user, gov_iran_nin] >>` — store the Iranian national identification number as text identifying a `user`, alongside the other identifier protocols.
-- **Review questions**: graduate to its own protocol folder + doc like [iban](iban/iban.md) / [government-passport-number](government-passport-number/government-passport-number.md), or stay a pattern line here? Validation/status rules for the NIN (checksum, issuing authority) and who enforces them — no bare edges?
+URI presentation, such as a preview widget, is also pluggable. Subject modules depend on their own Identifier contracts; they do not acquire URI parsing, alias registration, or presentation responsibilities merely because their identity can have an alternate spelling.

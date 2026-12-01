@@ -6,15 +6,15 @@ tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp MediaType in "modules-plugable/uri/media-type/protocol/media-type.kh"
 
 tp Domain mt (self MediaType) () (value String) {
-    CharacterRun_From.FromCharacterRun("URI")(value, VoidError)
+    CharacterRun_From.FromCharacterRun("Type")(value, VoidError)
 }
 
 tp Summary mt (self MediaType) () (value String) {
-    CharacterRun_From.FromCharacterRun("A media-type spelling as a URI value")(value, VoidError)
+    CharacterRun_From.FromCharacterRun("A media-type value")(value, VoidError)
 }
 
 tp Overview mt (self MediaType) () (value String) {
-    CharacterRun_From.FromCharacterRun("Carries media-type syntax as a URI value. It does not determine which system object, if any, the spelling identifies.")(value, VoidError)
+    CharacterRun_From.FromCharacterRun("Carries a media-type spelling and its syntax. It does not decide which Identifier, if any, a spelling resolves to.")(value, VoidError)
 }
 
 tp UserActionNote mt (self MediaType) () (value String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self MediaType) () (value String) {
 }
 
 tp DevActionNote mt (self MediaType) () (value String) {
-    CharacterRun_From.FromCharacterRun("Use this value for media-type syntax and parsing. URI association and lookup are owned by their respective modules.")(value, VoidError)
+    CharacterRun_From.FromCharacterRun("Use this value for media-type syntax and parsing. Identity and URI alias lookup are owned by their respective modules.")(value, VoidError)
 }
