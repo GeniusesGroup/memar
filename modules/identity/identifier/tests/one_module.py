@@ -28,3 +28,12 @@ class OneModule(unittest.TestCase):
             if _LIBRARY.search(path.read_text(encoding="utf-8")):
                 found.append(path.relative_to(root).as_posix())
         self.assertEqual(found, [])
+
+    def test_thing_protocols_use_the_shared_identifier_without_a_wrapper(self):
+        root = Path(__file__).resolve().parents[4]
+        found = []
+        for source in ("modules", "modules-plugable", "bundles"):
+            for path in (root / source).rglob("*.kh"):
+                if re.search(r"\bThing_Identifier\b", path.read_text(encoding="utf-8")):
+                    found.append(path.relative_to(root).as_posix())
+        self.assertEqual(found, [])

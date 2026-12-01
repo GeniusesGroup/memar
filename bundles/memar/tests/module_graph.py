@@ -68,9 +68,9 @@ UNMIRRORED = {path: 'placed by the move tasks of the category rule' for path in 
 # Khayyam files under `modules/` that import a pluggable file. Found by this check on 2026-11-08 (task 20261107-T061526Z-27052),
 # not allowed by the owner: each leaves this list when the kernel file stops importing it or the owner dates an allowance.
 KH_FOUND = {
-    ('modules/knowledge/label/services/find-label/protocol/find-label.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
-    ('modules/knowledge/label/services/nearest-labels/protocol/nearest-labels.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
-    ('modules/knowledge/label/widgets/check-label/protocol/check-label.kh', 'modules-plugable/uri/title/protocol/title.kh'): 'found, not allowed',
+    ('modules/knowledge/label/services/find-label/protocol/find-label.kh', 'modules-plugable/identity/uri/edges/title/protocol/title.kh'): 'found, not allowed',
+    ('modules/knowledge/label/services/nearest-labels/protocol/nearest-labels.kh', 'modules-plugable/identity/uri/edges/title/protocol/title.kh'): 'found, not allowed',
+    ('modules/knowledge/label/widgets/check-label/protocol/check-label.kh', 'modules-plugable/identity/uri/edges/title/protocol/title.kh'): 'found, not allowed',
     ('modules/knowledge/text/protocol/text-link.kh', 'modules-plugable/net/uri/protocol/uri.kh'): 'found, not allowed',
 
 }
@@ -238,8 +238,8 @@ class FindsKhBack(unittest.TestCase):
             top = Path(folder)
             shelf = top / 'modules' / 'one' / 'services' / 'a' / 'protocol'
             shelf.mkdir(parents=True)
-            (shelf / 'a.kh').write_text('tp Title in "modules-plugable/uri/title/protocol/title.kh"\ntp Error in "modules/process/error/protocol/error.kh"\n', encoding='utf-8')
-            self.assertEqual(kh_back_edges(top), [('modules/one/services/a/protocol/a.kh', 'modules-plugable/uri/title/protocol/title.kh')])
+            (shelf / 'a.kh').write_text('tp Title in "modules-plugable/identity/uri/edges/title/protocol/title.kh"\ntp Error in "modules/process/error/protocol/error.kh"\n', encoding='utf-8')
+            self.assertEqual(kh_back_edges(top), [('modules/one/services/a/protocol/a.kh', 'modules-plugable/identity/uri/edges/title/protocol/title.kh')])
 
 class Nested(unittest.TestCase):
 

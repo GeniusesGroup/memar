@@ -3,21 +3,30 @@
 tp Error in "modules/process/error/protocol/error.kh"
 tp Rule_Identifier in "modules/process/rule/protocol/identifier.kh"
 tp Content_Identifier in "modules/knowledge/content/protocol/identifier.kh"
-tp Title in "modules-plugable/uri/title/protocol/title.kh"
+tp Title in "modules-plugable/identity/uri/edges/title/protocol/title.kh"
 tp Text in "modules/knowledge/text/protocol/dt-text.kh"
-tp Labels in "modules/knowledge/label/protocol/labels.kh"
-tp Title_Keep in "modules-plugable/uri/title/services/keep-title/protocol/keep-title.kh"
-tp Label_Attach in "modules/knowledge/label/services/attach-label/protocol/attach-label.kh"
+tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
+tp Rule_Type_Identifier in "modules/process/rule/protocol/type-identifier.kh"
+tp Module_Type_Identifier in "modules/knowledge/modularity/protocol/type-identifier.kh"
+tp Resolve_Module_Identifier in "modules/knowledge/modularity/widgets/resolve-module-identifier/protocol/resolve-module-identifier.kh"
+tp Add_Content_To_Module in "modules-plugable/knowledge/modularity/content-membership/protocol/add-content-to-module/add-content-to-module.kh"
+tp Title_Keep in "modules-plugable/identity/uri/edges/title/services/keep-title/protocol/keep-title.kh"
+tp Put_Type_Is in "modules/computer/type/services/put-type-is/protocol/put-type-is.kh"
 tp Write_Text in "modules/knowledge/text/services/write-text/protocol/write-text.kh"
 tp Get_Has_Text in "modules/knowledge/content/services/get-has-text/protocol/get-has-text.kh"
 tp Add_Has_Text in "modules/knowledge/content/services/add-has-text/protocol/add-has-text.kh"
 
 tp Write_Rule ab {
+	Widget
 	Title_Keep
-	Label_Attach
+	Put_Type_Is
+	Rule_Type_Identifier
+	Module_Type_Identifier
+	Resolve_Module_Identifier
+	Add_Content_To_Module
 	Write_Text
 	Get_Has_Text
 	Add_Has_Text
 }
 
-tp Write mt (self Write_Rule) (rule Rule_Identifier, content Content_Identifier, title Title, body Text, labels Labels) (err Error)
+tp Write mt (self Write_Rule) (rule Rule_Identifier, content Content_Identifier, title Title, body Text) (err Error)

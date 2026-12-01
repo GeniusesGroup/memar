@@ -3,7 +3,7 @@
 tp Label in "modules/knowledge/label/protocol/label.kh"
 tp Labels in "modules/knowledge/label/protocol/labels.kh"
 tp Service in "modules/process/service/protocol/service.kh"
-tp Title in "modules-plugable/uri/title/protocol/title.kh"
+tp Title in "modules-plugable/identity/uri/edges/title/protocol/title.kh"
 
 tp Label_Nearest ab {
 	Service

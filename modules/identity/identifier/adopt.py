@@ -13,6 +13,7 @@ _MILLISECOND = 1000000
 _NANOSECOND = 1000000000
 _UUID7 = 7
 _COORDINATE_MAX = (1 << 64) - 1
+_CURRENT_IDENTIFIER_MIN = 1577836800 * _NANOSECOND
 _TASK_SEED = b"memar://modules/identity/thing/id|"
 _TASK_CURRENT = re.compile(r"^(\d{8})-T(\d{6})Z-(\d+)(?:-(\d+))?$", re.ASCII)
 _TASK_COMPACT = re.compile(r"^(\d{8})T(\d{6})Z-(\d+)-(\d+)$", re.ASCII)
@@ -35,6 +36,23 @@ def adopt_earlier(value):
     rand_a = int.from_bytes(raw[6:8], "big") & 0x0FFF
     coordinate = milliseconds * _MILLISECOND + rand_a
     return _pack(coordinate, raw[8:])
+
+
+def adopt_legacy_uuid7(value):
+    """Return a current Identifier, adopting a legacy UUIDv7 when present.
+
+    Current Memar identifiers use the first eight bytes as nanoseconds since
+    the epoch. A legacy UUIDv7 with its same version and variant bits has a
+    first-eight-byte value below the current Identifier epoch floor, so those
+    old values can be recognized without treating current identifiers that
+    happen to carry UUIDv7 bits as legacy.
+    """
+    raw = complete_bytes(value)
+    if raw[6] >> 4 != _UUID7 or raw[8] & 0xC0 != 0x80:
+        return raw
+    if int.from_bytes(raw[:8], "big") >= _CURRENT_IDENTIFIER_MIN:
+        return raw
+    return adopt_earlier(raw)
 
 
 def adopt_issued(value, issued_at):

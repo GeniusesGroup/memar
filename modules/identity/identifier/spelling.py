@@ -1,41 +1,46 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
-import re
 from secrets import token_bytes
 from time import time_ns
+import re
 
 from .errors.invalid_value import Identifier_Error_InvalidValue
 from .errors.value import Identifier_Error_InvalidBytes
 from .identifier import complete_bytes
-
-_DASHED = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
-_BARE = re.compile(r"^[0-9a-f]{32}$")
+from .errors.not_decodable import Identifier_Error_NotDecodable
+from .readable import decode_readable, encode_readable
 _COORDINATE_MAX = (1 << 64) - 1
 _SPECIMEN_COORDINATE = 1767225600 * 1000000000
+_STORED_FORMER = re.compile(r"[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}")
 
 
 def text(value):
-    """The 8-4-4-4-12 spelling of 16 identifier bytes. Stored keys still use this spelling."""
-    digits = complete_bytes(value).hex()
-    return f"{digits[0:8]}-{digits[8:12]}-{digits[12:16]}-{digits[16:20]}-{digits[20:32]}"
+    """The canonical coordinate-and-discriminator spelling of an Identifier."""
+    return encode_readable(complete_bytes(value))
 
 
 def parse(value):
-    """Read that spelling, a bare 32 hex digits, or the same text in braces or with a urn:uuid: prefix."""
+    """Read the canonical coordinate-and-discriminator spelling of an Identifier."""
     if type(value) is not str:
         raise Identifier_Error_InvalidValue()
-    body = value.strip().lower()
-    if body.startswith("urn:uuid:"):
-        body = body[9:]
-    if len(body) >= 2 and body[0] == "{" and body[-1] == "}":
-        body = body[1:-1]
-    if _DASHED.fullmatch(body):
-        digits = body.replace("-", "")
-    elif _BARE.fullmatch(body):
-        digits = body
-    else:
+    try:
+        return complete_bytes(decode_readable(value))
+    except Identifier_Error_NotDecodable:
         raise Identifier_Error_InvalidValue()
-    return complete_bytes(bytes.fromhex(digits))
+
+
+def read_stored(value):
+    """Read the canonical spelling or the former 16-byte stored spelling.
+
+    This reader exists for immutable timeline records. It preserves their
+    identifier bytes exactly; new text is always written with ``text``.
+    """
+    try:
+        return parse(value)
+    except Identifier_Error_InvalidValue:
+        if type(value) is str and _STORED_FORMER.fullmatch(value):
+            return bytes.fromhex(value.replace('-', ''))
+        raise
 
 
 def is_text(value):

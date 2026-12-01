@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Parse_MediaType in "modules-plugable/identity/uri/edges/media-type/services/parse-media-type/protocol/parse-media-type.kh"
+
+tp Domain mt (self Parse_MediaType) () (value String) {
+    CharacterRun_From.FromCharacterRun("Media Type URI")(value, VoidError)
+}
+
+tp Summary mt (self Parse_MediaType) () (value String) {
+    CharacterRun_From.FromCharacterRun("Parses one media-type spelling")(value, VoidError)
+}
+
+tp Overview mt (self Parse_MediaType) () (value String) {
+    CharacterRun_From.FromCharacterRun("Takes one media-type spelling and returns its case-normalized top-level type, complete subtype token, original parameters, and parameter-free base spelling. Refuses with MediaType_Error_InvalidSpelling when the input is not one syntactically valid media type. It does not assign Type_Identifier values, register media types, resolve the base spelling to a Type, or interpret parameter semantics.")(value, VoidError)
+}
+
+tp UserActionNote mt (self Parse_MediaType) () (value String) {
+    CharacterRun_From.FromCharacterRun("")(value, VoidError)
+}
+
+tp DevActionNote mt (self Parse_MediaType) () (value String) {
+    CharacterRun_From.FromCharacterRun("The accepted wire syntax follows RFC 9110 Sections 8.3.1 and 5.6.6. This service performs parsing only; a consumer that needs association or lookup composes those contracts from their owning modules.")(value, VoidError)
+}
