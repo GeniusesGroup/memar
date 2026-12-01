@@ -183,9 +183,8 @@ for (const c of spec.containerScopes?.scopes ?? []) {
  *  consumer is shown it, because a consumer that cannot answer the role is entitled to
  *  know that before it starts rather than after it has guessed a scope of its own.
  *
- *  Without this the check would refuse `method-local` as a role the grammar does not
- *  implement, which is right by its own rule and wrong for that role: no grammar can
- *  implement it, and the contract has already said so. A role that states neither is
+ *  Without this the check would refuse a role the grammar does not implement even when
+ *  the contract explicitly says that no grammar can implement it. A role that states neither is
  *  still refused, and so is one that states one and contradicts it. */
 const GRAMMAR_SCOPE = "grammar-scope";
 const SERVER_ONLY = "server-only";
@@ -869,8 +868,8 @@ const legendVerdict =
 
 /** The two mechanisms, and the roles each of them answers. A role declared
  *  server-only is the whole of what the grammar cannot reach, so naming them is the
- *  report's first obligation: a reader who sees "20 of 21 roles implemented" and no
- *  name has been told which one is missing and why. */
+ *  report's first obligation: a reader has to see how many roles each mechanism answers,
+ *  and which roles are outside a consumer's reach. */
 const byMechanism = `${grammarScopedRoles.length} implemented by a grammar scope, ${serverOnlyRoles.length} declared server-only${
   serverOnlyRoles.length === 0 ? "" : ` (${serverOnlyRoles.join(", ")})`
 }`;

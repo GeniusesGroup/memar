@@ -16,7 +16,7 @@
 // unaccounted for, and the role says what was claimed.
 
 import { readUnit } from "../../core/src/parse.ts";
-import { declarationKind, type Declaration, type RefusalReason } from "../../core/src/sr.ts";
+import { type Declaration, type RefusalReason } from "../../core/src/sr.ts";
 import { itemsOnLine, placeOf } from "./document-items.ts";
 import { included } from "./binding-table.ts";
 import type { Reach, Resolved } from "./definition.ts";
@@ -51,13 +51,12 @@ export interface Finding {
  *  @param label how the claim came out
  *  @param resolution what resolving the address answered
  *  @param name the name the claim is about
- *  @param wanted the kind this document said the name is, as the language spells it */
+ */
 function said(
   label: RefusalReason,
   resolution: Resolved,
   name: string,
   path: string,
-  wanted: "tp" | "vr",
 ): string {
   if (resolution.found === undefined) {
     // The address is in the sentence whether or not it resolved: a reader told that a
@@ -71,21 +70,13 @@ function said(
   switch (label) {
     case "name-not-declared":
       return `"${name}" arrives through "${path}" as ${where}, and the file there declares no name by that one`;
-    case "kind-mismatch":
-      return (
-        `"${name}" arrives through "${path}" as a ${wanted === "tp" ? "type" : "variable"} and ` +
-        `${where} declares that name as the other kind`
-      );
     default:
       return `"${name}" arrives through "${path}", and ${resolution.because ?? "nothing says what it resolves to"}`;
   }
 }
 
 /** What is wrong with this claim, or undefined when the file behind its address accounts
- *  for it: the address resolves to nothing, the file there declares no such name, or it
- *  declares that name as the other kind. The order is the gate's - an address that
- *  resolves to nothing is not asked the other two questions, because a file that is not
- *  there declares nothing by any name. */
+ *  for it: the address resolves to nothing, or the file there declares no such Type. */
 function why(
   declaration: Declaration & { path: string },
   from: string,
@@ -97,8 +88,7 @@ function why(
     (entry) => entry.name === declaration.name,
   );
   if (behind === undefined) return { reason: "name-not-declared", resolved };
-  const wanted = declaration.form === "tp-in" ? "tp" : "vr";
-  return declarationKind(behind) === wanted ? undefined : { reason: "kind-mismatch", resolved };
+  return undefined;
 }
 
 /** Every claim of this document about another file that the files behind those addresses
@@ -131,7 +121,6 @@ export function inclusionFindings(uri: string, source: string, reach: Reach): Fi
         found.resolved,
         declaration.name,
         declaration.path,
-        declaration.form === "tp-in" ? "tp" : "vr",
       ),
     });
   }

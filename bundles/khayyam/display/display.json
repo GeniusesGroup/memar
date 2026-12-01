@@ -4,10 +4,10 @@
   "status": "Proposed",
   "scope": "How a Khayyam source is displayed to whoever reads it. A reader may be a person in an editor, a person on a code-hosting page, or a person reading a rendered document; the same contract governs all three, and nothing here is a setting of any one tool. It does not govern the language's syntax, semantics, or governance - it governs only the reading of what the language already states.",
   "authority": {
-    "language": "docs/khayyam/khayyam.md (Explanation -> Keywords -> Language Keyword in a Glance; Import Mechanism (in); Type; Capsule; Method; Abstraction; Scope; Variable)",
-    "categories": "docs/khayyam/khayyam.md (Type Principles Realized) - Capsule, Abstraction, Method and Scope are four categories of one concept, Type, and the subtype keyword names the category",
-    "compositionBlock": "docs/khayyam/encapsulation/encapsulation.md (Capsule Structure and Privacy) and docs/khayyam/khayyam.md (Capsule) - a field line is `fieldName fieldType`; a one-token line in the same block is a bare abstraction name",
-    "identityVocabulary": "bundles/khayyam/core/src/sr.ts - the toolchain's semantic representation already names these identities (CapsuleDecl, AbstractionDecl, MethodDecl, ScopeDecl, TypeInclude, VarInclude, Field, Param, VarDecl, Subtype); a role name is the display name of one of them"
+    "language": "modules/computer/khayyam/khayyam.md (Keywords -> Language Keyword in a Glance; Type; Type Inclusion (in); Variable Type (vr); Capsule; Method; Abstraction; Scope)",
+    "categories": "modules/computer/khayyam/khayyam.md (Type Principles Realized) - Capsule, Abstraction, Method, Scope and Variable Type are categories of one concept, Type, and the subtype keyword names the category",
+    "compositionBlock": "modules/computer/khayyam/encapsulation/encapsulation.md (Capsule Structure and Privacy) and modules/computer/khayyam/khayyam.md (Capsule) - a Capsule bodies list separately declared Variable Type names; composition entries are Type references",
+    "identityVocabulary": "bundles/khayyam/core/src/sr.ts - the toolchain's semantic representation already names these identities (CapsuleDecl, AbstractionDecl, MethodDecl, ScopeDecl, TypeInclude, VariableTypeDecl, Param, Subtype); a role name is the display name of one of them"
   },
   "consumers": [
     "Any renderer that highlights Khayyam, including a TextMate grammar driven by a highlighter",
@@ -64,25 +64,25 @@
   "fontStyleChannel": {
     "purpose": "So that a theme is not choosing style values arbitrarily, this contract assigns the second channel one meaning: it says how a name entered this file.",
     "rule": "A name that entered this file from another file is italic. A name that entered this file from outside the method it appears in is bold. Every other role takes the empty value, because for them color already carries the whole distinction.",
-    "consequence": "In the dark sheet `included-type` and `included-variable` are italic, `method-argument` is bold, and the other eighteen roles take the empty value. The light sheet takes one more: `comment` is italic there, which is what tells a comment apart from the identifier-reference a use site that cannot be resolved stands in, and the empty value beside it is that sheet's own reading of how much the channel is worth on a white background. `method-local` is among the empty in both, and the emptiness is the rule's own answer rather than a gap in it: a name declared inside the body it appears in entered that body from neither another file nor outside it, so neither style is true of it, and the whole of that role's distinction from `variable` is therefore carried by color. A theme that finds this reading unhelpful is free to choose otherwise - the value is the theme's, this is only the reason the shipped ones chose what they chose."
+    "consequence": "In both sheets, `included-type` is italic and `method-argument` is bold. The light sheet also italicizes `comment`. `variable-type` is a Type role and uses the Type family; it has no runtime-variable display role."
   },
 
   "classification": {
     "statement": "A role names an identity; a KIND says what kind of thing that identity is. The kind is a separate question from the role's name, from where the name came from, and from how wide its validity is, and a host that already classifies tokens can only be told the second of those. So every role states its kind, and a kind is one of exactly three answers: the standard type the host registers that this role is a kind of; this language's own root, declared with no standard counterpart and with the reason why; or the host's own standard type under the role's own name, which is a kind the host already registers and which is therefore declared nowhere.",
-    "whyItIsSeparate": "The twenty-one roles are a re-derivation of a classification the host already publishes, and the re-derivation spread three questions into one column: what kind of thing a name is, where it came from, and whether it is valid. A super type carries the first and nothing else. What it does not carry, and what this contract names as residue rather than spreading across new kinds, is origin - a name that arrived by inclusion against one declared here - and validity - a name valid for a whole file against one valid for a method body.",
+    "whyItIsSeparate": "The eighteen roles are a re-derivation of a classification the host already publishes, and the re-derivation spread three questions into one column: what kind of thing a name is, where it came from, and whether it is valid. A super type carries the first and nothing else. What it does not carry, and what this contract names as residue rather than spreading across new kinds, is origin - a name that arrived by inclusion against one declared here - and validity - a name valid for a whole file against one valid for a method body.",
     "kinds": {
       "standardType": "A name the host registers as a token type. It is read out of the host's own product, not from a list written here, and a role naming one is refused if the host does not register it. A realization states it by contributing the role as a semantic token type whose `superType` is that name, which is what makes a reader's own rule for the standard class reach our roles.",
       "root": "This language's own kind, with no standard counterpart. A root's type hierarchy is exactly itself, so no rule keyed on a standard type ever reaches it and a theme's value for it is mandatory rather than a formality. A root is a real result and not a failure: it is what the language adds to the host's vocabulary. It declares no super type anywhere, because a super type is the only thing that would make it reachable, and a host told a root is a kind of a standard type has been told something false.",
-      "isItsOwnName": "The role's own name IS the host's standard type for that kind - `keyword`, `method`, `variable`, `comment`, `string` - so the kind needs no declaration and none is given. Declaring one would REPLACE the host's own entry for that name: the host's `registerTokenType` overwrites the registration, renumbers the type, and gives the token-styling schema a property of our own for it; and declaring `keyword` a kind of `keyword` makes the host's `getTypeHierarchy` walk a cycle that never ends, because it starts at the name, pushes the super type, looks the super type up, and finds the same entry again. So a role of this shape is registered nowhere and its kind is carried by the name itself."
+      "isItsOwnName": "The role's own name IS the host's standard type for that kind - `keyword`, `method`, `comment`, `string` - so the kind needs no declaration and none is given. Declaring one would REPLACE the host's own entry for that name: the host's `registerTokenType` overwrites the registration, renumbers the type, and gives the token-styling schema a property of our own for it; and declaring `keyword` a kind of `keyword` makes the host's `getTypeHierarchy` walk a cycle that never ends, because it starts at the name, pushes the super type, looks the super type up, and finds the same entry again. So a role of this shape is registered nowhere and its kind is carried by the name itself."
     },
     "howAHostReachesIt": "A host builds a token's type hierarchy by walking the super types a provider declared, so a role with a super type is styled by any theme that styles the standard type, whether or not it ever heard of Khayyam. Matching is by score and the score is `100 - depth`, plus 10 when the rule's key names a language: a rule keyed a role's own name sits at depth 0 and scores 100, a reader's rule for the standard type sits one entry deeper and scores 99, and a style is written when a rule's score is greater than OR EQUAL to the one already held. The value this contract states therefore wins, and a foreign theme's value for the standard class still reaches the role as a floor beneath it. The check states this arithmetic in the host's own numbers rather than asserting it.",
-    "theFourRoots": "The host's classification has no counterpart for a Scope, for a use the resolver could not resolve, or for a form the language refuses. The first is the fourth category of Type and the host's `type` is a generic type rather than that category; the second is a statement about the resolver's reach and not a kind of name; the third two are statements about what the language refuses, which the host answers with a diagnostic and a grammar scope rather than with a token type at all. Whether these four are roles at all is the owner's question and is carried as open state in the handoff; this contract declares them and the check reads them, so either answer is one edit away and nothing else in the tree has to move.",
+    "classificationLimits": "The editor host has no dedicated token class for Scope, so this contract maps it to the generic `type` class. An unresolved reference describes what the resolver could find, and a refused form describes a diagnostic; neither is a Type role.",
     "residue": [
-      "Origin. `included-type` and `type-reference` are one kind (`type`) and differ only in where the name came from; so do `included-variable` and `variable`. The host's eight modifiers have nothing for it, so origin is carried by the palette's lightness and chroma and by the `fontStyleChannel` above.",
-      "Validity. `variable` and `method-local` are one kind (`variable`) and differ only in how wide the name's validity is. The host's modifiers have no `local` and no `private`, so a Capsule's field's privacy is residue in the same way.",
+      "Origin. `included-type` and `type-reference` are one Type kind and differ by inclusion origin. The `variable-type` role is a Type category and shares the Type palette family.",
+      "Declaration site does not create another role: a Variable Type declaration is displayed as a Type category whether it stands at file level or inside a method body. Runtime validity and access policy belong to their own contracts.",
       "Position. `method-argument-type` and `method-owner-type` are one kind (`type`) and differ only in which parenthesis of a signature they stand in. The language requires the three groups to be separated and the contract keeps the two roles because a reader must be able to tell them; nothing in the host's classification distinguishes them."
     ],
-    "authority": "A super type is a claim about what kind of thing a name is, and that is a claim about the LANGUAGE, not about this display contract. Whether docs/khayyam/ says, of its own Type categories and its two variable declarations, which of them are kinds of which is not answered here and is the owner's; this contract states the claim it needs and cites the language document each role comes from."
+    "authority": "The editor token class hierarchy is a display classification, not Khayyam's Type-inheritance relation. Khayyam has five Type roles, including Variable Type; `vr` names that role and a Variable Type declaration has its own Type identity. This display contract maps source roles to editor token classes and does not define Type or instance identity."
   },
 
   "palette": {
@@ -111,7 +111,7 @@
           "theme": "dark",
           "pair": "capsule/abstraction",
           "worst": "deuteranopia 9.3",
-          "reason": "Kind `class` at hue 212 and kind `interface` at hue 313, 101 degrees apart and 11 L* apart, and deuteranopia collapses the blue-violet part of the arc they are separated along. The subtype keyword on the same line is the position that states which of a Type's four categories a name belongs to, and a position is not a colour."
+          "reason": "Kind `class` at hue 212 and kind `interface` at hue 313, 101 degrees apart and 11 L* apart, and deuteranopia collapses the blue-violet part of the arc they are separated along. The subtype keyword on the same line is the position that states which of a Type's five categories a name belongs to, and a position is not a colour."
         },
         {
           "theme": "dark",
@@ -137,8 +137,8 @@
         "statement": "A reserved word of the language. The role's own name is the host's own standard type for that kind, so it is registered nowhere and the kind is carried by the name."
       },
       "origin": "owner",
-      "identity": "A reserved word of the language: `tp` or `vr`.",
-      "appliesTo": "The `tp` and `vr` tokens that open a declaration.",
+      "identity": "A reserved declaration keyword: `tp`; `vr` names the Variable Type category.",
+      "appliesTo": "The `tp` token that opens a declaration.",
       "implementedBy": "grammar-scope",
       "scopes": ["keyword.control.khayyam"],
       "attributes": { "color": "khayyam.keyword.color", "fontStyle": "khayyam.keyword.fontStyle" }
@@ -151,7 +151,7 @@
       },
       "origin": "owner",
       "identity": "The subtype keyword that names a Type's category, or routes an inclusion.",
-      "appliesTo": "`in`, `cp`, `mt`, `ab`, `sc` - the five subtype keywords (docs/khayyam/khayyam.md, Type).",
+      "appliesTo": "`in`, `vr`, `cp`, `mt`, `ab`, `sc` - the six subtype keywords (modules/computer/khayyam/khayyam.md, Type).",
       "implementedBy": "grammar-scope",
       "scopes": ["keyword.control.subtype.khayyam"],
       "attributes": { "color": "khayyam.subtype.color", "fontStyle": "khayyam.subtype.fontStyle" },
@@ -165,24 +165,12 @@
       },
       "origin": "owner (named \"included identifier\")",
       "identity": "A Type whose name arrived in this file through Type Inclusion.",
-      "appliesTo": "The name in `tp {name} in \"{path}\"` (docs/khayyam/khayyam.md, Import Mechanism - Type Inclusion; bundles/khayyam/core/src/sr.ts - TypeInclude).",
+      "appliesTo": "The name in `tp {name} in \"{path}\"` (modules/computer/khayyam/khayyam.md, Type Inclusion (in); bundles/khayyam/core/src/sr.ts - TypeInclude).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.import.khayyam"],
       "attributes": { "color": "khayyam.included-type.color", "fontStyle": "khayyam.included-type.fontStyle" }
     },
     {
-      "name": "included-variable",
-      "kind": {
-        "standardType": "variable",
-        "statement": "A Variable. What makes this one an included one is where the name came from, which a super type cannot express: this role and `variable` are one kind, and the palette separates them by lightness and by the italic."
-      },
-      "origin": "owner (named \"included identifier\", split by inclusion form)",
-      "identity": "A Variable whose name arrived in this file through Variable Inclusion.",
-      "appliesTo": "The name in `vr {name} in \"{path}\"` (docs/khayyam/khayyam.md, Import Mechanism - Variable Inclusion; bundles/khayyam/core/src/sr.ts - VarInclude).",
-      "implementedBy": "grammar-scope",
-      "scopes": ["variable.other.import.khayyam"],
-      "attributes": { "color": "khayyam.included-variable.color", "fontStyle": "khayyam.included-variable.fontStyle" }
-    },
     {
       "name": "file-uri",
       "kind": {
@@ -191,7 +179,7 @@
       },
       "origin": "owner (named \"file URL\")",
       "identity": "The path an inclusion routes to.",
-      "appliesTo": "The quoted `{path}` of an `in` inclusion. The language calls this a file URI and a path, and holds that an `in` address is a source-level path, not a network locator (docs/khayyam/modularity/modularity.md, Inclusion Is Not Module Definition) - so the role is not named `url`.",
+      "appliesTo": "The quoted `{path}` of an `in` inclusion. The language calls this a file URI and a path, and holds that an `in` address is a source-level path, not a network locator (modules/computer/khayyam/modularity/modularity.md, Inclusion Is Not Module Definition) - so the role is not named `url`.",
       "implementedBy": "grammar-scope",
       "scopes": ["string.quoted.double.file-uri.khayyam"],
       "attributes": { "color": "khayyam.file-uri.color", "fontStyle": "khayyam.file-uri.fontStyle" }
@@ -200,11 +188,11 @@
       "name": "capsule",
       "kind": {
         "standardType": "class",
-        "statement": "A class, in the host's sense of a stateful declared type. A Capsule is one of four categories of Type, and the category is what the subtype keyword beside the name says; a super type carries the kind and not the category."
+        "statement": "A class, in the host's sense of a stateful declared type. A Capsule is one of five categories of Type, and the category is what the subtype keyword beside the name says; a super type carries the kind and not the category."
       },
       "origin": "proposed (split of the owner's \"type\", by Type category)",
       "identity": "A Capsule: a stateful Type, declared here.",
-      "appliesTo": "The name in `tp {name} cp { ... }` (docs/khayyam/khayyam.md, Capsule; sr.ts - CapsuleDecl).",
+      "appliesTo": "The name in `tp {name} cp { ... }` (modules/computer/khayyam/khayyam.md, Capsule; sr.ts - CapsuleDecl).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.class.khayyam"],
       "attributes": { "color": "khayyam.capsule.color", "fontStyle": "khayyam.capsule.fontStyle" }
@@ -213,11 +201,11 @@
       "name": "abstraction",
       "kind": {
         "standardType": "interface",
-        "statement": "An interface, in the host's sense of a behavioral specification. An Abstraction is the second of four categories of Type, and the category is what the subtype keyword beside the name says."
+        "statement": "An interface, in the host's sense of a behavioral specification. An Abstraction is the second of five categories of Type, and the category is what the subtype keyword beside the name says."
       },
       "origin": "proposed (split of the owner's \"type\")",
       "identity": "An Abstraction: a behavioral specification Type, declared here.",
-      "appliesTo": "The name in `tp {name} ab { ... }` (docs/khayyam/khayyam.md, Abstraction; sr.ts - AbstractionDecl).",
+      "appliesTo": "The name in `tp {name} ab { ... }` (modules/computer/khayyam/khayyam.md, Abstraction; sr.ts - AbstractionDecl).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.interface.khayyam"],
       "attributes": { "color": "khayyam.abstraction.color", "fontStyle": "khayyam.abstraction.fontStyle" }
@@ -231,7 +219,7 @@
       },
       "origin": "owner (\"local method identifier\" and \"method call identifier\" are this one identity)",
       "identity": "A Method: a callable Type, wherever it appears.",
-      "appliesTo": "The name in `tp {name} mt (...)` and the method name at a call site. A call is `receiver.Method(args)(outs)`, and the single dot operator is the language's only invocation form (docs/khayyam/khayyam.md, Method Invocation Rules), so the name before the opening parenthesis at a call site is a Method.",
+      "appliesTo": "The name in `tp {name} mt (...)` and the method name at a call site. A call is `receiver.Method(args)(outs)`, and the single dot operator is the language's only invocation form (modules/computer/khayyam/khayyam.md, Method Invocation Rules), so the name before the opening parenthesis at a call site is a Method.",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.function.khayyam"],
       "attributes": { "color": "khayyam.method.color", "fontStyle": "khayyam.method.fontStyle" },
@@ -241,12 +229,12 @@
       "name": "scope",
       "kind": {
         "root": true,
-        "because": "A Scope is the fourth category of Type, and the host's `type` is a generic type rather than that category: naming this role under `type` would tell a reader's own rule for every Type that a Scope is any Type, which is the claim this contract exists to stop. Nothing in the host's twenty-four types names a delimited area of action, so the role is this language's own root, its hierarchy is exactly itself, and a theme's value for it is mandatory rather than a formality.",
+        "because": "A Scope is the fourth of five Type categories, and the host's `type` is a generic type rather than that category: naming this role under `type` would tell a reader's own rule for every Type that a Scope is any Type, which is the claim this contract exists to stop. Nothing in the host's twenty-four types names a delimited area of action, so the role is this language's own root, its hierarchy is exactly itself, and a theme's value for it is mandatory rather than a formality.",
         "statement": "A Scope. This language's own kind, with no standard counterpart."
       },
       "origin": "proposed (split of the owner's \"type\")",
       "identity": "A Scope: a Type that delimits an area of action, declared here.",
-      "appliesTo": "The name in `tp {name} sc { ... }` (docs/khayyam/khayyam.md, Scope; sr.ts - ScopeDecl).",
+      "appliesTo": "The name in `tp {name} sc { ... }` (modules/computer/khayyam/khayyam.md, Scope; sr.ts - ScopeDecl).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.scope.khayyam"],
       "attributes": { "color": "khayyam.scope.color", "fontStyle": "khayyam.scope.fontStyle" }
@@ -259,39 +247,23 @@
       },
       "origin": "proposed",
       "identity": "A Type named in a type position, whose category and origin this file does not state.",
-      "appliesTo": "The type of a `vr` declaration, and a one-token line in a `cp` or `ab` block, which is a bare abstraction name and therefore a type reference (docs/khayyam/encapsulation/encapsulation.md, Capsule Structure and Privacy).",
+      "appliesTo": "The parent Type of a Variable Type declaration and a Type name in a Capsule or Abstraction composition (modules/computer/khayyam/encapsulation/encapsulation.md, Capsule Structure and Privacy).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.type.khayyam"],
       "attributes": { "color": "khayyam.type-reference.color", "fontStyle": "khayyam.type-reference.fontStyle" }
     },
     {
-      "name": "variable",
+      "name": "variable-type",
       "kind": {
-        "standardType": "variable",
-        "isItsOwnName": true,
-        "statement": "A variable, in the host's sense of a declared name a reader owns. The role's own name is the host's own standard type for that kind, so it is registered nowhere. What a super type could not have said is that the validity is the whole file: `method-local` is one kind with this role and a narrower validity, and the host's modifiers have no `local`."
+        "standardType": "type",
+        "statement": "A Type declared with the `vr` category. The category is part of the Type declaration; this role does not denote a runtime binding or value."
       },
-      "origin": "owner (\"local file identifier\")",
-      "identity": "A Variable declared by a `vr` declaration at file level in this file.",
-      "appliesTo": "The name in `vr {name} {type}` standing at file level, and every use of that name in this file (docs/khayyam/khayyam.md, Variable; sr.ts - VarDecl). A `vr` inside a method body is `method-local`, and a use this file binds to nothing is `identifier-reference`.",
+      "origin": "proposed (Variable Type category)",
+      "identity": "A Variable Type declared here, with its own Type identity and inherited parent structure.",
+      "appliesTo": "The name in `tp {name} vr { Parent }`, at file level or inside a method body (modules/computer/khayyam/khayyam.md, Variable Type).",
       "implementedBy": "grammar-scope",
-      "scopes": ["variable.other.khayyam"],
-      "attributes": { "color": "khayyam.variable.color", "fontStyle": "khayyam.variable.fontStyle" },
-      "note": "Until the owner's split of 2026-09-28 this one role covered a `vr` at file level and in a body alike, and its `appliesTo` said so. Two declarations with two different scopes of validity are two identities, and one role cannot hold both; the file-level declaration keeps this role's name and its scope. The grammar cannot tell the two positions apart and still emits this role's scope for a `vr` standing in a body, which is one of the positions where the two mechanisms disagree (see `method-local` and profiles.textmate.identity)."
-    },
-    {
-      "name": "method-local",
-      "kind": {
-        "standardType": "variable",
-        "statement": "A variable. A name a method body declares is a Variable exactly as a name at file level is, and what separates the two is how wide the validity is - one kind, not two - which the host's modifiers cannot express and which the palette carries by lightness and chroma."
-      },
-      "origin": "proposed (the owner's split of one role into a file-level and a body declaration, 2026-09-28; the name is this toolchain's own, reached from this contract's vocabulary and not from any consumer's)",
-      "identity": "A Variable declared by a `vr` declaration inside a method body, and of no wider validity than that body.",
-      "appliesTo": "The name in a `vr {name} {type}` standing inside a method body, and every use of that name inside that same body. A `vr` at file level is `variable`, and a use this file binds to nothing is `identifier-reference` (docs/khayyam/khayyam.md, Variable and Method; sr.ts - VarDecl).",
-      "implementedBy": "server-only",
-      "serverOnlyBecause": "No TextMate scope can carry this role, because a TextMate grammar matches one line at a time and holds no symbol table: the line that opens the method body is not on the line the `vr` stands on, so `vr index U32` is the same line of text whether it is inside a body or at file level, and the grammar has no way to tell. The distinction is between two declarations that differ only by the block they stand in, and a one-line matcher cannot see a block. A language server holds the whole document and does know which block a declaration stands in, so this role is the server's alone (profiles.textmate.identity, profiles.lsp.identity).",
-      "attributes": { "color": "khayyam.method-local.color", "fontStyle": "khayyam.method-local.fontStyle" },
-      "note": "The name is built from this contract's own vocabulary and not from a consumer's: `method-` is the prefix this contract already gives the three roles a method body introduces, and `method-argument` is the exact sibling that names the other way a name reaches a body - from outside it rather than from inside it - so the pair reads as a set and a reader who learns one learns the other. The word `local` is deliberately not used: this contract's own `variable` entry records the owner's name for the file-level declaration as \"local file identifier\", and reusing the word for the body declaration would make one word mean two scopes in one contract. What the LANGUAGE calls these two declarations, and whether it distinguishes them at all, is not stated here: that is a question for the language's own documents and for the owner, and the toolchain does not answer it (khayyam.handoff.md, The server's own naming for its roles). The empty fontStyle is this contract's own fontStyleChannel rather than a gap in it, and it is what leaves color and chroma alone to carry the distinction from `variable`."
+      "scopes": ["entity.name.type.variable.khayyam"],
+      "attributes": { "color": "khayyam.variable-type.color", "fontStyle": "khayyam.variable-type.fontStyle" }
     },
     {
       "name": "method-argument",
@@ -301,7 +273,7 @@
       },
       "origin": "owner",
       "identity": "An influencing or influenced variable named in a method signature.",
-      "appliesTo": "A name in the second or third parenthesis of `tp {name} mt (self {owner}) (influencing) (influenced)` (docs/khayyam/khayyam.md, Method; sr.ts - Param).",
+      "appliesTo": "A name in the second or third parenthesis of `tp {name} mt (self {owner}) (influencing) (influenced)` (modules/computer/khayyam/khayyam.md, Method; sr.ts - Param).",
       "implementedBy": "grammar-scope",
       "scopes": ["variable.parameter.khayyam"],
       "attributes": { "color": "khayyam.method-argument.color", "fontStyle": "khayyam.method-argument.fontStyle" }
@@ -327,24 +299,12 @@
       },
       "origin": "proposed",
       "identity": "The owner type a method is attached to.",
-      "appliesTo": "The type in the first parenthesis, `(self {owner})`. The language requires the owner, the influencing and the influenced groups to be separated (docs/khayyam/khayyam.md, Method), so this is a distinct position from an argument's type.",
+      "appliesTo": "The type in the first parenthesis, `(self {owner})`. The language requires the owner, the influencing and the influenced groups to be separated (modules/computer/khayyam/khayyam.md, Method), so this is a distinct position from an argument's type.",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.type.owner.khayyam"],
       "attributes": { "color": "khayyam.method-owner-type.color", "fontStyle": "khayyam.method-owner-type.fontStyle" }
     },
     {
-      "name": "capsule-field",
-      "kind": {
-        "standardType": "property",
-        "statement": "A property, in the host's sense of a member of a declared type. That the field is private to its Capsule is residue: the host's modifiers have no `private`, so the privacy is the language's and the palette carries it as this kind's own lightness."
-      },
-      "origin": "proposed",
-      "identity": "A Capsule's field, which is private to the Capsule.",
-      "appliesTo": "The name in a `fieldName fieldType` line inside a `cp` block (docs/khayyam/encapsulation/encapsulation.md, Capsule Structure and Privacy; sr.ts - Field).",
-      "implementedBy": "grammar-scope",
-      "scopes": ["variable.other.field.khayyam"],
-      "attributes": { "color": "khayyam.capsule-field.color", "fontStyle": "khayyam.capsule-field.fontStyle" }
-    },
     {
       "name": "identifier-reference",
       "kind": {
@@ -384,7 +344,7 @@
       },
       "origin": "proposed",
       "identity": "A quoted literal that is not an inclusion's file URI.",
-      "appliesTo": "No form in the current grammar. The language has no string literal - human-facing text is a value a method writes into an influenced variable (docs/khayyam/khayyam.md, Self-Documenting Code and Naming). The role exists so a quoted form has no unstyled fallback if one is added.",
+      "appliesTo": "No form in the current grammar. The language has no string literal - human-facing text is a value a method writes into an influenced variable (modules/computer/khayyam/khayyam.md, Self-Documenting Code and Naming). The role exists so a quoted form has no unstyled fallback if one is added.",
       "implementedBy": "grammar-scope",
       "scopes": ["string.quoted.double.khayyam"],
       "attributes": { "color": "khayyam.string.color", "fontStyle": "khayyam.string.fontStyle" },
@@ -398,7 +358,7 @@
         "statement": "A form the language does not admit. This language's own root, and one of the two roles the warm band belongs to."
       },
       "origin": "proposed",
-      "identity": "A bare number, which the language does not admit: values are wrapped in named Capsules and a magic number is refused (docs/khayyam/khayyam.md, No primitive types).",
+      "identity": "A bare number, which the language does not admit: values are wrapped in named Capsules and a magic number is refused (modules/computer/khayyam/khayyam.md, No primitive types).",
       "appliesTo": "A numeric literal standing where no Type names it.",
       "implementedBy": "grammar-scope",
       "scopes": ["invalid.illegal.numeric.khayyam"],
@@ -428,13 +388,13 @@
       "limits": [
         "At a use site the binding of a bare identifier is not recoverable, so it carries `identifier-reference`. Under this profile an argument, a declared variable and an included name are indistinguishable once used.",
         "A back-reference captured by a rule cannot be re-matched inside the same construct in vscode-textmate (verified: a nested rule using a back-reference silently disables the construct's whole pattern list). So an identity cannot be carried from a signature into a body, or from an inclusion into a body.",
-        "The same limit takes a role away entirely where the whole distinction is the block a declaration stands in: a `vr` in a method body and a `vr` at file level are one line of text, and the line that opens the body is not on it, so a grammar cannot tell `variable` from `method-local` and emits `variable`'s scope for both. A role declared `server-only` is this limit's name in the contract rather than a gap in a realization, and no grammar work removes it."
+        "A Variable Type declaration has a category keyword on its own line, so this profile can recognize it at file level and inside method bodies: the `tp Name vr { Parent }` form itself names the Variable Type category. No server-only role is needed for this distinction."
       ]
     },
     "lsp": {
       "mechanism": "A language server resolves each identifier to its declaration and emits an LSP semantic token. The role is the resolved identity, and a client maps roles to theme values.",
       "identity": "Full: every use site carries the role of the declaration it resolves to, which is what the textmate profile cannot do. It is also the only profile that can answer a role no scope can carry, because it holds the document whole and a declaration's block is a fact about the document rather than about the line.",
-      "alignment": "The standard semantic token types are a subset of what this specification needs, and a host that classifies tokens can only be told a role's kind by declaring it: a realization contributes the role as a semantic token type whose super type is the standard type in the role's `kind`. That declaration is what makes a reader's own rule for the standard class reach our roles at all, because a rule's key is matched against the token's whole type hierarchy and a type that declares no super type has a hierarchy of exactly itself. `classification` says which of the twenty-one declare one, which four are this language's own roots and are declared nowhere, and which five stand as a standard type of their own name and are registered nowhere because registering them would replace the host's own entry. Where a role has no standard counterpart, this specification is authoritative. The list the host registers is not the list the protocol's specification names - this host registers `member` and not `modifier`, and no `defaultLibrary` - so a decision about which names exist is made against the host's own list, read out of the host's own product."
+      "alignment": "The standard semantic token types are a subset of what this specification needs, and a host that classifies tokens can only be told a role's kind by declaring it: a realization contributes the role as a semantic token type whose super type is the standard type in the role's `kind`. That declaration is what makes a reader's own rule for the standard class reach our roles at all, because a rule's key is matched against the token's whole type hierarchy and a type that declares no super type has a hierarchy of exactly itself. `classification` says which of the eighteen declare one, which four are this language's own roots and are declared nowhere, and which four stand as a standard type of their own name and are registered nowhere because registering them would replace the host's own entry. Where a role has no standard counterpart, this specification is authoritative. The list the host registers is not the list the protocol's specification names - this host registers `member` and not `modifier`, and no `defaultLibrary` - so a decision about which names exist is made against the host's own list, read out of the host's own product."
     }
   },
 

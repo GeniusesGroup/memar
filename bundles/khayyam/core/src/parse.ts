@@ -3,14 +3,11 @@ import type {
   CapsuleDecl,
   Declaration,
   Fault,
-  Field,
   MethodDecl,
   Param,
   RefusalReason,
   TypeInclude,
   Unit,
-  VarDecl,
-  VarInclude,
 } from "./sr.ts";
 
 export { parseUnit } from "./gate.ts";
@@ -114,7 +111,7 @@ export class Parser {
    *  A closing brace refused where a declaration was expected is not a form the author
    *  wrote there: the file's blocks no longer pair up, so this one is the leftover of a
    *  block an earlier fault unbalanced. The language terminates what a line carries with
-   *  that line's break (docs/khayyam/khayyam.md, Declaration separator), so a fault that
+   *  that line's break (modules/computer/khayyam/khayyam.md, Declaration separator), so a fault that
    *  stopped reading — a character the scanner had no form for, a declaration the parser
    *  could not read — is exactly a fault that can have taken a brace with it. The last
    *  such fault standing before this brace is the one that did: it is the most recent
@@ -268,16 +265,15 @@ export class Parser {
     return parts.join(" ");
   }
 
-  private parseFieldBlock(): { fields: Field[]; composition: string[] } {
+  private parseCapsuleMembers(): string[] {
     this.expectPunct("{");
-    const fields: Field[] = [];
-    const composition: string[] = [];
+    const members: string[] = [];
     for (;;) {
       const token = this.peek();
       if (token.kind === "eof") this.refuse("unbalanced-block", token);
       if (token.kind === "punct" && token.text === "}") {
         this.index += 1;
-        return { fields, composition };
+        return members;
       }
       if (token.kind === "newline") {
         this.index += 1;
@@ -285,20 +281,16 @@ export class Parser {
       }
       const name = this.expectName();
       const following = this.peek();
-      if (following.kind === "ident") {
-        fields.push({ name, type: this.expectTypeReference() });
-        continue;
-      }
       if (
         following.kind === "newline" ||
         (following.kind === "punct" && following.text === "}")
       ) {
-        composition.push(name);
+        members.push(name);
         continue;
       }
       if (following.kind === "punct" && (following.text === "[" || following.text === ".")) {
         this.index -= 1;
-        composition.push(this.expectTypeReference());
+        members.push(this.expectTypeReference());
         continue;
       }
       this.refuse("declaration-form", following);
@@ -330,6 +322,20 @@ export class Parser {
     }
   }
 
+  /** A Variable Type's single parent is written in one line, keeping `vr` as a
+   *  compact Type role declaration rather than a multiline composition form. */
+  private parseVariableTypeParent(line: number): string {
+    this.expectPunct("{");
+    if (this.peek().kind === "newline") this.refuse("declaration-form", this.peek());
+    const parent = this.expectTypeReference();
+    const closing = this.peek();
+    if (closing.kind !== "punct" || closing.text !== "}" || closing.line !== line) {
+      this.refuse("declaration-form", closing);
+    }
+    this.index += 1;
+    return parent;
+  }
+
   private parseType(): Declaration {
     const start = this.peek();
     const name = this.expectName();
@@ -350,12 +356,11 @@ export class Parser {
         return declaration;
       }
       case "cp": {
-        const { fields, composition } = this.parseFieldBlock();
+        const composition = this.parseCapsuleMembers();
         const declaration: CapsuleDecl = {
           form: "tp-cp",
           name,
           line,
-          fields,
           composition,
         };
         return declaration;
@@ -366,6 +371,10 @@ export class Parser {
             ? this.parseCompositionBlock()
             : [];
         return { form: "tp-ab", name, line, typeParameters, composition };
+      }
+      case "vr": {
+        const parent = this.parseVariableTypeParent(line);
+        return { form: "tp-vr", name, line, parent };
       }
       case "mt": {
         const owner = this.parseParamList();
@@ -390,30 +399,6 @@ export class Parser {
     }
   }
 
-  private parseVariable(): Declaration {
-    const start = this.peek();
-    const name = this.expectName();
-    const line = start.line;
-    const following = this.peek();
-    if (following.kind === "ident" && following.text === "in") {
-      this.index += 1;
-      const declaration: VarInclude = {
-        form: "vr-in",
-        name,
-        line,
-        path: this.expectString(),
-      };
-      return declaration;
-    }
-    const declaration: VarDecl = {
-      form: "vr",
-      name,
-      line,
-      type: this.expectTypeReference(),
-    };
-    return declaration;
-  }
-
   private parseDeclaration(): Declaration {
     const token = this.peek();
     if (token.kind !== "ident") this.refuse("declaration-form", token);
@@ -421,16 +406,12 @@ export class Parser {
       this.index += 1;
       return this.parseType();
     }
-    if (token.text === "vr") {
-      this.index += 1;
-      return this.parseVariable();
-    }
     return this.refuse("declaration-form", token);
   }
 
   /** Where reading goes on after a declaration could not be read: the line break
    *  that ends it. The language states that a declaration occupies one line and
-   *  the line's break terminates it (docs/khayyam/khayyam.md, Declaration
+   *  the line's break terminates it (modules/computer/khayyam/khayyam.md, Declaration
    *  separator), and that a statement inside a method body is terminated the same
    *  way, so a declaration is the unit of recovery - not the file, and not the
    *  single unreadable word. A declaration that opened a block ends at the break

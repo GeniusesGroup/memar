@@ -18,7 +18,7 @@ export function checkAbstractionSignatures(unit: Unit, sourceResolver: SourceRes
     const key = from.path + "\0" + name;
     if (active.has(key)) return { refusal: { outcome: "refuse", reason: "unresolved-type-declaration" } };
     active.add(key);
-    const local = from.declarations.find(d => d.name === name && d.form !== "tp-in" && d.form !== "vr-in");
+    const local = from.declarations.find(d => d.name === name && d.form !== "tp-in");
     if (local) return { declaration: local, unit: from };
     const inclusion = from.declarations.find(d => d.name === name && d.form === "tp-in");
     if (!inclusion || inclusion.form !== "tp-in") {
@@ -26,9 +26,10 @@ export function checkAbstractionSignatures(unit: Unit, sourceResolver: SourceRes
     }
     let target = sources.get(inclusion.path);
     if (!target) {
-      const text = sourceResolver.read(inclusion.path);
+      const text = sourceResolver.read(inclusion.path, from.path);
       if (text === undefined) return { refusal: { outcome: "refuse", reason: "unresolved-import" } };
-      const parsed = parseUnit(inclusion.path, text);
+      const path = sourceResolver.path?.(inclusion.path, from.path) ?? inclusion.path;
+      const parsed = parseUnit(path, text);
       if (!parsed.ok) return { refusal: { outcome: "refuse", reason: parsed.fault.reason, line: parsed.fault.line } };
       target = parsed.unit;
       sources.set(inclusion.path, target);
@@ -49,8 +50,6 @@ export function checkAbstractionSignatures(unit: Unit, sourceResolver: SourceRes
     return new Set(owner.declaration.typeParameters ?? []);
   }
 
-  // Generic arguments are scoped to an abstraction declaration. Validate each application
-  // against the declared arity; type lookup remains separate from constructing a runtime value.
   for (const declaration of unit.declarations) {
     const bindings = bindingsFor(declaration);
     for (const reference of referencedTypes(declaration)) {

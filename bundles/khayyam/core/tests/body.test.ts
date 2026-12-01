@@ -29,20 +29,20 @@ function refuses(text: string, reason: RefusalReason, atLine = AT_LINE): Fault {
   return result.fault;
 }
 
-test("a variable declaration is a declare command (khayyam.md → Variable)", () => {
-  assert.deepEqual(reads("vr index W32\n"), [
+test("a local Variable Type is a declare command (khayyam.md → Variable Type)", () => {
+  assert.deepEqual(reads("tp index vr { W32 }\n"), [
     { form: "declare", name: "index", type: "W32" },
   ]);
 });
 
 test("a variable declaration keeps a qualified type as written", () => {
-  assert.deepEqual(reads("vr index pkg.W32\n"), [
+  assert.deepEqual(reads("tp index vr { pkg.W32 }\n"), [
     { form: "declare", name: "index", type: "pkg.W32" },
   ]);
 });
 
 test("a variable declaration does not take a qualified name", () => {
-  assert.equal(refuses("vr pkg.index W32\n", "declaration-form").reason, "declaration-form");
+  assert.equal(refuses("tp pkg.index vr { W32 }\n", "declaration-form").reason, "declaration-form");
 });
 
 test("a method invocation carries both call groups (khayyam.md → Method Invocation Rules)", () => {
@@ -106,7 +106,7 @@ test("a scope is a command holding the commands in it (khayyam.md → Scope)", (
 
 test("a word that would end a method early is refused: the grammar has no such command", () => {
   // Nothing in a body ends an execution; what does is an operation a library
-  // supplies (docs/khayyam/khayyam.md → Scope). A body carrying the word is read
+  // supplies (modules/computer/khayyam/khayyam.md → Scope). A body carrying the word is read
   // as the invocation it starts like, and what follows the word is not a form
   // that takes one, so the fault stands where reading stopped.
   const fault = refuses("return\n", "declaration-form");
@@ -115,7 +115,7 @@ test("a word that would end a method early is refused: the grammar has no such c
 });
 
 test("commands are read in the order the lines carry them", () => {
-  assert.deepEqual(reads("vr blank Condition\nIF.OnTrue(blank, OnBlank)()\ngreeting.Say(blank)()\n"), [
+  assert.deepEqual(reads("tp blank vr { Condition }\nIF.OnTrue(blank, OnBlank)()\ngreeting.Say(blank)()\n"), [
     { form: "declare", name: "blank", type: "Condition" },
     {
       form: "invoke",
@@ -141,13 +141,13 @@ test("an empty body is no commands", () => {
 test("a body whose only lines are blank is the empty body, not an absent one", () => {
   // What the frontend carries for `{}` is the opening brace alone, so an empty
   // body arrives as this text and reads as no commands. An absent body arrives
-  // as nothing at all and never reaches this reader (docs/khayyam/khayyam.md →
+  // as nothing at all and never reaches this reader (modules/computer/khayyam/khayyam.md →
   // Method, Body-less Methods).
   assert.deepEqual(reads("{ \n \n"), []);
 });
 
 test("a blank line between commands is no command", () => {
-  assert.deepEqual(reads("vr blank Condition\n\n\nIF.OnTrue(blank, OnBlank)()\n"), [
+  assert.deepEqual(reads("tp blank vr { Condition }\n\n\nIF.OnTrue(blank, OnBlank)()\n"), [
     { form: "declare", name: "blank", type: "Condition" },
     {
       form: "invoke",
@@ -160,7 +160,7 @@ test("a blank line between commands is no command", () => {
 });
 
 test("a scope holding a variable declaration and a call is read whole", () => {
-  assert.deepEqual(reads("tp Body sc {\n    vr inner W32\n    outer.Take(inner)()\n}\n"), [
+  assert.deepEqual(reads("tp Body sc {\n    tp inner vr { W32 }\n    outer.Take(inner)()\n}\n"), [
     {
       form: "scope",
       name: "Body",
@@ -203,7 +203,7 @@ test("a nested scope is a scope inside a scope", () => {
 });
 
 test("a name in any script is a name (khayyam.md → Identifiers)", () => {
-  assert.deepEqual(reads("vr داده W32\n"), [
+  assert.deepEqual(reads("tp داده vr { W32 }\n"), [
     { form: "declare", name: "داده", type: "W32" },
   ]);
 });
@@ -213,7 +213,7 @@ test("a body carried as the text of its block is read from the opening brace", (
   // with the closing brace left out because the depth it tracks is what ends the
   // body. The tokens of a line are separated by a space, so a line's break shows
   // as a newline between them.
-  assert.deepEqual(reads("{ \n vr blank Condition \n greeting . IsBlank ( ) ( blank ) \n"), [
+  assert.deepEqual(reads("{ \n tp blank vr { Condition } \n greeting . IsBlank ( ) ( blank ) \n"), [
     { form: "declare", name: "blank", type: "Condition" },
     {
       form: "invoke",
@@ -226,7 +226,7 @@ test("a body carried as the text of its block is read from the opening brace", (
 });
 
 test("a body carried as text is read without its original spacing mattering", () => {
-  assert.deepEqual(reads("vr    blank    Condition"), [
+  assert.deepEqual(reads("tp    blank    vr {    Condition    }"), [
     { form: "declare", name: "blank", type: "Condition" },
   ]);
 });
@@ -235,19 +235,19 @@ test("a refusal is one of the frontend's labels, on the line it stands on", () =
   assert.equal(refuses("vr W32\n", "declaration-form").line, AT_LINE);
   assert.equal(refuses("a.Say(b)\n", "declaration-form").line, AT_LINE);
   assert.equal(refuses("Say(a)(b)\n", "declaration-form").line, AT_LINE);
-  assert.equal(refuses("vr in W32\n", "keyword-as-identifier").line, AT_LINE);
-  assert.equal(refuses("vr x tp\n", "keyword-as-identifier").line, AT_LINE);
+  assert.equal(refuses("tp in vr { W32 }\n", "keyword-as-identifier").line, AT_LINE);
+  assert.equal(refuses("tp x vr { tp }\n", "keyword-as-identifier").line, AT_LINE);
   assert.equal(refuses("tp Named\n", "missing-subtype").line, AT_LINE);
   assert.equal(refuses("a > b\n", "unexpected-character").line, AT_LINE);
-  assert.equal(refuses("vr x W32 Y32\n", "declaration-form").line, AT_LINE);
+  assert.equal(refuses("tp x vr { W32 Y32 }\n", "declaration-form").line, AT_LINE);
   assert.equal(refuses("tp Open sc {\n", "unbalanced-block").line, AT_LINE + 1);
 });
 
 test("a fault's line is the line it stands on in the file, counted from the declaration's line", () => {
-  assert.equal(refuses("vr blank Condition\na > b\n", "unexpected-character").line, AT_LINE + 1);
-  assert.equal(refuses("vr blank Condition\nvr W32\n", "declaration-form").line, AT_LINE + 1);
+  assert.equal(refuses("tp blank vr { Condition }\na > b\n", "unexpected-character").line, AT_LINE + 1);
+  assert.equal(refuses("tp blank vr { Condition }\nvr W32\n", "declaration-form").line, AT_LINE + 1);
   assert.equal(
-    refuses("tp Open sc {\n    vr open W32\n", "unbalanced-block").line,
+    refuses("tp Open sc {\n    tp open vr { W32 }\n", "unbalanced-block").line,
     AT_LINE + 2,
   );
 });

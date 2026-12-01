@@ -2,10 +2,9 @@
 // the two together are what says which block a line stands in and whether it leaves one
 // open behind it.
 //
-// A block is a fact about the document rather than about a line, which is why the whole
-// of what distinguishes a method-local from a file-level variable is held here and can
-// carry no TextMate scope: the line that opens the body is not on the line that declares
-// the variable (display.json -> method-local, `serverOnlyBecause`).
+// A block is a fact about the document rather than about a line, which is why the lexical
+// scope of a local Variable Type binding is held here; its Type role itself remains the
+// same as a file-level Variable Type.
 //
 // A walk records what each block it opens has had declared in it, in the order it opened
 // them, so that a second walk over the same lines can begin with the whole of what the
@@ -19,18 +18,14 @@ import { braceDepth, type Item, type Place } from "./document-items.ts";
 
 export interface Block {
   kind: "cp" | "ab" | "mt" | "sc";
-  fields: Set<string>;
-  composition: Set<string>;
   /** The parameters of a method, each mapped to where its name stands in the signature,
    *  and mapped to nothing when the walk did not find it there. A method's parameters
    *  are read from the parse, so a name is known to be one even where the walk over the
    *  line missed it — a file read with recovery can hold such a line — and a definition
    *  asked at that name is then no answer rather than one that points somewhere else. */
   parameters: Map<string, Place | undefined>;
-  /** What the block has had declared in it, each mapped to the identity the name carries
-   *  and where it stands. A `vr` in a body is a `method-local` and a `tp {name} sc` in
-   *  one is a `scope`; the display contract splits those two into two identities, so a
-   *  block holds what each name IS rather than only where it stands. */
+  /** What the block has had declared in it, each mapped to the role the name carries and
+   *  where it stands. Variable Type role is independent of its lexical binding scope. */
   locals: Map<string, Declared>;
   /** How many braces were open inside this block when it was entered, which is what
    *  says whether the file has come back out of it. A line's block is the last one
@@ -51,8 +46,6 @@ export interface Declared {
 
 /** What a declaration gives the block it opens, beyond its kind and depth. */
 export interface Carries {
-  fields?: Set<string>;
-  composition?: Set<string>;
   parameters?: Map<string, Place | undefined>;
 }
 
@@ -112,8 +105,6 @@ export function openBlocks(alreadyDeclared?: Map<string, Declared>[]): OpenBlock
       log.push(locals);
       stack.push({
         kind,
-        fields: carries?.fields ?? new Set(),
-        composition: carries?.composition ?? new Set(),
         parameters: carries?.parameters ?? new Map(),
         locals,
         depth: at,

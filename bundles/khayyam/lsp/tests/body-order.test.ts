@@ -34,7 +34,7 @@ const BEFORE_AND_AFTER = [
   "        Step.Enter()()", //   the scope's own name, inside the scope
   "    }",
   "    Later.Enter()()", //   a variable used before the line that declares it
-  "    vr Later Host",
+  "    tp Later vr { Host }",
   "    Add()", //            a call to a method the file declares below the body
   "}",
   "tp Add mt (self Host) () () {}",
@@ -46,7 +46,7 @@ const asking0 = { line: 2, character: characterOn(LINES, 2, "Step") };
 
 test("a name a body declares is that name on every line of the body, not only the ones after its declaration", () => {
   assert.deepEqual(rolesOf(BEFORE_AND_AFTER, "Step"), ["2:scope", "3:scope", "4:scope"]);
-  assert.deepEqual(rolesOf(BEFORE_AND_AFTER, "Later"), ["6:method-local", "7:method-local"]);
+  assert.deepEqual(rolesOf(BEFORE_AND_AFTER, "Later"), ["6:variable-type", "7:variable-type"]);
 });
 
 test("a use before its declaration reaches the same place a use after it does", () => {

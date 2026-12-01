@@ -38,9 +38,9 @@ test("no label names a mechanism the language does not have", () => {
       assert.doesNotMatch(label, new RegExp(`\\b${word}\\b`, "i"), `the label "${label}" names "${word}"`);
     }
   }
-  // And the three inclusion labels are siblings, which is what makes them readable beside
-  // each other in a problems list: all three say what is not there, in the language's words.
-  for (const label of ["unresolved-import", "name-not-declared", "kind-mismatch"]) {
+  // Imports name Type identities, so only an unresolved path or an absent imported name
+  // remains an inclusion fault.
+  for (const label of ["unresolved-import", "name-not-declared"]) {
     assert.ok(labels.includes(label), `${label} is one of the labels the toolchain draws from`);
   }
 });
@@ -53,9 +53,9 @@ refuses(
 
 refuses("a bare type with no subtype (Q1 ruling)", "missing-subtype", "tp Foo\n");
 
-refuses("a keyword used as a name", "keyword-as-identifier", "tp W16 ab\nvr tp W16\n");
+refuses("a keyword used as a name", "keyword-as-identifier", "tp W16 ab\ntp tp vr { W16 }\n");
 
-refuses("a subtype used as a name", "keyword-as-identifier", "tp W16 ab\nvr in W16\n");
+refuses("a subtype used as a name", "keyword-as-identifier", "tp W16 ab\ntp in vr { W16 }\n");
 
 refuses("a semicolon between declarations", "semicolon", "tp A ab;\ntp B ab\n");
 
@@ -85,13 +85,6 @@ refuses(
   "name-not-declared",
   'tp Missing in "lib/boolean.kh"\n',
   { "lib/boolean.kh": "tp Bool ab\n" },
-);
-
-refuses(
-  "a kind mismatch — the tp form importing a variable",
-  "kind-mismatch",
-  'tp MaxTimeout in "lib/config.kh"\n',
-  { "lib/config.kh": "vr MaxTimeout W16\n" },
 );
 
 refuses(

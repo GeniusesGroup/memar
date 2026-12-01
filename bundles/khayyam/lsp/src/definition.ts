@@ -92,7 +92,7 @@ function acrossInclusions(
   seen.add(found.uri);
   const declaration = readUnit(path, found.text).unit.declarations.find((entry) => entry.name === name);
   if (declaration === undefined) return null;
-  if (declaration.form === "tp-in" || declaration.form === "vr-in") {
+  if (declaration.form === "tp-in") {
     return acrossInclusions(declaration.path, found.uri, name, reach, seen);
   }
   // The declaration is in this file, so its place is found by reading this file - the

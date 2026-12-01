@@ -27,7 +27,7 @@ test("a declaration is bound in the block that contains the statement, not the b
     "tp Host ab",
     "tp Run mt (self Host) () () {",
     "    tp First sc {",
-    "        vr only Host",
+    "        tp only vr { Host }",
     "    }",
     "    tp Second sc {",
     "        only.Enter()()",
@@ -47,14 +47,14 @@ test("a declaration is bound in the block that contains the statement, not the b
   assert.equal(definitionAt(URI, source, { line: 7, character: at(7, "First") }, asking)?.line, 2);
   assert.equal(definitionAt(URI, source, { line: 8, character: at(8, "Second") }, asking)?.line, 5);
   assert.deepEqual(rolesOf(source, "First"), ["2:scope", "7:scope"]);
-  assert.deepEqual(rolesOf(source, "only"), ["3:method-local", "6:identifier-reference"]);
+  assert.deepEqual(rolesOf(source, "only"), ["3:variable-type", "6:identifier-reference"]);
 });
 
 test("a body's name does not leave the body", () => {
   const source = [
     "tp Host ab",
     "tp Run mt (self Host) () () {",
-    "    vr held Host",
+    "    tp held vr { Host }",
     "}",
     "tp Other mt (self Host) () () {",
     "    held.Enter()()",
@@ -63,19 +63,19 @@ test("a body's name does not leave the body", () => {
   ].join("\n");
   const lines = linesOf(source);
   assert.equal(definitionAt(URI, source, { line: 5, character: characterOn(lines, 5, "held") }, asking), null);
-  assert.deepEqual(rolesOf(source, "held"), ["2:method-local", "5:identifier-reference"]);
+  assert.deepEqual(rolesOf(source, "held"), ["2:variable-type", "5:identifier-reference"]);
 });
 
 test("a file-level name of the same text keeps its own role where a body does not declare it", () => {
   const source = [
     "tp Host ab",
-    "vr held Host",
+    "tp held vr { Host }",
     "tp Run mt (self Host) () () {",
     "    held.Enter()()",
     "}",
     "",
   ].join("\n");
   const lines = linesOf(source);
-  assert.deepEqual(rolesOf(source, "held"), ["1:variable", "3:variable"]);
+  assert.deepEqual(rolesOf(source, "held"), ["1:variable-type", "3:variable-type"]);
   assert.equal(definitionAt(URI, source, { line: 3, character: characterOn(lines, 3, "held") }, asking)?.line, 1);
 });

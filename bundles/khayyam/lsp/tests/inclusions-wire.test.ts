@@ -39,7 +39,7 @@ test("every claim in one file is refused by the same sentence, because the modul
   const source = [
     'tp Bool in "math/boolean.kh"',
     'tp Other in "math/nowhere.kh"',
-    'vr third in "elsewhere/other.kh"',
+    'tp third in "elsewhere/other.kh"',
     "",
   ].join("\n");
   const server = await holding(source, { uri: files.uri });

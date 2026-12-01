@@ -107,16 +107,6 @@
               }
             },
             {
-              "comment": "Role: included-variable (from khayyam-dark.json)",
-              "scope": [
-                "variable.other.import.khayyam"
-              ],
-              "settings": {
-                "foreground": "#86D7BB",
-                "fontStyle": "italic"
-              }
-            },
-            {
               "comment": "Role: file-uri (from khayyam-dark.json)",
               "scope": [
                 "string.quoted.double.file-uri.khayyam"
@@ -171,12 +161,12 @@
               }
             },
             {
-              "comment": "Role: variable (from khayyam-dark.json)",
+              "comment": "Role: variable-type (from khayyam-dark.json)",
               "scope": [
-                "variable.other.khayyam"
+                "entity.name.type.variable.khayyam"
               ],
               "settings": {
-                "foreground": "#019D7B"
+                "foreground": "#67AAE9"
               }
             },
             {
@@ -205,15 +195,6 @@
               ],
               "settings": {
                 "foreground": "#67AAE9"
-              }
-            },
-            {
-              "comment": "Role: capsule-field (from khayyam-dark.json)",
-              "scope": [
-                "variable.other.field.khayyam"
-              ],
-              "settings": {
-                "foreground": "#96B069"
               }
             },
             {
@@ -277,10 +258,6 @@
               "foreground": "#95CAFC",
               "fontStyle": "italic"
             },
-            "included-variable": {
-              "foreground": "#86D7BB",
-              "fontStyle": "italic"
-            },
             "file-uri": {
               "foreground": "#93A9AF"
             },
@@ -299,11 +276,8 @@
             "type-reference": {
               "foreground": "#67AAE9"
             },
-            "variable": {
-              "foreground": "#019D7B"
-            },
-            "method-local": {
-              "foreground": "#5CB99B"
+            "variable-type": {
+              "foreground": "#67AAE9"
             },
             "method-argument": {
               "foreground": "#6DD9D5",
@@ -314,9 +288,6 @@
             },
             "method-owner-type": {
               "foreground": "#67AAE9"
-            },
-            "capsule-field": {
-              "foreground": "#96B069"
             },
             "identifier-reference": {
               "foreground": "#ADC3C2"
@@ -371,11 +342,6 @@
         "description": "A Type. What makes this one an included one is where the name came from, which a super type cannot express: this role and `type-reference` are one kind, and the palette separates them by lightness and by the italic."
       },
       {
-        "id": "included-variable",
-        "superType": "variable",
-        "description": "A Variable. What makes this one an included one is where the name came from, which a super type cannot express: this role and `variable` are one kind, and the palette separates them by lightness and by the italic."
-      },
-      {
         "id": "file-uri",
         "superType": "string",
         "description": "A string. The language calls it a file URI and a path, and a super type says it is a quoted literal and nothing about that it is a source-level path."
@@ -383,12 +349,12 @@
       {
         "id": "capsule",
         "superType": "class",
-        "description": "A class, in the host's sense of a stateful declared type. A Capsule is one of four categories of Type, and the category is what the subtype keyword beside the name says; a super type carries the kind and not the category."
+        "description": "A class, in the host's sense of a stateful declared type. A Capsule is one of five categories of Type, and the category is what the subtype keyword beside the name says; a super type carries the kind and not the category."
       },
       {
         "id": "abstraction",
         "superType": "interface",
-        "description": "An interface, in the host's sense of a behavioral specification. An Abstraction is the second of four categories of Type, and the category is what the subtype keyword beside the name says."
+        "description": "An interface, in the host's sense of a behavioral specification. An Abstraction is the second of five categories of Type, and the category is what the subtype keyword beside the name says."
       },
       {
         "id": "type-reference",
@@ -396,9 +362,9 @@
         "description": "A Type. That this file does not state the category is a property of the file and not of the name, and a super type cannot express it: this role and `included-type` are one kind, separated by lightness and by the italic."
       },
       {
-        "id": "method-local",
-        "superType": "variable",
-        "description": "A variable. A name a method body declares is a Variable exactly as a name at file level is, and what separates the two is how wide the validity is - one kind, not two - which the host's modifiers cannot express and which the palette carries by lightness and chroma."
+        "id": "variable-type",
+        "superType": "type",
+        "description": "A Type declared with the `vr` category. This role denotes the Type identity, not a runtime binding or value."
       },
       {
         "id": "method-argument",
@@ -414,11 +380,6 @@
         "id": "method-owner-type",
         "superType": "type",
         "description": "A Type. That it is the owner is a position, and a super type expresses kind and not position: this role and `method-argument-type` are one kind, told apart by the parentheses they stand in."
-      },
-      {
-        "id": "capsule-field",
-        "superType": "property",
-        "description": "A property, in the host's sense of a member of a declared type. That the field is private to its Capsule is residue: the host's modifiers have no `private`, so the privacy is the language's and the palette carries it as this kind's own lightness."
       }
     ]
   },

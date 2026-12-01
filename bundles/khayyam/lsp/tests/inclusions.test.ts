@@ -16,20 +16,19 @@ import type { Reach } from "../src/definition.ts";
 const SOURCE = [
   'tp Bool in "math/boolean.kh"', //      0  a type that arrives
   'tp Gone in "math/absent.kh"', //         1  a URI addressing nothing
-  'tp Wrong in "math/wrong.kh"', //         2  a file declaring it as the other kind
+  'tp Wrong in "math/wrong.kh"', //         2  same Type identity, role comes from declaration
   'tp Unnamed in "math/other.kh"', //       3  a file declaring no such name
-  'vr limit in "math/limit.kh"', //         4  a variable that arrives
+  'tp limit in "math/limit.kh"', //         4  a Variable Type that arrives
   "tp Local cp {}", //                       5  a declaration that is not an inclusion
   "",
 ].join("\n");
 
 const FILES: Record<string, string> = {
   "math/boolean.kh": "tp Bool cp {}\n",
-  // A file that declares the very name this document claims, as the other kind — the one
-  // case that is a kind mismatch rather than a name the file does not declare.
-  "math/wrong.kh": "vr Wrong U8\n",
+  // A Variable Type is imported by its Type identity; the role remains on its declaration.
+  "math/wrong.kh": "tp Wrong vr { U8 }\n",
   "math/other.kh": "tp Something cp {}\n",
-  "math/limit.kh": "vr limit U8\n",
+  "math/limit.kh": "tp limit vr { U8 }\n",
   "math/x.kh": "tp X cp {}\n",
 };
 
@@ -58,7 +57,7 @@ const from = (directory: string | undefined): Reach => ({
 
 test("an inclusion this toolchain can account for is not a fault", () => {
   assert.deepEqual(
-    inclusionFindings(URI, 'tp Bool in "math/boolean.kh"\nvr limit in "math/limit.kh"\n', from("/w")).map((f) => f.reason),
+    inclusionFindings(URI, 'tp Bool in "math/boolean.kh"\ntp limit in "math/limit.kh"\n', from("/w")).map((f) => f.reason),
     [],
     "both names are declared behind their URIs, and a file that says nothing wrong is not a fault",
   );
@@ -78,11 +77,11 @@ test("a URI addressing nothing is refused by the label that names it, on the nam
   assert.equal(fault!.name, "Gone");
 });
 
-test("a file that declares no such name, and one that declares it as the other kind, are two faults", () => {
+test("a file that declares no such Type is a fault; Type role does not split imports", () => {
   assert.deepEqual(
     inclusionFindings(URI, SOURCE, from("/w")).map((finding) => `${finding.reason}@${finding.line}`),
-    ["unresolved-import@2", "kind-mismatch@3", "name-not-declared@4"],
-    "each label says which of the three things went wrong, and a reader can act on each",
+    ["unresolved-import@2", "name-not-declared@4"],
+    "the Type declaration's role does not change the identity imported by `in`",
   );
 });
 

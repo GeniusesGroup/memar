@@ -7,25 +7,24 @@
 // is why this table is built once per document and handed to every line's walk rather
 // than rebuilt as each line is read.
 import { placeOf, type Item, type Place } from "./document-items.ts";
-import type { Declaration, TypeInclude, VarInclude } from "../../core/src/sr.ts";
+import type { Declaration, TypeInclude } from "../../core/src/sr.ts";
 
 /** The role a declaration's own name carries when it is declared, and where the
  *  declaration came from — one entry per declaration form, because a form is one
  *  thing said two ways and the two ways have to be changed together. */
 export const DECLARED: Record<Declaration["form"], { role: string; origin: string }> = {
   "tp-in": { role: "included-type", origin: "included from another file" },
-  "vr-in": { role: "included-variable", origin: "included from another file" },
   "tp-cp": { role: "capsule", origin: "a Capsule declared in this file" },
   "tp-ab": { role: "abstraction", origin: "an Abstraction declared in this file" },
   "tp-mt": { role: "method", origin: "a Method declared in this file" },
   "tp-sc": { role: "scope", origin: "a Scope declared in this file" },
-  vr: { role: "variable", origin: "a Variable declared in this file" },
+  "tp-vr": { role: "variable-type", origin: "a Variable Type declared in this file" },
 };
 
 /** Whether a declaration arrived by an inclusion, and so names a declaration that is
  *  not in this file. */
-export function included(declaration: Declaration): declaration is TypeInclude | VarInclude {
-  return declaration.form === "tp-in" || declaration.form === "vr-in";
+export function included(declaration: Declaration): declaration is TypeInclude {
+  return declaration.form === "tp-in";
 }
 
 export interface Bindings {

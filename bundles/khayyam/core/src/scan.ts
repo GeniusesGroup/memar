@@ -1,9 +1,9 @@
 import type { Fault, RefusalReason } from "./sr.ts";
 
-/** The two keywords that open a declaration, one per top-level concept. */
-const DECLARATION_KEYWORDS = ["tp", "vr"] as const;
-/** The five subtype keywords, one per Type subtype. */
-export const SUBTYPE_KEYWORDS = ["in", "cp", "mt", "ab", "sc"] as const;
+/** The sole keyword that opens a Type declaration. */
+const DECLARATION_KEYWORDS = ["tp"] as const;
+/** The six subtype keywords, one per Type role/relationship. */
+export const SUBTYPE_KEYWORDS = ["in", "cp", "mt", "ab", "sc", "vr"] as const;
 
 export const KEYWORDS = [...DECLARATION_KEYWORDS, ...SUBTYPE_KEYWORDS] as const;
 
@@ -69,7 +69,7 @@ export function scan(source: string): ScanResult {
   /** A fault that ends with its own line: it is reported, and the scan resumes at
    *  the next line. The language terminates every construct a line carries with
    *  that line's break - a declaration, and a statement inside a method body the
-   *  same way (docs/khayyam/khayyam.md, Declaration separator) - so the rest of
+   *  same way (modules/computer/khayyam/khayyam.md, Declaration separator) - so the rest of
    *  that line is part of what was not understood, and the next line is the first
    *  place reading can go on. */
   const faultOnLine = (reason: RefusalReason, at: number, text: string): void => {

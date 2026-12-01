@@ -204,8 +204,8 @@ semanticColors.rules = semanticRules;
 /** The rules a theme's own TextMate section is written as, each naming the roles it
  *  carries. The order is the sheet's structure read off the contract's own groups rather
  *  than the contract's role order, so a reader opening the file sees one family at a time:
- *  the language's own words, the four categories of Type, the kind `type` ladder, the kind
- *  `variable` ladder, the other two kinds of name, the reference the resolver could not
+ *  the language's own words, the Type categories, the kind `type` ladder, the other kinds
+ *  of name, the reference the resolver could not
  *  answer, the text that is not code, and the two refusals. Two roles in one rule share one
  *  value because they share one kind, and only where their scopes are one another's child.
  *
@@ -216,8 +216,7 @@ const SHEET_RULES = [
   ["keyword", "subtype"],
   ["capsule"], ["abstraction"], ["method"], ["scope"],
   ["type-reference"], ["method-argument-type"], ["method-owner-type"], ["included-type"],
-  ["included-variable"], ["variable"], ["method-local"],
-  ["capsule-field"], ["method-argument"],
+  ["variable-type"], ["method-argument"],
   ["identifier-reference"],
   ["comment"], ["file-uri"], ["string"],
   ["invalid-number"], ["invalid-operator"],
@@ -269,8 +268,8 @@ for (const contribution of manifest.contributes.themes ?? []) {
         `(${missing.length === 0 ? "none missing" : `no rule for ${missing.join(", ")}`}` +
         `${unknown.length === 0 ? "" : `, and it names ${unknown.join(", ")}, which the contract does not define`}). ` +
         "A role with no rule reaches a reader through the semantic map alone, and a rule for a role the contract does " +
-        "not define is a colour outside the contract. A role named here that has no scope - `method-local`, which the " +
-        "contract declares server-only - is written as no rule, which is exactly what a role with no scope can carry.",
+        "not define is a colour outside the contract. A role with no scope is written as no rule, which is exactly " +
+        "what a role with no scope can carry.",
     );
   theme.tokenColors = SHEET_RULES.flatMap((rule) => {
     // A name SHEET_RULES holds and the contract does not define is refused above, so every

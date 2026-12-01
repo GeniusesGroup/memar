@@ -14,7 +14,7 @@ test("a reader reports every fault, not the first one it met", () => {
   // The gate answers once, so it can only name the first fault. A reader owes a diagnostic
   // for each fault, and a reader that reported one fault for two faults would leave the
   // author fixing the file and discovering the second one only on the next run.
-  const read = readUnit("main.kh", "tp A ab\nvr in W16\ntp B ab;\ntp C ab\n");
+  const read = readUnit("main.kh", "tp A ab\ntp in vr { W16 }\ntp B ab;\ntp C ab\n");
   assert.deepEqual(
     read.faults.map((fault) => `${fault.reason}:${fault.line}`),
     ["keyword-as-identifier:2", "semicolon:3"],
@@ -23,10 +23,10 @@ test("a reader reports every fault, not the first one it met", () => {
 
 test("reading goes on past a fault, at the line break that ends the declaration", () => {
   // Recovery is per declaration and at that line break
-  // (docs/khayyam/khayyam.md → Declaration separator), so the three readable declarations
+  // (modules/computer/khayyam/khayyam.md → Declaration separator), so the three readable declarations
   // stand in the unit and each carries the line it was read on — the line is what pairs a
   // recovered declaration with the place a fault was reported.
-  const read = readUnit("main.kh", "tp A ab\nvr in W16\ntp B ab;\ntp C ab\n");
+  const read = readUnit("main.kh", "tp A ab\ntp in vr { W16 }\ntp B ab;\ntp C ab\n");
   assert.deepEqual(
     read.unit.declarations.map((declaration) => `${declaration.form}:${declaration.name}:${declaration.line}`),
     ["tp-ab:A:1", "tp-ab:B:3", "tp-ab:C:4"],
@@ -68,7 +68,7 @@ test("a fault that follows another names the one it follows from", () => {
   // The closing brace was not written there; an earlier fault took a block with it. Only a
   // reader that met both can say so, and only the cause tells an author which repair takes
   // the other away.
-  const read = readUnit("main.kh", "tp A ab\nvr in W16\n}\ntp B ab\n");
+  const read = readUnit("main.kh", "tp A ab\ntp in vr { W16 }\n}\ntp B ab\n");
   assert.deepEqual(
     read.faults.map((fault) => `${fault.reason}:${fault.line}:${fault.text}`),
     ["keyword-as-identifier:2:in", "declaration-form:3:}"],

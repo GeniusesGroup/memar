@@ -17,9 +17,9 @@ import { characterOn, linesOf } from "./definition-fixture.ts";
 
 const SOURCE = [
   "tp Buffer cp {}",
-  "vr held Buffer",
+  "tp held vr { Buffer }",
   "tp Run mt (self Buffer) (n U8) () {",
-  "\tvr scratch Buffer",
+  "\ttp scratch vr { Buffer }",
   "\tscratch.Copy(n)(held)",
   "}",
   "",

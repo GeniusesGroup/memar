@@ -12,7 +12,7 @@ import { braceDepth, itemsOnLine, placeOf } from "../src/document-items.ts";
 // anywhere but the start of its line sends a reader to the wrong character.
 
 test("a line's items are the ones the scanner read, in the columns the editor counts", () => {
-  const byLine = itemsOnLine("tp Reader ab\nvr held Reader\n");
+  const byLine = itemsOnLine("tp Reader ab\ntp held vr { Reader }\n");
   assert.deepEqual(byLine.get(0), [
     { kind: "ident", text: "tp", startChar: 0 },
     { kind: "ident", text: "Reader", startChar: 3 },
@@ -26,7 +26,7 @@ test("a line's items are the ones the scanner read, in the columns the editor co
 });
 
 test("the breaks between lines and the end of the file stand on no line of items", () => {
-  const byLine = itemsOnLine("tp Reader ab\n\nvr held Reader");
+  const byLine = itemsOnLine("tp Reader ab\n\ntp held vr { Reader }");
   assert.equal(byLine.has(1), false, "a blank line carries no item and is not a hole in the walk");
   assert.deepEqual(
     byLine.get(2)!.map((item) => item.text),

@@ -18,7 +18,7 @@ const SOURCE = [
   'tp Bool in "math/boolean"',
   "tp Reader ab",
   "tp Set mt (self Reader) (key String) (err Error) {}",
-  "vr held Reader",
+  "tp held vr { Reader }",
   "",
 ].join("\n");
 
@@ -36,12 +36,11 @@ test("the role a declaration's own name carries, one entry per declaration form"
   // what the name IS, which is the whole of what a role answers.
   assert.deepEqual(DECLARED, {
     "tp-in": { role: "included-type", origin: "included from another file" },
-    "vr-in": { role: "included-variable", origin: "included from another file" },
     "tp-cp": { role: "capsule", origin: "a Capsule declared in this file" },
     "tp-ab": { role: "abstraction", origin: "an Abstraction declared in this file" },
     "tp-mt": { role: "method", origin: "a Method declared in this file" },
     "tp-sc": { role: "scope", origin: "a Scope declared in this file" },
-    vr: { role: "variable", origin: "a Variable declared in this file" },
+    "tp-vr": { role: "variable-type", origin: "a Variable Type declared in this file" },
   });
 });
 
@@ -55,7 +54,7 @@ test("a name binds to the declaration the file read it in", () => {
   for (const [name, form] of [
     ["Reader", "tp-ab"],
     ["Set", "tp-mt"],
-    ["held", "vr"],
+    ["held", "tp-vr"],
   ] as const) {
     assert.equal(TABLE.bindingOf(name)?.form, form, `${name} is declared here`);
   }

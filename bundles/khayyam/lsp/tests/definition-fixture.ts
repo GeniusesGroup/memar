@@ -9,21 +9,21 @@ import type { Reach } from "../src/definition.ts";
 // writing its own, because a shape that is pinned in four places is a shape that will be
 // changed in one of them and not the other three.
 
-/** One document exercising every name the goal names: a parameter, a body-local, a type
- *  the file declares, a type that arrived by `in`, and a variable that arrived by `in`. */
+/** One document exercising every name the goal names: a parameter, a body-local Variable
+ *  Type, a Type the file declares, and Types that arrived by `in`. */
 export const SOURCE = [
   'tp Bool in "math/boolean.kh"',
+  "tp data vr { Bool }",
+  "tp Buffer cp { data }",
   "tp Reader ab",
-  "tp Buffer cp {",
-  "\tdata U8",
-  "}",
+  "",
   "tp Set mt (self Reader) (key String) (err Error) {",
-  "\tvr local Buffer",
+  "\ttp local vr { Buffer }",
   "\tkey.CopyFrom(local)(err)",
   "\tBool.IsTrue()",
   "\tlimit.Compare()",
   "}",
-  'vr limit in "math/limit.kh"',
+  'tp limit in "math/limit.kh"',
   "",
 ].join("\n");
 
@@ -68,7 +68,7 @@ export function reach(files: Record<string, string>): Reach {
 
 export const FILES: Record<string, string> = {
   "math/boolean.kh": "// A truth value.\ntp Bool cp {}\n",
-  "math/limit.kh": "vr limit U8\n",
+  "math/limit.kh": "tp U8 cp {}\ntp limit vr { U8 }\n",
 };
 
 export const URI = "file:///w/set.kh";

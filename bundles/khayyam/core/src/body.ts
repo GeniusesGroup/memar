@@ -3,11 +3,13 @@ import type { Fault, RefusalReason } from "./sr.ts";
 
 export type { Fault, RefusalReason };
 
+export type CallArgument = string | { form: "quoted"; text: string };
+
 /** One command of a method body, as the semantic representation carries it. The
  *  language states that each command ends with a new line
- *  (docs/khayyam/khayyam.md → Scope) and that the grammar ships no control-flow
+ *  (modules/computer/khayyam/khayyam.md → Scope) and that the grammar ships no control-flow
  *  keyword, no operator, and no literal of its own, so the set of forms below is
- *  the whole of what a body may contain: a variable declaration, a scope, and a
+ *  the whole of what a body may contain: a Variable Type declaration, a scope, and a
  *  method invocation. Anything else is a fault, so a body is never read past a
  *  form this toolchain does not have a meaning for — including a word that would
  *  end a method early, which is an operation a library supplies rather than a
@@ -19,7 +21,7 @@ export type Command =
       form: "invoke";
       receiver: string;
       method: string;
-      influencing: string[];
+      influencing: CallArgument[];
       influenced: string[];
     };
 
@@ -102,7 +104,7 @@ class CommandReader {
   }
 
   /** A type reference as the declarations write one: a name, then any further
-   *  names the dot operator joins (docs/khayyam/khayyam.md → Type). */
+   *  names the dot operator joins (modules/computer/khayyam/khayyam.md → Type). */
   private readTypeReference(): string {
     let text = this.expectName();
     while (this.isPunct(".")) {
@@ -112,22 +114,28 @@ class CommandReader {
     return text;
   }
 
-  /** A command ends with a newline (docs/khayyam/khayyam.md → Scope), so what
+  /** A command ends with a newline (modules/computer/khayyam/khayyam.md → Scope), so what
    *  stands where the line should end is a form this command does not take. */
   private atEndOfCommand(): boolean {
     const token = this.at();
     return token.kind === "newline" || token.kind === "eof" || this.isPunct("}");
   }
 
-  private readArgumentList(): string[] {
+  private readArgumentList(quoted: true): CallArgument[];
+  private readArgumentList(quoted: false): string[];
+  private readArgumentList(quoted: boolean): CallArgument[] {
     this.expectPunct("(");
-    const arguments_: string[] = [];
+    const arguments_: CallArgument[] = [];
     if (this.isPunct(")")) {
       this.index += 1;
       return arguments_;
     }
     for (;;) {
-      arguments_.push(this.readTypeReference());
+      if (quoted && this.at().kind === "string") {
+        arguments_.push({ form: "quoted", text: this.take().text });
+      } else {
+        arguments_.push(this.readTypeReference());
+      }
       if (this.isPunct(",")) {
         this.index += 1;
         continue;
@@ -139,7 +147,7 @@ class CommandReader {
   }
 
   /** A call is a receiver, a dot, the method's name, and both call groups — the
-   *  one invocation form the language has (docs/khayyam/khayyam.md → Method
+   *  one invocation form the language has (modules/computer/khayyam/khayyam.md → Method
    *  Invocation Rules). The name the first opening parenthesis follows is the
    *  method and whatever the dots join before it is the receiver, which is why a
    *  qualified receiver is read the same way as a bare one. */
@@ -152,9 +160,9 @@ class CommandReader {
     }
     if (!this.isPunct("(")) this.refuse("declaration-form");
     if (path.length < 2) this.refuse("declaration-form");
-    const influencing = this.readArgumentList();
+    const influencing = this.readArgumentList(true);
     if (!this.isPunct("(")) this.refuse("declaration-form");
-    const influenced = this.readArgumentList();
+    const influenced = this.readArgumentList(false);
     if (!this.atEndOfCommand()) this.refuse("declaration-form");
     const method = path[path.length - 1]!;
     return {
@@ -166,18 +174,10 @@ class CommandReader {
     };
   }
 
-  private readDeclare(): Command {
-    this.take();
-    const name = this.expectName();
-    const type = this.readTypeReference();
-    if (!this.atEndOfCommand()) this.refuse("declaration-form");
-    return { form: "declare", name, type };
-  }
-
-  /** `sc` is the one subtype a body admits: a scope is what a branch body is,
-   *  and the language states the others as declarations of the file
-   *  (docs/khayyam/khayyam.md → Scope). */
-  private readScope(): Command {
+  /** Bodies admit a local Variable Type declaration or `sc` block. A local
+   *  Variable Type's parent occupies a one-line brace block, matching the file
+   *  declaration form; `sc` keeps its executable block. */
+  private readTypeDeclaration(): Command {
     this.take();
     const name = this.expectName();
     const subtype = this.at();
@@ -188,18 +188,27 @@ class CommandReader {
       this.refuse("declaration-form", subtype);
     }
     this.index += 1;
-    if (subtype.text !== "sc") this.refuse("declaration-form", subtype);
     if (!this.isPunct("{")) this.refuse("declaration-form");
     this.index += 1;
-    const body = this.readBlock();
-    return { form: "scope", name, body };
+    if (subtype.text === "vr") {
+      const parent = this.readTypeReference();
+      if (!this.isPunct("}")) this.refuse("declaration-form");
+      this.index += 1;
+      if (!this.atEndOfCommand()) this.refuse("declaration-form");
+      return { form: "declare", name, type: parent };
+    }
+    if (subtype.text === "sc") {
+      const body = this.readBlock();
+      return { form: "scope", name, body };
+    }
+    this.refuse("declaration-form", subtype);
   }
 
   private readCommand(): Command {
     const token = this.at();
     if (token.kind !== "ident") this.refuse("declaration-form", token);
-    if (token.text === "tp") return this.readScope();
-    if (token.text === "vr") return this.readDeclare();
+    if (token.text === "tp") return this.readTypeDeclaration();
+    if (token.text === "vr") this.refuse("declaration-form", token);
     return this.readInvoke();
   }
 

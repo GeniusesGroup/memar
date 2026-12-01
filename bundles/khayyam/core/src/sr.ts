@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-export type Subtype = "in" | "cp" | "mt" | "ab" | "sc";
+export type Subtype = "in" | "cp" | "mt" | "ab" | "sc" | "vr";
 
 export interface Fault {
   reason: RefusalReason;
@@ -19,23 +19,10 @@ export interface TypeInclude {
   path: string;
 }
 
-export interface VarInclude {
-  form: "vr-in";
-  name: string;
-  line: number;
-  path: string;
-}
-
-export interface Field {
-  name: string;
-  type: string;
-}
-
 export interface CapsuleDecl {
   form: "tp-cp";
   name: string;
   line: number;
-  fields: Field[];
   composition: string[];
 }
 
@@ -69,21 +56,20 @@ export interface ScopeDecl {
   body: string | null;
 }
 
-export interface VarDecl {
-  form: "vr";
+export interface VariableTypeDecl {
+  form: "tp-vr";
   name: string;
   line: number;
-  type: string;
+  parent: string;
 }
 
 export type Declaration =
   | TypeInclude
-  | VarInclude
   | CapsuleDecl
   | AbstractionDecl
   | MethodDecl
   | ScopeDecl
-  | VarDecl;
+  | VariableTypeDecl;
 
 export interface Unit {
   path: string;
@@ -102,8 +88,9 @@ export type RefusalReason =
   | "unbalanced-block"
   | "unresolved-import"
   | "name-not-declared"
-  | "kind-mismatch"
   | "unbound-type-name"
+  | "capsule-member-not-variable-type"
+  | "abstraction-composition-not-abstraction"
   | "capsule-in-abstraction-signature"
   | "unresolved-type-declaration"
   | "generic-arity";
@@ -112,11 +99,10 @@ export function declaredName(declaration: Declaration): string {
   return declaration.name;
 }
 
-export function declarationKind(declaration: Declaration): "tp" | "vr" {
-  return declaration.form === "vr" ? "vr" : "tp";
+export function declarationKind(_declaration: Declaration): "tp" {
+  return "tp";
 }
 
-/** The base and arguments of a normalized type reference such as `Box[Key,Value]`. */
 export function typeReferenceParts(reference: string): { name: string; arguments: string[] } {
   const open = reference.indexOf("[");
   if (open < 0) return { name: reference, arguments: [] };
@@ -149,12 +135,11 @@ export function typeReferenceNames(reference: string): string[] {
 export function referencedTypes(declaration: Declaration): string[] {
   switch (declaration.form) {
     case "tp-cp":
-      return [
-        ...declaration.fields.map((field) => field.type),
-        ...declaration.composition,
-      ];
+      return declaration.composition;
     case "tp-ab":
       return declaration.composition;
+    case "tp-vr":
+      return [declaration.parent];
     case "tp-mt":
       return [
         ...declaration.owner.map((param) => param.type),

@@ -17,7 +17,7 @@ test("a scope declared inside a method body carries the scope role", () => {
     "tp Run mt (self Host) () () {",
     "    tp Step sc {",
     "    }",
-    "    vr local Host",
+    "    tp local vr { Host }",
     "}",
     "",
   ].join("\n");
@@ -39,8 +39,9 @@ test("a scope declared inside a method body carries the scope role", () => {
     "sc:subtype",
     // The scope's own closing brace ends the scope, so what follows it is still
     // read as a method body: a variable declared there is a variable of the body.
-    "vr:keyword",
-    "local:method-local",
+    "tp:keyword",
+    "local:variable-type",
+    "vr:subtype",
     "Host:abstraction",
   ]);
 });

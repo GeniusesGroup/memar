@@ -164,8 +164,8 @@ function manifestOf(context) {
 const LANGUAGE_ID = "khayyam";
 
 /** What the display contract says about a role no TextMate scope can carry: a grammar
- *  matches one line at a time and holds no symbol table, so `vr index U32` is one line of
- *  text whether the name stands in a body or at file level. It is named in the log rather
+ *  matches one line at a time and holds no symbol table, so `tp index vr { U32 }` is one
+ *  line of text whether the name stands in a body or at file level. It is named in the log rather
  *  than counted apart, because it is styled the same way as every other role: the colour
  *  rules key a role by its own name, and a name is the token type a host matches a rule
  *  against, whether a scope carries it or not. */
@@ -289,19 +289,19 @@ function selectorStyles(selector, type, language, context) {
   return typeHierarchy(type, context).includes(selector.type);
 }
 
-/** What to tell someone whose MEMAR_ROOT is not set, or names nothing usable.
+/** What to tell someone whose MEMAR_REPO is not set, or names nothing usable.
  *  The variable is the only place Memar's location comes from: this extension
  *  never guesses a path from the home directory, the extension's own
  *  location, or anything else. The bootstrap is fetched from Memar's repository
  *  at the point of use, because no project carries a copy of it. */
 function unsetMessage() {
   return (
-    "MEMAR_ROOT is not set, so this extension does not know where Memar is on " +
+    "MEMAR_REPO is not set, so this extension does not know where Memar is on " +
     "this machine. Install it, which sets the variable for you:\n" +
     '    powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/GeniusesGroup/memar/main/.agents/scripts/install.ps1)))"   (Windows)\n' +
     '    sh -c "$(curl -fsSL https://raw.githubusercontent.com/GeniusesGroup/memar/main/.agents/scripts/install.sh)" install.sh                               (POSIX)\n' +
     "Then restart the editor: a running program does not read a new " +
-    "environment value, so this window keeps seeing MEMAR_ROOT as unset until it is.\n" +
+    "environment value, so this window keeps seeing MEMAR_REPO as unset until it is.\n" +
     "To point at a Memar folder you already have, add --register <folder> " +
     "(POSIX) or -Register <folder> (Windows) to that command."
   );
@@ -315,11 +315,11 @@ function serverCandidates() {
   const candidates = [];
   if (configured) candidates.push({ where: "khayyam.languageServer.path", file: path.resolve(configured) });
   if (process.env.KHAYYAM_LSP) candidates.push({ where: "KHAYYAM_LSP", file: path.resolve(process.env.KHAYYAM_LSP) });
-  if (process.env.MEMAR_ROOT) {
-    candidates.push({ where: "MEMAR_ROOT", file: path.join(process.env.MEMAR_ROOT, ...SERVER_RELATIVE) });
+  if (process.env.MEMAR_REPO) {
+    candidates.push({ where: "MEMAR_REPO", file: path.join(process.env.MEMAR_REPO, ...SERVER_RELATIVE) });
     candidates.push({
-      where: "MEMAR_ROOT (built)",
-      file: path.join(process.env.MEMAR_ROOT, "bundles", "khayyam", "lsp", "dist", "server.js"),
+      where: "MEMAR_REPO (built)",
+      file: path.join(process.env.MEMAR_REPO, "bundles", "khayyam", "lsp", "dist", "server.js"),
     });
   }
   return candidates;
@@ -331,8 +331,8 @@ function contractCandidates() {
   const configured = vscode.workspace.getConfiguration("khayyam").get("contractPath", "");
   return [
     ...(configured ? [{ where: "khayyam.contractPath", file: path.resolve(configured) }] : []),
-    ...(process.env.MEMAR_ROOT
-      ? [{ where: "MEMAR_ROOT", file: path.join(process.env.MEMAR_ROOT, ...CONTRACT_RELATIVE) }]
+    ...(process.env.MEMAR_REPO
+      ? [{ where: "MEMAR_REPO", file: path.join(process.env.MEMAR_REPO, ...CONTRACT_RELATIVE) }]
       : []),
   ];
 }
@@ -1065,12 +1065,10 @@ async function activate(context) {
           "method",
           "scope",
           "type-reference",
-          "variable",
-          "method-local",
+          "variable-type",
           "method-argument",
           "method-argument-type",
           "method-owner-type",
-          "capsule-field",
           "identifier-reference",
         ]
           .map((role) => legend.indexOf(role))

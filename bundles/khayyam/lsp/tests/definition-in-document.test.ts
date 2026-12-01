@@ -37,9 +37,9 @@ test("a parameter named in a signature reaches that slot, and a use of it reache
 test("a name declared in a method body reaches the declaration in that body, not the one at file level", () => {
   const source = [
     "tp Buffer cp {}",
-    "vr held Buffer",
+    "tp held vr { Buffer }",
     "tp Run mt (self Buffer) () () {",
-    "\tvr held Buffer",
+    "\ttp held vr { Buffer }",
     "\tCopy(held)()",
     "}",
     "",

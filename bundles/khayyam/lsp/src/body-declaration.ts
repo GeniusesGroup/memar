@@ -1,11 +1,8 @@
 // What a declaration standing inside a block declares, and where its name stands.
 //
-// A body holds two identities and only one of them is a variable: a `vr` written in a
-// body is a `method-local` and a `tp {name} sc` written in one is a `scope`
-// (display.json -> `method-local`), and the display contract splits those two positions
-// into two identities because a declaration's scope of validity is part of what a name
-// IS. Both forms therefore go through here, so the two are stated once and a use is
-// answered by whichever of them the declaration beside it was.
+// A body declares local Variable Types and `tp {name} sc` scopes. A local Variable Type
+// has the same Type role as a file-level declaration; its lexical reach is a binding
+// property of the containing method/scope, not a different declaration kind.
 //
 // Either way the name is bound in the block that holds the declaration statement, so a
 // use above or below the declaration, beside it or inside the block it opens, is that
@@ -21,7 +18,7 @@ import type { Emitter } from "./role-emitter.ts";
 /** The line a body declaration stands on, as the walk states it. */
 export interface BodyLine {
   items: Item[];
-  /** The keyword that opens the declaration, `vr` or `tp`. */
+/** The `tp` keyword that opens the declaration. */
   first: Item;
   /** The block the line stands in, which is where the name is bound. */
   enclosing: Block | undefined;
@@ -40,19 +37,17 @@ export function declaredInBody(line: BodyLine): void {
   const { items, first, enclosing, depth, blocks, emitter } = line;
   const name = items[1];
   if (name?.kind !== "ident") return;
-  if (first.text === "vr") {
-    // A `vr` in a body is not the file-level `variable`, and it is the one role no
-    // TextMate scope can carry: a `vr` in a body and a `vr` at file level are the same
-    // line of text and the line that opens the body is not on it. See the role's
-    // `serverOnlyBecause`.
-    const declared = here("method-local", `the variable ${name.text} declared in this body`, line.line, name);
+  const subtype = items[2];
+  if (subtype?.kind === "ident" && subtype.text === "vr") {
+    const declared = here("variable-type", `the local Variable Type ${name.text} declared in this body`, line.line, name);
     enclosing?.locals.set(name.text, declared);
     emitter.at(first, "keyword", "reserved word");
     emitter.at(name, declared.role, declared.origin, declared.place);
-    if (items[2]?.kind === "ident") emitter.resolve(items[2], "type-reference");
+    emitter.at(subtype, "subtype", "the vr subtype");
+    const parent = items[4];
+    if (parent?.kind === "ident") emitter.resolve(parent, "type-reference");
     return;
   }
-  const subtype = items[2];
   if (subtype?.kind !== "ident" || subtype.text !== "sc") return;
   const declared = here("scope", `the Scope ${name.text} declared here`, line.line, name);
   enclosing?.locals.set(name.text, declared);

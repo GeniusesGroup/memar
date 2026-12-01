@@ -17,7 +17,7 @@ import { scan, type Token } from "./scan.ts";
 // The walk is over `scan`'s token stream and over nothing else, which is what makes the
 // answer the language's own rather than a reading of characters: a `//` comment, a `/* */`
 // block, and a quoted URI are not tokens, and an identifier is one whole token rather than a
-// run of characters (`docs/khayyam/khayyam.md`, Identifiers). Every place below carries the
+// run of characters (`modules/computer/khayyam/khayyam.md`, Identifiers). Every place below carries the
 // line and column the scanner already found the name at — one-based, as the scanner counts
 // and as `scan` says it does — so a consumer moves a place to its own base and never counts a
 // line of the source again.
@@ -28,12 +28,8 @@ import { scan, type Token } from "./scan.ts";
 // scope, whose block is opaque text — answers `[]` and says why at its case rather than
 // falling through to a walk of a shape the reader never produced.
 //
-// The order is the order the names stand in the source. That is one order where
-// `referencedTypes` gives another, and it is worth naming: the reader gathers a capsule's
-// field types ahead of its composition entries whatever lines they stand on, because the two
-// are different lists in the representation, while a place is a place and the source is where
-// it stands. A capsule that writes a composition entry above one of its fields is the one
-// shape where the two orders differ; every file in this repository writes its fields first.
+// The order is the order the names stand in the source. Capsule members are Variable Type
+// references directly; there is no second field-name/type-name pair to reorder or resolve.
 
 export interface ReferencePlace {
   /** One-based, as the scanner counts it and as a refusal message does. */
@@ -72,43 +68,31 @@ export function referencePlaces(
   const keyword = tokens[start];
   const name = tokens[start + 1];
   const subtype = tokens[start + 2];
-  // Which keyword this declaration was written with is asked of the form itself and not
-  // through `declarationKind`: that function answers `tp` for a `vr-in`, which is what the
-  // analyser compares an included declaration's kind against, and it is no use to a walk that
-  // needs to know which of the two words stands at the head of this line.
-  const written =
-    declaration.form === "vr" || declaration.form === "vr-in" ? "vr" : "tp";
-  if (keyword?.kind !== "ident" || keyword.text !== written) return [];
+  if (keyword?.kind !== "ident" || keyword.text !== "tp") return [];
   if (name?.kind !== "ident") return [];
 
   switch (declaration.form) {
     case "tp-in":
-    case "vr-in":
       // An inclusion routes a name to a file, and the name it routes is the one place a name
-      // this declaration references stands at (`docs/khayyam/khayyam.md`, Import Mechanism
+      // this declaration references stands at (`modules/computer/khayyam/khayyam.md`, Import Mechanism
       // (`in`)). The URI beside it is a quoted string and names no type.
       if (subtype?.text !== "in" || tokens[start + 3]?.kind !== "string") return [];
       places.push(placeOf(name));
       return places;
-    case "vr":
-      // `vr {name} {type}` writes its type where `tp` writes its subtype
-      // (`docs/khayyam/khayyam.md`, Variable), so the type is read from its own slot and not
-      // from the slot after the subtype. A type is never the `in` keyword — `expectName`
-      // refuses a keyword as a name — so this slot holding one is an inclusion, and the
-      // inclusion's name is already placed above.
-      if (subtype?.kind !== "ident" || subtype.text === "in") return [];
-      const type = readType(tokens, start + 2);
-      if (type === undefined) return [];
-      places.push(type.place);
+    case "tp-vr": {
+      if (subtype?.text !== "vr") return [];
+      const parent = readType(tokens, start + 4);
+      if (parent === undefined) return [];
+      places.push(parent.place);
       return places;
+    }
     case "tp-cp":
-      // A capsule's block holds both shapes its references take, and which shape an entry is
-      // decides which of its names is the reference (`docs/khayyam/khayyam.md`, Capsule).
+      // Each Capsule member is the name of a Type, including a Variable Type.
       if (subtype?.text !== "cp") return [];
       if (blockPlaces(tokens, start + 3, places) === undefined) return [];
       return places;
     case "tp-ab":
-      // The composition block is optional (`docs/khayyam/khayyam.md`, Abstraction), so a
+      // The composition block is optional (`modules/computer/khayyam/khayyam.md`, Abstraction), so a
       // body-less abstraction reaches its line's end rather than a brace.
       if (subtype?.text !== "ab") return [];
       if (tokens[start + 3]?.text === "{") {
@@ -118,7 +102,7 @@ export function referencePlaces(
     case "tp-mt":
       // The three groups are walked and then the walk stops: what follows is the body, which
       // the reader carried as text rather than read as declarations
-      // (`docs/khayyam/khayyam.md`, Method), so a name inside one is neither a reference the
+      // (`modules/computer/khayyam/khayyam.md`, Method), so a name inside one is neither a reference the
       // reader counted nor one this module places. What the groups already gave are kept: a
       // body is no fault and no reason to withhold the signature before it, and a group the
       // walk could not read through keeps the groups it did.
@@ -127,7 +111,7 @@ export function referencePlaces(
       return places;
     case "tp-sc":
       // A scope's block holds commands, not types, and the reader never read any of it as
-      // declarations (`docs/khayyam/khayyam.md`, Scope; the parser's own `parseBlock` joins a
+      // declarations (`modules/computer/khayyam/khayyam.md`, Scope; the parser's own `parseBlock` joins a
       // body's tokens into one string). Nothing in it is a reference this module accounts for,
       // so the form answers nothing rather than walking a shape the reader never produced. The
       // case stands here for the same reason the reader refuses the form at the top level: a
@@ -230,8 +214,8 @@ function closingParenthesis(tokens: Token[], at: number): number | undefined {
 
 /** The references a capsule's or an abstraction's block holds, from the `{` at `at` to the
  *  `}` that closes it, and the index past that `}`. Entries are newline-separated
- *  (`docs/khayyam/khayyam.md`, Capsule; Abstraction), so an entry is the tokens between two
- *  line breaks — which is what makes a field, a composition entry, and a nested block
+ *  (`modules/computer/khayyam/khayyam.md`, Capsule; Abstraction), so an entry is the tokens between two
+ *  line breaks — which is what makes a Capsule member and an Abstraction composition entry
  *  readable off the same walk, since each of them opens and closes where the reader's block
  *  read says it does. Undefined when the stream ends inside the block: a block never closed is
  *  a fault that costs the file its declaration (`unbalanced-block`), and a walk that ran to
@@ -252,8 +236,7 @@ function blockPlaces(
       if (token.text === "{") depth += 1;
       else if (--depth === 0) return entryFrom;
     } else if (token.kind === "newline") {
-      // A blank line inside a block is no entry, and it is not a fault
-      // (`parseFieldBlock` skips newlines before reading a name).
+      // Blank lines do not form entries.
       if (!blockEntryPlace(tokens, entryFrom, index, places)) return undefined;
       entryFrom = index + 1;
     }
@@ -261,11 +244,7 @@ function blockPlaces(
   return undefined;
 }
 
-/** Whether the tokens between `from` and `to` are one entry of a block, and the reference
- *  inside it if they are. One name is a composition entry and two are a field and its type
- *  (`docs/khayyam/khayyam.md`, Capsule; Abstraction): which one an entry is is what decides
- *  which of its names is a reference, and it is the same question the reader's
- *  `parseFieldBlock` asks, so a name is not a field here and a composition entry there. */
+/** Whether the tokens between `from` and `to` form one block entry and, if so, its Type reference. */
 function blockEntryPlace(
   tokens: Token[],
   from: number,

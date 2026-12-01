@@ -34,38 +34,33 @@ const stands = (places: { line: number; column: number; text: string }[]): strin
 
 test("an inclusion places the name it routes, never the URI beside it", () => {
   // `in` is a routing operator and the URI is how the declaration says which file
-  // (`docs/khayyam/khayyam.md`, Import Mechanism (`in`)); a quoted string names no type, so a
+  // (`modules/computer/khayyam/khayyam.md`, Type Inclusion (`in`)); a quoted string names no type, so a
   // walk that reported one would place a place where a name cannot stand. Both inclusions are
   // one row because they are the same form written on either top-level keyword.
-  const source = 'tp Bool in "lib/boolean.kh"\nvr MaxTimeout in "lib/config.kh"\n';
+  const source = 'tp Bool in "lib/boolean.kh"\ntp MaxTimeout in "lib/config.kh"\n';
   assert.deepEqual(stands(referencePlaces(source, declaration(source, "Bool"))), ["1:4 Bool"]);
   assert.deepEqual(stands(referencePlaces(source, declaration(source, "MaxTimeout"))), [
     "2:4 MaxTimeout",
   ]);
 });
 
-test("a variable places its type, in the slot where `vr` writes it", () => {
-  // `vr {name} {type}` puts the type where `tp` puts its subtype keyword
-  // (`docs/khayyam/khayyam.md`, Variable), so the type is read from its own slot; a walk that
-  // went looking for the subtype would read nothing and report nothing.
-  const source = "tp W16 ab\nvr maxW16 W16\n";
+test("a Variable Type places its parent Type after the subtype block", () => {
+  const source = "tp W16 ab\ntp maxW16 vr { W16 }\n";
   assert.deepEqual(referencePlaces(source, declaration(source, "maxW16")), [
-    { line: 2, column: 11, length: 3, text: "W16" },
+    { line: 2, column: 17, length: 3, text: "W16" },
   ]);
 });
 
-test("a capsule places each field's type and each composition entry, in the order they stand", () => {
-  // A capsule's block holds two shapes, and which one an entry is decides which of its names
-  // is the reference (`docs/khayyam/khayyam.md`, Capsule): two names are a field and its type,
-  // one is an abstraction the capsule composes. The block opens and closes on lines of its
-  // own here, which is where the entries stand.
+test("a Capsule places each member Type and each composition entry, in the order they stand", () => {
+  // A Capsule's block holds member Type references and composition references. A member is
+  // declared independently as a Variable Type; its name in this block is a Type reference.
   const source =
-    "tp ServerConfig cp {\n    Host String\n    Port W16\n    TLSConfig TLSConfig\n    Scroll\n}\n";
+    "tp String ab\ntp W16 ab\ntp TLSConfig cp\ntp Host vr { String }\ntp Port vr { W16 }\ntp TLSConfigValue vr { TLSConfig }\ntp ServerConfig cp {\n    Host\n    Port\n    TLSConfigValue\n    Scroll\n}\n";
   assert.deepEqual(stands(referencePlaces(source, declaration(source, "ServerConfig"))), [
-    "2:10 String",
-    "3:10 W16",
-    "4:15 TLSConfig",
-    "5:5 Scroll",
+    "4:14 String",
+    "5:14 W16",
+    "6:24 TLSConfig",
+    "11:5 Scroll",
   ]);
 });
 
@@ -73,13 +68,13 @@ test("a capsule whose block opens and closes on its own line places what is insi
   // `tp Counter cp {}` opens and closes on one line and leaves nothing open, so a walk that
   // began at the line after the declaration's own would step over the whole block and answer
   // nothing at all. The line is where the declaration is read, not where it ends.
-  const source = "tp Counter cp { count W16 }\n";
-  assert.deepEqual(stands(referencePlaces(source, declaration(source, "Counter"))), ["1:23 W16"]);
+  const source = "tp W16 ab\ntp count vr { W16 }\ntp Counter cp { count }\n";
+  assert.deepEqual(stands(referencePlaces(source, declaration(source, "Counter"))), ["3:17 count"]);
 });
 
 test("an abstraction places every entry of its composition block", () => {
   // An abstraction composes other abstractions in a block, and every name on those lines is
-  // one (`docs/khayyam/khayyam.md`, Abstraction). Several entries are the ordinary shape of
+  // one (`modules/computer/khayyam/khayyam.md`, Abstraction). Several entries are the ordinary shape of
   // such a block; one would not tell a walk that keeps them apart from a walk that reads one.
   const source = "tp ADT ab {\n    DataType\n    Field_MediaType\n    Key\n}\n";
   assert.deepEqual(stands(referencePlaces(source, declaration(source, "ADT"))), [
@@ -90,7 +85,7 @@ test("an abstraction places every entry of its composition block", () => {
 });
 
 test("a body-less abstraction places nothing, because it composes nothing", () => {
-  // The composition block is optional (`docs/khayyam/khayyam.md`, Abstraction), and a
+  // The composition block is optional (`modules/computer/khayyam/khayyam.md`, Abstraction), and a
   // declaration with no block is the form most abstractions in this repository are written
   // in. A walk that reached past the line's end for a brace that is not there would read the
   // next declaration's tokens as this one's.
@@ -99,7 +94,7 @@ test("a body-less abstraction places nothing, because it composes nothing", () =
 });
 
 test("a method places its three groups' types and never a parameter's own name", () => {
-  // A group alternates a parameter's name with its type (`docs/khayyam/khayyam.md`, Method),
+  // A group alternates a parameter's name with its type (`modules/computer/khayyam/khayyam.md`, Method),
   // and a name is a value while a type is a type: `(self Reader)` writes the same word twice
   // for two different things, and only the slot says which. A walk that reported every
   // identifier in a group would place a parameter spelled like a type — the influencing group
@@ -141,7 +136,7 @@ test("a method's body is not walked, and the groups beside it are kept", () => {
 test("a scope places nothing, and says so rather than walking its block", () => {
   // A scope's block holds commands and no types, and the reader never read any of it as
   // declarations — its `parseBlock` joins a body's tokens into one string
-  // (`docs/khayyam/khayyam.md`, Scope). The parse refuses the form at the top level as well
+  // (`modules/computer/khayyam/khayyam.md`, Scope). The parse refuses the form at the top level as well
   // (`scope-placement`), so no declaration like this one is in any file; it is written out
   // because the reader would not produce it and the answer for the shape is still owed.
   const source = "tp Host ab\ntp Run mt (self Host) () () {\n    tp Step sc {\n        a command\n    }\n}\n";

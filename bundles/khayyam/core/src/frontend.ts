@@ -2,9 +2,9 @@
 
 import { parseUnit } from "./parse.ts";
 import { checkAbstractionSignatures } from "./abstraction-signatures.ts";
+import { checkCompositionKinds } from "./composition-kinds.ts";
 import {
   declaredName,
-  declarationKind,
   referencedTypes,
   typeReferenceParts,
   typeReferenceNames,
@@ -14,9 +14,9 @@ import {
   type Unit,
 } from "./sr.ts";
 
-/** Supplies text for a Khayyam import URI; the backing source medium is external. */
 export interface SourceResolver {
-  read(uri: string): string | undefined;
+  read(uri: string, from?: string): string | undefined;
+  path?(uri: string, from?: string): string;
 }
 
 export interface Accepted {
@@ -47,14 +47,15 @@ function findDeclaration(unit: Unit, name: string): Declaration | undefined {
 export function visibleNames(
   unit: Unit,
   sourceResolver: SourceResolver,
-): { visible: Map<string, "tp" | "vr">; refusal?: Refused } {
-  const visible = new Map<string, "tp" | "vr">();
+): { visible: Map<string, "tp">; refusal?: Refused } {
+  const visible = new Map<string, "tp">();
 
   for (const declaration of unit.declarations) {
-    if (declaration.form === "tp-in" || declaration.form === "vr-in") {
-      const source = sourceResolver.read(declaration.path);
+    if (declaration.form === "tp-in") {
+      const source = sourceResolver.read(declaration.path, unit.path);
       if (source === undefined) return { visible, refusal: { outcome: "refuse", reason: "unresolved-import" } };
-      const parsed = parseUnit(declaration.path, source);
+      const path = sourceResolver.path?.(declaration.path, unit.path) ?? declaration.path;
+      const parsed = parseUnit(path, source);
       if (!parsed.ok) {
         return { visible, refusal: { outcome: "refuse", reason: parsed.fault.reason, line: parsed.fault.line } };
       }
@@ -62,17 +63,13 @@ export function visibleNames(
       if (target === undefined) {
         return { visible, refusal: { outcome: "refuse", reason: "name-not-declared" } };
       }
-      const wanted = declaration.form === "tp-in" ? "tp" : "vr";
-      if (declarationKind(target) !== wanted) {
-        return { visible, refusal: { outcome: "refuse", reason: "kind-mismatch" } };
-      }
-      visible.set(declaration.name, wanted);
+      visible.set(declaration.name, "tp");
     }
   }
 
   for (const declaration of unit.declarations) {
-    if (declaration.form !== "tp-in" && declaration.form !== "vr-in") {
-      visible.set(declaredName(declaration), declarationKind(declaration));
+    if (declaration.form !== "tp-in") {
+      visible.set(declaredName(declaration), "tp");
     }
   }
 
@@ -124,6 +121,8 @@ export function analyze(
   }
   const refused = analyzeImports(parsed.unit, sourceResolver);
   if (refused) return refused;
+  const compositionRefused = checkCompositionKinds(parsed.unit, sourceResolver);
+  if (compositionRefused) return compositionRefused;
   const signatureRefused = checkAbstractionSignatures(parsed.unit, sourceResolver);
   if (signatureRefused) return signatureRefused;
   return { outcome: "accept", unit: parsed.unit };

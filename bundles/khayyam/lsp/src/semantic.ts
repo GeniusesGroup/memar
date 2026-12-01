@@ -20,7 +20,7 @@ import type { Declaration, Fault } from "../../core/src/sr.ts";
 import { bindingsIn, DECLARED, included, type Bindings } from "./binding-table.ts";
 import { declaredInBody } from "./body-declaration.ts";
 import { openBlocks, type Declared } from "./blocks.ts";
-import { itemsOnLine, placeOf, type Item } from "./document-items.ts";
+import { itemsOnLine, type Item } from "./document-items.ts";
 import { emitterInto, type SemanticToken } from "./role-emitter.ts";
 import { signatureRoles } from "./signature-roles.ts";
 import { statementRoles } from "./statement-roles.ts";
@@ -82,7 +82,7 @@ function walk(
     // line it stands on, not by counting, so a line the parse could not read costs
     // itself and not the declaration after it.
     const insideBlock = enclosing !== undefined;
-    if (first && first.kind === "ident" && (first.text === "tp" || first.text === "vr")) {
+    if (first && first.kind === "ident" && first.text === "tp") {
      if (insideBlock) {
         // A declaration inside a body is not a top-level declaration, and the two forms
         // the body admits are read by the file that names them.
@@ -121,26 +121,13 @@ function walk(
             if (depthAfter > depthHere) blocks.opened("mt", depthAfter, { parameters });
           }
           if (declaration.form === "tp-cp" || declaration.form === "tp-ab") {
-            const fields = new Set<string>();
-            const composition = new Set<string>();
-            if (declaration.form === "tp-cp") {
-              for (const field of declaration.fields) fields.add(field.name);
-              for (const entry of declaration.composition) composition.add(entry);
-            } else {
-              for (const entry of declaration.composition) composition.add(entry);
-            }
             if (depthAfter > depthHere) {
-              blocks.opened(declaration.form === "tp-cp" ? "cp" : "ab", depthAfter, {
-                fields,
-                composition,
-              });
+              blocks.opened(declaration.form === "tp-cp" ? "cp" : "ab", depthAfter);
             }
           }
-          if (declaration.form === "vr") {
-            const type = items[2];
-            if (type && type.kind === "ident") {
-              resolve(type, "type-reference");
-            }
+          if (declaration.form === "tp-vr") {
+            const parent = items[4];
+            if (parent && parent.kind === "ident") resolve(parent, "type-reference");
           }
         }
       }
@@ -154,18 +141,10 @@ function walk(
     if (block && (block.kind === "cp" || block.kind === "ab")) {
       const idents = items.filter((item) => item.kind === "ident");
       if (idents.length === 0) continue;
-      if (idents.length >= 2) {
-        // A field's name is declared on the line it stands on, which is what a reader
-        // asking about it is sent to.
-        emitter.at(idents[0]!, "capsule-field", `a field of the capsule above`, placeOf(line, idents[0]!));
-        resolve(idents[1]!, "type-reference");
-        for (const extra of idents.slice(2)) resolve(extra, "type-reference");
-      } else {
-        // A one-token line in a composition block is an abstraction name, which the
-        // contract makes a type reference; a name this file included keeps its
-        // inclusion role, because a role follows the binding.
-        resolve(idents[0]!, "type-reference");
-      }
+      // Capsule members and Abstraction composition entries are Type names. In a
+      // Capsule, a Variable Type itself is the member identity; no field-name/type
+      // pair or standalone Field entity is declared here.
+      for (const item of idents) resolve(item, "type-reference");
       continue;
     }
 

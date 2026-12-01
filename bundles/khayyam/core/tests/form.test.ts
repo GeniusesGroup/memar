@@ -20,8 +20,8 @@ accepts(
 );
 
 accepts(
-  "a capsule with fields (encapsulation.md → Capsule Structure and Privacy)",
-  "tp String ab\ntp W16 ab\ntp TLSConfig ab\ntp ServerConfig cp {\n    Host String\n    Port W16\n    TLSConfig TLSConfig\n}\n",
+  "a capsule groups separately declared Variable Types (encapsulation.md → Capsule Structure and Privacy)",
+  "tp String ab\ntp W16 ab\ntp TLSConfig cp\ntp Host vr { String }\ntp Port vr { W16 }\ntp TLSConfigValue vr { TLSConfig }\ntp ServerConfig cp {\n    Host\n    Port\n    TLSConfigValue\n}\n",
 );
 
 accepts(
@@ -40,13 +40,13 @@ accepts(
 );
 
 accepts(
-  "a variable declaration (khayyam.md → Variable)",
-  "tp W16 ab\nvr maxW16 W16\n",
+  "a Variable Type declaration (khayyam.md → Variable Type)",
+  "tp W16 ab\ntp maxW16 vr { W16 }\n",
 );
 
 accepts(
   "identifiers written in Persian and Chinese scripts",
-  "tp داده ab\nvr نام داده\ntp 测试 ab\nvr 名字 测试\n",
+  "tp داده ab\ntp نام vr { داده }\ntp 测试 ab\ntp 名字 vr { 测试 }\n",
 );
 
 accepts("two declarations on separate lines", "tp A ab\ntp B ab\n");
@@ -58,9 +58,9 @@ accepts(
 );
 
 accepts(
-  "variable inclusion from a resolvable path",
-  'vr MaxTimeout in "lib/config.kh"\n',
-  { "lib/config.kh": "vr MaxTimeout W16\n" },
+  "Variable Type inclusion from a resolvable path",
+  'tp MaxTimeout in "lib/config.kh"\n',
+  { "lib/config.kh": "tp MaxTimeout vr { W16 }\n" },
 );
 
 accepts(

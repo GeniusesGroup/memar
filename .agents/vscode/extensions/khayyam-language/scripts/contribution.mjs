@@ -222,7 +222,7 @@ export function readContributions({ pkg, themesRoot, contract, variableFor }) {
       if (ruleFor.has(scope)) errors.push(`theme '${file}': styles container scope '${scope}', which must carry no value`);
     }
 
-    // A theme's own colour contribution is the contract's twenty-one roles and nothing
+    // A theme's own colour contribution is the contract's eighteen roles and nothing
     // else, and the base it includes states the workbench's colours. A workbench colour
     // stated here is a second copy of one the base already carries, and a second copy is a
     // copy that will drift from the base the next time the base changes - which is the whole
@@ -232,7 +232,7 @@ export function readContributions({ pkg, themesRoot, contract, variableFor }) {
     for (const id of Object.keys(theme.colors ?? {})) {
       errors.push(
         `theme '${file}': states the workbench colour '${id}', which is no role the contract names: this theme's ` +
-          "colours are the twenty-one roles and its base states the workbench's, and a second statement of one of them " +
+          "colours are the eighteen roles and its base states the workbench's, and a second statement of one of them " +
           "is a copy that will drift from it",
       );
     }
@@ -242,7 +242,7 @@ export function readContributions({ pkg, themesRoot, contract, variableFor }) {
 
   /** A contributed colour theme REPLACES the active one outright, so what a reader gets by
    *  selecting one is the whole window and not only the code's colours. These carry values
-   *  for the twenty-one roles and for no other language, so a reader who selected one as
+   *  for the eighteen roles and for no other language, so a reader who selected one as
    *  they stood lost every other language's colours (measured against the real highlighter:
    *  0 of 26 Python tokens kept a colour, against 26 of 26 under Dark+). What a theme rests
    *  on is therefore not a detail of it: it is what every other file in the window is drawn
@@ -287,7 +287,7 @@ export function readContributions({ pkg, themesRoot, contract, variableFor }) {
   for (const { file, path: themePath, theme } of themes) {
     if (typeof theme.include !== "string" || theme.include.trim() === "") {
       errors.push(
-        `theme '${file}': includes no base theme, so selecting it gives the reader this extension's twenty-one roles ` +
+        `theme '${file}': includes no base theme, so selecting it gives the reader this extension's eighteen roles ` +
           "and no other language's colours, and every other file in the window is left uncoloured",
       );
       continue;

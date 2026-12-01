@@ -108,7 +108,7 @@ test("what this check does not ask about is published as nothing", async (t) => 
   // Three documents, and one empty publication each. A check that marked any of them would be
   // a check of something the gate does not refuse a unit over, which is the disagreement this
   // server may not have with the toolchain it is the front of.
-  const variable = ["vr held Target", ""].join("\n");
+  const variable = ["tp held vr { Target }", ""].join("\n");
   for (const [why, source] of [
     ["the defect with the signature repaired", REPAIRED],
     ["the same name qualified, which the rule states carries no check today", QUALIFIED],
@@ -160,7 +160,7 @@ test("one unbound name in two places is two findings, because a reader has two l
   // half of the same question: the gate does not ask about a variable's type, so neither
   // does this, and a walk over the signatures rather than over the gate's own references
   // would have marked it.
-  const source = ["tp EventTarget ab", "tp DispatchEvent mt (self Target) (event Target) ()", "vr other Target", ""].join("\n");
+  const source = ["tp EventTarget ab", "tp DispatchEvent mt (self Target) (event Target) ()", "tp other vr { Target }", ""].join("\n");
   const lines = linesOf(source);
   const server = await holding(source);
   t.after(() => server.stop());

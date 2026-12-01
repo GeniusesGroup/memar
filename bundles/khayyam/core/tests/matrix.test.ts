@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { analyze, type FileSystem } from "../src/frontend.ts";
+import { analyze, type SourceResolver } from "../src/frontend.ts";
 import type { RefusalReason } from "../src/sr.ts";
 
 const BUDGET_SECONDS = 30;
@@ -17,10 +17,10 @@ const REPOSITORY = new URL("../../../../", import.meta.url);
 const archive = (relative: string): string =>
   readFileSync(new URL(relative, REPOSITORY), "utf8");
 
-const archiveFileSystem: FileSystem = {
-  read: (path) => {
+const archiveSourceResolver: SourceResolver = {
+  read: (uri) => {
     try {
-      return readFileSync(new URL(path, REPOSITORY), "utf8");
+      return readFileSync(new URL(uri, REPOSITORY), "utf8");
     } catch {
       return undefined;
     }
@@ -34,7 +34,7 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
   ["modules/process/control-flow/protocol/if.kh", "refuse"],
   ["modules/computer/runtime/protocol/concurrency.kh", "accept"],
   ["modules/computer/runtime/protocol/blocking.kh", "refuse", "capsule-in-abstraction-signature"],
-  ["modules/computer/capsule/protocol/life_cycle.kh", "accept"],
+  ["modules/computer/type-capsule/protocol/life_cycle.kh", "accept"],
   ["modules/process/control-flow/protocol/panic-recovery.kh", "accept"],
   ["modules/time/duration/nano-in-second.kh", "accept"],
   ["modules/computer/type/protocol/identifiers.kh", "accept"],
@@ -46,7 +46,7 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
 
 for (const [path, expected, reason] of ARCHIVE_EXPECTATIONS) {
   test(`archive ${path} is ${expected}ed`, options, () => {
-    const result = analyze(path, archive(path), archiveFileSystem);
+    const result = analyze(path, archive(path), archiveSourceResolver);
     assert.equal(
       result.outcome,
       expected,
@@ -60,6 +60,6 @@ for (const [path, expected, reason] of ARCHIVE_EXPECTATIONS) {
 test("every accept row of the matrix is a file that declares something", options, () => {
   for (const [path, expected] of ARCHIVE_EXPECTATIONS) {
     if (expected !== "accept") continue;
-    assert.match(archive(path), /^(tp|vr)\s/m, `${path} declares nothing, so accepting it proves nothing`);
+    assert.match(archive(path), /^tp\s/m, `${path} declares nothing, so accepting it proves nothing`);
   }
 });

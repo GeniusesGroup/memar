@@ -21,15 +21,15 @@ import type { Location } from "./wire.ts";
 // only says what works is a check of half a goal. The name that arrived by an address
 // reaches no place, and what it reaches instead is a refusal naming the root that was found
 // and the manifest that is not there
-// ([modularity.handoff.md → Dependency Resolution and Companion Manifest](../../../../docs/khayyam/modularity.handoff.md)).
+// ([modularity.handoff.md → Dependency Resolution and Companion Manifest](../../../../modules/computer/khayyam/modularity.handoff.md)).
 // The three names this document declares are answered whole.
 
 const SOURCE = [
   'tp Error in "math/boolean.kh"', //         0  a type that arrived by an address
   "tp Capsule cp {}", //                          1  a declaration this file makes
-  'vr external_vr in "math/boolean.kh"', //     2  a variable that arrived by one
+  'tp external_vr in "math/boolean.kh"', //     2  a variable that arrived by one
   "tp Run mt (self Capsule) (n Error) () {", //   3  a parameter
-  "\tvr scratch Capsule", //                      4  a declaration in a body
+  "\ttp scratch vr { Capsule }", //                      4  a declaration in a body
   "\tscratch.Copy(n)(external_vr)", //           5  a body naming three of them
   "}",
   "",
@@ -41,7 +41,7 @@ const at = (line: number, name: string): number => characterOn(LINES, line, name
 test("the three names this document declares reach the places they are declared at", async (t) => {
   const files = tree();
   t.after(() => discard(files));
-  writeFileSync(join(files.root, "math", "boolean.kh"), ["tp Error ab {}", "vr external_vr U8", ""].join("\n"), "utf8");
+  writeFileSync(join(files.root, "math", "boolean.kh"), ["tp Error ab {}", "tp external_vr vr { U8 }", ""].join("\n"), "utf8");
   const server = await holding(SOURCE, { uri: files.uri });
   t.after(() => server.stop());
   const ask = (line: number, character: number) =>
