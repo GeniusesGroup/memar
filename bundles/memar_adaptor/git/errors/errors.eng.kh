@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Error_GitStore_BadReference in "bundles/memar_adaptor/git/errors/errors.kh"
 tp Error_GitStore_ReferenceCollision in "bundles/memar_adaptor/git/errors/errors.kh"
 tp Error_GitStore_NotInRepository in "bundles/memar_adaptor/git/errors/errors.kh"
