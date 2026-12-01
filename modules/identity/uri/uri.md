@@ -10,7 +10,7 @@ Not from here. A URI protocol under [`modules-plugable/uri`](../../../modules-pl
 ## The quiddity-uri widget
 `widgets/quiddity-uri` is the record that attaches a URI to the quiddity it identifies. Its data model carries exactly four fields and nothing else:
 - the URI value,
-- the UUID of the quiddity the value identifies,
+- the Identifier of the quiddity the value identifies,
 - the request that produced the record,
 - the audit time of that request.
 

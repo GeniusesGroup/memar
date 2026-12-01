@@ -4,7 +4,6 @@ tp Observer_Codec_Length in "modules/computer/codec/protocol/length.observers.kh
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Observer_MediaType in "modules/computer/mediatype/protocol/media-type.observers.kh"
 
 // Codec wraps some other interfaces that need an data structure be a codec.
 // Protocols that have just one specific logic NEED to implement this interface e.g. HTTP, MP3, AVI, ...
@@ -14,7 +13,6 @@ tp Codec ab {
     Codec_Decoder
     Codec_Encoder
     Type
-    Observer_MediaType
 }
 
 // Decoder is the interface that wraps the Decode method.

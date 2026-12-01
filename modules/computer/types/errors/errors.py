@@ -10,4 +10,4 @@ class Unknown(enum.Enum):
     NO_ORDER = 'TypeDeclaresNoOrder'
 
     def summary(self) -> str:
-        return {Unknown.NOT_REGISTERED: 'a TypeUUID that no registered type has', Unknown.REGISTERED: 'a type whose TypeUUID is already registered', Unknown.NO_EQUALITY: 'a type that declares no equality of its values', Unknown.NO_ORDER: 'a type that declares no order of its values'}[self]
+        return {Unknown.NOT_REGISTERED: 'a Type_Identifier that no registered type has', Unknown.REGISTERED: 'a type whose Type_Identifier is already registered', Unknown.NO_EQUALITY: 'a type that declares no equality of its values', Unknown.NO_ORDER: 'a type that declares no order of its values'}[self]

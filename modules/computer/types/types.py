@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from importlib import import_module
+from io import BytesIO
 from typing import Any
 from modules.identity.identifier.identifier import complete_bytes
 from modules.identity.identifier.errors.value import Identifier_Error_InvalidBytes
@@ -28,6 +29,18 @@ class Types:
     def get_by_id(self, id: bytes) -> Any:
         try:
             identity = complete_bytes(id)
+        except Identifier_Error_InvalidBytes as error:
+            return error
+        return self._by_id.get(identity, Unknown.NOT_REGISTERED)
+
+    def get_by_identifier(self, identifier: Any) -> Any:
+        encode = getattr(identifier, 'encode', None)
+        if not callable(encode):
+            return Identifier_Error_InvalidBytes()
+        stream = BytesIO()
+        encode(stream)
+        try:
+            identity = complete_bytes(stream.getvalue())
         except Identifier_Error_InvalidBytes as error:
             return error
         return self._by_id.get(identity, Unknown.NOT_REGISTERED)

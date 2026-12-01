@@ -6,13 +6,13 @@ package datatype
 
 import (
 	datatype_p "memar/computer/datatype/protocol"
-	uuid "memar/identifier/32byte"
+	identifier "memar/identifier/32byte"
 	error_p "memar/process/error/protocol"
 )
 
 // DataType embed to provide some methods when not need to implement by others!
 type DataType struct {
-	uuid.Generated
+	identifier.Generated
 }
 
 func (dt *DataType) Init(mediatype string) (err error_p.Error) {

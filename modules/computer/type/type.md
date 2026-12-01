@@ -9,7 +9,7 @@ ID: 495685
 ## Abstract
 This document is foundational: it declares the layer in which every system's semantics are stated. Any system — a building, a smart gadget, a business, a piece of software — is describable in the language of mathematics, and in this framework that language is type theory. A human language, Persian or English, can say what a system is for; it does not carry the system's semantics. This document is therefore not one framework among several that a system may choose or decline, and every semantic entity is a Type: a semantic entity that has no Type is not an entity this framework can state.
 
-It defines **Type** as a foundational modeling concept: a first-class semantic entity with an explicit identity and a defined contract. The definition is given independently of any specific language — it describes what Type *means* as a modeling decision, not what a compiler requires. A Type represents a named concept in the domain model; its identity is nominal and its purpose is semantic, not structural. Every Type fills one of four roles — it owns state (Capsule), is callable (Method), specifies required behavior (Abstraction), or delimits a semantic boundary (Scope) — and all four participate in one type model derived from these principles. See [Guide](#how-to-identify-a-type-in-the-domain) for a practical decision framework.
+It defines **Type** as a foundational modeling concept: a first-class semantic entity with an explicit identity and a defined contract. The definition is given independently of any specific language — it describes what Type *means* as a modeling decision, not what a compiler requires. A Type represents a named concept in the domain model; its identity is nominal and its purpose is semantic, not structural. The Type model distinguishes Capsule (owned state and behavior), Method (callable behavior), Abstraction (required behavior), Scope (semantic boundary), and Variable Type (an independently named specialization of another Type used as a variable contract). These are roles in the model; explicit inheritance and Abstraction conformance are relations between Type identities, not identity transfer. See [Guide](#how-to-identify-a-type-in-the-domain) for a practical decision framework.
 
 ## Introduction
 
@@ -132,14 +132,14 @@ Java assigns each failure concept its own exception class — the closest mainst
 ### Categories of Type
 The Type concept manifests through distinct categories that represent different semantic roles. These categories are not subtypes of each other — they are different ways a Type can fulfill its role in the domain model.
 
-#### Type Categories Are Not a Hierarchy
-The operational rule is [Categories Are Roles, Not a Hierarchy](./rules/categories-are-roles-not-a-hierarchy/categories-are-roles-not-a-hierarchy.md). The categories defined within the Type model should not be interpreted as an inheritance tree or taxonomic hierarchy.
+#### Type Roles and Type Inheritance
+The operational rule is [Categories Are Roles, Not a Hierarchy](./rules/categories-are-roles-not-a-hierarchy/categories-are-roles-not-a-hierarchy.md). The roles defined within the Type model are not an inheritance taxonomy. A particular Type may explicitly inherit another Type's declared contract and structure; this relation does not make all Types in a role a subtype of one another.
 
-A Capsule is not a specialization of an Abstraction. An Abstraction is not a specialization of a Method. A Method is not a specialization of a Scope. Each category exists because it fulfills a distinct semantic role within the language model.
+A Capsule is not automatically a specialization of an Abstraction. An Abstraction is not a specialization of a Method. A Method is not a specialization of a Scope. Each role exists because it fulfills a distinct semantic responsibility. A declared Type-inheritance edge may connect independently identified Types, and a Type may separately satisfy an Abstraction.
 
 Relationships between categories are expressed through participation, ownership, visibility, composition, satisfaction, or other semantic connections — not through parent-child classification.
 
-This distinction is important because traditional programming languages often organize concepts into rigid hierarchies. The Type model instead treats categories as independent concepts connected through explicit semantic relationships.
+This distinction is important because role membership alone does not establish substitutability. Type inheritance is explicit and preserves both identities; Abstraction conformance is judged against the Abstraction's contract. Either relation can support substitution where the declared contract permits it.
 
 Understanding a category should not require understanding its position in a hierarchy. Each category must remain meaningful and well-defined in isolation.
 
@@ -169,20 +169,20 @@ The key implications:
 
 **Method lifecycle**: A Method has a lifecycle that encompasses definition (signature declaration), composition (attachment to a receiver type and combination with other methods), specialization (override or extension in a satisfying capsule), and execution (invocation). This lifecycle is distinct from the instance lifecycle of a Capsule — a Method is not "created" or "destroyed" at runtime in the same sense — but it constitutes a genuine lifecycle nonetheless: the Method passes through identifiable stages that affect its identity and behavior within the type model.
 
-The "Method as Type" position has consequences for the composition of categories: since methods are types, they are currently the primary mechanism through which capsules satisfy abstractions. An Abstraction specifies which methods must exist; a Capsule provides their implementations. The method itself, as a Type, is the unit of composition. Whether Methods are the *only* such mechanism, or whether other constructs (Relations, Protocols) may serve comparable bridging roles in the future, remains an open question. This is why the Inheritance document can state that "behavior transfer between capsules is rejected" while "abstraction extension (inheritance of requirements) is supported" — the method, as a Type, is the unit that connects the two categories as currently modeled.
+The "Method as Type" position has consequences for composition of roles: Methods are currently the primary mechanism through which concrete Types satisfy Abstractions. An Abstraction specifies which methods must exist; a concrete Type provides them. Type inheritance may also make a parent's declared methods available on a child without copying their definition or merging Type identity. Whether Methods are the only mechanism through which a concrete Type can satisfy an Abstraction remains open.
 
 #### Abstraction — Type as Specification
 An Abstraction is a Type-level behavioral specification without owning state or behavior.
 
 An Abstraction specifies what operations a Type must support, but not how those operations are implemented or what data they operate on. It defines pure intent. Methods that fulfill an Abstraction's specification are defined independently — they are separate Types, not embedded within the Abstraction.
 
-An Abstraction can compose other Abstractions, building compound specifications from simpler ones. This is the mechanism for inheritance between abstractions: when Abstraction B includes Abstraction A, B extends the set of requirements — no behavior is transferred, only requirements flow. This distinction between requirement extension and behavior transfer is fundamental.
+An Abstraction can compose other Abstractions, building compound specifications from simpler ones. When Abstraction B includes Abstraction A, B extends the set of requirements; this is Abstraction extension, distinct from Type inheritance, which makes a parent's declared structure and callable methods available on a child Type.
 
 Abstractions must use other Abstractions as their arguments and return types — not Capsules — preserving the specification-level abstraction boundary. This ensures that an Abstraction's specification is entirely implementation-agnostic.
 
 Crucially, Abstractions do not contain predefined method bodies. They are pure behavioral specifications. Default implementations (as in Rust traits or Java `default` interface methods) are explicitly rejected — they blur the line between specification and implementation, and introduce implicit behavior routing that contradicts the principle of Explicit Behavior Ownership. This maintains a clean separation: Abstractions define *what*, Capsules define *how*, and Methods are currently the primary mechanism connecting them.
 
-A Capsule satisfies an Abstraction by providing every method it requires; how conformance is established is the realizing language's to state.
+A Capsule satisfies an Abstraction by providing every method it requires; how conformance is established is the realizing language's to state. The contract boundary and realization-specific type choices are governed by [Abstraction Contract and Realization Types](./rules/abstraction-contract-types/abstraction-contract-types.md).
 
 #### Scope — Type as Semantic Boundary
 A Scope is a Type that delimits a semantic boundary within which names, relationships, ownership rules, and visibility constraints are established.
@@ -194,32 +194,35 @@ Placement is a property of the realization rather than of the category. The real
 The decision to treat Scope as a Type category reflects the principle that language constructs which establish independent semantic boundaries deserve first-class treatment in the type model. If Scope were merely a compiler-level syntactic convenience with no semantic significance, it would not qualify as a Type. The fact that it governs visibility, ownership, composition, and isolation — all of which are semantic properties — justifies its inclusion.
 
 #### The Relationships Between Categories
-All four categories — Capsule, Method, Abstraction, Scope — are equally direct realizations of Type; none is nested inside another as a subtype. What connects them is a set of named, cross-cutting relations, not a shared ancestor:
+The roles Capsule, Method, Abstraction, Scope, and Variable Type are Type-level distinctions, not a universal inheritance chain. Explicit parent relations and conformance relations connect particular Type identities:
 
 | Relation | From → To | Nature |
 |---|---|---|
 | satisfies | Capsule → Abstraction | provides all required methods |
 | attaches to | Method → Capsule / Abstraction / Method | receiver binding |
-| extends | Abstraction → Abstraction | requirement inclusion, no behavior transfer |
+| extends | Abstraction → Abstraction | requirement inclusion |
+| inherits | Variable Type → Type | child keeps its identity and gains the parent's declared structure and callable methods |
+| conforms to | Type → Abstraction | meets the Abstraction contract and may substitute where that contract is declared |
 
 These categories share the foundational properties of Type — identity, contract, and composability — but differ in what they own and what role they play. The key relationships:
 
 - **Method currently connects Capsule and Abstraction**: An Abstraction declares required methods; a Capsule provides their implementations. The method is the unit of composition — it is what Abstractions require and what Capsules provide. Whether this is the sole bridging mechanism, or whether other constructs may serve comparable roles in the future, remains open.
 - **Capsule satisfies Abstraction**: By providing all required methods with matching signatures.
-- **Abstraction extends Abstraction**: Via inclusion, requirements flow without behavior transfer. This is inheritance in its correct sense.
-- **Capsule never inherits from Capsule**: Behavior transfer between capsules is rejected. The alternative is explicit delegation — the developer writes a method on the host capsule that visibly forwards the call to an embedded instance.
+- **Abstraction extends Abstraction**: Via inclusion, requirements flow. This is contract extension, distinct from Type inheritance.
+- **Variable Type inherits from a declared parent Type**: the parent's declared structure and methods are available through the child; each method still has one source owner, and a child may override under compatible signature rules.
+- **Abstraction conformance remains separate**: satisfying an Abstraction permits use at a position whose contract names that Abstraction. It does not make two conforming concrete Types identical, nor does conformance by itself permit a value where a concrete parent Type is required.
 - **Method can attach to any Type**: Not only Capsules — methods can be defined on Abstractions (defining the required signature) and on other Methods.
 
-None of these categories is a subtype of another. They are different semantic roles fulfilled by the same foundational concept: Type.
+Role names do not themselves imply subtyping. A source declaration establishes the parent edge; a conformance judgment establishes Abstraction substitutability. Both preserve the identities of the participating Types.
 
 A Capsule satisfies every Abstraction whose required methods its own definition provides — satisfaction is judged one Abstraction at a time, wherever that Abstraction's type is required, and nothing in the model limits how many a single Capsule satisfies. Where two Abstractions require the same method name, the Capsule's one method of that name answers both when their signatures agree and neither when they differ: a Method is a Type whose identity is its declared name within a context, so two same-named requirements of different structure are a modeling conflict between the two Abstractions, and no mechanism merges them into one method.
 
-#### Why Only Four Categories?
-Not every concept that participates in the Type model earns its own category. A Type category is justified only when it represents a fundamental semantic role that cannot be expressed as a specialization, composition, or usage pattern of a category that already exists. Capsule (owns state), Method (callable behavior), Abstraction (pure behavioral specification), and Scope (semantic boundary) are currently considered to meet this bar — each governs a role none of the other three governs.
+#### Why These Type Roles?
+Not every concept that participates in the Type model earns its own role. A role is justified when it represents an independent responsibility not already expressed by specialization, composition, or usage of an existing role. Capsule, Method, Abstraction, Scope, and Variable Type are the current roles; the Variable Type role gives a named Type identity to a variable contract while leaving runtime binding and instance creation to their own domains.
 
-Concepts such as Rule, Relation, Protocol, Workflow, and Policy depend on Types, and some of them may themselves warrant becoming Types (see [How to identify a Type](#how-to-identify-a-type-in-the-domain)) — but they do not, at present, justify a distinct *category* within the Type model, because their behavior is currently expressible through composition of Capsule, Method, and Abstraction. The Rule/Voucher example in [Method as Type](#method--type-as-callable-behavior) illustrates this: a Voucher is not a fifth category, it is a composition of Methods attached to relevant Types.
+Concepts such as Rule, Relation, Protocol, Workflow, and Policy depend on Types, and some of them may themselves warrant becoming Types (see [How to identify a Type](#how-to-identify-a-type-in-the-domain)); that judgment is independent from the set of Type roles. The Rule/Voucher example in [Method as Type](#method--type-as-callable-behavior) illustrates this: a Voucher is a composition of Methods attached to relevant Types.
 
-This boundary is deliberately conservative, for the reason argued in [What Is Not a Type](#what-is-not-a-type): admitting a new category too readily risks the same dilution that made "Object" in OOP progressively meaningless. Should a future concept prove genuinely irreducible to the existing four roles, introducing a fifth category is not ruled out — but the burden of proof sits with demonstrating irreducibility, not with defending the current count.
+The role set remains open to revision. A concept's role must be supported by independent domain responsibility, not by the existence of a language keyword.
 
 #### Type Categories vs Language Keywords
 Programming languages introduce many top-level constructs — `struct`, `class`, `record`, `union`, `interface`, `trait`, `namespace`, `module`, `package`, `enum`, `concept`, among others. The existence of a dedicated keyword in a language does not imply the existence of a distinct foundational concept. Several of the most common keywords above are, on inspection, specific realizations of a category this document already covers:
@@ -231,7 +234,7 @@ Programming languages introduce many top-level constructs — `struct`, `class`,
 | `function`, `procedure`, `routine`, `handler` | callable behavior | Method |
 | `namespace`, `module`, `package` | boundary of visibility, ownership, or isolation | Scope |
 
-This mapping is not exhaustive and not a claim that every keyword in every language reduces cleanly to one of these four roles. A construct like `union`, for instance, is arguably closer to an implementation strategy for representing overlapping state than to a modeling role, and this document takes no position on it. The claim is narrower and specific to the rows above: where a construct's role is owning state, defining a pure behavioral specification, providing callable behavior, or establishing a visibility/ownership boundary, the role is the corresponding Type category, whatever keyword a language spells it with.
+This mapping is not exhaustive and not a claim that every keyword in every language reduces cleanly to one of these roles. A construct like `union`, for instance, is arguably closer to an implementation strategy for representing overlapping state than to a modeling role, and this document takes no position on it. The claim is narrower and specific to the rows above: a language keyword does not itself establish a Type role or an inheritance relation.
 
 Rust's struct/trait distinction parallels Capsule/Abstraction, but Rust treats functions as separate from the type system. OCaml's structure/signature distinction is similar but also separates functions from types. This model's Method-as-Type is a genuinely different position — closer to Smalltalk's "everything is an object" but with explicit type categories rather than a single uniform concept.
 
@@ -272,105 +275,16 @@ The modeling document establishes that the output of modeling is a set of abstra
 Ownership flows one way across these levels. Modeling identifies a concept and its boundary; the Type represents that concept and becomes the boundary behavior hangs from; implementation-level principles — Explicit Behavior Ownership, [below](#explicit-behavior-ownership) — preserve that boundary rather than replace the modeling that produced it. When a behavior's ownership is ambiguous in code, the root cause usually lies upstream: a modeling step that failed to identify the correct Type for the concept. Ambiguity discovered at implementation time is therefore a modeling defect surfacing, not an implementation problem to patch locally.
 
 ### Explicit Behavior Ownership
-The operational rule is [Explicit Behavior Ownership](./rules/explicit-behavior-ownership/explicit-behavior-ownership.md). Memar enforces the principle **Single Visible Ownership of Behavior**: every action (method) has exactly one clear, discoverable owner, and no behavior is inherited, promoted, injected, or synthesized without being spelled out in source code. This principle — **Explicit Behavior Ownership (EBO)** — states that only explicitly-defined or explicitly-delegated methods count as behavior of an entity. Any feature that implicitly adds behavior is rejected: inheritance, trait default implementations, implementation embedding (an inner component's methods silently appearing on the outer component), method promotion, compiler synthesis, and opaque macro expansion. Protocol extension is unaffected: it transfers declarative requirements, never behavioral implementations. All behavior sharing must be explicit and visible.
 
-Formally: for every method `m` present in a component `C`, one of two conditions must hold —
+Every method has one definition owner. A Type's available method surface is determined by its source declarations and explicit Type-inheritance relations. When a child Type inherits a method, the method remains owned by its declaring Type; the child does not receive a second copied definition. The declared inheritance edge explains why the method is callable on the child and gives readers and tools a navigable route to its source.
 
-1. `C`'s source code explicitly defines `m`; or
-2. `C`'s source code contains an explicit delegation call naming another component's method (`other.m(...)`).
+The operational rule is [Explicit Behavior Ownership](./rules/explicit-behavior-ownership/explicit-behavior-ownership.md). It requires method ownership and availability to be explicit and recoverable. Khayyam's [Inheritance model](../khayyam/inheritance/inheritance.md) defines inherited lookup: the nearest declaration is selected, the child may explicitly override an inherited method with a compatible signature, and the receiver is the child instance. An inheritance cycle is invalid.
 
-No other mechanism may introduce `m` into `C`: no implicit copy or aliasing across components; no acquisition through inheritance, embedding, or macro expansion unless the expansion exists verbatim in source under the developer's control; and protocol extension is not behavior acquisition at all, so it stands outside this rule entirely.
+Type inheritance does not merge Type identities or duplicate method ownership. Similar structure alone creates no inheritance relation. A Type gains inherited members only through an explicit parent declaration. A method body remains at its original owner; inherited calls do not copy or synthesize source definitions.
 
-Three questions must have direct, local answers when reading any component: **Where was this behavior defined? Why is it available here? Who owns it?** If any answer requires traversing an inheritance hierarchy, mentally executing a macro, or consulting documentation beyond the source itself, visibility has failed. Navigating elsewhere to study a delegation *target's* internals is fine — the three answers come locally from the explicit call; navigation is for depth, not discovery.
+Abstractions remain pure behavioral specifications. They may extend other Abstractions by adding requirements, but they contain no state, method bodies, or default implementations. A concrete Type satisfies an Abstraction by providing the required methods under the conformance rules of its language realization. Where a signature names an Abstraction, any satisfying Type may serve that contract; conformance does not merge the Types' identities.
 
-Delegation is the mechanism by which behavior is shared under EBO, and its goal is not reuse in the traditional sense but **visibility**: when component A delegates to B, A's source contains a visible call to B's method, so readers of A see *what* is delegated (name and signature), *where* it goes (the target), and *why* (the surrounding logic explaining the decision). Inheritance offers none of these locally. Each method node belongs to exactly one owner, and every call edge is written in source — making the behavior graph explicit, inspectable, and acyclic by construction: one cannot accidentally create ownership loops, and no method can be traced back to two authoritative sources. The ownership graph is a tree (or forest), never a multi-parent DAG.
-
-#### How Behavior Hides
-Modern platforms offer many mechanisms that let behavior appear in a component without being defined there. They are often grouped under the label "inheritance," but they are independent solutions to a legitimate problem — boilerplate reduction — which happen to share one property: **ownership ambiguity**. The catalog:
-
-- **Classical inheritance:** a base-class method appears in all descendants with no code in the descendant.
-- **Trait default implementations:** implementing a type acquires a provided body without writing it.
-- **Method promotion (embedding):** embedding a type makes the inner type's methods available on the outer one.
-- **Compiler synthesis:** generated members (`equals`, `hashCode`) appear unwritten.
-- **Generated implicit methods:** generators create methods present in the binary but absent from the source the developer reads.
-- **Macro expansion:** a macro call expands into method definitions invisible before expansion.
-- **Automatic delegation:** frameworks or runtimes silently forward calls to embedded or wrapped objects.
-
-Each introduces a hidden edge in the behavior graph: a method exists in a component whose source does not show why. A recurring lesson from debates over these mechanisms is that the arguments are rarely about the mechanisms themselves — they are about **ownership** (who is responsible?), **visibility** (where does it come from?), **discoverability** (how do I find it?), and **structural relationships** (what is the real relationship between these components?). By answering those directly instead of adjudicating which "type of inheritance" is acceptable, the underlying problem resolves without engaging a taxonomy whose subject may not exist. EBO categorizes nothing and restricts no specific mechanism; it states the positive rule — behavior must have a visible owner — and lets consequences follow.
-
-#### "Inheritance" Is a Borrowed Metaphor — With No Subject Here
-A deeper observation concerns the conceptual model that makes hidden-behavior mechanisms seem natural. The word "inheritance" was not coined by software engineering, and tracing the borrowing illuminates why it carries implications that do not serve software design.
-
-In law (*hereditas*, Roman law; *farāʾiḍ*, Islamic inheritance law whose mathematically fixed shares differ sharply from both Roman and common-law traditions; common-law testamental freedom vs. civil-law forced heirship), inheritance means the transfer of **property or rights** — never capabilities or behavior — and even within law its meaning splits (*successio in personam* vs. *successio in rem*; two fundamentally different transfers unified under one word). . Someone who inherits a piano does not inherit the previous owner's ability to play it.
-
-In genetics, the metaphor's nearest home domain, genes carry instructions for protein synthesis — not behavior. Behavior emerges from gene–environment interactions: epigenetics, neural development, learning, culture. Genetic material comes from **two** parents, not one "base class"; Mendelian inheritance recombines alleles rather than copying traits from a single source. Even Mendel distinguished **genotype** from **phenotype** precisely because inheritance and expression are not the same thing.
-
-Software borrowed the word for principles that genuinely predate OOP — structure reuse, behavior sharing, hierarchical classification — but the biological metaphor carried implications foreign to the actual mechanisms. "Classical" inheritance transfers both structure and behavior from a single parent, a model with no parallel in either home domain. When later languages recognized the tensions, each partial fix required a new term precisely because the original metaphor could not be repaired from within: Go introduced embedding and interfaces — yet embedding still promotes methods implicitly; Rust introduced traits with default implementations — behavior injection under another name. These are independent mechanisms solving boilerplate reduction, each carrying the same cost. None is a "variant" of inheritance.
-
-One software relationship *is* structurally analogous to genetic inheritance: an Abstraction extending another Abstraction. Requirements flow from parent specification to child without the parent being altered, the child building further on top. EBO does not challenge this — what it challenges is the transfer of *behavioral implementations*: bodies, logic, side effects. Extension transfers declarative requirements (signatures, constraints), adding obligations without adding any mechanism for fulfilling them; conforming components write and own every method themselves, visibly. Preferring the term **extension** over "inheritance" is then a terminological choice, not a claim that the structure differs: "inheritance" is so thoroughly associated with behavioral transfer that using it for extension risks importing assumptions that do not apply. The principle matters more than the word — requirements may be extended; behavior must always be explicitly owned.
-
-This also settles the familiar practice of splitting inheritance into "good vs. bad," "interface vs. implementation," "type vs. behavioral": that taxonomy assumes inheritance is one coherent concept with variants. Its home-domain meanings do not apply to behavioral transfer between software components; the labeled mechanisms are independent solutions sharing one cost. Categorizing them is taxonomy without a subject. When two components share behavior under EBO, each defines (or explicitly delegates) it independently, acknowledging similarity through conformance to shared Abstractions — correctly described as extension.
-
-#### Abstractions Stay Pure
-Default implementations produce a slow failure mode worth naming: the **death of abstraction**. An Abstraction begins as pure requirements; someone adds a default because "most implementers will want this"; defaults accumulate; the Abstraction stops being an abstraction and becomes an implementation container — a base class in disguise, where implementers wanting different behavior must fight the defaults rather than own their choices. EBO prevents this by forbidding default implementations entirely: Abstractions remain pure, all behavior lives in concrete Types, and repetition among similar implementations is eased only by definitions that are themselves visible and auditable.
-
-A concrete illustration: suppose an `Error` Abstraction declares `is_retryable()`, and a default centralizes retry logic by checking error codes. Who owns the behavior? The Abstraction declared it; concrete types may need to override it; different concrete types may need different logic entirely. With a default, the Abstraction owns the behavior nominally while every diverging implementer fights that ownership — a confused graph with the abstraction and its implementers in implicit conflict. Under EBO the answer is unambiguous: whichever concrete component defines `is_retryable()` owns it; the Abstraction only requires that it exist.
-
-An emerging hypothesis sharpens the intuition: the true owner of a behavior is the component whose source contains its definition — ownership should never be duplicated across entities, because multiple ownership paths recreate ambiguity (if `is_retryable()` traces to both an Abstraction and a concrete Type, neither is authoritative).
-
-#### Generics and Ownership Ambiguity
-Generic type parameters (`List<T>`) are not behavior injection in EBO's primary sense: inheritance, trait defaults, and promotion inject bodies where none were written, whereas a type parameter propagates type identity — `List<Connection>` gains no new `Add`; it instantiates an existing one from a template.
-
-But generics introduce a distinct ownership ambiguity with a similar visibility outcome. `Add` is defined in the template `List<T>`; the types that execute it are `List<Connection>`, `List<Service>`. Who owns `List<Connection>.Add()`? The implementation lives in one place; the type that "has" the method is a parameterized instantiation; navigating from use-site to implementation requires understanding the generic substitution system — a real ownership-discovery cost. A developer reading a domain capsule built on `List<Connection>` cannot see `Add`'s behavior in that source at all, failing the visibility test.
-
-A deeper observation follows: generic syntax often becomes necessary not because it is inherently required, but because behavior ownership was already separated from domain concepts upstream in modeling. When "the set of connections managed by this service" is not modeled as its own first-class Type with its own behavior, a generic container becomes the fallback — and the ambiguity is a consequence of that earlier modeling decision, not of generic syntax itself. The Polymorphism document develops this "generics as symptom" argument in detail.
-
-EBO's position: generic syntax is rejected not because parameterization is invalid, but because existing generic mechanisms typically fuse several semantic responsibilities — polymorphism, behavior reuse, compile-time facts, optimization hints — into one mechanism, blurring both behavior ownership and modeling boundaries. The domain-specific alternative — a `ConnectionList` Type defining its own `Add`, directly or via explicit delegation to an internal structure — satisfies EBO completely: every method visible on `ConnectionList` is defined in `ConnectionList`'s source. No hidden edges.
-
-#### The Economics of Explicitness
-The standard defense of implicit mechanisms is boilerplate reduction — a framing that treats writing cost as the dominant cost of software. It is not. Consider the lifecycle: a method is written once, then read, understood, debugged, and modified dozens or hundreds of times. If an implicit mechanism cuts writing cost by 20% but raises understanding cost by 30% across fifty subsequent encounters, total cost rises. Maintenance and comprehension dominate the economics, not initial authoring.
-
-Trade-offs here are also mis-framed as binary ("less code but more magic" vs. "more clarity but more verbosity"). The accurate model is opportunity cost: fifteen minutes spent tracing a method through three inheritance layers is fifteen minutes not spent on the actual problem. This holds regardless of reader capability — an experienced developer or a powerful model *can* trace the chain; the question is what else those finite cognitive resources would have produced. Finiteness of processing capacity, human or computational, is a structural property no hardware paradigm removes.
-
-AI participation collapses the traditional trade-off altogether. Development now involves multiple reader-writer classes — humans, linters, compilers, analyzers, generators, AI assistants — and explicit systems serve them all: explicit code structure provides clearer signals for AI-assisted analysis and generation; static analysis enumerates a component's methods by scanning source, simulating nothing; IDEs document and refactor accurately when ownership is unambiguous; formal verification becomes tractable when the behavior graph has no hidden edges. When AI generates the explicit delegation replacing an inheritance chain, writing cost drops toward zero *and* understanding cost drops structurally — "less code but more magic" versus "more code but more clarity" stops being a choice, because both sides improve. The counterintuitive conclusion: the boilerplate EBO requires is not a cost to mitigate but the very mechanism that makes code legible to every participant, human or machine — exactly as meaningful variable names exist not for the compiler, which needs only addresses, but for every reader that needs to understand.
-
-#### The Ownership Graph
-Behavior can be modeled as a directed graph — nodes are components, edges are calls or delegations. Conventional systems fill this graph with implicit inheritance edges; EBO permits only explicit ones:
-
-```mermaid
-graph TD
-    subgraph Component A
-        A_f1["f1()"]
-        A_f2["f2()"]
-    end
-    subgraph Component B
-        B_f1["f1()"]
-        B_f2["f2()"]
-    end
-    %% Allowed: explicit delegation
-    A_f1 -->|calls| B_f1
-    %% Disallowed: implicit inheritance (dotted)
-    A_f2 -.->|-- forbidden -->| B_f2
-    style B_f2 fill:#f9dcdc
-    style A_f2 stroke-dasharray: 5,5
-```
-*Figure: Solid arrow = explicit call/delegation (allowed). Dashed arrow = implicit behavior inheritance (forbidden).*
-
-```mermaid
-flowchart LR
-    Owner1(Component A)
-    Owner2(Component B)
-    A1(Method f) -->|implemented in A| A2[f in A]
-    B1[f] -.->|no implicit inheritance| x[f]
-    Owner1 --> B1
-    classDef hiddenBehavior fill:#f9dcdc;
-    class x hiddenBehavior;
-```
-*Figure: Only explicit method definitions (solid) are counted. The dashed line shows a prohibited implicit transfer of behavior.*
-
-Consequences for every reader follow directly from the graph's honesty: every Abstraction requirement can be checked against an explicit method in the satisfying component, with no inherited satisfaction; a component's complete method set is enumerable from its definition alone; documentation needs no answer to "where did this method come from?" because the definition's location *is* the answer; automated analysis and generation gain reliability from fully visible origins; and generation inverts the old trade-off — explicit delegations can be scaffolded on demand, kept auditable and modifiable, so the extra lines become the substrate making automated reasoning more trustworthy rather than a cost automation merely tolerates. An aggregator grants no abstraction access to another's internal state: the two are reached only by explicit delegation to methods on them.
-
-Go interfaces (default-free, aligned with EBO — but embedding implicitly promotes methods, which EBO rejects); Java interfaces pre-8 (pure, aligned — Java 8 default methods moved away); Rust traits (default methods and blanket implementations inject behavior the implementing type's source does not define); C# extension methods (behavior visible in IntelliSense but absent from the type's source); Python and duck typing (monkey patching, multiple inheritance, metaclass manipulation violate ownership clarity in favor of flexibility); C++ multiple inheritance (concrete-body MI creates diamond-ownership ambiguity; the single-owner rule eliminates the class of problem); Ada generics (compile-time composition explicit in instantiation — partially aligned, though resulting behavior remains hard to trace). The common thread: every listed language treats "inheritance" (or its equivalents) as a coherent concept to refine, restrict, or work around. EBO's position is that the concept itself — as a model for behavioral transfer — is what fails examination, not particular implementations.
+This contract permits inherited behavior while retaining one authoritative definition per method. Static tools may enumerate a Type's effective method surface by following the explicit inheritance relation, and navigation must identify both the child call site and the original method owner.
 
 ### Structure Is Fixed by Definition
 The operational rule is [Structure Is Fixed by Definition](./rules/structure-is-fixed-by-definition/structure-is-fixed-by-definition.md). Memar enforces the principle **a running system executes its definition and never establishes structure**. A system's [Structure](../../../modules/knowledge/system/system.md#structure) — in [System](../../../modules/knowledge/system/system.md)'s sense, the set of capabilities and constraints it exposes and enforces, explicitly not the arrangement of its parts — is established at definition time, carried by the Types the definition declares. What a running instance holds are instances: values of defined Types, exercising capabilities the definition established. The instance is not a site of definition — no concept introduction, capability increase, or constraint change can be minted into a running system; every such change is a change to the definition and enters execution only through a new realization of it.
@@ -401,7 +315,7 @@ A recurring failure in the ecosystem's discourse is rejecting a *concept* by rej
 
 The sharpest current case is the functional-programming communities' rejection of object-orientation, which frequently extends to the concepts the OO tradition's vocabulary carries — aggregation, encapsulation, inheritance-as-practiced. The rejection of the vocabulary is understandable: OO's labels arrived bundled with practices worth rejecting (behavior transfer, deep inheritance trees, mutability as default). But the concepts are not the bundle. **Encapsulation, specifically, is not an OO invention that FP may decline — it is a precondition of the Type model itself**: a primitive value that cannot hold its own invariants, that anyone may mutate from anywhere, cannot even serve as the base of a type system. A language without encapsulation cannot define its own `Bool` with the guarantee that it stays `True` or `False`. This is not a hypothetical: the record shows FP-heritage languages growing per-language encapsulation and access-discipline mechanisms as their systems scaled — the concept was declined by name and then re-admitted by need, which is the pattern this document names *concepts outliving their labels*.
 
-The same discipline applies in the other direction, and the framework's own positions exercise it: [Modeling](../../../modules/knowledge/modeling/modeling.md) rejects the *aggregate-root* pattern while keeping aggregation as a composition outcome; the framework's protocol documents reject the memory/storage dichotomy's *vocabulary* while keeping both retention needs as properties; the Khayyam inheritance specification rejects behavior transfer while keeping requirement extension between abstractions. In every case the test is the same: which concept did this label wrap, does the concept survive independent of the packaging, and what explicitly replaces the packaging's function? A critique that cannot answer the third question has rejected a name, not designed anything.
+The same discipline applies in the other direction, and the framework's own positions exercise it: [Modeling](../../../modules/knowledge/modeling/modeling.md) rejects the *aggregate-root* pattern while keeping aggregation as a composition outcome; the framework's protocol documents reject the memory/storage dichotomy's *vocabulary* while keeping both retention needs as properties. For every label, ask which concept it wraps, whether that concept survives independent of the packaging, and what explicitly replaces the packaging's function.
 
 ### Type and Relations
 A Relation connects Types to one another, but it is not itself a fifth Type category alongside Capsule, Method, Abstraction, and Scope. A Relation presupposes the existence of the Types it connects — it cannot be defined without them — and so it operates one layer above the concern this document addresses: what qualifies as a Type, and what a Type is made of.
@@ -430,7 +344,7 @@ A Type's human-facing identity — its localized names, labels, documentation, a
 
 - **About the Type in general**, for someone inspecting or managing it independently of any occurrence: the domain it belongs to, a one-line summary, and a longer overview.
 - **About an occurrence**, for whoever meets one at the moment it happens: what the end user should do next, and what the developer or integrator should do next.
-- **About the Type's own record**: an address where it is documented, the date it was issued, the date it expires, and the Type that replaces it, where one does.
+- **About the Type's own record**: the date it was issued, the date it expires, and the Type that replaces it, where one does.
 
 Details are written for people, so what they say is vetted when the Type is defined: a detail can disclose how a system works, how to reach it, or something about its users, and each of those can be exploited.
 
@@ -455,6 +369,10 @@ This module is realized in this folder; the names of its declarations are that r
 
 ### Realization folder
 The Khayyam declarations here give semantic entities an identity, a contract, and a place in the type model. The folder was renamed from `datatype/` on 2026-10-08 — a name chosen to dodge Go's `type` keyword, and that reason expired when the units became `.kh` and the language's declaration keywords are `tp` and `vr` ([`bundles/khayyam/core/src/scan.ts`](../../../bundles/khayyam/core/src/scan.ts)). Nothing in Khayyam reserves `type` or `Type`.
+
+## Changelog
+- 2026-12-01: Type identity remains `Type_Identifier`; textual aliases are owned by the generic URI association. Type documentation addresses are exposed as `Details.DocumentationURI`, a descriptive link rather than an identity alias. The MediaType transfer was independently approved under task `20261201-T064748.724964900Z-85F0022E360D6049`.
+- 2026-12-01: Owner correction: Type Details has no `DocumentationURI` member. A URI that links content about a Type is not a Type identity alias or a Type detail; its owning relation is not defined by this module.
 
 #### Membership criterion
 A folder belongs under this module when it carries a Khayyam realization of a Type as this document defines one — a declaration that gives a domain concept an explicit identity and a defined contract — and when the abstractions beside it exist only to describe such a Type: what identifies it, what documents it, and what life cycle it is in. On that criterion the following are members and nothing else is:

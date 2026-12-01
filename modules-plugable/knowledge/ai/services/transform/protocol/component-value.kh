@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
+tp Type in "modules/computer/type/protocol/type.kh"
+tp AI_Transform_Component_Value ab
+
+tp GetData mt (self AI_Transform_Component_Value) () (data Computer_Buffer)
+tp GetType mt (self AI_Transform_Component_Value) () (data_type Type)

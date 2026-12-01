@@ -6,13 +6,12 @@ from importlib import import_module
 from typing import Callable
 from machine.console import fail
 
-Priority_Rank = import_module('modules-plugable.identity.thing.priority.primitive.rank').Priority_Rank
 add_project_flags = import_module('modules.computer.software.services.project_find').add_project_flags
 project_from_args = import_module('modules.computer.software.services.project_find').project_from_args
 process_services = import_module('modules.process.services.composition').process_services
 
 VERB = 'service'
-SUMMARY = 'call a service by its Service_UUID (transitional; remove when verbs are gone)'
+SUMMARY = 'call a service by its Service_Identifier (transitional; remove when verbs are gone)'
 
 
 def _only_from(args: argparse.Namespace) -> tuple[str, ...] | None:
@@ -68,14 +67,14 @@ def describe(verbs) -> Callable[[argparse.Namespace], None]:
         VERB,
         help=SUMMARY,
         description=(
-            'Invoke a service by Service_UUID. Transitional face until callers use ids directly; '
+            'Invoke a service by Service_Identifier. Transitional face until callers use ids directly; '
             'remove this verb when other CLI verbs are gone. '
             f'{_help_lines(registry)}.'
         ),
     )
-    parser.add_argument('service_id', help='the Service_UUID of the service to call')
+    parser.add_argument('service_id', help='the Service_Identifier of the service to call')
     parser.add_argument('--thing', help='the thing the service acts on')
-    parser.add_argument('--word', help=f'a Priority_Rank when setting: {Priority_Rank.listing()}')
+    parser.add_argument('--word', help='a word the service accepts (the service owns its meaning)')
     parser.add_argument('--only-from', action='append', help='a status word the thing must hold now for Set Status to apply; repeat it or separate words by commas')
     add_project_flags(parser, 'the project the thing belongs to')
     return run

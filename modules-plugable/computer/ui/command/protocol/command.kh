@@ -1,25 +1,27 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp Type in "modules/computer/type/protocol/type.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Command_Handler in "modules-plugable/computer/ui/command/protocol/command-handler.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
-tp Observer_MediaType in "modules/computer/mediatype/protocol/media-type.observers.kh"
+tp Operation in "modules/process/operation/protocol/operation.kh"
 tp Process_Request in "modules/process/request/protocol/request.kh"
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
+// A Command is a user-facing Operation presented by the UI command module.
 // Command is the interface that must implement by any struct to be a command service
 // It is old user interface, In `uni-kernel` and `Graphic UI` it is useless because there is no `terminal` and `shell`.
 // TODO::: Deprecate in favor of service??
 //
 // https://en.wikipedia.org/wiki/Command-line_interface
 tp Command ab {
-    Command_Handler
     Type
-    Observer_MediaType
+    Command_Handler
+    Operation
     Process_Request
     Process_Response
 }
+
 // RunnableCommand reports whether the command can be run; otherwise it is a documentation pseudo-command
 tp RunnableCommand mt (self Command) () (b Boolean)
 
@@ -29,31 +31,3 @@ tp ParentCommand mt (self Command) () (c Command)
 
 // SubCommand return a sub command by its name or alias that must use intelligent suggestion
 tp SubCommand mt (self Command) (name String) (c Command)
-
-// TODO(go-migrate):
-/*
-package command_p
-
-import (
-	datatype_p "memar/computer/datatype/protocol"
-	mediatype_p "memar/identifier/mediatype/protocol"
-	error_p "memar/process/error/protocol"
-	request_p "memar/process/request/protocol"
-	response_p "memar/process/response/protocol"
-)
-
-// Command is the interface that must implement by any struct to be a command service
-// It is old user interface, In `uni-kernel` and `Graphic UI` it is useless because there is no `terminal` and `shell`.
-// TODO::: Deprecate in favor of service??
-//
-// https://en.wikipedia.org/wiki/Command-line_interface
-type Command interface {
-	// Init(parent Command, subCommands ...Command)
-
-	// Commands lists the available commands and help topics.
-	// The order here is the order in which they are printed by 'go help'.
-	// Note that subcommands are in general best avoided.
-	SubCommands() []Command
-
-}
-*/

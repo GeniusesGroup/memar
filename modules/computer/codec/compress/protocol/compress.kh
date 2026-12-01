@@ -5,16 +5,12 @@ tp Observer_ContentEncoding in "modules/computer/codec/compress/protocol/content
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
 tp Type in "modules/computer/type/protocol/type.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Observer_MediaType in "modules/computer/mediatype/protocol/media-type.observers.kh"
-tp Observer_Extension in "modules/computer/mediatype/protocol/extension.observers.kh"
 
-// CompressType is standard shape of any compress coding type
+// CompressType is the standard shape of any compression coding type.
 tp CompressType ab {
     Observer_ContentEncoding
     Type
-    Observer_MediaType
-    Observer_Extension
 }
-tp Compress mt (self CompressType) (raw Computer_Buffer, options CompressOptions) (compressed Computer_Buffer, err Error)
 
+tp Compress mt (self CompressType) (raw Computer_Buffer, options CompressOptions) (compressed Computer_Buffer, err Error)
 tp Decompress mt (self CompressType) (compressed Computer_Buffer) (raw Computer_Buffer, err Error)

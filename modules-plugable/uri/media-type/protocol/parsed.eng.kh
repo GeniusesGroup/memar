@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp MediaType_Parsed in "modules-plugable/uri/media-type/protocol/parsed.kh"
+
+tp Domain mt (self MediaType_Parsed) () (value String) {
+    CharacterRun_From.FromCharacterRun("URI")(value, VoidError)
+}
+
+tp Summary mt (self MediaType_Parsed) () (value String) {
+    CharacterRun_From.FromCharacterRun("A media-type spelling separated into its representation and use parameters")(value, VoidError)
+}
+
+tp Overview mt (self MediaType_Parsed) () (value String) {
+    CharacterRun_From.FromCharacterRun("MainType and SubType retain the media-type base components. Parameters remain available for the particular use. BaseMediaType is the lower-case, parameter-free media-type spelling.")(value, VoidError)
+}
+
+tp UserActionNote mt (self MediaType_Parsed) () (value String) {
+    CharacterRun_From.FromCharacterRun("")(value, VoidError)
+}
+
+tp DevActionNote mt (self MediaType_Parsed) () (value String) {
+    CharacterRun_From.FromCharacterRun("The parser follows HTTP media-type token and parameter syntax. It retains the complete subtype token, including any tree or structured-suffix conventions. Parameter values remain unchanged because their semantics can depend on the parameter.")(value, VoidError)
+}

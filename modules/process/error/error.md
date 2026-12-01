@@ -26,7 +26,7 @@ This document answers each of these directly, recording the reasoning and the al
 ### Methodology
 This document is the consolidation of two documents previously maintained in parallel: the *Error Abstraction* document (composition, identity, tooling-facing declaration, optional capability interfaces) and the *Error vs. Log* document (the Capture → Persist → Re-express translation discipline). The two were merged because they answer two halves of the same question — what an `Error` is, and what an `Error` is allowed to do when it leaves its origin layer — and forcing a reader to load two documents to assemble a single mental model produced the same scattering problem this project's documentation specification was written to eliminate.
 
-The content was arrived at through: sustained design discussion across multiple working chats, with each proposed change argued for and against rather than accepted on first suggestion; rejection of an earlier `Equivalence[Error]` method on the grounds that it duplicated the complete Type UUID comparison; rejection of a sealed-interface marker pattern after evidence accumulated that it bought no real guarantee beyond a plain exported method; correction of a host-language-specific realization detail that had been incorrectly generalized into the abstraction's canonical composition (the `ADT` family narrowing); and direct testing of the boundary-translation rule against a concrete worked example (the financial-transaction service used in the [Boundary translation](#boundary-translation) topic below) to confirm the three-step Capture → Persist → Re-express pattern actually resolves the two failure modes the rule was written to prevent.
+The content was arrived at through: sustained design discussion across multiple working chats, with each proposed change argued for and against rather than accepted on first suggestion; rejection of an earlier `Equivalence[Error]` method on the grounds that it duplicated the complete Type_Identifier comparison; rejection of a sealed-interface marker pattern after evidence accumulated that it bought no real guarantee beyond a plain exported method; correction of a host-language-specific realization detail that had been incorrectly generalized into the abstraction's canonical composition (the `ADT` family narrowing); and direct testing of the boundary-translation rule against a concrete worked example (the financial-transaction service used in the [Boundary translation](#boundary-translation) topic below) to confirm the three-step Capture → Persist → Re-express pattern actually resolves the two failure modes the rule was written to prevent.
 
 ## Explanation
 
@@ -40,8 +40,8 @@ In a realization that makes forwarding explicit, each concrete error's forwardin
 #### The composed abstractions
 Each embedded abstraction contributes a specific, non-overlapping responsibility to `Error`'s contract:
 
-- **`Type`** supplies the type-level identity machinery — the complete UUID exposed by `Identifiers`, `Field_LifeCycle` (recording whether a type is `Experimental`, `Stable`, `Deprecated`, or `EndOfLife`), the `Detail` and `Quiddity` text bundles, and the optional `ExpireInFavorOf` pointer discussed under [Identity and equality](#identity-and-equality). Without `Type`, `Error` would have no canonical identifier to compare across processes.
-- **`Field_MediaType`** supplies the serialization envelope label used when an error's `Type_Identifier` (and nothing else) is transmitted across a network boundary. It is what allows a remote receiver to dispatch on the *kind* of error without needing the full concrete type's method set in scope.
+- **`Type`** supplies the type-level identity machinery — the complete Type_Identifier exposed by `Identifiers`, `Field_LifeCycle` (recording whether a type is `Experimental`, `Stable`, `Deprecated`, or `EndOfLife`), the `Detail` and `Quiddity` text bundles, and the optional `ExpireInFavorOf` pointer discussed under [Identity and equality](#identity-and-equality). Without `Type`, `Error` would have no canonical identifier to compare across processes.
+- The Error contract composes `Type`, whose complete `Type_Identifier` is its identity and the only identity that crosses the process or network boundary.
 - Error occurrences do not compose `Nil`, `Null`, or `Empty`. Those describe reference, optional-value, and type-defined empty states. The absence of an Error result belongs to the method-result convention, not to the Error occurrence itself.
 - **Implementation intent** is not part of `Error`'s composed contract. A capsule that wants tooling to discover its intent to become an `Error` before structural satisfaction is complete implements `DeclaredAbstractions` and `Push`es `Error`, as [`Type_Implementation_Intent`](../../computer/type-implements/implements.md) requires — see [Implementation intent](#implementation-intent--tooling-facing-not-a-safety-mechanism).
 
@@ -50,11 +50,10 @@ A concrete error MAY additionally implement any of a small set of independent, o
 
 ```khayyam
 tp ErrStorageUnavailable cp {
-    Error
-    Internal    // caused by this process's own logic, not the caller's input
-    Temporary   // retrying later may succeed
 }
 ```
+
+`Error`, `Internal`, and `Temporary` are Abstractions, not Capsule members. A concrete Type meets their contracts through its declared Methods; tooling intent, when needed before the Method set is complete, is expressed through `Type_Implementation_Intent`. Capsule membership lists only separately declared Variable Types that represent state.
 
 `Internal`, `Temporary`, and `Timeout` are independent dimensions — an error may be any combination of them, or none. This lets a circuit breaker, retry policy, or alerting system reason about a *class* of errors ("is this retryable?") without needing to enumerate every concrete `Type_Identifier`, while keeping this reasoning entirely opt-in per concrete error rather than a mandatory field every error must populate.
 
@@ -66,7 +65,7 @@ tp IsTemporary ab
 tp IsTemporary mt (self IsTemporary) () (yes Boolean)
 
 tp Retry mt (self SomeService) (req Request) (result Result) (err Error) {
-    vr temporaryErr IsTemporary
+    tp temporaryErr vr { IsTemporary }
     err.As(temporaryErr)()
     temporaryErr.IsTemporary()(yes)
     yes.OnTrue(WaitAndRetry)
@@ -157,13 +156,12 @@ The storage error (`StorageConnectionError: tcp reset by peer, node 10.0.4.12:54
 
 ```khayyam
 tp Logger in "memar/process/log/logger.kh"
-
 tp Err_TransactionTemporarilyUnavailable in "org/finance/errors/transaction_unavailable.kh"
 tp LE_TransactionFailure in "org/finance/log-events/transaction_failure-log_event.kh"
 tp StorageError in "org/storage/errors/storage-error.kh"
 
 tp RecordTransaction mt (self TransactionService) (req TransactionRequest) (err Error) {
-  vr storageErr StorageError
+  tp storageErr vr { StorageError }
   storage.Save(req.TransactionRecord)(storageErr)
 
   storageErr.OnAbsent(TransactionSaved)
@@ -174,7 +172,7 @@ tp RecordTransaction mt (self TransactionService) (req TransactionRequest) (err 
   storageErr.OnPresent(TransactionStorageFailed)
   tp TransactionStorageFailed sc {
       // 1. Capture: enrich the low-level error with all available context
-      vr logEntry LE_TransactionFailure
+      tp logEntry vr { LE_TransactionFailure }
       logEntry.From(storageErr)()
       logEntry.AttachContext(self.ServerInstanceID, self.ConnectionID, req.TransactionID)()
 
@@ -219,7 +217,7 @@ An `Error` value describes an error occurrence. A method that returns `err Error
 ```khayyam
 tp Abstractions in "modules/computer/type-abstraction/protocol/abstractions.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 
 tp ErrServiceNotFound cp {
     // ... other Error methods, possibly generated ...
