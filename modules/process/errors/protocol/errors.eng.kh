@@ -22,5 +22,5 @@ tp UserActionNote mt (self Process_Errors) () (s String) {
 }
 
 tp DevActionNote mt (self Process_Errors) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use the complete Type_Identifier for direct lookup. When a URI spelling is associated with that identity, resolve it through IdentifierURIStorage.Get and then use Types.GetByIdentifier; use Process_Errors.GetByID when the caller needs the Error abstraction from its specialized catalog.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use the complete Type_Identifier for direct lookup. Use Types.GetByIdentifier for the Type subject; use Process_Errors.GetByID when the caller needs the Error abstraction from its specialized catalog.")(s, VoidError)
 }
