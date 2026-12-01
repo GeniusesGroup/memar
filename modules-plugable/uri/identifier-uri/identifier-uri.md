@@ -5,7 +5,7 @@ Labels: Draft
 # URI to Identifier
 
 ## Meaning
-A URI is a spelling that can be associated with the identity of a subject in Memar. The target of the association is the subject's `Identifier`; the URI spelling does not mint another identity, wrap the target in a second identifier, or depend on a Thing model. URI syntax is owned by [`net/uri`](../../net/uri/).
+A URI is a spelling that can be associated with the identity of a subject in Memar. The target of the association is the subject's `Identifier`; the URI spelling does not mint another identity or wrap the target in a second identifier. URI syntax is owned by [`net/uri`](../../net/uri/).
 
 ## Association
 This module owns the optional association between a URI value and an `Identifier`. A spelling may be looked up to recover its associated Identifier, and the URI values associated with an Identifier may be listed. The association record also carries the request and audit time that produced it. Whether a URI kind is valid is decided by its URI protocol; this module does not validate every URI scheme or decide what the target means.
