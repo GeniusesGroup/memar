@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Container_Count in "modules/computer/adt/container/protocol/length.kh"
+tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
+tp Container_GetElement in "modules/computer/adt/container/protocol/get-element.kh"
+tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
+tp URI_Identifier in "modules-plugable/identity/uri/protocol/uri_identifier.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
+tp URI_Identifiers ab {
+    Container_GetElement
+    Container_Count
+}
+
+tp GetURIIdentifier mt (self URI_Identifiers) (offset Container_ElementIndex) (relation URI_Identifier, err Error)
+
+tp GetNumberOfRelations mt (self URI_Identifiers) () (count NumberOfElement)

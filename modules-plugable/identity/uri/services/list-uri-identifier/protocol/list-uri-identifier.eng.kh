@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp List_URI_Identifier in "modules-plugable/identity/uri/services/list-uri-identifier/protocol/list-uri-identifier.kh"
+
+tp Domain mt (self List_URI_Identifier) () (value String) {
+    CharacterRun_From.FromCharacterRun("URI Identifier")(value, VoidError)
+}
+
+tp Summary mt (self List_URI_Identifier) () (value String) {
+    CharacterRun_From.FromCharacterRun("Lists a page of URI_Identifier relations for one Identifier")(value, VoidError)
+}
+
+tp Overview mt (self List_URI_Identifier) () (value String) {
+    CharacterRun_From.FromCharacterRun("Returns only the URI_Identifier relations whose target is the request's Identifier. The offset and limit page the result; the response carries the version count reported for that relation listing.")(value, VoidError)
+}
