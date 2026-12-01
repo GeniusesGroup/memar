@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Timeline_Placement in "modules/management/timeline/edges/event/protocol/timeline-placement.kh"
 
 tp Domain mt (self Timeline_Placement) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Timeline_Placement) () (s String) {
 }
 
 tp DevActionNote mt (self Timeline_Placement) () (s String) {
-    CharacterRun_From.FromCharacterRun("Each value is keyed on the edge by the TypeUUID of its type, never by an English word.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Each value is keyed on the edge by the Identifier of its type, never by an English word.")(s, VoidError)
 }

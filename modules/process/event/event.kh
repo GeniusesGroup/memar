@@ -2,6 +2,9 @@
 
 tp Type in "modules/computer/type/protocol/type.kh"
 tp Time in "modules/time/protocol/time.kh"
+tp dt vr { Type }
+tp time vr { Time }
+
 
 // An Event is a runtime occurrence and not a stored record: it carries the identity its Type
 // supplies and the time it occurred, and nothing else the protocol requires. Where the contract is
@@ -9,8 +12,8 @@ tp Time in "modules/time/protocol/time.kh"
 //
 //memar:impl memar/process/event/protocol.Event
 tp Event cp {
-    dt Type
-    time Time
+    dt
+    time
 }
 
 //memar:impl memar/computer/datatype/protocol.Observer_DataType

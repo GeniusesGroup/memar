@@ -12,7 +12,7 @@ This document is the framework-level home for Memar's control-flow protocol: the
 ## Introduction
 
 ### Motivation
-`IF`/`ELSE` are only a generic default: developers should prefer domain-specific conditional methods whose name expresses the actual condition (e.g. for branching on an `Error` value, instead of `IF(err.IsNull(), ...)`). Why the Khayyam grammar contains none of these mechanisms is a language-layer fact stated in Khayyam (`modules/computer/khayyam/khayyam.md`); the reasons individual constructs were refused by the grammar are recorded in this document's changelog. A framework-level protocol layer remains above the grammar facts: what rules a conditional pair must satisfy to be a well-formed protocol participant, what the standard library's success/failure branching pair should be named and where it should live, and how control flow behaves across boundary crossings where no language mechanism exists. Naming such pairs carelessly carries real readability risk: an antonym pair built by negation-prefix, such as `IfErrorOccurred`/`IfErrorNotOccurred`, is dangerously easy to misread, since the `Not`/no-`Not` difference is visually subtle both for a human skimming a diff and for an AI assistant reading code quickly.
+`IF`/`ELSE` are only a generic default: developers should prefer domain-specific conditional methods whose name expresses the actual condition (e.g. for branching on whether a method returned an error, rather than asking an `Error` occurrence whether it is null). Why the Khayyam grammar contains none of these mechanisms is a language-layer fact stated in Khayyam (`modules/computer/khayyam/khayyam.md`); the reasons individual constructs were refused by the grammar are recorded in this document's changelog. A framework-level protocol layer remains above the grammar facts: what rules a conditional pair must satisfy to be a well-formed protocol participant, what the standard library's success/failure branching pair should be named and where it should live, and how control flow behaves across boundary crossings where no language mechanism exists. Naming such pairs carelessly carries real readability risk: an antonym pair built by negation-prefix, such as `IfErrorOccurred`/`IfErrorNotOccurred`, is dangerously easy to misread, since the `Not`/no-`Not` difference is visually subtle both for a human skimming a diff and for an AI assistant reading code quickly.
 
 ## Explanation
 
@@ -42,9 +42,9 @@ tp IF in "memar/process/control-flow/if.kh"
 tp ELSE in "memar/process/control-flow/else.kh"
 tp Error in "memar/process/error/error.kh"
 
-tp CheckSomeThing mt () (data Data) (err Error) {
-  vr isValid Status
-  validator.Check(data)(isValid)
+tp CheckSomeThing mt (self DataService) (data Data) (err Error) {
+  tp isValid vr { Status }
+  self.validator.Check(data)(isValid)
 
   IF(isValid, ValidData)
   tp ValidData sc {
@@ -71,32 +71,37 @@ tp IF in "memar/process/control-flow/if.kh"
 tp ELSE in "memar/process/control-flow/else.kh"
 
 tp ProcessPayment mt (self PaymentService) (req PaymentRequest) (err Error) {
-  vr saveErr StorageError
-  storage.Save(req.Transaction)(saveErr)
+  tp transaction vr { Transaction }
+  req.Transaction()(transaction)
 
-  vr saveErrIsNull Bool
-  saveErr.IsNull()(saveErrIsNull)
+  tp saveErr vr { StorageError }
+  self.storage.Save(transaction)(saveErr)
 
-  IF(saveErrIsNull, PaymentSaved)
-  tp PaymentSaved sc {
+  tp saveFailed vr { Boolean }
+  // A method-result contract, not Error.IsNull, supplies this condition.
+  IF(saveFailed, PaymentFailed)
+  tp PaymentFailed sc {
       // ...
   }
-  ELSE(saveErrIsNull, PaymentFailed)
-  tp PaymentFailed sc {
+  ELSE(saveFailed, PaymentSaved)
+  tp PaymentSaved sc {
       // ...
   }
 }
 ```
 
-The storage result capsule itself exposes domain-named conditional methods, so the calling code reads as a sequence of named intentions rather than a generic boolean check:
+A future method-result contract may expose domain-named conditional behavior; the example below expresses the intended call shape, but its scope parameter is not yet modeled by Khayyam:
 
 ```khayyam
 tp Error in "memar/process/error/error.kh"
 tp Logger in "memar/process/log/logger.kh"
 
 tp ProcessPayment mt (self PaymentService) (req PaymentRequest) (err Error) {
-    vr saveErr StorageError
-    storage.Save(req.Transaction)(saveErr)
+    tp transaction vr { Transaction }
+    req.Transaction()(transaction)
+
+    tp saveErr vr { StorageError }
+    self.storage.Save(transaction)(saveErr)
 
     saveErr.OnAbsent(PaymentRecorded)
     tp PaymentRecorded sc {
@@ -108,9 +113,11 @@ tp ProcessPayment mt (self PaymentService) (req PaymentRequest) (err Error) {
     tp PaymentStorageFailed sc {
         // storage failed — a real error is present
         // log it with context, return a layer-appropriate error (naming and layering of this error path is an open question owned by [The Error](error.md))
-        vr logEntry StorageFailureLog
-        logEntry.From(saveErr)(logEntry)
-        logEntry.AttachContext(self.InstanceID, req.TransactionID)(logEntry)
+        tp logEntry vr { StorageFailureLog }
+        logEntry.From(saveErr)()
+        tp transactionID vr { TransactionID }
+        req.TransactionID()(transactionID)
+        logEntry.AttachContext(self.InstanceID, transactionID)()
         Logger.DispatchEvent(logEntry)()
 
         err.CloneFrom(ErrPaymentTemporarilyUnavailable)()

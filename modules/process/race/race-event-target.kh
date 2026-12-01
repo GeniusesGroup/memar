@@ -1,11 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp ADT_List in "modules/computer/adt/list/protocol/list.kh"
+tp Computer_List in "modules/computer/adt/list/protocol/computer-list.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp Event in "modules/process/event/protocol/event.kh"
 tp EventListener in "modules/process/event/protocol/event-listener.kh"
 tp EventTarget in "modules/process/event/protocol/event-target.kh"
 tp Locker in "modules/process/sync/protocol/locker.kh"
+tp sync vr { Locker }
+tp ls vr { Computer_List }
+
 
 // Race_EventTarget receives `Event` and does with it what a race detector does, which begins with
 // establishing whether the occurrence is a race report at all. The signature is the capability's
@@ -20,8 +23,8 @@ tp Locker in "modules/process/sync/protocol/locker.kh"
 //
 //memar:impl memar/process/event/protocol.EventTarget
 tp Race_EventTarget cp {
-    sync Locker
-    ls ADT_List
+    sync
+    ls
 }
 
 tp Init mt (self Race_EventTarget) () (err Error)

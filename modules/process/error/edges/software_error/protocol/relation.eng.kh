@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Software_Error_Relation in "modules/process/error/edges/software_error/protocol/relation.kh"
 
 tp Domain mt (self Software_Error_Relation) () (s String) {

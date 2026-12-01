@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Add_Placement in "modules/management/timeline/services/timeline-place/protocol/timeline-place.kh"
 
 tp Domain mt (self Add_Placement) () (s String) {

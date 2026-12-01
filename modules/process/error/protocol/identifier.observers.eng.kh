@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Observer_Error_Identifier in "modules/process/error/protocol/identifier.observers.kh"
 
 tp Domain mt (self Observer_Error_Identifier) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Observer_Error_Identifier) () (s String) {
 }
 
 tp Overview mt (self Observer_Error_Identifier) () (s String) {
-    CharacterRun_From.FromCharacterRun("Returns the complete error UUID carried by the value. Observing this identity requires no local error declaration or instance. Resolution, availability and execution are separate operations.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Returns the complete Error Identifier carried by the value. Observing this identity requires no local error declaration or instance. Resolution, availability and execution are separate operations.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Observer_Error_Identifier) () (s String) {

@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Timeline_Error_NotFound in "modules/management/timeline/errors/placement.kh"
 tp Timeline_Error_Changed in "modules/management/timeline/errors/placement.kh"
 tp Timeline_Error_SameContent in "modules/management/timeline/errors/placement.kh"
@@ -17,11 +17,11 @@ tp Summary mt (self Timeline_Error_NotFound) () (s String) {
 }
 
 tp Overview mt (self Timeline_Error_NotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("A timeline exists once its UUID is a node of any kind; this UUID is no node, so nothing can be read from it or placed in it.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A timeline exists once its Identifier is a node of any kind; this Identifier is no node, so nothing can be read from it or placed in it.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Timeline_Error_NotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("Check the UUID of the timeline.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Check the Identifier of the timeline.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Timeline_Error_NotFound) () (s String) {

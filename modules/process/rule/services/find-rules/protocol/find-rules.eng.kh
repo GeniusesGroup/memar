@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Find_Rules in "modules/process/rule/services/find-rules/protocol/find-rules.kh"
 
 tp Domain mt (self Find_Rules) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Find_Rules) () (s String) {
 }
 
 tp Overview mt (self Find_Rules) () (s String) {
-    CharacterRun_From.FromCharacterRun("Takes a subject, the Topic labels that narrow it and the most hits wanted, and returns the contents that carry the label Rule, best first. Each hit is the rule's document and anchor with its Why line. It returns no rule text: the reader opens the ones that govern the step.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Legacy service: it imports Text's private index builder, accepts Topic Labels and a caller result count, and infers Rule Content from file paths. Cross-domain subject retrieval belongs to the optional Agency List_Rules_For_Subject widget; remove this service after that contract owns the live call.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Find_Rules) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Find_Rules) () (s String) {
 }
 
 tp DevActionNote mt (self Find_Rules) () (s String) {
-    CharacterRun_From.FromCharacterRun("Task 20261108-T114321Z-21456. Ranking by word likeness is informative; Topic labels narrow it.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Legacy only. No new caller should depend on this service or its private Text index coupling.")(s, VoidError)
 }

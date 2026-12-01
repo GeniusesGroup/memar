@@ -3,7 +3,7 @@
 tp Gp_Connections in "modules/net/gp/protocol.kh"
 
 // must assign before use the package
-vr conns Gp_Connections
+tp conns vr { Gp_Connections }
 
 // TODO(go-migrate):
 /*
@@ -17,7 +17,7 @@ import (
 // must assign before use the package
 var conns Connections
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func Init(cs Connections) (err error_p.Error) {
 	if conns != nil {
 		// err =

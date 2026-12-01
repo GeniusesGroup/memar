@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
-vr VoidError in "modules/process/error/protocol/void-error.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp SRPC_Frame_Data in "modules/net/srpc/protocol/frame-data.kh"
 
 tp Domain mt (self SRPC_Frame_Data) () (s String) {
