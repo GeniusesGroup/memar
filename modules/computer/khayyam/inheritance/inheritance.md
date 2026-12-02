@@ -25,7 +25,7 @@ Inheritance and Abstraction satisfaction are separate relations. Naming a parent
 
 For example, if `X` inherits `Y` and `Y` satisfies `ABC`, the inherited contract may allow `X` at an `ABC`-typed position. If sibling Types `X` and `Y` independently satisfy `ABC`, either may be used at an `ABC`-typed position. Their common satisfaction does not make them identical or allow one to replace the other at a position specifically requiring the other's Type.
 
-The structural satisfaction rules and signature compatibility are described in [Abstraction Realization](../abstraction/abstraction.md#abstraction-realization-implicit-satisfaction) and [Polymorphism in Khayyam](../polymorphism/polymorphism.md).
+The structural satisfaction rules and signature compatibility are described in [Abstraction Realization](../khayyam.md#abstraction-realization-implicit-satisfaction) and [Polymorphism in Khayyam](../polymorphism/polymorphism.md).
 
 ## Import is not inheritance
 

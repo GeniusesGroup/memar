@@ -8,7 +8,7 @@ ID: "495592"
 ## Abstract
 This document specifies Khayyam's encapsulation model: the architectural rules governing how capsules own their state and behavior, how interaction occurs exclusively through methods, and how mutability is an intrinsic property of the capsule's own definition rather than a consumer-side keyword. The central principle is Sovereign Encapsulation — all internal fields of a capsule are strictly private, all interaction occurs via method invocation (message passing). The document also covers the rejection of tuples, closures as an inadmissible implicit-capsule syntax, primitive capsule behavioral guarantees, and the capsule-level constant model.
 
-A Capsule is a Type role whose declared members are Variable Types and whose callable behavior is expressed by Methods. Its state and interaction contract is specified here; the method signature is defined in [Method in Khayyam](../method/method.md#method-structure), and code Scope is introduced in [Khayyam](../khayyam.md#scope).
+A Capsule is a Type role whose declared members are Variable Types and whose callable behavior is expressed by Methods. Its state and interaction contract is specified here; the method signature is defined in [Method in Khayyam](../khayyam.md#method-structure), and code Scope is introduced in [Khayyam](../khayyam.md#scope).
 
 For a walk-through of the core mechanics before the detailed rules, see the [Guide](#capsules-and-methods-at-a-glance) below.
 
@@ -45,7 +45,7 @@ tp SetTimeout mt (self AppConfig) (timeout Duration) (err Error)
 
 If a capsule exposes no mutating methods, it is inherently immutable — the consumer needs no keyword to promise not to mutate it, because there is no mechanical way to do so. If a consumer needs a differently-behaving variant, that is a new capsule with a distinct identity (e.g. `MutableAppConfig` wrapping `AppConfig`), not a modifier.
 
-A capsule exposes behavior through methods. The relationship between capsules and abstractions is defined separately in the [Abstraction document](../abstraction/abstraction.md). The polymorphic dispatch strategy is defined separately in the [Polymorphism document](../polymorphism/polymorphism.md).
+A capsule exposes behavior through methods. The relationship between capsules and abstractions is defined separately in the [Abstraction document](../khayyam.md). The polymorphic dispatch strategy is defined separately in the [Polymorphism document](../polymorphism/polymorphism.md).
 
 There are no tuple types — any multi-value grouping must be a named capsule with named fields. There are no consumer-side mutability keywords (`mut`, `const`, `readonly`). All arguments to methods are passed by reference, but the capsule's internal state remains protected because all fields are hidden and mutation can only occur through explicitly exposed methods.
 
@@ -121,7 +121,7 @@ Declining to admit this implicit-capsule syntax into the grammar has real conseq
 The discomfort and verbosity of having to name a capsule for even small, single-use behaviors (e.g. a one-off sort comparator) is a real and acknowledged cost, and naming that state is what this rule buys.
 
 ### Relationship with Abstractions
-A capsule exposes behavior through methods. The relationship between capsules and abstractions is defined separately in the [Abstraction document](../abstraction/abstraction.md). This document concerns itself only with the encapsulation guarantees that make the abstraction model possible: capsules hide all internal state, and all interaction occurs through methods whose signatures the abstraction defines.
+A capsule exposes behavior through methods. The relationship between capsules and abstractions is defined separately in the [Abstraction document](../khayyam.md). This document concerns itself only with the encapsulation guarantees that make the abstraction model possible: capsules hide all internal state, and all interaction occurs through methods whose signatures the abstraction defines.
 
 ### Tuples Rejection
 Khayyam has no tuple type or tuple literal syntax (`(a, b, c)` as an anonymous, positional, multi-value type). Any time a developer needs to group multiple values together, that grouping must be a named capsule with named fields, exactly like any other domain type.

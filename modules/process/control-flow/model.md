@@ -93,7 +93,7 @@ The relation that *does* carry it already exists in this repository, under anoth
 
 Three concerns a reader will expect here are owned elsewhere, and the library deliberately does not absorb them:
 
-- **Error identity and error routing.** [The Error](../error/error.md) owns what an error is; [Method in Khayyam → Influencing and Influenced Variables](../../../modules/computer/khayyam/method/method.md#influencing-and-influenced-variables-not-inputs-and-outputs) owns the call contract that exposes the error path as an ordinary named output. [Control Flow → Error Propagation](control-flow.md#error-propagation) is explicit that this document is concerned only with how execution continues once an error has occurred.
+- **Error identity and error routing.** [The Error](../error/error.md) owns what an error is; [Method in Khayyam → Influencing and Influenced Variables](../../computer/khayyam/khayyam.md#influencing-and-influenced-variables-not-inputs-and-outputs) owns the call contract that exposes the error path as an ordinary named output. [Control Flow → Error Propagation](control-flow.md#error-propagation) is explicit that this document is concerned only with how execution continues once an error has occurred.
 - **Iteration over a collection.** `Container_Iteration` and `Container_Iterate` own it, stop-on-error included.
 - **Blocking, waiting, and scheduling.** `modules/computer/runtime/thread/protocol/scheduler-waiting.kh` and `modules/computer/runtime/protocol/blocking.kh` own them. A Flow Decision may cause a process to stop progressing; that it does so by descheduling is [Concurrency](../process.md#concurrency)'s and the runtime's, not this library's.
 
@@ -151,7 +151,7 @@ The language states three things the protocol does not carry, and each is a fact
 
 **A method names its parent type and every call writes both groups.** [Khayyam → Method Invocation Rules](../../../modules/computer/khayyam/khayyam.md#method-invocation-rules), with a call on the parent type — `W32.Sum(a, b)(total, err)` — as well as on a variable of it. The protocol's own examples write `IF(isValid, ValidData)` with no owner and no influenced group, and its handoff records that those examples stand in for wherever the owner is declared. A declaration written from those examples as printed would name no parent type.
 
-**A scope may be received as a type-level argument.** [Method → Type-level arguments for `sc` and `mt`](../../../modules/computer/khayyam/method/method.md#type-level-arguments-for-sc-and-mt) admits a `vr`, an `sc`, or an `mt` in a method's influencing group and leaves the spelling of the parameter's type unstated. The protocol assumes the branch-grouping primitive is available to a method that drives it and does not say how the driven scope is typed.
+**A scope may be received as a type-level argument.** [Method → Type-level arguments for `sc` and `mt`](../../computer/khayyam/khayyam.md#type-level-arguments-for-sc-and-mt) admits a `vr`, an `sc`, or an `mt` in a method's influencing group and leaves the spelling of the parameter's type unstated. The protocol assumes the branch-grouping primitive is available to a method that drives it and does not say how the driven scope is typed.
 
 ### What the corpus states that neither does
 Three things are true of this repository's control-flow corpus and of no document in it.

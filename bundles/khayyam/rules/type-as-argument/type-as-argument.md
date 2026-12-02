@@ -5,7 +5,7 @@ Start Date: 2026-09-29
 ID: "497406"
 ---
 # Type as Argument
-This is the rule for passing a bare type or a method value where a capsule or abstraction instance is expected. It is a governance rule of this repository: [Method in Khayyam → Type-level arguments for `sc` and `mt`](../../../../modules/computer/khayyam/method/method.md#type-level-arguments-for-sc-and-mt) states what the compiler accepts; this rule states what this repository discourages.
+This is the rule for passing a bare type or a method value where a capsule or abstraction instance is expected. It is a governance rule of this repository: [Method in Khayyam → Type-level arguments for `sc` and `mt`](../../../../modules/computer/khayyam/khayyam.md#type-level-arguments-for-sc-and-mt) states what the compiler accepts; this rule states what this repository discourages.
 
 ## The rule
 - **Bare type where a value is expected**: passing a bare type name where the signature expects a capsule or abstraction instance is a governance smell; the [Linter](../../../../modules/computer/linter/linter.md) may flag it.

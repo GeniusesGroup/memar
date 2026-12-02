@@ -9,12 +9,12 @@ This rule is a governance rule of this repository, recorded on the owner's rulin
 ## The rule
 **Inheritance exists only between abstractions, and never between capsules.** A capsule that satisfies an abstraction writes every method of it itself. Therefore:
 - A shared base type that a concrete capsule is meant to embed, extend or start from is not written. A type whose only purpose is to hand its methods to the capsules that embed it is the thing excluded, whatever it is named.
-- A capsule never declares that it takes behavior from another capsule. Satisfaction is structural and deliberate satisfaction is composition and explicit delegation ([Abstraction → What You Cannot Do](../../../../../modules/computer/khayyam/abstraction/abstraction.md#what-you-cannot-do)).
-- A requirement that capsules share is stated once as an abstraction, composed by listing abstractions inside another abstraction's block, with no behavior inherited ([Abstraction](../../../../../modules/computer/khayyam/abstraction/abstraction.md)).
+- A capsule never declares that it takes behavior from another capsule. Satisfaction is structural and deliberate satisfaction is composition and explicit delegation ([Abstraction → What You Cannot Do](../../../khayyam/khayyam.md#what-you-cannot-do)).
+- A requirement that capsules share is stated once as an abstraction, composed by listing abstractions inside another abstraction's block, with no behavior inherited ([Abstraction](../../../khayyam/khayyam.md)).
 - Where several capsules need the same behavior, each delegates explicitly, in one line, to an ordinary capsule that is not a base for them. Where the behavior is boilerplate, it is generated for each capsule, not shared by embedding.
 
 ## Why
-The language gives a capsule the sole responsibility for its own state and behavior ([Encapsulation → Sovereign Encapsulation](../../../../../modules/computer/khayyam/encapsulation/encapsulation.md#sovereign-encapsulation)), and keeps abstractions pure specification so that no behavior is routed implicitly ([Abstraction](../../../../../modules/computer/khayyam/abstraction/abstraction.md)). A base capsule reintroduces the implicit routing and the coupling between capsules that the language was designed to avoid, and a change to it changes every capsule that embeds it.
+The language gives a capsule the sole responsibility for its own state and behavior ([Encapsulation → Sovereign Encapsulation](../../../../../modules/computer/khayyam/encapsulation/encapsulation.md#sovereign-encapsulation)), and keeps abstractions pure specification so that no behavior is routed implicitly ([Abstraction](../../../khayyam/khayyam.md)). A base capsule reintroduces the implicit routing and the coupling between capsules that the language was designed to avoid, and a change to it changes every capsule that embeds it.
 
 ## What this rule finds in the sources
 The `.kh` sources are the residue of an attempt to develop these ideas in another language and are neither authority nor evidence; they are listed only so the rule is applied when they are ported.
@@ -25,5 +25,5 @@ The `.kh` sources are the residue of an attempt to develop these ideas in anothe
 ## Related artifacts
 | Artifact | Relation | Action |
 | --- | --- | --- |
-| [Abstraction](../../../../../modules/computer/khayyam/abstraction/abstraction.md) | Depends_on — pure specification, no inherited behavior | None (read) |
+| [Abstraction](../../../khayyam/khayyam.md) | Depends_on — pure specification, no inherited behavior | None (read) |
 | [Encapsulation](../../../../../modules/computer/khayyam/encapsulation/encapsulation.md) | Depends_on — a capsule owns its behavior | None (read) |

@@ -29,7 +29,7 @@ Six, and the report names which one each site is:
 
 - **`declaration`** — the name at the declaration itself.
 - **`inclusion`** — the name in a `tp {name} in "{path}"` line. The path is a URI and is never rewritten ([Khayyam → Type Inclusion (`in`) → The path is a URI](../../../../modules/computer/khayyam/khayyam.md#type-inclusion-in)).
-- **`signature`** — the name as the owner type or as a parameter type of a method's three groups ([Method in Khayyam](../../../../modules/computer/khayyam/method/method.md#method-structure)).
+- **`signature`** — the name as the owner type or as a parameter type of a method's three groups ([Method in Khayyam](../../../../modules/computer/khayyam/khayyam.md#method-structure)).
 - **`capsule-member`** — a Variable Type named in a Capsule body ([Capsule → Capsule Structure and Privacy](../../../../modules/computer/khayyam/encapsulation/encapsulation.md#capsule-structure-and-privacy)).
 - **`type-parent`** — the parent Type named by `tp Name vr { Parent }`.
 

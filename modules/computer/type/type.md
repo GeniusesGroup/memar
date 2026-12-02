@@ -159,10 +159,10 @@ This principle — graph of semantic relationships, not inheritance hierarchy �
 A Capsule is a Type role for an encapsulation boundary that owns declared state and behavior. Its contract is defined by [Type Capsule](../type-capsule/type-capsule.md); Khayyam's syntax is described in [Capsule in Khayyam](../khayyam/encapsulation/encapsulation.md).
 
 #### Method — Type as Callable Behavior
-A Method is a Type role for independently identified callable behavior. Its contract and ownership are defined by [Type Method](../type-method/type-method.md); Khayyam's declaration and call forms are described in [Method in Khayyam](../khayyam/method/method.md).
+A Method is a Type role for independently identified callable behavior. Its contract and ownership are defined by [Type Method](../type-method/type-method.md); Khayyam's declaration and call forms are described in [Method in Khayyam](../khayyam/khayyam.md).
 
 #### Abstraction — Type as Specification
-An Abstraction is a Type role for a contract that other Types may satisfy. Its requirements, composition, and conformance relationship are defined by [Type Abstraction](../type-abstraction/type-abstraction.md); Khayyam's syntax is described in [Abstraction in Khayyam](../khayyam/abstraction/abstraction.md).
+An Abstraction is a Type role for a contract that other Types may satisfy. Its requirements, composition, and conformance relationship are defined by [Type Abstraction](../type-abstraction/type-abstraction.md); Khayyam's syntax is described in [Abstraction in Khayyam](../khayyam/khayyam.md).
 
 #### Scope — Type as Semantic Boundary
 A Scope is a Type role for a semantic boundary. Its meaning is independent of a particular placement in source; the role contract is defined by [Type Scope](../type-scope/type-scope.md), and Khayyam's source form by the [Scope syntax](../khayyam/khayyam.md#scope).
