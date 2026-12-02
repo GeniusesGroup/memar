@@ -1,29 +1,36 @@
+---
+Title: "Type Abstraction"
+---
 # Type Abstraction
 
 ## Abstract
 
-An Abstraction is a Type role that identifies a behavioral contract. The Abstraction and each Type that satisfies it retain distinct identities. The role and its collection contract are declared by [abstraction.kh](protocol/abstraction.kh) and [abstractions.kh](protocol/abstractions.kh).
+An Abstraction is an identity-bearing Type role that states required callable behavior. Its role contract composes the shared Type and Method collection contracts in [abstraction.kh](protocol/abstraction.kh); the set of Abstraction Types is declared in [abstractions.kh](protocol/abstractions.kh).
 
-## Identity and satisfaction
+## Identity and requirements
 
-An Abstraction names required behavior through Method contracts. Satisfaction relates an independently identified Type to those requirements; it does not make the Type an instance of the Abstraction Type or merge their identities. In Khayyam, satisfaction is structural: the available Methods of a Type are compared with the required contracts. The complete signature-compatibility and Method-lookup algorithms are not encoded by the current role declarations, so a target's behavior alone does not settle those shared rules.
+An Abstraction has its own Type identity. Its required behavior is stated through Method contracts. A Type that satisfies those requirements retains its own identity; it does not become an instance of the Abstraction Type, and the two identities are not merged.
 
-Type inheritance is a different relation. A child Type keeps its identity while inheriting from its declared parent according to the [Variable Type](../type-variable/type-variable.md) relation. Inherited Methods can contribute to satisfaction of an Abstraction, without making the child and parent the same Type.
+Composition accumulates required Abstraction contracts. It does not create a parent-Type relation or transfer executable behavior. A composed contract preserves each included requirement's identity and makes those requirements available through the composed contract.
 
-An Abstraction contract states what a satisfying Type must provide; it is not itself an implementation of that behavior. The current role contract does not define default executable Methods. A separate declaration of implementation intent is owned by [Type Implements](../type-implements/implements.md) and does not replace satisfaction.
+The Abstraction contract is a specification of behavior. Executable behavior belongs to a satisfying Type and its Method definitions. A declaration of implementation intent, where used for tooling, is separate from actual satisfaction and belongs to [Type Implements](../type-implements/implements.md).
 
-## Signature and implementation boundary
+## Satisfaction and substitution
 
-An Abstraction's Method declarations describe required behavior; a satisfying Type supplies the behavior that fulfills those requirements. This distinction does not, by itself, decide whether a particular source form permits a concrete Type in an Abstraction-owned signature, whether a Method can have a default body, or which argument and result variations are compatible. Those are separate language and signature-contract questions. The current Abstraction protocol does not fully encode them, so callers must not infer a universal rule from one target's acceptance or rejection.
+Satisfaction relates an independently identified Type to an Abstraction's required Methods. The Type's declared and inherited Methods must meet the requirements under the applicable owner and signature-compatibility rules. Inheritance and satisfaction are different relations: a child Type inherits from a parent Type, while a Type satisfies an Abstraction by meeting its contract.
 
-## Composition and substitutability
+A value whose Type satisfies an Abstraction may be used where that Abstraction's contract is required, subject to the applicable method-call and signature rules. This is behavioral substitution; it does not make the value's Type identity equal to the Abstraction identity.
 
-Composing Abstractions accumulates their behavioral requirements. A Type satisfying the composed contract may be used where one of its included requirements is needed, provided the applicable signature-compatibility relation holds. Composition does not create a parent Type relation, transfer executable behavior, or change participant identity.
+The full compatibility and lookup rules remain open in the shared Method contract. A narrower influencing Type is not automatically substitutable for a broader required position. A result Type's compatibility likewise depends on how the result is produced and observed. Neither substitution claim follows from composition alone.
 
 ## Parameterized contracts
 
-A parameterized Abstraction can relate several positions to the same Type selected for a use of that contract. This is a relation among positions in the contract; it does not create a new Type definition, Type_Identifier, runtime value, or instance. Examples of the shared contracts are declared in [assignment.kh](protocol/assignment.kh), [default-value.kh](protocol/default-value.kh), and [assignment-default-value.kh](protocol/assignment-default-value.kh).
+A parameterized Abstraction can relate several positions to the same Type selected for a use of that contract. This same-Type relation is distinct from behavioral satisfaction, which admits Types by meeting an Abstraction's required behavior.
 
-## Source and realization boundary
+A parameterized contract does not by itself imply a general-purpose generic system, a new Type identity, an instance, or a runtime value. Type parameters, dimensions, encoded lengths, and other compile-time facts are not interchangeable merely because they may all appear as parameters in some model. Each relation belongs to the concern whose contract must preserve it.
 
-Khayyam expresses the Abstraction role with its source declaration form. The source-role index is in the [Khayyam guide](../khayyam/khayyam.md), and an actual declaration and composition are visible in [error.kh](../../process/error/protocol/error.kh). The meaning of Abstraction identity, its requirements, and satisfaction belongs here; parsing and semantic analysis belong to the Compiler, while dispatch and execution belong to the selected realization.
+## Limits of the contract
+
+This role does not by itself select dispatch, provide a shared default implementation, determine a foreign calling convention, or guarantee that a particular Compiler or target implements every compatible substitution. The shared Type Abstraction contract must state those guarantees before a realization's behavior can be generalized.
+
+Behavioral conformance and a parameterized same-Type relation are distinct forms of polymorphism. Their formal equivalence is not assumed; any such claim must compare the rules and assumptions of the particular systems involved.

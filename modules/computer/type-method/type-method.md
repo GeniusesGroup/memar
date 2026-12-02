@@ -1,35 +1,36 @@
+---
+Title: "Type Method"
+---
 # Type Method
 
 ## Abstract
 
-A Method is a Type role for callable behavior. Its shared contract is declared by [method.kh](protocol/method.kh); the collection of Method Types is declared by [methods.kh](protocol/methods.kh).
+A Method is an identity-bearing Type role for callable behavior. Its shared role contract and collection contract are declared in [method.kh](protocol/method.kh) and [methods.kh](protocol/methods.kh).
 
-## Identity and ownership
+## Method identity and ownership
 
-A Method Type has its own Type identity. Its receiver names the Type to which the callable behavior belongs; the receiver Type and Method Type remain distinct. Declaring or calling a Method does not create another Method Type.
+A Method definition has its own Type identity. Its receiver relation identifies the Type that owns the callable behavior. The Method Type and receiver Type remain distinct identities. Reaching a Method through a related Type does not transfer the Method definition or merge either Type's identity.
 
-One Method definition has one owner. A child Type may gain access to an inherited Method through its declared parent relation, while the Method definition remains at its original owner. Inheritance does not copy the definition or merge the identities of the participating Types. The distinction between a Method's definition owner and the Type through which it is found is important when specifying lookup or override behavior.
+A Method has one definition owner. A child Type may expose an inherited Method under the applicable inheritance and lookup relation; that availability does not copy the definition. Whether an inherited Method can be replaced, how a same-named Method is selected, and whether a method is overridden are separate lookup and compatibility questions.
 
-## Signature positions
+## Callable contract
 
-A Method contract relates a receiver to named signature positions. Khayyam source declarations arrange positions in two groups; actual declarations and calls are visible in [time.kh](../../time/protocol/time.kh) and [epoch.kh](../../time/protocol/epoch.kh). The groups preserve the source's position ordering, but their names do not by themselves define value construction, reference passing, aliasing, mutation, or delivery guarantees.
+A Method contract relates an owner to named signature positions in two ordered groups: influencing positions and influenced positions. These are roles of positions in one callable contract, not permanent categories of a Type or Variable. A position's declared Type constrains the contract; the position role alone does not specify how a value is created, passed, referenced, stored, or returned.
 
-“Influencing” and “influenced” describe the roles assigned to signature positions in the call contract. They do not permanently classify a Variable, and they do not establish who creates an instance or where a result arrives. Those responsibilities belong to the Variable, Memory/Reference, Construction, and runtime contracts that define them.
+The meaning of a position's Type comes from the Type contract it names. Type-level arguments, where a contract admits them, remain distinct from runtime values. Signature compatibility must account for the direction and use of each position; a narrower Type is not automatically compatible merely because it relates to a broader Type or satisfies an Abstraction.
 
-Some argument positions may admit a Type-level argument such as a Scope or Method Type. The Compiler owns how a source position is classified and analyzed; see [An argument position may hold a variable or a type](../compiler/compiler.md#an-argument-position-may-hold-a-variable-or-a-type).
+The shared Method protocol currently states that Method is a Type role and exposes its receiver relation. The shared Method collection provides an ordered collection surface. It does not yet encode the complete structure of signature positions or their compatibility rules. Those are explicit modeling gaps, not guarantees to infer from one compiler or target.
 
-## Declaration, call, and execution
+## Definition, call, and execution
 
-A Method definition, one source occurrence of a call, and one execution of that call are different things. A call uses an existing Method Type; an execution may create an activation with local state. Activation identity, scheduling, storage, and reclamation belong to Process, Runtime, and Memory.
+A Method definition, an occurrence that calls it, and an execution of that call are different entities. The definition has Type identity. The call refers to a Method under a receiver and call contract. An execution may have an activation and local state, whose identity and lifetime belong to runtime and memory domains.
 
-Khayyam's call forms and the two ordered argument groups are shown in the linked source declarations. A call is resolved and analyzed by the Compiler; a target determines its realization. A Method Type does not prescribe whether a call is inlined, dispatched indirectly, or represented as a runtime object.
+A Method contract does not prescribe direct versus indirect dispatch, inlining, scheduling, storage, or reclamation. Compiler and target contracts own those realizations. A callable contract also does not, by itself, define a foreign calling convention or linker protocol.
 
-## Body presence
+## Relationship to Abstraction
 
-A declaration with no body and a declaration with an explicit empty body are distinct source forms. Their distinction is visible to language analysis. Whether an absent body means an external provision, an abstract requirement, or another owner-supplied realization depends on the contract that owns the Method; the Type Method role alone does not define a foreign calling convention or linker protocol.
+An Abstraction may require Method contracts. A Method definition can satisfy such a requirement when the applicable owner and signature relations hold. Method ownership and Abstraction satisfaction are distinct relations; the Method role does not itself assert that a Method satisfies any particular Abstraction.
 
-An Abstraction uses Methods to state required behavior. Which Method bodies a particular source role admits belongs to the Abstraction and Compiler contracts, not to the identity of a Method Type.
+## Open contract questions
 
-## Signature compatibility and lookup
-
-The current Method role protocol does not encode the complete relation between a receiver and its positions, compatibility between a required and candidate signature, or how same-named inherited Methods are resolved. Those are shared contract gaps: a target's current behavior is evidence about that realization, not by itself a guarantee of the Type Method model.
+The shared role declarations do not settle full signature representation, compatibility for influencing and influenced positions, lookup across inherited Methods, replacement/override rules, or result-position variance. These require a shared contract before they can be treated as universal Type Method guarantees.
