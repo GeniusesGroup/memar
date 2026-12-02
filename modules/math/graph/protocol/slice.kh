@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Graph_Node in "modules/math/graph/protocol/node.kh"
+tp Graph_Edge in "modules/math/graph/protocol/edge.kh"
+
+tp Graph_Slice ab
+
+tp GetSourceNode mt (self Graph_Slice) () (node Graph_Node)
+
+tp GetEdge mt (self Graph_Slice) () (edge Graph_Edge)
+
+tp GetTargetNode mt (self Graph_Slice) () (node Graph_Node)

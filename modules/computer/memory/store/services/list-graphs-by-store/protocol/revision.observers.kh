@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Store_Graph_Catalog_Revision in "./revision.kh"
+
+tp Observer_Store_Graph_Catalog_Revision ab
+
+tp GetRevision mt (self Observer_Store_Graph_Catalog_Revision) () (revision Store_Graph_Catalog_Revision)

@@ -19,7 +19,7 @@ class Bad(enum.Enum):
     ORDER = 'BadOrder'
 
     def summary(self) -> str:
-        return {Bad.LAYOUT: 'a layout that does not match the bound layout for the relation', Bad.LIMIT: 'a limit below one', Bad.REF: 'a side_ref that is not of the form or is not held', Bad.PATTERN: 'a pattern that is not of the form', Bad.EDGE: 'an edge that is not of the form', Bad.RELATION: 'a relation that is not a complete Type_Identifier', Bad.SIDE: 'a side that is not the Type_Identifier envelope', Bad.FIELDS: 'edge fields that are not a Type_Identifier-keyed map', Bad.ORDER: 'an order by a field with no bound type registry, with a cursor, or with a type that does not declare an order'}[self]
+        return {Bad.LAYOUT: 'a layout that does not match the bound layout for the relation', Bad.LIMIT: 'a limit below one', Bad.REF: 'a side_ref that is not of the form or is not held', Bad.PATTERN: 'a pattern that is not of the form', Bad.EDGE: 'an edge that is not of the form', Bad.RELATION: 'a relation that is not a complete Type_Identifier', Bad.SIDE: 'a side that is not the Type_Identifier envelope', Bad.FIELDS: 'a Fields payload that is not valid for the selected operation', Bad.ORDER: 'an order by a field with no bound type registry, with a cursor, or with a type that does not declare an order'}[self]
 
 class Graph_Error_Changed(Exception):
     pass

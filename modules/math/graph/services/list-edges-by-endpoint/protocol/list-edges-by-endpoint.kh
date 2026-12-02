@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_List_Edges_By_Endpoint in "./request.observers.kh"
+tp Observer_Response_List_Edges_By_Endpoint in "./response.observers.kh"
+tp Error_Graph_QueryStale in "modules/math/graph/errors/error-graph-query-stale.kh"
+tp Error_Graph_QueryLimitInvalid in "modules/math/graph/errors/error-graph-query-limit-invalid.kh"
+
+tp List_Edges_By_Endpoint ab {
+	Service
+	Observer_Request_List_Edges_By_Endpoint
+	Observer_Response_List_Edges_By_Endpoint
+}

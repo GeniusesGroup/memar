@@ -85,6 +85,9 @@ class Store(Protocol):
     limits: Limits
     capabilities: frozenset[Capability]
 
+    def get_store_identifier(self) -> bytes:
+        ...
+
     def get(self, addresses: Sequence[bytes]) -> list[Read] | Refused:
         ...
 

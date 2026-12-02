@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Edge in "modules/math/graph/protocol/edge.observers.kh"
+
+tp Summary mt (self Observer_Edge) () (s String) {
+    CharacterRun_From.FromCharacterRun("مشاهده‌گر یال گراف")(s, VoidError)
+}
+
+tp Overview mt (self Observer_Edge) () (s String) {
+    CharacterRun_From.FromCharacterRun("عنصر نوع‌دار یال را مشاهده می‌کند. Type و Identifier نمونهٔ یال دو مقدار جدا هستند؛ ساختار دو سر در قرارداد یال تعیین می‌شود.")(s, VoidError)
+}

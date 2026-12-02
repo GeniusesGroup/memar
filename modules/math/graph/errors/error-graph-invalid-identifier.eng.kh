@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Graph_InvalidIdentifier in "modules/math/graph/errors/error-graph-invalid-identifier.kh"
+
+tp Domain mt (self Error_Graph_InvalidIdentifier) () (s String) {
+    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+}
+
+tp Summary mt (self Error_Graph_InvalidIdentifier) () (s String) {
+    CharacterRun_From.FromCharacterRun("A fallible Graph operation was given an uninitialized identity.")(s, VoidError)
+}
+
+tp Overview mt (self Error_Graph_InvalidIdentifier) () (s String) {
+    CharacterRun_From.FromCharacterRun("Fallible Graph methods that require a Graph, Node, Edge or edge-field Type identity refuse this error when the corresponding Identifier is uninitialized. ContainsNode and ContainsEdge are total predicates and return false for an uninitialized identifier. The all-zero initialized identifier is valid.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Error_Graph_InvalidIdentifier) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use an initialized identifier for the Graph, Node, Edge or edge-field Type the operation requires.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Error_Graph_InvalidIdentifier) () (s String) {
+    CharacterRun_From.FromCharacterRun("Check the identifier's initialization state; do not reject an initialized all-zero identifier.")(s, VoidError)
+}

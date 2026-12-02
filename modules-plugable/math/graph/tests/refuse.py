@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
-from modules.identity.identifier.spelling import parse, text
+from modules.identity.identifier.spelling import specimen, text
 TIER = 'unit'
 BUDGET_SECONDS = 60
 import json
@@ -22,13 +22,14 @@ Refusal = _m_store.Refusal
 Refused = _m_store.Refused
 Graph_Store = _m_graph.Graph_Store
 Graph_PutEdge = _m_graph.Graph_PutEdge
+Graph_GetSideQuery = _m_graph.Graph_GetSideQuery
 LAYOUT_COMPACT = _m_graph.LAYOUT_COMPACT
 Bad = _m_errors.Bad
-REL = parse('20000101-T000000.000000000Z-00000000000000a1')
-REV = parse('20000101-T000000.000000000Z-00000000000000a2')
-FIELD = text(parse('20000101-T000000.000000000Z-00000000000000f1'))
-FROM = parse('20000101-T000000.000000000Z-00000000000000aa')
-TO = parse('20000101-T000000.000000000Z-00000000000000bb')
+REL = specimen(0xa1)
+REV = specimen(0xa2)
+FIELD = text(specimen(0xf1))
+FROM = specimen(0xaa)
+TO = specimen(0xbb)
 
 class RefuseNonGraph(unittest.TestCase):
 
@@ -39,10 +40,22 @@ class RefuseNonGraph(unittest.TestCase):
         self.assertEqual(answer.reason, Refusal.MALFORMED)
         self.assertEqual(answer.detail, Bad.RELATION.summary())
 
-    def test_identifier_relation_with_english_field_keys_is_refused(self) -> None:
+    def test_typed_fields_payload_is_stored_opaquely(self) -> None:
         g = Graph_Store(_m_volatile.Volatile(), LAYOUT_COMPACT)
-        fields = json.dumps({'priority': 9}).encode('utf-8')
+        fields = json.dumps([{
+            'type_identifier': text(specimen(0xb1)),
+            'format': 'utf-8',
+            'encoded': 'cHJpb3JpdHk=',
+        }], separators=(',', ':')).encode('utf-8')
         answer = g.put_edge(Graph_PutEdge(LAYOUT_COMPACT, FROM, REL, TO, REV, fields))
+        self.assertIsInstance(answer, bytes)
+        stored = g.get_side(Graph_GetSideQuery(FROM, REL, TO))
+        self.assertTrue(stored.Found)
+        self.assertEqual(stored.Fields, fields)
+
+    def test_non_bytes_fields_are_refused(self) -> None:
+        g = Graph_Store(_m_volatile.Volatile(), LAYOUT_COMPACT)
+        answer = g.put_edge(Graph_PutEdge(LAYOUT_COMPACT, FROM, REL, TO, REV, 'not bytes'))
         self.assertIsInstance(answer, Refused)
         self.assertEqual(answer.detail, Bad.FIELDS.summary())
 

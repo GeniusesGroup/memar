@@ -1,6 +1,6 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
-from modules.identity.identifier.spelling import parse, text
+from modules.identity.identifier.spelling import specimen, text
 TIER = 'unit'
 BUDGET_SECONDS = 60
 COST = {'subprocesses': 0, 'writes_files': False, 'clock_waits': False}
@@ -25,11 +25,11 @@ Graph_Store = _m_graph.Graph_Store
 Graph_PutEdge = _m_graph.Graph_PutEdge
 Graph_ListSidesQuery = _m_graph.Graph_ListSidesQuery
 LAYOUTS = (_m_graph.LAYOUT_COMPACT, _m_graph.LAYOUT_PER_EDGE)
-REL = parse('20000101-T000000.000000000Z-0000000000000001')
-REV = parse('20000101-T000000.000000000Z-0000000000000002')
-NUMBER = parse('20000101-T000000.000000000Z-00000000000000f1')
-UNORDERED = parse('20000101-T000000.000000000Z-00000000000000f2')
-UNREGISTERED = parse('20000101-T000000.000000000Z-00000000000000f3')
+REL = specimen(1)
+REV = specimen(2)
+NUMBER = specimen(0xf1)
+UNORDERED = specimen(0xf2)
+UNREGISTERED = specimen(0xf3)
 
 class Number:
     type_id = NUMBER

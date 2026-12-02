@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph in "modules/math/graph/protocol/graph.kh"
+
+tp Domain mt (self Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+}
+
+tp Summary mt (self Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("An independently identified finite directed multigraph.")(s, VoidError)
+}
+
+tp Overview mt (self Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("A Graph is a finite directed multigraph with one identity, a finite set of Nodes and a finite set of Edges. A Node and an Edge each have an independent identity; a Node may have no incident Edge. The Graph owns the incidence relation: each member Edge identity is associated with exactly one ordered pair of member Nodes. Equal endpoint identifiers form a loop; distinct Edge identifiers allow parallel Edges between the same Nodes. Node and Edge identifiers are unique within their respective sets and remain stable while members. The Graph identity distinguishes this Graph instance from other Graph instances and is not an address used to locate it. A Graph_Edge contains its own identifier and runtime Fields but no endpoint values. A Graph_Slice is a derived value containing exactly one directed Edge and its source and target Nodes; it has no independent identity or membership apart from that Edge. AddEdge accepts a Graph_Slice, requires its Edge identifier to be absent and both endpoint Nodes to be members, and adds the Edge plus its incidence as one graph change. A rejected mutation leaves the Graph unchanged. GetSliceForEdge retrieves that derived value by Edge identifier and refuses a missing Edge. Adjacent(source, target) returns true exactly when both Nodes are members and at least one Edge runs from source to target; it returns false when both Nodes are members and no such Edge exists, and refuses a missing Node. OutgoingNeighbors(source) returns the set of distinct targets of outgoing Edges, including the source once for a loop, and refuses a missing source. VisitOutgoingSlices(source, visitor) refuses a missing source with Error_Graph_NodeNotFound; an existing source with no outgoing Edges invokes no callback and succeeds. Otherwise, it offers each outgoing Graph_Slice exactly once while the visitor continues, including a loop once and distinct parallel Edges separately; iteration order is unspecified. The source Node in each offered slice is the requested source. A callback returning visitNext=false and no Error stops early and succeeds. If a callback returns an Error, traversal stops immediately and that same Error is returned; earlier callback effects remain. The Graph is not mutated during the call; behavior is unspecified if the callback or another caller mutates it while traversal is active. Removing a Node with any incoming, outgoing or loop Edge is refused; remove its incident Edges first. Removing an Edge also removes its incidence but leaves its endpoint Nodes. Each Edge carries one ordered Fields collection of typed runtime values. SetEdgeFields replaces that complete collection atomically; it does not address members by a per-value identity.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Graph) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

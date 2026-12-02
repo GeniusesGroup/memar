@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph_Node in "modules/math/graph/protocol/node.kh"
+
+tp Domain mt (self Graph_Node) () (s String) {
+    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+}
+
+tp Summary mt (self Graph_Node) () (s String) {
+    CharacterRun_From.FromCharacterRun("An independently identified vertex of a Graph.")(s, VoidError)
+}
+
+tp Overview mt (self Graph_Node) () (s String) {
+    CharacterRun_From.FromCharacterRun("A Graph_Node is a member of one Graph's node set. Its Graph_Node_Identifier identifies this Node instance; its nominal Type identity is separate and identifies the Type of the Node value. The Node identity is independent of incident Edges, so an isolated Node is valid, and remains stable while it is a member of the Graph.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Graph_Node) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Graph_Node) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

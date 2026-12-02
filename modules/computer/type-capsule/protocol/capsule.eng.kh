@@ -14,7 +14,7 @@ tp Summary mt (self Computer_Capsule) () (s String) {
 }
 
 tp Overview mt (self Computer_Capsule) () (s String) {
-    CharacterRun_From.FromCharacterRun("Computer_Capsule exposes the Variable Type identities listed by a Capsule Type through Observer_Declared_Fields, alongside Methods and Type behavior. Each Variable Type has its own Type_Identifier and an independently identified parent Type. A runtime Capsule instance exposes references associated with its declared members through Fields; runtime instance, binding, and reference identities are owned outside Variable. Each Capsule Type owns the structure and rules of its data; Field provides the shared membership and traversal views, while Memory/Reference owns reference binding. Type_Use_Authorization is an independent optional Type policy, not service-invocation authorization or a required part of every Type.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Computer_Capsule exposes the Variable Type identities declared by a Capsule Type and its declared Methods. Declared_Fields is the definition-time membership view; runtime values and their Fields collections are owned by the applicable runtime/value domain. Variable Types keep their own Type_Identifier, distinct from their parent Type identities.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Computer_Capsule) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Computer_Capsule) () (s String) {
 }
 
 tp DevActionNote mt (self Computer_Capsule) () (s String) {
-    CharacterRun_From.FromCharacterRun("Expose schema membership in Variable Types through Observer_Declared_Fields. Do not treat a Type identity as an instance or a runtime reference.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Expose declared Variable Types and Methods through the Capsule Type contract.")(s, VoidError)
 }

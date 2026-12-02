@@ -11,6 +11,8 @@ tp Error_Store_Refusal in "modules/computer/memory/store/errors/errors.kh"
 tp Error_Store_Malformed in "modules/computer/memory/store/errors/errors.kh"
 tp Error_Store_TooLarge in "modules/computer/memory/store/errors/errors.kh"
 tp Error_Store_NotAtomic in "modules/computer/memory/store/errors/errors.kh"
+tp Error_Store_GraphCatalogStale in "modules/computer/memory/store/errors/error-store-graph-catalog-stale.kh"
+tp Error_Store_GraphCatalogLimitInvalid in "modules/computer/memory/store/errors/error-store-graph-catalog-limit-invalid.kh"
 
 tp Domain mt (self Error_Store_Unavailability) () (s String) {
     CharacterRun_From.FromCharacterRun("Memory Store")(s, VoidError)
@@ -170,4 +172,20 @@ tp UserActionNote mt (self Error_Store_NotAtomic) () (s String) {
 
 tp DevActionNote mt (self Error_Store_NotAtomic) () (s String) {
     CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp Domain mt (self Error_Store_GraphCatalogStale) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memory Store")(s, VoidError)
+}
+
+tp Summary mt (self Error_Store_GraphCatalogStale) () (s String) {
+    CharacterRun_From.FromCharacterRun("The Store Graph catalog changed after the first page, so restart the listing.")(s, VoidError)
+}
+
+tp Domain mt (self Error_Store_GraphCatalogLimitInvalid) () (s String) {
+    CharacterRun_From.FromCharacterRun("Memory Store")(s, VoidError)
+}
+
+tp Summary mt (self Error_Store_GraphCatalogLimitInvalid) () (s String) {
+    CharacterRun_From.FromCharacterRun("The page limit must be between 1 and 256, inclusive.")(s, VoidError)
 }

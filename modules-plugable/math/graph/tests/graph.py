@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
-from modules.identity.identifier.spelling import parse, text
+from modules.identity.identifier.spelling import specimen, text
 TIER = 'unit'
 BUDGET_SECONDS = 60
 import ast
@@ -48,14 +48,14 @@ DIRECTION_IN = _m_graph.DIRECTION_IN
 DIRECTION_EITHER = _m_graph.DIRECTION_EITHER
 PATH_TRAIL = _m_graph.PATH_TRAIL
 PATH_ACYCLIC = _m_graph.PATH_ACYCLIC
-REL = parse('20000101-T000000.000000000Z-0000000000000001')
-REV = parse('20000101-T000000.000000000Z-0000000000000002')
-REL_A = parse('20000101-T000000.000000000Z-00000000000000a1')
-REV_A = parse('20000101-T000000.000000000Z-00000000000000a2')
-REL_B = parse('20000101-T000000.000000000Z-00000000000000b1')
-REV_B = parse('20000101-T000000.000000000Z-00000000000000b2')
-FIELD = text(parse('20000101-T000000.000000000Z-00000000000000f1'))
-MISSING = parse('20000101-T000000.000000000Z-00000000000000c1')
+REL = specimen(1)
+REV = specimen(2)
+REL_A = specimen(0xa1)
+REV_A = specimen(0xa2)
+REL_B = specimen(0xb1)
+REV_B = specimen(0xb2)
+FIELD = text(specimen(0xf1))
+MISSING = specimen(0xc1)
 
 def opened(layout: int=LAYOUT_COMPACT) -> Any:
     return Graph_Store(Volatile(), layout)

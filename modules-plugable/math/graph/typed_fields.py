@@ -15,105 +15,99 @@ Bad = _m_errors.Bad
 Refusal = _m_graph.Refusal
 Refused = _m_graph.Refused
 
+
 @dataclass(frozen=True)
 class _Binding:
-    new_variable: Callable[[bytes, Any], Any]
-    get_value: Callable[[Any], Any]
-    new_value: Callable[[], Any]
+    new_instance: Callable[[], Any]
     codec: Any
 
-class _Graph_Variable_Codecs:
-    """Bind declaration identities to Variables and declared-value Types to Codecs."""
+
+@dataclass(frozen=True)
+class _Legacy_Binding:
+    target_type_id: bytes
+    new_instance: Callable[[], Any]
+    codec: Any
+
+
+class _Graph_Typed_Fields_Codecs:
+    """Bind each value Type and codec format to a fresh-instance factory.
+
+    Types lookup resolves the Type definition; it does not instantiate a value.
+    The explicit factory supplies that separate construction step. Each persisted
+    member records its Type_Identifier, codec format, and encoded value bytes.
+    """
 
     def __init__(self, types: Any) -> None:
         self._types = types
-        self._bindings: dict[tuple[bytes, bytes, str], _Binding] = {}
+        self._bindings: dict[tuple[bytes, str], _Binding] = {}
+        self._legacy_bindings: dict[tuple[bytes, bytes, str], _Legacy_Binding] = {}
 
-    def _registered_value_type(self, declaration_type_id: bytes) -> bytes | None:
-        declaration = self._types.get_by_id(declaration_type_id)
-        if isinstance(declaration, (Unknown, Identifier_Error_InvalidBytes)):
-            return None
-        get_value_type = getattr(declaration, 'get_declared_value_type_identifier', None)
-        if not callable(get_value_type):
-            return None
-        try:
-            value_type_id = get_value_type()
-        except Exception:
-            return None
-        if not isinstance(value_type_id, bytes):
-            return None
-        value_type = self._types.get_by_id(value_type_id)
-        if isinstance(value_type, (Unknown, Identifier_Error_InvalidBytes)):
-            return None
-        return value_type_id
+    def _registered_type(self, type_id: bytes) -> bool:
+        return not isinstance(self._types.get_by_id(type_id), (Unknown, Identifier_Error_InvalidBytes))
 
-    def register(
-        self,
-        declaration_type_id: bytes,
-        value_type_id: bytes,
-        format_name: str,
-        new_variable: Callable[[bytes, Any], Any],
-        get_value: Callable[[Any], Any],
-        new_value: Callable[[], Any],
-        codec: Any,
-    ) -> None:
-        declared_value_type_id = self._registered_value_type(declaration_type_id)
-        value_type = self._types.get_by_id(value_type_id)
+    def register(self, type_id: bytes, format_name: str, new_instance: Callable[[], Any], codec: Any) -> None:
         if (
-            declared_value_type_id != value_type_id
-            or isinstance(value_type, (Unknown, Identifier_Error_InvalidBytes))
-            or not isinstance(format_name, str)
-            or not format_name
-            or not callable(new_variable)
-            or not callable(get_value)
-            or not callable(new_value)
+            not isinstance(type_id, bytes) or not self._registered_type(type_id)
+            or not isinstance(format_name, str) or not format_name
+            or not callable(new_instance)
             or not callable(getattr(codec, 'encode', None))
             or not callable(getattr(codec, 'decode', None))
         ):
             raise ValueError(Bad.FIELDS.summary())
-        key = (declaration_type_id, value_type_id, format_name)
+        key = (type_id, format_name)
         if key in self._bindings:
             raise ValueError(Bad.FIELDS.summary())
-        self._bindings[key] = _Binding(new_variable, get_value, new_value, codec)
+        self._bindings[key] = _Binding(new_instance, codec)
 
-    def encode_fields(self, variables: Any, formats: dict[bytes, str]) -> bytes | Refused:
+    def register_legacy(
+        self,
+        declaration_type_id: bytes,
+        value_type_id: bytes,
+        target_type_id: bytes,
+        format_name: str,
+        new_instance: Callable[[], Any],
+        codec: Any,
+    ) -> None:
+        """Register conversion for the older declaration/value-Type payload."""
+        declaration = self._types.get_by_id(declaration_type_id)
+        get_value_type = getattr(declaration, 'get_declared_value_type_identifier', None)
+        if (
+            isinstance(declaration, (Unknown, Identifier_Error_InvalidBytes))
+            or not callable(get_value_type) or get_value_type() != value_type_id
+            or not self._registered_type(target_type_id)
+            or not isinstance(format_name, str) or not format_name
+            or not callable(new_instance)
+            or not callable(getattr(codec, 'decode', None))
+        ):
+            raise ValueError(Bad.FIELDS.summary())
+        key = (declaration_type_id, value_type_id, format_name)
+        if key in self._legacy_bindings:
+            raise ValueError(Bad.FIELDS.summary())
+        self._legacy_bindings[key] = _Legacy_Binding(target_type_id, new_instance, codec)
+
+    def encode_fields(self, values: Any, formats: dict[bytes, str]) -> bytes | Refused:
         encoded: list[dict[str, str]] = []
-        seen_variable_ids: set[bytes] = set()
-        for variable in variables:
-            declaration_type_id = getattr(variable, 'type_id', None)
-            variable_id = getattr(variable, 'variable_id', None)
-            if (
-                not isinstance(declaration_type_id, bytes)
-                or not isinstance(variable_id, bytes)
-                or isinstance(self._types.get_by_id(declaration_type_id), (Unknown, Identifier_Error_InvalidBytes))
-            ):
-                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            value_type_id = self._registered_value_type(declaration_type_id)
-            format_name = formats.get(value_type_id) if value_type_id is not None else None
-            binding = self._bindings.get((declaration_type_id, value_type_id, format_name)) if isinstance(format_name, str) and value_type_id is not None else None
+        for value in values:
+            type_id = self._type_id_of(value)
             try:
-                key = text(declaration_type_id)
-                variable_spelling = text(variable_id)
-            except (ValueError, Identifier_Error_InvalidBytes, Identifier_Error_InvalidValue):
+                spelling = text(type_id)
+            except (ValueError, Identifier_Error_InvalidBytes, Identifier_Error_InvalidValue, TypeError):
                 return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            if binding is None or variable_id in seen_variable_ids:
+            format_name = formats.get(type_id)
+            binding = self._bindings.get((type_id, format_name)) if isinstance(format_name, str) else None
+            if not isinstance(type_id, bytes) or not self._registered_type(type_id) or binding is None:
                 return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
             try:
-                value = binding.get_value(variable)
-                if getattr(value, 'type_id', None) != value_type_id:
-                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
                 source = binding.codec.encode(value)
             except Exception:
                 return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
             if not isinstance(source, bytes):
                 return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
             encoded.append({
-                'declaration_type_identifier': key,
-                'variable_identifier': variable_spelling,
+                'type_identifier': spelling,
                 'format': format_name,
                 'encoded': base64.b64encode(source).decode('ascii'),
             })
-            seen_variable_ids.add(variable_id)
         return json.dumps(encoded, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode('utf-8')
 
     def decode_fields(self, payload: bytes) -> list[Any] | Refused:
@@ -123,49 +117,69 @@ class _Graph_Variable_Codecs:
             return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
         if not isinstance(values, list):
             return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-        variables: list[Any] = []
-        seen_variable_ids: set[bytes] = set()
-        for encoded_value in values:
-            try:
-                if not isinstance(encoded_value, dict) or set(encoded_value) != {
-                    'declaration_type_identifier', 'variable_identifier', 'format', 'encoded'
-                }:
-                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-                declaration_type_id = parse(encoded_value['declaration_type_identifier'])
-                variable_id = parse(encoded_value['variable_identifier'])
-            except (ValueError, Identifier_Error_InvalidBytes, Identifier_Error_InvalidValue, TypeError):
+        restored: list[Any] = []
+        for item in values:
+            if not isinstance(item, dict):
                 return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            if variable_id in seen_variable_ids:
+            if set(item) == {'type_identifier', 'format', 'encoded'}:
+                result = self._decode_typed(item['type_identifier'], item['format'], item['encoded'])
+            elif set(item) == {'declaration_type_identifier', 'variable_identifier', 'format', 'encoded'}:
+                result = self._decode_legacy(item)
+            else:
                 return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            if isinstance(self._types.get_by_id(declaration_type_id), (Unknown, Identifier_Error_InvalidBytes)):
+            if isinstance(result, Refused):
+                return result
+            restored.append(result)
+        return restored
+
+    def _decode_typed(self, type_spelling: Any, format_name: Any, encoded: Any) -> Any | Refused:
+        try:
+            type_id = parse(type_spelling)
+        except (ValueError, Identifier_Error_InvalidBytes, Identifier_Error_InvalidValue, TypeError):
+            return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+        binding = self._bindings.get((type_id, format_name)) if isinstance(format_name, str) else None
+        if not self._registered_type(type_id) or binding is None or not isinstance(encoded, str):
+            return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+        try:
+            source = base64.b64decode(encoded, validate=True)
+            instance = binding.new_instance()
+            if self._type_id_of(instance) != type_id:
                 return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            value_type_id = self._registered_value_type(declaration_type_id)
-            if value_type_id is None:
+            result = binding.codec.decode(instance, source)
+            if result is not None:
+                return result
+        except Exception:
+            return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+        return instance
+
+    def _decode_legacy(self, item: dict[str, Any]) -> Any | Refused:
+        try:
+            declaration_type_id = parse(item['declaration_type_identifier'])
+        except (ValueError, Identifier_Error_InvalidBytes, Identifier_Error_InvalidValue, TypeError):
+            return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+        declaration = self._types.get_by_id(declaration_type_id)
+        get_value_type = getattr(declaration, 'get_declared_value_type_identifier', None)
+        value_type_id = get_value_type() if callable(get_value_type) else None
+        format_name, encoded = item['format'], item['encoded']
+        binding = self._legacy_bindings.get((declaration_type_id, value_type_id, format_name)) if isinstance(format_name, str) else None
+        if binding is None or not isinstance(encoded, str):
+            return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+        target = self._bindings.get((binding.target_type_id, format_name))
+        if target is None:
+            return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+        try:
+            source = base64.b64decode(encoded, validate=True)
+            instance = binding.new_instance()
+            if self._type_id_of(instance) != binding.target_type_id:
                 return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            format_name = encoded_value['format']
-            encoded = encoded_value['encoded']
-            binding = self._bindings.get((declaration_type_id, value_type_id, format_name)) if isinstance(format_name, str) else None
-            if binding is None or not isinstance(encoded, str):
-                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            try:
-                source = base64.b64decode(encoded, validate=True)
-                value = binding.new_value()
-                if getattr(value, 'type_id', None) != value_type_id:
-                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-                result = binding.codec.decode(value, source)
-                if result is not None:
-                    return result
-                variable = binding.new_variable(variable_id, value)
-            except Exception:
-                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            if getattr(variable, 'type_id', None) != declaration_type_id or getattr(variable, 'variable_id', None) != variable_id:
-                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            try:
-                restored_value = binding.get_value(variable)
-            except Exception:
-                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            if getattr(restored_value, 'type_id', None) != value_type_id:
-                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
-            variables.append(variable)
-            seen_variable_ids.add(variable_id)
-        return variables
+            result = binding.codec.decode(instance, source)
+            if result is not None:
+                return result
+        except Exception:
+            return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+        return instance
+
+    @staticmethod
+    def _type_id_of(value: Any) -> bytes:
+        getter = getattr(value, 'get_type_identifier', None) or getattr(value, 'GetTypeIdentifier', None)
+        return getter() if callable(getter) else getattr(value, 'type_id', getattr(value, 'type_identifier', None))

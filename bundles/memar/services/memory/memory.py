@@ -10,7 +10,6 @@ STORE_CAPSULES = 'modules-plugable.computer.memory'
 BIND = 'bind'
 BUNDLE_MEDIA = {
     'memar-git': 'bundles.memar_adaptor.git.git',
-    # `files` remains accepted for existing bindings; `filesystem` is its current name.
     'files': 'bundles.memar_adaptor.fs.services.store_adapter.filesystem',
     'filesystem': 'bundles.memar_adaptor.fs.services.store_adapter.filesystem',
 }
@@ -65,21 +64,49 @@ def _bound_store(project: Path, class_name: str, needs: Any, layable: Any) -> An
     if unmet:
         _close(store)
         return OpenRefused(OpeningRefusal.LESS_THAN_NEEDED, f'the class `{class_name}` needs of `{name}` ' + '; '.join(unmet))
-    return store
+    catalog = import_module('modules.computer.memory.store.catalog')
+    try:
+        return catalog.Store_Catalog(store)
+    except catalog.CatalogError as error:
+        _close(store)
+        return OpenRefused(OpeningRefusal.LESS_THAN_NEEDED, f'the class `{class_name}` needs a Store with stable identity metadata: {error}')
 
 def open(project: Path, class_name: str, needs: Any) -> Any:
     record = import_module(f'{STORE_CAPSULES}.record.record')
     store = _bound_store(project, class_name, needs, record.layable)
     return store if isinstance(store, OpenRefused) else record.Record(store)
 
-def open_graph(project: Path, needs: Any, identifier: Any=None) -> Any:
-    graph = import_module('modules-plugable.math.graph.graph')
-    preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
-    class_name = graph.GRAPH_BINDING
-    layout, detail = graph.layout_of(project)
-    if layout is None:
-        return OpenRefused(OpeningRefusal.MALFORMED, f'{detail} in {preferences.preferences_path(project)}, so `{class_name}` cannot be opened')
-    store = _bound_store(project, class_name, needs, graph.layable)
+def open_graph(project: Path, needs: Any, identifier: Any=None, runtime_bindings: Any=None) -> Any:
+    class_name = 'graph'
+    layout = None
+    if identifier is None:
+        graph = import_module('modules-plugable.math.graph.graph')
+        graph_layable = graph.layable
+        preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
+    else:
+        graph = import_module('modules.math.graph.graph')
+        graph_layable = graph.layable
+    if identifier is not None and runtime_bindings is None:
+        return OpenRefused(OpeningRefusal.NOT_BOUND, 'Graph_Runtime_Bindings are not configured in Memory composition')
+    if identifier is None:
+        layout, detail = graph.layout_of(project)
+        if layout is None:
+            return OpenRefused(OpeningRefusal.MALFORMED, f'{detail} in {preferences.preferences_path(project)}, so `{class_name}` cannot be opened')
+    store = _bound_store(project, class_name, needs, graph_layable)
     if isinstance(store, OpenRefused):
         return store
-    return graph.Graph_Store(store, layout, identifier)
+    if identifier is not None:
+        catalog = import_module('modules.computer.memory.store.catalog')
+        try:
+            opened_graph = graph.Graph_Store(store, identifier, runtime_bindings)
+        except graph.Graph_Error as error:
+            _close(store)
+            return OpenRefused(OpeningRefusal.LESS_THAN_NEEDED, f'the bound Store cannot open the core Graph: {error}')
+        try:
+            store.register_graph(identifier)
+        except catalog.CatalogError as error:
+            opened_graph.close()
+            reason = OpeningRefusal.MALFORMED if isinstance(error, catalog.CatalogMalformed) else OpeningRefusal.LESS_THAN_NEEDED
+            return OpenRefused(reason, f'the Graph identifier cannot be registered in its Store catalog: {error}')
+        return opened_graph
+    return graph.Graph_Store(store, layout, None)

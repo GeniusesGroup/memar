@@ -2,15 +2,13 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 tp Mutator_File_Data in "modules-plugable/computer/memory/filesystem/file/protocol/data.mutators.kh"
-tp Variable_Reference in "modules/computer/memory/reference/protocol/variable-reference.kh"
-tp Variable_Identifier in "modules/computer/memory/reference/protocol/variable-identifier.kh"
+tp Fields in "modules/computer/type-field/protocol/fields.kh"
 
 tp Mutator_File ab {
     Mutator_File_Data
 }
 
-tp SetFileMetadataVariable mt (self Mutator_File) (variable Variable_Reference) (err Error)
-tp RemoveFileMetadataVariable mt (self Mutator_File) (identifier Variable_Identifier) (err Error)
+tp SetFileMetadataFields mt (self Mutator_File) (fields Fields) (err Error)
 
 tp Mutator_File_Save mt (self Mutator_File) () (err Error)
 

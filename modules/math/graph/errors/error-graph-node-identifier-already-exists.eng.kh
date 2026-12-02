@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Graph_NodeIdentifierAlreadyExists in "modules/math/graph/errors/error-graph-node-identifier-already-exists.kh"
+
+tp Domain mt (self Error_Graph_NodeIdentifierAlreadyExists) () (s String) {
+    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+}
+
+tp Summary mt (self Error_Graph_NodeIdentifierAlreadyExists) () (s String) {
+    CharacterRun_From.FromCharacterRun("The Graph already contains a Node with this identifier.")(s, VoidError)
+}
+
+tp Overview mt (self Error_Graph_NodeIdentifierAlreadyExists) () (s String) {
+    CharacterRun_From.FromCharacterRun("The Graph already contains a Node with this identifier.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Error_Graph_NodeIdentifierAlreadyExists) () (s String) {
+    CharacterRun_From.FromCharacterRun("Choose an identifier not already used by a Node in this Graph.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Error_Graph_NodeIdentifierAlreadyExists) () (s String) {
+    CharacterRun_From.FromCharacterRun("Reject the insertion without changing the Graph.")(s, VoidError)
+}

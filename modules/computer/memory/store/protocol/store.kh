@@ -13,8 +13,11 @@ tp Store_BatchAnswer in "modules/computer/memory/store/protocol/store-batch-answ
 tp Store_State in "modules/computer/memory/store/protocol/store-state.kh"
 tp Store_ChangesAnswer in "modules/computer/memory/store/protocol/store-changes-answer.kh"
 tp Store_Stats in "modules/computer/memory/store/protocol/store-stats.kh"
+tp Observer_Store_Identifier in "modules/computer/memory/store/protocol/store-identifier.observers.kh"
 
-tp Store ab
+tp Store ab {
+	Observer_Store_Identifier
+}
 
 tp GetParameters mt (self Store) () (parameters Store_Parameters)
 

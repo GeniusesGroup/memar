@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp List_Edges_By_Endpoint in "./list-edges-by-endpoint.kh"
+
+tp Domain mt (self List_Edges_By_Endpoint) () (s String) {
+	CharacterRun_From.FromCharacterRun("Lists a bounded page from Graph's generic edge index for one endpoint. This query does not name a domain relation or replace a domain-owned List service for a specific directed relation.")(s, VoidError)
+}
+
+tp Summary mt (self List_Edges_By_Endpoint) () (s String) {
+	CharacterRun_From.FromCharacterRun("Incoming=false selects outgoing edges from the endpoint; incoming=true selects edges targeting it. An optional edge Type narrows the index prefix. Limits from 1 through 256 are accepted; other values return Error_Graph_QueryLimitInvalid. Cursors bind Graph, endpoint, direction, optional Type and Graph revision. Before returning any page, the service reads the Graph revision, assembles the bounded records, and reads the revision again; if the two revisions differ it discards the page and returns Error_Graph_QueryStale. A continuation also returns Error_Graph_QueryStale if the cursor's revision is no longer current. Thus every returned page is one complete Graph revision. Each record contains endpoint identifiers and the Graph_Edge, without loading endpoint details.")(s, VoidError)
+}

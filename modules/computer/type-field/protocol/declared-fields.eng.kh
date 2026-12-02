@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Declared_Fields in "modules/computer/type-field/protocol/declared-fields.kh"
+
+tp Domain mt (self Declared_Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Declared_Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("Definition-time collection view over the Variable Type identities declared by a schema")(s, VoidError)
+}
+
+tp Overview mt (self Declared_Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("Declared_Fields groups Variable Type definitions belonging to a schema. Each element's Type_Identifier identifies that Variable Type; two members can share a parent Type and retain different identities. The collection inherits Container_Iterate. Container_ElementIndex records a traversal position and is not a member identity. Runtime values and memory references are outside this definition-time collection.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Declared_Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Declared_Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("Expose the declared Variable Type collection from the schema that owns its membership.")(s, VoidError)
+}

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Fields in "modules/computer/type-field/protocol/fields.kh"
+
+tp Domain mt (self Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+}
+
+tp Summary mt (self Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("Runtime collection view over values of the Variable Types declared by an applicable schema")(s, VoidError)
+}
+
+tp Overview mt (self Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("Fields groups runtime values whose Types are Variable Types declared by the applicable schema. It inherits Container_Iterate; the realization determines the concrete value element type. This collection is distinct from Declared_Fields, which groups the definition-time Variable Type identities. Container_ElementIndex is an iteration position, not a member identity. Collection membership does not add a second identity to each value.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Fields) () (s String) {
+    CharacterRun_From.FromCharacterRun("Expose the runtime Fields view owned by the applicable value or schema domain.")(s, VoidError)
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
-from modules.identity.identifier.spelling import parse, text
+from modules.identity.identifier.spelling import specimen, text
 TIER = 'unit'
 BUDGET_SECONDS = 60
 import json
@@ -26,12 +26,12 @@ Graph_Pattern = _m_graph.Graph_Pattern
 Graph_Pattern_Step = _m_graph.Graph_Pattern_Step
 LAYOUTS = (_m_graph.LAYOUT_COMPACT, _m_graph.LAYOUT_PER_EDGE)
 DIRECTION_OUT = _m_graph.DIRECTION_OUT
-REL = parse('20000101-T000000.000000000Z-0000000000000001')
-REV = parse('20000101-T000000.000000000Z-0000000000000002')
-OTHER = parse('20000101-T000000.000000000Z-0000000000000003')
-OTHER_REV = parse('20000101-T000000.000000000Z-0000000000000004')
-ORDER = parse('20000101-T000000.000000000Z-00000000000000f1')
-OTHER_FIELD = parse('20000101-T000000.000000000Z-00000000000000f2')
+REL = specimen(1)
+REV = specimen(2)
+OTHER = specimen(3)
+OTHER_REV = specimen(4)
+ORDER = specimen(0xf1)
+OTHER_FIELD = specimen(0xf2)
 
 def fields_of(field: bytes, value) -> bytes:
     return json.dumps({text(field): value}, separators=(',', ':')).encode('utf-8')

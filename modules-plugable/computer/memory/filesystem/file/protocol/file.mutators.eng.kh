@@ -14,11 +14,11 @@ tp Summary mt (self Mutator_File) () (s String) {
 }
 
 tp Overview mt (self Mutator_File) () (s String) {
-    CharacterRun_From.FromCharacterRun("File field mutation and its new File_Metadata_Revision become visible coherently. The revision field is reserved and cannot be set or removed through the field mutation methods. Erase clears content; Destroy fails while the File remains reachable through Directory membership.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("SetFileMetadataFields replaces the File's metadata Fields collection as one mutation. File_Metadata_Revision is reserved, is not caller-supplied, and advances coherently with a successful metadata mutation. Erase clears content; Destroy fails while the File remains reachable through Directory membership.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Mutator_File) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use the appropriate Set, Remove, Erase, or Destroy operation for the intended File change.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use SetFileMetadataFields to replace metadata values. Use Erase to clear content or Destroy to remove an unreachable File.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Mutator_File) () (s String) {

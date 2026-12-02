@@ -4,8 +4,8 @@ tp Container_Iterate in "modules/computer/adt/container/protocol/iterate.kh"
 tp READONLY in "modules/computer/adt/container/protocol/container.kh"
 tp Observer_Container_OccupiedLength in "modules/computer/adt/container/protocol/length.observers.kh"
 
-// A read-only runtime view filtered to references whose Variable Type_Identifier is File_URI.
-// Repeated Type_Identifiers are valid: each runtime reference keeps its own identity.
+// A read-only runtime view filtered to values whose Type_Identifier is File_URI.
+// Multiple URI values may share the same Variable Type_Identifier.
 tp File_URIs ab {
     READONLY
     Container_Iterate

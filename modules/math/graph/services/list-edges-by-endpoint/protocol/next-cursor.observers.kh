@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Graph_Edge_Page_Cursor in "./cursor.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+tp Observer_Next_Graph_Edge_Page_Cursor ab
+
+tp GetNextCursor mt (self Observer_Next_Graph_Edge_Page_Cursor) () (cursor Graph_Edge_Page_Cursor, given Boolean)

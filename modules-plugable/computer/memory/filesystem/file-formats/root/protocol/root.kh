@@ -4,7 +4,7 @@ tp File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp File_Identifier in "modules-plugable/computer/memory/filesystem/file/protocol/identifier.kh"
 
-// The root File's Capsule_Fields payload contains the identifier of the root Directory File. This identity
+// The root File's Fields payload contains the identifier of the root Directory File. This identity
 // is distinct from the root File's own File_Identifier.
 // Filesystem_Root is a File whose format content identifies the root Directory File.
 tp Filesystem_Root ab {

@@ -10,11 +10,11 @@ tp Domain mt (self File_Metadata) () (s String) {
 }
 
 tp Summary mt (self File_Metadata) () (s String) {
-    CharacterRun_From.FromCharacterRun("The filesystem view of a File's Fields.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The file-specific metadata contract for one File.")(s, VoidError)
 }
 
 tp Overview mt (self File_Metadata) () (s String) {
-    CharacterRun_From.FromCharacterRun("File_Metadata exposes the runtime Fields view for one File. Its definition-time membership names Variable Types; its runtime view contains references to instances of those Types. A Variable Type_Identifier and a runtime reference identifier are distinct identities. The Field domain owns the shared schema/runtime collection views; Filesystem owns File-specific metadata structure and rules, including the reserved File_Metadata_Revision Variable Type.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("File_Metadata composes the shared Observer_Fields contract for a File's metadata values. The filesystem assigns special handling to the reserved File_Metadata_Revision Variable Type and advances it coherently with a successful metadata mutation.")(s, VoidError)
 }
 
 tp UserActionNote mt (self File_Metadata) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self File_Metadata) () (s String) {
 }
 
 tp DevActionNote mt (self File_Metadata) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use runtime references to Variable-Type instances for metadata values and preserve File_Metadata_Revision coherence in File-specific mutation.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Preserve File_Metadata_Revision coherence in File-specific mutation.")(s, VoidError)
 }

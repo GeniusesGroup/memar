@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Type in "modules/computer/type/protocol/type.kh"
+tp Type_Identifier in "modules/computer/type/protocol/identifier.kh"
+tp Fields in "modules/computer/type-field/protocol/fields.kh"
+tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
+tp Graph_Runtime_Bindings ab
+
+tp ResolveType mt (self Graph_Runtime_Bindings) (identifier Type_Identifier) (type Type, err Error)
+
+tp NewValue mt (self Graph_Runtime_Bindings) (type Type) (value Any, err Error)
+
+tp EncodeFields mt (self Graph_Runtime_Bindings) (fields Fields) (encoded Computer_Buffer, err Error)
+
+tp DecodeFields mt (self Graph_Runtime_Bindings) (encoded Computer_Buffer) (fields Fields, err Error)

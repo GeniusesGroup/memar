@@ -33,3 +33,6 @@ tp Error_Store_TooLarge ab {
 tp Error_Store_NotAtomic ab {
     Error_Store_Refusal
 }
+
+tp Error_Store_GraphCatalogStale in "modules/computer/memory/store/errors/error-store-graph-catalog-stale.kh"
+tp Error_Store_GraphCatalogLimitInvalid in "modules/computer/memory/store/errors/error-store-graph-catalog-limit-invalid.kh"

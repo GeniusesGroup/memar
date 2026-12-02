@@ -317,7 +317,7 @@ class Graph_Store:
                 return Refused(Refusal.MALFORMED, Bad.RELATION.summary())
             if each.ReverseRelation and not _m_side.is_relation_identifier(each.ReverseRelation):
                 return Refused(Refusal.MALFORMED, Bad.RELATION.summary())
-            if _m_side.fields_map_or_refuse(each.Fields if isinstance(each.Fields, bytes) else b'') is None:
+            if not isinstance(each.Fields, bytes):
                 return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
         if self.layout == LAYOUT_COMPACT:
             return self._put_edges_compact(edges)
@@ -577,7 +577,7 @@ class Graph_Store:
         parsed = self._parse_side_ref(ref)
         if parsed is None:
             return Refused(Refusal.MALFORMED, Bad.REF.summary())
-        if not end and _m_side.fields_map_or_refuse(fields if isinstance(fields, bytes) else b'') is None:
+        if not end and not isinstance(fields, bytes):
             return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
         tag = parsed[0]
         if tag in (_TAG_COMPACT, _TAG_IN_COMPACT):

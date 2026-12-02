@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph_Runtime_Bindings in "./runtime-bindings.kh"
+
+tp Domain mt (self Graph_Runtime_Bindings) () (s String) {
+    CharacterRun_From.FromCharacterRun("Graph composition")(s, VoidError)
+}
+
+tp Summary mt (self Graph_Runtime_Bindings) () (s String) {
+    CharacterRun_From.FromCharacterRun("Composition bindings that resolve Graph Types and round-trip runtime Fields.")(s, VoidError)
+}
+
+tp Overview mt (self Graph_Runtime_Bindings) () (s String) {
+    CharacterRun_From.FromCharacterRun("ResolveType returns the canonical registered Type definition for a Type_Identifier; it does not construct a value. NewValue creates a fresh runtime value (Any) conforming to the supplied Type definition, independently of Type lookup. Graph stores each edge's Fields collection as opaque encoded bytes and delegates its interpretation to EncodeFields and DecodeFields; it does not inspect, reorder, or drop collection members. The composition binding persists each ordered value with its exact Type_Identifier, selected codec format, and encoded bytes. DecodeFields resolves each Type, calls NewValue to construct a fresh value, and decodes into that value without requiring a pre-existing receiver. Multiple formats may be registered for one Type. A binding must continue decoding formats it has written and return Error for an unknown Type, factory, codec, or format rather than dropping a member or returning an identifier-only shell.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Graph_Runtime_Bindings) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Graph_Runtime_Bindings) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
