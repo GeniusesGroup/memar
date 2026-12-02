@@ -47,7 +47,7 @@ If a capsule exposes no mutating methods, it is inherently immutable — the con
 
 A capsule exposes behavior through methods. The relationship between capsules and abstractions is defined separately in the [Abstraction document](../khayyam.md). The polymorphic dispatch strategy is defined separately in the [Polymorphism document](../polymorphism/polymorphism.md).
 
-There are no tuple types — any multi-value grouping must be a named capsule with named fields. There are no consumer-side mutability keywords (`mut`, `const`, `readonly`). All arguments to methods are passed by reference, but the capsule's internal state remains protected because all fields are hidden and mutation can only occur through explicitly exposed methods.
+There are no tuple types — any multi-value grouping must be a named capsule with named fields. There are no consumer-side mutability keywords (`mut`, `const`, `readonly`). The source form does not establish a single argument-passing mechanism across targets; the selected target owns each position's representation. Capsule state visibility and mutation remain concerns of the Capsule and Method contracts.
 
 ### Sovereign Encapsulation
 A capsule is the unit that owns its state and behavior. All internal fields of a capsule are strictly private; there is no public-field syntax; interaction only occurs via method invocation (message passing). Mutability and lifecycle behavior are intrinsic properties of the capsule's own definition, never something a caller can grant or deny at the call site.
