@@ -1,1 +1,0 @@
-coordinate-boundary-gps.md

@@ -1,1 +1,0 @@
-directed-energy-transfer.md

@@ -5,7 +5,7 @@ The term [settlement](https://en.wikipedia.org/wiki/Settlement_(finance)) is kep
 
 Stage separation (often conflated in the chats; keep them distinct):
 
-- **Matching** — finding compatible requests (owned by [matching_system](../matching_system/README.md)).
+- **Matching** — finding compatible requests (owned by [matching_system](../matching_system/matching_system.md)).
 - **Clearing** — computing/netting the obligations between parties before anything is booked (owned by this module's rules; not yet modeled).
 - **Settlement** — producing the final effect as ordinary transactions + bookkeeping (this module's core job).
 

@@ -195,8 +195,7 @@ def recorded_repo_value(environ: Mapping[str, str] | None=None) -> str:
     The record answers whenever it has an answer, including when this process
     started before it was written. It falls back to the process environment
     only where the record is silent: a value someone set for this run is a
-    record for this run, and the folder README makes that equivalent to writing
-    it. The two are never merged, and never averaged.
+    record for this run. The two are never merged, and never averaged.
     """
     record = persisted_value(REPO_VARIABLE)
     task = (os.environ if environ is None else environ).get(REPO_VARIABLE, '').strip()

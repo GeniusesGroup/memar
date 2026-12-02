@@ -1,1 +1,0 @@
-solar-tower-purpose.md

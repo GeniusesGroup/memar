@@ -1,1 +1,0 @@
-neighbors_conflict.md

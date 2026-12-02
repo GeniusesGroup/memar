@@ -21,8 +21,7 @@ lookup answers in this order, and stops at the first that answers:
 3. The word is near the names of several projects: all are returned, in the
    order registered, as candidates, and none is picked. Choosing between
    projects is the caller's, and a wrong guess acts on the wrong project.
-4. Nothing is near: a bounded local search for a repository (a folder holding
-   .git, a file in a worktree) of exactly that name, among the children of
+4. Nothing is near: a bounded local search for a repository recognized by the Git adaptor of exactly that name, among the children of
    the Memar checkout's parent and of each registered project and its parent.
    It runs for `SEARCH_SECONDS` at most, lists only direct children, and
    records what it finds in the registry under the folder's name, so the next
@@ -93,11 +92,12 @@ def is_near(word: str, name: str) -> bool:
     return min(len(asked), len(known)) >= MIN_EDITED and _one_edit(asked, known)
 
 def _is_repository(folder: Path) -> bool:
-    return (folder / '.git').exists()
+    """Whether the Git adaptor recognizes FOLDER as a repository."""
+    return import_module('bundles.memar_adaptor.git.services.branch').is_repository(folder)
 
 def _search_folders() -> list[Path]:
     """Where the local search looks: beside the Memar checkout, and in and beside each registered project."""
-    folders: list[Path] = [memar_fs.memar_root().resolve().parent]
+    folders: list[Path] = [memar_fs.workspace_location(memar_fs.URI_Path('')).parent]
     for entry in read_entries():
         project = Path(entry.path)
         folders += [project.parent, project]

@@ -76,10 +76,10 @@ Rules for this bundle:
 - If a genuinely operationalized leadership-like construct ever reaches consensus in the literature, *then* this bundle may be promoted to a real module owning that construct.
 
 ## Related
-- [`modules/management/README.md`](../../modules/management/README.md) — Fayol's functions, incl. Commanding (leading)
-- [`modules/management/group/README.md`](../../modules/management/group/README.md) — membership decomposition, oversight membership
-- [`modules/management/role/README.md`](../../modules/management/role/README.md) — roles as sets of behaviors/norms
-- [`modules/rights/README.md`](../../modules/rights/README.md) — delegation
+- [`modules/management/README.md`](../../modules/management/management.md) — Fayol's functions, incl. Commanding (leading)
+- [`modules/management/group/group.md`](../../modules/management/group/group.md) — membership decomposition, oversight membership
+- [`modules/management/role/README.md`](../../modules/management/role/role.md) — roles as sets of behaviors/norms
+- [`modules/rights/README.md`](../../modules/rights/rights.md) — delegation
 
 ## Discussion
 

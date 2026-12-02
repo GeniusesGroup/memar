@@ -1,1 +1,0 @@
-judge-assignment.md

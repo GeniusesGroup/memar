@@ -1,1 +1,0 @@
-salary-earth-hourly.md

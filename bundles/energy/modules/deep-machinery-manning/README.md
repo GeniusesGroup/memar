@@ -1,1 +1,0 @@
-deep-machinery-manning.md

@@ -72,13 +72,6 @@ class FileProblems(unittest.TestCase):
     def test_an_empty_file_is_reported(self) -> None:
         self.assertEqual(self.judged(b'')[0], ['file is empty'])
 
-    def test_a_readme_that_is_only_a_link_stand_in_has_no_problem_and_no_text(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            (Path(folder) / 'target.md').write_text('# Target\n', encoding='utf-8')
-            readme = Path(folder) / 'README.md'
-            readme.write_bytes(b'target.md')
-            self.assertEqual(file_problems(readme), ([], None))
-
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

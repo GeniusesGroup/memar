@@ -1,1 +1,0 @@
-club-coin.md

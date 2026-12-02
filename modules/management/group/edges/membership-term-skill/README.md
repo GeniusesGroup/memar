@@ -1,1 +1,0 @@
-membership-term-skill.md

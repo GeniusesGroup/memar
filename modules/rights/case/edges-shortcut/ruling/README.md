@@ -1,1 +1,0 @@
-ruling.md

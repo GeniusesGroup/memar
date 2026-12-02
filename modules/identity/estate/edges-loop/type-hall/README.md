@@ -1,1 +1,0 @@
-type-hall.md

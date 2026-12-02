@@ -1,1 +1,0 @@
-manufacture.md

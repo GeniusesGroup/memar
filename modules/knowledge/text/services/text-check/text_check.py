@@ -10,7 +10,9 @@ line endings, a missing final newline, the fingerprints of mojibake. This is the
 module's, and `memar content_check` composes the two.
 """
 from __future__ import annotations
+from importlib import import_module
 from pathlib import Path
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 MIXED_ENDINGS = 'mixed line endings: {crlf} CRLF and {lf} LF. A file that already holds one convention will gain the other the first time a tool writes it with the other, which is how a diff stops being readable.'
 _MOJIBAKE_HINTS = (
     ("\u00e2\u20ac", "U+2014 em dash, U+201C/D quotes, U+2019 apostrophe, U+2022, U+2122"),
@@ -35,34 +37,16 @@ def _mojibake_hints(text: str) -> list[str]:
 mojibake_hints = _mojibake_hints
 
 
-def _is_link_stand_in(path: Path, raw: bytes) -> bool:
-    """Whether PATH is a folder's README that git records as a symlink, as a checkout without symlink support writes it.
-
-    Such a checkout writes the link as a text file holding its target path and
-    nothing else, with no final newline: that is the file's whole content by
-    design (Documentation Practice, Folder READMEs), and the link's target is
-    the document the checks judge. A real symlink is read through to its
-    target, so it needs no stand-in rule. Only a README is read this way, only
-    when its single line names an existing file beside it.
-    """
-    if path.name != 'README.md' or path.is_symlink():
-        return False
-    target = raw.decode('utf-8', errors='replace').strip()
-    return bool(target) and '\n' not in target and (not any((c.isspace() for c in target))) and (path.parent / target).is_file()
-
 def file_problems(path: Path) -> tuple[list[str], str | None]:
     """What is wrong with the bytes of PATH, and its text; the text is None when nothing more can be judged.
 
-    An unreadable file, a file that is not UTF-8, and a README that is only a link stand-in end the judgment
-    there: the first two with their problem, the stand-in with none.
+    An unreadable file and a file that is not UTF-8 end the judgment there, the first with its problem.
     """
     problems: list[str] = []
     try:
-        raw = path.read_bytes()
+        raw = _m_fs_storage.Storage_File(path).get_file_data()
     except OSError as error:
         return ([f'unreadable: {error}'], None)
-    if _is_link_stand_in(path, raw):
-        return ([], None)
     if raw.startswith(b'\xef\xbb\xbf'):
         problems.append('line 1: UTF-8 BOM present; every tool that reads this as text sees the BOM as content')
     try:

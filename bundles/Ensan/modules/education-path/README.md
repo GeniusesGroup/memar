@@ -1,1 +1,0 @@
-education-path.md

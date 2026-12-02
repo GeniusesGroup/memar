@@ -1,1 +1,0 @@
-daylight-to-interiors.md

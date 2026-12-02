@@ -1,1 +1,0 @@
-product-regular.md

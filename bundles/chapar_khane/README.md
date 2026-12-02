@@ -1,1 +1,0 @@
-chapar_khane.md

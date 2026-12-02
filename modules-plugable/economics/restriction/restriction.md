@@ -1,5 +1,5 @@
 # Restriction
-Restriction is a pluggable module for global quantity constraints — e.g. a judicial order freezing 1000 units of a person's assets. The constraint targets a person/thing, NOT individual accounts: copying the amount onto every account of the target would multiply the constraint (100 accounts × 1000 ≠ 1000). This is why the legacy `AvailableBalance`-as-account-state model was rejected (account/bookkeeping decision: `account.handoff.md`, [bookkeeping](../../../modules/economics/account/edges/bookkeeping/README.md) §8).
+Restriction is a pluggable module for global quantity constraints — e.g. a judicial order freezing 1000 units of a person's assets. The constraint targets a person/thing, NOT individual accounts: copying the amount onto every account of the target would multiply the constraint (100 accounts × 1000 ≠ 1000). This is why the legacy `AvailableBalance`-as-account-state model was rejected (account/bookkeeping decision: `account.handoff.md`, [bookkeeping](../../../modules/economics/account/edges/bookkeeping/bookkeeping.md) §8).
 
 ## Global-constraint decisions (from Organization ideas backlog)
 - **Global constraints are nodes with their own state.** A constraint targeting an aggregate (all of a person's assets — e.g. a legal hold) must be an independent node (target, demand, satisfied-so-far, remaining) that *observes* resources; duplicating its state onto each resource corrupts the aggregate effect. *(decided)*
@@ -8,10 +8,10 @@ Restriction is a pluggable module for global quantity constraints — e.g. a jud
 ## Model
 Current edges (under review; naming/shape not final):
 
-- `(rule)-[:restricted]->(user)` / `(user)-[:restricted_by]->(rule)` — the constraint itself ([restricted_rule](edges/restricted_rule/README.md)).
-- `(account)-[:released_by]->(transaction)` — release of a blocked amount ([released_by](edges/released_by/README.md)).
-- Shortcuts: [restricted_account](edges-shortcut/restricted_account/README.md), [restricted_user](edges-shortcut/restricted_user/README.md), [restriction_cause](edges-shortcut/restriction_cause/README.md).
-- Analytics: [total_blocked](analytics/total_blocked/README.md) — a derived sum, deliberately an analytics output, not stored state.
+- `(rule)-[:restricted]->(user)` / `(user)-[:restricted_by]->(rule)` — the constraint itself ([restricted_rule](edges/restricted_rule/restricted_rule.md)).
+- `(account)-[:released_by]->(transaction)` — release of a blocked amount ([released_by](edges/released_by/released_by.md)).
+- Shortcuts: [restricted_account](edges-shortcut/restricted_account/restricted_account.md), [restricted_user](edges-shortcut/restricted_user/restricted_user.md), [restriction_cause](edges-shortcut/restriction_cause/restriction_cause.md).
+- Analytics: [total_blocked](analytics/total_blocked/total_blocked.md) — a derived sum, deliberately an analytics output, not stored state.
 
 ## Policies (rules)
 - Applies to any count unit: money, shares, goods. The constraint is on a quantity, not on "funds".
@@ -29,7 +29,7 @@ Use cases this module must cover (each quantity-general, none legal-only): balan
 
 ### Rationale and alternatives
 - Per-account block edges carrying the amount were rejected: one judicial order of 1000 copied onto 100 accounts means 100,000 restrained — wrong semantics.
-- `AvailableBalance` as an account field was rejected as a mutable derived value ([bookkeeping](../../../modules/economics/account/edges/bookkeeping/README.md) §8); `total_blocked` lives in analytics instead.
+- `AvailableBalance` as an account field was rejected as a mutable derived value ([bookkeeping](../../../modules/economics/account/edges/bookkeeping/bookkeeping.md) §8); `total_blocked` lives in analytics instead.
 - The name `restriction` was chosen over `hold` (banking-colored) and `lien`/`encumbrance` (law-colored): the same mechanism must serve non-legal cases like pending-transfer reservations.
 
 ### Prior art

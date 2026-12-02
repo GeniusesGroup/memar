@@ -1,1 +1,0 @@
-securing-sensitive-spaces.md

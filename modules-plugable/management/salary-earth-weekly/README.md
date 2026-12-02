@@ -1,1 +1,0 @@
-salary-earth-weekly.md

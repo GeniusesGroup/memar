@@ -42,26 +42,6 @@ class LinkFixture(unittest.TestCase):
     def only_link_problems(self, path: Path) -> list[str]:
         return [p for p in self.problems(path) if 'does not exist' in p or 'names no heading' in p]
 
-class LinkStandIn(LinkFixture):
-
-    def test_a_readme_holding_only_its_siblings_name_is_clean(self) -> None:
-        self.write('m/m.md', '# M\n')
-        stand_in = self.root / 'm' / 'README.md'
-        stand_in.write_bytes(b'm.md')
-        self.assertEqual(self.problems(stand_in), [])
-
-    def test_a_readme_naming_nothing_there_is_judged_as_text(self) -> None:
-        self.write('m/m.md', '# M\n')
-        stand_in = self.root / 'm' / 'README.md'
-        stand_in.write_bytes(b'gone.md')
-        self.assertIn('no newline at end of file', self.problems(stand_in))
-
-    def test_another_file_with_the_same_content_is_judged_as_text(self) -> None:
-        self.write('m/m.md', '# M\n')
-        other = self.root / 'm' / 'notes.md'
-        other.write_bytes(b'm.md')
-        self.assertIn('no newline at end of file', self.problems(other))
-
 class ReachableLink(LinkFixture):
 
     def test_sibling_link_is_not_reported(self) -> None:
@@ -503,7 +483,7 @@ class DocumentRulesInTheCheck(LinkFixture):
         self.assertEqual(code, 0)
 
 class TempHoldsNoContent(LinkFixture):
-    FRONT = '---\nkind: plan\nauthor: memar\nplaced_at: 2026-11-01T06:08:50Z\ncontent: cccb33f5-d955-467e-bb6a-39cedd3e0d77\n---\n'
+    FRONT = '---\nkind: plan\nauthor: memar\nplaced_at: 2026-11-01T06:08:50Z\ncontent: 24370817-T233535.015810686Z-BB6A39CEDD3E0D77\n---\n'
     BODY_ONE = '# One\nfirst body\n'
     BODY_TWO = '# Two\nsecond body\n'
     TASK = '.agents/tasks/20261101-T060801Z-24804'

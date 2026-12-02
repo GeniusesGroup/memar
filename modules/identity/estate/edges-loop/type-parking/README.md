@@ -1,1 +1,0 @@
-type-parking.md

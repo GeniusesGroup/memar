@@ -1,1 +1,0 @@
-type-land.md

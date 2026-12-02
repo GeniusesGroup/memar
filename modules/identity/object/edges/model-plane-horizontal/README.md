@@ -1,1 +1,0 @@
-model-plane-horizontal.md

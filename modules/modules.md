@@ -14,7 +14,7 @@ These rules are this repository's own, over its graph of vertices and edges:
 - No bare edges. An edge with no stated who-may-create-or-remove and what it triggers does not exist. An apparently simple `member_of` or `related_to` is either a real capability with rules or a shortcut over a deeper path.
 - Kernel does not reference the [rule](process/rule/rule.md#one-concept-two-lenses) domain directly: a generic `condition_is` edge connects a subject to a rule node, and the rules engine decides the semantics.
 - Cross-domain analytics sit under the category's `analytics` namespace in `modules-plugable/`, named by the knowledge produced; domain analytics sit inside the pluggable that produces them. A query crossing categories has no home yet.
-- Behavior binds to a module's UUID, never to a name, so two organizations may ship the same term with different identity and different rules.
+- Behavior binds to a module's Identifier, never to a name, so two organizations may ship the same term with different identity and different rules.
 
 ## Edge buckets
 Every relationship folder under a domain is one of three kinds, decided in this order. Ground: Memar `modules/knowledge/modeling/modeling.md` → *Edge Types and Their Traditional Counterparts*.
@@ -26,7 +26,7 @@ Every relationship folder under a domain is one of three kinds, decided in this 
 Status-kind vocabulary is not an edge bucket and not a parallel `status/` tree: general Status-kind words live under [status/labels](/modules-plugable/knowledge/label/status/labels/) as `Label_<Word>`; domain-specific ones under that domain's `labels/`. Attachment is only Label's edge.
 
 ## Edge folder
-Every edge is one folder under the owning `edges/`, `edges-loop/`, or `edges-shortcut/`: `<name>/<name>.md` plus a one-line `README.md`, with the sections Model, Policies, Placement, and Open questions. There is no aggregate `edges.md`, and a domain document does not list its folders or point at that directory as a substitute for the list — membership is the directory. A sentence may name an edge that lives in another domain when that placement is the judgment. Uncertain edge notes stay in that edge's Open questions; non-edge sketches go to the domain backlog as `**Idea**` / `**Review questions**`. Ground: Memar `docs/documentation.md` → *No derivative inventories*.
+Every edge is one folder under the owning `edges/`, `edges-loop/`, or `edges-shortcut/`: `<name>/<name>.md`, with the sections Model, Policies, Placement, and Open questions. There is no aggregate `edges.md`, and a domain document does not list its folders or point at that directory as a substitute for the list — membership is the directory. A sentence may name an edge that lives in another domain when that placement is the judgment. Uncertain edge notes stay in that edge's Open questions; non-edge sketches go to the domain backlog as `**Idea**` / `**Review questions**`. Ground: Memar `docs/documentation.md` → *No derivative inventories*.
 
 The path is the owner; the folder name is the relation. Name it for the relation (`depend-on`, `citizen`, `site`) or, when several labels share one document, for the other end (`module`, `group`). Do not repeat the owning domain in the folder name unless that word is the classification itself (`budget/edges/budget`). A deleted path is not archived: once the claim is in the document, `Migrated from`, `Verbatim`, and `(deleted …)` are not part of the model, and a `Source` line names only a file that is still in the tree.
 
@@ -59,9 +59,9 @@ In graph theory, a [loop](https://en.wikipedia.org/wiki/Loop_(graph_theory)) (al
 
 Just some limited labels can be top or quiddity Levels labels. We MUST think very deeply to add any label here e.g. `project` is just a label for `task` and MUST NOT add as thing level label.
 
-`TODO:::` Each UUID can use in more than one vertex category.
-e.g. `product` UUID is as `text` UUID for a product.
-e.g. `product` UUID use as `group` for a product as default chat timeline (comments)
+`TODO:::` One Identifier can be used in more than one vertex category.
+e.g. a product Identifier is also the text Identifier for its description.
+e.g. a product Identifier may also be the group Identifier for its default chat timeline (comments)
 If above is true, we can assume that default text as `loop edge` is title for each vertex.
 
 ## Idea backlog

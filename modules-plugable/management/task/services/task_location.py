@@ -67,13 +67,12 @@ project_tasks_registry = _m_memar_location.project_tasks_registry
 scratch_root = _m_memar_location.scratch_root
 tasks_root = _m_memar_location.tasks_root
 import os
-import subprocess
 import sys
 from pathlib import Path
 from machine.console import fail
 from modules.computer.software.services.project_registry import add_location, forget_missing_locations, read_entries
 from modules.computer.software.edges.manifest.services.preferences import PREFERENCES_RELATIVE, TASKS_KEY, preferences_path, tasks_location
-EARLIER_RECORD_REMEDY = 'a location it lists is recorded again the next time `memar task ensure` makes or continues a task there'
+EARLIER_RECORD_REMEDY = 'a location it lists is recorded again the next time `memar task_ensure` makes or continues a task there'
 
 def _inside(path: Path, root: Path) -> bool:
     try:
@@ -85,14 +84,14 @@ def _key(path: Path | str) -> str:
     return os.path.normcase(str(Path(path).resolve()))
 
 def project_root(folder: Path) -> Path:
-    """The git top-level of FOLDER, else FOLDER itself; the folder the process runs in is never read, so FOLDER is always given."""
+    """The project's top folder, as the Git adaptor resolves it, else FOLDER itself."""
     where = Path(folder).resolve()
+    git_run = import_module('bundles.memar_adaptor.git.services._run')
+    git_errors = import_module('bundles.memar_adaptor.git.errors.errors')
     try:
-        found = subprocess.run(['git', '-C', str(where), 'rev-parse', '--show-toplevel'], capture_output=True, encoding='utf-8', errors='replace')
-    except OSError:
+        return git_run.repository_root(where)
+    except (OSError, git_errors.GitNotInstalled, git_errors.NotARepository):
         return where
-    top = found.stdout.strip()
-    return Path(top).resolve() if found.returncode == 0 and top else where
 
 def same_path(one: Path | str, other: Path | str) -> bool:
     """Whether ONE and OTHER resolve to one path, in any case where the filesystem ignores case."""
@@ -140,15 +139,8 @@ def unignored_note(location: Path) -> str | None:
             return None
     except OSError:
         pass
-    probe = location if location.exists() else location.parent
-    if not probe.exists():
-        probe = probe.parent
-    try:
-        found = subprocess.run(['git', '-C', str(probe), 'check-ignore', '-q', '--no-index', str(location / 'x')], capture_output=True)
-        inside = subprocess.run(['git', '-C', str(probe), 'rev-parse', '--is-inside-work-tree'], capture_output=True, encoding='utf-8', errors='replace')
-    except OSError:
-        return None
-    if inside.returncode != 0 or inside.stdout.strip() != 'true' or found.returncode == 0:
+    git_adapter = import_module('bundles.memar_adaptor.git.git')
+    if git_adapter.unignored(location) is None:
         return None
     return f"{location} is not ignored by git: add its folder to the project's .gitignore so its task folders are not committed by accident, or use the default .agents/{TASKS_DIRNAME}/ which is meant to be stageable"
 

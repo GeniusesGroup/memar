@@ -1,1 +1,0 @@
-item-seat.md

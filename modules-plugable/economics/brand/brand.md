@@ -3,7 +3,7 @@ Brand is a pluggable commercial-name grouping. Product stays priceable when bran
 
 ## Model
 - `(text)-[:brand]->(---)` (note: as category of products belong to same commercial name.)
-- `(product)-[:brand_is]->(brand)` — see [edges/brand](edges/brand/README.md)
+- `(product)-[:brand_is]->(brand)` — see [edges/brand](edges/brand/brand.md)
 
 ## Policies (rules)
 - limit for organizations only.

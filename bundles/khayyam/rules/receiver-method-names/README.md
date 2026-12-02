@@ -1,1 +1,0 @@
-receiver-method-names.md

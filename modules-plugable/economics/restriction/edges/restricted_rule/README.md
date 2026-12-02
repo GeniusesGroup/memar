@@ -1,1 +1,0 @@
-restricted_rule.md

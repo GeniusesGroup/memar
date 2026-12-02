@@ -1,1 +1,0 @@
-type-storage.md

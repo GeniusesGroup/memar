@@ -1,1 +1,0 @@
-signal-input.md

@@ -1,1 +1,0 @@
-pay_by.md

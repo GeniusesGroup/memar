@@ -1,1 +1,0 @@
-coordinate-gps.md

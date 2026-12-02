@@ -9,7 +9,7 @@ Each of these Rules rewrites Go residue inside a Khayyam source: text the port w
 They are applied by one command, `abstraction_bridge.py tidy --rule …` in [`targets/go/`](../abstraction_bridge.py), and by no other. The invocation stayed with the tool; the Rule documents moved with the subject.
 
 ## The rules
-Each rule has its own folder, holding a main document named after the rule, a handoff beside it carrying that rule's open questions, and a pointer README. The documents are not restated here.
+Each rule has its own folder, holding a main document named after the rule and a handoff beside it carrying that rule's open questions. The documents are not restated here.
 
 | Rule | Subject | Tier | What it is |
 | --- | --- | --- | --- |

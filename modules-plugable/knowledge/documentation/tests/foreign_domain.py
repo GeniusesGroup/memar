@@ -28,7 +28,6 @@ class ForeignDomain(unittest.TestCase):
         self.write('modules/b/protocol/b.kh', 'tp B ab {\n}\n')
         self.write('modules/b/child/child.md', '# Child\n')
         self.write('modules/c/c.md', '# C\n')
-        self.write('modules/c/README.md', '# C\n')
         self.write('modules/c/protocol/c.kh', 'tp C ab {\n}\n')
         self.write('modules/c/rules/r/r.md', '# R\n')
         self.write('modules/c/inner/inner.md', '# Inner\n')
@@ -50,7 +49,7 @@ class ForeignDomain(unittest.TestCase):
         return foreign_domain.foreign_domain_hints(path, _m_markdown.without_code(path.read_text(encoding='utf-8')), self.cache, self.root)
 
     def test_a_link_to_the_concept_of_a_module_not_imported_is_a_hint(self) -> None:
-        for relative, link in (('modules/a/a.md', '../c/c.md'), ('modules/a/a.md', '/modules/c/c.md#c'), ('modules/a/a.md', '../c/README.md'), ('modules/a/a.md', '../c/'), ('modules/a/a.md', '../c'), ('modules/a/rules/r/r.md', '../../../c/c.md')):
+        for relative, link in (('modules/a/a.md', '../c/c.md'), ('modules/a/a.md', '/modules/c/c.md#c'), ('modules/a/a.md', '../c/'), ('modules/a/a.md', '../c'), ('modules/a/rules/r/r.md', '../../../c/c.md')):
             with self.subTest(relative=relative, link=link):
                 found = self.hints(relative, f'See [C]({link}).')
                 self.assertEqual(len(found), 1, found)

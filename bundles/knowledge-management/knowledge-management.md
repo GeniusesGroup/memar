@@ -17,16 +17,16 @@ Memar owns the *concept* of knowledge and its modeling principles (`docs/knowled
 ## Composed modules (index — grow as design chats land)
 Structural / holding:
 
-- [`modules/knowledge/content`](../../modules/knowledge/content/README.md) (+ `content.handoff.md`) — Content units, timelines attachment, document-model blocks, knowledge-capture decisions
-- [`modules/knowledge/text`](../../modules/knowledge/text/README.md) (+ `text.handoff.md`) — human-readable tokens; other domains relate, do not own text bodies
-- [`Label_Status`](../../modules/knowledge/label/labels/Status.py) and Status-kind words under [`thing/labels`](../../modules/identity/thing/labels/) — Status is a label kind, not a separate domain (including review/RFC-as-phase)
+- [`modules/knowledge/content`](../../modules/knowledge/content/content.md) (+ `content.handoff.md`) — Content units, timelines attachment, document-model blocks, knowledge-capture decisions
+- [`modules/knowledge/text`](../../modules/knowledge/text/text.md) (+ `text.handoff.md`) — human-readable tokens; other domains relate, do not own text bodies
+- [`Label_Status`](/modules-plugable/knowledge/label/status/labels/Status.py) and Status-kind words under [`status/labels`](/modules-plugable/knowledge/label/status/labels/) — Status is a label kind, not a separate domain (including review/RFC-as-phase)
 - [`modules/management/task`](../../modules/management/task/) (+ `task.handoff.md`) — Task as work/knowledge unit; Discussion/Decision/Change association
 - [`modules/management/timeline`](../../modules/management/timeline/) (+ `timeline.handoff.md`)
-- [`modules/management/group`](../../modules/management/group/README.md) — membership; Task is additive over Group
+- [`modules/management/group`](../../modules/management/group/group.md) — membership; Task is additive over Group
 
 Pluggable / temporary add-ons that the practice may install:
 
-- [`modules-plugable/knowledge/channel-comms`](../../modules-plugable/knowledge/channel-comms/README.md) — temporary home for geniuses.group editorial framework until a permanent comms placement is chosen
+- [`modules-plugable/knowledge/channel-comms`](../../modules-plugable/knowledge/channel-comms/channel-comms.md) — temporary home for geniuses.group editorial framework until a permanent comms placement is chosen
 
 GUI / projection (consumers of the same graph):
 

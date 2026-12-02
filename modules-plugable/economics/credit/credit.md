@@ -2,7 +2,7 @@
 Credit — money that exists as debt — is NOT modeled by the kernel. This module currently only records that an account can be in a credit state (allowing negative balance) vs a cash state; that is a label, not a premise: organizations without credit must be able to simply not install this.
 
 ## Model
-- [credit_account](edges-loop/credit_account/README.md) — draft edge marking an account's credit state.
+- [credit_account](edges-loop/credit_account/credit_account.md) — draft edge marking an account's credit state.
 
 ## Policies (rules)
 - Negative balance is neither allowed nor forbidden by the account kernel; installing this module is what makes it possible, per account.

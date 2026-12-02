@@ -1,1 +1,0 @@
-start-manual.md

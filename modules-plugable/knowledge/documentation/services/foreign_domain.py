@@ -26,7 +26,7 @@ def _concept_module(target: Path, root: Path, cache: dict) -> Path | None:
     if target.suffix.lower() != '.md' or not target.is_file():
         return None
     module = _m_document_module.module_of(target, root, cache)
-    if module is None or target.parent != module or target.name not in (f'{module.name}.md', 'README.md'):
+    if module is None or target.parent != module or target.name != f'{module.name}.md':
         return None
     return module
 

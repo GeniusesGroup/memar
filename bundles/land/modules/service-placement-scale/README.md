@@ -1,1 +1,0 @@
-service-placement-scale.md

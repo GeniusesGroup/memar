@@ -1,8 +1,8 @@
 # Payroll
-Payroll is the pluggable organization-side view of work: who was a member on a given date, which work invoices exist, totals per period. The economic primitives are NOT owned here — the employee sells a service, the organization buys it; a payslip is one or more invoices between them (see [invoice](../../../modules/economics/invoice/README.md)).
+Payroll is the pluggable organization-side view of work: who was a member on a given date, which work invoices exist, totals per period. The economic primitives are NOT owned here — the employee sells a service, the organization buys it; a payslip is one or more invoices between them (see [invoice](../../../modules/economics/invoice/invoice.md)).
 
 ## Model
-- [salary](edges-shortcut/salary/README.md) — shortcut labeling a transaction as a salary payment.
+- [salary](edges-shortcut/salary/salary.md) — shortcut labeling a transaction as a salary payment.
 
 ## Policies (rules)
 - `salary` is currently modeled as a shortcut over `(transaction)-[:account__from]->(account)-[:own_by]->(organization)` + `account__to` → person → `staff_of` → organization. If it stays pure derivation, it carries no processing; if payroll rules attach (period, deductions), it graduates to a real edge.
