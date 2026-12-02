@@ -5,56 +5,38 @@ Title: "Type Variable"
 
 ## Abstract
 
-A Variable Type is a Type definition with its own Type identity and a declared parent Type. The Type Variable domain owns the shared Variable Type contract; Khayyam owns its source role, linked from the [Khayyam guide](../khayyam/khayyam.md).
+A Variable Type is a Type definition used to name a variable contract. It has its own Type identity and explicitly inherits a parent Type's contract. The shared role contract is declared in [variable.kh](protocol/variable.kh); Khayyam's `vr` source role is indexed in the [language guide](../khayyam/khayyam.md).
 
-## Variable Type identity
+## Overview
 
-The Variable role contract is declared in [variable.kh](protocol/variable.kh). It composes the shared Type contract. There is one Type-level concept here: a Variable Type. A source declaration in the `vr` role defines such a Type with an explicit parent; it is not a runtime value or a source-name-to-value binding.
+The Variable role composes the shared [Type](../type/protocol/type.kh) contract. This makes the Variable role a Type-level contract; it does not give every Variable Type a common parent named Variable. Each `vr` declaration names its own Type and its explicit parent. The child keeps its own identity while inheriting the parent's declared structure and Methods.
 
-The actual declarations in [event.kh](../../process/event/protocol/event.kh) show two separately identified Variable Types with the same parent. Their parent relation provides inherited structure and callable behavior while each child retains its own Type identity. Importing one declaration in multiple contexts refers to the same Type definition; writing another declaration creates another Type identity even when the parent is the same. The human-facing Type name belongs to Type identity and the [Type Details](../type/protocol/detail.kh) contract, not to a runtime binding.
+For example, two independently named `vr` Types may both inherit `URI`. They have distinct Type identities even though they share a parent. A Variable Type used by multiple owning Types retains the identity of its one definition. The Type name and its [Type_Identifier](../type/protocol/identifier.kh) identify the definition; the parent's identifier remains separate. [Types.GetByID](../types/protocol/types.kh) looks up a Type definition by that identity.
 
-A Variable Type's own identity and its parent's identity are different. Inheritance of structure does not merge those identities. Whether an instance of a child Type can be used where the parent or another contract is required is a substitutability question governed by the applicable Type and Abstraction contracts; it is not inferred from identity equality.
+A value conforming to either child Type is a runtime value, not the Type definition. A source binding that names such a value is another relation owned by scope and runtime. A reference, when needed to access a runtime referent indirectly, belongs to Memory/Reference. Neither the source declaration nor its collection position creates a runtime identity.
 
-## Type, instance, binding, reference, and membership
+## Membership
 
-| Identity or relation | Meaning | Owner |
-| --- | --- | --- |
-| Type identity | One Type definition, including a Variable Type | Type; identified through [Type_Identifier](../type/protocol/identifier.kh) |
-| Instance identity | One runtime value conforming to a Type | Runtime and the value-owning domain |
-| Binding | A source name associated with a value in a scope or activation | Scope and runtime |
-| Reference identity | Indirect access to a runtime referent, when the memory model needs one | Memory/Reference |
-| Declared membership | A Variable Type included in a schema collection | Type Field and the owning schema |
-| Collection position | The element's position during iteration | The collection contract, through Container_ElementIndex |
+Membership in a collection does not create a new Type identity or turn a Variable Type into the collection's schema. The collection's own contract determines which Types may be members and what membership means. Independently declared Variable Types remain distinct even when they inherit the same parent.
 
-[Type_Identifier](../type/protocol/identifier.kh) identifies a Type definition, and [Types.GetByID](../types/protocol/types.kh) resolves that definition. A persisted value uses its value encoding and reconstruction contract in addition to Type lookup.
+## Framework policies
 
-Variable Type declarations are not runtime references. The generic Memory_Reference contract remains available to domains that need indirect access; this module does not introduce a second reference abstraction or assign a runtime identity to the source declaration.
+A framework may associate optional-presence, default-selection, or authorization policies with a Variable Type. The policies can apply wherever that Type is used, including a Field member, a Method signature, or a local declaration. Their representation and enforcement belong to the corresponding policy and analysis domains.
 
-## Fields and membership
-
-The [Type Field module](../type-field/type-field.md) owns two collection views, not a standalone Field member entity. Declared_Fields groups Variable Type definitions at schema time; runtime Fields groups values conforming to those Types. A collection position supports traversal and does not become an independent Field identity.
-
-The same Variable Type may be used by multiple schemas when the model deliberately refers to that one Type definition. Independently declared Variable Types with a shared parent remain distinct. Field membership does not change either Type identity.
-
-## Type-associated framework policy
-
-Optional presence, default selection, and authorization may be associated with a Variable Type identity by a framework. These are policy inputs for framework analysis and enforcement, not Khayyam syntax and not methods required on a runtime reference. The same declared Variable Type policy can matter in a schema, a Method signature, or a local declaration.
-
-Optionality concerns whether the applicable contract permits absence. Default selection concerns how an initial value is obtained when a caller supplies none. Authorization concerns which actor may use a Type or operation and where that rule is enforced. These policies have separate framework owners; this Type role does not prescribe an absence representation, default provider, access-control mechanism, or runtime check.
+Optionality states whether a value may be absent under the applicable contract. A default states how an initial value is selected when no value is supplied. Authorization states which actor may use a Type or operation and where that decision is enforced. These remain separate questions; this role does not prescribe how an absent value is represented, who constructs an instance, or how access is checked.
 
 ## Runtime boundary
 
-This domain defines Variable Type identity and the declared parent relation. Construction, initialization, reference sharing or replacement, activation identity, storage, scheduling, and reclamation belong to Runtime and Memory/Reference or to the relevant value-owning domain. No particular stack, heap, or garbage-collection strategy follows from the Variable Type role.
+This domain defines the Variable Type role and the parent relation declared by each Variable Type. Instance creation, binding, reference sharing or replacement, activation, storage, scheduling, and reclamation belong to their value, runtime, scope, and Memory/Reference owners. The Variable role does not impose a stack, heap, or garbage-collection strategy.
 
 ## Responsibility boundary
 
 | Concern | Owner |
 | --- | --- |
-| Variable Type identity and parent relation | Type and Type Variable |
-| Type-definition lookup | Type and Types |
-| Definition-time and runtime Fields collections | Type Field and the owning schema/value domains |
-| Instance creation, instance identity, and encoding | Runtime and the value-owning Type |
+| Variable Type role and declared parent relation | Type and Type Variable |
+| Type definition identity and lookup | Type and Types |
+| Field role and Fields collection contract | Type Field and the owning Type |
+| Runtime value identity and encoding | Runtime and the value-owning Type |
 | Binding and activation | Scope and runtime |
 | Indirect access and initialization | Memory/Reference |
 | Optional, default, and authorization policies | Their framework policy domains |
-
