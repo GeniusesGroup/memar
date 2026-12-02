@@ -30,7 +30,7 @@ The [Definition of Type](#definition-of-type) below is written to hold independe
 ### Methodology
 This document was developed through analysis of existing documents in the Memar project — particularly Modeling, Encapsulation, Abstraction, Inheritance, and Polymorphism — to extract the common concept that underlies them all. The analysis attempted to avoid presuppositions about what Type should be, instead deriving its properties from the principles and decisions already established across these companion documents. Where a claim about Type depends on a specific decision already recorded elsewhere, that dependency is made explicit through a direct link to the companion document rather than restated. Where the evidence from companion documents was insufficient to justify a definitive claim, the question is recorded as unresolved rather than assumed.
 
-This module owns Type's declaration and realization. Other domains use Type by importing it; category home is not a limit on use. Whether something is a concept at all is decided upstream in [Modeling](../../knowledge/modeling/modeling.md) and its [workflow rule](../../knowledge/modeling/rules/modeling-workflow/modeling-workflow.md) — stop there before applying the Type criteria below. Which Type a retained node is stored under is the [`type_is`](edges/type_is/type_is.md) edge owned here (near end: Identifier).
+This module owns Type's declaration and realization. Other domains use Type by importing it; category home is not a limit on use. Whether something is a concept at all is decided upstream in [Modeling](../../knowledge/modeling/modeling.md) and the modeling workflow — settle whether the concept exists before applying the Type criteria below. Which Type a retained node is stored under is the [`type_is`](edges/type_is/type_is.md) edge owned here (near end: Identifier).
 
 ## Explanation
 
@@ -113,7 +113,7 @@ A programming language type is one possible representation of a modeling Type. T
 The modeling Type is primary; the implementation type is secondary. The mapping from modeling Type to implementation type is a design decision, not an identity. However, this creates a gap that must be bridged: if the modeling Type exists at a different level, there must be a mechanism for mapping between them. What such a mechanism maps is already settled, and settled here rather than left to the mechanism's author. A counterpart across that boundary is either modeled as Types or is not modeled at all: there is no boundary between two type theories, only between a modeled counterpart and an absent one. A counterpart whose entities are modeled as Types is mapped under Memar Types, and a counterpart whose entities are not modeled as Types has no semantic entities in this framework — there is nothing on the far side to convert to, and nothing for a conformance rule to be lenient about. Declaring the counterpart's vocabulary as Types is therefore the mechanism's first requirement rather than one option among several; no second or weaker notion of conformance is introduced at a boundary. The shape of that declaration — how the Types are named, in what form they cross, and what a check against them looks like — belongs to the language that realizes these principles, which is where this document locates it and not here.
 
 #### Stateless Types
-The operational rule is [Identity at Definition Time](./rules/identity-at-definition-time/identity-at-definition-time.md). **Identity belongs to the type system.** The answer to "which concept is this?" MUST be determinable from the Type alone, at definition time — never by inspecting runtime data. The framework, as the architectural authority over the language ([Framework](../../../modules/knowledge/framework/framework.md)), assigns identity to the type system's responsibilities; data's role is variation between instances of the same concept, not distinction between concepts. Every value in a realized system serves exactly one of three roles, and each role has exactly one home:
+**Identity belongs to the type system.** The answer to "which concept is this?" MUST be determinable from the Type alone, at definition time — never by inspecting runtime data. The framework, as the architectural authority over the language ([Framework](../../../modules/knowledge/framework/framework.md)), assigns identity to the type system's responsibilities; data's role is variation between instances of the same concept, not distinction between concepts. Every value in a realized system serves exactly one of three roles, and each role has exactly one home:
 
 | Responsibility | Home | Verifiable at |
 |---|---|---|
@@ -130,10 +130,20 @@ Two boundary clauses complete the rule. First, the converse guards against over-
 Java assigns each failure concept its own exception class — the closest mainstream validation of type-per-concept identity. Its weaknesses lie in the exception mechanism Memar rejects (implicit stack unwinding, catch blocks at arbitrary distance), not in the identity model. Rust and Swift group failure concepts as enum variants within error types: identity sits in a runtime tag rather than in the Type itself, a trade-off they accept in exchange for exhaustiveness checking over grouped failure families. More broadly, across language communities whose official philosophy rejects type-level identity, practice drifts toward it anyway — developers define custom types once sentinel strings prove insufficient, lint rules emerge to distinguish identity-as-data from identity-as-Type, and richer comparison mechanisms approximate what the type system would have provided natively. That drift is evidence the need is real and widespread: explicit type identity keeps each failure concept independently addressable while implementation mechanisms vary.
 
 ### Categories of Type
-The Type concept manifests through distinct categories that represent different semantic roles. These categories are not subtypes of each other — they are different ways a Type can fulfill its role in the domain model.
+Types may participate in different domain roles. A role states what responsibility a Type fulfills; it does not by itself establish inheritance or conformance. The role contracts are owned by their respective modules:
+
+| Type role | Domain owner | Core responsibility |
+| --- | --- | --- |
+| Variable Type | [Type Variable](../type-variable/type-variable.md) | Names a variable contract through a distinct Type identity |
+| Capsule | [Type Capsule](../type-capsule/type-capsule.md) | Defines an encapsulation boundary and its owned state and behavior |
+| Method | [Type Method](../type-method/type-method.md) | Defines callable behavior as an independently identified Type |
+| Abstraction | [Type Abstraction](../type-abstraction/type-abstraction.md) | Defines a contract that other Types may satisfy |
+| Scope | [Type Scope](../type-scope/type-scope.md) | Defines a semantic boundary for names, relations, ownership, or visibility |
+
+These roles share the Type identity and contract model below. Their detailed responsibilities and relationships belong to their owners, rather than being restated here.
 
 #### Type Roles and Type Inheritance
-The operational rule is [Categories Are Roles, Not a Hierarchy](./rules/categories-are-roles-not-a-hierarchy/categories-are-roles-not-a-hierarchy.md). The roles defined within the Type model are not an inheritance taxonomy. A particular Type may explicitly inherit another Type's declared contract and structure; this relation does not make all Types in a role a subtype of one another.
+The roles defined within the Type model are not an inheritance taxonomy. A particular Type may explicitly inherit another Type's declared contract and structure; this relation does not make all Types in a role a subtype of one another.
 
 A Capsule is not automatically a specialization of an Abstraction. An Abstraction is not a specialization of a Method. A Method is not a specialization of a Scope. Each role exists because it fulfills a distinct semantic responsibility. A declared Type-inheritance edge may connect independently identified Types, and a Type may separately satisfy an Abstraction.
 
@@ -146,81 +156,34 @@ Understanding a category should not require understanding its position in a hier
 This principle — graph of semantic relationships, not inheritance hierarchy — extends beyond the Type model. It reflects a foundational modeling decision: concepts are connected through explicit semantic roles, not through taxonomic classification. This same principle is expected to apply across the broader Memar modeling framework and is likely to be reflected in companion documents such as [Modeling](../../../modules/knowledge/modeling/modeling.md) and [Terminology](../../../modules/knowledge/terminology/terminology.md).
 
 #### Capsule — Type with Owned State
-A Capsule is a Type role that declares an encapsulation boundary, member Variable Types, and Methods. The declaration does not itself instantiate runtime state or prescribe its representation.
-
-The Capsule Type governs access to the members named in its schema. Its Methods define the operations through which that state may be read or changed. Runtime state ownership, instance lifecycle, and storage are separate realization contracts.
-
-"Behavior" means the Capsule provides operations that reflect the Type's semantics. A `BankAccount` Capsule Type may declare `deposit` and `withdraw` Methods that enforce its business rules. The behavior is part of the Type's contract, not an implementation detail.
+A Capsule is a Type role for an encapsulation boundary that owns declared state and behavior. Its contract is defined by [Type Capsule](../type-capsule/type-capsule.md); Khayyam's syntax is described in [Capsule in Khayyam](../khayyam/encapsulation/encapsulation.md).
 
 #### Method — Type as Callable Behavior
-A Method is a Type that represents executable behavior. It is not a separate concept from Type — it is a Type whose primary semantic role is to be callable.
-
-This is a departure from most languages where functions are not types. In this document's model, a Method is a callable entity: it has an identity, a contract (its signature), and it participates in the type system like any other Type. A method can be attached to any Type — a Capsule, an Abstraction, or even another Method.
-
-Methods are Types not because they contain executable code, but because they represent first-class semantic entities within the language model. Higher-level concepts such as rules, workflows, vouchers, policies, and campaigns are ultimately expressed through method structures and compositions. A `Voucher` rule that applies a discount to an invoice and adjusts a campaign balance is, at the level of the language, a Method (or composition of Methods) attached to the relevant Types. The Method category provides the fundamental semantic building block through which these higher-level domain concepts are realized.
-
-This is what separates a Method from an ordinary expression or statement inside a method body: an expression has no existence outside the body that contains it, while a Method has its own signature, can be referenced from other contexts, attached to a receiver independently of where it was originally defined, and composed with other Methods as a named, referenceable unit. It is this independent, referenceable existence — not merely the presence of executable code — that qualifies Method as a Type category rather than an internal language mechanism.
-
-The key implications:
-- Methods can be referenced and composed like any other Type.
-- A Method belongs to a parent Type, and its contract includes that Type and its signature.
-- A body-less Method states a required signature without supplying the behavior.
-- A Method can carry other Methods — one method may compose or delegate to others, forming executable behavior trees.
-
-**Method lifecycle**: A Method has a lifecycle that encompasses definition (signature declaration), composition (attachment to a receiver type and combination with other methods), specialization (override or extension under an inheriting or conforming Type), and execution (invocation). This lifecycle is distinct from runtime instance lifecycle — a Method is not "created" or "destroyed" at runtime in the same sense — but it constitutes a genuine lifecycle nonetheless: the Method passes through identifiable stages that affect its identity and behavior within the type model.
-
-The "Method as Type" position has consequences for composition of roles: Methods are currently the primary mechanism through which concrete Types satisfy Abstractions. An Abstraction specifies which methods must exist; a concrete Type provides them. Type inheritance may also make a parent's declared methods available on a child without copying their definition or merging Type identity. Whether Methods are the only mechanism through which a concrete Type can satisfy an Abstraction remains open.
+A Method is a Type role for independently identified callable behavior. Its contract and ownership are defined by [Type Method](../type-method/type-method.md); Khayyam's declaration and call forms are described in [Method in Khayyam](../khayyam/method/method.md).
 
 #### Abstraction — Type as Specification
-An Abstraction is a Type-level behavioral specification without owning state or behavior.
-
-An Abstraction specifies what operations a Type must support, but not how those operations are implemented or what data they operate on. It defines pure intent. Methods that fulfill an Abstraction's specification are defined independently — they are separate Types, not embedded within the Abstraction.
-
-An Abstraction can compose other Abstractions, building compound specifications from simpler ones. When Abstraction B includes Abstraction A, B extends the set of requirements; this is Abstraction extension, distinct from Type inheritance, which makes a parent's declared structure and callable methods available on a child Type.
-
-Abstractions must use other Abstractions as their arguments and return types — not Capsules — preserving the specification-level abstraction boundary. This ensures that an Abstraction's specification is entirely implementation-agnostic.
-
-Crucially, Abstractions do not contain predefined method bodies. They are pure behavioral specifications. Default implementations (as in Rust traits or Java `default` interface methods) are explicitly rejected — they blur the line between specification and implementation, and introduce implicit behavior routing that contradicts the principle of Explicit Behavior Ownership. This maintains a clean separation: Abstractions define *what* is required, and conforming Types provide the required Methods, often through a Capsule's declarations.
-
-A Type satisfies an Abstraction when its declared and inherited callable Methods meet the required contract; the language defines how conformance is established. The contract boundary and realization-specific Type choices are governed by [Abstraction Contract and Realization Types](./rules/abstraction-contract-types/abstraction-contract-types.md).
+An Abstraction is a Type role for a contract that other Types may satisfy. Its requirements, composition, and conformance relationship are defined by [Type Abstraction](../type-abstraction/type-abstraction.md); Khayyam's syntax is described in [Abstraction in Khayyam](../khayyam/abstraction/abstraction.md).
 
 #### Scope — Type as Semantic Boundary
-A Scope is a Type that delimits a semantic boundary within which names, relationships, ownership rules, and visibility constraints are established.
-
-A Scope is not merely a syntactic block. It defines what is visible, what is accessible, what is owned, and what is isolated within its boundary — properties determined by the Scope's own naming rules, visibility rules, and entry/exit semantics, not by whatever construct currently contains it (see [A note on independent identity](#how-to-identify-a-type-in-the-domain)). Many higher-level constructs can be modeled as specialized forms of Scope rather than independent language primitives: a namespace, a module's visibility boundary, a package boundary, a transaction's isolation boundary, and a local algorithmic block (as used by `if`, `loop`, `goto`) are all instances of the same fundamental concept — a bounded region with its own naming, access, and composition rules.
-
-Placement is a property of the realization rather than of the category. The realizations named above sit at different levels — a namespace boundary, a package boundary, a module's visibility boundary, a transaction's isolation boundary, a local algorithmic block — so a language or tool that declares Scopes chooses the level at which they appear, and each of those choices is a faithful expression of this definition. Which level a given language chooses is that language's own to state; the category is what all of them share, and it is the reason a need for a boundary at a level no realization reaches yet is a question for this section.
-
-The decision to treat Scope as a Type category reflects the principle that language constructs which establish independent semantic boundaries deserve first-class treatment in the type model. If Scope were merely a compiler-level syntactic convenience with no semantic significance, it would not qualify as a Type. The fact that it governs visibility, ownership, composition, and isolation — all of which are semantic properties — justifies its inclusion.
+A Scope is a Type role for a semantic boundary. Its meaning is independent of a particular placement in source; the role contract is defined by [Type Scope](../type-scope/type-scope.md), and Khayyam's source form by the [Scope syntax](../khayyam/khayyam.md#scope).
 
 #### The Relationships Between Categories
-The roles Capsule, Method, Abstraction, Scope, and Variable Type are Type-level distinctions, not a universal inheritance chain. Explicit parent relations and conformance relations connect particular Type identities:
+Type roles are not a universal inheritance chain. Explicit parent relations and conformance relations connect particular Type identities:
 
 | Relation | From → To | Nature |
-|---|---|---|
-| inherits | Variable Type → declared parent Type | child keeps its identity and gains the parent's declared structure and callable Methods |
-| attaches to | Method → Capsule / Abstraction / Method | receiver binding |
-| extends | Abstraction → Abstraction | requirement inclusion |
-| substitutes for | child Type → declared parent Type | explicit inheritance permits a child Type to be used where its parent is required |
-| conforms to | Type → Abstraction | meets the Abstraction contract and may substitute where that contract is declared |
+| --- | --- | --- |
+| inherits | child Type → declared parent Type | the child retains its identity while relating to the parent's declared contract |
+| owns | Capsule → declared members and behavior | encapsulation relation defined by Type Capsule |
+| attaches to | Method → receiver Type | callable behavior is associated with its owner under Type Method |
+| composes | Abstraction → Abstraction | requirement composition defined by Type Abstraction |
+| conforms to | Type → Abstraction | meets that Abstraction's contract under its conformance relation |
 
-These categories share the foundational properties of Type — identity, contract, and composability — but differ in what they own and what role they play. The key relationships:
-
-- **Methods connect Types to Abstractions**: An Abstraction declares required Methods; a conforming Type provides them directly or inherits them. The Method is the unit of composition — it is what Abstractions require and what Types provide.
-- **Type conforms to Abstraction**: By providing the required Methods with matching signatures, including Methods inherited from an explicit parent.
-- **Abstraction extends Abstraction**: Via inclusion, requirements flow. This is contract extension, distinct from Type inheritance.
-- **Variable Type inherits from a declared parent Type**: the parent's declared structure and methods are available through the child; each method still has one source owner, and a child may override under compatible signature rules.
-- **Abstraction conformance remains separate from inheritance**: conformance permits use where that Abstraction is required. Explicit inheritance permits use where the declared parent Type is required. Neither relation merges Type identities, and conformance alone does not make two conforming Types interchangeable at a concrete-Type position.
-- **Method can attach to any Type**: Not only Capsules — methods can be defined on Abstractions (defining the required signature) and on other Methods.
-
-Role names do not themselves imply subtyping. A source declaration establishes the parent edge; a conformance judgment establishes Abstraction substitutability. Both preserve the identities of the participating Types.
-
-A Type satisfies each Abstraction whose required signatures its declared and inherited callable Methods meet. Satisfaction is judged one Abstraction at a time, wherever that Abstraction is required; a Type may satisfy more than one. If two Abstractions require the same Method name, one Method can meet both when their signatures agree and neither when they differ. A Method is a Type with its own identity, so incompatible same-named requirements remain a modeling conflict; no mechanism merges them.
+Role labels alone imply neither inheritance nor conformance. A declared inheritance relation preserves both Type identities; conformance is a separate judgment against an Abstraction's contract. The owning role modules define the other relations and their conditions.
 
 #### Why These Type Roles?
-Not every concept that participates in the Type model earns its own role. A role is justified when it represents an independent responsibility not already expressed by specialization, composition, or usage of an existing role. Capsule, Method, Abstraction, Scope, and Variable Type are the current roles; the Variable Type role gives a named Type identity to a variable contract while leaving runtime binding and instance creation to their own domains.
+Not every concept that participates in the Type model earns its own role. A role is justified when it represents an independent responsibility not already expressed by specialization, composition, or usage of an existing role. The current roles are Variable Type, Capsule, Method, Abstraction, and Scope; their responsibilities are defined by their owning modules.
 
-Concepts such as Rule, Relation, Protocol, Workflow, and Policy depend on Types, and some of them may themselves warrant becoming Types (see [How to identify a Type](#how-to-identify-a-type-in-the-domain)); that judgment is independent from the set of Type roles. The Rule/Voucher example in [Method as Type](#method--type-as-callable-behavior) illustrates this: a Voucher is a composition of Methods attached to relevant Types.
+Concepts such as Rule, Relation, Protocol, Workflow, and Policy depend on Types, and some of them may themselves warrant becoming Types (see [How to identify a Type](#how-to-identify-a-type-in-the-domain)); that judgment is independent from the set of Type roles.
 
 The role set remains open to revision. A concept's role must be supported by independent domain responsibility, not by the existence of a language keyword.
 
@@ -263,7 +226,7 @@ A real cost is accepted knowingly: tight coupling means even a wording change by
 The pattern across the recorded families is deliberate and generalizes: metadata requirements are circumstance-dependent, open-ended, and specific to each family, while the vocabulary every definition is written in is closed and shared by everyone. When a family not covered here appears, the question is never "what new declaration form should express this?" but "which explicit carrier fits it — a first-class construct or a companion artifact?". Metadata is content; the declaring vocabulary stays minimal.
 
 #### Complexity claims
-Resource-growth claims are human-facing contract information carried with the Type's existing language companion, not a new filename or declaration form. Their required scope, assumptions, and distinction between a protocol guarantee and a realization's analysis belong to [Computational Complexity → Complexity Claims](../computational-complexity/rules/complexity-claims/complexity-claims.md).
+Resource-growth claims are human-facing contract information carried with the Type's existing language companion, not a new filename or declaration form. A claim distinguishes a guarantee of the Type contract from an estimate or analysis of one realization.
 
 ### Type and Modeling
 Because Types represent semantic entities, defining a Type is a modeling decision rather than merely a programming decision.
@@ -274,20 +237,30 @@ The modeling document establishes that the output of modeling is a set of abstra
 
 Ownership flows one way across these levels. Modeling identifies a concept and its boundary; the Type represents that concept and becomes the boundary behavior hangs from; implementation-level principles — Explicit Behavior Ownership, [below](#explicit-behavior-ownership) — preserve that boundary rather than replace the modeling that produced it. When a behavior's ownership is ambiguous in code, the root cause usually lies upstream: a modeling step that failed to identify the correct Type for the concept. Ambiguity discovered at implementation time is therefore a modeling defect surfacing, not an implementation problem to patch locally.
 
+### Generics and Ownership Ambiguity
+Generic Types provide reusable structure or behavior; reusability alone does not decide which domain Type owns a collection, its policies, or its operations. When a collection has domain meaning and behavior, give that responsibility an explicit domain Type. A generic container may remain an implementation or lower-level storage contract, but it does not replace the Type that owns the domain relationship.
+
+This distinction does not reject generic Types as a category. It asks whether a generic contract expresses the domain responsibility consumers need, or only a reusable mechanism. The choice belongs to the modeled domain, not to the container's syntax.
+
+### The Ownership Graph
+Types relate through explicit ownership and use. A Type that owns state controls how that state is observed or changed through its contract; another Type does not gain direct access merely because it aggregates or refers to the owner. Behavior that crosses the boundary is expressed through an operation owned by the Type whose state or rule it uses.
+
+The relation between Types remains separate from their identities. A consumer may compose several Types and delegate to their Methods without acquiring their internal state. This is a Type-ownership boundary, not a memory-layout or runtime-reference rule.
+
 ### Explicit Behavior Ownership
 
 Every method has one definition owner. A Type's available method surface is determined by its source declarations and explicit Type-inheritance relations. When a child Type inherits a method, the method remains owned by its declaring Type; the child does not receive a second copied definition. The declared inheritance edge explains why the method is callable on the child and gives readers and tools a navigable route to its source.
 
-The operational rule is [Explicit Behavior Ownership](./rules/explicit-behavior-ownership/explicit-behavior-ownership.md). It requires method ownership and availability to be explicit and recoverable. Khayyam's [Inheritance model](../khayyam/inheritance/inheritance.md) defines inherited lookup: the nearest declaration is selected, the child may explicitly override an inherited method with a compatible signature, and the receiver is the child instance. An inheritance cycle is invalid.
+Method ownership and availability must be explicit and recoverable. The shared Type model states who owns a Method and how an explicit Type relation exposes it; a language realization defines its lookup and override mechanics.
 
 Type inheritance does not merge Type identities or duplicate method ownership. Similar structure alone creates no inheritance relation. A Type gains inherited members only through an explicit parent declaration. A method body remains at its original owner; inherited calls do not copy or synthesize source definitions.
 
-Abstractions remain pure behavioral specifications. They may extend other Abstractions by adding requirements, but they contain no state, method bodies, or default implementations. A concrete Type satisfies an Abstraction by providing the required methods under the conformance rules of its language realization. Where a signature names an Abstraction, any satisfying Type may serve that contract; conformance does not merge the Types' identities.
+The requirements and satisfaction relation of an Abstraction belong to [Type Abstraction](../type-abstraction/type-abstraction.md). This document relies on that relation without restating the Abstraction role's contract.
 
-This contract permits inherited behavior while retaining one authoritative definition per method. Static tools may enumerate a Type's effective method surface by following the explicit inheritance relation, and navigation must identify both the child call site and the original method owner.
+This contract permits inherited behavior while retaining one authoritative definition per Method. A consumer must be able to distinguish the Type that makes the Method available from the Type that owns its definition.
 
 ### Structure Is Fixed by Definition
-The operational rule is [Structure Is Fixed by Definition](./rules/structure-is-fixed-by-definition/structure-is-fixed-by-definition.md). Memar enforces the principle **a running system executes its definition and never establishes structure**. A system's [Structure](../../../modules/knowledge/system/system.md#structure) — in [System](../../../modules/knowledge/system/system.md)'s sense, the set of capabilities and constraints it exposes and enforces, explicitly not the arrangement of its parts — is established at definition time, carried by the Types the definition declares. What a running instance holds are instances: values of defined Types, exercising capabilities the definition established. The instance is not a site of definition — no concept introduction, capability increase, or constraint change can be minted into a running system; every such change is a change to the definition and enters execution only through a new realization of it.
+Memar expresses the principle **a running system executes its definition and never establishes structure**. A system's [Structure](../../../modules/knowledge/system/system.md#structure) — in [System](../../../modules/knowledge/system/system.md)'s sense, the set of capabilities and constraints it exposes and enforces, explicitly not the arrangement of its parts — is established at definition time, carried by the Types the definition declares. What a running instance holds are instances: values of defined Types, exercising capabilities the definition established. The instance is not a site of definition — no concept introduction, capability increase, or constraint change can be minted into a running system; every such change is a change to the definition and enters execution only through a new realization of it.
 
 The principle is the structural twin of Explicit Behavior Ownership, above: EBO governs *whose* behavior is visible in source — one owner per method — while this principle governs *when and where* the system's structure may come into being: definition time, in the definition; never execution time, in the instance. Both draw the same line from the identity model: structure minted at runtime would be structure carried as data — the ascent problem at system scale, with identity ([Stateless Types](#stateless-types)) and capability alike demoted from decided to merely encountered. Configuration and deployment infrastructure carry the same principle one layer out — they are part of what delivers a definition to execution — and their working-out is owned by the framework's protocol documents; this document states the type-level rule they realize, not their own.
 
@@ -337,7 +310,7 @@ This module owns Type as a concept and the protocol a Type is stated through: wh
 ### Identity in the Type Module
 A Type answers "which Type is this?" from its authoritative declaration ([Stateless Types](#stateless-types)). Its identity follows the [complete identifier contract](protocol/identifier.kh), exposed through [Identifiers](protocol/identifiers.kh), and generation belongs to [Identifier](../../identity/identifier/identifier.md).
 
-The same published declaration retains its identity wherever its SDK or another realization is used. Changing the connection destination selects another organization serving that contract; it leaves the contract identity unchanged. Bundle admission checks the delivered SDK dependency closure through [Types](../types/protocol/types.kh). Human-facing naming and implementation details can evolve while the shared contract remains compatible. An incompatible successor follows [Module Replacement](../../knowledge/modularity/rules/module-replacement/module-replacement.md).
+The same published declaration retains its identity wherever its SDK or another realization is used. Changing the connection destination selects another organization serving that contract; it leaves the contract identity unchanged. Bundle admission checks the delivered SDK dependency closure through [Types](../types/protocol/types.kh). Human-facing naming and implementation details can evolve while the shared contract remains compatible. An incompatible successor is a distinct Type identity.
 
 ### Type details and human-facing identity
 A Type's human-facing identity — its localized names, labels, documentation, and localized descriptions of its behaviors and failures — belongs to the Type and has one source ([Human-facing identity](#human-facing-identity)). This module carries it as the Type's details:
@@ -348,10 +321,10 @@ A Type's human-facing identity — its localized names, labels, documentation, a
 
 Details are written for people, so what they say is vetted when the Type is defined: a detail can disclose how a system works, how to reach it, or something about its users, and each of those can be exploited.
 
-The human-facing details are kept in companion content units of the Type — one per required human language, addressed like any other unit and included in the owning module's composition for the Type ([Orphan Extension](../../../bundles/khayyam/rules/orphan-extension/orphan-extension.md#the-rule)). Storage may project them with a shared base name qualified by language; that naming is a filing convention, not ownership by adjacency. They are never written inline in the functional definition, and never kept in external translation maps keyed by string lookup. A translator must be able to change their wording without a developer round-trip and without a full development environment, and such a change can never touch the functional definition; the tooling and workflow around a realization are what make that possible. How metadata is carried is governed by [Type Metadata Carrier](./rules/type-metadata-carrier/type-metadata-carrier.md).
+The human-facing details are kept in companion content units of the Type — one per required human language, addressed like any other unit and included in the owning module's composition for the Type. Storage may project them with a shared base name qualified by language; that naming is a filing convention, not ownership by adjacency. They are never written inline in the functional definition, and never kept in external translation maps keyed by string lookup. A translator must be able to change their wording without a developer round-trip and without a full development environment, and such a change can never touch the functional definition; the tooling and workflow around a realization are what make that possible. A realization defines how that metadata is carried.
 
 ### Type life cycle
-A Type holds a position in its own life cycle — where its definition stands between first release and the end of its support — and that position is part of what a consumer reads off it. This is a different subject from the stages [Method — Type as Callable Behavior](#method--type-as-callable-behavior) names for a Method (definition, composition, specialization, execution): it records the standing of the Type's definition among its consumers, not a stage of the Type's use. The issue date, expiry date, and replacing Type among the Type's details belong to the same record.
+A Type holds a position in its own life cycle — where its definition stands between first release and the end of its support — and that position is part of what a consumer reads off it. It records the standing of the Type's definition among its consumers, not a stage of its use; any lifecycle of Method execution belongs to Type Method. The issue date, expiry date, and replacing Type among the Type's details belong to the same record.
 
 [The Error → Composition](../../process/error/error.md#composition) already relies on four positions: `Experimental`, `Stable`, `Deprecated`, and `EndOfLife`. The set of positions this module requires is not yet stated, so no realization's list of positions is normative.
 
@@ -362,20 +335,20 @@ What a consumer may observe of a Type through this module is its identity, its d
 Where a Type is consumed in more than one implementation language, its identity and its details reach the other languages through output generated from the one source. They are never re-declared or re-translated there, and adding a language means generating again. Presentation layers, gateways, and generated bindings read the details from where they live, and keep no parallel mapping of their own.
 
 ### Declaring Implementation Intent
-A Type under construction that wants tools to scaffold it declares the Abstraction it targets through an ordinary construct of its own definition, as [Implementation intent](#implementation-intent) requires: it composes an intent-declaring Abstraction, or exposes a plainly named Method announcing the target. The protocol for that declaration is [Implements](../type-implements/implements.md); the checkable conditions are [Intent via Type_Implementation_Intent](../type-implements/rules/intent-via-implements/intent-via-implements.md). This module does not restate them.
+A Type under construction that wants tools to scaffold it declares the Abstraction it targets through an ordinary construct of its own definition, as [Implementation intent](#implementation-intent) requires: it composes an intent-declaring Abstraction, or exposes a plainly named Method announcing the target. The protocol for that declaration is [Implements](../type-implements/implements.md); the checkable conditions are the Type Implements contract. This module does not restate them.
 
 ### Realization
 This module is realized in this folder; the names of its declarations are that realization's own. A collection of Types is realized separately, at [`modules/computer/types/`](../types/).
 
 ### Realization folder
-The Khayyam declarations here give semantic entities an identity, a contract, and a place in the type model. The folder was renamed from `datatype/` on 2026-10-08 — a name chosen to dodge Go's `type` keyword, and that reason expired when the units became `.kh` and the language's declaration keywords are `tp` and `vr` ([`bundles/khayyam/core/src/scan.ts`](../../../bundles/khayyam/core/src/scan.ts)). Nothing in Khayyam reserves `type` or `Type`.
+
+This directory contains the shared Type contract and its realization-specific protocol, identity, details, and lifecycle artifacts. The Type role modules own role-specific meaning; [Types](../types/) owns the collection of Type identities.
 
 #### Membership criterion
-A folder belongs under this module when it carries a Khayyam realization of a Type as this document defines one — a declaration that gives a domain concept an explicit identity and a defined contract — and when the abstractions beside it exist only to describe such a Type: what identifies it, what documents it, and what life cycle it is in. On that criterion the following are members and nothing else is:
 
-- **`protocol/`** — the abstractions a Type is stated through: see [`protocol/`](./protocol/).
-- **`services/id/`** and **`tests/`** — capsules that satisfy those abstractions, and the archived statements of that satisfaction.
+A document belongs to the Type domain when it defines the shared meaning or contract of Type identity, Type metadata, or the common Type protocol. A role-specific contract belongs to the corresponding Type role module.
 
 #### What does not belong here
-- **A collection of Types.** A container or a registry over `Type` is a different subject with its own boundary — how many of a thing there are, and how one is found — and it lives at [`modules/computer/types/`](../types/). The collision between the two folders' names is settled by the renames: `type/` takes the concept's own name, and `types/`, renamed from `datatypes/` on 2026-10-10, keeps the plural, which is what its subject is — a collection of Types.
-- **The archived Go package path `memar/computer/datatype/protocol`.** Many files here, and files across the corpus, carry it inside `TODO(go-migrate)` comments. It is residue of an attempt to develop these ideas in Go that failed, and the owner has ruled that it is neither evidence nor a premise in reasoning, so it is left as written rather than re-pointed at the folder's new name. The [Import Address rule](../../../bundles/khayyam/rules/import-address/import-address.md) governs the spelling of an `in` URI, and no `in` URI in these files names that path.
+
+- **A collection of Types.** A container or registry over Type identities belongs to [`modules/computer/types/`](../types/).
+- **A Type role's full contract.** Variable Type, Capsule, Method, Abstraction, and Scope responsibilities belong to their respective Type role modules, linked from [Categories of Type](#categories-of-type).

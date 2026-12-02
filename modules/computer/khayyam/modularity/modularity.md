@@ -1,12 +1,12 @@
 ---
-Title: "Modularity in Khayyam"
+Title: "Khayyam Project Resolution"
 Start Date: 2026-07-29
 ID: 495930
 ---
-# Modularity in Khayyam
+# Khayyam Project Resolution
 
 ## Abstract
-This document specifies how Khayyam represents and resolves modular relationships without making a storage, distribution, or package-management mechanism part of the language grammar. The architectural definition of a Module — a System under a modular boundary, identified by coherent responsibility and explicit relationships — belongs to [Modularity](../../../knowledge/modularity/modularity.md). Khayyam applies that definition at the language and ecosystem layers: `in` includes named entities from a file; explicit names carry their meaning without package prefixes; and dependency location, version selection, integrity, and caching remain framework or tooling responsibilities. A companion manifest is the proposed location for the latter concerns, but its format and resolution algorithm are not yet specified.
+This document describes project and tooling concerns for locating Khayyam source. The architectural definition of a Module belongs to [Modularity](../../../knowledge/modularity/modularity.md); the source-level relation that names an included Type belongs to [Type Include](../../type-include/type-include.md). Dependency location, version selection, integrity, and caching remain framework or tooling responsibilities. A companion manifest is the proposed location for those concerns, but its format and resolution algorithm are not yet specified.
 
 ## Introduction
 
@@ -39,42 +39,37 @@ This methodology is shared with the broader conceptual work in [Modularity](../.
 
 ## Explanation
 
-### Inclusion Is Not Module Definition
-Khayyam uses `in` as a routing operator for including a named Type from another source unit:
+### Module identity and inclusion
 
-```khayyam
-tp TcpConn in "net/tcp"
-tp MaxTimeout in "net/config"
-```
+A Module is defined by its coherent responsibility and relations, not by a Khayyam declaration or a source directory. Khayyam's source-level relation for referring to a Type defined elsewhere is owned by [Type Include](../../type-include/type-include.md). This document covers project and tooling concerns that exist around that relation; those concerns do not change the identity of the included Type.
 
-This syntax makes a source-level dependency explicit. It does not assert that a file is a Module, that a directory is a package, or that a path identifies a versioned distribution artifact. Those are separate representations and resolution concerns. Keeping `in` limited to inclusion prevents the grammar from acquiring rules about hosting, registries, versions, transport protocols, or organizational layout.
+#### Inclusion Is Not Module Definition
 
-The grammar does not prescribe which content unit contains a method declaration. A method names its owner in `self`; source placement and dependency resolution belong to project structure and tooling.
+The Type Include contract explains the distinction between referring to a Type and defining a Module: [Type Include](../../type-include/type-include.md#inclusion-is-not-module-definition).
 
 ### Naming Without Package Context
-Khayyam has no package-level namespace or package-level encapsulation. A name must state its own domain meaning rather than relying on a package prefix to supply missing context; how a project spells and qualifies names is that project's own rule.
+
+The source-name and local collision questions are owned by [Type Include](../../type-include/type-include.md#naming-without-package-context).
 
 ### When Two Included Names Collide
-The grammar offers no `as` form ([Khayyam → Type Inclusion (`in`)](../khayyam.md#type-inclusion-in)), so when two dependencies export the same name (both export `Error`, say) and one file needs both, the language gives no way to bring them in under distinct names. That silence is deliberate: a name collision is an architecture error, not a language disambiguation problem. It signals that two abstractions claim to own one concept, and the fix is not a wrapper or adaptor at the import site but a redesign at the root cause, so that one abstraction is the single owner of that concept ([Modularity](../../../knowledge/modularity/modularity.md)). Where a temporary workaround is unavoidable, wrap one dependency in a local capsule (composition) rather than aliasing it: an alias preserves the duplicated abstraction and, as the author noted, "becomes the dirty mental model of the developer who keeps reaching for unsustainable solutions." Which URI resolves to which version is not this question; it is the resolution layer's, below.
+
+See [Type Include](../../type-include/type-include.md#when-two-included-names-collide) for the language-level distinction between source names and Type identity.
 
 ### Dependency Resolution and Companion Manifest
-The value an `in` declaration carries is a URI, and the language says that much and no more: it fixes no scheme for it. Several URI schemes serve — a path relative to the repository root, an opaque identifier the manifest maps — and which one a project uses is dependency management's decision, not the language's. The scheme and the means of resolution are declared by the module manifest; since the manifest is itself a requirement, it must provide dependency management rather than leave it implicit.
 
-Consequently, version selection, source discovery, integrity verification, caching, and conflict resolution do not belong in the `in` grammar. A spelling rule for the URI would not keep the grammar small either; it would move a resolution policy into it, since a rule about what a URI must look like is only ever a rule about which URIs a particular resolver can serve. How firmly a given tool requires a given spelling is that tool's rule.
+A project or toolchain decides how to locate the URI carried by a Type Include declaration. Khayyam does not fix a URI scheme or a universal resolver. A project may use repository-relative paths or opaque identifiers, provided its resolver defines how those URIs map to source.
 
-The need for a resolution layer remains real even when Khayyam does not offer it as language syntax. For example, two parts of a project can require different versions of the same imported source, and a build can require integrity verification through pinning or hashes. The question is therefore where this work belongs, not whether it exists. The answer proposed here is the framework and tooling layer.
+Version selection, source discovery, integrity verification, caching, and conflict resolution belong to dependency management and tooling. A URI spelling rule is therefore a resolver policy, not part of the Type Include relation.
 
-The preferred direction is a companion manifest at the framework/tooling layer. It maps an import root such as `modules/` to a concrete source location, and to versions or hashes, while leaving the source syntax unchanged:
+A companion manifest is a proposed framework/tooling location for mapping import roots to source locations, versions, or hashes while leaving the source relation unchanged:
 
 ```khayyam
 tp TcpConn in "modules/net/tcp"
 ```
 
-Because the scheme is the manifest's to interpret, the same declaration may be written with a different scheme in a different project without any source change: a repository using opaque identifiers writes `tp TcpConn in "kha-3f9c-…"`, and the manifest maps it. Neither spelling is more correct at the language level; the manifest is what makes one of them resolve.
+Because the manifest interprets the URI, another project may use an opaque identifier for the same kind of relation. Neither spelling is more correct at the language level; resolution makes the chosen spelling meaningful.
 
-Until a manifest format and resolver exist, the design identifies the correct responsibility boundary without answering operational cases such as conflicting version requirements, offline cache policy, or integrity failure handling.
-
-The separation creates an intentional two-layer reading task: a developer must understand both Khayyam's simple inclusion grammar and the relevant framework's resolution policy. It also postpones concrete tooling ergonomics until the manifest and resolver are specified.
+Until a manifest format and resolver exist, this document identifies the responsibility boundary without settling conflicting version requirements, offline cache policy, or integrity-failure handling.
 
 ### Manifest as the Module Contract
 The manifest is not merely a dependency file. It is the formal external contract through which a Module can be identified, referenced, validated, and consumed without inspecting its internal directory layout. It describes the Module's published surface and the conditions under which external tooling resolves it. Dependency resolution is one responsibility derived from this contract, not the whole of it.
