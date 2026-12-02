@@ -17,7 +17,7 @@ A value conforming to either child Type is a runtime value, not the Type definit
 
 ## Membership
 
-Membership in a collection does not create a new Type identity or turn a Variable Type into the collection's schema. The collection's own contract determines which Types may be members and what membership means. Independently declared Variable Types remain distinct even when they inherit the same parent.
+Each Variable Type retains the identity of its definition while the collection contract determines which Types may be members and the meaning of membership. Independently declared Variable Types remain distinct even when they inherit the same parent.
 
 ## Framework policies
 
