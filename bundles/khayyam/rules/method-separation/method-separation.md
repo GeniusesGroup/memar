@@ -15,7 +15,7 @@ In a file that carries textual comments, two method declarations that follow eac
 - Two methods already separated by a blank line are left as they are; the rule never writes a second blank line.
 - A declaration that is not a method — an abstraction, a capsule, an import — is not separated by this rule.
 
-In [`modules/time/timer/protocol/timer.kh`](../../../../modules/time/timer/protocol/timer.kh):
+In [`modules/process/timer/protocol/timer.kh`](../../../../modules/process/timer/protocol/timer.kh):
 
 ```khayyam
 tp When mt (self Timer) () (t Time)

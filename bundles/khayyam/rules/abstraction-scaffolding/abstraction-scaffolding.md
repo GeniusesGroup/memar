@@ -5,7 +5,7 @@ Start Date: 2026-09-29
 ID: "497409"
 ---
 # Abstraction Scaffolding
-This is the rule for linter and IDE assistance that reduces explicit-delegation boilerplate without adding grammar. It is a governance rule of this repository: [Abstraction in Khayyam](../../../../modules/computer/khayyam/khayyam.md) states that satisfaction is implicit and delegation must stay explicit in source; this rule states what organizational tooling may generate or verify.
+This is the rule for linter and IDE assistance that reduces explicit-delegation boilerplate without adding grammar. It is a governance rule of this repository: [Type Abstraction](../../../../modules/computer/type-implements/implements.md) states that satisfaction is implicit and delegation must stay explicit in source; this rule states what organizational tooling may generate or verify.
 
 ## The rule
 The elimination of repetitive delegation boilerplate is offloaded to organizational linter and scaffolding tooling. A linter rule in this repository may:
@@ -24,7 +24,7 @@ Smart remediation when a compilation error occurs because a method exists only o
 ## Why it exists
 Khayyam rejects implicit `impl` keywords and behavior transfer; without scaffolding, explicit delegation is verbose. Tooling that writes or verifies delegation preserves the language guarantee while keeping development ergonomic.
 
-The same absence of an implementation keyword makes discovery a tooling burden: which capsules satisfy a given abstraction takes a tool-assisted graph traversal rather than a simple text search for `impl AbstractionName`. That is a tooling burden, not a language burden, but it is a real cost in ecosystem maturity — a new Khayyam project will have less mature tooling than a new Rust project, where `impl` blocks are trivially searchable. A deliberate satisfaction — an intent abstraction the capsule composes ([Abstraction in Khayyam → Deliberate Satisfaction Is Composed, Not Declared](../../../../modules/computer/khayyam/khayyam.md#deliberate-satisfaction-is-composed-not-declared), [Agency in Khayyam](../../../../modules/computer/khayyam/agency/agency.md)) — is checked and found by exactly the means this tooling checks and finds any other satisfier; it needs no check of its own.
+The same absence of an implementation keyword makes discovery a tooling burden: which capsules satisfy a given abstraction takes a tool-assisted graph traversal rather than a simple text search for `impl AbstractionName`. That is a tooling burden, not a language burden, but it is a real cost in ecosystem maturity — a new Khayyam project will have less mature tooling than a new Rust project, where `impl` blocks are trivially searchable. A deliberate satisfaction — an intent abstraction the capsule composes ([Type Abstraction → Deliberate Satisfaction Is Composed, Not Declared](../../../../modules/computer/type-implements/implements.md), [Type Implements](../../../../modules/computer/type-implements/implements.md)) — is checked and found by exactly the means this tooling checks and finds any other satisfier; it needs no check of its own.
 
 ## Keep it or drop it
 An organization may disable scaffolding, require hand-written delegation only, or use a different IDE workflow. The language does not require any of these assists.

@@ -5,7 +5,7 @@ Title: "Type Scope"
 
 ## Abstract
 
-A Scope is a Type role that defines a semantic boundary. The boundary determines which names, relations, ownership claims, or visibility conditions are in effect within it.
+A Scope is a Type role that defines a semantic boundary. The boundary determines which names, relations, ownership claims, or visibility conditions are in effect within it. Its shared role contract is declared by [scope.kh](protocol/scope.kh).
 
 ## Semantic boundary
 

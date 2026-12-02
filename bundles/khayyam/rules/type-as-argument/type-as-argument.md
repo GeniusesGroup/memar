@@ -5,11 +5,11 @@ Start Date: 2026-09-29
 ID: "497406"
 ---
 # Type as Argument
-This is the rule for passing a bare type or a method value where a capsule or abstraction instance is expected. It is a governance rule of this repository: [Method in Khayyam → Type-level arguments for `sc` and `mt`](../../../../modules/computer/khayyam/khayyam.md#type-level-arguments-for-sc-and-mt) states what the compiler accepts; this rule states what this repository discourages.
+This is the rule for passing a bare type or a method value where a capsule or abstraction instance is expected. It is a governance rule of this repository: [Type Method → Type-level arguments for `sc` and `mt`](../../../../modules/computer/compiler/compiler.md#an-argument-position-may-hold-a-variable-or-a-type) states what the compiler accepts; this rule states what this repository discourages.
 
 ## The rule
 - **Bare type where a value is expected**: passing a bare type name where the signature expects a capsule or abstraction instance is a governance smell; the [Linter](../../../../modules/computer/linter/linter.md) may flag it.
-- **Closure-style `mt` pass**: passing an `mt` in closure style — capturing state as an implicit capsule — is discouraged; express the behavior as a named capsule implementing the relevant abstraction ([Encapsulation in Khayyam → Closures as Implicit Capsule Syntax](../../../../modules/computer/khayyam/encapsulation/encapsulation.md#closures-as-implicit-capsule-syntax)).
+- **Method arguments follow the receiving contract.** A Method Type passed at a type-level position does not, by itself, imply closure capture or Capsule construction; those semantics must come from the receiving Type and the selected runtime.
 
 Type-level arguments for `sc` and `mt` positions that the signature explicitly allows remain valid.
 
