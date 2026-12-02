@@ -92,7 +92,7 @@ An omitted body and an explicitly empty body are distinct source forms. The lang
 
 ##### Influencing and Influenced Variables, Not Inputs and Outputs
 
-The two groups give positions call-relative roles; they do not turn a Type or Variable into a permanent input or output category. Variable identity, reference behavior, and mutation guarantees belong to their owning domains.
+An influencing position supplies a value or referent whose state may affect the call. An influenced position is one the call may affect or use to communicate a result. These are roles of positions in a particular call, not permanent categories of a Type or Variable. The group names do not define how the target passes or stores them; Variable identity, reference behavior, and mutation guarantees belong to their owning domains and realization.
 
 ##### No Dedicated fn/func Keyword
 
