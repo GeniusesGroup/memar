@@ -39,7 +39,7 @@ The cross-language argument about generic storage and domain-owned behavior belo
 Polymorphism lets code operate on references to different Types through a stated contract. Khayyam's Abstraction conformance supports that reuse by admitting conforming Types at Abstraction-typed positions, while Abstraction extension relates broader and narrower behavioral requirements. These mechanisms do not by themselves establish every type relation expressible in a parametric type system. The limited parameterized-abstraction form does not establish equivalence to a full parametric type system; the required behavior and relations must be checked for each proposed use.
 
 ### The Two Polymorphism Mechanisms
-1. **Writing code that accepts any abstraction-conforming Type (Inclusion/Subtype Polymorphism)**
+1. **Writing code that accepts any Abstraction-conforming Type (inclusion through conformance)**
 This is the primary form of polymorphism in Khayyam. A method may accept an Abstraction as a parameter Type. Any Type that satisfies that Abstraction can be reached through the corresponding reference:
 ```khayyam
 tp Hasher ab
@@ -54,7 +54,7 @@ tp Process mt (self Service) (h Hasher, data Bytes) (d Digest, err Error) {
 Whether `Process` receives a `Sha256Hasher`, a `Md5Hasher`, or a `SaltyHasher` (which extends `Hasher`), the code works. One declaration of `Hash` covers every Type that satisfies `Hasher`.
 
 2. **Composing abstractions to create richer abstractions (Abstraction Extension)**
-You can build more specific Abstractions by including other Abstractions. This creates a subtyping relationship where a Type conforming to the more specific Abstraction is usable wherever the more general one is expected:
+You can build more specific Abstractions by including other Abstractions. This extends the contract: a Type conforming to the more specific Abstraction can be used where the included, broader Abstraction is required, when the conformance and signature rules are met:
 ```khayyam
 tp Hasher ab
 tp Bytes ab
@@ -108,7 +108,7 @@ The foundational classification of polymorphism types in programming language th
 |----------|----------------|-------------|
 | **Ad-hoc** | Ad-hoc polymorphism | The same operation behaves differently for different types. Each type may have a completely different implementation. |
 | **Universal** | Parametric polymorphism | A single implementation works uniformly across all types. The code is written once and instantiated for each concrete type. |
-| **Universal** | Inclusion (subtype) polymorphism | A subtype can be used wherever its supertype is expected, based on a subtyping relationship. |
+| **Universal** | Inclusion polymorphism (often called subtype polymorphism in the literature) | A value can be used at a position whose contract accepts its declared relation to a broader behavioral requirement. The name of the taxonomy does not by itself settle whether the relation is inheritance, conformance, or identity. |
 
 Cardelli and Wegner further divide ad-hoc polymorphism into **overloading** (same name, different implementations based on argument types) and **coercion** (implicit type conversion). This gives us the full taxonomy:
 
@@ -129,7 +129,7 @@ Additionally, the academic literature recognizes **row polymorphism** (structura
 
 | Form | Mechanism in Khayyam | Notes |
 |------|---------------------|-------|
-| **Inclusion (subtype) polymorphism** | Abstraction conformance (`ab`) | A Type satisfying an Abstraction can be used where that Abstraction is required. This is Khayyam's primary polymorphism mechanism. |
+| **Inclusion / substitutability through conformance** | Abstraction conformance (`ab`) | A Type satisfying an Abstraction can be used at a position requiring that contract. The Type keeps its own identity. |
 | **Parametric type relations** | Type parameters on abstractions | One parameter can relate multiple signature positions to the same selected type. |
 | **Behavioral reuse through abstractions** | Abstraction-typed method positions | A method operates through the declared behavior for each conforming instance; see [Generic Syntax vs Generic Capability](#generic-syntax-vs-generic-capability) for the type relation this does not establish. |
 | **Ad-hoc polymorphism via constrained interfaces** | Abstraction Types as method parameters | When a method accepts an Abstraction Type, it can operate through each conforming Type's method implementation. The same operation (`h.Hash(data)(d, err)`) can dispatch to behavior owned by the concrete Type. |
@@ -145,7 +145,7 @@ Additionally, the academic literature recognizes **row polymorphism** (structura
 
 ### How Inclusion Polymorphism Works in Detail
 
-#### Basic Subtyping Through Conformance
+#### Substitutability Through Abstraction Conformance
 When a Type satisfies an Abstraction, a reference to it may be used where that Abstraction is required. This is substitutability by conformance: the position depends on the declared behavior contract, while the satisfying Type retains its own identity. It is separate from explicit Type inheritance, which names a parent Type and inherits its declared structure and callable Methods.
 
 ```khayyam
@@ -171,8 +171,8 @@ tp CopyAll mt (self Service) (src Reader, dst Writer) (err Error) {
 }
 ```
 
-#### Subtyping Through Abstraction Extension
-When Abstraction `B` includes Abstraction `A`, `B` is a subtype of `A`. Any Type conforming to `B` is therefore usable where `A` is required:
+#### Substitutability Through Abstraction Extension
+When Abstraction `B` composes Abstraction `A`, `B` adds requirements to `A`'s contract. A Type satisfying `B` may be used where `A` is required when the conformance and signature-compatibility rules are met:
 
 ```khayyam
 tp Serializer ab {}
@@ -186,7 +186,7 @@ tp VersionInfo ab
 tp Version mt (self VersionedSerializer) () (v VersionInfo)
 ```
 
-A Type conforming to `VersionedSerializer` can be used through a reference requiring `Serializer`. The subtyping relationship is established at the Abstraction level through declarative inclusion — no behavior is transferred, only requirements.
+A Type satisfying `VersionedSerializer` may be used where `Serializer` is required because its contract includes `Serializer`'s requirements. This is substitutability through contract inclusion; it does not make either Abstraction or the satisfying Type identical to the other. No behavior is transferred, only requirements.
 
 #### Covariant Return Types
 A narrower produced result can satisfy a wider abstraction only when the call contract preserves type safety for the entire call. The influenced group does not by itself declare a fresh, write-only result: variables in either group are passed by reference and may participate in behavior. Consequently, substituting a method with a `Car` position for one with a `Product` position is not justified solely because `Car` satisfies `Product`. A caller may already hold a different `Product` implementer; the implementation must not observe it as a `Car` before producing a result. A library and its toolchain must establish the relevant initialization, read and delivery contract before such a substitution is accepted. This document establishes no universal result-slot mechanism. Until that contract is specified, narrowed influenced-variable signatures are not demonstrated by abstraction conformance alone.

@@ -1,53 +1,46 @@
----
-Title: "Abstraction in Khayyam"
-Start Date: "2026-07-11"
-ID: "495493"
----
 # Abstraction in Khayyam
-Abstractions in Khayyam occupy a conceptual space closely related to [IDL (Interface Description Language)](https://en.wikipedia.org/wiki/Interface_description_language) as used in protocol packages: both describe behavioral requirements without prescribing implementation details. A Khayyam Abstraction names the Method signatures a conforming Type must provide through its declared or inherited behavior — the language-level counterpart of a protocol's declared requirements. (The Abstraction itself is not a contract: it names required behavior, not parties, obligations, or commitments — see [Protocol vs Contract](../../../knowledge/protocol/protocol.md#protocol-vs-contract).)
-
-This document consolidates all design decisions and resolved policies related to the `ab` (abstraction) type in Khayyam into a single authoritative document.
 
 ## Abstract
-Khayyam's abstraction (`ab`) is a **pure behavioral specification** with four resolved design properties:
 
-1. **No executable logic.** An abstraction contains no method bodies — it describes *what* is required, never supplies *how*. Default implementations (as in Rust traits or Java `default` interface methods) are explicitly rejected.
-2. **Parameterized abstractions only.** An abstraction may bind type parameters and preserve them across signatures; generic capsules and generic methods are not admitted. Polymorphism classification and the limits of parameterized abstractions are documented in [Polymorphism in Khayyam](../polymorphism/polymorphism.md).
-3. **Implicit structural satisfaction.** A Type satisfies an Abstraction when its available callable Methods meet every required signature. No explicit `impl` or `implements` keyword exists.
-4. **No language-level intent marker.** Satisfaction stays structural. A capsule that wants its satisfaction of an abstraction to read as deliberate composes an intent abstraction into its own definition and explicitly delegates the methods the abstraction it declares requires; the check applied to it is the ordinary structural one (see *Deliberate Satisfaction Is Composed, Not Declared*).
-
-The Type module defines Type identities, roles, and their relations; this document specifies how Khayyam's abstraction syntax and structural realization express an Abstraction contract.
+This document describes how Khayyam writes Abstraction Types, their required Methods, composition, and satisfaction. The shared meaning of the Abstraction Type role belongs to [Type Abstraction](../../type-abstraction/type-abstraction.md); this document owns the Khayyam source forms and the restrictions chosen for this language.
 
 ## Introduction
 
 ### Motivation
 
+Khayyam's Abstraction design addresses three separate questions: how a contract states required behavior, how a Type is recognized as satisfying it, and where shared executable behavior belongs. Khayyam chooses declarations without method bodies, structural satisfaction, and explicit delegation for shared behavior. Those choices keep the source form small while making the behavior-providing Type visible.
+
+Other languages make different choices. Structural satisfaction can allow an unrelated Type to match a contract accidentally; explicit implementation declarations can make intent visible but add declarations; default methods can combine a requirement with executable behavior. Khayyam's language choices are described below. The general distinction between a behavioral contract and the Type that fulfills it is described in [Type Abstraction](../../type-abstraction/type-abstraction.md).
+
 #### The Problem This Document Solves
-Abstractions are the primary mechanism for polymorphism and decoupled architecture in most modern systems languages. However, every major language makes different — and often conflicting — tradeoffs in how abstractions are defined, satisfied, and compiled. These tradeoffs have real, measurable consequences for developer experience, compilation strategy, and long-term code maintainability.
 
-Khayyam needs a single, coherent abstraction model that is consistent with its core philosophy of *Grammar Atomicity*, *Zero-Magic Core*, and *Strict Separation of Concerns*. Specifically, the abstraction system must:
-
-- **Preserve syntactic minimalism.** Keeping type parameters scoped to abstractions preserves a small grammar; extending them to capsules, methods, or containers needs its own domain justification.
-- **Maintain the pure-specification invariant.** An abstraction must never silently provide behavior, as this reintroduces the implicit routing and inheritance problems that Khayyam was designed to avoid.
-- **Support organizational scalability.** In large codebases, developers need tooling assistance (scaffolding, validation, proactive warnings) to work with abstractions without the language itself growing heavier.
+This language design needs an Abstraction form that composes behavioral requirements and can be used as a contract without embedding implementation bodies. The syntax also needs to make clear where a Type's own behavior is declared and how satisfaction is determined.
 
 #### Concrete Pain Points Addressed
-- **Go's accidental satisfaction problem.** In Go's structural typing system, any type with matching method signatures accidentally satisfies an interface. For marker-like abstractions (e.g., a small `Error` interface), an unrelated capsule can qualify without its author ever intending this. Khayyam keeps structural satisfaction and answers this risk by composition and explicit delegation rather than by grammar — see *Deliberate Satisfaction Is Composed, Not Declared*, below.
-- **Rust's `impl` ceremony.** Rust requires explicit `impl Trait for Type` declarations at every implementation site. While this eliminates accidental satisfaction, it adds boilerplate that scales linearly with the number of abstraction-capsule pairs — in tension with Khayyam's minimalism goals for the common case.
-- **Java/C# generic syntax complexity.** Unbounded generic machinery can expose irrelevant implementation details; the supported abstraction parameter is retained only where signatures need one shared type relation. Khayyam limits type parameters to abstractions whose signatures need a shared type relation — see [Polymorphism in Khayyam](../polymorphism/polymorphism.md) for the full polymorphism classification and rationale.
-- **Default method inheritance confusion.** Rust's default trait methods and Java's `default` interface methods silently provide behavior from an abstraction, blurring the line between specification and implementation and making the execution path harder to reason about at compile time.
+
+- Structural satisfaction is concise, but a Type may satisfy a contract without its author explicitly naming that intent. Khayyam keeps the structural check; deliberate intent is represented separately and does not change the check.
+- An explicit `impl`-style form could record a conformance claim, but would introduce another source declaration. Khayyam does not use that form.
+- Parameterized contracts need to preserve the selected Type relation across their signatures. Khayyam's supported parameterized form and its limits are documented in [Polymorphism in Khayyam](../polymorphism/polymorphism.md).
+- A default Method body would put executable behavior in the contract declaration. Khayyam keeps required behavior and behavior-providing Methods separate.
 
 ## Explanation
 
 ### What Is an Abstraction in Khayyam?
-Think of an Abstraction as a **behavioral specification** — a declaration of the Methods a conforming Type makes available. The Abstraction itself is inert: it has no state, no logic, and no runtime presence. It exists as a declaration of required behavior — not a contract: it creates no parties, no reciprocal obligations, and no commitments (see [Protocol vs Contract](../../../knowledge/protocol/protocol.md#protocol-vs-contract)).
 
-When you write `tp Reader ab`, you are declaring: "There exists a concept called `Reader`. The methods it requires are defined separately. Any Type whose declared and inherited Methods provide that contract can be used where a `Reader` is required."
+An Abstraction is a Type role for a named behavioral contract. It names required behavior; it does not create parties, reciprocal obligations, or commitments in the sense of a contract ([Protocol vs Contract](../../../knowledge/protocol/protocol.md#protocol-vs-contract)). The Type model, rather than this language document, defines the shared meaning of the role. In Khayyam, `tp Reader ab` declares an Abstraction named `Reader`; the required Methods are declared separately with `Reader` as their owner:
 
-Khayyam treats an Abstraction as a declaration of required behavior. A Type may be used through that contract when its own or inherited Methods meet the required signatures. The Abstraction depends on this behavioral surface, not on the Type's internal structure. This keeps the contract independent of any one realization.
+```khayyam
+tp Reader ab
+
+tp Read mt (self Reader) () (data Element, err Error)
+tp Close mt (self Reader) () (err Error)
+```
+
+The Khayyam declaration does not itself create a runtime instance. Whether another Type may be used where `Reader` is required is a conformance question, described below.
 
 ### Defining an Abstraction
-An abstraction is defined with the `ab` subtype keyword. The required methods are defined independently, attached to the abstraction type as their receiver:
+
+An Abstraction is declared with the `ab` role. Its required Method declarations are separate Type declarations, attached to the Abstraction as owner:
 
 ```khayyam
 tp Reader ab
@@ -59,16 +52,16 @@ tp Element ab
 tp Error ab
 ```
 
-In these examples `Element` and `Error` are Abstractions — declared behavior, not concrete Type roles. Per *What You Cannot Do*, only Abstractions may appear in an Abstraction-owned method signature; a concrete Type there is invalid.
+In this example, `Element` and `Error` are Abstraction Types. Khayyam restricts the types named in an Abstraction-owned Method signature to Abstractions; a concrete Type there is not part of the language's contract form.
 
-An abstraction can also **compose other abstractions** by listing them inside its block. This is Khayyam's equivalent of interface inheritance — declared requirements compose, with no behavior inherited. The Error module's `Error` is such an abstraction: its block names, one per line, the abstractions every error must also satisfy, and it is declared once, in [`error.kh`](../../../process/error/protocol/error.kh), which this document does not copy.
+An Abstraction may compose other Abstractions by listing them inside its block. The composed declarations add requirements; they do not provide behavior. For example, the Error module's `Error` Abstraction composes the error contracts it requires in [`error.kh`](../../../process/error/protocol/error.kh); the source declaration is the authority for which contracts it names.
 
 ### Satisfying an Abstraction
-A Type satisfies an Abstraction when its available callable Methods meet all required signatures. No `implements` keyword is needed. Satisfaction is judged wherever a contract requires that Abstraction, including a Variable Type parent contract or a method position.
+
+Under Khayyam's structural model, a Type satisfies an Abstraction when its available callable Methods meet the required signatures. The language has no `implements` keyword. A requirement may be met by a Method declared for the Type or by an inherited Method where the applicable Type relation permits it.
 
 ```khayyam
-tp FileHandle cp {
-}
+tp FileHandle cp {}
 
 tp FileReader_Handle vr { FileHandle }
 tp FileReader cp {
@@ -78,29 +71,35 @@ tp FileReader cp {
 tp Read mt (self FileReader) () (data Element, err Error) {}
 tp Close mt (self FileReader) () (err Error) {}
 
+tp Archive cp {}
+tp archive vr { Archive }
+tp myFileReader vr { FileReader }
+tp failure vr { Error }
+
 tp Drain mt (self Archive) (source Reader) (err Error)
-archive.Drain(myFileReader)(err)
+archive.Drain(myFileReader)(failure)
 ```
 
-See *Agency Beyond Concurrency* in [Agency in Khayyam](../agency/agency.md#agency-beyond-concurrency-intentional-vs-accidental-abstraction-satisfaction) for what this design choice means read through Agency's vocabulary.
+Here the call position names the `Reader` contract, while `myFileReader` is intended to name a value whose declared Type satisfies that contract. The example distinguishes the contract named by the signature from a concrete realization; it does not define runtime reference construction. The check also applies where a Variable Type declares an Abstraction parent. The Variable Type and conformance relations are explained in [Type Variable](../../type-variable/type-variable.md).
 
 ### What You Cannot Do
-- You **cannot** put a method body inside an abstraction definition. Abstractions declare required behavior only.
-- You **cannot** use a concrete Type as an argument or return type in an Abstraction's method signature — only other Abstractions are allowed, ensuring the specification remains implementation-agnostic.
-- You **cannot** explicitly declare "I implement this abstraction" using any keyword. Satisfaction is structural; deliberate satisfaction is expressed by composition and delegation, never by grammar (*Deliberate Satisfaction Is Composed, Not Declared*).
-- You **cannot** define default implementations in an abstraction. Shared behavior must use explicit delegation to an ordinary capsule.
+
+- An Abstraction-owned Method declaration has no executable body. It states a required signature.
+- An Abstraction-owned Method signature names Abstraction Types, not concrete Types. This is a Khayyam signature restriction, not the general definition of an Abstraction role.
+- Khayyam has no explicit `impl` or `implements` declaration form.
+- An Abstraction does not supply a default implementation. Shared executable behavior is declared on an ordinary behavior-providing Type and called or delegated to explicitly.
 
 ### An Abstraction Contract and a Concrete Type
-An Abstraction names a behavioral contract; a concrete Type keeps its own Type identity while satisfying that contract. A Capsule is one Type role that can own state and Methods, while a Variable Type is another Type role that can inherit a parent contract. These declarations do not create runtime instances. Runtime instance creation and reference identity belong to their runtime and Memory/Reference contracts. `Error`, `Duration`, `Signed`, and `Boolean` may name Abstraction contracts, while `I32`, `Second`, and `Bool` may be Capsule Types that satisfy them. Whether a particular pair conforms is determined by its declared and inherited callable Methods, not by the names or by treating one declaration as an instance of the other.
 
-Which of the two a signature names follows from who owns the signature:
-1. A signature owned by an abstraction names the concept — `Signed` for a signed integer of any width, `Duration` for a span in any unit, `Boolean` for a truth value — because it may name abstractions only ([What You Cannot Do](#what-you-cannot-do)).
-2. A signature owned by a concrete Type may name concrete Types, including its own Type, subject to the method and abstraction signature contracts.
+An Abstraction and a concrete Type keep distinct Type identities. A Capsule is one Type role that may own state and Methods; a Variable Type is another role that may inherit a parent Type contract. Neither declaration is itself a runtime instance. Runtime instance creation and reference identity belong to their runtime and memory contracts.
 
-What a contract names is the concept; the unit or width it is measured in is the implementation's to choose, finer-grained, and never a floor the contract must meet. An implementation is free to be more precise than what it is asked for, and asking for less is what keeps it so: a contract that fixed a unit or a width would make every implementation of it exactly that resolution, for no gain in meaning. What the contract keeps is the magnitude asked for — the span, the count — and it loses only the measure that magnitude is expressed in.
+Names such as `Error`, `Duration`, `Signed`, and `Boolean` can express behavioral concepts in an Abstraction contract; names such as `I32`, `Second`, and `Bool` can express concrete realizations. Whether a particular Type satisfies a particular Abstraction depends on the declared Type and Method relations, not on their names.
+
+Khayyam's signature restriction means an Abstraction-owned signature names Abstraction contracts. A Method owned by a concrete Type may name concrete Types, including its own Type, subject to the applicable signature contract. The contract can leave unit or width choices open—for example, a duration contract need not choose seconds or nanoseconds—but the declarations and conformance relation decide which concrete Types are accepted.
 
 ### Sharing Behavior Across Implementations
-If multiple capsules need to share common behavior (e.g., a default "presence check" implementation reused by multiple types implementing the same abstraction), Khayyam requires **explicit delegation** rather than default implementations. You define the shared behavior in an ordinary capsule, and each implementing capsule explicitly delegates to it:
+
+When multiple Types need the same executable behavior, Khayyam places that behavior on a behavior-providing Type and makes each consumer call or delegate to it explicitly:
 
 ```khayyam
 tp PresenceHelper cp {}
@@ -111,37 +110,29 @@ tp CheckPresence mt (self RedisStore) () (result Bool, err Error) {
 }
 ```
 
-This is deliberate, visible boilerplate. It keeps the execution path explicit and linear, with no implicit routing.
+The Abstraction declares a requirement; the helper owns reusable behavior; the consuming Type makes the delegation visible. The contract does not silently route calls to the helper.
 
 ### Dispatch Strategy
-The grammar states no strategy for resolving a call through an abstraction and offers no syntax to choose one; what a Khayyam compiler does at a given call site is [Compiler](../../compiler/compiler.md)'s business.
+
+The source form does not select a dispatch strategy for a call through an Abstraction. Resolution and execution at a call site belong to the compiler and target contracts.
 
 ### Abstraction Realization (Implicit Satisfaction)
-Khayyam introduces no explicit syntax or keyword (such as `impl` or `implements`) to bind a Type to an Abstraction (`ab`). Satisfaction is structural: the Type's declared and inherited Methods are checked against the contract.
 
-- **Rule**: A Type satisfies an `ab` when its declared or inherited callable Methods meet every required signature. Inheriting an Abstraction's required Method signatures establishes a contract surface but does not itself implement those Methods. A runtime reference whose Variable Type names the Abstraction as its parent may refer only to a referent Type that satisfies that Abstraction. Influencing-variable Types must match exactly; influenced-variable Types must match exactly unless a separately specified and checked result contract justifies narrowing (see [Covariant Return Types in Polymorphism](../polymorphism/polymorphism.md#covariant-return-types)). An implementation Method may name its concrete Type as receiver while the required Method names the Abstraction receiver; lookup applies the conformance relation.
-- **Where it is judged**: wherever a contract requires an Abstraction, including the referent contract of a Variable Type parented by that Abstraction and a method position typed by it. A Type with a missing required Method or a mismatched signature does not satisfy the Abstraction.
+Khayyam introduces no explicit syntax or keyword to bind a Type to an Abstraction. Satisfaction is structural: the Type's available declared and inherited Methods are checked against the required signatures.
 
-This design resembles structural interface satisfaction: a Type may satisfy an Abstraction when its available callable Methods match the required signatures, without an explicit implementation declaration. It therefore permits accidental satisfaction, where an unrelated Type happens to expose a matching method set. Deliberate satisfaction is a separate intent concern addressed through composition and delegation; it does not alter the structural check. See *Deliberate Satisfaction Is Composed, Not Declared*, below.
+A Variable Type that names an Abstraction as its parent declares a contract for the referent; a referent Type must satisfy that Abstraction. This document does not define reference identity, aliasing, or storage. Method conformance compares the declared signatures: influencing Types match exactly, and influenced Types follow the result compatibility contract, including the documented covariance case ([Covariant Return Types in Polymorphism](../polymorphism/polymorphism.md#covariant-return-types)). Inheriting an Abstraction's required Method declarations supplies a contract surface, not executable implementations. An implementation Method may name its concrete owner while the required Method names the Abstraction; lookup uses the conformance relation.
+
+Structural satisfaction permits a Type to meet a contract even when its author did not record a deliberate intent to do so. That consequence follows from the language's chosen satisfaction model.
 
 ### Deliberate Satisfaction Is Composed, Not Declared
-The language does not provide a separate `implements` marker or sealed conformance declaration. A Variable Type may explicitly name an Abstraction as its parent with `tp Name vr { Abstraction }`; this is a Type-inheritance declaration, not a second identity or an implementation-intent flag. Other Types may satisfy Abstractions structurally through their declared and inherited Methods. [Type_Implementation_Intent](../../type-implements/implements.md) expresses intent at the protocol level through the `DeclaredAbstractions` contract; this metadata does not replace structural conformance.
 
-A Type that records deliberate satisfaction uses the `DeclaredAbstractions` intent contract and explicitly delegates the methods each claimed Abstraction requires, naming the Type that owns the behavior. [*Rejection of Default Implementations*](#rejection-of-default-implementations) still requires each behavior to be explicit, and [Type → Explicit Behavior Ownership](../../type/type.md#explicit-behavior-ownership) requires every method of a component to be defined in its own source or delegated by it. The intent contract is described by the [Type_Implementation_Intent protocol](../../type-implements/implements.md).
+Khayyam provides no separate `implements` marker or sealed conformance declaration. A Variable Type may name an Abstraction as its parent, for example `tp Name vr { Abstraction }`; this declares the Type relation and does not create a second Type identity or an intent marker. Other Types may satisfy an Abstraction structurally through their available Methods.
 
-The intent Abstraction is then satisfied by the ordinary structural check — wherever the contract is required, the same signature comparison decides, and a missing or unmatched Method is the same failure it is for any other Abstraction. Declaring the intent grants no exemption from satisfaction and no guarantee beyond it; what it adds is the undertaking itself, written beside the delegations that discharge it, where tooling and readers find it.
-
-For the same reason no verification mechanism of its own is called for. The delegations are ordinary source and the intent abstraction is judged by the ordinary rule, so a deliberate declaration is judged the way any other satisfier is.
+A Type may also compose an intent contract such as `Type_Implementation_Intent` through the `DeclaredAbstractions` protocol. The intent records a deliberate claim; the same structural satisfaction check still applies. It does not make an unsatisfied Type conform, replace required Methods, or change method lookup.
 
 ### Rejection of Default Implementations
-Khayyam explicitly **rejects** default method implementations (also known as "default trait methods" in Rust or "default interface methods" in Java 8+). An abstraction (`ab`) is a pure behavioral declaration with no executable logic of its own.
 
-**Rationale:** Allowing executable logic inside an abstraction violates its purity as a declaration of required behavior in two ways:
-
-1. **It breaks the "what, not how" invariant.** An abstraction should describe *what* behavior is required, never silently supply *how* that behavior is implemented. When an abstraction contains a method body, it becomes a partial implementation — a hybrid that is neither a clean specification nor a clean type, making the execution path harder to reason about.
-2. **It introduces implicit, dynamic routing behavior.** Default methods create a form of implicit inheritance: the method body lives in the abstraction, but executes in the context of the concrete capsule. This reintroduces the same class-hierarchy confusion that composition-over-inheritance patterns were designed to avoid.
-
-**The alternative — explicit delegation:** Shared behavior across multiple capsules lives in an ordinary capsule, and each implementer explicitly delegates to it. This is one line of boilerplate per implementation site, but it keeps the execution model completely transparent:
+An Abstraction-owned Method has no executable body in Khayyam. Shared behavior therefore belongs to a behavior-providing Type, and a Type that uses it declares a call or delegation:
 
 ```khayyam
 tp DefaultValidator cp {}
@@ -152,11 +143,16 @@ tp Validate mt (self UserRecord) () (result Bool, err Error) {
 }
 ```
 
+This keeps the contract declaration separate from the Type that owns the executable behavior. It also makes the call path visible in source instead of supplying an implicit default route.
+
 ### Abstraction Validation and DX Scaffolding
-The grammar has no implementation keyword, so which Types satisfy a given Abstraction is not written at any one place in source; finding them, and generating or verifying delegation, is tooling's work, not the language's.
+
+The language's structural model does not require one source declaration listing every Type that satisfies an Abstraction. Finding conforming Types, reporting incomplete method sets, and suggesting explicit delegation are toolchain or project-tooling responsibilities; they are not extra language syntax.
 
 ### Behavior Over Type Identity
-The general rule for choosing an abstraction's contract types and keeping realization-specific Types with their implementation belongs to [Type](../../type/type.md#categories-of-type). Khayyam's syntax for expressing a same-type relation is specified in [Polymorphism: Generic Syntax vs Generic Capability](../polymorphism/polymorphism.md#generic-syntax-vs-generic-capability).
+
+An Abstraction contract may name a behavioral concept while leaving realization-specific Types to the Types that implement it. The general Type model discusses this distinction in [Categories of Type](../../type/type.md#categories-of-type). Khayyam's syntax for preserving a same-Type relation is described in [Polymorphism: Generic Syntax vs Generic Capability](../polymorphism/polymorphism.md#generic-syntax-vs-generic-capability).
 
 #### A Note on Parametric Polymorphism
-The cross-language choice of which type relation belongs in an Abstraction is governed by [Type](../../type/type.md#categories-of-type). Khayyam's supported parameterized forms and their theoretical limits are owned by [Polymorphism in Khayyam](../polymorphism/polymorphism.md).
+
+Khayyam's parameterized Abstraction forms and their language limits are described in [Polymorphism in Khayyam](../polymorphism/polymorphism.md).

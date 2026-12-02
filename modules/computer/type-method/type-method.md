@@ -1,24 +1,21 @@
----
-Title: "Type Method"
----
 # Type Method
 
 ## Abstract
 
-A Method is a Type role for callable behavior with an identity and a contract. Its signature and receiver relation identify what behavior is offered and the Type that owns it.
+A Method is a Type role for callable behavior. Its identity belongs to the declared behavior contract; it is distinct from any individual invocation, runtime activation, or reference used to reach it.
 
 ## Responsibility
 
-A Method's contract is distinct from its execution. A declaration can identify the callable Type and its signature whether or not a realization supplies an executable body. A body-less Method can therefore state a required callable contract without supplying its implementation. Execution, scheduling, activation storage, and runtime resources are owned by their respective runtime and memory domains.
+A Method contract relates three things: the Method Type, its owner Type, and the callable signature. The owner relation gives the behavior a place in the Type model; the signature names the requirements for invoking it. Neither relation makes a Method an instance of its owner.
 
-A Method's Type identity is not the identity of an invocation. Repeated calls to one Method remain uses of that Method Type; each invocation's activation and references belong to runtime execution.
+A Method declaration and its execution are separate. A declaration can establish a callable contract even where no executable body is supplied. An Abstraction may require a Method without owning its implementation. A concrete Type supplies behavior through its own declaration or an inherited declaration when the applicable conformance contract permits it.
 
-Methods are named, referenceable units of behavior. A Method may compose or delegate to other Methods, so behavior can be expressed as an explicit composition rather than hidden inside an unrelated utility owner. Its contract includes its owning receiver Type and its signature. The owner remains identifiable when the Method is composed or invoked.
+A Method Type's identity is not an invocation identity. Repeated invocations of one Method remain uses of the same declared Method; each call's activation, local variables, scheduling, and runtime references belong to the execution and memory contracts. This distinction allows one declaration to be called many times without turning each call into a new Method Type.
 
-Methods may form part of an Abstraction's requirements or be supplied by a Type under the relevant conformance relation. A Type can meet a required Method through its own declaration or an inherited declaration when the applicable signature contract allows it. Inheritance, conformance, and behavior ownership remain distinct relations; a Method role alone does not imply that every Type can substitute for another.
+Methods may compose or delegate to other Methods. Composition makes a behavior relation explicit; it does not merge the identities of the Methods or transfer their ownership. The Method that delegates still owns its outward contract, and the delegated Method remains owned by its declared Type.
 
-The stages of a Method's definition, composition, specialization, and execution describe how its callable contract is established and used. They are not the lifecycle of a runtime instance and do not prescribe construction or reclamation.
+The owner relation, inheritance, Abstraction conformance, and execution are different relations. A Method being declared for a Type does not by itself make that Type interchangeable with another Type. Conformance and substitution are judged by the relevant Type contract.
 
 ## Khayyam realization
 
-Khayyam declares a Method with `tp Name mt ...`. Its signature groups, body forms, and call syntax are described in [Method in Khayyam](../khayyam/method/method.md). This module owns the Type role; the Khayyam module owns its source realization.
+Khayyam declares a Method with `tp Name mt ...`. Its owner group, influencing and influenced groups, body forms, and call syntax are specified in [Method in Khayyam](../khayyam/method/method.md). That document describes the language realization; this document describes the Type role.

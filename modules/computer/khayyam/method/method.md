@@ -1,125 +1,126 @@
----
-Title: "Method in Khayyam"
-Start Date: "2026-07-28"
-ID: "495900"
----
 # Method in Khayyam
 
 ## Abstract
-This document specifies Khayyam's callable behavior and how it composes. It covers the mechanical grammar of the method signature itself (`tp {name} mt (self {owner}) (influencing variables...) (influenced variables...) { ___ }`, pass-by-reference, parenthesized separation, static-vs-instance invocation, body-less methods for FFI/contracts) — including why Khayyam rejects the traditional "arguments"/"return values" (input/output) framing in favor of naming what a variable actually does in a given call: an **owner**, an **influencing variable** (what influences the call), or an **influenced variable** (what the call influences). It then covers two design decisions built on top of that grammar: no dedicated `fn`/`func` keyword — a "function" is structurally just a method (`mt`), which any type may own; and no expression chaining — every intermediate result requires an explicitly declared, named variable. Both are expressions of the same underlying commitment: nothing about how behavior is declared, dispatched, or sequenced should be implicit or syntactically shortcut-able.
 
-This document's examples frequently use a capsule as the method's owner, since capsule mechanics (field privacy, Sovereign Encapsulation) are the richest to illustrate. Where the owner specifically is a capsule, this document depends on the capsule model specified in [Encapsulation in Khayyam](../encapsulation/encapsulation.md), which references this document back for the signature mechanics it no longer restates. (See [Method Structure](#method-structure) for the full range of types a method can be attached to.)
-
-For the mechanical spec, start with [Method Structure](#method-structure) below; for why a seemingly free-standing function still needs an owner, see the worked example under [No Dedicated fn/func Keyword](#no-dedicated-fnfunc-keyword).
+This document describes the Khayyam source form for callable Methods: their owner and parameter groups, declarations with or without bodies, invocation syntax, and the language's choices about standalone functions and call chaining. The shared meaning of the Method Type role belongs to [Type Method](../../type-method/type-method.md).
 
 ## Introduction
 
 ### Motivation
-Many languages need extra top-level keywords (`private`, `public`, etc.) to express access/authorization requirements for standalone functions. Khayyam believes such requirements can and do change over time, and that this is easily expressed through ordinary capsule methods rather than dedicated keywords — avoiding yet another category of special-cased, fixed syntax.
 
-Separately, in nearly every mainstream language, the ability to chain method calls or pass one call's result directly into another is taken for granted. But this convenience also lets multiple distinct responsibilities silently accumulate inside a single function body or expression without any forcing function to notice. Khayyam treats the resulting verbosity as intentional: a method or widget that needs many named intermediate steps to do its job is very likely doing more than one job.
+Khayyam expresses behavior through named Method declarations with an explicit owner and named call positions. Its syntax does not add a separate `fn` or `func` form, and a call is not an expression that can be chained into another call. The sections below explain these language choices and show their source forms.
+
+Access and authorization policy are separate concerns. This document does not assign authorization to a Method declaration or prescribe how a project grants access to a Type.
 
 ### Methodology
 
 ## Explanation
 
 ### Method Structure
-A method (`mt`) is itself a type, structurally analogous to a capsule (`cp`) in that it is declared with `tp` and can be composed and referenced like any other type — but where a capsule is a unit that *holds* data, a method is a unit that *is* callable. By using the `mt` subtype, developers define an executable behavior and attach it to an owner. That owner is not limited to capsules (`cp`); a method can be attached to *any* type (`tp`), including an abstraction (`ab`) or even another method (`mt`) — wherever a receiver is genuinely warranted. 
 
-The method signature follows this pattern:
+A Method is a Type role for callable behavior; its shared meaning and identity are described in [Type Method](../../type-method/type-method.md). Khayyam writes a Method declaration with `tp`, its name, the `mt` role, an owner group, an influencing group, and an influenced group:
 
 ```khayyam
 tp {name} mt (self {owner_type}) ({influencing variables}...) ({influenced variables}...) { ___ }
 ```
 
+The owner need not be a Capsule. Khayyam allows a Method to name a Type as owner, including an Abstraction or another Method Type, where the declared relation and call make sense.
+
 #### Key Rules
-- The owner group names the method's parent type. `tp Sum mt (self W32) (a W32, b W32) (total W32, err Error)`.
-- **Runtime references and Capsule privacy**: The owner and each parameter name are paired with a Type in the signature. At execution, each position reaches an instance through a runtime reference, and the call passes that reference by reference; the reference identity is not the Variable Type identity. Capsule member privacy remains structural: a receiving method cannot directly access a Capsule member, and state changes only through behavior the Capsule exposes. (See [Influencing and Influenced Variables](#influencing-and-influenced-variables-not-inputs-and-outputs) for the call roles of the two parameter groups.)
-- **Parenthesized Separation**: The owner, influencing parameters, and influenced parameters occupy three `()` groups, even when a group is empty. The groups distinguish the call roles of named Type contracts; they do not create different Type identities.
-- **Call on the parent type**: `W32.Sum(a, b)(total, err)`. The name before the dot is the parent type in `self`. Inside the body, `self` is not invoked.
-- **Owner parameter naming**: any name is grammar-valid; which one a project uses is that project's own rule.
+
+- The owner group names the Type to which the Method is attached. For example: `tp Sum mt (self W32) (a W32, b W32) (total W32, err Error)`.
+- The owner, influencing positions, and influenced positions are written in three parenthesized groups, including when a group is empty. These groups give the positions their roles in this declaration and call; they do not create new Type identities.
+- A Method's signature names Types for those positions. At a call, each variable position is passed by reference; that runtime reference identity is distinct from the Variable Type identity. This language-level passing contract does not choose a storage strategy or settle aliasing and mutation guarantees, which belong to the applicable Variable and memory contracts.
+- Capsule state access is governed by the Capsule model. A Method signature does not grant direct access to a Capsule's internal members.
+- The receiver parameter is written as `self` in the examples here. The language form names the owner Type in this position.
 
 Example:
+
 ```khayyam
 tp Set mt (self Key) (value String) (err Error)
 ```
 
 #### Method Invocation Rules
-Khayyam strictly uses a single dot (`.`) operator for all method calls. The language intentionally rejects secondary tokens (such as `::`) to maintain syntax minimalism.
 
-Every method names its parent type in the owner group. The call writes both groups. Two shapes:
+A method call uses a single dot (`.`) between its receiver and Method name, followed by the two argument groups. The receiver may be written as the owner Type name or as a variable:
 
 ```khayyam
 tp Sum mt (self W32) (a W32, b W32) (total W32, err Error)
 W32.Sum(a, b)(total, err)
 ```
 
-`W32` before the dot is the parent type named by `self`. `(a, b)` influences. `(total, err)` is influenced. The body of `Sum` does not invoke `self`.
+Here `W32` is the owner Type named by `self`; `(a, b)` fills the influencing group and `(total, err)` fills the influenced group. The Method body does not invoke `self` as a separate call.
 
 ```khayyam
 tp Set mt (self Key) (value String) (err Error)
 k.Set(value)(err)
 ```
 
-`k` is a variable of the parent type. The body of `Set` works on that instance.
+Here `k` is a variable whose declared Type is the Method's owner. The call still writes both groups. A Method Type may itself be the receiver of a Method call; the same call form applies.
 
-When the parent type is itself a method, the receiver is that method, and the call still writes both groups.
+### Type-level arguments for `sc` and `mt`
 
-#### Type-level arguments for `sc` and `mt`
-A method call may supply a runtime reference to an instance of a declared Type, a code Scope, or a Method Type. A Variable Type is declared with the `vr` role; `vr` names that Type role and is not shorthand for a runtime instance. A code Scope may be received by a library method that drives it ([Khayyam → Scope](../khayyam.md#scope)); a Method Type may be supplied where the receiving contract accepts a Type-level argument. The signature and call contract determine what each position accepts.
+The grammar permits a call position to carry a runtime reference or a Type-level argument. Whether a position accepts one form or the other is determined by the receiving contract. A Scope (`sc`) can be supplied to a library Method that drives it; a Method Type (`mt`) can be supplied where a Type-level argument is accepted. The compiler contract describes how a position may hold a variable or a Type ([Compiler: An argument position may hold a variable or a type](../../compiler/compiler.md#an-argument-position-may-hold-a-variable-or-a-type)).
 
-Any argument position of a call, in either group, may receive a runtime reference or a Type-level argument; the grammar limits no position to `sc` or `mt`. Which form a position accepts is for the callee's signature to state, and what a compiler must support for both is [Compiler → An argument position may hold a variable or a type](../../compiler/compiler.md#an-argument-position-may-hold-a-variable-or-a-type).
-
-A position of the influencing group may also hold a quoted form, whose shape [Khayyam → Keywords](../khayyam.md#keywords) states; what the callee receives is [Compiler → What a quoted form hands over](../../compiler/compiler.md#what-a-quoted-form-hands-over).
+A position in the influencing group may also use a quoted form. Its source form is described under [Khayyam Keywords](../khayyam.md#keywords), and the compiler contract describes what the quoted form hands over ([Compiler: What a quoted form hands over](../../compiler/compiler.md#what-a-quoted-form-hands-over)).
 
 #### A method implements an abstraction by methods of its own
-A method can implement an abstraction. It does so by defining methods whose owner is that method. Those methods are the method's own behavior: they state what it does internally. The method can present that implementation to tooling by composing an intent abstraction, as a capsule does with [`Type_Implementation_Intent`](../../type-implements/implements.md). Asynchrony is one such abstraction, decided at the method's definition; see [Agency → Definition-Site Over Call-Site](../agency/agency.md#definition-site-over-call-site).
+
+A Method Type may have Methods of its own, whose owner is that Method Type. Those Methods define behavior belonging to the Method Type. A Method may also compose an intent contract such as `Type_Implementation_Intent`; that protocol-level intent does not replace the ordinary satisfaction relation. Asynchrony is one such contract, selected at definition site ([Agency: Definition-Site Over Call-Site](../agency/agency.md#definition-site-over-call-site)).
 
 #### Body-less Methods (FFI and Contracts)
-A method is body-less when nothing follows its third group, so its line ends at the closing parenthesis of the influenced group. A line ending with `{}` instead carries a body, and an empty body is a body holding no command; the two are different declarations. This is legally used in two scenarios:
 
-1. **Contract Definition**: Defining the required signature for an abstraction (`ab`). A conforming Type supplies the required implementation Methods, whether declared directly or inherited.
-2. **Foreign Function Interface (FFI)**: When the receiver is a concrete capsule (`cp`), a body-less method states that the implementation comes from outside the language — a library, or a foreign object linked into the program.
+A body-less Method declaration ends after its influenced group. A declaration followed by `{}` has a body whose command list is empty; those are different source forms.
+
+An Abstraction may declare a body-less Method as a required signature. A concrete Capsule may also declare a body-less Method when its implementation is supplied outside the Khayyam body. The language form alone does not specify the foreign calling convention, linker behavior, or target artifact; those belong to the applicable target and compiler contracts.
 
 ### Influencing and Influenced Variables, Not Inputs and Outputs
-"Input" and "output" are borrowed framings for the positions a method signature names. A method call may carry runtime references to instances, and an instance's Type may expose mutating methods; the parameter's call role therefore describes its relationship to this call, not an immutable property of its Type or instance.
 
-Khayyam does not repeat this: instead of naming a method's variables by which end of the call they sit on (in vs. out), it names them by the *role they play in that specific call*:
+Khayyam names the two call groups by the role their positions have in that call:
 
-- **Owner** (`self`) — the type instance the method is attached to and executes on behalf of. Most often a capsule, but not necessarily — see [Method Structure](#method-structure) for the full range of types a method can be attached to.
-- **Influencing variable** — a variable that influences what the method does. This is what other languages call an "argument" or "input," but named for its actual role (it has *influence* — it affects the outcome) rather than for its position in a call.
-- **Influenced variable** — a variable that is changed by the method as a side effect of the call. This is what other languages call a "return value" or "output," but named for its actual role — it is *impressionable* by this call — rather than for its position in the call.
+- **Owner** (`self`) names the Type to which the Method is attached.
+- **Influencing variable** names a position whose value or referent can affect the call's behavior.
+- **Influenced variable** names a position the call is permitted to affect or use for its result, according to the applicable call and runtime contracts.
 
-These are relational call roles, not fixed properties of a Type. A runtime reference supplied in an influencing position in one call may be supplied in an influenced position in another; its Type identity does not change. The grammar's two parenthesized groups (`(influencing parameters...)`, `(influenced parameters...)`) declare which role each position has for that call.
+These are call-relative roles, not permanent properties of a Type or variable. A Type does not become an “input Type” or “output Type” because it appears in one group. The two parenthesized groups are Khayyam's syntax for recording the positions' roles in the declaration and call. The exact mutation, aliasing, and reference-passing guarantees are not established by the spelling of those groups alone.
 
 #### The Open Question: One Runtime Reference in Both Call Groups
-A genuine unresolved case is one runtime reference that plays both parameter roles in the same call. Consider `sk Socket` in a method that reads configuration values off `sk` (making it an influencing variable for that part of the method) and also calls `sk.Close()()` before returning (making it an influenced variable, since the socket's own internal closed-state has now changed as a side effect of this call). There is currently no settled contract for declaring or checking this dual role explicitly. The two groups describe influencing and influenced positions, but the runtime/reference model has not established whether one reference may occupy both positions or what aliasing and mutation guarantees follow. Atomic read-modify-write is not a counter-example: that case gets a dedicated method that owns the atomic operation as its own clear abstraction, so the call site never needs dual-role notation for it. No strong concrete example has yet been found where dual role survives as correct modeling; see the paired handoff's Open Questions.
+
+The syntax writes influencing and influenced positions in separate groups, but the language and runtime contracts do not yet settle whether one runtime reference may occupy both groups in a single call, or what aliasing and mutation guarantees would follow. For example, a `Socket` reference might be read for configuration and also have its closed state changed by a `Close` call. Whether that counts as one reference in both roles, and how it should be declared or checked, remains open. Atomic read-modify-write does not settle this question: a dedicated Method can own that operation. No general rule is asserted here.
 
 ### No Dedicated fn/func Keyword
-In Khayyam, functions and methods are not separate concepts. There is no `fn`/`func` keyword in the grammar — but more importantly than the missing keyword itself, Khayyam treats the instinct to reach for a genuinely standalone, type-independent function as usually a sign of unfinished thinking about the behavior, not a real requirement of the behavior itself.
 
-Consider `Sum(a, b)`, which looks like the cleanest possible example of a function needing no type identity at all. In practice it rarely stays that simple: what happens on overflow — does it saturate, wrap, or return an error? What if `a` and `b` are different numeric types — coerce, or reject? These aren't hypothetical edge cases; they are the actual behavioral questions an addition operation has, and they don't have one universal answer — they have an answer *per numeric type*. Once that's visible, `Sum`'s real identity stops being a mystery: it was never identity-less, it belongs to whichever type's arithmetic it is — `W32.Sum`, `I64.Sum`, `Decimal_64_64.Sum` — each with its own overflow policy and its own combination rules. The apparent standalone function was quietly borrowing behavior a type already owned; it just hadn't been asked to admit it yet.
+Khayyam has no separate `fn` or `func` declaration form: callable behavior is declared as a Method Type with an owner. This choice makes the owner and the behavior's Type context visible in the source.
 
-This is the actual case for having no `fn`/`func` keyword: not "a capsule is the only allowed shape," but "a behavior that seems to need no owner almost always turns out to need one, once you look closely enough — usually the type of one of its own influencing or influenced variables." A "function" is, structurally, just a method (`mt`) attached to whichever type actually owns the behavior: `tp Sum mt (self W32) (a W32, b W32) (total W32, err Error)`, called as `W32.Sum(a, b)(total, err)`. A dedicated `fn`/`func` keyword plus access-modifier keywords was rejected as an unnecessary second category of declaration syntax on top of a model that already covers this case.
-
-#### Example
-Once in a while, a behavior really doesn't belong to any existing type — a one-off helper with no natural home. That is the case a small, purpose-built capsule with a `Do`-style method exists for:
+For example, a sum operation may depend on the numeric Type's overflow policy and on which operand Types it accepts. A Method owned by the numeric Type can state that relationship directly:
 
 ```khayyam
-// TimeHelper.When computes what a monotonic time will be, in nanoseconds, Duration d in the future.
+tp Sum mt (self W32) (a W32, b W32) (total W32, err Error)
+W32.Sum(a, b)(total, err)
+```
+
+A project may also give a helper behavior a dedicated Capsule owner when no existing Type is the intended owner:
+
+#### Example
+
+```khayyam
+tp TimeHelper cp {}
 tp When mt (self TimeHelper) (d NanoSecondDuration) (t MonotonicTime)
 
-// use in this manner:
 tp helper vr { TimeHelper }
 tp t1 vr { MonotonicTime }
 helper.When(d)(t1)
 ```
 
-`When` names its parent type: `(self TimeHelper)`. The call is `helper.When(d)(t1)`.
-
-A behavior is always expressed as a method, attached to whichever type owns it — `Sum` belongs to `W32`, so it is `tp Sum mt (self W32) (a W32, b W32) (total W32, err Error)`, called as `W32.Sum(a, b)(total, err)`. The wrapper-capsule-plus-`Do` form above is what is left when no existing type owns the behavior.
+The Method names `TimeHelper` as its owner, and the call names the receiver. This body-less declaration uses the external-implementation form described under [Body-less Methods](#body-less-methods-ffi-and-contracts); the snippet illustrates ownership and call spelling, not how the target supplies that implementation. Khayyam does not create a separate function category.
 
 ### Composition Depth as a Decomposition Signal (No Expression Chaining)
-Khayyam method calls are statements, not chainable expressions (`a.Foo().Bar()` is not legal syntax). Every intermediate result requires an explicitly declared, named variable.
 
-Because every method's influenced variables are written by reference into pre-declared variables (never returned as an expression value — see [Method Structure](#method-structure)), there is no syntactic slot in the grammar for one call's result to be fed directly as another call's input. A body that needs several steps therefore writes several declarations, each visible in the source where it happens. This applies uniformly, including to steps that feel like a single operation — a `parse → validate → transform → aggregate` pipeline has no syntactic shortcut that collapses its stages into one undifferentiated block. The verbosity of named intermediate steps is the price of that visibility, rather than a step count living only in a reader's head or a comment.
+A Method call is not a chainable expression in Khayyam. A form such as `a.Foo().Bar()` is not the call syntax; a sequence names its intermediate steps explicitly:
+
+```khayyam
+first.Do()(middle)
+second.Use(middle)(result)
+```
+
+This keeps each call and intermediate name visible in the body. It also means that a sequence such as parse, validate, transform, and aggregate is written as separate calls rather than compressed into a chained expression. The language choice makes the sequence explicit; it does not by itself prove that a longer Method has multiple responsibilities.

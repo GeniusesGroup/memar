@@ -1,50 +1,43 @@
----
-Title: "Inheritance in Khayyam"
-Start Date: "2026-07-10"
-ID: 495467
----
 # Inheritance in Khayyam
-This document defines Type inheritance, Variable-Type declarations, inherited member lookup, Abstraction conformance, and their distinct identity rules in Khayyam.
 
 ## Abstract
 
-A Variable is a Type role, not a runtime binding declaration. `tp X vr { Y }` declares a Variable Type `X` that inherits the declared structure and callable method set of parent Type `Y`. The child has its own Type identity and human-facing name. An inherited method can be called directly on an `X` instance; its declaration and implementation remain owned by the Type where it was written, while the call receiver is the `X` instance.
-
-Inheritance and Abstraction conformance are distinct relations. A Type may inherit properties from a parent and may satisfy one or more Abstractions. A reference whose declared contract is an Abstraction may target any Type that satisfies that Abstraction. Neither relation transfers Type identity. Import with `in` resolves a declaration and does not express inheritance.
-
-This document does not define construction, reference creation, storage strategy, or scheduling. Those belong to the applicable runtime and memory contracts; the language does not mandate GC, stack allocation, heap allocation, or a single ownership strategy.
+This document states Khayyam's source form for Variable Type parent declarations and the language-level relations readers need to distinguish around them. The domain meaning of Variable Type identity and inheritance belongs to [Type Variable](../../type-variable/type-variable.md); Abstraction satisfaction belongs to [Type Abstraction](../../type-abstraction/type-abstraction.md).
 
 ## Type identity and inheritance
 
-A Type declaration has a stable nominal identity in its defining context. A child Type receives its own `Type_Identifier`; the parent keeps its own identity. Inheritance links the two identities and makes the parent's declared structure and methods available through the child Type. It does not rename the parent, copy the parent identifier, or merge the two Type definitions.
+Khayyam writes a Variable Type with its name, the `vr` role, and an optional parent Type:
 
-A declaration such as `tp Task_Identifier vr` defines one Variable Type. Importing that declaration into many Capsules refers to that same Type identity. When a Capsule needs a distinct Variable Type, it declares a different Type identity, even if that Type has the same parent and structure.
+```khayyam
+tp left vr { URI }
+tp right vr { URI }
+```
 
-`tp X vr { Y }` is the explicit inheritance form. `Y` may be a Capsule or an Abstraction:
+Each declaration names its own Type identity. The parent relation makes the parent's declared structure and callable Method set available through the child according to the Type contract; it does not replace the child's identity with the parent's. Two declarations with the same parent are distinct Types, while importing one declaration into many source contexts refers to that same declared Type.
 
-- When `Y` is a Capsule, `X` inherits its declared structure and callable methods. A call such as `x.GetURI()` is resolved through `X`'s inherited method set and executes the implementation declared on `Y`, with `x` as the receiver.
-- When `Y` is an Abstraction, `X` inherits its required method contract. The Abstraction supplies no implementation. A runtime referent of a Variable Type based on that Abstraction may be any Type that satisfies the Abstraction.
+The Type Variable domain owns the general identity and inheritance model. In Khayyam's source form, `tp X vr { Y }` is the declaration that names the parent relation. A child may name a Capsule or an Abstraction as its parent, subject to the applicable Type contract.
 
-A Variable Type may declare additional members and methods of its own. An explicitly declared child method with the same method name and compatible signature overrides the inherited method for the child. A conflicting signature is a type-definition error. Inheritance cycles are invalid.
+A Variable Type may declare additional members and Methods. Method conflict, override, and lookup rules are language and compiler contracts; the concrete rules are summarized under [Method resolution](#method-resolution).
 
 ## Abstraction conformance and substitutability
 
-Abstraction satisfaction is checked by the rules in [Abstraction Realization](../abstraction/abstraction.md#abstraction-realization-implicit-satisfaction). A Type satisfies an Abstraction when its methods meet that Abstraction's declared requirements. Where a signature or Variable Type names an Abstraction as its contract, any satisfying Type is an eligible referent.
+Inheritance and Abstraction satisfaction are separate relations. Naming a parent Type gives the child the inherited contract described above. Satisfying an Abstraction makes a Type eligible at positions whose declared contract is that Abstraction. Neither relation merges Type identities.
 
-For example, if `X` inherits `Y` and `Y` satisfies `ABC`, `X` carries `Y`'s inherited contract and may substitute for `Y` where the parent contract permits. If sibling Types `X` and `Y` independently satisfy `ABC`, either may be used at an `ABC`-typed position. In both cases their Type identities remain distinct. Shared Abstraction conformance alone does not let sibling `X` replace `Y` at a position that specifically requires `Y`; the contract must be widened to `ABC` for that substitution.
+For example, if `X` inherits `Y` and `Y` satisfies `ABC`, the inherited contract may allow `X` at an `ABC`-typed position. If sibling Types `X` and `Y` independently satisfy `ABC`, either may be used at an `ABC`-typed position. Their common satisfaction does not make them identical or allow one to replace the other at a position specifically requiring the other's Type.
+
+The structural satisfaction rules and signature compatibility are described in [Abstraction Realization](../abstraction/abstraction.md#abstraction-realization-implicit-satisfaction) and [Polymorphism in Khayyam](../polymorphism/polymorphism.md).
 
 ## Import is not inheritance
 
-`tp Name in "uri"` resolves and includes the named Type declaration from the addressed source. The import preserves the included Type's identity. It does not create a child, change the included Type's parent, or transfer parent members. A separate `vr` Type declaration expresses inheritance.
+`tp Name in "uri"` resolves and includes a Type declaration from the addressed source. It preserves that Type's identity; it does not create a child or change the included declaration's parent. A separate `vr` declaration expresses a parent relation. The source-level inclusion relation is described in [Type Include](../../type-include/type-include.md).
 
-There is one Type declaration namespace: imports name Types, including Variable Types. Whether a source body names a runtime value and how a runtime companion describes it are runtime-contract questions; neither changes a Variable Type into an instance.
+Importing a Variable Type into many Capsule declarations refers to the same Type declaration. It does not turn that Type declaration into a runtime instance; the runtime boundary is separate from Khayyam's type-declaration syntax.
 
 ## Capsule members
 
-A Capsule body may refer to Variable Types declared elsewhere:
+A Capsule body names separately declared Variable Types:
 
 ```khayyam
-// Variable Types are declared and identified independently.
 tp item1 vr { URI }
 tp item2 vr { URI }
 
@@ -54,20 +47,20 @@ tp CP1 cp {
 }
 ```
 
-Each entry in `CP1` refers to the Type identity named by that entry. A shared declaration such as `Task_Identifier` can appear in many Capsule bodies with the same identity. Independently declared Types remain distinct. The Capsule body does not repeat a value Type beside the member name and does not mint an identity by searching the body.
+Each body entry refers to the named Type identity. A reusable declaration such as `Task_Identifier` can be named from many Capsule bodies; independently declared Types remain distinct even when their parent and structure match.
 
-This section specifies schema membership. It does not specify how a Capsule instance obtains, initializes, stores, or references a runtime value for each member. Those semantics are owned by the runtime and Memory/Reference contracts.
+This form states schema membership. It does not specify how a Capsule instance obtains, initializes, stores, or references a runtime value for a member. The Variable Type and member-collection domain contracts own those distinctions.
 
 ## Method resolution
 
-A method declared directly on the receiver Type has precedence over a method inherited from its parent. Otherwise, lookup follows the declared parent relation until it finds the method. The inherited method keeps its defining Type as its owner; execution receives the child instance as `self`. A call on `X` may therefore resolve to a method declared on `Y` without changing either Type's identity.
+A Method declared directly for the receiver Type takes precedence over a Method inherited from its parent. Otherwise, lookup follows the declared parent relation. The inherited Method retains its defining Type as owner; when called through a child Type, the receiver is the child instance.
 
-When the declared receiver is an Abstraction, lookup uses the satisfying runtime Type's method that fulfills the Abstraction's signature. The Abstraction itself remains a contract and never owns executable method bodies.
+When a call's declared receiver contract is an Abstraction, the implementation Method is resolved through the satisfying Type's available Method set. The Abstraction remains a required contract and does not itself supply executable behavior. The compiler and target determine how that contract is carried out at a call site.
 
 ## Boundaries
 
-- Type inheritance transfers declared Type structure and method availability; it does not transfer Type identity.
-- Abstraction satisfaction permits substitution at Abstraction-typed positions; it does not merge the satisfying Types.
-- `in` imports a Type identity; it does not create an inheritance edge.
-- Capsule composition records member Types; it does not define runtime construction or storage.
-- Runtime instance identity, referent identity, initialization, scheduling, and memory management are outside this language-level inheritance contract.
+- A parent declaration relates distinct Type identities; it does not transfer or merge identity.
+- Abstraction satisfaction permits use at an Abstraction-typed position under the language's conformance contract; it does not make satisfying Types identical.
+- `in) resolves a Type declaration; it does not add a parent relation.
+- A Capsule body names member Variable Types; that syntax does not define construction, initialization, storage, or runtime reference identity.
+- Runtime instance identity, reference identity, initialization, scheduling, and memory management belong to their respective runtime and memory contracts.
