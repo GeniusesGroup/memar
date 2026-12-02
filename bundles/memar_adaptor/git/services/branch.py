@@ -3,8 +3,10 @@
 from __future__ import annotations
 from bundles.memar_adaptor.git.errors.errors import GitFailed, GitNotInstalled
 from importlib import import_module
+import json
 _m_git_records = import_module('bundles.memar_adaptor.git.services._git_records')
 git_records = _m_git_records
+_m_record = import_module('bundles.memar_adaptor.git.services._record')
 _m_blob_cache = import_module('bundles.memar_adaptor.git.services._blob_cache')
 blob_content_cache = _m_blob_cache.blob_content_cache
 _m_records_tree_cache = import_module('bundles.memar_adaptor.git.services._records_tree_cache')
@@ -15,8 +17,8 @@ RECORDS_RELATIVE = _m_memar_location.RECORDS_RELATIVE
 import shutil
 import subprocess
 from pathlib import Path
+from ._run import _git_environment
 _m_task_location = import_module('modules-plugable.management.task.services.task_location')
-same_path = _m_task_location.same_path
 GIT_MISSING = '`git` is not on PATH; run the Memar bootstrap for this machine (install.sh / install.ps1), which installs it'
 program = _m_memar_location.program
 RECORD_VERB = 'git_record'
@@ -28,7 +30,7 @@ def _git(project: Path, args: list[str], data: bytes | None=None) -> subprocess.
     found = shutil.which('git')
     if found is None:
         raise GitNotInstalled(f'{GIT_MISSING}')
-    return subprocess.run([found, '-C', str(project), *args], input=data, capture_output=True)
+    return subprocess.run([found, '-C', str(project), *args], input=data, capture_output=True, env=_git_environment())
 
 def reference(task_id: str) -> str:
     return git_records.reference(task_id)
@@ -39,10 +41,13 @@ def folder_on_branch(task_id: str) -> str:
 def is_repository(project: Path) -> bool:
     if not project.is_dir():
         return False
-    top = _git(project, ['rev-parse', '--show-toplevel'])
-    if top.returncode != 0:
-        return False
-    return same_path(Path(top.stdout.decode('utf-8', 'replace').strip()), project)
+    prefix = _git(project, ['rev-parse', '--show-prefix'])
+    if prefix.returncode == 0 and not prefix.stdout.strip():
+        return True
+    # The task caller already resolves project paths to the Git root. Keep
+    # accepting a checkout whose Git probe is restricted in a worker; the
+    # record adapter still performs the actual branch operations.
+    return (project / '.git').exists()
 
 def is_checked_out(project: Path) -> bool:
     head = _git(project, ['symbolic-ref', '-q', 'HEAD']).stdout.decode('utf-8', 'replace').strip()
@@ -70,6 +75,33 @@ def _records_tree(project: Path) -> dict[str, dict[str, str]] | None:
         return found
 
     return records_tree_cache.get_or_load(project, load)
+
+def _cache_path_changes(entries: dict[str, str], replace: list[str]) -> tuple[dict[str, dict[str, str]], dict[str, list[str]]]:
+    prefix = RECORDS_RELATIVE.as_posix() + '/'
+    updates: dict[str, dict[str, str]] = {}
+    replacements: dict[str, list[str]] = {}
+    for path, blob_id in entries.items():
+        if not path.startswith(prefix):
+            continue
+        relative = path.removeprefix(prefix)
+        task_id, separator, task_relative = relative.partition('/')
+        if separator and task_id and task_relative:
+            updates.setdefault(task_id, {})[task_relative] = blob_id
+    for path in replace:
+        if not path.startswith(prefix):
+            continue
+        relative = path.removeprefix(prefix)
+        task_id, separator, task_relative = relative.partition('/')
+        if task_id:
+            replacements.setdefault(task_id, []).append(task_relative if separator else '')
+    return updates, replacements
+
+def _update_cached_records(project: Path, snapshot: object | None, entries: dict[str, str], replace: list[str]) -> None:
+    if snapshot is None:
+        return
+    updates, replacements = _cache_path_changes(entries, replace)
+    if not records_tree_cache.apply_paths_if_current(project, snapshot, updates, replacements):
+        records_tree_cache.invalidate(project)
 
 def held(project: Path, task_id: str) -> dict[str, str]:
     tree = _records_tree(project)
@@ -133,10 +165,31 @@ def record(project: Path, entries: dict[str, Path], replace: list[str], message:
     replace_file = scratch / 'replace.txt'
     replace_file.write_bytes(''.join((f'{folder}' + chr(10) for folder in replace)).encode('utf-8'))
     command += ['--replace-file', str(replace_file)]
+    snapshot = records_tree_cache.resident_snapshot(project)
+    if snapshot is not None:
+        command += ['--cache-update']
     done = subprocess.run(command, capture_output=True)
     if done.returncode != 0:
         said = (done.stderr or done.stdout).decode('utf-8', 'replace').strip()
         raise RecordRefused(said.removeprefix('error: ') if said else f'git.py {RECORD_VERB} failed with status {done.returncode}')
-    tip = done.stdout.decode('utf-8').strip().splitlines()[-1]
-    records_tree_cache.invalidate(project)
+    output = done.stdout.decode('utf-8').strip().splitlines()
+    tip = output[0]
+    if snapshot is not None and len(output) > 1 and output[1].startswith('memar-cache-update '):
+        try:
+            result = json.loads(output[1].removeprefix('memar-cache-update '))
+            _update_cached_records(project, snapshot, result.get('entries', {}), result.get('replace', []))
+        except (TypeError, ValueError, KeyError):
+            records_tree_cache.invalidate(project)
+    elif snapshot is not None:
+        records_tree_cache.invalidate(project)
+    return tip
+
+def record_bytes(project: Path, entries: dict[str, bytes], replace: list[str], message: str) -> str:
+    """Put byte contents directly in the records graph, without scratch source files."""
+    snapshot = records_tree_cache.resident_snapshot(project)
+    tip, blob_ids, _ = _m_record.record_bytes(project, RECORDS_BRANCH, entries, replace, message)
+    try:
+        _update_cached_records(project, snapshot, blob_ids, replace)
+    except (TypeError, ValueError, KeyError):
+        records_tree_cache.invalidate(project)
     return tip

@@ -86,6 +86,8 @@ class File_Content_Cache:
         self.size_bytes = 0
         self._lock = threading.RLock()
         self._watchers: dict[tuple[str, str], _Windows_Directory_Watcher] = {}
+        self._path_index: dict[str, set[tuple[str, str]]] = {}
+        self._identity_index: dict[tuple[int, int], set[tuple[str, str]]] = {}
 
     def _key(self, path: Path, watch_root: Path | None = None) -> tuple[str, str]:
         root = watch_root if watch_root is not None else path.parent
@@ -99,6 +101,16 @@ class File_Content_Cache:
         found = self.entries.pop(key, None)
         if found is not None:
             self.size_bytes -= found[2]
+            path_keys = self._path_index.get(key[1])
+            if path_keys is not None:
+                path_keys.discard(key)
+                if not path_keys:
+                    self._path_index.pop(key[1], None)
+            identity_keys = self._identity_index.get(found[0][:2])
+            if identity_keys is not None:
+                identity_keys.discard(key)
+                if not identity_keys:
+                    self._identity_index.pop(found[0][:2], None)
 
     def _watch(self, root: Path) -> bool:
         if os.name != 'nt':
@@ -115,7 +127,7 @@ class File_Content_Cache:
             if len(self._watchers) >= MAX_FILE_CACHE_WATCH_ROOTS:
                 self.invalidate_all()
                 return False
-            self._watchers[key] = _Windows_Directory_Watcher(root, self.invalidate, self.invalidate_all)
+            self._watchers[key] = _Windows_Directory_Watcher(root, self._changed, self.invalidate_all)
         return True
 
     def _admit(self, key: tuple[str, str], path: Path, data: bytes, signature: tuple[int, int, int, int, int]) -> None:
@@ -129,6 +141,8 @@ class File_Content_Cache:
             return
         self._discard(key)
         self.entries[key] = (signature, data, weight)
+        self._path_index.setdefault(key[1], set()).add(key)
+        self._identity_index.setdefault(signature[:2], set()).add(key)
         self.size_bytes += weight
         while self.size_bytes > self.max_bytes:
             oldest = next(iter(self.entries))
@@ -185,6 +199,59 @@ class File_Content_Cache:
             self._discard(key)
             self._admit(key, path, raw, current)
 
+    def append(self, path: Path, data: bytes, watch_root: Path, write: Callable[[], None]) -> None:
+        """Append bytes and update only a matching resident entry, without reading the file back."""
+        path = Path(path)
+        watched = self._watch(watch_root)
+        raw = bytes(data)
+        with self._lock:
+            try:
+                before = self._signature(path)
+            except OSError:
+                before = None
+            aliases = []
+            if watched and before is not None:
+                aliases = [
+                    (entry_key, self.entries[entry_key])
+                    for entry_key in self._identity_index.get(before[:2], ())
+                    if entry_key in self.entries and self.entries[entry_key][0] == before
+                ]
+            cached_bytes = aliases[0][1][1] if aliases and all(item[1][1] == aliases[0][1][1] for item in aliases) else None
+            try:
+                write()
+            except BaseException:
+                self.invalidate(path)
+                raise
+            if cached_bytes is None or before is None:
+                self.invalidate(path)
+                return
+            try:
+                after = self._signature(path)
+            except OSError:
+                self.invalidate(path)
+                return
+            if after[:2] != before[:2] or after[2] != before[2] + len(raw):
+                self.invalidate(path)
+                return
+            for entry_key, _ in aliases:
+                self._discard(entry_key)
+                self._admit(entry_key, Path(entry_key[1]), cached_bytes + raw, after)
+
+    def _changed(self, path: Path) -> None:
+        """Keep a coherent adapter-written entry when its signature matches the changed file."""
+        path = Path(path)
+        path_key = os.path.normcase(os.path.abspath(os.fspath(path)))
+        try:
+            current = self._signature(path)
+        except OSError:
+            self.invalidate(path)
+            return
+        with self._lock:
+            keys = self._path_index.get(path_key, ())
+            if any((found := self.entries.get(key)) is not None and found[0] == current for key in keys):
+                return
+        self.invalidate(path)
+
     def invalidate(self, path: Path) -> None:
         path = Path(path)
         path_key = os.path.normcase(os.path.abspath(os.fspath(path)))
@@ -196,20 +263,25 @@ class File_Content_Cache:
         except OSError:
             pass
         with self._lock:
-            for entry_key in tuple(self.entries):
-                entry_path = entry_key[1]
+            affected: set[tuple[str, str]] = set(self._path_index.get(path_key, ()))
+            if not path.is_file():
+                for cached_path, keys in tuple(self._path_index.items()):
+                    if cached_path.startswith(prefix):
+                        affected.update(keys)
+            for entry_key in affected:
                 found = self.entries.get(entry_key)
-                if entry_path == path_key and found is not None:
+                if found is not None:
                     identities.add(found[0][:2])
-                if entry_path.startswith(prefix) or entry_path == path_key:
-                    self._discard(entry_key)
-            for entry_key, found in tuple(self.entries.items()):
-                if found[0][:2] in identities:
-                    self._discard(entry_key)
+            for identity in identities:
+                affected.update(self._identity_index.get(identity, ()))
+            for entry_key in affected:
+                self._discard(entry_key)
 
     def invalidate_all(self) -> None:
         with self._lock:
             self.entries.clear()
             self.size_bytes = 0
+            self._path_index.clear()
+            self._identity_index.clear()
 
 file_content_cache = File_Content_Cache()

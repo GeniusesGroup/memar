@@ -133,9 +133,10 @@ class Storage_File:
     def append_bytes(self, data: bytes) -> None:
         _contained_path(self._watch_root, self._path)
         self._path.parent.mkdir(parents=True, exist_ok=True)
-        self._cache.invalidate(self._path)
-        with self._path.open('ab') as output:
-            output.write(data)
+        def write() -> None:
+            with self._path.open('ab') as output:
+                output.write(data)
+        self._cache.append(self._path, data, self._watch_root, write)
 
     def move_to(self, destination: 'Storage_File') -> None:
         """Move this file to another adapter-owned location and invalidate both cache entries."""
