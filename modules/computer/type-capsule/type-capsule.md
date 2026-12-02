@@ -5,16 +5,14 @@ Title: "Type Capsule"
 
 ## Abstract
 
-A Capsule is a Type role that defines an encapsulation boundary for declared state and behavior. Its Type identity names the contract; a runtime Capsule instance and its representation are separate concerns.
+A Capsule is a Type role that defines an encapsulation boundary for its Fields and Methods. Its Type identity identifies the contract; the identity of each member Variable Type remains with that Type.
 
 ## Responsibility
 
-A Capsule Type defines which state and operations belong to its contract. Its Methods provide the named behavior through which that state is observed or changed, and can enforce the Capsule's domain invariants. The behavior is part of the Type contract, not merely an implementation detail. The Capsule boundary does not prescribe a storage layout, allocation strategy, or runtime lifecycle.
+A Capsule Type defines which member values and operations belong to its contract. Its Methods provide the named behavior through which those members are observed or changed and express the Capsule's domain invariants.
 
-Capsule membership is a declaration-time relation. It does not itself create an instance or runtime reference. The contracts for Variable Types and shared member collections are owned by [Type Variable](../type-variable/type-variable.md) and the applicable member-collection domain.
+Capsule member access follows the applicable Type and operation policy under [Type_Use_Authorization](../authorization/protocol/type-use-authorization.eng.kh). The Capsule contract and its member Types retain their own Type identities.
 
-Access policy is evaluated against the Capsule Type and its declared operations. Whether a member or operation is accessible is a policy on the relevant Type contract; it is not a property of an instance's encoded bytes.
+## Member contracts
 
-## Khayyam realization
-
-Khayyam expresses a Capsule Type with `tp Name cp { ... }`. The source form and its valid member declarations are described in [Encapsulation in Khayyam](../khayyam/encapsulation/encapsulation.md). The syntax is a realization of this Capsule role, not its definition.
+The Capsule contract uses the shared [Fields](../type-field/protocol/fields.kh) collection and [Methods](../type-method/protocol/methods.kh) collection. [Type Field](../type-field/type-field.md) defines the Field role and generic collection surface. Capsule owns the meaning of its members.

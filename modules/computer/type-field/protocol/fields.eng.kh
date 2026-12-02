@@ -10,11 +10,11 @@ tp Domain mt (self Fields) () (s String) {
 }
 
 tp Summary mt (self Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Runtime collection view over values of the Variable Types declared by an applicable schema")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Generic collection contract for Type members")(s, VoidError)
 }
 
 tp Overview mt (self Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Fields groups runtime values whose Types are Variable Types declared by the applicable schema. It inherits Container_Iterate; the realization determines the concrete value element type. This collection is distinct from Declared_Fields, which groups the definition-time Variable Type identities. Container_ElementIndex is an iteration position, not a member identity. Collection membership does not add a second identity to each value.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Fields composes Container_Iterate. Its owning Type selects the Container_Element and defines its meaning. Capsule, Graph, and File_Metadata use this shared collection surface for their member contracts.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Fields) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Fields) () (s String) {
 }
 
 tp DevActionNote mt (self Fields) () (s String) {
-    CharacterRun_From.FromCharacterRun("Expose the runtime Fields view owned by the applicable value or schema domain.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Expose Type members through the generic Container_Iterate contract.")(s, VoidError)
 }

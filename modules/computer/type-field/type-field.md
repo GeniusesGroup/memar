@@ -5,14 +5,18 @@ Title: "Type Field"
 
 ## Abstract
 
-Type Field owns two collection views that group Variable Types at different times. Declared_Fields groups Variable Type definitions in a schema. Fields groups runtime values whose Types are those Variable Types. There is no standalone Field member identity.
+Type Field defines the Field role and the shared Fields collection contract for Types that expose members.
 
-## Collection contracts
+## Field
 
-[Declared_Fields](protocol/declared-fields.kh) and [Fields](protocol/fields.kh) both inherit [Container_Iterate](../adt/container/protocol/iterate.kh). Their traversal contract is shared; the concrete realization chooses the element representation. Container_ElementIndex is an iteration position and does not identify a member.
+[Field](protocol/field.kh) is an Abstraction composed from the Variable role. It lets a Type describe a Variable Type as one of its members while the Variable Type retains its identity in the Type domain.
 
-The definition-time collection and the runtime collection are distinct. A Variable Type keeps its Type_Identifier when it is declared in a schema. A runtime value is an instance with its own value identity. Collection membership does not make those identities equal or introduce another Field or reference identity.
+## Fields
+
+[Fields](protocol/fields.kh) composes the generic [Container_Iterate](../adt/container/protocol/iterate.kh) contract. The owning Type selects the generic Container_Element and defines what its membership means.
+
+Capsule, Graph, and File_Metadata use the same Fields contract. Their owning Type defines the elements it exposes and the operations that act on them. Container_ElementIndex identifies a traversal position.
 
 ## Ownership
 
-The schema or value-owning Type decides which Variable Types belong to its declared collection and which runtime values it exposes through Fields. Capsule exposes its declared member collection; Graph edges and File_Metadata may own runtime Fields collections for their respective operations. Memory/Reference owns indirection and reference identity where a realization needs them.
+Type Field owns the Field role and Fields contract. Type identity belongs to Type. Capsule, Graph, and File_Metadata own the meaning and behavior of their respective member collections. Runtime construction, memory references, and persistence formats belong to their applicable runtime, memory, and Codec contracts.

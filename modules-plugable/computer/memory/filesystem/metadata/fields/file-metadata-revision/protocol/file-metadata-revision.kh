@@ -2,7 +2,7 @@
 
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
-// The File_Metadata schema has one reserved Revision Variable. The filesystem updates its value
-// with each successful metadata mutation; callers cannot set or remove it directly.
+// File_Metadata includes one reserved Revision Variable. The filesystem advances its value with
+// each successful metadata mutation through the File mutation contract.
 tp File_Metadata_Revision vr { String }
 

@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Fields in "modules/computer/field/protocol/fields.kh"
-
-tp Observer_Fields ab
-
-tp GetFields mt (self Observer_Fields) () (fields Fields)

@@ -10,11 +10,11 @@ tp Domain mt (self Computer_Capsule) () (s String) {
 }
 
 tp Summary mt (self Computer_Capsule) () (s String) {
-    CharacterRun_From.FromCharacterRun("A Type with declared Variable Types and Methods")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A Type role with Fields and Methods")(s, VoidError)
 }
 
 tp Overview mt (self Computer_Capsule) () (s String) {
-    CharacterRun_From.FromCharacterRun("Computer_Capsule exposes the Variable Type identities declared by a Capsule Type and its declared Methods. Declared_Fields is the definition-time membership view; runtime values and their Fields collections are owned by the applicable runtime/value domain. Variable Types keep their own Type_Identifier, distinct from their parent Type identities.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Computer_Capsule defines an encapsulation boundary for a Type's Fields and Methods. Its owning Type defines the member elements and their meaning. Member Types and runtime values retain their respective identities.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Computer_Capsule) () (s String) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (self Computer_Capsule) () (s String) {
 }
 
 tp DevActionNote mt (self Computer_Capsule) () (s String) {
-    CharacterRun_From.FromCharacterRun("Expose declared Variable Types and Methods through the Capsule Type contract.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Expose a Type's Fields and Methods through the Capsule contract.")(s, VoidError)
 }

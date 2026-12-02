@@ -188,8 +188,8 @@ interface Reached {
 }
 
 /** A member of the Capsule Type a method belongs to, reached through the owner
- *  parameter and a dot. The schema names a Variable Type directly; the emitted
- *  cell is this JavaScript target's runtime realization, not a Field identity. */
+ *  parameter and a dot. The Fields collection names a Variable Type directly; the emitted
+ *  cell contains this JavaScript target's runtime value for that member. */
 function fieldOf(
   program: CompiledProgram,
   unit: CompiledUnit,
