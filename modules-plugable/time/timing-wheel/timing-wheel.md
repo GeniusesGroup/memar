@@ -6,14 +6,14 @@ ID: 498979
 ---
 # Timing Wheel
 ## Abstract
-Timing Wheel is a scheduling policy that places pending timers into time slots and advances through those slots at a chosen interval.
+Timing Wheel organizes pending timer triggers into cyclic time slots and advances through them at a chosen interval.
 ## Introduction
 ### Motivation
-A scheduler may organize future triggers into recurring time slots instead of ordering every trigger against every other one. This makes a wheel useful when a workload can use a chosen time granularity and bounded scheduling horizon.
+A scheduler can group pending triggers by time slot when the workload can use a chosen granularity and bounded horizon. This lets the scheduler advance through nearby deadlines without ordering every pending trigger against every other one.
 ## Explanation
 ### Slot progression
-A timer is placed into the slot corresponding to its deadline. As the wheel advances, the scheduler examines the current slot and handles timers whose deadlines have arrived.
+A pending trigger is placed in the slot corresponding to its deadline. As time advances, the wheel visits each slot and handles the triggers assigned to it.
 ### Granularity and horizon
-The interval between slots sets the scheduling granularity, while the number of slots sets how far the wheel directly represents future time. Those choices affect timing precision and the amount of storage reserved for the schedule.
-### Boundary
-Timing Wheel determines how pending triggers are organized and revisited. It does not define what a timer means or how a due trigger is delivered.
+The interval between slots sets the scheduling granularity, while the number of slots bounds the future interval directly represented by the wheel. These choices affect timing precision and reserved storage.
+### Timer integration
+The wheel determines when pending triggers are revisited. A Timer realization can use that schedule to deliver its trigger and, for repeating timers, arrange its next occurrence.
