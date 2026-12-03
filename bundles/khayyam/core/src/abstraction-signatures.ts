@@ -2,14 +2,9 @@
 
 import { parseUnit } from "./parse.ts";
 import type { SourceResolver, Refused } from "./frontend.ts";
-import { referencedTypes, typeReferenceParts, type Declaration, type Unit } from "./sr.ts";
+import type { Declaration, Unit } from "./sr.ts";
 
 type Resolution = { declaration: Declaration; unit: Unit } | { refusal: Refused };
-
-function nestedTypeReferences(reference: string): string[] {
-  const parts = typeReferenceParts(reference);
-  return [reference, ...parts.arguments.flatMap(nestedTypeReferences)];
-}
 
 export function checkAbstractionSignatures(unit: Unit, sourceResolver: SourceResolver): Refused | undefined {
   const sources = new Map<string, Unit>([[unit.path, unit]]);
@@ -40,50 +35,16 @@ export function checkAbstractionSignatures(unit: Unit, sourceResolver: SourceRes
     return resolve(target, name, active);
   }
 
-  function bindingsFor(declaration: Declaration): Set<string> {
-    if (declaration.form === "tp-ab") return new Set(declaration.typeParameters ?? []);
-    if (declaration.form !== "tp-mt") return new Set();
-    const receiver = declaration.owner.find(p => p.name === "self") ?? declaration.owner[0];
-    if (!receiver) return new Set();
-    const owner = resolve(unit, typeReferenceParts(receiver.type).name);
-    if ("refusal" in owner || owner.declaration.form !== "tp-ab") return new Set();
-    return new Set(owner.declaration.typeParameters ?? []);
-  }
-
-  for (const declaration of unit.declarations) {
-    const bindings = bindingsFor(declaration);
-    for (const reference of referencedTypes(declaration)) {
-      for (const application of nestedTypeReferences(reference)) {
-        const parts = typeReferenceParts(application);
-        if (bindings.has(parts.name)) {
-          if (parts.arguments.length !== 0) {
-            return { outcome: "refuse", reason: "generic-arity", line: declaration.line };
-          }
-          continue;
-        }
-        const target = resolve(unit, parts.name);
-        if ("refusal" in target) return target.refusal;
-        const arity = target.declaration.form === "tp-ab" ? (target.declaration.typeParameters ?? []).length : 0;
-        if (parts.arguments.length !== arity) {
-          return { outcome: "refuse", reason: "generic-arity", line: declaration.line };
-        }
-      }
-    }
-  }
-
   for (const method of unit.declarations) {
     if (method.form !== "tp-mt") continue;
     const receiver = method.owner.find(p => p.name === "self") ?? method.owner[0];
-    if (!receiver) continue;
-    const ownerName = typeReferenceParts(receiver.type).name;
-    const owner = resolve(unit, ownerName);
+    if (!receiver || receiver.type.includes(".")) continue;
+    const owner = resolve(unit, receiver.type);
     if ("refusal" in owner) return owner.refusal;
     if (owner.declaration.form !== "tp-ab") continue;
-    const typeParameters = new Set(owner.declaration.typeParameters ?? []);
     for (const param of [...method.influencing, ...method.influenced]) {
-      const reference = typeReferenceParts(param.type);
-      if (reference.name.includes(".") || typeParameters.has(reference.name)) continue;
-      const value = resolve(unit, reference.name);
+      if (param.type.includes(".")) continue;
+      const value = resolve(unit, param.type);
       if ("refusal" in value) return value.refusal;
       if (value.declaration.form === "tp-cp") {
         return {
@@ -100,5 +61,6 @@ export function checkAbstractionSignatures(unit: Unit, sourceResolver: SourceRes
       }
     }
   }
+
   return undefined;
 }

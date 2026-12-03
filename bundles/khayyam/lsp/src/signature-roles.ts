@@ -9,7 +9,7 @@
 // a body reaches the slot and not the signature line as a whole.
 import { placeOf, type Item, type Place } from "./document-items.ts";
 import type { Emitter } from "./role-emitter.ts";
-import { typeReferenceParts, type MethodDecl } from "../../core/src/sr.ts";
+import type { MethodDecl } from "../../core/src/sr.ts";
 
 export function signatureRoles(
   declaration: MethodDecl,
@@ -25,7 +25,7 @@ export function signatureRoles(
     parameters.set(param.name, undefined);
   }
   const receiver = declaration.owner.find((param) => param.name === "self") ?? declaration.owner[0];
-  const ownerTypeName = receiver === undefined ? "" : typeReferenceParts(receiver.type).name;
+  const ownerTypeName = receiver?.type ?? "";
   let depth = 0;
   let group = 0;
   for (let at = 3; at < items.length; at += 1) {

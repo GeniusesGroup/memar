@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { readUnit } from "../../core/src/parse.ts";
-import { typeReferenceParts, type Declaration, type MethodDecl, type Param } from "../../core/src/sr.ts";
+import type { Declaration, MethodDecl, Param } from "../../core/src/sr.ts";
 import { definitionAt, type Definition, type Position, type Reach, type Resolved } from "../../lsp/src/definition.ts";
 import { analyse } from "../../lsp/src/semantic.ts";
 
@@ -150,7 +150,7 @@ export function inspectDeclaration(source: SourceSnapshot, position: Position, r
           if (method.form !== "tp-mt") continue;
           const owner = method.owner[0];
           if (owner === undefined) continue;
-          const ownerName = typeReferenceParts(owner.type).name;
+          const ownerName = owner.type;
           if (ownerName !== declaration.name) continue;
           const ownerToken = tokens.find(token => token.line === method.line - 1 && token.text === ownerName);
           if (ownerToken === undefined) continue;

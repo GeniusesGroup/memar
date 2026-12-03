@@ -2,7 +2,7 @@
 
 import { parseUnit } from "./parse.ts";
 import type { SourceResolver, Refused } from "./frontend.ts";
-import { typeReferenceParts, type Declaration, type Unit } from "./sr.ts";
+import type { Declaration, Unit } from "./sr.ts";
 
 type Resolution = { declaration: Declaration } | { refusal: Refused };
 
@@ -42,7 +42,7 @@ export function checkCompositionKinds(unit: Unit, sourceResolver: SourceResolver
       ? "capsule-member-not-variable-type"
       : "abstraction-composition-not-abstraction";
     for (const reference of declaration.composition) {
-      const name = typeReferenceParts(reference).name.split(".").pop()!;
+      const name = reference.split(".").pop()!;
       const target = resolve(unit, name);
       if ("refusal" in target) return target.refusal;
       if (target.declaration.form !== expected) {
