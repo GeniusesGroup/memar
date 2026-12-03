@@ -17,13 +17,7 @@ Type Include does not establish a runtime value, binding, or reference. Construc
 
 ## Khayyam realization
 
-Khayyam expresses Type Include with the `in` declaration form:
-
-```khayyam
-tp URI in "modules-plugable/net/uri/protocol/uri.kh"
-```
-
-This form names one Type and the source URI used to locate its declaration. The language-level relation and its source form are described in [Khayyam's Type Include syntax](../khayyam/khayyam.md#type-inclusion-in). URI resolution, dependency selection, and distribution are outside this Type relation; the tooling view is described in [Khayyam Project Resolution](../khayyam/modularity/modularity.md).
+Khayyam expresses Type Include with the `in` declaration form. [time-point.kh](../../time/time_point/protocol/time-point.kh) contains actual Type Include declarations. The form names one Type and a source URI used to locate its declaration. The language-level relation and its source form are described in [Khayyam's Type Include syntax](../khayyam/khayyam.md#type-references-and-inclusion). URI resolution, dependency selection, and distribution are outside this Type relation. [Modularity](../../knowledge/modularity/modularity.md#dependencies-between-modules-and-projects) owns project dependency decisions, and the actual Khayyam toolchain's address rules are stated in the [Import Address rule](../../../bundles/khayyam/rules/import-address/import-address.md#the-rule).
 
 ### Inclusion Is Not Module Definition
 

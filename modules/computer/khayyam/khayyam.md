@@ -17,9 +17,11 @@ Documents belong in this folder when they specify a Khayyam source form or a lan
 
 ## Source units
 
-A Khayyam source unit is written as a `.kh` file and contains Type declarations. Project source location and resolution are separate from the Type relation expressed by a declaration; see [Project Resolution](../compiler/project-resolution.md). A source URI used by an inclusion declaration locates an existing declaration according to the [Type Include](../type-include/type-include.md) contract.
+This repository writes Khayyam source units, which contain Type declarations, in files named with the `.kh` extension. The extension is a repository naming convention; the language's inclusion address remains a URI and the toolchain's import-address rule does not require a path-shaped URI or a particular extension. See [File extension](#file-extension) and the [Import Address rule](../../../bundles/khayyam/rules/import-address/import-address.md#the-rule).
 
-The parser and Compiler contracts own detailed acceptance, diagnostics, and analysis. This document records the source distinctions that readers need in order to interpret the forms; it does not restate every lexical or tool-specific rule.
+Project source location and resolution are separate from the Type relation expressed by a declaration. [Type Include](../type-include/type-include.md) owns that source-level relation; [Modularity](../../knowledge/modularity/modularity.md#dependencies-between-modules-and-projects) owns Module identity and the repository's project dependency position. The project's resolver and the selected Khayyam toolchain apply their own source-discovery and acceptance policies, as detailed below and in Import Address.
+
+The parser and Compiler contracts own detailed acceptance, diagnostics, and analysis of source after it is supplied. This document records the source distinctions that readers need in order to interpret the forms; it does not restate every lexical or tool-specific rule.
 
 ## Declaration forms
 
@@ -137,3 +139,84 @@ This placement has two reasons. A keyword such as Go's `go` would commit program
 Framework policies such as authorization, optional presence, defaults, naming conventions, and implementation intent are not extra Khayyam role selectors. Their owning domains define those policies and the checks that apply. A language declaration may provide structure for a policy without owning its meaning or enforcement.
 
 A parser accepting or rejecting one form is evidence about that parser. A target accepting or lowering one program is evidence about that target. Neither, by itself, settles the shared Type model or a language rule beyond its declared contract.
+
+### Project URI resolution and ecosystem boundary
+
+The `in` declaration carries a URI for an existing Type. Khayyam defines the source-level inclusion relation, [Type Include](../type-include/type-include.md) owns which Type is named, and [Modularity](../../knowledge/modularity/modularity.md#modularity-and-implementation-representation) owns Module identity and its distinction from physical representations. The project or toolchain resolves the URI to a source unit and applies its own discovery and acceptance policy. Those three questions remain separate: what source relation is written, what Module responsibility is represented, and how a particular project finds and accepts source.
+
+#### Why the concerns stay separate
+
+Programming languages and their surrounding ecosystems may couple three independently changing concerns: the language mechanism that refers to code, the logical Module that owns a responsibility, and the ecosystem mechanism that finds, versions, distributes, and verifies source. A repository move, package-management change, or distribution change can then force source-level or language-level change even when the responsible Module has not changed.
+
+Khayyam separates those concerns. The language needs an explicit way to include a named entity from another source unit. It does not need to define repository identity, network transport, registry policy, dependency-version selection, or authentication. These are real needs, but they belong to the project, framework, and tooling layer, where they can evolve independently of the grammar.
+
+The issue is not that package-oriented ecosystems fail to solve practical problems. It is that they commonly make one representation carry several meanings at once. The comparison below identifies coupling Khayyam avoids; it does not treat any ecosystem as generally inferior.
+
+| Language / ecosystem | Concerns coupled to the programming model | Long-term consequence |
+| --- | --- | --- |
+| C / C++ | Physical file layout through `#include` | Logical inclusion depends directly on filesystem organization. |
+| Java | Package hierarchy and directory structure | Namespace, storage layout, and module identity become tightly coupled. |
+| C# / .NET | Namespaces, assemblies, and project structure | Several partially overlapping concepts determine a modular boundary through tooling conventions. |
+| Go | Repository location, module identity, and dependency resolution | Import paths encode distribution details, so changes in hosting or dependency policy affect source code. |
+| Rust | Cargo package model | The package manager strongly shapes the language's modular structure, making alternative module ecosystems harder to introduce. |
+| JavaScript / Node.js | npm package resolution | Distribution conventions strongly influence module identity in the programming model. |
+
+Programming-language grammar, package-management policy, repository hosting, and distribution mechanisms evolve at different rates. Combining them turns ordinary ecosystem evolution into pressure for language evolution. Khayyam's separation is intended to preserve a stable inclusion grammar while leaving its surrounding ecosystem replaceable.
+
+#### Methodology
+
+The decisions in this document are derived by modeling the concepts required for modular software construction independently of a programming language, operating system, file system, package manager, repository layout, or development tool. Existing languages and ecosystems are examined as possible implementations rather than authorities: the analysis asks which concepts they represent, which concerns they couple, and which implementation constraints shaped their architecture.
+
+This methodology is shared with the broader conceptual work in [Modularity](../../knowledge/modularity/modularity.md). It remains material here because it governs how Khayyam-specific source constructs are evaluated. The language syntax is a consequence of the model — here, separation of source inclusion from distribution and resolution — rather than the starting point that determines the model.
+
+#### Dependency selection and validation
+
+A project or toolchain decides how a URI maps to a source unit. A project may use repository-relative paths or opaque identifiers if its resolver defines their meaning; neither spelling is more correct at the language level. For example, both `tp TcpConn in "modules/net/tcp"` and the form below are possible source spellings; a project resolver gives each URI its meaning:
+
+```khayyam
+tp URI in "modules-plugable/net/uri/protocol/uri.kh"
+``` A URI spelling rule is therefore a resolver policy, not part of the Type Include relation. Version selection, source discovery, integrity verification, caching, distribution, authentication, and conflict resolution remain project or tooling responsibilities.
+
+These policies may need to account for competing version requirements, offline cache behavior, and integrity failures. The language-level Type Include relation does not settle those policies and Khayyam does not claim a universal resolver algorithm. For this repository's actual Khayyam toolchain, the accepted URI and module-manifest base rules are stated in the [Import Address rule](../../../bundles/khayyam/rules/import-address/import-address.md#the-rule); project dependency ownership is stated in [Modularity](../../knowledge/modularity/modularity.md#dependencies-between-modules-and-projects).
+
+#### Companion manifest proposal
+
+A companion manifest was proposed as one possible location for project-level information needed to discover and consume a Module without inspecting its internal directory layout. It could map import roots to source locations, versions, or hashes while leaving the source relation unchanged. Depending on the project contract, that information may include Module identity, entry points, public contracts, dependencies, version constraints, integrity data, resolution rules, capabilities, compatibility, and human-facing metadata.
+
+In that proposal, the manifest is not merely a dependency file: it is the formal external contract through which a Module can be identified, referenced, validated, and consumed without inspecting its internal directory layout. It describes the Module's published surface and the conditions under which external tooling resolves it. Dependency resolution is one responsibility derived from this contract, not the whole of it. Modularity continues to define a Module through its coherent responsibility, boundaries, and relationships. A change in manifest syntax, storage, or resolver does not change the Module's conceptual identity. A manifest can represent information needed to locate and validate a Module without replacing its identity.
+
+The following content model is directional only; it is not a settled manifest schema:
+
+```text
+Manifest
+│
+├── Identity
+├── Entry Points
+├── Public Contracts
+├── Dependencies
+├── Version Constraints
+├── Integrity
+├── Resolution Rules
+├── Capabilities
+├── Compatibility
+└── Metadata
+```
+
+Different build systems, package managers, deployment environments, and organizational infrastructures may interpret a project's manifest differently without changing Khayyam grammar. This separation would allow the language and its ecosystem to evolve independently while retaining a stable, inspectable module-facing contract.
+
+A manifest could become an accidental second language if it absorbed concepts that belong in Khayyam's grammar, or if it were treated as the Module's definition instead of its external representation. Any eventual schema would need to preserve the boundary stated here.
+
+The earlier tooling proposal considered two locations for version information:
+
+1. **Embed it in the `in` address.** Rejected in that proposal because it would import a distribution and versioning concern into language syntax and make source code depend on external resolution conventions.
+2. **Resolve it through a companion manifest.** Preferred in that proposal because it would keep the grammar stable while allowing framework tooling to evolve source-location, versioning, and integrity policies independently.
+
+That preference records a design proposal, not the current default dependency mechanism of this repository. The current Memar project policy is owned by [Modularity](../../knowledge/modularity/modularity.md#dependencies-between-modules-and-projects), and the actual toolchain's URI interpretation is owned by Import Address.
+
+#### File extension
+
+This repository chooses `.kh` for files that have Khayyam language code. This naming convention does not require every `in` URI to end in `.kh`; the [Import Address rule](../../../bundles/khayyam/rules/import-address/import-address.md#the-rule) accepts URI forms without an extension or path separator when the resolver accounts for them.
+
+#### Current boundary
+
+The source form supplies a URI; the project resolver supplies its mapping and acceptance policy. Khayyam defines no universal URI scheme, manifest format, package model, version policy, or resolver implementation. The Type relation remains stable as projects and tools evolve those concerns.
