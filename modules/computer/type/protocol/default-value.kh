@@ -1,6 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-// T is the value type supplied by the implementing subject.
-tp Type_DefaultValue[T] ab
+// TODO(go-migrate):
+/*
+package type_p
 
-tp GetDefaultValue mt (self Type_DefaultValue[T]) () (value T)
+type DefaultValue[T any] interface {
+	GetDefaultValue() T
+}
+*/

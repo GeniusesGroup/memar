@@ -1,13 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Error in "modules/process/error/protocol/error.kh"
-tp Type_Assignment in "modules/computer/type-abstraction/protocol/assignment.kh"
-tp Type_DefaultValue in "modules/computer/type-abstraction/protocol/default-value.kh"
+// TODO(go-migrate):
+/*
+package type_p
 
-// A subject can both accept a value of T and supply its default value.
-tp Type_Assignment_DefaultValue[T] ab {
-    Type_Assignment[T]
-    Type_DefaultValue[T]
+type Assignment_DefaultValue[T any] interface {
+	Assignment[T]
+	DefaultValue[T]
+	SetDefaultValue() error
 }
-
-tp SetDefaultValue mt (self Type_Assignment_DefaultValue[T]) () (err Error)
+*/

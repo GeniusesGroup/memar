@@ -23,7 +23,7 @@ Initialization and reference behavior belong to the respective construction, run
 
 ## Policy boundary
 
-Optional presence, default selection, and authorization are policies with their own meanings and owners. A policy may be checked against a variable contract in any context where that contract is used; it is not limited to one kind of containing Type. The Variable Type role does not choose a representation for absence, define when a default is selected, or decide which actor may use a value or operation.
+Optional value presence, default selection, and authorization are policies with their own meanings and owners. [Type_Value_Optional](../type/protocol/type-value-optional.kh) states whether a Type permits its value to be absent. A policy may be checked against a Variable Type in any context where that Type is used; it is not limited to one kind of containing Type. The Variable Type role does not choose a representation for absence, define when a default is selected, or decide which actor may use a value or operation.
 
 ## Responsibility boundary
 
