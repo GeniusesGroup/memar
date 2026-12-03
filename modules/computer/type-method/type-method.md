@@ -9,28 +9,36 @@ A Method is an identity-bearing Type role for callable behavior. Its shared role
 
 ## Method identity and ownership
 
-A Method definition has its own Type identity. Its receiver relation identifies the Type that owns the callable behavior. The Method Type and receiver Type remain distinct identities. Reaching a Method through a related Type does not transfer the Method definition or merge either Type's identity.
+A Method definition has its own Type identity, distinct from the identity of its receiver Type. The receiver relation identifies the Type that owns the callable behavior. Naming a receiver does not merge the Method and receiver identities.
 
-A Method has one definition owner. A child Type may expose an inherited Method under the applicable inheritance and lookup relation; that availability does not copy the definition. Whether an inherited Method can be replaced, how a same-named Method is selected, and whether a method is overridden are separate lookup and compatibility questions.
+A Method has one definition owner. A child Type may expose an inherited Method under the applicable inheritance and lookup relation; that availability does not copy the definition or make the child its owner. Whether a same-named Method replaces an inherited one, how an implementation is selected, and when overriding is valid depend on the shared lookup and compatibility contracts. The current role declarations do not settle those rules.
+
+A Method Type may itself own Methods where the model declares that relation. Ownership is a semantic relation, not a restriction that Methods can be owned only by Capsules.
 
 ## Callable contract
 
-A Method contract relates an owner to named signature positions in two ordered groups: influencing positions and influenced positions. These are roles of positions in one callable contract, not permanent categories of a Type or Variable. A position's declared Type constrains the contract; the position role alone does not specify how a value is created, passed, referenced, stored, or returned.
+A Method contract relates its owner to named positions in two ordered groups: influencing and influenced. These are roles of positions in one call, not permanent categories of a Type or Variable. Influencing positions describe values or Types on which the call's behavior may depend; influenced positions describe positions through which the call may provide or affect information. The Method and participating Type contracts determine the actual read, write, and result guarantees. The group labels alone do not establish that an influenced position is fresh or write-only, or prescribe allocation, reference passing, aliasing, mutation, storage, or return representation.
 
-The meaning of a position's Type comes from the Type contract it names. Type-level arguments, where a contract admits them, remain distinct from runtime values. Signature compatibility must account for the direction and use of each position; a narrower Type is not automatically compatible merely because it relates to a broader Type or satisfies an Abstraction.
+The Method contract names a receiver Type and the Types accepted at its positions. A Type's own contract determines what each position means. Type-level arguments, where a signature accepts them, remain distinct from runtime values. The distinction matters when assessing compatibility: matching the number and names of positions does not by itself prove that two signatures have the same effects or observations.
 
-The shared Method protocol currently states that Method is a Type role and exposes its receiver relation. The shared Method collection provides an ordered collection surface. It does not yet encode the complete structure of signature positions or their compatibility rules. Those are explicit modeling gaps, not guarantees to infer from one compiler or target.
+The direction and use of each position matter when determining signature compatibility. A narrower Type is not automatically compatible merely because it relates to a broader Type or satisfies an Abstraction. In particular, an influenced position does not by its name alone guarantee a fresh, write-only result. Result compatibility depends on what the caller and callee can observe under the complete call contract. [Type Abstraction](../type-abstraction/type-abstraction.md#result-position-compatibility) records why a universal variance rule is still open.
+
+The shared Method protocol currently establishes Method's Type role and receiver relation. Its collection surface exposes Methods, but the protocol does not yet encode the full structure of signature positions or their compatibility rules. These are explicit modeling gaps, not guarantees to infer from a particular Compiler or target.
 
 ## Definition, call, and execution
 
-A Method definition, an occurrence that calls it, and an execution of that call are different entities. The definition has Type identity. The call refers to a Method under a receiver and call contract. An execution may have an activation and local state, whose identity and lifetime belong to runtime and memory domains.
+A Method definition, a call occurrence, and an execution of that call are different entities. The definition has Type identity. A call refers to a Method under a receiver and call contract. An execution may have an activation and local state; activation identity and lifetime belong to runtime and memory domains.
 
-A Method contract does not prescribe direct versus indirect dispatch, inlining, scheduling, storage, or reclamation. Compiler and target contracts own those realizations. A callable contract also does not, by itself, define a foreign calling convention or linker protocol.
+Whether a source declaration has executable body content is a realization concern, not a second Method identity. A body-less Method may state a required contract, or its implementation may be supplied by an external realization. The shared Method contract does not define a body value or a universal MethodBody query. Absence of an implementation is not itself an error when the Method is a requirement; whether a concrete call has an implementation is a Compiler and target concern.
 
-## Relationship to Abstraction
+A Method contract does not prescribe direct or indirect dispatch, inlining, scheduling, storage, reclamation, a foreign calling convention, or a linker protocol. Compiler, target, runtime, and memory contracts own those realizations.
 
-An Abstraction may require Method contracts. A Method definition can satisfy such a requirement when the applicable owner and signature relations hold. Method ownership and Abstraction satisfaction are distinct relations; the Method role does not itself assert that a Method satisfies any particular Abstraction.
+## Relationship to Abstraction and Variable
+
+An Abstraction may require Method contracts. A Method definition can satisfy such a requirement when the applicable owner and signature relations hold. Method ownership and Abstraction satisfaction are distinct relations; the Method role does not itself assert that it satisfies a particular Abstraction.
+
+A Variable Type can name a Type contract for a variable position. The Method's signature position identifies that contract; the declaration of a variable position, its local name, and any runtime binding or reference are separate concerns. Method does not own Variable identity, instance identity, or the relation between multiple runtime references.
 
 ## Open contract questions
 
-The shared role declarations do not settle full signature representation, compatibility for influencing and influenced positions, lookup across inherited Methods, replacement/override rules, or result-position variance. These require a shared contract before they can be treated as universal Type Method guarantees.
+The shared role declarations do not settle complete signature representation, compatibility for influencing and influenced positions, lookup across inherited Methods, replacement/override rules, or result-position variance. They also do not settle whether one runtime reference may occupy both groups in one call, or what aliasing and mutation guarantees follow. For example, a Close operation may read a Socket's configuration and change whether that same referent is open. Calling this one reference in both groups is different from defining an atomic read-modify-write operation; a dedicated Method can own the latter without deciding how all signatures treat aliasing. These questions require shared contracts before they can be treated as universal Type Method guarantees.

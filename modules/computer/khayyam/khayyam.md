@@ -7,69 +7,117 @@ ID: 484848
 
 ## Abstract
 
-Khayyam is a language for expressing named Type declarations and relations. This document owns Khayyam's source forms and language-level distinctions. A form's domain meaning belongs to the Type role that it expresses; parsing and semantic analysis belong to the Compiler, and target representation and execution belong to the selected realization.
+Khayyam is a language for expressing named Type declarations and relations. It is a formal medium for expressing a model and the method by which its concepts relate, not merely a command stream for a machine. This document describes its source forms and language-level distinctions. A form's domain meaning belongs to the Type role it expresses; parsing and semantic analysis belong to Compiler; target representation and execution belong to the selected realization.
+
+The language guide is an entry point: it gives the reader the declaration map, the important distinctions between forms, and links to concrete source declarations. The owning Type documents explain the concepts without defining Khayyam grammar.
 
 ## Source units
 
-Khayyam source units use the `.kh` extension. A source unit contains Type declarations. Project source location and resolution are separate from the Type relation expressed by a declaration; see [Project Resolution](../compiler/project-resolution.md).
+A Khayyam source unit is written as a `.kh` file and contains Type declarations. Project source location and resolution are separate from the Type relation expressed by a declaration; see [Project Resolution](../compiler/project-resolution.md). A source URI used by an inclusion declaration locates an existing declaration according to the [Type Include](../type-include/type-include.md) contract.
 
-A declaration begins with `tp` and has one of the role selectors below. Declaration bodies use braces where that role admits a body. A line break separates declarations; a semicolon is not a declaration separator. The scanner and parser define the accepted lexical details and refusal locations.
+The parser and Compiler contracts own detailed acceptance, diagnostics, and analysis. This document records the source distinctions that readers need in order to interpret the forms; it does not restate every lexical or tool-specific rule.
 
 ## Declaration forms
 
-| Selector | Source pattern | Domain meaning |
-| --- | --- | --- |
-| `in` | `tp Name in "URI"` | [Type Include](../type-include/type-include.md) |
-| `vr` | `tp Name vr { Parent }` | [Type Variable](../type-variable/type-variable.md) |
-| `cp` | `tp Name cp { members }` | [Type Capsule](../type-capsule/type-capsule.md) |
-| `mt` | `tp Name mt (owner) (influencing) (influenced)` | [Type Method](../type-method/type-method.md) |
-| `ab` | `tp Name[TypeParameters] ab { composition }` | [Type Abstraction](../type-abstraction/type-abstraction.md) |
-| `sc` | `tp Name sc { scope body }` | [Type Scope](../type-scope/type-scope.md) |
+All declaration forms use the Type declaration marker and name a role or inclusion relation:
 
-Every form starts with the Type declaration marker. The `in` selector makes an existing Type available through a source URI; it does not declare a new Type identity. The other selectors declare Type roles.
+| Selector | Role or relation |
+| --- | --- |
+| `in` | Makes an existing Type available from a source URI; see [Type Include](../type-include/type-include.md). |
+| `vr` | Declares a Variable Type related to a parent Type; see [Type Variable](../type-variable/type-variable.md). |
+| `cp` | Declares a Capsule Type and its member references; see [Type Capsule](../type-capsule/type-capsule.md). |
+| `mt` | Declares a Method Type; see [Type Method](../type-method/type-method.md). |
+| `ab` | Declares an Abstraction Type and any composed requirements; see [Type Abstraction](../type-abstraction/type-abstraction.md). |
+| `sc` | Declares a Scope Type; see [Type Scope](../type-scope/type-scope.md). |
 
-## Type references and inclusion
+The selector follows the Type declaration marker. Except for `in`, which expresses inclusion of an existing Type identity, each selector declares a Type role. The roles do not form one universal inheritance hierarchy; a declaration's Type identity and its relation to other Types remain distinct.
 
-A Type reference names a Type made visible to the source unit. The `in` form associates a declared name with a source URI that supplies an existing Type; it does not declare a package, module, or alias. Resolving that URI in a project is a compiler/tooling concern. Type Include owns the meaning of the source-level relation; [Project Resolution](../compiler/project-resolution.md) owns how a project finds the source.
+The table is the compact language index. Each section below explains the distinctions that are easy to misread and points to real declarations in the repository.
 
-A local Type reference and the URI used to find an included declaration answer different questions. Importing a declaration does not create a second Type identity.
+### Type references and inclusion
 
-## Variable Type declarations
+A local Type reference names a Type visible to the source unit. An inclusion declaration associates a local name with a source URI that supplies an existing Type identity. Inclusion does not create a second Type identity and does not itself declare a package, Module, namespace, or runtime value.
 
-The `vr` form names a new Variable Type and its single parent Type, written inside braces on the declaration line. The parent relation is part of that declaration; it does not rename the parent or transfer its Type identity. The Type Variable domain defines the relation's meaning. Actual declarations are visible in [event.kh](../../process/event/event.kh).
+The difference is between locating a declaration and naming its Type identity. The compiler or project resolver finds the source; the Type Include relation describes the source-level inclusion. Real included declarations appear throughout the repository, for example in [second.kh](../../time/duration/second.kh) and [type.kh](../type/protocol/type.kh).
 
-## Capsule declarations
+### Variable Type declarations
 
-The `cp` form declares a Capsule Type. Its braced body contains references to separately declared Variable Types, one member reference per entry, with entries separated by line breaks. A Capsule body does not declare a member by pairing a fresh local name with a parent Type, and it does not declare an Abstraction. Actual declarations are visible in [second.kh](../../time/duration/second.kh) and [error.kh](../../process/error/protocol/error.kh).
+The `vr` form declares a Variable Type and names its parent Type. The relation is a Type declaration: the child retains its own identity while inheriting the parent contract as defined by [Type Variable](../type-variable/type-variable.md). It is not a declaration of a runtime binding or an instance identifier.
 
-The Type Capsule domain owns the meaning of Capsule membership and its relation to Fields and Methods. The source form alone does not establish an access policy, lifecycle policy, or runtime storage strategy.
+The domain meaning of the Variable Type and the meaning of its parent relation belong to Type Variable. The language form does not decide how runtime instances or references are created. For concrete declarations, see [event.kh](../../process/event/event.kh), which separately declares its Variable Types and then refers to them from its Capsule.
 
-## Method declarations and calls
+A Variable Type that names an Abstraction as parent expresses a Type relation subject to the Abstraction contract. Structural satisfaction and behavioral substitution remain distinct from Type inheritance; see [Type Abstraction](../type-abstraction/type-abstraction.md).
 
-The `mt` form declares a Method Type with three parenthesized groups, in order: owner, influencing, and influenced. A group contains named Type positions. Each position has a local name and a Type reference. The receiver identifies the Type to which the Method belongs. The groups are ordered parts of a signature; their names do not define allocation, reference passing, aliasing, mutation, or storage.
+### Capsule declarations
 
-A call names its receiver and Method, then supplies the two groups in the declared order. The call form is a language construct; lookup, signature checking, dispatch, and lowering are Compiler responsibilities. Actual declarations and calls are visible in [time.kh](../../time/protocol/time.kh) and [epoch.kh](../../time/protocol/epoch.kh).
+The `cp` form declares a Capsule Type. A Capsule body refers to separately declared Variable Types as members; it does not create member Types or admit arbitrary Abstraction Types as if they were Variables. The owning [Type Capsule](../type-capsule/type-capsule.md) document defines what membership means.
 
-A Method may have no body or an explicit body. These are distinct source forms. The language form does not by itself choose a foreign calling convention, a linker mechanism, or a target representation. The Type Method domain defines the shared callable contract; Compiler and target contracts define analysis and realization.
+For a complete repository example, [event.kh](../../process/event/event.kh) declares the event's Variable Types before the Capsule that groups those member references. [second.kh](../../time/duration/second.kh) shows a Capsule declaration with no members. These declarations illustrate that the member references and Capsule Type have their own identities.
 
-Khayyam has one callable declaration role, Method. It does not introduce a separate function-declaration selector. Method ownership and the distinction between a Method definition, a call occurrence, and an execution belong to the corresponding Type and runtime domains.
+Membership alone does not specify access authorization, instance creation, storage, initialization, or runtime lifecycle. Those are separate contracts owned by their respective domains.
 
-## Abstraction declarations
+### Method declarations and calls
 
-The `ab` form declares an Abstraction Type. A bracketed parameter list may follow its name; the form may then compose other Abstraction Types in a braced body, with one Type reference per entry. Required Methods are declared as Method Types associated with the Abstraction; an Abstraction body is not an executable Method body.
+#### Declaration and call groups
 
-A Method contract owned by an Abstraction uses Abstraction Types for its signature positions. The language's Abstraction relation is structural: satisfaction is determined by whether a Type supplies the required Method contracts under the applicable signature-compatibility rules. A separate source-level `implements` marker is not part of this declaration form. Type Abstraction owns the meaning of composition and satisfaction; the Compiler owns checks and diagnostics.
+The `mt` form declares a Method Type with an owner group, an influencing group, and an influenced group, in that order. The owner names the Type to which the Method is attached. The identifier used for the receiver position is an ordinary parameter name; `self` is a convention in examples, not a required keyword. Each call group is part of the signature; either may contain no positions and is still written as a group. A call names its receiver, places the Method name after a single dot, and supplies the influencing and influenced groups in that order. The names influencing and influenced describe positions in this call, not permanent properties of their Types and not promises about allocation, mutation, aliasing, or storage. [Type Method](../type-method/type-method.md) defines the shared meaning of these positions and records which compatibility questions remain open.
 
-A Type parameter relates its occurrences to one selected Type for a use of the contract. That relation is distinct from accepting any Type that satisfies an Abstraction. The syntax and semantic limits of parameterized contracts are described in [Type Abstraction](../type-abstraction/type-abstraction.md).
+#### Owner and behavior
 
-## Scope declarations
+A Method is callable through an explicit owner relation. The owner can be a Type other than a Capsule where that relation is declared, including an Abstraction or a Method Type when the declared relation permits it; Methods can also be required by an Abstraction. The source form does not create a runtime value or decide how a receiver name is initialized.
 
-The `sc` form declares a Scope Type. Scope is a semantic boundary, not simply a synonym for whichever block contains its source. Its meaning is defined by [Type Scope](../type-scope/type-scope.md). Placement and analysis of a Scope in a source unit belong to the language and Compiler contracts; the semantic concept is not defined by one example location.
+#### Repository declarations and calls
+
+Use repository declarations as the concrete syntax examples: [Time_Point methods](../../time/time_point/protocol/time-point.kh) show body-less signatures, [their language details](../../time/time_point/protocol/time-point.eng.kh) show bodies, and [Float](../../math/protocol/float.kh) shows Abstraction-owned Method Types. Calls through a Type name appear in [exact_parts.eng.kh](../../time/time_point/errors/exact_parts.eng.kh); calls through a value receiver appear in [nano-second.kh](../../time/duration/nano-second.kh).
+
+#### One callable role and explicit steps
+
+Khayyam has one callable declaration role, Method; it has no separate `fn` or `func` declaration selector. An explicit owner makes the behavior's Type relation visible, while a Method definition, a call occurrence, and an execution remain distinct. A call is not a chainable expression: an intermediate result must be named before a later call uses it. The examples linked above show calls as separate source operations. Making these steps visible is a syntax choice; it does not by itself mean a longer Method has more than one responsibility or should be split. This choice does not imply that every operation needs a new owner Type.
+
+#### Body-bearing and body-less declarations
+
+A Method may end after its two call groups or have a body. A body-less declaration can state a required signature or identify behavior supplied by an external realization; an empty body is still a body and is a different source form. The source form alone does not choose a foreign calling convention, linker behavior, target representation, or execution strategy.
+
+#### Type-level arguments and quoted forms
+
+Khayyam call positions may carry a Variable or a Type-level argument when the receiving Method contract admits that form. A Scope Type or Method Type can therefore be supplied to a Method that is designed to receive and use that Type-level argument. A position's acceptance of such an argument belongs to the receiving contract; the language form alone does not decide what the Method does with it.
+
+A quoted form may appear in an influencing position. The Compiler contract explains what value is handed to the called Method and which guarantees apply; see [An argument position may hold a variable or a type](../compiler/compiler.md#an-argument-position-may-hold-a-variable-or-a-type) and [What a quoted form hands over](../compiler/compiler.md#what-a-quoted-form-hands-over). Quoting is a source form, not a general reflection or metaprogramming capability.
+
+### Abstraction declarations
+
+The `ab` form declares an Abstraction Type. Its required Methods are separate Method Type declarations associated with the Abstraction. A composition body, when present, names other Abstraction Types and includes their requirements; it is not an executable Method body. The repository's [Float contract](../../math/protocol/float.kh) is a concrete declaration example.
+
+An Abstraction-owned Method signature names Abstraction Types in its positions. This is a restriction on that Khayyam declaration form, not the general meaning of an Abstraction. A concrete Type may satisfy the contract while retaining its own identity; it does not become an instance of the Abstraction. The shared identity, composition, satisfaction, and behavioral-substitution concepts belong to [Type Abstraction](../type-abstraction/type-abstraction.md).
+
+Khayyam has no separate `implements` declaration form. Satisfaction is structural under the declared Method and Type relations. This is concise and allows a Type to meet a contract without an additional conformance declaration; the corresponding cost is that the author may not have expressed deliberate intent. The optional intent relation is tooling input and does not change whether the required Methods exist; see [Type Implements](../type-implements/implements.md).
+
+An Abstraction does not provide a default Method body. Required behavior stays in the contract, while executable behavior belongs to the Type that supplies it. A Type that wants to reuse behavior calls or delegates to its owner explicitly; the source form does not route a call through an implicit default. [nano-second.kh](../../time/duration/nano-second.kh) provides a concrete body-bearing example of one Method calling another. Compiler and target contracts own lookup and dispatch.
+
+The [Float Abstraction](../../math/protocol/float.kh) and [R64 Capsule](../../math/float/float-64.kh) illustrate distinct contract and realization identities. An Abstraction declaration names its own Type and can compose other Abstraction Types; Method signatures state the Type of each position directly.
+
+### Scope declarations
+
+The `sc` form declares a Scope Type. Scope is a semantic boundary, not simply a synonym for a source block; its meaning belongs to [Type Scope](../type-scope/type-scope.md). Its language-level meaning is not intrinsically restricted to Method bodies. The surrounding declaration form determines how a Scope is expressed, while an organization may adopt a narrower placement policy without changing the shared concept.
+
+## Domain operations
+
+Khayyam's declaration forms do not give arithmetic its domain meaning. Mathematical operations are Methods owned by the Types whose contracts define them; for example, [Float](../../math/protocol/float.kh) declares behavior for the mathematical concept while each realization keeps its own Type identity. A token or operation gains domain meaning from its owning contract, not from the fact that source can parse it.
+
+## Metaprogramming boundary
+
+Metaprogramming can mean distinct capabilities: wrapping behavior, transforming source or declarations, and inspecting declared or runtime structure. One capability does not imply the others.
+
+The shared Type and Compiler contracts do not define a general decorator, macro-expansion, or reflection contract. The absence of such a shared contract is not a promise that every realization must prohibit every project-specific tool; it means no universal Khayyam capability is stated here. [Type Implementation Intent](../type-implements/implements.md) gives tooling a declared intent to inspect for assistance; it is not a general reflection protocol and does not grant access to runtime state.
+
+A future transformation or inspection capability needs a contract for what it can read or change and how the result remains reviewable. The language guide does not infer those capabilities from the existing Type roles.
 
 ## Language and realization boundaries
 
-Khayyam source forms express Type declarations and relations. They do not specify a universal runtime, allocation strategy, memory representation, scheduler, or target ABI. Those responsibilities belong to Compiler, Runtime, Memory, and the selected target.
+Khayyam source forms express Type declarations and relations. They do not specify one universal runtime, allocation strategy, memory representation, scheduler, or target ABI. Those responsibilities belong to Compiler, Runtime, Memory/Reference, and the selected target.
 
-Framework policies such as authorization, optional presence, defaults, naming conventions, and implementation intent are not additional Khayyam declaration selectors. Their owning domains define the policy and how it is checked. The language can provide a declaration structure for such concepts without owning their policy.
+The declaration forms do not embed a concurrency keyword or execution-agent representation. This keeps scheduling strategy outside the shared source model; it does not itself guarantee synchronous or asynchronous behavior, suspension points, or a particular scheduler. Those guarantees require contracts from the domains that own a Method's behavior and its execution.
 
-The [Compiler](../compiler/compiler.md) consumes Khayyam source and analyzes declarations. A target realizes accepted declarations under its own contract. A particular parser or target is evidence about that implementation; it does not, on its own, settle a shared domain model.
+Framework policies such as authorization, optional presence, defaults, naming conventions, and implementation intent are not extra Khayyam role selectors. Their owning domains define those policies and the checks that apply. A language declaration may provide structure for a policy without owning its meaning or enforcement.
+
+A parser accepting or rejecting one form is evidence about that parser. A target accepting or lowering one program is evidence about that target. Neither, by itself, settles the shared Type model or a language rule beyond its declared contract.

@@ -5,20 +5,36 @@ Title: "Type Capsule"
 
 ## Abstract
 
-A Capsule is an identity-bearing Type role that groups member contracts and callable behavior behind one owning Type. Its shared role contract is declared in [capsule.kh](protocol/capsule.kh).
+A Capsule is an identity-bearing Type role that groups member contracts and Method Types under one Capsule Type. Its shared role contract is declared in [capsule.kh](protocol/capsule.kh).
 
-## Responsibility
+## Responsibility and membership
 
-A Capsule defines a boundary for its declared member set and its Methods. A member's Type identity remains distinct from the Capsule's Type identity. A Method belongs to its own Type identity and relates to the Type that owns its behavior.
+A Capsule relates its owning Type to a collection of member contracts and Methods. Membership says which independently identified Types participate in the Capsule's declared structure. It does not create another Type identity, transfer a member's identity, instantiate a runtime value, or select the runtime storage that holds a value.
 
-Membership establishes a structural relation. It does not, by itself, grant access, declare that a member is public or private, transfer the member's identity, instantiate a runtime value, or decide whether a member can be replaced. Applicable access policy, binding, lifecycle, and mutation rules belong to their own domains.
+The Capsule contract composes shared Fields and Methods collection surfaces. [Type Field](../type-field/type-field.md) owns the shared collection contract and the meaning of its elements; [Type Method](../type-method/type-method.md) owns callable behavior and receiver relations. The Capsule's own contract owns what membership means for that Capsule.
 
-## Member contracts
+A member remains a Type with its own contract. If a Method returns a value of a member Type, that value follows its own Type contract. Containment does not absorb the member Type, transfer its behavior, or give the containing Capsule control over behavior reachable through the returned value.
 
-The Capsule contract composes the shared Fields and Methods collection surfaces. Type Field owns the meaning of Field membership and collection operations; the owning Type gives its members their domain meaning. Type Method owns callable behavior and its receiver relation. Capsule is the boundary that relates those member contracts to one owning Type.
+## Membership and authorization
 
-A Capsule that contains a member Type does not thereby gain that member's internal behavior or policy. A value returned through a Method carries the contract of its own Type; membership alone does not make the value's behavior private or public.
+Membership alone does not decide whether a member can be named, inspected, changed, or replaced. It does not establish a universal public or private rule, and it does not require every interaction with a member to pass through a Method.
+
+Authorization is a policy over identified subjects, Types, operations, and boundaries. A Capsule member's Type identity is therefore relevant to policy: a policy may distinguish a member Type or an owning Type, and the applicable authorization contract defines how that relation is evaluated and enforced. Capsule membership alone neither grants nor denies access. No universal access marker or default privacy rule follows from the Capsule relation.
+
+A Method is one way a Capsule may expose behavior. The existence of a Method does not imply that every member is reachable only through Methods; likewise, a member's presence in the Capsule does not itself make it directly accessible. The applicable Type, operation, and authorization contracts determine those rules.
+
+## Example of nested contracts
+
+As a conceptual example, a configuration Capsule may group separately identified member contracts for a host, port, timeout, and TLS configuration. The grouping does not decide which actor may name or change them. If an operation exposes a Buffer held by a nested configuration Type, the Buffer's own contract and the applicable reference-sharing rules determine what its recipient can do; the outer Capsule does not gain control over that Type merely by containing it. The example illustrates the boundary and is not a declaration from this repository; [event.kh](../../process/event/event.kh) is a real source example of separately declared Variable Types referenced from a Capsule.
+
+## State, binding, reference, and lifecycle
+
+Changing a member's value, changing which value a binding denotes, and changing the runtime state of a referent are different operations. Capsule membership alone does not decide which operation is allowed or how it is represented. Variable, Memory/Reference, authorization, and runtime contracts own those decisions.
+
+Membership also does not establish immutability. A Capsule whose current Methods expose no mutation may still have behavior reachable through a returned value or a shared reference. Immutability depends on the complete reachable contract and applicable reference-sharing rules, not on the member relation alone.
+
+The Capsule relation does not select initialization, storage, allocation, reclamation, or lifecycle. Nor does the absence of a Method body determine the state of a member: a Method contract can be required without providing an implementation. These responsibilities belong to the Type, Compiler, target, Memory/Reference, and runtime domains that own them.
 
 ## Boundaries
 
-Capsule membership, Field declaration, runtime value, and binding are separate concerns. The Type Capsule role does not create a member instance or select its runtime storage. It also does not define one universal visibility modifier, mutability model, lifecycle, or method implementation strategy.
+Capsule structure is the relation among an owning Type, its member contracts, and its Methods. It is not a universal privacy mechanism, a runtime object, a storage layout, or a constructor. Primitive behavior, constants, initialization defaults, access rights, mutability, and lifecycle require their own contracts.
