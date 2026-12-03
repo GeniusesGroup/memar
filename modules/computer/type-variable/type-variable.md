@@ -9,9 +9,11 @@ A Variable Type is an identity-bearing Type that names a variable contract and r
 
 ## Type relation
 
-The Variable role composes the shared [Type](../type/protocol/type.kh) contract. A Variable Type has its own Type identity; it does not inherit the parent's identity. Its declared parent relation makes the parent's contract available under the applicable inheritance model.
+The Variable role composes the shared [Type](../type/protocol/type.kh) contract and [Observer_Parent_Type_Identifier](protocol/parent-type-identifier.observers.kh). This makes the role more specific than an alias for Type: a Variable Type exposes the identity of its one declared immediate parent through the existing [Type_Identifier](../type/protocol/identifier.kh) type. The observer does not mint a parent identifier, define a runtime Variable identity, or refer to an instance. It is also distinct from Type classification and Abstraction conformance.
 
-Two Variable Types may share a parent and still remain distinct Types. Reuse of one Variable Type declaration across multiple owning Types preserves the identity of that single definition. The Type name describes the definition; [Type_Identifier](../type/protocol/identifier.kh) identifies it, and [Types.GetByID](../types/protocol/types.kh) resolves that definition by its identifier.
+A Variable Type keeps its own Type identity and does not inherit the parent's identity. In Khayyam, the concrete `vr` declaration supplies the child-parent relation; the language's inheritance relation makes the parent's declared structure and callable Methods available through the child. The Variable role contract describes that parent relation without duplicating or implementing the parent's Methods.
+
+Two Variable Types may share a parent and still remain distinct Types. Reuse of one Variable Type declaration across multiple owning Types preserves the identity of that single definition. The Type name describes the definition; [Type_Identifier](../type/protocol/identifier.kh) identifies it, and [computer/types registry operation Types.GetByID](../types/protocol/types.kh) resolves that definition by its identifier.
 
 Inheritance expresses a Type relation. It does not, by itself, mean structural conformance, behavioral substitution, value creation, or identity transfer. [Type](../type/type.md) and [Type Abstraction](../type-abstraction/type-abstraction.md) own those distinct relations.
 

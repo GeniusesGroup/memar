@@ -1,7 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Type in "modules/computer/type/protocol/type.kh"
+tp Observer_Parent_Type_Identifier in "./parent-type-identifier.observers.kh"
 
 tp Variable ab {
     Type
+    Observer_Parent_Type_Identifier
 }
