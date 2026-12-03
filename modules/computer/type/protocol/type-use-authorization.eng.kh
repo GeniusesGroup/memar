@@ -3,10 +3,10 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Type_Use_Authorization in "modules/computer/authorization/protocol/type-use-authorization.kh"
+tp Type_Use_Authorization in "modules/computer/type/protocol/type-use-authorization.kh"
 
 tp Domain mt (self Type_Use_Authorization) () (s String) {
-    CharacterRun_From.FromCharacterRun("Computer")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Computer Type")(s, VoidError)
 }
 
 tp Summary mt (self Type_Use_Authorization) () (s String) {
@@ -14,7 +14,7 @@ tp Summary mt (self Type_Use_Authorization) () (s String) {
 }
 
 tp Overview mt (self Type_Use_Authorization) () (s String) {
-    CharacterRun_From.FromCharacterRun("Type_Use_Authorization is an optional policy role for Type use. LimitToUseBy returns the complete set of caller Types allowed to use the subject. Membership is determined by Type_Identifier; an empty set permits no caller Type. This role exposes policy data and does not itself enforce the policy. Service invocation authorization is a separate concern.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Type_Use_Authorization is an optional policy role on a Type. LimitToUseBy returns a Computer_Types read-only collection of caller Type definitions allowed to use the subject. Membership follows Type identity, carried by Type_Identifier. This role exposes policy data and does not itself enforce the policy. Service invocation authorization is a separate concern.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Type_Use_Authorization) () (s String) {

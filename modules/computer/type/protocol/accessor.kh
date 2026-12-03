@@ -1,10 +1,20 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp Type in "modules/computer/type/protocol/type.kh"
+
+tp Type_Accessor ab {
+	Type
+}
+
 // TODO(go-migrate):
 /*
-package type_p
+package capsule_p
 
 type Accessor[T any] interface {
 	Get() T
+
+	// LOAD use in assembly languages
+	// LOAD()
+	// LDR()
 }
 */

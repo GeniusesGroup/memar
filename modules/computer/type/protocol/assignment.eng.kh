@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Type_Assignment in "modules/computer/type/protocol/assignment.kh"
+
+tp Domain mt (self Type_Assignment) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer Type")(s, VoidError)
+}
+
+tp Summary mt (self Type_Assignment) () (s String) {
+    CharacterRun_From.FromCharacterRun("Assign a value owned by a Type")(s, VoidError)
+}
+
+tp Overview mt (self Type_Assignment) () (s String) {
+    CharacterRun_From.FromCharacterRun("Type_Assignment names the Type role for assigning a value under that Type's validation and mutation rules.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Type_Assignment) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Type_Assignment) () (s String) {
+    CharacterRun_From.FromCharacterRun("Compose Type_Assignment where a Type accepts assigned values.")(s, VoidError)
+}
+

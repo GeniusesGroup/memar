@@ -73,7 +73,7 @@ This boundary should remain discriminating. Making every named artifact a Type w
 
 ### Type identity
 
-Type identity is nominal in this model: distinct Type definitions remain distinct even if their structure or implementation representation matches. A Type's stable identity is carried by its [Type_Identifier](protocol/identifier.kh); a human-readable name helps people refer to it but is not a replacement identity. [Types.GetByID](../types/protocol/types.kh) looks up a registered Type definition by that identifier.
+Type identity is nominal in this model: distinct Type definitions remain distinct even if their structure or implementation representation matches. A Type's stable identity is carried by its [Type_Identifier](protocol/identifier.kh); a human-readable name helps people refer to it but is not a replacement identity. [computer/types registry operation Types.GetByID](../types/protocol/types.kh) looks up a registered Type definition by that identifier.
 
 Age and Height may both use an integer representation and still be distinct Types because they mean different things. Conversely, two definitions that claim the same name within one offered model context but represent different concepts reveal a modeling or naming conflict; they should not be merged merely because the structures match.
 
@@ -257,6 +257,8 @@ The shared Type contract is declared in [type.kh](protocol/type.kh). It composes
 
 The Details contract in [detail.kh](protocol/detail.kh) exposes Name, Abbreviation, Aliases, Domain, Summary, Overview, UserActionNote, and DevActionNote. These answer different human-facing questions: what the Type is called, where it belongs, what it means, and what action is appropriate for an end user or integrator. They complement rather than replace the Type_Identifier.
 
-A Type identifier, a runtime instance identity, a Variable or binding identity, and a reference to a referent answer different questions. Type_Identifier identifies the Type definition. [Types.GetByID](../types/protocol/types.kh) resolves a supplied Type_Identifier to a registered Type definition; it does not mint a Type identity, create an instance, or identify a Variable binding. The Types contract also offers lookup by general Identifier and registration; it is not an instance or reference registry.
+A Type identifier, a runtime instance identity, a Variable or binding identity, and a reference to a referent answer different questions. Type_Identifier identifies the Type definition. [computer/types registry operation Types.GetByID](../types/protocol/types.kh) resolves a supplied Type_Identifier to a registered Type definition; it does not mint a Type identity, create an instance, or identify a Variable binding. The computer/types registry contract also offers lookup by general Identifier and registration; it is not an instance or reference registry.
 
-The Type collection is a separate responsibility from the Type role. [Types](../types/protocol/types.kh) owns registration and lookup of Type definitions. It does not thereby own instance membership, runtime Variables, or a universal memory registry.
+The Type module owns [Computer_Types](protocol/types.kh), a read-only collection abstraction for Type definitions. It specializes `READONLY_Type` from the container module and exposes element access, membership, count, and iteration for Type values.
+
+The separate [computer/types registry](../types/protocol/types.kh) owns registration and lookup of Type definitions. Its `Register`, `GetByID`, and `GetByIdentifier` operations address the catalog; [Type_Identifier](protocol/identifier.kh) identifies each Type definition. The Type-owned collection and registry therefore state separate operations over Type definitions: collection membership and catalog admission and retrieval.
