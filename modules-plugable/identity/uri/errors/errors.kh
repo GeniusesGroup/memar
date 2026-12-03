@@ -1,0 +1,4 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp URI_Error_Invalid_Syntax in "modules-plugable/identity/uri/errors/invalid-syntax.kh"

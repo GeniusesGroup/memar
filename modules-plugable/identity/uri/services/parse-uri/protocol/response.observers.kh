@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Parse_URI_Response in "modules-plugable/identity/uri/services/parse-uri/protocol/response.kh"
+
+tp Observer_Response_Parse_URI ab
+
+tp GetResponse mt (self Observer_Response_Parse_URI) () (value Parse_URI_Response)

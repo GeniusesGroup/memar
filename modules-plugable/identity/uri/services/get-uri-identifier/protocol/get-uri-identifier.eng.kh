@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Get_URI_Identifier in "modules-plugable/identity/uri/services/get-uri-identifier/protocol/get-uri-identifier.kh"
+
+tp Domain mt (self Get_URI_Identifier) () (value String) {
+    CharacterRun_From.FromCharacterRun("URI")(value, VoidError)
+}
+
+tp Summary mt (self Get_URI_Identifier) () (value String) {
+    CharacterRun_From.FromCharacterRun("Gets the URI node identity for one URI value")(value, VoidError)
+}
+
+tp Overview mt (self Get_URI_Identifier) () (value String) {
+    CharacterRun_From.FromCharacterRun("Returns the URI_Identifier for a registered, syntactically valid URI spelling. It identifies the URI node carrying that spelling; it does not return an Identifier of a subject connected to the URI.")(value, VoidError)
+}

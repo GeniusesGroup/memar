@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Pagination_Offset_Request in "modules/computer/adt/container/protocol/pagination.kh"
+
+tp List_URI_Identifiers_Request ab {
+    Process_Request
+    Pagination_Offset_Request
+}

@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp List_URI_Identifiers in "modules-plugable/identity/uri/services/list-uri-identifiers/protocol/list-uri-identifiers.kh"
+
+tp Domain mt (self List_URI_Identifiers) () (value String) {
+    CharacterRun_From.FromCharacterRun("URI")(value, VoidError)
+}
+
+tp Summary mt (self List_URI_Identifiers) () (value String) {
+    CharacterRun_From.FromCharacterRun("Lists URI node identities")(value, VoidError)
+}
+
+tp Overview mt (self List_URI_Identifiers) () (value String) {
+    CharacterRun_From.FromCharacterRun("Returns a page of URI_Identifiers for registered URI values. It does not filter by, hydrate, or return a subject from another domain.")(value, VoidError)
+}

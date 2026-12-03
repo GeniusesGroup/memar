@@ -5,13 +5,18 @@ Labels: Draft
 # URI
 
 ## Meaning
-A URI is a textual value constrained by URI syntax. The syntax contract is [`URI`](../../net/uri/protocol/uri.kh), which composes [`Text`](../../../modules/knowledge/text/protocol/dt-text.kh). This pluggable module owns the URI subject end-to-end: identity, Text model, the uri loop-edge, and optional spelling edges.
+A URI value is Text that satisfies the URI syntax defined by RFC 3986. The shared value contract is [URI](../../net/uri/protocol/uri.kh), which composes [Text](../../../modules/knowledge/text/protocol/dt-text.kh). Parse_URI turns Text into a URI only when it satisfies the absolute URI syntax; arbitrary Text remains a Text value.
 
-## Identifier and Model
-[`URI_Identifier`](./protocol/identifier.kh) composes [`Identifier`](../../../modules/identity/identifier/protocol/identifier.kh). [`URI_Model`](./protocol/model.kh) composes [`TextModel`](../../../modules/knowledge/text/protocol/model.kh), so the subject is Text-domain identity. Compound role spellings follow [Identifier Naming](../../../bundles/khayyam/rules/identifier-naming/identifier-naming.md) (`URI_Identifier`, `URI_Model`).
+## URI identity
+[URI_Identifier](./protocol/identifier.kh) identifies the URI node. [URI_Model](./protocol/model.kh) carries that node's typed URI value through the Text-owned URI edge. A spelling has one URI identity; the same spelling does not create another URI node.
 
-## Loop edge
-The `uri` label on a text is the loop-edge in [`edges-loop/uri`](edges-loop/uri/uri.md): one text with the desired string, read-only once created, created by the user.
+The URI node is distinct from any node that refers to it or is referred to by it. A relation between a URI and Content, Type, or another subject belongs to the domain that owns that relation. URI services do not accept or return that other subject's Identifier.
+
+## Services
+[Parse_URI](./services/parse-uri/protocol/parse-uri.kh) accepts Text and returns a typed URI only when its syntax is valid. [Register_URI](./services/register-uri/protocol/register-uri.kh) registers a validated URI node and returns its URI_Identifier. [Get_URI_Identifier](./services/get-uri-identifier/protocol/get-uri-identifier.kh) retrieves the URI node identity for a validated spelling. [List_URI_Identifiers](./services/list-uri-identifiers/protocol/list-uri-identifiers.kh) pages through URI node identities.
+
+## URI edge
+The URI node carries one immutable, typed URI value through [edges/uri](./edges/uri/uri.md). The edge uses Text-domain storage and requires URI syntax. URI spellings and subject relations remain separate concerns.
 
 ## URI edges
-Optional spelling forms, schemes, syntax checks, and presentations live under [`edges/`](./edges/). Each edge owns its particular URI form and validation; subject modules depend on their own Identifier contracts and acquire no URI work merely because they can have alternate spellings. A preview link is an optional presentation ([preview-link widget](./widgets/preview-link/preview-link.md)).
+Optional URI forms, schemes, and presentations live under [edges/](./edges/). Each edge owns its particular relation and validation; subject modules use their own Identifier contracts and model their own relation to a URI node. A preview link is an optional presentation ([preview-link widget](./widgets/preview-link/preview-link.md)).

@@ -14,7 +14,7 @@ tp Summary mt (self Process_Errors) () (s String) {
 }
 
 tp Overview mt (self Process_Errors) () (s String) {
-    CharacterRun_From.FromCharacterRun("Registers and retrieves Error Types by their complete Type_Identifier. A textual media-type spelling is an alternate URI alias; resolve it through generic URI association and the Type catalog. This registry has no MediaType index.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Registers and retrieves Error Types by their complete Type_Identifier. Callers supply that Type_Identifier for direct lookup.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Process_Errors) () (s String) {

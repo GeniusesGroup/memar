@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Register_URI_Request in "modules-plugable/identity/uri/services/register-uri/protocol/request.kh"
+
+tp Observer_Request_Register_URI ab
+
+tp GetRequest mt (self Observer_Request_Register_URI) () (value Register_URI_Request)

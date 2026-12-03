@@ -1,14 +1,6 @@
-# Alternate Spellings Resolve Through URI
-A rule of this repository, held for [Identifier](../../identifier.md).
+# Alternate Spellings Live Under URI
 
 ## The rule
-- **A retained subject's identity is minted and compared only through that subject's `<Subject>_Identifier`, which composes [Identifier](../../protocol/identifier.kh).** Domains do not mint a second identity from a string, another module's identifier, or an alternate spelling.
-- **An alternate spelling of an identity is owned under `modules-plugable/identity/uri/edges/`.** Its URI protocol defines valid syntax; lookup binds the parsed spelling to the existing `Identifier`.
-- **A URI spelling that resolves to a retained subject is associated directly with that subject's `Identifier` under [`modules-plugable/identity/uri`](../../../../../modules-plugable/identity/uri/uri.md).** The association does not mint or replace identity.
-
-## Why it exists
-An alternate spelling is a route to an existing identity. If each subject domain mints or stores its own string-to-identity mapping, the system gains competing identity mechanisms and consumers must know which one to use. Keeping syntax and association in URI modules leaves subject identity with its one Identifier contract.
-
-## What this rule does not claim
-- It does not itself rewrite every existing importer; domain migrations apply the rule when those surfaces are converted.
-- It does not forbid preserving historical bytes; it forbids minting a second identity or maintaining a private alias-resolution API in a subject domain.
+- **A retained subject's identity is minted and compared only through that subject's <Subject>_Identifier, which composes [Identifier](../../protocol/identifier.kh).** Domains do not mint a second identity for a retained subject from an alternate spelling.
+- **The URI domain owns URI nodes and their syntax.** A URI_Identifier identifies the node carrying one syntactically valid URI value through the Text-domain edge. It is not the Identifier of a subject that refers to it or is referred to by it.
+- **A subject's relation to a URI node belongs to that subject's domain.** The URI domain parses, registers, and retrieves URI nodes; it does not store a foreign subject Identifier or resolve a URI to that subject. A subject domain that associates a URI with its retained subject does so through its own edge, whose endpoint is the URI_Identifier.

@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Get_URI_Identifier_Request in "modules-plugable/identity/uri/services/get-uri-identifier/protocol/request.kh"
+
+tp Observer_Request_Get_URI_Identifier ab
+
+tp GetRequest mt (self Observer_Request_Get_URI_Identifier) () (value Get_URI_Identifier_Request)

@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_List_URI_Identifiers in "modules-plugable/identity/uri/services/list-uri-identifiers/protocol/request.observers.kh"
+tp Observer_Response_List_URI_Identifiers in "modules-plugable/identity/uri/services/list-uri-identifiers/protocol/response.observers.kh"
+
+tp List_URI_Identifiers ab {
+    Service
+    Observer_Request_List_URI_Identifiers
+    Observer_Response_List_URI_Identifiers
+}

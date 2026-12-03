@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Register_URI in "modules-plugable/identity/uri/services/register-uri/protocol/register-uri.kh"
+
+tp Domain mt (self Register_URI) () (value String) {
+    CharacterRun_From.FromCharacterRun("URI")(value, VoidError)
+}
+
+tp Summary mt (self Register_URI) () (value String) {
+    CharacterRun_From.FromCharacterRun("Registers one valid URI node")(value, VoidError)
+}
+
+tp Overview mt (self Register_URI) () (value String) {
+    CharacterRun_From.FromCharacterRun("Registers the URI value as a URI node and returns that node's URI_Identifier. Only a value produced by Parse_URI is accepted. The URI spelling is immutable after registration; an exact spelling already registered retains its existing identity. No Identifier for another subject is accepted or returned.")(value, VoidError)
+}

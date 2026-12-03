@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Parse_URI in "modules-plugable/identity/uri/services/parse-uri/protocol/parse-uri.kh"
+
+tp Domain mt (self Parse_URI) () (value String) {
+    CharacterRun_From.FromCharacterRun("URI")(value, VoidError)
+}
+
+tp Summary mt (self Parse_URI) () (value String) {
+    CharacterRun_From.FromCharacterRun("Parses a Text value as a URI")(value, VoidError)
+}
+
+tp Overview mt (self Parse_URI) () (value String) {
+    CharacterRun_From.FromCharacterRun("Accepts only an absolute URI that satisfies RFC 3986 syntax and returns the typed URI value. A URI reference without a scheme and any value that fails the grammar is refused with URI_Error_Invalid_Syntax. This service does not resolve the URI or associate it with another subject.")(value, VoidError)
+}

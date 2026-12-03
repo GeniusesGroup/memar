@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp TextModel in "modules/knowledge/text/protocol/model.kh"
+tp Observer_URI in "modules-plugable/net/uri/protocol/uri.observers.kh"
 
 tp URI_Model ab {
-    TextModel
+    Observer_URI
 }
