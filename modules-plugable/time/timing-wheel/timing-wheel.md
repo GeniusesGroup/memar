@@ -6,10 +6,14 @@ ID: 498979
 ---
 # Timing Wheel
 ## Abstract
-Timing Wheel is a plug-in that offers a wheel-based realization of the Timing scheduling contract.
+Timing Wheel is a scheduling policy that places pending timers into time slots and advances through those slots at a chosen interval.
 ## Introduction
 ### Motivation
-A timing wheel is one scheduling policy. Keeping it as a direct plug-in lets the core Timer contract remain independent of that policy.
+A scheduler may organize future triggers into recurring time slots instead of ordering every trigger against every other one. This makes a wheel useful when a workload can use a chosen time granularity and bounded scheduling horizon.
 ## Explanation
-### Contract and implementation boundary
-`timing-wheel.kh` declares the plug-in capsule and its Timing operation. The algorithm source remains in Go migration blocks; the current Khayyam method declaration has no active scheduling body.
+### Slot progression
+A timer is placed into the slot corresponding to its deadline. As the wheel advances, the scheduler examines the current slot and handles timers whose deadlines have arrived.
+### Granularity and horizon
+The interval between slots sets the scheduling granularity, while the number of slots sets how far the wheel directly represents future time. Those choices affect timing precision and the amount of storage reserved for the schedule.
+### Boundary
+Timing Wheel determines how pending triggers are organized and revisited. It does not define what a timer means or how a due trigger is delivered.

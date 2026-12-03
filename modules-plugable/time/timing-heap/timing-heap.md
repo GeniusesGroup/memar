@@ -6,10 +6,12 @@ ID: 498978
 ---
 # Timing Heap
 ## Abstract
-Timing Heap is a plug-in that offers a heap-based realization of the Timing scheduling contract.
+Timing Heap is a scheduling policy that orders pending timers by their next deadline using a heap.
 ## Introduction
 ### Motivation
-Timer describes a trigger and Timing accepts timers for scheduling without selecting a data structure. A heap policy can therefore remain an optional realization.
+A scheduler handling future triggers needs to identify which deadline comes next. A heap keeps the earliest pending deadline available for selection while leaving the scheduling policy separate from the meaning of a timer.
 ## Explanation
-### Contract and implementation boundary
-`timing-heap.kh` declares the plug-in capsule and its Timing operation. The algorithm source remains in Go migration blocks; the current Khayyam method declaration has no active scheduling body.
+### Ordering pending triggers
+Each pending timer is ordered by its next deadline. When a timer is added or its deadline changes, the ordering is adjusted so the earliest deadline remains the next one the scheduler can select.
+### Boundary
+Timing Heap determines how pending triggers are ordered. It does not define what a timer means or how a due trigger is delivered.
