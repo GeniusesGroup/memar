@@ -11,6 +11,10 @@ Khayyam is a language for expressing named Type declarations and relations. It i
 
 The language guide is an entry point: it gives the reader the declaration map, the important distinctions between forms, and links to concrete source declarations. The owning Type documents explain the concepts without defining Khayyam grammar.
 
+## Documentation scope
+
+Documents belong in this folder when they specify a Khayyam source form or a language-level relation among source forms. Concept definitions and unrelated domain contracts remain with their owning modules, including when Khayyam is their first realization. Compiler, linter, or runtime behavior may extend an implementation but does not redefine the domain concept. Documents are developed in place at whatever Status they carry, including Draft. The folder listing indexes these documents; this guide does not maintain a second list.
+
 ## Source units
 
 A Khayyam source unit is written as a `.kh` file and contains Type declarations. Project source location and resolution are separate from the Type relation expressed by a declaration; see [Project Resolution](../compiler/project-resolution.md). A source URI used by an inclusion declaration locates an existing declaration according to the [Type Include](../type-include/type-include.md) contract.
