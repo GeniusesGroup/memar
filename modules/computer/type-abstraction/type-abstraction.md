@@ -39,6 +39,8 @@ The source notation and accepted declaration forms for expressing these relation
 
 Behavioral satisfaction is one relation among several that formal accounts classify as polymorphism. It does not establish whether a language supports parametric, ad-hoc, row, or runtime polymorphism. Each mechanism requires an explicit contract from the language, Compiler, or runtime domain that owns it.
 
+A host-language declaration such as `Matrix<T, const N: usize>` can combine different questions. `T` may express a relation among the Types used at several positions; `N` is a compile-time fact about the matrix's shape. Layout constraints and optimization hints are also compile-time facts, not automatically Type identities or requirements for polymorphic reuse. When a language has no other way to convey such facts, its type parameters can become a general-purpose communication channel for them; that pressure reflects the missing alternatives and does not make the facts parametric behavior. Polymorphic reuse, compile-time facts, and operation rules such as dimension or unit compatibility are separate concerns. Each needs an explicit contract if the system relies on it; Abstraction satisfaction alone neither encodes nor computes those facts.
+
 Likewise, dispatch is not selected by an Abstraction identity. The Abstraction states a required contract; Method lookup, call resolution, dispatch, and execution belong to the relevant Method, Compiler, target, and runtime contracts. A particular target's acceptance or rejection of one case is not by itself a shared Type guarantee.
 
 ## Result-position compatibility
