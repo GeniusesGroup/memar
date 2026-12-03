@@ -25,6 +25,8 @@ Inheritance and satisfaction are different relations. Inheritance relates a chil
 
 Structural satisfaction can recognize a Type even when its author did not record that intent. This consequence follows from a structural criterion: the declaration's Methods determine satisfaction. Intent tooling may help authors identify deliberate participation, but intent cannot turn an incomplete Type into a satisfying one.
 
+A position whose contract names this Abstraction therefore admits a Type through its declared Methods and relations, not through the author's intent. A deliberate satisfier and one that only happens to meet the structure are indistinguishable at that position. The language's satisfaction rule does not signal which was an undertaking; any receiving-side governance or tooling policy that needs to surface that distinction belongs to the domain that owns the use, not to a second satisfaction rule ([Type Implements](../type-implements/implements.md), [Agency's `agent_for` relationship](../../management/agency/agency.md#the-agent_for-relationship)).
+
 A Type that satisfies an Abstraction may be used where that Abstraction's behavior is required, subject to the applicable Method-call and signature rules. This is behavioral substitution. It does not turn the value into an instance of the Abstraction, transfer identity, or imply that every position accepts every satisfying Type.
 
 ## Type relationships in signatures

@@ -118,11 +118,21 @@ The shared Type and Compiler contracts do not define a general decorator, macro-
 
 A future transformation or inspection capability needs a contract for what it can read or change and how the result remains reviewable. The language guide does not infer those capabilities from the existing Type roles.
 
+### Closures and implicit state
+
+As a modeling analogy, a closure that captures state resembles an implicit Capsule: captured values behave like unnamed member state, and the callable body behaves like behavior over that state. The analogy helps make the cost of hidden state visible; it does not make closures and Capsules semantically equivalent.
+
+The shared Khayyam grammar has no dedicated `fn`, `func`, lambda, or closure declaration form and defines no universal closure-capture rule. A named Capsule with a Method can model a stateful callback when the receiving contract calls for that relation, but Khayyam does not require one Capsule per callback site. Passing a Method Type or Scope argument does not itself imply capture, Capsule construction, or a particular lifetime; those meanings belong to the receiving contract and the selected realization ([Type as Argument](../../../bundles/khayyam/rules/type-as-argument/type-as-argument.md), [Compiler](../compiler/compiler.md)).
+
+Making callback state and behavior explicit can add naming and declaration work even for a one-use comparator. That is a real cost of the explicit model; whether a named Type is appropriate follows from the domain contract and the realization, rather than from a universal closure-to-Capsule conversion rule.
+
 ## Language and realization boundaries
 
 Khayyam source forms express Type declarations and relations. They do not specify one universal runtime, allocation strategy, memory representation, scheduler, or target ABI. Those responsibilities belong to Compiler, Runtime, Memory/Reference, and the selected target.
 
-The declaration forms do not embed a concurrency keyword or execution-agent representation. This keeps scheduling strategy outside the shared source model; it does not itself guarantee synchronous or asynchronous behavior, suspension points, or a particular scheduler. Those guarantees require contracts from the domains that own a Method's behavior and its execution.
+The declaration forms embed no special `go`, `async`, or `await` form and choose no execution-agent representation. This keeps scheduling strategy outside the shared source model; it guarantees neither synchronous nor asynchronous behavior, suspension points, nor a particular scheduler. Those guarantees require contracts from the domains that own a Method's behavior and its execution ([Runtime](../runtime/runtime.md), [Concurrency](../concurrency/concurrency.md)).
+
+This placement has two reasons. A keyword such as Go's `go` would commit programs to one execution-agent representation before the system model chooses its responsibilities and substrate. Caller-side `async`/`await` conventions can also make a method's suspension property propagate through callers and require conversion at call sites, the problem commonly called function coloring. Keeping these choices out of grammar leaves scheduling and agent models to the owning library, framework, or runtime. The grammar therefore does not define a method-level `Async` marker or determine whether a call blocks or suspends. The corresponding tradeoff is that static guarantees derived from an asynchronous compiler context, such as refusing blocking calls there, need an explicit contract from a library, runtime, rule, or tool.
 
 Framework policies such as authorization, optional presence, defaults, naming conventions, and implementation intent are not extra Khayyam role selectors. Their owning domains define those policies and the checks that apply. A language declaration may provide structure for a policy without owning its meaning or enforcement.
 

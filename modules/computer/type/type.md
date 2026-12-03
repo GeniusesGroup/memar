@@ -195,6 +195,8 @@ Type is not a substitute for modeling. Modeling identifies the concepts, concern
 
 Modeling may identify an Abstraction as a contract and a Capsule as a realization that owns behavior and state. Creating one does not automatically create the other; their relation must be stated by the relevant Type contracts. If the ownership or relation of an implementation is unclear, the model and its contracts need clarification rather than relying on a language construct to guess.
 
+An anonymous positional group does not earn Type identity merely by containing multiple values. It may be a temporary arrangement; when it represents an independently meaningful concept, or begins to carry validation, formatting, conversion, or other behavior, the model should decide whether it needs its own identity and contract. Leaving such behavior scattered around an anonymous data bag can produce the anemic-domain-model problem. This reason to name a concept applies when its meaning or responsibility is independent; it does not make every pair or throwaway grouping a new Capsule.
+
 ### Generics and Ownership Ambiguity
 
 Reusability alone does not decide which domain owns a collection, its members, or the relations those members must preserve. A generic container can provide traversal or storage behavior; the domain contract states what its elements mean and which operations preserve their relationships.
