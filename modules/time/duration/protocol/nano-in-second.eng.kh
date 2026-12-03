@@ -1,0 +1,24 @@
+tp NanoInSecond in "modules/time/duration/protocol/nano-in-second.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (self NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("A nanosecond remainder within one second.")(s, VoidError)
+}
+
+tp Summary mt (self NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("NanoInSecond is the bounded subsecond nanosecond component.")(s, VoidError)
+}
+
+tp Overview mt (self NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("NanoInSecond represents the nanosecond remainder associated with a whole-second coordinate.")(s, VoidError)
+}
+
+tp UserActionNote mt (self NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("Use NanoInSecond for a fractional nanosecond count within a second.")(s, VoidError)
+}
+
+tp DevActionNote mt (self NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("The abstraction's realization enforces the range appropriate to a subsecond remainder.")(s, VoidError)
+}

@@ -14,7 +14,7 @@ tp Summary mt (self Observer_Time_Creation) () (s String) {
 }
 
 tp Overview mt (self Observer_Time_Creation) () (s String) {
-    CharacterRun_From.FromCharacterRun("GetCreationTime returns the retained Time_Creation value. The named query remains distinct from other time-role queries. Observation does not sample a clock, replace the epoch or establish the truth of an untrusted claim.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Get__CreationTime returns the retained Time_Creation value. The named query remains distinct from other time-role queries. Observation does not sample a clock, replace the epoch or establish the truth of an untrusted claim.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Observer_Time_Creation) () (s String) {

@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Timing in "modules/time/timer/protocol/timing.kh"
+
+tp Summary mt (self Timing) () (s String) {
+    CharacterRun_From.FromCharacterRun("A scheduling interface that accepts timers into a timing mechanism")(s, VoidError)
+}
+
+tp Overview mt (self Timing) () (s String) {
+    CharacterRun_From.FromCharacterRun("Timing accepts Timer instances through AddTimer. The contract leaves scheduling policy to each realization; it defines no default algorithm.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Timing) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Timing) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

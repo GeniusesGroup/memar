@@ -2,7 +2,7 @@
 
 // A MicroSecond duration represents the elapsed time between two instants as an int64 micro-second count.
 // The representation limits the largest representable duration to approximately 290 earth years.
-tp MicroSecond ab
+tp MicroSecond in "modules/time/duration/protocol/micro-second.kh"
 
 // TODO(go-migrate):
 /*

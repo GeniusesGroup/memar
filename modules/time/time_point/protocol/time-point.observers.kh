@@ -1,6 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Time in "modules/time/protocol/time.kh"
+tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
+tp Type in "modules/computer/type/protocol/type.kh"
 
-tp Observer_Time ab
-tp GetTime mt (self Observer_Time) () (t Time)
+tp Observer_Time_Point ab {
+    Type
+}
+
+tp Get__Time_Point mt (self Observer_Time_Point) () (t Time_Point)

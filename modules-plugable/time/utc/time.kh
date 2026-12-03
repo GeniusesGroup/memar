@@ -8,7 +8,8 @@ import (
 	error_p "memar/process/error/protocol"
 	"memar/time/duration"
 	"memar/time/earth"
-	time_p "memar/time/protocol"
+	time_p "memar/time/time_point/protocol"
+	epoch_p "memar/time/epoch/protocol"
 	"memar/time/unix"
 )
 
@@ -19,10 +20,10 @@ type Time struct {
 	nsec duration.NanoInSecond
 }
 
-//memar:impl memar/time/protocol.Time
-func (t *Time) Epoch() time_p.Epoch                        { return &Epoch }
-func (t *Time) SecondElapsed() duration.Second             { return t.sec }
-func (t *Time) NanoInSecondElapsed() duration.NanoInSecond { return t.nsec }
+//memar:impl memar/time/time_point/protocol.Time_Point
+func (t *Time) GetEpoch() epoch_p.Epoch                        { return &Epoch }
+func (t *Time) Get__Second() duration.Second             { return t.sec }
+func (t *Time) Get__NanoInSecond() duration.NanoInSecond { return t.nsec }
 
 //memar:impl memar/codec/string/protocol.Stringer
 func (t *Time) ToString() (str string, err error_p.Error) {
@@ -78,7 +79,7 @@ func (t *Time) ChangeTo(sec duration.Second, nsecElapsed duration.NanoInSecond) 
 }
 func (t *Time) Now() {
 	var ut = unix.Now()
-	t.sec, t.nsec = ut.SecondElapsed(), ut.NanoInSecondElapsed()
+	t.sec, t.nsec = ut.Get__Second(), ut.Get__NanoInSecond()
 }
 
 // func (t *Time) NowAtomic() {

@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Ticker in "modules/time/timer/protocol/ticker.kh"
+
+tp Summary mt (self Ticker) () (s String) {
+    CharacterRun_From.FromCharacterRun("A recurring process event with an initial delay and an interval")(s, VoidError)
+}
+
+tp Overview mt (self Ticker) () (s String) {
+    CharacterRun_From.FromCharacterRun("The first duration sets the delay before the first event; the interval sets the duration between later events.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Ticker) () (s String) {
+    CharacterRun_From.FromCharacterRun("Choose the first delay and recurring interval for the ticker.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Ticker) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

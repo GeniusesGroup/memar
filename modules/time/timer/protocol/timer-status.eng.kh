@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Timer_Status in "modules/time/timer/protocol/timer-status.kh"
+
+tp Summary mt (self Timer_Status) () (s String) {
+    CharacterRun_From.FromCharacterRun("The observed state of a timer")(s, VoidError)
+}
+
+tp Overview mt (self Timer_Status) () (s String) {
+    CharacterRun_From.FromCharacterRun("A status value accessed atomically. A returned state describes the read moment and can change immediately afterward.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Timer_Status) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use a status read as a point-in-time observation; read again when a later state matters.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Timer_Status) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

@@ -1,0 +1,28 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
+tp DynamicEpoch in "modules/time/epoch/protocol/dynamic-epoch.kh"
+
+tp Domain mt (self DynamicEpoch) () (s String) {
+    Time_Point.Domain()(s, VoidError)
+}
+
+tp Summary mt (self DynamicEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("A domain-selected epoch reference")(s, VoidError)
+}
+
+tp Overview mt (self DynamicEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Identifies a reference point selected from a domain event, such as an issue date, first use, or purchase time. The domain chooses which event defines its temporal reference.")(s, VoidError)
+}
+
+tp UserActionNote mt (self DynamicEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self DynamicEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+

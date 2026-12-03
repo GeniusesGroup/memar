@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp MilliSecond in "modules/time/duration/protocol/milli-second.kh"
+
+tp Domain mt (self MilliSecond) () (s String) {
+    CharacterRun_From.FromCharacterRun("Time")(s, VoidError)
+}
+
+tp Summary mt (self MilliSecond) () (s String) {
+    CharacterRun_From.FromCharacterRun("A duration value measured in milliseconds")(s, VoidError)
+}
+
+tp Overview mt (self MilliSecond) () (s String) {
+    CharacterRun_From.FromCharacterRun("MilliSecond composes Duration and can be set from whole seconds and a nanosecond remainder.")(s, VoidError)
+}
+
+tp UserActionNote mt (self MilliSecond) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use MilliSecond when the elapsed value is expressed in milliseconds.")(s, VoidError)
+}
+
+tp DevActionNote mt (self MilliSecond) () (s String) {
+    CharacterRun_From.FromCharacterRun("The owning capsule enforces the selected integer range when implementing FromSecAndNano.")(s, VoidError)
+}

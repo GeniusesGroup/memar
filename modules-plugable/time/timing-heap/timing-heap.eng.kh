@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Timing_Heap in "modules-plugable/time/timing-heap/timing-heap.kh"
+
+tp Domain mt (self Timing_Heap) () (s String) {
+    CharacterRun_From.FromCharacterRun("Time")(s, VoidError)
+}
+
+tp Summary mt (self Timing_Heap) () (s String) {
+    CharacterRun_From.FromCharacterRun("Heap-based realization of Timing")(s, VoidError)
+}
+
+tp Overview mt (self Timing_Heap) () (s String) {
+    CharacterRun_From.FromCharacterRun("Implements Timing by accepting Timer values through AddTimer. The core Timing contract does not specify heap scheduling details.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Timing_Heap) () (s String) {
+    CharacterRun_From.FromCharacterRun("Choose this realization when a heap-based scheduling policy is appropriate.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Timing_Heap) () (s String) {
+    CharacterRun_From.FromCharacterRun("This contract declares the Timing relationship; implementation behavior remains in the Go migration block.")(s, VoidError)
+}

@@ -1,16 +1,19 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp NanoSecond in "modules/time/duration/nano-second.kh"
+tp NanoSecond in "modules/time/duration/protocol/nano-second.kh"
+tp NanoInSecond in "modules/time/duration/protocol/nano-in-second.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 // A NanoInSecond represents the elapsed time between two seconds in nano-second count.
-tp NanoInSecond cp {
+//memar:impl memar/time/duration/protocol.NanoInSecond
+tp NanoInSecond_S32 cp {
 }
-tp FromSec mt (self NanoInSecond) (nsec NanoSecond) ()
+tp FromNanoSecond mt (self NanoInSecond_S32) (nsec NanoSecond) ()
 
 //memar:impl memar/codec/string/protocol.Stringer
-tp ToString mt (self NanoInSecond) () (str String, err Error)
+tp ToString mt (self NanoInSecond_S32) () (str String, err Error)
+tp FromString mt (self NanoInSecond_S32) (str String) (err Error)
 
 // TODO(go-migrate):
 /*
@@ -22,7 +25,7 @@ import (
 )
 
 // A NanoInSecond represents the elapsed time between two seconds in nano-second count.
-type NanoInSecond integer.S32
+type NanoInSecond_S32 integer.S32
 
 func (d *NanoInSecond) FromSec(nsec NanoSecond) {
 	var sec Second

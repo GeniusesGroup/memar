@@ -1,6 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Dynamic in "modules/time/epoch/dynamic.kh"
+tp DynamicEpoch in "modules/time/epoch/protocol/dynamic-epoch.kh"
+tp Type in "modules/computer/type/protocol/type.kh"
 
-tp Observer_DynamicEpoch ab
-tp GetDynamicEpoch mt (self Observer_DynamicEpoch) () (d Dynamic)
+tp Observer_DynamicEpoch ab {
+    Type
+}
+tp Get__DynamicEpoch mt (self Observer_DynamicEpoch) () (d DynamicEpoch)

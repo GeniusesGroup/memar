@@ -9,7 +9,8 @@ import (
 
 	error_p "memar/process/error/protocol"
 	"memar/time/duration"
-	time_p "memar/time/protocol"
+	time_p "memar/time/time_point/protocol"
+	epoch_p "memar/time/epoch/protocol"
 )
 
 // Atomic same as Time is unix clock is for measuring time.
@@ -20,12 +21,12 @@ type Atomic struct {
 	nsec atomic.Int32
 }
 
-//memar:impl memar/time/protocol.Time
-func (t *Atomic) Epoch() time_p.Epoch { return &Epoch }
-func (t *Atomic) SecondElapsed() duration.Second {
+//memar:impl memar/time/time_point/protocol.Time_Point
+func (t *Atomic) Epoch() epoch_p.Epoch { return &Epoch }
+func (t *Atomic) Get__Second() duration.Second {
 	return duration.Second(t.sec.Load())
 }
-func (t *Atomic) NanoInSecondElapsed() duration.NanoInSecond {
+func (t *Atomic) Get__NanoInSecond() duration.NanoInSecond {
 	return duration.NanoInSecond(t.nsec.Load())
 }
 

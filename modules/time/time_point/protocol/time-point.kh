@@ -1,17 +1,21 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Duration in "modules/time/duration/protocol/duration.kh"
-tp Time_Stringer in "modules/time/protocol/time_stringer.kh"
-tp Observer_Epoch in "modules/time/protocol/epoch.observers.kh"
-tp Epoch in "modules/time/protocol/epoch.kh"
+tp Observer_Epoch in "modules/time/epoch/protocol/epoch.observers.kh"
+tp Observer_Second in "modules/time/duration/protocol/second.observers.kh"
+tp Observer_NanoInSecond in "modules/time/duration/protocol/nano-in-second.observers.kh"
+tp Type in "modules/computer/type/protocol/type.kh"
+tp Epoch in "modules/time/epoch/protocol/epoch.kh"
 tp Signed in "modules/math/integer/protocol/signed.kh"
 tp Unsigned in "modules/math/integer/protocol/unsigned.kh"
 tp Error in "modules/process/error/protocol/error.kh"
+tp Stringer in "modules/computer/codec/string/protocol/stringer.kh"
 
-tp Time ab {
+tp Time_Point ab {
+    Type
     Observer_Epoch
+    Observer_Second
+	Observer_NanoInSecond
+    Stringer
 }
 
-tp SecondElapsed mt (self Time) () (d Duration)
-tp NanoInSecondElapsed mt (self Time) () (d Duration)
-tp PartsInEpoch mt (self Time) (reference Epoch) (seconds Signed, nanosecondRemainder Unsigned, err Error)
+tp PartsInEpoch mt (self Time_Point) (reference Epoch) (seconds Signed, nanosecondRemainder Unsigned, err Error)

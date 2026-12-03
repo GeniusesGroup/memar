@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NanoSecond in "modules/time/duration/protocol/nano-second.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (self NanoSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("An elapsed-time value measured in nanoseconds.")(s, VoidError)
+}
+
+tp Summary mt (self NanoSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("NanoSecond is the nanosecond unit abstraction.")(s, VoidError)
+}
+
+tp Overview mt (self NanoSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("NanoSecond composes Duration and converts an elapsed nanosecond count to whole seconds and a nanosecond remainder, and can be set from those two parts.")(s, VoidError)
+}
+
+tp UserActionNote mt (self NanoSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("Use NanoSecond when a quantity is expressed in nanoseconds.")(s, VoidError)
+}
+
+tp DevActionNote mt (self NanoSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("The implementation chooses its integer representation while preserving the conversion contract.")(s, VoidError)
+}

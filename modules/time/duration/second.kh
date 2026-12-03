@@ -1,19 +1,23 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp NanoSecond in "modules/time/duration/nano-second.kh"
+tp NanoSecond in "modules/time/duration/protocol/nano-second.kh"
+tp Second in "modules/time/duration/protocol/second.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 // A Second duration represents the elapsed time between two instants as an int64 second count.
 // https://en.wikipedia.org/wiki/Second
-tp Second cp {
+tp Second_Int64 cp {
 }
-tp ToNanoSecond mt (self Second) () (nsec NanoSecond)
 
-tp FromNanoSecond mt (self Second) (nsec NanoSecond) ()
+//memar:impl memar/time/duration/protocol.Second
+tp ToNanoSecond mt (self Second_Int64) () (nsec NanoSecond)
+
+tp FromNanoSecond mt (self Second_Int64) (nsec NanoSecond) ()
 
 //memar:impl memar/codec/string/protocol.Stringer
-tp ToString mt (self Second) () (str String, err Error)
+tp ToString mt (self Second_Int64) () (str String, err Error)
+tp FromString mt (self Second_Int64) (str String) (err Error)
 
 // TODO(go-migrate):
 /*
@@ -55,7 +59,7 @@ func (d *Second) FromNanoSecond(nsec NanoSecond) {
 	// TODO::: return overflow nanosecond??
 }
 
-//memar:impl memar/codec/string/protocol.Stringer
+//memar:impl memar/codec/string/protocol.Stringer_To
 func (d *Second) ToString() (str string, err error_p.Error) {
 	// Go doesn't support to access derived type methods, So we MUST hack it this way!
 	// var s64 = integer.S64(*d)

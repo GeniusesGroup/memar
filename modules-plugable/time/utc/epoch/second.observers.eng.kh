@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_SecondEpoch in "modules-plugable/time/utc/epoch/second.observers.kh"
+
+tp Domain mt (self Observer_SecondEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("UTC calendar time")(s, VoidError)
+}
+
+tp Summary mt (self Observer_SecondEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Observation of a second-based Epoch coordinate")(s, VoidError)
+}
+
+tp Overview mt (self Observer_SecondEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Get__SecondEpoch returns the second-based Epoch exposed by the containing value.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Observer_SecondEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use this observer when the containing value exposes a second-based Epoch.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Observer_SecondEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("The observer exposes its existing coordinate; it does not convert or select a calendar.")(s, VoidError)
+}

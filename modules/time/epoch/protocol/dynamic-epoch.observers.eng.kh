@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_DynamicEpoch in "modules/time/epoch/protocol/dynamic-epoch.observers.kh"
+
+tp Domain mt (self Observer_DynamicEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Time")(s, VoidError)
+}
+
+tp Summary mt (self Observer_DynamicEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Observation of a selected DynamicEpoch value")(s, VoidError)
+}
+
+tp Overview mt (self Observer_DynamicEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Get__DynamicEpoch returns the selected DynamicEpoch designation exposed by the containing value.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Observer_DynamicEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use this observer when the containing value exposes a selected DynamicEpoch designation.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Observer_DynamicEpoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("The observer reports the designation; it does not choose or create an Epoch.")(s, VoidError)
+}

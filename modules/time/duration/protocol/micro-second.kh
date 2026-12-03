@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Duration in "modules/time/duration/protocol/duration.kh"
+tp Second in "modules/time/duration/protocol/second.kh"
+tp NanoInSecond in "modules/time/duration/protocol/nano-in-second.kh"
+
+tp MicroSecond ab {
+    Duration
+}
+
+tp FromSecAndNano mt (self MicroSecond) (sec Second, nsec NanoInSecond) ()

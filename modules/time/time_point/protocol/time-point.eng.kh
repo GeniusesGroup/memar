@@ -3,24 +3,24 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Time in "modules/time/protocol/time.kh"
+tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
 
-tp Domain mt (self Time) () (s String) {
+tp Domain mt (self Time_Point) () (s String) {
     CharacterRun_From.FromCharacterRun("Time")(s, VoidError)
 }
 
-tp Summary mt (self Time) () (s String) {
-    CharacterRun_From.FromCharacterRun("An instant on its declared timeline")(s, VoidError)
+tp Summary mt (self Time_Point) () (s String) {
+    CharacterRun_From.FromCharacterRun("A point on its declared timeline")(s, VoidError)
 }
 
-tp Overview mt (self Time) () (s String) {
-    CharacterRun_From.FromCharacterRun("Retains an instant and its Epoch. The existing Duration observations remain available. PartsInEpoch exposes exact numeric parts in a requested reference coordinate without imposing a capsule width on general Time.")(s, VoidError)
+tp Overview mt (self Time_Point) () (s String) {
+    CharacterRun_From.FromCharacterRun("Represents a point on a timeline. Its contract exposes the Epoch, whole-second and nanosecond-remainder coordinates separately and can express those parts relative to a requested Epoch.")(s, VoidError)
 }
 
-tp UserActionNote mt (self Time) () (s String) {
-    CharacterRun_From.FromCharacterRun("The requesting process supplies the trusted shared reference when cross-process comparison is required. Native monotonic timelines and arbitrary local origins require a known mapping rather than being treated as shared wall-clock observations.")(s, VoidError)
+tp UserActionNote mt (self Time_Point) () (s String) {
+    CharacterRun_From.FromCharacterRun("Supply the reference Epoch when requesting numeric parts in that timeline.")(s, VoidError)
 }
 
-tp DevActionNote mt (self Time) () (s String) {
-    CharacterRun_From.FromCharacterRun("PartsInEpoch returns floor elapsed whole seconds and a canonical nonnegative nanosecond remainder less than one billion, with no integer-width bound imposed by this abstraction. Their exact sum represents the same instant on the requested reference epoch and time scale. A pre-epoch instant may have negative seconds and a positive normalized remainder. Known native epoch and leap-smear mappings are normalized before returning; an unknown or incomparable mapping or a precision loss returns Time_Error_ExactPartsUnavailable. No rounding or clamping is permitted. This conversion does not claim nanosecond physical clock accuracy. On refusal no numeric parts are promised. Identifier's bounded carrier applies its own range check after successful conversion; general Time is not restricted to that carrier.")(s, VoidError)
+tp DevActionNote mt (self Time_Point) () (s String) {
+    CharacterRun_From.FromCharacterRun("PartsInEpoch returns floor elapsed whole seconds and a canonical nonnegative nanosecond remainder below one billion. Together, the parts represent the same point on the requested Epoch; a point before that reference may therefore have negative seconds and a positive remainder. When the mapping is unavailable or the point cannot be represented exactly, it returns Time_Error_ExactPartsUnavailable. These coordinates make no claim about physical clock accuracy.")(s, VoidError)
 }

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Second in "modules/time/duration/protocol/second.kh"
+
+tp Domain mt (self Second) () (s String) {
+    CharacterRun_From.FromCharacterRun("Time")(s, VoidError)
+}
+
+tp Summary mt (self Second) () (s String) {
+    CharacterRun_From.FromCharacterRun("A whole-second duration value")(s, VoidError)
+}
+
+tp Overview mt (self Second) () (s String) {
+    CharacterRun_From.FromCharacterRun("Represents an elapsed count of whole seconds. ToNanoSecond converts the value to a nanosecond count; FromNanoSecond sets the value from a nanosecond count.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Second) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use this value for whole-second duration or epoch-coordinate fields.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Second) () (s String) {
+    CharacterRun_From.FromCharacterRun("Second composes Duration so a whole-second value carries the general elapsed-time and Stringer contract.")(s, VoidError)
+}

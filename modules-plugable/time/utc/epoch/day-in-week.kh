@@ -8,7 +8,8 @@ import (
 	string_p "memar/codec/string/protocol"
 	datatype_p "memar/computer/datatype/protocol"
 	error_p "memar/process/error/protocol"
-	time_p "memar/time/protocol"
+	time_p "memar/time/time_point/protocol"
+	epoch_p "memar/time/epoch/protocol"
 )
 
 var DayInWeek = day_in_week{}
@@ -50,7 +51,7 @@ func (self *day_in_week) ToString() (str string_p.String, err error_p.Error) {
 	return
 }
 
-func (self *day_in_week) Equivalence(with time_p.Epoch) bool {
+func (self *day_in_week) Equivalence(with epoch_p.Epoch) bool {
 	return self.DataTypeID() == with.DataTypeID()
 }
 */

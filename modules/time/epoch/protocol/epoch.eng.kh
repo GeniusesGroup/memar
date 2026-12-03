@@ -3,24 +3,25 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Epoch in "modules/time/protocol/epoch.kh"
+tp Epoch in "modules/time/epoch/protocol/epoch.kh"
+tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
 
 tp Domain mt (self Epoch) () (s String) {
-    CharacterRun_From.FromCharacterRun("Time")(s, VoidError)
+    Time_Point.Domain()(s, VoidError)
 }
 
 tp Summary mt (self Epoch) () (s String) {
-    CharacterRun_From.FromCharacterRun("Reference of a timeline")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("A reference point that identifies a timeline")(s, VoidError)
 }
 
 tp Overview mt (self Epoch) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memar uses the Unix/POSIX epoch at 1970-01-01T00:00:00 UTC as the shared reference for cross-process wall-clock creation instants, on the POSIX coordinate with leap seconds excluded. Monotonic and domain-specific timelines retain their distinct Epoch identities.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("An Epoch names the reference point for a timeline. Distinct timelines may use distinct Epoch values.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Epoch) () (s String) {
-    CharacterRun_From.FromCharacterRun("A known mapping normalizes a different native epoch or leap-smear coordinate before cross-process comparison. An unknown or incomparable mapping is refused.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Use Equivalence to determine whether two Epoch values identify an equivalent reference.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Epoch) () (s String) {
-    CharacterRun_From.FromCharacterRun("Exact conversion is exposed through Time.PartsInEpoch. This reference selection fixes neither the width nor the representation of general Time. A consumer's bounded carrier applies its own precision and overflow refusals after normalization. Nominal resolution does not establish the clock's accuracy.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Time_Point.PartsInEpoch accepts an Epoch when a caller requests temporal parts in a reference coordinate.")(s, VoidError)
 }

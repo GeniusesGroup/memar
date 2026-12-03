@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Epoch in "modules/time/epoch/protocol/epoch.observers.kh"
+
+tp Domain mt (self Observer_Epoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Time")(s, VoidError)
+}
+
+tp Summary mt (self Observer_Epoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Observation of the associated Epoch")(s, VoidError)
+}
+
+tp Overview mt (self Observer_Epoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Get__Epoch returns the reference Epoch associated with the containing value.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Observer_Epoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use Get__Epoch when a caller needs the containing value's reference Epoch.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Observer_Epoch) () (s String) {
+    CharacterRun_From.FromCharacterRun("A time-point's whole seconds and subsecond nanoseconds are exposed through the unit observers composed by Time_Point.")(s, VoidError)
+}

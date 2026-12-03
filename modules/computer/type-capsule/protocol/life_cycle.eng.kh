@@ -14,7 +14,7 @@ tp Summary mt (self Capsule_LifeCycle) () (s String) {
 }
 
 tp Overview mt (self Capsule_LifeCycle) () (s String) {
-	CharacterRun_From.FromCharacterRun("Capsule_LifeCycle exposes Deinit for a capsule whose acquisition requires release. Initialization and re-initialization remain methods of the concrete capsule because they need domain-specific arguments. Pooling and reuse guarantees belong to the pooling contract.")(s, VoidError)
+	CharacterRun_From.FromCharacterRun("Capsule_LifeCycle exposes Deinit when a capsule owns a resource that needs release. It does not define initialization or re-initialization; those methods can carry the concrete capsule's domain arguments. Binding lifetime and reference lifetime remain separate concerns.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Capsule_LifeCycle) () (s String) {

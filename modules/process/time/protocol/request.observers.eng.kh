@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Time_Asked in "modules/process/time/protocol/request.observers.kh"
+
+tp Domain mt (self Observer_Time_Asked) () (s String) {
+    CharacterRun_From.FromCharacterRun("Process Request Time")(s, VoidError)
+}
+
+tp Summary mt (self Observer_Time_Asked) () (s String) {
+    CharacterRun_From.FromCharacterRun("Observation of the time declared by a client for a request")(s, VoidError)
+}
+
+tp Overview mt (self Observer_Time_Asked) () (s String) {
+    CharacterRun_From.FromCharacterRun("Get__AskedAt returns the request's client-declared Time_Point. The value is not proof of when the request was sent.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Observer_Time_Asked) () (s String) {
+    CharacterRun_From.FromCharacterRun("Treat asked-at time as request data, not as a trusted clock observation.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Observer_Time_Asked) () (s String) {
+    CharacterRun_From.FromCharacterRun("This observer names the request role and does not validate the client's time claim.")(s, VoidError)
+}

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Time_Access in "modules/process/time/protocol/access.observers.kh"
+
+tp Domain mt (self Observer_Time_Access) () (s String) {
+    CharacterRun_From.FromCharacterRun("Process Time")(s, VoidError)
+}
+
+tp Summary mt (self Observer_Time_Access) () (s String) {
+    CharacterRun_From.FromCharacterRun("Observation of the instant when data was accessed")(s, VoidError)
+}
+
+tp Overview mt (self Observer_Time_Access) () (s String) {
+    CharacterRun_From.FromCharacterRun("Get__AccessTime returns the retained Time_Point for the data access event. It does not sample the current time.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Observer_Time_Access) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use this observer when the owning value records a data access instant.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Observer_Time_Access) () (s String) {
+    CharacterRun_From.FromCharacterRun("The access role is distinct from creation, modification and client-declared asked-at time.")(s, VoidError)
+}

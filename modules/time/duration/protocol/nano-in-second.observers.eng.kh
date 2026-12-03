@@ -1,0 +1,24 @@
+tp Observer_NanoInSecond in "modules/time/duration/protocol/nano-in-second.observers.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (self Observer_NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("The fractional nanosecond component observed from a temporal value.")(s, VoidError)
+}
+
+tp Summary mt (self Observer_NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("Observer_NanoInSecond exposes a value's subsecond remainder.")(s, VoidError)
+}
+
+tp Overview mt (self Observer_NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("Get__NanoInSecond returns the bounded nanosecond remainder.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Observer_NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("Use Get__NanoInSecond to read the nanosecond remainder.")(s, VoidError)
+}
+
+tp DevActionNote mt (self Observer_NanoInSecond) () (s String) {
+	CharacterRun_From.FromCharacterRun("The observed type supplies its own whole-second and epoch interpretation.")(s, VoidError)
+}

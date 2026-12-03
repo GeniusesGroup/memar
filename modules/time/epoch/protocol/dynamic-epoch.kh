@@ -1,0 +1,36 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Type in "modules/computer/type/protocol/type.kh"
+
+tp DynamicEpoch ab {
+    Type
+}
+
+// TODO(go-migrate):
+/*
+package epoch
+
+type DynamicEpoch uint8
+
+const (
+	DynamicEpoch_Unset DynamicEpoch = iota
+	DynamicEpoch_IssueDate
+
+	// question, ...
+	DynamicEpoch_StartPoint
+	DynamicEpoch_LastUse
+
+	// product modules
+	DynamicEpoch_FirstUse
+	AddToInvoice
+	DynamicEpoch_PurchaseTime
+
+	// task modules
+	DynamicEpoch_LastInterval
+	DynamicEpoch_Continuously
+
+	// Order
+	DynamicEpoch_LastSuggest
+	DynamicEpoch_LastDeal
+)
+*/
