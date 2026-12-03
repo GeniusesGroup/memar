@@ -29,7 +29,7 @@ A Type that satisfies an Abstraction may be used where that Abstraction's behavi
 
 ## Type relationships in signatures
 
-A signature can relate multiple positions to the same Type identity, or name an Abstraction contract at a position where behavioral substitution is permitted. These are distinct Type relations: naming the same Type preserves a same-Type requirement, while naming an Abstraction admits Types that satisfy its contract. A same-Type relation constrains how signature positions relate; it does not define another Type or Type_Identifier for each use. Neither relation by itself supplies an implicit conversion, runtime identity, or construction operation.
+A signature can relate multiple positions to the same Type identity, or name an Abstraction contract at a position where behavioral substitution is permitted. These are distinct Type relations: naming the same Type preserves a same-Type requirement, while naming an Abstraction admits Types that satisfy its contract. A same-Type relation constrains how signature positions relate; it does not define another Type or Type_Identifier for each use, nor does it imply a generic Type variable. Neither relation by itself supplies an implicit conversion, runtime identity, or construction operation.
 
 The source notation and accepted declaration forms for expressing these relations belong to the language specification. The Type model defines the relation being expressed, not the grammar used to write it.
 
@@ -55,9 +55,11 @@ Tang and colleagues study encodings for particular structural record and variant
 
 The distinction between an Abstraction contract and a concrete Type appears in [Float](../../math/protocol/float.kh) and [R64](../../math/float/float-64.kh): the declarations keep the behavioral concept and the 64-bit realization as separate Type identities. The implementation-intent annotation in the realization records a tooling claim, but it does not by itself prove that every required signature is satisfied. The declared Method contracts and the applicable satisfaction check remain the evidence for that relation.
 
-A Reader contract can require reading and closing behavior. FileReader and NetworkReader are conceptual examples of Types with different identities and representations that could satisfy that contract. A Method accepting Reader depends on the required Reader behavior; the contract neither describes a concrete reader's representation nor provides operations to construct that concrete Type.
+A Reader contract can require reading and closing behavior. FileReader and NetworkReader are conceptual examples of Types with different identities and representations that could satisfy that contract. An Archive operation that depends only on Reader's required behavior can accept either satisfying Type at its Reader position; the concrete Types do not need to inherit from one another or share identity. The contract neither describes a concrete reader's representation nor provides operations to construct that concrete Type.
 
 A VersionedSerializer contract can include Serializer's requirements and add a version query. A Type satisfying the composed contract can meet both sets of requirements, subject to signature compatibility. The included contract is not a parent Type, and neither contract carries the serializer's executable implementation.
+
+If several concrete Types need the same executable validation behavior, they can call a Method owned by a helper Type. The Abstraction can require a validation contract, but composing that requirement does not supply or share the helper's Method body; each behavior-providing Type makes its use explicit.
 
 A Type may satisfy an Abstraction through its own Methods, inherited Methods, or both where the applicable signature rules permit it. The same Type may appear in several Method positions when the contract requires that relation; each position names the Type directly.
 
