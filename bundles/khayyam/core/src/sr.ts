@@ -1,5 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+import { readCommands } from "./body.ts";
+
 export type Subtype = "in" | "cp" | "mt" | "ab" | "sc" | "vr";
 
 export interface Fault {
@@ -11,7 +13,6 @@ export interface Fault {
   extent: "line" | "declaration" | "file";
   because?: Fault;
 }
-
 export interface TypeInclude {
   form: "tp-in";
   name: string;
@@ -30,7 +31,6 @@ export interface AbstractionDecl {
   form: "tp-ab";
   name: string;
   line: number;
-  typeParameters?: string[];
   composition: string[];
 }
 
@@ -53,7 +53,7 @@ export interface ScopeDecl {
   form: "tp-sc";
   name: string;
   line: number;
-  body: string | null;
+  body: string;
 }
 
 export interface VariableTypeDecl {
@@ -81,7 +81,6 @@ export type RefusalReason =
   | "missing-subtype"
   | "keyword-as-identifier"
   | "semicolon"
-  | "scope-placement"
   | "unterminated-string"
   | "unterminated-block-comment"
   | "unexpected-character"
@@ -92,8 +91,7 @@ export type RefusalReason =
   | "capsule-member-not-variable-type"
   | "abstraction-composition-not-abstraction"
   | "capsule-in-abstraction-signature"
-  | "unresolved-type-declaration"
-  | "generic-arity";
+  | "unresolved-type-declaration";
 
 export function declaredName(declaration: Declaration): string {
   return declaration.name;
@@ -101,35 +99,6 @@ export function declaredName(declaration: Declaration): string {
 
 export function declarationKind(_declaration: Declaration): "tp" {
   return "tp";
-}
-
-export function typeReferenceParts(reference: string): { name: string; arguments: string[] } {
-  const open = reference.indexOf("[");
-  if (open < 0) return { name: reference, arguments: [] };
-  const name = reference.slice(0, open);
-  const arguments_: string[] = [];
-  let depth = 0;
-  let start = open + 1;
-  for (let index = open + 1; index < reference.length; index += 1) {
-    const character = reference[index]!;
-    if (character === "[") depth += 1;
-    else if (character === "]") {
-      if (depth === 0) {
-        arguments_.push(reference.slice(start, index));
-        return { name, arguments: arguments_ };
-      }
-      depth -= 1;
-    } else if (character === "," && depth === 0) {
-      arguments_.push(reference.slice(start, index));
-      start = index + 1;
-    }
-  }
-  return { name: reference, arguments: [] };
-}
-
-export function typeReferenceNames(reference: string): string[] {
-  const { name, arguments: arguments_ } = typeReferenceParts(reference);
-  return [name, ...arguments_.flatMap(typeReferenceNames)];
 }
 
 export function referencedTypes(declaration: Declaration): string[] {
@@ -146,6 +115,19 @@ export function referencedTypes(declaration: Declaration): string[] {
         ...declaration.influencing.map((param) => param.type),
         ...declaration.influenced.map((param) => param.type),
       ];
+    case "tp-sc": {
+      const commands = readCommands(declaration.body, declaration.line);
+      if (!commands.ok) return [];
+      const parents = (items: import("./body.ts").Command[]): string[] =>
+        items.flatMap((command) =>
+          command.form === "declare"
+            ? [command.type]
+            : command.form === "scope"
+              ? parents(command.body)
+              : [],
+        );
+      return parents(commands.commands);
+    }
     default:
       return [];
   }

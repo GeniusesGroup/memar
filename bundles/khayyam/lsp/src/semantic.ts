@@ -100,15 +100,9 @@ function walk(
             bindings.nameStandsAt(declaration),
             included(declaration) ? declaration.path : undefined,
           );
-          const subtype = items.slice(2).find((item) => item.kind === "ident" && isKeyword(item.text));
+          const subtype = items[2];
           if (subtype && subtype.kind === "ident" && isKeyword(subtype.text)) {
             emitter.at(subtype, "subtype", `the ${subtype.text} subtype`);
-          }
-          if (declaration.form === "tp-ab") {
-            for (const parameter of declaration.typeParameters ?? []) {
-              const item = items.find((candidate) => candidate.text === parameter && candidate.startChar > name.startChar);
-              if (item) emitter.at(item, "type-parameter", `type parameter of ${declaration.name}`);
-            }
           }
           if (included(declaration)) {
             const path = items.find((item) => item.kind === "string");
@@ -119,6 +113,9 @@ function walk(
           if (declaration.form === "tp-mt") {
             const parameters = signatureRoles(declaration, items, line, emitter);
             if (depthAfter > depthHere) blocks.opened("mt", depthAfter, { parameters });
+          }
+          if (declaration.form === "tp-sc" && depthAfter > depthHere) {
+            blocks.opened("sc", depthAfter);
           }
           if (declaration.form === "tp-cp" || declaration.form === "tp-ab") {
             if (depthAfter > depthHere) {
@@ -152,8 +149,9 @@ function walk(
     // scope's statements are written inside the method that holds it, and a parameter
     // of that method is that parameter wherever in its body it is used.
     const method = blocks.method();
-    statementRoles(items, method === undefined ? undefined : {
-      parameters: method.parameters,
+    const scope = block?.kind === "sc" ? block : undefined;
+    statementRoles(items, method === undefined && scope === undefined ? undefined : {
+      parameters: method?.parameters ?? new Map(),
       declares: (text) => blocks.declares(text),
       declaresMethod: (text) => bindings.bindingOf(text)?.form === "tp-mt",
     }, emitter);

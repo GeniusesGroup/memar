@@ -11,7 +11,6 @@ const SAYS: Record<RefusalReason, string> = {
   "missing-subtype": "a type with no subtype, and every `tp` states one",
   "keyword-as-identifier": "a reserved word used as a name",
   semicolon: "a semicolon, which separates nothing here: a declaration ends with its line",
-  "scope-placement": "a `sc` outside a method body, which is this toolchain's own rule",
   "unbalanced-block": "a block with no closing brace",
   "unresolved-import": "a path with no file behind it",
   "name-not-declared": "a name the file behind the path does not declare",
@@ -20,7 +19,6 @@ const SAYS: Record<RefusalReason, string> = {
   "abstraction-composition-not-abstraction": "an Abstraction composition entry that does not resolve to an Abstraction",
   "capsule-in-abstraction-signature": "a Capsule type used in an Abstraction-owned method signature",
   "unresolved-type-declaration": "a Type declaration whose inclusion chain does not resolve",
-  "generic-arity": "a Type application with the wrong number of type arguments",
 };
 
 const COST: Record<Fault["extent"], string> = {

@@ -1,5 +1,5 @@
 import { analyze, type SourceResolver } from "../../../core/src/frontend.ts";
-import { typeReferenceParts, type Declaration, type MethodDecl, type Param, type Unit } from "../../../core/src/sr.ts";
+import type { Declaration, MethodDecl, Param, Unit } from "../../../core/src/sr.ts";
 import { readCommands, type Command } from "../../../core/src/body.ts";
 import { resolveImports, UnresolvedName } from "./emit.ts";
 import { artifactPath } from "./layout.ts";
@@ -35,13 +35,15 @@ export interface CompiledUnit {
    *  stand in for the unit's own, which is the whole of what link-first means. */
   origin: "compiled" | "linked";
   /** The names this unit can name as types, and the unit that declares each. */
-  types: Record<string, { uri: string; kind: "capsule" | "abstraction" | "variable-type" }>;
+  types: Record<string, { uri: string; kind: "capsule" | "abstraction" | "variable-type" | "scope" }>;
   /** The fields each capsule declares, with the type each was declared as. */
   fields: Record<string, { name: string; type: string }[]>;
   /** The abstractions each composition names. */
   composition: Record<string, string[]>;
   /** Every method of the unit, by the name it is called under. */
   methods: Record<string, CompiledMethod>;
+  /** The executable bodies of unit-level Scope Types, with no Method context. */
+  scopes: Record<string, Command[]>;
   /** The export each type of the unit is known by outside it. */
   exports: Record<string, string>;
   /** The modules this unit's artifact imports, with the local name each import
@@ -126,6 +128,7 @@ class Builder {
       fields: {},
       composition: {},
       methods: {},
+      scopes: {},
       exports: {},
       imports: [],
       supplied: [],
@@ -230,10 +233,19 @@ class Builder {
       case "tp-mt":
         methods.push(declaration);
         return;
-      case "tp-sc":
-        // A scope outside a body is refused by the frontend; one inside a body is
-        // a command of that body, not a declaration of the unit.
+      case "tp-sc": {
+        unit.types[declaration.name] = { uri: unit.uri, kind: "scope" };
+        unit.composition[declaration.name] = [];
+        unit.exports[declaration.name] = declaration.name;
+        const commands = readCommands(declaration.body, declaration.line);
+        if (!commands.ok) {
+          throw new Refusal(
+            `${unit.uri}: line ${declaration.line}: the body of Scope ${declaration.name} is refused: ${commands.fault.reason}`,
+          );
+        }
+        unit.scopes[declaration.name] = commands.commands;
         return;
+      }
     }
   }
 
@@ -298,7 +310,7 @@ class Builder {
       };
       resolveLocalTypes(body);
     }
-    const ownerType = typeReferenceParts(owner.type).name;
+    const ownerType = owner.type;
     const key = methodKey(ownerType, declaration.name);
     // A body-less method is the language's contract form on an abstraction and
     // its link form on a concrete capsule (modules/computer/khayyam/khayyam.md → Method). A

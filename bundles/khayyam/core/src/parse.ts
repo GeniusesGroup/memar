@@ -6,6 +6,7 @@ import type {
   MethodDecl,
   Param,
   RefusalReason,
+  ScopeDecl,
   TypeInclude,
   Unit,
 } from "./sr.ts";
@@ -163,45 +164,11 @@ export class Parser {
     return token.text;
   }
 
-  private expectTypeParameters(): string[] {
-    if (this.peek().kind !== "punct" || this.peek().text !== "[") return [];
-    this.index += 1;
-    const parameters: string[] = [];
-    for (;;) {
-      const parameter = this.expectName();
-      if (parameters.includes(parameter)) this.refuse("declaration-form", this.peek());
-      parameters.push(parameter);
-      const token = this.peek();
-      if (token.kind === "punct" && token.text === ",") {
-        this.index += 1;
-        continue;
-      }
-      break;
-    }
-    this.expectPunct("]");
-    return parameters;
-  }
-
   private expectTypeReference(): string {
     let text = this.expectName();
     while (this.peek().kind === "punct" && this.peek().text === ".") {
       this.index += 1;
       text += `.${this.expectName()}`;
-    }
-    if (this.peek().kind === "punct" && this.peek().text === "[") {
-      this.index += 1;
-      const arguments_: string[] = [];
-      for (;;) {
-        arguments_.push(this.expectTypeReference());
-        const token = this.peek();
-        if (token.kind === "punct" && token.text === ",") {
-          this.index += 1;
-          continue;
-        }
-        break;
-      }
-      this.expectPunct("]");
-      text += `[${arguments_.join(",")}]`;
     }
     return text;
   }
@@ -288,7 +255,7 @@ export class Parser {
         members.push(name);
         continue;
       }
-      if (following.kind === "punct" && (following.text === "[" || following.text === ".")) {
+      if (following.kind === "punct" && following.text === ".") {
         this.index -= 1;
         members.push(this.expectTypeReference());
         continue;
@@ -339,11 +306,7 @@ export class Parser {
   private parseType(): Declaration {
     const start = this.peek();
     const name = this.expectName();
-    const typeParameters = this.expectTypeParameters();
     const subtype = this.expectSubtype();
-    if (typeParameters.length > 0 && subtype !== "ab") {
-      this.refuse("declaration-form", this.peek());
-    }
     const line = start.line;
     switch (subtype) {
       case "in": {
@@ -370,7 +333,7 @@ export class Parser {
           this.peek().kind === "punct" && this.peek().text === "{"
             ? this.parseCompositionBlock()
             : [];
-        return { form: "tp-ab", name, line, typeParameters, composition };
+        return { form: "tp-ab", name, line, composition };
       }
       case "vr": {
         const parent = this.parseVariableTypeParent(line);
@@ -392,7 +355,16 @@ export class Parser {
         return declaration;
       }
       case "sc": {
-        this.refuse("scope-placement", this.peek());
+        if (this.peek().kind !== "punct" || this.peek().text !== "{") this.refuse("declaration-form", this.peek());
+        const body = this.parseBlock();
+        if (body === null) this.refuse("declaration-form", this.peek());
+        const declaration: ScopeDecl = {
+          form: "tp-sc",
+          name,
+          line,
+          body,
+        };
+        return declaration;
       }
       default:
         return this.refuse("declaration-form", this.peek());

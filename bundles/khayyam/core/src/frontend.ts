@@ -1,14 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 import { parseUnit } from "./parse.ts";
+import { readCommands, type Command } from "./body.ts";
 import { checkAbstractionSignatures } from "./abstraction-signatures.ts";
 import { checkCompositionKinds } from "./composition-kinds.ts";
 import {
   declaredName,
   referencedTypes,
-  typeReferenceParts,
-  typeReferenceNames,
-
   type Declaration,
   type RefusalReason,
   type Unit,
@@ -84,26 +82,33 @@ function analyzeImports(
   if (refusal) return refusal;
 
   for (const declaration of unit.declarations) {
-    const bindings = new Set<string>();
-    if (declaration.form === "tp-ab") {
-      for (const parameter of declaration.typeParameters ?? []) bindings.add(parameter);
-    } else if (declaration.form === "tp-mt") {
-      const receiver = declaration.owner.find((parameter) => parameter.name === "self") ?? declaration.owner[0];
-      if (receiver) {
-        const ownerName = typeReferenceParts(receiver.type).name;
-        const owner = unit.declarations.find((candidate) => candidate.form === "tp-ab" && candidate.name === ownerName);
-        if (owner?.form === "tp-ab") {
-          for (const parameter of owner.typeParameters ?? []) bindings.add(parameter);
-        }
+    for (const name of referencedTypes(declaration)) {
+      if (name.includes(".")) continue;
+      if (!visible.has(name)) {
+        return { outcome: "refuse", reason: "unbound-type-name" };
       }
     }
-    for (const reference of referencedTypes(declaration)) {
-      for (const name of typeReferenceNames(reference)) {
-        if (name.includes(".") || bindings.has(name)) continue;
-        if (!visible.has(name)) {
-          return { outcome: "refuse", reason: "unbound-type-name" };
-        }
+    if (declaration.form === "tp-sc") {
+      const commands = readCommands(declaration.body, declaration.line);
+      if (!commands.ok) {
+        return { outcome: "refuse", reason: commands.fault.reason, line: commands.fault.line };
       }
+      const check = (body: Command[]): Refused | undefined => {
+        for (const command of body) {
+          if (command.form === "declare") {
+            if (!command.type.includes(".") && !visible.has(command.type)) {
+              return { outcome: "refuse", reason: "unbound-type-name" };
+            }
+          }
+          if (command.form === "scope") {
+            const refusal = check(command.body);
+            if (refusal !== undefined) return refusal;
+          }
+        }
+        return undefined;
+      };
+      const refusal = check(commands.commands);
+      if (refusal !== undefined) return refusal;
     }
   }
 
