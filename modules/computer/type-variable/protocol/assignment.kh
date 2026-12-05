@@ -1,11 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Type in "modules/computer/type/protocol/type.kh"
-tp Variable in "./variable.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
-tp Variable_Assignment ab {
-    Variable
-}
+tp Variable_Assignment ab
 
 tp Set mt (self Variable_Assignment) (new Type) (err Error)
