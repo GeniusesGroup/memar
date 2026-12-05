@@ -24,4 +24,3 @@ tp UserActionNote mt (self Variable_Accessor) () (s String) {
 tp DevActionNote mt (self Variable_Accessor) () (s String) {
     CharacterRun_From.FromCharacterRun("Compose Variable_Accessor for a Type with a value accessor role.")(s, VoidError)
 }
-
