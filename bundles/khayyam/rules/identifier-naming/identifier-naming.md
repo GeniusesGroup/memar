@@ -8,13 +8,11 @@ ID: "497336"
 This is the rule for the convention an organization holds its identifiers to — which script, which transliteration, which casing, and how names carry domain meaning. It is a rule of an organization, stated here because the grammar leaves the choice open: [Khayyam → Language Keyword in a Glance](../../../../modules/computer/khayyam/khayyam.md) states what an identifier is and stops there.
 
 ## The rule
-The grammar's identifier admits any script; this repository holds itself to the conventions below. An organization may state different conventions, or none.
-
-- **PascalCase** for Type names, including Capsule, Abstraction, Method, and Variable Type names.
+Choose names that communicate the domain concept in context. Casing and separator patterns can carry meaning in a domain. Memar accepts any casing for Type names, including short names such as `err` and `str` where their meaning is clear.
 - **Domain-meaningful names**: a Variable Type name states its domain concept rather than its parent Type or implementation representation. The declaration names its own Type identity and states its inherited parent separately, so the name can express the *why* rather than the *what* ([Khayyam → Variable Type](../../../../modules/computer/type-variable/type-variable.md)).
 - **No type-redundant prefixes**: Hungarian-notation-style prefixes (`intCount`, `strName`) are unnecessary and discouraged.
-- **Reusable Variable Types** use PascalCase (for example, `Task_Identifier`); Capsule membership refers to the Variable Type name rather than introducing a runtime variable name.
-- **Compound domain role names**: when a Type is a domain subject plus a fixed role word (`Identifier`, `Identifiers`, `Model`), write two PascalCase words joined by `_`: `URI_Identifier`, `URI_Model`, `Group_Identifiers`. Do not glue them (`URIModel`) and do not reverse them (`Identifier_URI`, `Model_URI`). What each role composes is owned by its domain rule (for Identifier, [A Domain Identifier Composes Identifier](../../../../modules/identity/identifier/rules/domain-identifier-composes-identifier/domain-identifier-composes-identifier.md)); this clause only fixes the spelling shape.
+- **Reusable Variable Types** have names that identify the same domain concept wherever they are used. Capsule membership refers to that declared identity.
+- **Compound domain role names**: `URI_Identifier`, `URI_Model`, and `Group_Identifiers` illustrate one naming convention. The domain rule owns what each role composes, such as [A Domain Identifier Composes Identifier](../../../../modules/identity/identifier/rules/domain-identifier-composes-identifier/domain-identifier-composes-identifier.md).
 - **Avoid generic capsule names**: names such as `Manager`, `Handler`, and `Helper` indicate missing domain specificity and are discouraged.
 - **Names without package context**: a name must state its own domain meaning rather than relying on a package or directory prefix to supply missing context ([Modularity in Khayyam → Naming Without Package Context](../../../../modules/computer/type-include/type-include.md#naming-without-package-context)); `ParentCommand` is preferred over `Parent` when seen alone.
 - **Capsule names state domain identity.** Use a name that identifies the Capsule Type's concept, according to this bundle's naming rule.
