@@ -2,9 +2,12 @@
 
 tp Type in "modules/computer/type/protocol/type.kh"
 tp Type_Identifier in "modules/computer/type/protocol/identifier.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 
 tp Variable ab {
     Type
 }
 
 tp Get__ParentTypeIdentifier mt (self Variable) () (id Type_Identifier)
+
+tp AllowsValueAbsence mt (self Variable) () (allowed Boolean)

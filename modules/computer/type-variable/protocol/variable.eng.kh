@@ -3,24 +3,24 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Type_Value_Optional in "modules/computer/type/protocol/type-value-optional.kh"
+tp Variable in "./variable.kh"
 
-tp Domain mt (self Type_Value_Optional) () (s String) {
-    CharacterRun_From.FromCharacterRun("Computer Type")(s, VoidError)
+tp Domain mt (self Variable) () (s String) {
+    CharacterRun_From.FromCharacterRun("Computer Type Variable")(s, VoidError)
 }
 
-tp Summary mt (self Type_Value_Optional) () (s String) {
-    CharacterRun_From.FromCharacterRun("Whether a Type permits value absence")(s, VoidError)
+tp Summary mt (self Variable) () (s String) {
+    CharacterRun_From.FromCharacterRun("A Type role that identifies a variable and its value-presence policy")(s, VoidError)
 }
 
-tp Overview mt (self Type_Value_Optional) () (s String) {
-    CharacterRun_From.FromCharacterRun("Type_Value_Optional states whether absence of a value belonging to the Type is accepted. It leaves the representation and runtime handling of absence to their owners.")(s, VoidError)
+tp Overview mt (self Variable) () (s String) {
+    CharacterRun_From.FromCharacterRun("AllowsValueAbsence states whether this Variable Type's value may be absent. The policy belongs to the Variable Type identity, not to its inherited value Type: two Variable Types with the same parent may differ. The answer does not choose the representation or runtime handling of absence.")(s, VoidError)
 }
 
-tp UserActionNote mt (self Type_Value_Optional) () (s String) {
+tp UserActionNote mt (self Variable) () (s String) {
     CharacterRun_From.FromCharacterRun("")(s, VoidError)
 }
 
-tp DevActionNote mt (self Type_Value_Optional) () (s String) {
-    CharacterRun_From.FromCharacterRun("Compose this role where the Type permits its value to be absent.")(s, VoidError)
+tp DevActionNote mt (self Variable) () (s String) {
+    CharacterRun_From.FromCharacterRun("State this policy on the Variable Type, not on its inherited value Type.")(s, VoidError)
 }
