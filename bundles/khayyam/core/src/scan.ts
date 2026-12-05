@@ -41,7 +41,7 @@ export interface ScanSuccess {
 export type ScanResult = ScanSuccess | ScanFailure;
 
 const IDENT_START = /[\p{L}_]/u;
-const IDENT_PART = /[\p{L}\p{Nd}_]/u;
+const IDENT_PART = /[\p{L}\p{Nd}_-]/u;
 const PUNCTUATION = "{}().,;";
 
 export function isKeyword(text: string): text is Keyword {
