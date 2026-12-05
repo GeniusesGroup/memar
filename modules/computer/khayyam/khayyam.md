@@ -249,6 +249,8 @@ tp ScopeName sc {
 - `ab` may omit a composition block or list required Abstraction Types inside one, one per line.
 - `sc` requires a brace-delimited body. Within a body, each command ends at a line break. A local Variable Type declaration has the form `tp LocalName vr { ParentType }`.
 - A Method call has the form `receiver.Method(influencing arguments)(influenced variables)`. Both call groups are written, including when empty: `receiver.Method()()`. An influencing position may carry a Variable, quoted form, or Type-level argument when its receiving Method admits it; see [Type-level arguments and quoted forms](#type-level-arguments-and-quoted-forms).
+- Method calls are not chainable expressions. Put each call on its own body line and name any intermediate value: `first.Do()(middle)` followed by `second.Use(middle)(result)`. The explicit sequence does not by itself mean that a longer Method has multiple responsibilities.
+- These declaration forms define no tuple Type or tuple literal. When multiple values form an independently meaningful contract, give that concept a named Type; a temporary pair does not automatically need its own Capsule. See [Type and Modeling](../type/type.md#type-and-modeling).
 - Top-level declarations are separated by line breaks. A brace-delimited declaration body can span lines; each command inside an executable body is line-terminated.
 
 For the role semantics and repository declarations, return to [Declaration forms](#declaration-forms).

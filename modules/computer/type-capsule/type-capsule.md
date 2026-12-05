@@ -27,6 +27,12 @@ A Method is one way a Capsule may expose behavior. The existence of a Method doe
 
 As a conceptual example, a configuration Capsule may group separately identified member contracts for a host, port, timeout, and TLS configuration. The grouping does not decide which actor may name or change them. If an operation exposes a Buffer held by a nested configuration Type, the Buffer's own contract and the applicable reference-sharing rules determine what its recipient can do; the outer Capsule does not gain control over that Type merely by containing it. The example illustrates the boundary and is not a declaration from this repository; [event.kh](../../process/event/event.kh) is a real source example of separately declared Variable Types referenced from a Capsule.
 
+### A returned member can expose its own behavior
+
+Suppose a `Tcp` Capsule has a `ReceiveBuffer` Method that provides a `Buffer`, and `Buffer` declares an `Overwrite` Method. A caller that receives a Buffer may use the behavior declared by Buffer, subject to the applicable authorization contract. That use does not bypass Buffer's contract; it is behavior the returned Type makes available. The containing Capsule's membership relation does not let `Tcp` revoke or narrow that behavior after returning the value.
+
+If the `Tcp` API must offer reading without offering Buffer's mutation Methods, its output contract needs to name a Type whose contract provides only the permitted behavior, such as an appropriate read-only Abstraction if one is defined. Returning the full `Buffer` Type states a broader contract. Whether references are shared, copied, or otherwise represented, and which operations a recipient is authorized to perform, remain questions for their owning contracts; Capsule membership alone answers none of them. This is a design boundary for API authors, not a universal privacy or reference-enforcement rule.
+
 ## State, binding, reference, and lifecycle
 
 Changing a member's value, changing which value a binding denotes, and changing the runtime state of a referent are different operations. Capsule membership alone does not decide which operation is allowed or how it is represented. Variable, Memory/Reference, authorization, and runtime contracts own those decisions.
@@ -38,3 +44,5 @@ The Capsule relation does not select initialization, storage, allocation, reclam
 ## Boundaries
 
 Capsule structure is the relation among an owning Type, its member contracts, and its Methods. It is not a universal privacy mechanism, a runtime object, a storage layout, or a constructor. Primitive behavior, constants, initialization defaults, access rights, mutability, and lifecycle require their own contracts.
+
+An earlier Khayyam design note proposed representing a constant as a value exposed by a Capsule Method that cannot change after its first initialization, without a dedicated `const` declaration. It distinguished values fixed before execution from values determined during execution. This records that proposal; the current Capsule and Variable contracts do not establish constant initialization timing, immutability, or enforcement.
