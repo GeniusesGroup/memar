@@ -38,7 +38,7 @@ All declaration forms use the Type declaration marker and name a role or inclusi
 
 The selector follows the Type declaration marker. Except for `in`, which expresses inclusion of an existing Type identity, each selector declares a Type role. The roles do not form one universal inheritance hierarchy; a declaration's Type identity and its relation to other Types remain distinct.
 
-The table is the compact language index. Each section below explains the distinctions that are easy to misread and points to real declarations in the repository.
+The table is the compact language index. Each section below explains the distinctions that are easy to misread and points to real declarations in the repository. [Quick syntax patterns](#quick-syntax-patterns) provides a direct writing reference.
 
 ### Type references and inclusion
 
@@ -220,3 +220,35 @@ This repository chooses `.kh` for files that have Khayyam language code. This na
 #### Current boundary
 
 The source form supplies a URI; the project resolver supplies its mapping and acceptance policy. Khayyam defines no universal URI scheme, manifest format, package model, version policy, or resolver implementation. The Type relation remains stable as projects and tools evolve those concerns.
+
+## Quick syntax patterns
+
+A declaration starts with `tp Name`, followed by a selector. The patterns below are schematic: capitalized words such as `Name`, `OwnerType`, and `URI` stand for source text to replace; `...` means repeat the preceding kind of item; square brackets mark an optional part. These metanotation marks are not Khayyam tokens.
+
+```text
+tp TypeName in "URI"
+tp VariableType vr { ParentType }
+tp CapsuleType cp {
+    VariableType
+    ...
+}
+tp MethodName mt (receiver OwnerType) (parameter Type, ...) (parameter Type, ...) [ { commands } ]
+tp AbstractionName ab [ {
+    AbstractionType
+    ...
+} ]
+tp ScopeName sc {
+    commands
+}
+```
+
+- `in` takes a quoted URI. It includes an existing Type.
+- `vr` writes its single parent inside braces on the same line.
+- `cp` lists separately declared Variable Types, one per line; an empty Capsule may use `tp Empty cp {}`.
+- `mt` always writes three parenthesized groups in order: owner, influencing parameters, influenced parameters. A parameter is `name Type`; write `()` for an empty group. The Method body is optional; if present, its opening brace follows the third group on that declaration line.
+- `ab` may omit a composition block or list required Abstraction Types inside one, one per line.
+- `sc` requires a brace-delimited body. Within a body, each command ends at a line break. A local Variable Type declaration has the form `tp LocalName vr { ParentType }`.
+- A Method call has the form `receiver.Method(influencing arguments)(influenced variables)`. Both call groups are written, including when empty: `receiver.Method()()`. An influencing position may carry a Variable, quoted form, or Type-level argument when its receiving Method admits it; see [Type-level arguments and quoted forms](#type-level-arguments-and-quoted-forms).
+- Top-level declarations are separated by line breaks. A brace-delimited declaration body can span lines; each command inside an executable body is line-terminated.
+
+For the role semantics and repository declarations, return to [Declaration forms](#declaration-forms).
