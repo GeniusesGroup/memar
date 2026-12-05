@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Variable in "./variable.kh"
 
-tp Type_DefaultValue ab {
-	Type
+tp Variable_DefaultValue ab {
+    Variable
 }
 
 // TODO(go-migrate):

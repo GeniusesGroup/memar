@@ -4,7 +4,12 @@
 // If a capsule not provide this interface it means it is `Readonly`.
 //
 // https://en.wikipedia.org/wiki/Assignment_(computer_science)
+tp Type in "modules/computer/type/protocol/type.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
 tp Type_Assignment ab
+
+tp Set mt (self Type_Assignment) (new Type) (err Error)
 
 // TODO(go-migrate):
 /*

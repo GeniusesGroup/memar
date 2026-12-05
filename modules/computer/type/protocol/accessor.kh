@@ -2,9 +2,9 @@
 
 tp Type in "modules/computer/type/protocol/type.kh"
 
-tp Type_Accessor ab {
-	Type
-}
+tp Type_Accessor ab
+
+tp Get mt (self Type_Accessor) () (value Type)
 
 // TODO(go-migrate):
 /*
