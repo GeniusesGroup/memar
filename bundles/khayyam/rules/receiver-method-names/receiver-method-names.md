@@ -8,7 +8,7 @@ ID: "497338"
 This is the rule for the name a method carries when the method is reached only through the receiver it is attached to. It is a companion to the [qualified names rule](../qualified-names/qualified-names.md), which governs the names of *declarations* that another file may meet; the two answer different questions, and a repository may keep either without the other.
 
 ## The rule
-A method that no other file brings in by name keeps the bare name. The receiver supplies the context the name would otherwise have to carry, so `Timer.Start` — the declaration `tp Start mt (self Timer) (d Duration) (err Error)` — is written `Start`, not `Timer_Start`. Where a timer arrives inside another capsule, it is called through that receiver, and the call names the method alone.
+A method that no other file brings in by name keeps the bare name. The receiver supplies the context the name would otherwise have to carry, so `Timer.Start` — the declaration `tp Start mt (Timer) (Duration) (Error)` — is written `Start`, not `Timer_Start`. Where a timer arrives inside another capsule, it is called through that receiver, and the call names the method alone.
 
 The bare name holds when another declaration has the same plain name. A method named after the type it returns — `Domain` on `BS_Init_Request`, returning a domain; `Type` and `Status` on `GUI_Element` — keeps the bare name, and the other declaration carries its module's path under the [qualified names rule](../qualified-names/qualified-names.md): the abstractions are `App_Domain`, `GUI_Element_Type`, and `GUI_Element_Status`, and the methods are `Domain`, `Type`, and `Status`. A method name that a tool prefixes with its owner, or numbers, to get out of such a collision — `BS_Init_Request_Domain`, or a numbered `Type_2` — is a report of the collision, not a name this rule accepts.
 
@@ -27,7 +27,7 @@ When a method name and a declaration's name meet, the method is the side that mu
 The call form is the language's, and the language document is where it is stated; this rule does not invent a spelling. A method names its parent type in the owner group and the call writes the receiver, the name, and both groups:
 
 ```khayyam
-tp Start mt (self Timer) (d Duration) (err Error)
+tp Start mt (Timer) (Duration) (Error)
 timer.Start(d)(err)
 ```
 

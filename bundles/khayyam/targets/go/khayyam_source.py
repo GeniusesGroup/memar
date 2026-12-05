@@ -58,9 +58,9 @@ def render_khayyam_method(
     influencing: Sequence[KhayyamParameter],
     influenced: Sequence[KhayyamParameter],
 ) -> str:
-    first = ", ".join(f"{parameter.name} {parameter.type_text}" for parameter in influencing)
-    second = ", ".join(f"{parameter.name} {parameter.type_text}" for parameter in influenced)
-    return f"tp {name} mt (self {owner}) ({first}) ({second})"
+    first = ", ".join(parameter.type_text for parameter in influencing)
+    second = ", ".join(parameter.type_text for parameter in influenced)
+    return f"tp {name} mt ({owner}) ({first}) ({second})"
 
 
 @dataclass
@@ -133,8 +133,8 @@ class KhayyamParser:
             return []
         result: list[KhayyamParameter] = []
         while True:
-            name = self.name().text
             type_text = self.type_reference()
+            name = type_text.rsplit(".", 1)[-1]
             result.append(KhayyamParameter(name, type_text))
             if self.current().text == ",":
                 self.take()
@@ -226,7 +226,7 @@ class KhayyamParser:
 
 def body_is_bodyless(body: Sequence[Token]) -> bool:
     """Whether a method's block holds no content, which is the body-less method
-    the language has: `tp {name} mt (self {owner}) (...) (...) { }`, admitted for
+    the language has: `tp {name} mt ({owner}) (...) (...) { }`, admitted for
     an abstraction's contract and for FFI -- `modules/computer/khayyam/method/method.md`, Body-less
     Methods (FFI and Contracts), and `modules/computer/khayyam/khayyam.md`, Method. A block
     holding something is a method with a body, and no Go interface method has
@@ -447,7 +447,9 @@ def khayyam_parameters(group: str) -> list[tuple[str, str]]:
         parts = item.split()
         if not parts:
             continue
-        parameters.append(("", parts[0]) if len(parts) == 1 else (parts[0], " ".join(parts[1:])))
+        if len(parts) != 1:
+            raise SourceFailure(f"expected a Type reference, got {item.strip()}")
+        parameters.append((parts[0].rsplit(".", 1)[-1], parts[0]))
     return parameters
 
 
