@@ -181,10 +181,7 @@ function signaturePlaces(tokens: Token[], at: number, places: ReferencePlace[]):
     if (close === undefined) return undefined;
     while (at < close) {
       if (tokens[at]!.kind !== "ident") return undefined;
-      const first = readType(tokens, at);
-      if (first === undefined) return undefined;
-      const named = first.end === at + 1 && tokens[first.end]?.kind === "ident";
-      const type = named ? readType(tokens, first.end) : first;
+      const type = readType(tokens, at);
       if (type === undefined || type.end > close) return undefined;
       places.push(type.place);
       at = type.end;

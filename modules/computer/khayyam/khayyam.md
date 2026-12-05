@@ -66,7 +66,7 @@ Membership alone does not specify access authorization, instance creation, stora
 
 #### Declaration and call groups
 
-The `mt` form declares a Method Type with an owner group, an influencing group, and an influenced group, in that order. The owner names the Type to which the Method is attached. The identifier used for the receiver position is an ordinary parameter name; `self` is a convention in examples, not a required keyword. Each call group is part of the signature; either may contain no positions and is still written as a group. A call names its receiver, places the Method name after a single dot, and supplies the influencing and influenced groups in that order. The names influencing and influenced describe positions in this call, not permanent properties of their Types and not promises about allocation, mutation, aliasing, or storage. [Type Method](../type-method/type-method.md) defines the shared meaning of these positions and records which compatibility questions remain open.
+The `mt` form declares a Method Type with three groups in order: owner, influencing, and influenced. Each group lists direct Type references separated by commas. The owner group names the owning Type. The other groups can be empty, and can reference any Type role. For example, `tp Resolve mt (Resolver) (Request_URI) (Resolved_URI, err)`. A call names its receiver and Method, then supplies the two call groups. Runtime bindings belong to the activation and are reached by their declared names.
 
 #### Owner and behavior
 
@@ -94,7 +94,7 @@ A quoted form may appear in an influencing position. The Compiler contract expla
 
 The `ab` form declares an Abstraction Type. Its required Methods are separate Method Type declarations associated with the Abstraction. A composition body, when present, names other Abstraction Types and includes their requirements; it is not an executable Method body. The repository's [Float contract](../../math/protocol/float.kh) is a concrete declaration example.
 
-An Abstraction-owned Method signature names Abstraction Types in its positions. This is a restriction on that Khayyam declaration form, not the general meaning of an Abstraction. A concrete Type may satisfy the contract while retaining its own identity; it does not become an instance of the Abstraction. The shared identity, composition, satisfaction, and behavioral-substitution concepts belong to [Type Abstraction](../type-abstraction/type-abstraction.md).
+An Abstraction-owned Method can name Types of any role in its signature. A Variable Type reference identifies its definition and policies. Structural satisfaction relates independently identified Types and their Methods through the applicable signature contract.
 
 Khayyam has no separate `implements` declaration form. Satisfaction is structural under the declared Method and Type relations. This allows a Type to meet a contract without an additional conformance declaration; the author may not have expressed deliberate intent. The optional intent relation is tooling input and does not change whether the required Methods exist; see [Type Implements](../type-implements/implements.md).
 
@@ -232,7 +232,7 @@ tp CapsuleType cp {
     VariableType
     ...
 }
-tp MethodName mt (receiver OwnerType) (parameter Type, ...) (parameter Type, ...) [ { commands } ]
+tp MethodName mt (OwnerType) (InputType, ...) (OutputType, ...) [ { commands } ]
 tp AbstractionName ab [ {
     AbstractionType
     ...

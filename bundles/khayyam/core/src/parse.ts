@@ -200,10 +200,8 @@ export class Parser {
       return params;
     }
     for (;;) {
-      const first = this.expectTypeReference();
-      const named = !first.includes(".") && this.peek().kind === "ident";
-      const type = named ? this.expectTypeReference() : first;
-      const name = named ? first : first.split(".").at(-1)!;
+      const type = this.expectTypeReference();
+      const name = type.split(".").at(-1)!;
       params.push({ name, type });
       const token = this.peek();
       if (token.kind === "punct" && token.text === ",") {

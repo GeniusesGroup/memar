@@ -8,7 +8,7 @@ ID: "497403"
 This is the rule for the name of the receiver parameter in a Method signature. It is a governance rule of this repository: the [Khayyam guide](../../../../modules/computer/khayyam/khayyam.md#declaration-and-call-groups) states that the receiver identifier is an ordinary parameter name, while this rule states what this repository suggests.
 
 ## The rule
-The owner parameter in `(self {owner})` may use any identifier the grammar accepts. This repository suggests `self` as the name, so method bodies reference the receiver consistently and readers recognize the owner parameter at a glance.
+The owner group directly names the owning Type, as in `(Resolver)`. An execution with a receiver binds that value under the declared Type name in its activation, using the same rule as other signature Type references.
 
 ## Why it exists
 The owner group makes the receiver Type explicit ([Khayyam → Declaration and call groups](../../../../modules/computer/khayyam/khayyam.md#declaration-and-call-groups)); the language does not reserve a spelling for its parameter. A single conventional name reduces friction when moving between files and when tooling generates method bodies.
