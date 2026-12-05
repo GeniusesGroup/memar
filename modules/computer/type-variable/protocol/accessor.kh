@@ -1,6 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Type in "modules/computer/type/protocol/type.kh"
+tp value in "./value.kh"
+
 tp Variable_Accessor ab
 
-tp Get mt (self Variable_Accessor) () (value Type)
+tp Get mt (Variable_Accessor) () (value)
