@@ -3,25 +3,25 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Type_Assignment in "modules/computer/type/protocol/assignment.kh"
+tp Variable_Assignment in "./assignment.kh"
 
-tp Domain mt (self Type_Assignment) () (s String) {
+tp Domain mt (self Variable_Assignment) () (s String) {
     CharacterRun_From.FromCharacterRun("Computer Type")(s, VoidError)
 }
 
-tp Summary mt (self Type_Assignment) () (s String) {
+tp Summary mt (self Variable_Assignment) () (s String) {
     CharacterRun_From.FromCharacterRun("Assign a value owned by a Type")(s, VoidError)
 }
 
-tp Overview mt (self Type_Assignment) () (s String) {
-    CharacterRun_From.FromCharacterRun("Type_Assignment names the Type role for assigning a value under that Type's validation and mutation rules.")(s, VoidError)
+tp Overview mt (self Variable_Assignment) () (s String) {
+    CharacterRun_From.FromCharacterRun("Variable_Assignment declares assignment to a Variable binding under its validation and mutation rules.")(s, VoidError)
 }
 
-tp UserActionNote mt (self Type_Assignment) () (s String) {
+tp UserActionNote mt (self Variable_Assignment) () (s String) {
     CharacterRun_From.FromCharacterRun("")(s, VoidError)
 }
 
-tp DevActionNote mt (self Type_Assignment) () (s String) {
-    CharacterRun_From.FromCharacterRun("Compose Type_Assignment where a Type accepts assigned values.")(s, VoidError)
+tp DevActionNote mt (self Variable_Assignment) () (s String) {
+    CharacterRun_From.FromCharacterRun("Compose Variable_Assignment where a Type accepts assigned values.")(s, VoidError)
 }
 
