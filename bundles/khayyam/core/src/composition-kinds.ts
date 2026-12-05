@@ -19,15 +19,16 @@ export function checkCompositionKinds(unit: Unit, sourceResolver: SourceResolver
     if (!inclusion || inclusion.form !== "tp-in") {
       return { refusal: { outcome: "refuse", reason: "unbound-type-name" } };
     }
-    let target = sources.get(inclusion.path);
+    const path = sourceResolver.path?.(inclusion.path, from.path) ?? inclusion.path;
+    const cacheKey = sourceResolver.path ? path : from.path + "\0" + inclusion.path;
+    let target = sources.get(cacheKey);
     if (!target) {
       const text = sourceResolver.read(inclusion.path, from.path);
       if (text === undefined) return { refusal: { outcome: "refuse", reason: "unresolved-import" } };
-      const path = sourceResolver.path?.(inclusion.path, from.path) ?? inclusion.path;
       const parsed = parseUnit(path, text);
       if (!parsed.ok) return { refusal: { outcome: "refuse", reason: parsed.fault.reason, line: parsed.fault.line } };
       target = parsed.unit;
-      sources.set(inclusion.path, target);
+      sources.set(cacheKey, target);
     }
     if (!target.declarations.some(d => d.name === name)) {
       return { refusal: { outcome: "refuse", reason: "name-not-declared" } };
