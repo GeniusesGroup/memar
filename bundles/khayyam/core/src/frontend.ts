@@ -2,6 +2,7 @@
 
 import { parseUnit } from "./parse.ts";
 import { readCommands, type Command } from "./body.ts";
+import { checkAbstractionSignatures } from "./abstraction-signatures.ts";
 import { checkCompositionKinds } from "./composition-kinds.ts";
 import {
   declaredName,
@@ -127,5 +128,7 @@ export function analyze(
   if (refused) return refused;
   const compositionRefused = checkCompositionKinds(parsed.unit, sourceResolver);
   if (compositionRefused) return compositionRefused;
+  const signatureRefused = checkAbstractionSignatures(parsed.unit, sourceResolver);
+  if (signatureRefused) return signatureRefused;
   return { outcome: "accept", unit: parsed.unit };
 }

@@ -94,7 +94,7 @@ A quoted form may appear in an influencing position. The Compiler contract expla
 
 The `ab` form declares an Abstraction Type. Its required Methods are separate Method Type declarations associated with the Abstraction. A composition body, when present, names other Abstraction Types and includes their requirements; it is not an executable Method body. The repository's [Float contract](../../math/protocol/float.kh) is a concrete declaration example.
 
-An Abstraction-owned Method can name Types of any role in its signature. A Variable Type reference identifies its definition and policies. Structural satisfaction relates independently identified Types and their Methods through the applicable signature contract.
+An Abstraction-owned Method uses direct Type references in its signature. Its influencing and influenced groups refuse a Capsule Type. A Variable Type reference identifies its definition and policies. Structural satisfaction relates independently identified Types and their Methods through the applicable signature contract.
 
 Khayyam has no separate `implements` declaration form. Satisfaction is structural under the declared Method and Type relations. This allows a Type to meet a contract without an additional conformance declaration; the author may not have expressed deliberate intent. The optional intent relation is tooling input and does not change whether the required Methods exist; see [Type Implements](../type-implements/implements.md).
 

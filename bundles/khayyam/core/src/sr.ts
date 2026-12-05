@@ -90,6 +90,7 @@ export type RefusalReason =
   | "unbound-type-name"
   | "capsule-member-not-variable-type"
   | "abstraction-composition-not-abstraction"
+  | "capsule-in-abstraction-signature"
   | "unresolved-type-declaration";
 
 export function declaredName(declaration: Declaration): string {

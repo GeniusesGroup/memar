@@ -17,6 +17,7 @@ const SAYS: Record<RefusalReason, string> = {
   "unbound-type-name": "a type reference no declared or included name answers",
   "capsule-member-not-variable-type": "a Capsule member that does not resolve to a Variable Type",
   "abstraction-composition-not-abstraction": "an Abstraction composition entry that does not resolve to an Abstraction",
+  "capsule-in-abstraction-signature": "a Capsule type used in an Abstraction-owned method signature",
   "unresolved-type-declaration": "a Type declaration whose inclusion chain does not resolve",
 };
 
