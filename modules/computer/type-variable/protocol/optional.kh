@@ -3,8 +3,8 @@
 tp Variable in "./variable.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 
-tp Variable_Value_Absence ab {
+tp Optional ab {
     Variable
 }
 
-tp AllowsValueAbsence mt (self Variable_Value_Absence) () (allowed Boolean)
+tp AllowsValueAbsence mt (self Optional) () (allowed Boolean)
