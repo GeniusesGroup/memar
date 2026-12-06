@@ -136,7 +136,7 @@ class WithServer(unittest.TestCase):
         cls.server.close()
 
 class AnswersAsTheCli(WithServer):
-    CASES = (('content_search', {'patterns': ['guest adapter']}, ['content_search', 'guest adapter']), ('content_find', {'text': 'anything', 'top': 0}, ['content_find', 'anything', '--top', '0']), ('content_get_section', {'file': 'modules/net/srpc/srpc.md', 'heading': 'Abstract'}, ['content_get_section', 'modules/net/srpc/srpc.md', 'Abstract']), ('content_get_section', {'file': 'modules/net/srpc/srpc.md', 'heading': '#abstract', 'hash': True}, ['content_get_section', '--hash', 'modules/net/srpc/srpc.md', '#abstract']), ('content_get_section', {'file': 'modules/net/srpc/srpc.md', 'heading': 'No Such Heading'}, ['content_get_section', 'modules/net/srpc/srpc.md', 'No Such Heading']))
+    CASES = (('text_search', {'patterns': ['guest adapter']}, ['text_search', 'guest adapter']), ('text_find', {'text': 'anything', 'top': 0}, ['text_find', 'anything', '--top', '0']), ('content_get_section', {'file': 'modules/net/srpc/srpc.md', 'heading': 'Abstract'}, ['content_get_section', 'modules/net/srpc/srpc.md', 'Abstract']), ('content_get_section', {'file': 'modules/net/srpc/srpc.md', 'heading': '#abstract', 'hash': True}, ['content_get_section', '--hash', 'modules/net/srpc/srpc.md', '#abstract']), ('content_get_section', {'file': 'modules/net/srpc/srpc.md', 'heading': 'No Such Heading'}, ['content_get_section', 'modules/net/srpc/srpc.md', 'No Such Heading']))
 
     def test_every_answer_is_the_clis_byte_for_byte(self):
         for name, arguments, argv in self.CASES:
@@ -166,12 +166,12 @@ class ToolsAreTheVerbs(WithServer):
 
     def test_each_tool_takes_what_its_verb_takes(self):
         tools = {tool['name']: tool for tool in self.server.request('tools/list')['tools']}
-        find = tools['content_find']['inputSchema']
+        find = tools['text_find']['inputSchema']
         self.assertEqual(find['required'], ['text'])
         self.assertEqual(find['properties']['top']['type'], 'integer')
         self.assertEqual(find['properties']['no_links']['type'], 'boolean')
         self.assertNotIn('stdin', find['properties'])
-        self.assertIn('ranked by word similarity', tools['content_find']['description'])
+        self.assertIn('ranked by word similarity', tools['text_find']['description'])
 
 class LegacyMCPServeHasNoWorkerAPI(unittest.TestCase):
 
@@ -222,14 +222,14 @@ class ArgumentsAsTyped(unittest.TestCase):
         cls.tools = {tool.name: tool for tool in _tools.tools(parser)}
 
     def test_switches_values_and_lists(self):
-        self.assertEqual(_tools.argv(self.tools['content_find'], {'text': 'a b', 'top': 2, 'no_links': True})[0], ['content_find', '--top=2', '--no-links', 'a b'])
-        self.assertEqual(_tools.argv(self.tools['content_search'], {'patterns': ['-x', 'y']})[0], ['content_search', '--', '-x', 'y'])
+        self.assertEqual(_tools.argv(self.tools['text_find'], {'text': 'a b', 'top': 2, 'no_links': True})[0], ['text_find', '--top=2', '--no-links', 'a b'])
+        self.assertEqual(_tools.argv(self.tools['text_search'], {'patterns': ['-x', 'y']})[0], ['text_search', '--', '-x', 'y'])
 
     def test_what_does_not_fit_is_refused_by_name(self):
         with self.assertRaisesRegex(_tools.Refused, 'no argument named nothing'):
-            _tools.argv(self.tools['content_find'], {'text': 'a', 'nothing': 1})
+            _tools.argv(self.tools['text_find'], {'text': 'a', 'nothing': 1})
         with self.assertRaisesRegex(_tools.Refused, 'true or false'):
-            _tools.argv(self.tools['content_find'], {'text': 'a', 'no_links': 'yes'})
+            _tools.argv(self.tools['text_find'], {'text': 'a', 'no_links': 'yes'})
 
 def _declared_tools():
     import argparse

@@ -387,7 +387,7 @@ class RouterNamesNoVerb(unittest.TestCase):
     def test_no_declared_verb_word_is_routing_data_in_the_router(self) -> None:
         paths = declared()
         verbs = {path[0] for path in paths}
-        self.assertTrue({'content_search', 'memar_install', 'task_ensure', 'memar_update'} <= verbs, verbs)
+        self.assertTrue({'text_search', 'memar_install', 'task_ensure', 'memar_update'} <= verbs, verbs)
         tree = ast.parse(LAUNCHER.read_text(encoding='utf-8'))
         docstring = tree.body[0].value if isinstance(tree.body[0], ast.Expr) else None
         epilog = next(
@@ -432,7 +432,7 @@ class HelpListsTheServices(unittest.TestCase):
         completed = launch('--help')
         self.assertEqual(completed.returncode, 0)
         out = completed.stdout.decode('utf-8')
-                self.assertNotIn('content_search', out)
+                self.assertNotIn('text_search', out)
 
 class HelpStatesItsOwnWork(unittest.TestCase):
 
@@ -449,7 +449,7 @@ class EveryHelpAnswers(unittest.TestCase):
 
     def test_representative_flat_service_help_is_registered_under_its_public_name(self) -> None:
         parser, _ = memar.assemble(memar.services())
-        for name in ('content_search', 'task_ensure', 'memar_update'):
+        for name in ('text_search', 'task_ensure', 'memar_update'):
             with self.subTest(verb=name):
                 out = io.StringIO()
                 with contextlib.redirect_stdout(out), self.assertRaises(SystemExit) as exited:
@@ -528,7 +528,7 @@ class HelpCarriesMemarNotTheRouter(unittest.TestCase):
         for phrase in self.MECHANISM:
             with self.subTest(phrase=phrase):
                 self.assertNotIn(phrase, self.text)
-        self.assertNotIn('content_search', self.text)
+        self.assertNotIn('text_search', self.text)
 
     def test_the_mechanism_is_in_the_docstring_the_implementer_reads(self) -> None:
         for phrase in ('memar_adaptor', 'routes and nothing else', 'describe(verbs)'):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules/knowledge/text/services/index.py — the index `memar content find` ranks: the sections of the checkout's content, scored by word similarity.
+"""modules/knowledge/text/services/index.py — the index `memar text_find` ranks: the sections of the checkout's content, scored by word similarity.
 
 **The corpus is the one `content_corpus` names**, the same as `search`'s, so no verb sees a narrower
 or a wider world than the verb beside it. Its units are each Markdown section, from its heading to
@@ -193,7 +193,7 @@ def _read(path: str, file: PurePath, text: str) -> Read:
 def _digest(text: str) -> str:
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
-def _read_kept(kept: dict[str, Kept], path: str, file: Path) -> Read:
+def _read_kept(kept: dict[str, Kept], path: str, file: Path, watch_root: Path) -> Read:
     """FILE's read, from KEPT when its stat says it is unchanged; read again, and kept, when not."""
     status = file.stat()
     now = time.time_ns()
@@ -201,11 +201,11 @@ def _read_kept(kept: dict[str, Kept], path: str, file: Path) -> Read:
     if found and found.size == status.st_size and (found.modified == status.st_mtime_ns):
         if found.read_at - found.modified >= RACY_SECONDS * 1000000000:
             return found.read
-        text = read_text(file)
+        text = read_text(file, watch_root)
         digest = _digest(text)
         read = found.read if digest == found.digest else _read(path, file, text)
     else:
-        text = read_text(file)
+        text = read_text(file, watch_root)
         digest = _digest(text)
         read = _read(path, file, text)
     kept[path] = Kept(status.st_size, status.st_mtime_ns, now, digest, read)
@@ -225,7 +225,7 @@ def _task_reads(root: Path, kept: dict[str, Kept] | None) -> tuple[list[tuple[st
     missing = []
     for record in records:
         if record.file is not None:
-            read = _read(record.path, PurePosixPath(record.path), read_text(record.file)) if kept is None else _read_kept(kept, record.path, record.file)
+            read = _read(record.path, PurePosixPath(record.path), read_text(record.file, root)) if kept is None else _read_kept(kept, record.path, record.file, root)
             if '\x00' not in read.text:
                 reads[record.path] = read
         elif kept is not None and record.path in kept and (kept[record.path].digest == record.blob):
@@ -257,7 +257,7 @@ def build(root: Path, sources=None) -> Index:
     reads: list[tuple[str, Read]] = []
     for file in content_files(root, chosen):
         path = file.relative_to(root).as_posix()
-        reads.append((path, _read(path, file, read_text(file)) if kept is None else _read_kept(kept, path, file)))
+        reads.append((path, _read(path, file, read_text(file, root)) if kept is None else _read_kept(kept, path, file, root)))
     notes: list[str] = []
     if CorpusSource.TASKS in chosen:
         tasks_kept = None if _kept is None else _kept.setdefault(_tasks_key(root), {})

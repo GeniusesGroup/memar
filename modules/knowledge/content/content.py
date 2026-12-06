@@ -3,17 +3,13 @@
 
 """modules/knowledge/content/content.py — the written content of a Memar checkout: read it, relate it, audit it, write it.
 
-Reached as flat calls (`content_search`, `content_find`, …): CLI and MCP share
-one name. Each verb is declared by its own service file, kept in the module
-whose subject the act is: the text module for search and ranking, the Markdown
-module for what is a section or a link, the documentation module for the
-changelog, the questions and the check, the filesystem module for putting text
-into a file. This folder keeps `resolve-path` and `path`, the two verbs that
-turn a reference into a file, and the reference they share (owner, 2026-10-24).
+Neighbouring domains expose their own flat calls (`text_search`, `text_find`,
+`text_edit`, `text_write`, Markdown section faces, documentation check, …).
+This folder keeps `resolve-path` and `path`, the two verbs that turn a
+reference into a file, and the reference they share (owner, 2026-10-24).
 Usage is the interface; each call's own `--help` is the authority for what it
-accepts. List every call with `memar memar_commands`. What is left here is what
-a help text cannot carry: why this domain exists, what its boundary is, and what
-it cannot do.
+accepts. What is left here is what a help text cannot carry: why this domain
+exists, what its boundary is, and what it cannot do.
 
 **The boundary is the whole checkout, not `docs/`.** The written content of a
 Memar repository is not only its Markdown: `modules/` holds the model
@@ -44,4 +40,4 @@ and the repository test are reached inside the verb that uses them.
 """
 from __future__ import annotations
 VERB = 'content'
-# No `describe`: public calls are flat (`content_search`, …). List them with `memar memar_commands`.
+# No `describe`: path/resolve-path declare their own flat faces.

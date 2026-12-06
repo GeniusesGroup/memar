@@ -51,7 +51,7 @@ tp UserActionNote mt (self Error_Memar_Fs_NotNamed) () (s String) {
 }
 
 tp DevActionNote mt (self Error_Memar_Fs_NotNamed) () (s String) {
-    CharacterRun_From.FromCharacterRun("The detail names which is missing. The verb `memar content_edit` only; the other verbs state their required arguments in their signatures and raise nothing of this kind.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The detail names which is missing. The verb `memar text_edit` only; the other verbs state their required arguments in their signatures and raise nothing of this kind.")(s, VoidError)
 }
 
 tp Domain mt (self Error_Memar_Fs_ContentOfTask) () (s String) {
@@ -71,7 +71,7 @@ tp UserActionNote mt (self Error_Memar_Fs_ContentOfTask) () (s String) {
 }
 
 tp DevActionNote mt (self Error_Memar_Fs_ContentOfTask) () (s String) {
-    CharacterRun_From.FromCharacterRun("Nothing was written. The verbs `memar content_edit` and `memar content_write`.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Nothing was written. The verbs `memar text_edit` and `memar text_write`.")(s, VoidError)
 }
 
 tp Domain mt (self Error_Memar_Fs_NotAFolder) () (s String) {
@@ -131,7 +131,7 @@ tp UserActionNote mt (self Error_Memar_Fs_ScratchInTaskFolder) () (s String) {
 }
 
 tp DevActionNote mt (self Error_Memar_Fs_ScratchInTaskFolder) () (s String) {
-    CharacterRun_From.FromCharacterRun("Nothing was written. The detail names the folder where the scratch file belongs. The verb `memar content_write`.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Nothing was written. The detail names the folder where the scratch file belongs. The verb `memar text_write`.")(s, VoidError)
 }
 
 tp Domain mt (self Error_Memar_Fs_LinkExists) () (s String) {
@@ -211,5 +211,5 @@ tp UserActionNote mt (self Error_Memar_Fs_RootUnresolved) () (s String) {
 }
 
 tp DevActionNote mt (self Error_Memar_Fs_RootUnresolved) () (s String) {
-    CharacterRun_From.FromCharacterRun("Nothing was guessed and nothing was written. The detail says to record a root by installing, or to run from inside a checkout. The verbs `memar content_edit` and `memar content_write`.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Nothing was guessed and nothing was written. The detail says to record a root by installing, or to run from inside a checkout. The verbs `memar text_edit` and `memar text_write`.")(s, VoidError)
 }

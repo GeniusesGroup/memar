@@ -3,7 +3,7 @@
 
 """modules/knowledge/text/primitive/corpus_source.py — where the content a verb reads is read from, declared once.
 
-`memar content find` and `memar content search` read a corpus, and the agent says which
+`memar text_find` and `memar text_search` read a corpus, and the agent says which
 sources it is made of with `--from`, once per source; without it, the documents and the code,
 as before the flag existed. The tasks are a source of their own because what a task
 wrote is that task's claim, never a ruling: a reader asks for them by name and a hit from
@@ -14,7 +14,7 @@ text that names them asks it
 """
 from __future__ import annotations
 from importlib import import_module
-_m_git_records = import_module('bundles.memar_git.services._git_records')
+_m_git_records = import_module('bundles.memar_adaptor.git.services._git_records')
 reference = _m_git_records.reference
 import argparse
 from enum import Enum

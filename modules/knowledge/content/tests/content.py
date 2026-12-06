@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for flat content calls (`content_search`, …).
+"""Tests for flat content calls (`text_search`, …).
 
     python modules/knowledge/content/tests/content.py
 
@@ -57,11 +57,11 @@ class FlatContentCalls(unittest.TestCase):
         self.assertNotEqual(asked.returncode, 0, asked.stderr)
         self.assertIn('invalid choice', asked.stderr.decode('utf-8', 'replace'))
 
-    def test_content_search_is_a_verb_of_memar(self) -> None:
+    def test_text_search_is_a_verb_of_memar(self) -> None:
         asked = run_memar('--help')
         self.assertEqual(asked.returncode, 0, asked.stderr)
         shown = asked.stdout.decode('utf-8', 'replace')
-        self.assertIn('content_search', ' '.join(shown.split()))
+        self.assertIn('text_search', ' '.join(shown.split()))
 
 class RootVerbIsNotHere(unittest.TestCase):
 

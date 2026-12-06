@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for `memar content find` and the index it ranks, in `modules/knowledge/text/services/content_find.py` and `modules/knowledge/text/services/index.py`.
+"""Tests for `memar text_find` and the index it ranks, in `modules/knowledge/text/services/text_find.py` and `modules/knowledge/text/services/index.py`.
 
-    python modules/knowledge/text/tests/content_find.py
+    python modules/knowledge/text/tests/text_find.py
 
 The subject is the retrieval of proposal v3, sections 10.1 to 10.4: sections of the checkout's
 content ranked by word similarity to a query, for what no normative-references list reaches.
@@ -32,8 +32,8 @@ What is pinned, and what each pin is for:
   Output     The first line says the output is informative and where the normative references of
              an act are printed; a hit is one line: root, path and anchor, heading, the first
              sentence cut at 160 characters with links reduced to their text, and the hash of the
-             section as `memar content get-section --hash` prints it; a `.kh` hit is marked.
-  Command    `memar content find` answers on the real tree, takes `--top`, `--no-links` and a
+             section as `memar content_get_section --hash` prints it; a `.kh` hit is marked.
+  Command    `memar text_find` answers on the real tree, takes `--top`, `--no-links` and a
              project, and refuses a folder that is no checkout.
   Index      The index is built in memory on each call and keeps nothing between calls; its
              docstring carries the TODO for the Memar server.
@@ -56,13 +56,13 @@ SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
-from modules.knowledge.text.services.content_find import INFORMATIVE, find_lines
+from modules.knowledge.text.services.text_find import INFORMATIVE, find_lines
 from modules.knowledge.text.services.index import build
 _m_content_section = plugable_load('computer.codec.markdown.services.content_section')
 by_anchor = _m_content_section.by_anchor
 section_hash = _m_content_section.section_hash
 ROOT = SCRIPTS.parent.parent
-LAUNCHER = SCRIPTS / 'memar'
+LAUNCHER = SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar'
 LONG = 'Word ' * 80
 DOCS = {'docs/alpha.md': 'Before any heading, the preamble speaks of lanterns.\n\n# Alpha\n\nAlpha intro.\n\n## Harbor Tides\n\nHarbor tides are read before sailing. See [the beacon](beta.md#beacon) for signals.\n\n### Deep Tide Tables\n\nTide tables, kept by the harbor master.\n\n## Other\n\nOne passing mention of harbor.\n\n```\n# Not A Heading\n```\n\n## Other\n\nSecond other.\n', 'docs/beta.md': '# Beta\n\n## Beacon\n\nThe beacon is lit at dusk. See [Harbor Tides](alpha.md#harbor-tides).\n\n## Fog Horn\n\nThe horn sounds in fog.\n', 'docs/crowd.md': '# Crowd\n\n## Gull One\n\ngull gull gull\n\n## Gull Two\n\ngull gull\n\n## Gull Three\n\ngull\n', 'docs/long.md': f'# Long\n\n## Wordy\n\nThe [first link](beta.md#beacon) sentence is {LONG}and ends here. Next sentence.\n', 'docs/gamma.md': '# Gamma\n\n## Misc\n\nA passing mention of harbor, once.\n', 'docs/model.kh': 'declaration of a lighthouse keeper\n'}
 
@@ -148,7 +148,7 @@ class Output(Fixture):
     def test_the_first_line_says_it_is_informative_and_where_the_references_are(self) -> None:
         first = self.lines('harbor')[0]
         self.assertEqual(first, INFORMATIVE)
-        self.assertTrue(first.startswith('informative: ranked by word similarity; the normative references of an act are printed by `memar content get-act-context`'))
+        self.assertTrue(first.startswith('informative: ranked by word similarity; the normative references of an act are printed by `memar agency_get_act_context`'))
 
     def test_a_hit_is_root_path_anchor_heading_first_sentence_and_the_sections_hash(self) -> None:
         line, = [each for each in self.lines('fog horn', top=1) if '#fog-horn' in each]

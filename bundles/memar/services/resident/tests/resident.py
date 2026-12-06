@@ -129,7 +129,7 @@ class ResidentServesConcurrentCalls(WithResident):
     def test_input_reaches_only_the_call_that_reads_it(self) -> None:
         self.start()
         target = self.state / 'piped.txt'
-        result = cli(['content_write', '--create', str(target)], self.env, b'from a pipe\n')
+        result = cli(['text_write', '--create', str(target)], self.env, b'from a pipe\n')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(target.read_text(encoding='utf-8').strip(), 'from a pipe')
 
@@ -175,6 +175,34 @@ class ResidentLifecycleIsIndependent(WithResident):
         gateway.connections_active -= 1
         self.assertTrue(gateway._reserve_connection())
         self.assertEqual(gateway.connections_active, gateway_module.MAX_CONNECTIONS)
+
+    def test_http_update_schedules_one_release_handoff(self) -> None:
+        from unittest.mock import Mock, patch
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        gateway = gateway_module.Gateway(TOP)
+        gateway.resident.release = 'old'
+        thread = Mock()
+        with patch.object(gateway_module.resident_client, 'current_release', return_value='new'), patch.object(gateway_module.threading, 'Thread', return_value=thread) as make_thread:
+            gateway._maybe_schedule_http_release_handoff()
+            gateway._maybe_schedule_http_release_handoff()
+        self.assertTrue(gateway.stopping.is_set())
+        self.assertEqual(make_thread.call_count, 1)
+        thread.start.assert_called_once_with()
+
+    def test_http_release_handoff_waits_until_both_faces_are_drained(self) -> None:
+        from unittest.mock import patch
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        gateway = gateway_module.Gateway(TOP)
+        gateway.connections_active = 1
+        gateway.http_active = 1
+
+        def finish_calls(seconds):
+            gateway.connections_active = 0
+            gateway.http_active = 0
+
+        with patch.object(gateway_module.time, 'sleep', side_effect=finish_calls), patch.object(gateway_module.resident_client, 'await_gateway', return_value=True) as await_gateway:
+            gateway._replace_after_release_drain()
+        await_gateway.assert_called_once_with(TOP)
 
     def test_gateway_terminates_and_reaps_its_owned_maintenance_children(self) -> None:
         from unittest.mock import Mock
@@ -260,17 +288,121 @@ class ResidentLifecycleIsIndependent(WithResident):
         request = (b'POST /mcp HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer ' +
                    gateway.token.encode('ascii') + b'\r\nContent-Type: application/json\r\nContent-Length: ' +
                    str(len(message)).encode('ascii') + b'\r\n\r\n' + message)
+        handoff_scheduled = threading.Event()
         try:
-            with patch.object(gateway, 'invoke', return_value={'line': '{"jsonrpc":"2.0","id":1,"result":{}}'}):
+            with patch.object(gateway, 'invoke', return_value={'line': '{"jsonrpc":"2.0","id":1,"result":{}}'}), patch.object(gateway, '_maybe_schedule_http_release_handoff', side_effect=handoff_scheduled.set):
                 with socket.create_connection(('127.0.0.1', port), timeout=3) as connection:
                     connection.sendall(request)
-                    response = connection.recv(4096)
+                    chunks = []
+                    while True:
+                        chunk = connection.recv(4096)
+                        if not chunk:
+                            break
+                        chunks.append(chunk)
+                    response = b''.join(chunks)
             self.assertIn(b'Connection: close', response)
+            self.assertTrue(handoff_scheduled.is_set(), 'HTTP update did not schedule its post-response handoff')
         finally:
             server.shutdown()
             server.server_close()
             gateway.http_thread.join(timeout=5)
         self.assertFalse(gateway.http_thread.is_alive())
+
+    def test_http_auth_uses_the_latest_token_published_in_the_shared_locator(self) -> None:
+        import json
+        from unittest.mock import patch
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        endpoint = import_module('machine.mcp_endpoint')
+        published = 'c' * 64
+        with patch.object(gateway_module.resident_client, 'state_of', side_effect=[None, {'token': published}]), patch.object(endpoint, 'port') as endpoint_port:
+            gateway = gateway_module.Gateway(TOP)
+            with socket.socket() as probe:
+                probe.bind(('127.0.0.1', 0))
+                port = probe.getsockname()[1]
+            endpoint_port.return_value = port
+            server = gateway._start_http()
+            message = json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'ping'}).encode('utf-8')
+            request = (b'POST /mcp HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer ' +
+                       published.encode('ascii') + b'\r\nContent-Type: application/json\r\nContent-Length: ' +
+                       str(len(message)).encode('ascii') + b'\r\n\r\n' + message)
+            try:
+                with patch.object(gateway, 'invoke', return_value={'line': '{"jsonrpc":"2.0","id":1,"result":{}}'}):
+                    with socket.create_connection(('127.0.0.1', port), timeout=3) as connection:
+                        connection.sendall(request)
+                        response = connection.recv(4096)
+                self.assertTrue(response.startswith(b'HTTP/1.1 200'), response[:100])
+            finally:
+                server.shutdown()
+                server.server_close()
+                gateway.http_thread.join(timeout=5)
+
+    def test_http_auth_reads_the_installed_locator_when_state_override_is_stale(self) -> None:
+        import json
+        from unittest.mock import patch
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        endpoint = import_module('machine.mcp_endpoint')
+        published = 'd' * 64
+        with tempfile.TemporaryDirectory(dir=suite_scratch()) as scratch:
+            app = Path(scratch) / 'app'
+            locator = app / '.resident'
+            locator.mkdir(parents=True)
+            (locator / 'state.json').write_text(json.dumps({'token': published, 'port': 1}), encoding='utf-8')
+            with patch.object(gateway_module.resident_client, 'state_of', return_value=None), \
+                 patch.dict(gateway_module.os.environ, {'MEMAR_APP': str(app)}), \
+                 patch.object(endpoint, 'port') as endpoint_port:
+                gateway = gateway_module.Gateway(TOP)
+                with socket.socket() as probe:
+                    probe.bind(('127.0.0.1', 0))
+                    port = probe.getsockname()[1]
+                endpoint_port.return_value = port
+                server = gateway._start_http()
+                message = json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'ping'}).encode('utf-8')
+                request = (b'POST /mcp HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer ' +
+                           published.encode('ascii') + b'\r\nContent-Type: application/json\r\nContent-Length: ' +
+                           str(len(message)).encode('ascii') + b'\r\n\r\n' + message)
+                try:
+                    with patch.object(gateway, 'invoke', return_value={'line': '{"jsonrpc":"2.0","id":1,"result":{}}'}):
+                        with socket.create_connection(('127.0.0.1', port), timeout=3) as connection:
+                            connection.sendall(request)
+                            response = connection.recv(4096)
+                    self.assertTrue(response.startswith(b'HTTP/1.1 200'), response[:100])
+                finally:
+                    server.shutdown()
+                    server.server_close()
+                    gateway.http_thread.join(timeout=5)
+
+    def test_http_get_and_delete_answer_405_without_sse(self) -> None:
+        from unittest.mock import patch
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        endpoint = import_module('machine.mcp_endpoint')
+        gateway = gateway_module.Gateway(TOP)
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            port = probe.getsockname()[1]
+        with patch.object(endpoint, 'port', return_value=port):
+            server = gateway._start_http()
+        try:
+            for method in (b'GET', b'DELETE'):
+                with socket.create_connection(('127.0.0.1', port), timeout=3) as connection:
+                    connection.sendall(method + b' /mcp HTTP/1.1\r\nHost: localhost\r\n\r\n')
+                    response = connection.recv(4096)
+                self.assertTrue(response.startswith(b'HTTP/1.1 405'), response[:80])
+                self.assertIn(b'Allow: POST', response)
+        finally:
+            server.shutdown()
+            server.server_close()
+            gateway.http_thread.join(timeout=5)
+
+    def test_capability_token_reuses_prior_state(self) -> None:
+        from unittest.mock import patch
+        gateway_module = import_module('bundles.memar.services.resident.services.gateway')
+        prior = 'a' * 64
+        with patch.object(gateway_module.resident_client, 'state_of', return_value={'port': 1, 'token': prior}):
+            self.assertEqual(gateway_module.capability_token(TOP), prior)
+        with patch.object(gateway_module.resident_client, 'state_of', return_value=None):
+            minted = gateway_module.capability_token(TOP)
+        self.assertEqual(len(minted), 64)
+        self.assertNotEqual(minted, prior)
 
 
 if __name__ == '__main__':
