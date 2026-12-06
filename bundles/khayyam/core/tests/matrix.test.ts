@@ -38,7 +38,7 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
   ["modules/process/control-flow/protocol/panic-recovery.kh", "accept"],
   ["modules/time/duration/nano-in-second.kh", "accept"],
   ["modules/math/type/protocol/identifiers.kh", "accept"],
-  ["modules/math/type/protocol/types-registry.kh", "accept"],
+  ["modules/math/type/protocol/types.kh", "accept"],
   ["modules/computer/adt/hash_table/protocol/accessor.kh", "accept"],
   ["modules/net/srpc/protocol/srpc.kh", "accept"],
   ["modules/math/float/float-32.kh", "accept"],
