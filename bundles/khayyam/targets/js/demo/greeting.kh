@@ -14,7 +14,7 @@ tp Text cp {
     text
 }
 
-tp Print mt (self Text) () ()
+tp Print mt (Text) () ()
 tp greeting vr { Text }
 
 
@@ -22,9 +22,9 @@ tp Greeter cp {
     greeting
 }
 
-tp Announce mt (self Greeter) () ()
+tp Announce mt (Greeter) () ()
 
-tp Greet mt (self Greeter) (greeting Text) () {
-    self.Announce()()
+tp Greet mt (Greeter) (greeting) () {
+    Greeter.Announce()()
     greeting.Print()()
 }
