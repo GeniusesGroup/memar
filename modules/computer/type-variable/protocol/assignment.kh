@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp new-value in "./new-value.kh"
-tp err in "modules/process/error/protocol/err.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 tp Variable_Assignment ab
 

@@ -17,7 +17,7 @@ tp Compare mt (String) (str) (NumberOfElement)
 
 tp Equivalence mt (String) (str) (Boolean)
 
-tp str in "./str.kh"
+tp str in "../primitive/str.kh"
 
 tp String ab {
     Dynamic_String_Character
