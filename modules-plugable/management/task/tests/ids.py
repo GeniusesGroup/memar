@@ -33,6 +33,7 @@ What is pinned, and what each pin is for:
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
 from __future__ import annotations
+BUDGET_SECONDS = 20
 from importlib import import_module
 import argparse
 import contextlib
@@ -52,14 +53,14 @@ task_source = import_module('modules-plugable.management.task.services.ids_sourc
 task_list = import_module('modules-plugable.management.task.services.list')
 task_errors = import_module('modules-plugable.management.task.errors.errors')
 IDS = [f'2026100{day}-T000000Z-1' for day in range(1, 8)]
-LISTS = Label('lists', '0a0a0a0a-0a0a-7a0a-8a0a-0a0a0a0a0a0a')
-BLOCKED = Label('Blocked', '01a14a04-6528-7000-8000-000000000001')
+LISTS = Label('lists', '19921203-T165528.380795402Z-8A0A0A0A0A0A0A0A')
+BLOCKED = Label('Blocked', '19730921-T104728.025817088Z-8000000000000001')
 
 class Fixture(unittest.TestCase):
 
     def setUp(self) -> None:
         self.rows: list = []
-        patched = unittest.mock.patch.object(task_source, 'records_rows', side_effect=lambda project=None: list(self.rows))
+        patched = unittest.mock.patch.object(task_source, 'records_rows', side_effect=lambda project=None, **kwargs: list(self.rows))
         patched.start()
         self.addCleanup(patched.stop)
 
@@ -82,6 +83,54 @@ class Fixture(unittest.TestCase):
         return out.getvalue()
 
 class Paged(Fixture):
+
+    def test_mixed_identifier_spellings_page_in_identity_order(self) -> None:
+        old = '20261117-T124949Z-1'
+        adopt = import_module('modules.identity.identifier.adopt').adopt_task_id
+        readable = import_module('modules.identity.identifier.readable').encode_readable
+        raw = adopt(old)
+        later = readable((int.from_bytes(raw[:8], 'big') + 1).to_bytes(8, 'big') + raw[8:])
+        self.task(old)
+        self.task(later)
+        first = self.page(limit=1)
+        self.assertEqual(first.ids, (later,))
+        self.assertEqual(self.page(limit=1, after=first.next).ids, (old,))
+
+    def test_readable_identifier_can_be_used_as_a_page_token(self) -> None:
+        newer = '20261117-T124949.123456790Z-17BA988ED5072891'
+        older = '20261117-T124949.123456789Z-17BA988ED5072891'
+        self.task(newer)
+        self.task(older)
+        first = self.page(limit=1)
+        self.assertEqual(first.next, newer)
+        self.assertEqual(self.page(limit=1, after=first.next).ids, (older,))
+
+    def test_historical_nanosecond_id_can_be_used_as_a_page_token(self) -> None:
+        newer = '36512-18dc82c1f91379a4'
+        older = '34852-18dc8080b906c944-0'
+        self.task(newer)
+        self.task(older)
+        first = self.page(limit=1)
+        self.assertEqual(first.next, newer)
+        self.assertEqual(self.page(limit=1, after=first.next).ids, (older,))
+
+    def test_binary_identifier_text_can_be_used_as_a_page_token(self) -> None:
+        readable = import_module('modules.identity.identifier.readable')
+        spelling = import_module('modules.identity.identifier.spelling')
+        newer = spelling.text(readable.decode_readable('20261117-T124949.123456790Z-17BA988ED5072891'))
+        older = spelling.text(readable.decode_readable('20261117-T124949.123456789Z-17BA988ED5072891'))
+        self.task(newer)
+        self.task(older)
+        first = self.page(limit=1)
+        self.assertEqual(first.next, newer)
+        self.assertEqual(self.page(limit=1, after=first.next).ids, (older,))
+
+    def test_a_returned_historical_name_can_be_used_as_a_page_token(self) -> None:
+        self.task('A')
+        self.task('C')
+        first = self.page(limit=1)
+        self.assertEqual(first.next, 'C')
+        self.assertEqual(self.page(limit=1, after=first.next).ids, ('A',))
 
     def test_a_page_holds_at_most_the_limit_newest_first(self) -> None:
         self.make_all()
@@ -142,7 +191,55 @@ class Narrowed(Fixture):
         self.assertEqual(list(self.page(label='lists').ids), [IDS[0]])
         self.assertEqual(list(self.page(label=LISTS.id).ids), [IDS[0]])
 
+class SourceCall(unittest.TestCase):
+
+    def test_status_filter_does_not_read_unrelated_labels(self) -> None:
+        project = Path('/work')
+        task = task_list.Task('20261129-T082855.780691000Z-5A5CA8BCA3E7AADC', True, {'title': 'T'})
+        with unittest.mock.patch.object(task_source, 'find_tasks', return_value=[task]), unittest.mock.patch.object(task_source, 'project_for', return_value=project), unittest.mock.patch.object(task_source, 'read_status_keys', return_value={task.id: 'active'}), unittest.mock.patch.object(task_source, 'read_labels', side_effect=ValueError('unreadable unrelated label')) as read:
+            page = task_ids.ids_page(label='Active', project=project)
+        self.assertEqual(page.ids, (task.id,))
+        read.assert_not_called()
+
+    def test_label_lookup_is_asked_for_only_when_filtering_by_label(self) -> None:
+        with unittest.mock.patch.object(task_ids._m_source, "records_rows", return_value=[]) as read:
+            task_ids.ids_page(conversation=IDS[0])
+        self.assertFalse(read.call_args.kwargs["include_labels"])
+        with unittest.mock.patch.object(task_ids._m_source, "records_rows", return_value=[]) as read:
+            task_ids.ids_page(label="blocked")
+        self.assertFalse(read.call_args.kwargs["include_labels"])
+        with unittest.mock.patch.object(task_ids._m_source, "records_rows", return_value=[]) as read:
+            task_ids.ids_page(label="lists")
+        self.assertTrue(read.call_args.kwargs["include_labels"])
+
+
 class Rows(unittest.TestCase):
+
+    def test_labels_are_not_read_when_the_page_needs_only_ids(self) -> None:
+        project = Path("/work")
+        task = task_list.Task(IDS[0], True, {"title": "T", "project": "/work"})
+        with unittest.mock.patch.object(task_source, "find_tasks", return_value=[task]), unittest.mock.patch.object(task_source, "project_for", return_value=project), unittest.mock.patch.object(task_source, "read_labels") as read:
+            rows = task_source.records_rows(project=project, include_status=False, include_labels=False)
+        self.assertEqual(rows[0].labels, ())
+        read.assert_not_called()
+
+    def test_explicit_project_supplies_context_when_task_has_no_project_field(self) -> None:
+        project = Path('/work')
+        task = task_list.Task(IDS[0], True, {'title': 'T'})
+        with unittest.mock.patch.object(task_source, 'find_tasks', return_value=[task]), unittest.mock.patch.object(task_source, 'project_for', side_effect=lambda task, explicit=None: explicit), unittest.mock.patch.object(task_source, 'read_labels', return_value=(LISTS,)), unittest.mock.patch.object(task_source, 'read_status_keys', return_value={IDS[0]: 'blocked'}):
+            rows = task_source.records_rows(project=project)
+        self.assertEqual({held.title for held in rows[0].labels}, {'lists', 'Blocked'})
+
+    def test_filters_before_reading_status_and_skips_it_when_not_requested(self) -> None:
+        first = task_list.Task(IDS[0], True, {'title': 'Alpha', 'project': ''})
+        second = task_list.Task(IDS[1], True, {'title': 'Beta', 'project': ''})
+        with unittest.mock.patch.object(task_source, 'find_tasks', return_value=[first, second]), unittest.mock.patch.object(task_source, 'read_status_keys', return_value={IDS[1]: 'blocked'}) as read:
+            rows = task_source.records_rows(words='beta', include_status=False)
+            self.assertEqual([row.id for row in rows], [IDS[1]])
+            read.assert_not_called()
+            rows = task_source.records_rows(words='beta', include_status=True)
+            self.assertEqual([row.id for row in rows], [IDS[1]])
+            self.assertEqual(read.call_count, 1)
 
     def test_a_status_is_read_as_a_label(self) -> None:
         self.assertEqual([held.title for held in task_source.status_label('blocked')], ['Blocked'])
@@ -150,8 +247,8 @@ class Rows(unittest.TestCase):
         self.assertEqual(task_source.status_label('no-such-status'), ())
 
     def test_a_row_carries_its_plans_labels_and_its_status_label(self) -> None:
-        task = task_list.Task(IDS[0], True, {'title': 'T', 'project': '/work', 'labels': '  - lists(0a0a0a0a-0a0a-7a0a-8a0a-0a0a0a0a0a0a)'}, 'blocked')
-        with unittest.mock.patch.object(task_source, 'find_tasks', return_value=[task]):
+        task = task_list.Task(IDS[0], True, {'title': 'T', 'project': '/work', 'labels': '  - lists(19921203-T165528.380795402Z-8A0A0A0A0A0A0A0A)'}, 'blocked')
+        with unittest.mock.patch.object(task_source, 'find_tasks', return_value=[task]), unittest.mock.patch.object(task_source, 'read_status_keys', return_value={IDS[0]: 'blocked'}), unittest.mock.patch.object(task_source, 'read_labels', return_value=(LISTS,)):
             row = task_source.records_rows()[0]
         self.assertEqual(row.id, IDS[0])
         self.assertEqual({held.title for held in row.labels}, {'lists', 'Blocked'})
@@ -192,11 +289,11 @@ class Refused(Fixture):
         help_text = parser._subparsers._group_actions[0].choices['list'].format_help()
         self.assertIn('Unbounded task listing is refused', help_text)
         self.assertIn('memar task_ids --words W', help_text)
-        self.assertIn('memar content_find --from tasks', help_text)
+        self.assertIn('memar text_find --from tasks', help_text)
 
-    def test_the_refusal_names_every_way_that_finds(self) -> None
+    def test_the_refusal_names_every_way_that_finds(self) -> None:
         message = str(task_ids.ListRefused())
-        for way in ('content_find', 'task_ids', '--label', '--parent', '--conversation', 'task_claims', 'task_claim'):
+        for way in ('text_find', 'task_ids', '--label', '--parent', '--conversation', 'task_claims', 'task_claim'):
             self.assertIn(way, message)
         self.assertNotIn('--status', message)
 

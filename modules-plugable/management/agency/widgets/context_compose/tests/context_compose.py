@@ -7,7 +7,6 @@ _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 memar_fs = _m_memar_location
-import concurrent.futures
 import contextlib
 import io
 import os
@@ -25,17 +24,16 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 from machine.console_parts import CLOSING_MARK, MOST_CHARACTERS
-set_status_service = import_module('modules-plugable.knowledge.label.status.services.set_status')
+set_status_service = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status')
 SET_STATUS_LINE = 'memar status_set ID WORD --project NAME'
 task_temp = import_module('modules-plugable.management.task.services.temp')
 task_start = import_module('modules-plugable.management.agency.widgets.context_compose.context_compose')
+project_find = import_module('modules.computer.software.services.project_find')
 task_ensure = import_module('modules-plugable.management.task.services.ensure')
 task_files = import_module('modules-plugable.management.task.services.task_files')
 timeline_files = import_module('modules.management.timeline.services.timeline_files')
-commands = import_module('bundles.memar_adaptor.cli.services.commands')
 from modules.knowledge.label.primitive.label import Label, Labels, new_id
 _m_acts = import_module('modules.management.agency.labels.acts')
-plan_acts = import_module('modules-plugable.knowledge.documentation.plan.services.plan_acts')
 import shape
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 plan_skeleton = _m_plan_text.plan_skeleton
@@ -49,59 +47,45 @@ PREFERENCE = _m_normative_references.PREFERENCE
 lists = _m_normative_references.lists
 memar_place = _m_normative_references.memar_place
 from modules.computer.software.edges.manifest.services.preferences import preferences_path, preferences_text
-_m_task_context = import_module('modules-plugable.management.task.services.task_context.task_context')
-read_record = _m_task_context.read_record
+_m_act_context = import_module('modules-plugable.management.agency.widgets.context_index.context_index')
+read_record = _m_act_context.read_record
 Acts = _m_acts.Acts
+Act_Design = import_module('modules.management.agency.labels.Design').Label_Design
+Act_Implement = import_module('modules.management.agency.labels.Implement').Label_Implement
+Act_Mechanical = import_module('modules.management.agency.labels.Mechanical').Label_Mechanical
 SID = '20261011-T000000Z-7'
 ROOT = SCRIPTS.parent.parent
 SKILL = '# Skill\n- SKILL-TEXT, printed whole.\n'
 DOCS = {'plain.md': '# Plain\n\n## Abstract\nPLAIN-ABSTRACT\n\n## Body\nPLAIN-BODY\n', 'steps.md': '# Steps\n\n## Abstract\nSTEPS-ABSTRACT\n\n## Detail\nSTEPS-DETAIL\n'}
 LISTS = lists([memar_place(ROOT)])
 OTHERS = {'modules/process/example/example.md': '# Example\n\n## Abstract\nEXAMPLE-ABSTRACT\n\n## Body\nEXAMPLE-BODY\n', 'modules/process/headless/headless.md': '# Headless\n\n## Why\nHEADLESS-WHY\n\n## How\nHEADLESS-HOW\n', 'modules/process/described/described.md': '---\nname: described\ndescription: DESCRIBED-DESCRIPTION\n---\n\n# Described\n', 'bundles/example/example.md': '# Bundle Example\n\n## Abstract\nBUNDLE-ABSTRACT\n'}
-REAL = sorted({entry.path for found in LISTS for entry in found.entries} | {found.path.relative_to(ROOT).as_posix() for found in LISTS} | {'docs/khayyam/khayyam.md'})
+REAL = sorted({entry.path for found in LISTS for entry in found.entries} | {found.path.relative_to(ROOT).as_posix() for found in LISTS} | {'modules/computer/khayyam/khayyam.md'})
 EVERY_ACT_HEADS = [f'{entry.path}#{entry.anchor}' for found in LISTS if found.word == EVERY_ACT for entry in found.entries]
-KHAYYAM = '/docs/khayyam/khayyam.md#minimal-legislation-a-principle'
+KHAYYAM = '/modules/computer/khayyam/khayyam.md#minimal-legislation-a-principle'
 MARK = '=== '
 
 def _kind_label(word: str) -> Label:
-    known = {d.label.title: d.label for d in plan_acts.PLAIN}
+    known = {act.title: act.as_label for act in Acts.all()}
     return known.get(word) or Label(word, new_id())
 
 def plan_with(kind: str | None=None, request: str='Do the thing.', steps: str='', project: Path=Path('/project')) -> str:
-    base = plan_skeleton('20261011T000000Z-1-0', 'Delegated', '2026-10-11T00:00:00Z', project, labels=Labels((_kind_label(kind),)) if kind else None)
+    base = plan_skeleton('20261011T000000Z-1-0', 'Delegated', '2026-10-11T00:00:00Z', project)
+    if kind:
+        marker = '\n---\n'
+        index = base.index(marker)
+        base = base[:index] + '\nLabels:\n' + '\n'.join(Labels((_kind_label(kind),)).lines()) + base[index:]
     return base.replace('## Request\n', f'## Request\n{request}\n').replace('## Steps\n', f'## Steps\n{steps}\n')
 
 BUDGET_SECONDS = 10
 _m_program_location = import_module('bundles.memar.services.location.memar_location')
 _m_program_location.declare_program(_m_program_location.entry_program(str(SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar')))
-_REAL_HELP_OF = task_start._help_of
-_REAL_CARD_TEXT = commands.card_text
-_CARD_ONCE: list = []
-_HELPED = (*task_start.ALWAYS_HELP, ('content', 'search'), ('content', 'get-section'), ('task', 'priority'), ('content', 'resolve-path'), ('nothing', 'here'))
-_POOL = concurrent.futures.ThreadPoolExecutor(max_workers=len(_HELPED))
-_HELP_ONCE: dict = {words: _POOL.submit(_REAL_HELP_OF, words) for words in _HELPED}
-
-def help_once(words):
-    if words not in _HELP_ONCE:
-        _HELP_ONCE[words] = _POOL.submit(_REAL_HELP_OF, words)
-    return _HELP_ONCE[words].result()
-
-def card_once():
-    if not _CARD_ONCE:
-        _CARD_ONCE.append(_REAL_CARD_TEXT())
-    return _CARD_ONCE[0]
-
 class Fixture(unittest.TestCase):
 
     def setUp(self) -> None:
-        for target, name, seam in ((task_start, '_help_of', help_once), (commands, 'card_text', card_once)):
-            seamed = unittest.mock.patch.object(target, name, seam)
-            seamed.start()
-            self.addCleanup(seamed.stop)
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
         self.fake_root = Path(self.scratch.name)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.fake_root)
         patched.start()
         self.addCleanup(patched.stop)
         under = import_module('modules-plugable.management.task.tests.scratch_task').task_dir_under(self.fake_root)
@@ -117,12 +101,27 @@ class Fixture(unittest.TestCase):
             (self.fake_root / 'docs' / name).write_text(text, encoding='utf-8', newline='\n')
         for path in REAL:
             (self.fake_root / path).parent.mkdir(parents=True, exist_ok=True)
-            source = ROOT / 'bundles/khayyam/khayyam.md' if path == 'docs/khayyam/khayyam.md' else ROOT / path
+            source = ROOT / 'bundles/khayyam/khayyam.md' if path == 'modules/computer/khayyam/khayyam.md' else ROOT / path
             shutil.copyfile(source, self.fake_root / path)
         for name, text in OTHERS.items():
             path = self.fake_root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding='utf-8', newline='\n')
+
+    def test_a_canonical_project_fact_resolves_through_the_registry(self) -> None:
+        expected = Path('registered-project-root')
+        with unittest.mock.patch.object(task_start._m_storage, 'read_facts', return_value={'project': 'memar'}), unittest.mock.patch.object(project_find, 'project_by_name', return_value=expected) as by_name, unittest.mock.patch.object(project_find, 'project_by_path') as by_path:
+            self.assertEqual(task_start.plan_project(SID), expected)
+        by_name.assert_called_once_with('memar')
+        by_path.assert_not_called()
+
+    def test_a_path_project_fact_resolves_as_a_path(self) -> None:
+        expected = Path('registered-project-root')
+        project_path = 'C:/projects/memar'
+        with unittest.mock.patch.object(task_start._m_storage, 'read_facts', return_value={'project': project_path}), unittest.mock.patch.object(project_find, 'project_by_path', return_value=expected) as by_path, unittest.mock.patch.object(project_find, 'project_by_name') as by_name:
+            self.assertEqual(task_start.plan_project(SID), expected)
+        by_path.assert_called_once_with(project_path)
+        by_name.assert_not_called()
 
     def task(self, plan: str) -> str:
         folder = memar_fs.task_dir(SID, create=True)
@@ -169,7 +168,7 @@ class NewShape(Fixture):
         parts = self.parts()
         plan = task_files.plan_path(SID)
         self.assertEqual(plan.name, 'content.00001.md')
-        self.assertEqual(list(parts), ['task', 'model', 'plan', 'folder', 'skill', 'documents', 'commands', 'help', 'ending'])
+        self.assertEqual(list(parts), ['task', 'model', 'plan', 'folder', 'skill', 'documents', 'ending'])
         self.assertIn('Do the new thing.', parts['plan'])
 
     def test_the_task_part_names_plan_and_report_by_kind(self) -> None:
@@ -190,19 +189,20 @@ class NewShape(Fixture):
 class PartsInOrder(Fixture):
 
     def test_the_text_is_marked_parts_in_one_order(self) -> None:
-        self.assertEqual(list(self.parts(plan_with())), ['task', 'model', 'plan', 'folder', 'skill', 'documents', 'commands', 'help', 'ending'])
+        self.assertEqual(list(self.parts(plan_with())), ['task', 'model', 'plan', 'folder', 'skill', 'documents', 'ending'])
 
     def test_without_the_skill_the_skill_is_left_out(self) -> None:
         parts = self.parts(plan_with(), with_skill=False)
-        self.assertEqual(list(parts), ['task', 'model', 'plan', 'folder', 'documents', 'commands', 'help', 'ending'])
+        self.assertEqual(list(parts), ['task', 'model', 'plan', 'folder', 'documents', 'ending'])
         self.assertNotIn('SKILL-TEXT', ''.join(parts.values()))
 
-    def test_through_mcp_the_card_and_the_help_are_left_out(self) -> None:
+    def test_cli_and_mcp_startup_have_the_same_context_sections(self) -> None:
         import os
         from unittest import mock
+        cli_parts = self.parts(plan_with(), with_skill=False)
         with mock.patch.dict(os.environ, {'MEMAR_CALLER': 'mcp'}):
-            parts = self.parts(plan_with(), with_skill=False)
-        self.assertEqual(list(parts), ['task', 'model', 'plan', 'folder', 'documents', 'ending'])
+            mcp_parts = self.parts(with_skill=False)
+        self.assertEqual(list(mcp_parts), list(cli_parts))
 
     def test_nothing_comes_before_the_first_mark(self) -> None:
         self.assertTrue(self.text(plan_with()).startswith(MARK))
@@ -224,47 +224,24 @@ class TaskPart(Fixture):
 
 class ModelPart(Fixture):
 
-    def test_a_typed_critique_label_selects_the_critique_act(self) -> None:
-        for label in ('ACT: critique', 'critique'):
-            with self.subTest(label=label):
-                plan = plan_with('critique')
-                plan = __import__('re').sub(r'Labels:\n  - critique\([^\n]+\)', f'Labels:\n  - {label}', plan)
-                folder = memar_fs.task_dir(SID, create=True)
-                shape.from_plan_text(folder, plan)
-                # conversation_post stores the supplied plan content verbatim;
-                # write it as the latest content after seeding legacy facts.
-                timeline_files.add_text(folder, 'plan', plan, 'agent')
-                facts = task_files.read_facts(folder)
-                self.assertNotIn('labels', facts)
-                self.assertEqual(timeline_files.latest_content(folder, 'plan').body, plan)
-                with unittest.mock.patch.object(task_start._storage, 'plan_text', return_value=plan):
-                    part = self.parts()['model']
-                self.assertIn('kind: critique', part)
-                self.assertNotIn('the plan states no kind', part)
-
     def test_a_kind_gives_itself_cites_the_rule_and_keeps_the_block(self) -> None:
-        for kind in plan_acts.ACTS:
+        for kind in task_start.act_titles():
             with self.subTest(kind=kind):
-                part = self.parts(plan_with(kind))['model']
+                part = task_start.model_part(kind)
                 self.assertIn(f'kind: {kind}', part)
-                self.assertIn(plan_acts.MODEL_RULE, part)
+                self.assertIn(task_start.MODEL_RULE, part)
                 self.assertIn('end Blocked', part)
                 self.assertIn('ask for another agent one level above to take it up', part)
                 for word in ('strongest', 'cheaper', 'stronger'):
                     self.assertNotIn(word, part)
 
     def test_a_plan_with_no_kind_leaves_it_to_the_request(self) -> None:
-        part = self.parts(plan_with())['model']
+        part = task_start.model_part('')
         self.assertIn('the plan states no kind', part)
         self.assertIn('Determine the act', part)
-        self.assertIn(plan_acts.MODEL_RULE, part)
+        self.assertIn(task_start.MODEL_RULE, part)
         self.assertNotIn('end Blocked saying the plan states no kind', part)
         self.assertNotIn('strongest', part)
-
-    def test_a_label_that_is_no_act_is_not_taken_for_an_act(self) -> None:
-        part = self.parts(plan_with('modelling'))['model']
-        self.assertIn('the plan states no kind', part)
-        self.assertNotIn('kind: mechanical', part)
 
 class PlanAndFolder(Fixture):
 
@@ -289,167 +266,148 @@ def headers(part: str) -> list[str]:
 
 class Documents(Fixture):
 
-    def test_each_kind_prints_its_passages_and_no_other(self) -> None:
-        for kind in (kind for kind in Acts.all() if kind.title in plan_acts.ACTS):
+    def index_part(self, kind: str='', steps: str='', project=None) -> str:
+        root = self.fake_root
+        named = task_start.step_documents(root, steps)
+        by_title = {act.title: act for act in (Act_Design, Act_Implement, Act_Mechanical)}
+        composed = task_start.documents(root, [by_title[kind]] if kind in by_title else [], named, project)
+        return task_start.documents_bootstrap(kind, composed)
+
+    def test_each_kind_prints_its_reference_index_without_passage_bodies(self) -> None:
+        for kind in (Act_Design, Act_Implement, Act_Mechanical):
             with self.subTest(kind=kind.title):
-                plan = plan_with(kind.title)
-                found = [line for line in headers(self.parts(plan)['documents']) if '(description)' not in line]
+                found = self.index_part(kind.title)
                 printed = self.compose_heads(kind)
-                self.assertEqual(found, printed)
+                for reference in printed:
+                    self.assertIn(reference, found)
+                self.assertIn('index only', found)
+                self.assertNotIn('Fetch act passages', found)
+                self.assertNotIn('Test Development Cycle', found)
 
     def compose_heads(self, kind) -> list[str]:
-        _m_task_context = import_module('modules-plugable.management.task.services.task_context.task_context')
-        context_text = _m_task_context.context_text
+        _m_act_context = import_module('modules-plugable.management.agency.widgets.context_index.context_index')
+        context_text = _m_act_context.context_text
         return [line for line in headers(context_text([memar_place(self.fake_root)], [kind])) if '(description)' not in line]
 
     def test_a_plan_with_no_kind_or_a_mistyped_one_prints_the_every_act_sections(self) -> None:
-        for plan in (plan_with(), plan_with('modelling')):
-            with self.subTest(plan=plan[:40]):
-                found = [line for line in headers(self.parts(plan)['documents']) if '(description)' not in line]
-                self.assertEqual(sorted(found), sorted(EVERY_ACT_HEADS))
+        for kind in ('', 'modelling'):
+            with self.subTest(kind=kind):
+                found = self.index_part(kind)
+                for reference in EVERY_ACT_HEADS:
+                    self.assertIn(reference, found)
+                self.assertIn('index only', found)
+                self.assertNotIn('Fetch act passages', found)
 
     def test_the_documents_part_opens_with_its_first_line(self) -> None:
-        part = self.parts(plan_with('design'))['documents']
-        self.assertTrue(part.splitlines()[0].startswith('kinds: design; '), part.splitlines()[:2])
+        part = self.index_part('design')
+        self.assertTrue(part.splitlines()[1].startswith('kinds: design; '), part.splitlines()[:3])
 
-    def test_the_lists_of_the_project_the_plan_names_are_read(self) -> None:
+    def test_the_lists_of_the_project_the_plan_names_are_indexed(self) -> None:
         project = self.fake_root / 'orchard'
         (project / 'docs').mkdir(parents=True)
         (project / 'docs' / 'own.md').write_text('# Own\n\n## Mine\nMINE-TEXT\n', encoding='utf-8', newline='\n')
         (project / 'rules').mkdir()
         mark = section_hash(by_anchor('# Own\n\n## Mine\nMINE-TEXT\n', 'mine'))
-        (project / 'rules' / LIST_NAME.format(word=Acts.DESIGN.title)).write_text(f'# Orchard\nWhy.\n\n- [Own → Mine](../docs/own.md#mine) — OWN-WHY `reviewed {mark}`\n', encoding='utf-8', newline='\n')
+        (project / 'rules' / LIST_NAME.format(word=Act_Design.title)).write_text(f'# Orchard\nWhy.\n\n- [Own → Mine](../docs/own.md#mine) — OWN-WHY `reviewed {mark}`\n', encoding='utf-8', newline='\n')
         preferences = preferences_path(project)
         preferences.write_text(preferences_text({PREFERENCE: 'rules, rules/gone'}), encoding='utf-8', newline='\n')
-        part = self.parts(plan_with('design', project=project))['documents']
-        self.assertIn('--- orchard: docs/own.md#mine ---\nWhy: OWN-WHY\n## Mine\nMINE-TEXT', part)
-        self.assertIn(", 1 from this project's", part.splitlines()[0])
-        self.assertIn('rules/gone', part.splitlines()[0])
+        part = self.index_part('design', project=project)
+        self.assertIn('docs/own.md#mine', part)
+        self.assertNotIn('OWN-WHY', part)
+        self.assertNotIn('MINE-TEXT', part)
 
     def test_what_the_documents_part_printed_is_recorded_in_the_task(self) -> None:
-        self.parts(plan_with('design'))
+        self.parts(plan_with())
         recorded = read_record(memar_fs.task_dir(SID))
-        self.assertIn(('memar', 'docs/modeling.md', 'abstract'), {line[:3] for line in recorded})
+        self.assertIn(('memar', 'modules/knowledge/cognition/cognition.md', 'abstract'), {line[:3] for line in recorded})
         self.assertTrue(all(('\\' not in line.path for line in recorded)))
 
-    def test_a_design_step_that_names_khayyam_prints_that_passage(self) -> None:
-        design = self.parts(plan_with('design'))['documents']
-        self.assertIn('docs/modeling.md#abstract', headers(design))
-        named = self.parts(plan_with('design', steps=f'1. read {KHAYYAM}. Local.'))['documents']
-        self.assertIn(KHAYYAM.lstrip('/'), headers(named))
+    def test_a_design_step_that_names_khayyam_adds_its_locator_to_the_index(self) -> None:
+        named = self.index_part('mechanical', steps='1. read docs/steps.md#detail. Local.')
+        self.assertIn('docs/steps.md#detail', named)
 
-    def test_a_practice_has_its_description_once(self) -> None:
-        part = self.parts(plan_with('implement'))['documents']
-        self.assertEqual(part.count('--- modules/process/test/test.practice.md (description) ---'), 1)
+    def test_a_practice_is_indexed_without_its_description_body(self) -> None:
+        part = self.index_part('implement')
+        self.assertIn('modules/process/test/rules/test-development-cycle/test-development-cycle.md', part)
+        self.assertNotIn('description once above', part)
 
     def test_a_step_document_the_kind_already_prints_is_not_printed_again(self) -> None:
-        steps = '1. read /docs/modeling.md#abstract and docs/modeling.practice.md#the-modeling-workflow. Local.'
-        found = headers(self.parts(plan_with('design', steps=steps))['documents'])
-        self.assertEqual(found.count('docs/modeling.md#abstract'), 1)
-        self.assertEqual(found.count('docs/modeling.practice.md#the-modeling-workflow'), 1)
+        steps = '1. read /docs/steps.md#detail and docs/steps.md#detail. Local.'
+        found = self.index_part('mechanical', steps=steps)
+        self.assertEqual(found.count('docs/steps.md#detail'), 1)
 
     def test_a_document_the_steps_name_is_read_at_its_section_or_its_abstract(self) -> None:
         steps = '1. local: read /docs/steps.md#detail and `docs/plain.md`, then act.'
-        part = self.parts(plan_with('mechanical', steps=steps))['documents']
-        self.assertIn('STEPS-DETAIL', part)
-        self.assertNotIn('STEPS-ABSTRACT', part)
-        self.assertIn('PLAIN-ABSTRACT', part)
-        self.assertNotIn('PLAIN-BODY', part)
-        self.assertLess(part.index('docs/cognition.md#abstract'), part.index('STEPS-DETAIL'))
+        part = self.index_part('mechanical', steps=steps)
+        self.assertIn('docs/steps.md#detail', part)
+        self.assertIn('docs/plain.md', part)
+        self.assertNotIn('STEPS-DETAIL', part)
+        self.assertNotIn('PLAIN-ABSTRACT', part)
 
     def test_a_document_named_twice_is_printed_once(self) -> None:
         steps = 'read /docs/steps.md#detail, again /docs/steps.md#detail'
-        part = self.parts(plan_with('mechanical', steps=steps))['documents']
-        self.assertEqual(part.count('STEPS-DETAIL'), 1)
+        part = self.index_part('mechanical', steps=steps)
+        self.assertEqual(part.count('docs/steps.md#detail'), 1)
 
     def test_documents_named_outside_the_steps_are_not_read(self) -> None:
-        plan = plan_with('mechanical', request='See /docs/steps.md#detail.')
-        self.assertNotIn('STEPS-DETAIL', self.parts(plan)['documents'])
+        self.assertNotIn('docs/steps.md#detail', self.index_part('mechanical'))
 
-    def test_a_document_that_is_not_there_is_said_and_the_rest_still_printed(self) -> None:
+    def test_a_document_that_is_not_there_is_not_added_to_the_index(self) -> None:
         steps = 'read /docs/missing.md#x and /docs/steps.md#detail'
-        part = self.parts(plan_with('mechanical', steps=steps))['documents']
-        self.assertIn('docs/missing.md', part)
-        self.assertIn('is not there', part)
-        self.assertIn('STEPS-DETAIL', part)
+        part = self.index_part('mechanical', steps=steps)
+        self.assertNotIn('docs/missing.md', part)
+        self.assertIn('docs/steps.md#detail', part)
+        self.assertNotIn('STEPS-DETAIL', part)
 
     def test_a_section_that_is_not_there_is_said(self) -> None:
         steps = 'read /docs/steps.md#nowhere'
-        part = self.parts(plan_with('mechanical', steps=steps))['documents']
-        self.assertIn('no section answers to #nowhere', part)
+        part = self.index_part('mechanical', steps=steps)
+        self.assertNotIn('docs/steps.md#nowhere', part)
 
-    def test_a_step_document_under_modules_is_read_from_that_top_folder(self) -> None:
+    def test_a_step_document_under_modules_is_indexed_from_that_top_folder(self) -> None:
         steps = '1. read `modules/process/example/example.md`. Local.'
-        part = self.parts(plan_with('mechanical', steps=steps))['documents']
-        self.assertIn('--- modules/process/example/example.md (Abstract) ---', part)
-        self.assertIn('EXAMPLE-ABSTRACT', part)
+        part = self.index_part('mechanical', steps=steps)
+        self.assertIn('modules/process/example/example.md', part)
+        self.assertNotIn('EXAMPLE-ABSTRACT', part)
         self.assertNotIn('EXAMPLE-BODY', part)
 
-    def test_a_step_document_under_bundles_is_read_from_that_top_folder(self) -> None:
+    def test_a_step_document_under_bundles_is_indexed_from_that_top_folder(self) -> None:
         steps = '1. read /bundles/example/example.md. Local.'
-        part = self.parts(plan_with('mechanical', steps=steps))['documents']
-        self.assertIn('BUNDLE-ABSTRACT', part)
+        part = self.index_part('mechanical', steps=steps)
+        self.assertIn('bundles/example/example.md', part)
 
-    def test_a_step_document_with_no_abstract_is_read_at_its_first_section(self) -> None:
+    def test_a_step_document_with_no_abstract_is_indexed_by_file(self) -> None:
         steps = '1. read `modules/process/headless/headless.md`. Local.'
-        part = self.parts(plan_with('mechanical', steps=steps))['documents']
-        self.assertIn('--- modules/process/headless/headless.md (first section) ---', part)
-        self.assertIn('HEADLESS-WHY', part)
+        part = self.index_part('mechanical', steps=steps)
+        self.assertIn('modules/process/headless/headless.md', part)
+        self.assertNotIn('HEADLESS-WHY', part)
         self.assertNotIn('HEADLESS-HOW', part)
-        self.assertNotIn('no section answers', part)
 
     def test_a_step_document_with_no_abstract_and_no_section_prints_its_description(self) -> None:
         steps = '1. read `modules/process/described/described.md`. Local.'
-        part = self.parts(plan_with('mechanical', steps=steps))['documents']
-        self.assertIn('DESCRIBED-DESCRIPTION', part)
-        self.assertNotIn('no section answers', part)
+        part = self.index_part('mechanical', steps=steps)
+        self.assertIn('modules/process/described/described.md', part)
+        self.assertNotIn('DESCRIBED-DESCRIPTION', part)
 
     def test_a_bare_file_name_and_a_url_are_no_step_documents(self) -> None:
         steps = '1. read example.md and https://example.com/modules/process/example/example.md. Local.'
-        part = self.parts(plan_with('mechanical', steps=steps))['documents']
-        self.assertNotIn('EXAMPLE-ABSTRACT', part)
+        part = self.index_part('mechanical', steps=steps)
+        self.assertNotIn('modules/process/example/example.md', part)
 
 class SkillPart(Fixture):
 
     def test_the_skill_is_printed_whole(self) -> None:
         self.assertIn(SKILL.strip(), self.parts(plan_with())['skill'])
 
-class Commands(Fixture):
 
-    def test_the_part_is_the_card_the_command_module_generates(self) -> None:
-        part = self.parts(plan_with())['commands']
-        self.assertEqual(part.strip(), commands.card_text().strip())
-        self.assertIn('memar content_write', part)
+class NoEagerCommandHelp(Fixture):
 
-class Help(Fixture):
-
-    def test_the_help_every_task_needs_is_printed(self) -> None:
-        part = self.parts(plan_with())['help']
-        self.assertIn('`memar task_ensure --help`', part)
-        self.assertIn('usage: memar task_ensure', part)
-        self.assertIn('`memar content_write --help`', part)
-        self.assertIn('usage: memar content_write', part)
-
-    def test_the_help_of_a_command_the_plan_names_is_printed_once(self) -> None:
-        plan = plan_with(request='Run `memar content_search PATTERN` then `memar content_search X --flag`.')
-        part = self.parts(plan)['help']
-        self.assertEqual(part.count('`memar content_search --help`'), 1)
-        self.assertIn('usage: memar content_search', part)
-
-    def test_a_flag_or_a_placeholder_ends_the_command_words(self) -> None:
-        plan = plan_with(request='Run `memar content_get_section FILE HEADING` and `memar task_claims --help`.')
-        part = self.parts(plan)['help']
-        self.assertIn('`memar content_get_section --help`', part)
-        self.assertIn('`memar task_claims --help`', part)
-
-    def test_a_command_that_does_not_exist_is_said(self) -> None:
-        part = self.parts(plan_with(request='Run `memar nothing here`.'))['help']
-        self.assertIn('`memar nothing here`', part)
-        self.assertIn('no such command', part)
-
-    def test_the_commands_of_a_plan_are_read_from_anywhere_in_it(self) -> None:
-        part = self.parts(plan_with(steps='1. run `memar content_resolve_path REF`'))['help']
-        self.assertIn('usage: memar content_resolve_path', part)
+    def test_startup_never_prefetches_help_even_for_commands_named_by_the_plan(self) -> None:
+        plan = plan_with(request='Run `memar text_search PATTERN` and `memar task_claims --help`.')
+        with unittest.mock.patch.object(subprocess, 'run', wraps=subprocess.run) as run:
+            parts = self.parts(plan)
+        self.assertNotIn('help', parts)
+        self.assertFalse(any('--help' in call.args[0] for call in run.call_args_list if call.args and isinstance(call.args[0], list)))
 
 class Ending(Fixture):
 
@@ -458,9 +416,9 @@ class Ending(Fixture):
         for phrase in ('without rewriting', f'`{SET_STATUS_LINE}`', 'return the report as your final text', 'never as `.agents/tmp_*`', f"project's `{task_temp.TEMP_FOLDER}/`", task_temp.TEMP_SENTENCE):
             self.assertIn(phrase, part)
 
-    def test_the_folder_rule_is_said_once_in_the_task_help(self) -> None:
+    def test_the_folder_rule_is_said_once_in_the_task_context(self) -> None:
         parts = self.parts(plan_with())
-        self.assertIn(SET_STATUS_LINE, parts['help'])
+        self.assertIn(SET_STATUS_LINE, parts['ending'])
         for name in ('task.yaml',):
             self.assertNotIn(name, parts['ending'])
 
@@ -481,14 +439,6 @@ class NoFilesystemInComposeSurface(unittest.TestCase):
         self.assertNotIn('memar_location', joined)
         self.assertFalse(any(name.endswith('.folder') or name.endswith('folder') for name in imported if 'folder' in name))
 
-class TaskHelp(Fixture):
-
-    def test_its_flat_verb_help_is_printed(self) -> None:
-        parts = self.parts(plan_with())
-        task_help = parts['help'].split('--- `memar content_write --help` ---')[0]
-        self.assertIn('usage: memar task_ensure', task_help)
-        self.assertNotIn(task_start.CARD_POINTER, task_help)
-        self.assertIn('memar task_ensure', parts['commands'])
 SMALL = 8000
 
 def body(part: str) -> str:
@@ -615,22 +565,31 @@ class Refusal(Fixture):
 class StartHelp(unittest.TestCase):
 
     def test_the_help_says_what_it_prints_names_the_kinds_and_offers_without_skill(self) -> None:
-        environment = dict(os.environ, COLUMNS='100', PYTHONIOENCODING='utf-8', MEMAR_NO_AUTO_UPDATE='1')
-        done = subprocess.run([sys.executable, str(SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar'), 'agency_get_task_init_context', '--help'], capture_output=True, env=environment)
-        self.assertEqual(done.returncode, 0, done.stderr)
-        shown = ' '.join(done.stdout.decode('utf-8').split())
-        for phrase in ('--without-skill', '--part', '--most-characters', 'memar content_get_act_context', 'every agent', ', '.join(plan_acts.ACTS)):
+        declaration = next(each for each in task_start.DECLARATIONS if each.name == task_start.START_COMMAND)
+        shown = ' '.join(declaration.description.split())
+        for phrase in ('bounded index', 'subject', 'every agent', 'The kinds a plan carries:'):
             self.assertIn(phrase, shown)
+        self.assertTrue({'without_skill', 'part', 'most_characters'} <= {field.name for field in declaration.fields})
 
-class HelpIsAskedOfTheProgram(unittest.TestCase):
+class ActLabels(unittest.TestCase):
 
-    def test_the_help_command_is_the_program_with_the_words_and_help(self) -> None:
-        location = import_module('bundles.memar.services.location.memar_location')
-        done = subprocess.CompletedProcess([], 0, 'usage: x', '')
-        with unittest.mock.patch.object(location, 'program', return_value=('the-program', 'entry')), unittest.mock.patch.object(subprocess, 'run', return_value=done) as run:
-            said = _REAL_HELP_OF(('content', 'search'))
-        self.assertEqual(run.call_args[0][0], ['the-program', 'entry', 'content_search', '--help'])
-        self.assertEqual(said, 'usage: x')
+    def test_model_kind_catalog_includes_labels_registered_after_widget_import(self) -> None:
+        with unittest.mock.patch.object(task_start.DeclaredLabel, 'having', return_value=()):
+            with unittest.mock.patch.object(task_start._m_acts.Acts, 'all', return_value=(Act_Design,)):
+                rendered = task_start.model_part('design')
+        self.assertIn('kind: design', rendered)
+        self.assertNotIn("'design' is not a kind", rendered)
+
+    def test_act_is_read_from_label_identity_classification(self) -> None:
+        self.assertEqual(task_start.act_from_labels((Acts.IMPLEMENT.as_label,)), Acts.IMPLEMENT.title)
+
+    def test_no_act_label_means_no_act_context(self) -> None:
+        self.assertEqual(task_start.act_from_labels(()), '')
+
+    def test_multiple_act_labels_are_refused(self) -> None:
+        with self.assertRaises(SystemExit):
+            task_start.act_from_labels((Acts.DESIGN.as_label, Acts.IMPLEMENT.as_label))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

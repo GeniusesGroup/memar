@@ -96,5 +96,5 @@ A change of one text (retire and put) took a median of 215 µs and 445 µs at th
 ## What this does not claim
 - That the signature finds what a reader must read, nor that a likeness means a duplicate: it ranks by words, and a paraphrase that shares none is not found. Ranking by meaning is a recorded TODO of `services/index.py`.
 - That the thresholds a gate would need exist. A likeness is comparable across calls; where a maker is held is decided after a gate is measured on the existing tasks ([the rule](/modules-plugable/knowledge/text/rules/a-task-is-compared-by-everything-it-holds/a-task-is-compared-by-everything-it-holds.md)).
-- That this replaces `memar content_find`. That ranking is of sections of one checkout for an agent; this one is of the texts of a scope, kept. Whether the first should read the second is not decided here.
+- That this replaces `memar text_find`. That ranking is of sections of one checkout for an agent; this one is of the texts of a scope, kept. Whether the first should read the second is not decided here.
 - That the names are final. `Likeness`, `Scope`, `Subject` and `Signature` are working names; the abstraction is not ratified until a fresh reviewer and the owner approve it ([Abstraction First](../../../../modules/computer/software/rules/abstraction-first/abstraction-first.md)).

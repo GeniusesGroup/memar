@@ -7,7 +7,7 @@ from typing import Callable
 MOST = 8
 WORD = re.compile(r'[a-z0-9][a-z0-9_-]*')
 COMMAND = 'get-rules-for-subject'
-NONE = 'no rule has a word of the subject; search the documents with `memar content_find` and `memar content_search`'
+NONE = 'no rule has a word of the subject; search the documents with `memar text_find` and `memar text_search`'
 WHY_LIMIT = 160
 HEADER = 'Rules that bear on the subject, best first; open and follow the ones that govern your step:'
 
@@ -36,7 +36,7 @@ def text_of(hits) -> str:
 
 
 def rules_for_subject(subject: str) -> str:
-    _fr = import_module('modules.process.rule.services.find_rules')
+    _fr = import_module('modules.process.rule.services.find-rules.find_rules')
     _ref = import_module('modules.knowledge.content.services.reference')
     _dl = import_module('modules.knowledge.label.primitive.declared_label')
     delivery = RuleDelivery(_fr.FindRules(_ref.content_root()), lambda: tuple((label.title for label in _dl.DeclaredLabel.all_declared())))

@@ -95,11 +95,11 @@ def matches(task: Task, text: str) -> bool:
     needle = text.casefold()
     return any((needle in field.casefold() for field in fields))
 
-def has_status(task: Task, status: str) -> bool:
+def has_status(task: Task, status: str, project: Path | None=None) -> bool:
     """Whether TASK's plan is in STATUS, named in any case."""
     if not (task.has_plan and task.readable):
         return False
-    return read_status_key(task.id, project_for(task)) == status_word(status)
+    return read_status_key(task.id, project if project is not None else project_for(task)) == status_word(status)
 
 def conversation_named_by(task_id: str) -> str:
     """The conversation TASK_ID belongs to: the one its plan records, else its own id."""
@@ -148,6 +148,13 @@ def find_tasks(text: str | None=None, status: str | None=None, conversation: str
     finally:
         store.forget_scan()
     if project is not None:
+        # LEGACY MIGRATION: include the named records store directly; older
+        # locations are still searched until their records have been migrated.
+        # The store's project context, not a task.yaml field, scopes these IDs.
+        records = store.task_branch.read_named_of_all(project, (_m_folder.TASK_FACTS_NAME,))
+        in_project = [_m_folder.task_from_facts_bytes(task_id, files[_m_folder.TASK_FACTS_NAME])
+                      for task_id, files in records.items() if _m_folder.TASK_FACTS_NAME in files]
+        project_ids = {task.id for task in in_project}
         # Many recorded tasks have the same project and the same virtual
         # scratch parent. Resolve each distinct pair once, not once per task.
         matches_project = {}
@@ -159,11 +166,13 @@ def find_tasks(text: str | None=None, status: str | None=None, conversation: str
                 matches_project[key] = of_project(task, project, own)
             if matches_project[key]:
                 kept.append(task)
-        tasks = kept
+        tasks = in_project + [task for task in kept if task.id not in project_ids]
+        task_id_type = import_module('modules-plugable.management.task.primitive.task_id').TaskId
+        tasks.sort(key=lambda task: task_id_type.order_key(task.id), reverse=True)
     if text:
         tasks = [task for task in tasks if matches(task, text)]
     if status is not None:
-        tasks = [task for task in tasks if has_status(task, status)]
+        tasks = [task for task in tasks if has_status(task, status, project)]
     if conversation is not None:
         wanted = conversation_named_by(conversation)
         tasks = [task for task in tasks if task.conversation == wanted]
@@ -239,7 +248,7 @@ def list_tasks(text: str | None=None, status: str | None=None, idle_days: float 
 
 def describe(verbs) -> Callable[[argparse.Namespace], None]:
     """`memar task_list`."""
-    lister = verbs.add_parser(LIST_COMMAND, help='refuse unbounded task listing; use task_ids, content_find, or task_claims to find a task', description='Unbounded task listing is refused because an agent cannot hold every task. Find tasks with `memar task_ids --words W` (or --label, --parent, --conversation), `memar content_find --from tasks`, or `memar task_claims N`. Read one task with `memar git_show_task_records`.')
+    lister = verbs.add_parser(LIST_COMMAND, help='refuse unbounded task listing; use task_ids, text_find, or task_claims to find a task', description='Unbounded task listing is refused because an agent cannot hold every task. Find tasks with a narrowing query: `memar task_ids --words W` (or --label, --parent, --conversation), `memar text_find --from tasks`, or `memar task_claims N`. Read one task with `memar git_show_task_records`.')
     lister.add_argument('text', nargs='?', metavar='TEXT', help='show only tasks whose id, title, or project holds TEXT, in any case; one word or a short phrase, not a question to answer')
     lister.add_argument('--status', type=status_word, choices=Label_Status.keys(PLAN.kind), default=None, help='show only tasks whose task has this status')
     lister.add_argument('--idle-days', type=float, default=None, metavar='DAYS', help='show only tasks in which nothing has changed for at least DAYS days, and say how long')

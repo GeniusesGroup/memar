@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for the source `tasks` of `memar content find` and `memar content search`, in `modules-plugable/management/task/services/task_records.py`, `modules/knowledge/text/primitive/corpus_source.py` and `bundles/memar_git/services/_git_records.py`.
+"""Tests for the source `tasks` of `memar text_find` and `memar text_search`, in `modules-plugable/management/task/services/task_records.py`, `modules/knowledge/text/primitive/corpus_source.py` and `bundles/memar_adaptor/git/services/_git_records.py`.
 
     python modules-plugable/management/task/tests/task_records.py
 
@@ -33,6 +33,11 @@ it, so no pin depends on this checkout's records. What is pinned, and what each 
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
 from __future__ import annotations
+TIER = 'system'
+BUDGET_SECONDS = 90
+SUBPROCESS_COUNT = 100
+WRITES_FILES = True
+WAITS_ON_CLOCK = False
 from importlib import import_module
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 RECORDS_BRANCH = _m_memar_location.RECORDS_BRANCH
@@ -48,13 +53,13 @@ import tempfile
 import unittest
 from pathlib import Path
 TESTS = Path(__file__).resolve().parent
-SCRIPTS = next(p for p in TESTS.parents if p.name == 'modules-plugable').parent / 'bundles' / 'memar'
+SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()) / 'bundles' / 'memar'
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 from modules.knowledge.text.primitive.corpus_source import CorpusSource
-from modules.knowledge.text.services import content_find
-from modules.knowledge.text.services import content_search
+from modules.knowledge.text.services import text_find
+from modules.knowledge.text.services import text_search
 from modules.knowledge.text.services.corpus import content_files
 from modules.computer.software.edges.manifest.services.preferences import preferences_path, preferences_text
 ARCHIVED = '20261001-T000000Z-1'
@@ -86,7 +91,8 @@ def orchard_template() -> Path:
         git(root, 'commit', '-q', '-m', 'base')
         git(root, 'checkout', '-q', '--orphan', RECORDS_BRANCH)
         git(root, 'rm', '-q', '-r', '--cached', 'docs')
-        write(root / '.agents' / 'tasks' / ARCHIVED / 'plan.md', f'# Plan\n\n## Request\n\nCount the {TERM} burrows.\n')
+        write(root / '.agents' / 'tasks' / ARCHIVED / 'task.yaml', 'title: Count\nstatus: complete\n')
+        write(root / '.agents' / 'tasks' / ARCHIVED / 'content.00001.md', f'---\nkind: plan\nauthor: agent\nplaced_at: 2026-10-01T00:00:00Z\n---\n# Plan\n\n## Request\n\nCount the {TERM} burrows.\n')
         write(root / '.agents' / 'tasks' / ARCHIVED / 'temp' / 'note.txt', f'{TERM} in scratch\n')
         write(root / '.agents' / 'tasks' / ARCHIVED / 'docs' / 'notes.txt', f'one {TERM} seen\n')
         git(root, 'add', '-f', '.agents')
@@ -108,18 +114,18 @@ class Project(unittest.TestCase):
     def search(self, *patterns: str, sources=None) -> tuple[list[str], str]:
         out, err = (io.StringIO(), io.StringIO())
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            content_search.cmd_search(argparse.Namespace(patterns=list(patterns)), self.root, sources)
+            text_search.cmd_search(argparse.Namespace(patterns=list(patterns)), self.root, sources)
         return (out.getvalue().splitlines(), err.getvalue())
 
     def find(self, text: str, sources=None) -> tuple[list[str], tuple[str, ...]]:
-        lines, notes = content_find.find_output(self.root, text, 10, False, 'orchard', sources)
+        lines, notes = text_find.find_output(self.root, text, 10, False, 'orchard', sources)
         return (lines[1:], notes)
 
 class Archived(Project):
 
     def test_search_finds_a_term_only_an_archived_record_holds_and_names_the_task_and_file(self) -> None:
         lines, notes = self.search(TERM, sources=(CorpusSource.TASKS,))
-        self.assertIn(f'{RECORDS_BRANCH}:.agents/tasks/{ARCHIVED}/plan.md:5:Count the {TERM} burrows.', lines)
+        self.assertIn(f'{RECORDS_BRANCH}:.agents/tasks/{ARCHIVED}/content.00001.md:10:Count the {TERM} burrows.', lines)
         self.assertIn(f'{RECORDS_BRANCH}:.agents/tasks/{ARCHIVED}/docs/notes.txt:1:one {TERM} seen', lines)
         self.assertEqual(notes, '')
 
@@ -130,7 +136,7 @@ class Archived(Project):
     def test_find_ranks_the_sections_of_an_archived_record_like_a_documents(self) -> None:
         hits, _ = self.find(f'{TERM} burrows', sources=(CorpusSource.TASKS,))
         self.assertTrue(hits, hits)
-        self.assertTrue(hits[0].startswith(f'orchard:{RECORDS_BRANCH}:.agents/tasks/{ARCHIVED}/plan.md#request | Request | '), hits)
+        self.assertTrue(hits[0].startswith(f'orchard:{RECORDS_BRANCH}:.agents/tasks/{ARCHIVED}/content.00001.md#request | Request | '), hits)
 
     def test_the_branch_is_read_without_moving_head_index_or_working_tree(self) -> None:
         before = (git(self.root, 'symbolic-ref', 'HEAD'), git(self.root, 'rev-parse', 'HEAD'), git(self.root, 'status', '--porcelain'))
@@ -162,16 +168,17 @@ class Live(Project):
     def setUp(self) -> None:
         super().setUp()
         self.folder = self.root / '.agents' / 'tasks' / LIVE
-        write(self.folder / 'plan.md', f'# Plan\n\n## Request\n\nFeed the {TERM}.\n')
+        write(self.folder / 'task.yaml', 'title: Feed\nstatus: active\n')
+        write(self.folder / 'content.00001.md', f'---\nkind: plan\nauthor: agent\nplaced_at: 2026-10-01T00:00:00Z\n---\n# Plan\n\n## Request\n\nFeed the {TERM}.\n')
         write(self.folder / 'temp' / 'scratch.txt', f'{TERM} scratch\n')
 
     def test_a_live_folder_is_read_and_its_own_temp_is_not(self) -> None:
         lines, _ = self.search(TERM, sources=(CorpusSource.TASKS,))
-        self.assertIn(f'.agents/tasks/{LIVE}/plan.md:5:Feed the {TERM}.', lines)
+        self.assertIn(f'.agents/tasks/{LIVE}/content.00001.md:10:Feed the {TERM}.', lines)
         self.assertFalse(any((f'{LIVE}/temp/' in line for line in lines)), lines)
 
     def test_a_worktree_folder_does_not_override_the_records_branch(self) -> None:
-        write(self.root / '.agents' / 'tasks' / ARCHIVED / 'plan.md', '# Plan\n\n## Request\n\nCount the burrows again.\n')
+        write(self.root / '.agents' / 'tasks' / ARCHIVED / 'content.00001.md', '---\nkind: plan\nauthor: agent\nplaced_at: 2026-10-01T00:00:00Z\n---\n# Plan\n\n## Request\n\nCount the burrows again.\n')
         lines, _ = self.search(TERM, sources=(CorpusSource.TASKS,))
         self.assertTrue(any((f'{RECORDS_BRANCH}:.agents/tasks/{ARCHIVED}/' in line for line in lines)), lines)
 
@@ -192,14 +199,14 @@ class Nothing(Project):
 
     def test_a_folder_inside_another_repository_is_not_taken_for_it(self) -> None:
         inner = self.root / 'docs'
-        lines, notes = content_search_in(inner, TERM)
+        lines, notes = text_search_in(inner, TERM)
         self.assertEqual(lines, [])
         self.assertIn('not the top folder of a git repository', notes)
 
-def content_search_in(root: Path, pattern: str) -> tuple[list[str], str]:
+def text_search_in(root: Path, pattern: str) -> tuple[list[str], str]:
     out, err = (io.StringIO(), io.StringIO())
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-        content_search.cmd_search(argparse.Namespace(patterns=[pattern]), root, (CorpusSource.TASKS,))
+        text_search.cmd_search(argparse.Namespace(patterns=[pattern]), root, (CorpusSource.TASKS,))
     return (out.getvalue().splitlines(), err.getvalue())
 
 class Default(Project):
@@ -225,8 +232,8 @@ class HelpAndTools(unittest.TestCase):
         parser = argparse.ArgumentParser(prog='memar')
         top = parser.add_subparsers()
         verbs = top.add_parser('content').add_subparsers()
-        content_search.describe(verbs)
-        content_find.describe(verbs)
+        text_search.describe(verbs)
+        text_find.describe(verbs)
         return parser
 
     def test_each_verbs_help_states_the_flag_and_what_each_value_reads(self) -> None:
@@ -242,14 +249,14 @@ class HelpAndTools(unittest.TestCase):
                 self.assertIn(f"`{source.value}`: {' '.join(source.reads.split())}", shown, verb)
 
     def test_the_mcp_tool_of_each_verb_takes_the_sources_as_a_list_of_the_values(self) -> None:
-        from mcp.services._tools import argv, definition, tools
+        from bundles.memar_adaptor.mcp.services._tools import argv, definition, tools
         made = {tool.name: tool for tool in tools(self.parser())}
-        for name in ('content_search', 'content_find'):
+        for name in ('text_search', 'text_find'):
             properties = definition(made[name])['inputSchema']['properties']
             key, = [key for key, schema in properties.items() if schema.get('description', '').startswith('--from')]
             self.assertEqual(properties[key]['type'], 'array')
             self.assertEqual(properties[key]['items']['enum'], [each.value for each in CorpusSource])
-        typed, _ = argv(made['content_search'], {'patterns': [TERM], key: ['tasks', 'documents']})
+        typed, _ = argv(made['text_search'], {'patterns': [TERM], key: ['tasks', 'documents']})
         self.assertIn('--from=tasks', typed)
         self.assertIn('--from=documents', typed)
 if __name__ == '__main__':
