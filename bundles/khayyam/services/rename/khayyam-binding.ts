@@ -33,7 +33,7 @@
 // to a body of source that declares the name more than once, and this checks it rather than
 // trusting it. Run this file over a request JSON of that shape to have the report alone.
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { analyze, type SourceResolver, visibleNames } from "../../core/src/frontend.ts";
@@ -254,13 +254,19 @@ function signatureEnd(tokens: Token[]): number {
  *  rewrite. The file is not read as fully resolved on the strength of a set the resolver
  *  did not finish, and its refusal is not lost either: the gate asks `analyze` over every
  *  file the run read and counts the files that refuse. */
+function inclusionPath(address: string, from: string): string {
+  return /^(?:\.\/|\.\.\/)/.test(address)
+    ? posix.join(posix.dirname(from.replaceAll("\\", "/")), address)
+    : address;
+}
+
 function bindings(
   reading: Reading,
   readings: readonly Reading[],
 ): Map<string, { path: string; collision?: string }> {
   const { visible } = visibleNames(
     { path: reading.path, declarations: reading.declarations },
-    { read: (path) => readings.find((other) => other.path === path)?.source },
+    { read: (path, from = reading.path) => resolveFile(readings, inclusionPath(path, from))?.source },
   );
   const bound = new Map<string, { path: string; collision?: string }>();
   // The two layers are laid as `visibleNames` lays them: a routed name first, this file's
@@ -274,7 +280,7 @@ function bindings(
       if (!visible.has(name)) continue;
       const previous = bound.get(name);
       bound.set(name, {
-        path: inclusion ? declaration.path : reading.path,
+        path: inclusion ? inclusionPath(declaration.path, reading.path) : reading.path,
         ...(previous === undefined
           ? {}
           : {
@@ -287,7 +293,7 @@ function bindings(
   return bound;
 }
 
-function resolveFile(readings: Reading[], uri: string): Reading | undefined {
+function resolveFile(readings: readonly Reading[], uri: string): Reading | undefined {
   return readings.find((reading) => reading.path === uri);
 }
 
@@ -384,7 +390,7 @@ function occurrences(
         const places = referencePlaces(reading.source, declaration);
         const isInclusion = declaration.form === "tp-in";
         const declaresHere = !isInclusion;
-        const home = isInclusion ? declaration.path : reading.path;
+        const home = isInclusion ? inclusionPath(declaration.path, reading.path) : reading.path;
         // The declared name is the second token of the declaration's own line — `tp Name …` —
         // and not a reference, so it is
         // not among the places.
@@ -606,7 +612,10 @@ export function analyzeWith(
   source: string,
   read: Reader,
 ): Outcome {
-  const sourceResolver: SourceResolver = { read };
+  const sourceResolver: SourceResolver = {
+    read: (address, from = path) => read(inclusionPath(address, from)),
+    path: (address, from = path) => inclusionPath(address, from),
+  };
   const result = analyze(path, source, sourceResolver);
   return result.outcome === "accept"
     ? { outcome: "accept" }
