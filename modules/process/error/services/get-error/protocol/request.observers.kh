@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Get_Error_Request in "modules/process/error/services/get-error/protocol/request.kh"
+
+tp Observer_Request_Get_Error ab
+
+tp GetRequest mt (self Observer_Request_Get_Error) () (value Get_Error_Request)

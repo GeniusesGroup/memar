@@ -3,24 +3,24 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Computer_Types in "modules/math/type/protocol/types.kh"
+tp Types in "modules/math/type/protocol/types.kh"
 
-tp Domain mt (self Computer_Types) () (s String) {
-    CharacterRun_From.FromCharacterRun("Computer Type")(s, VoidError)
+tp Domain mt (self Types) () (s String) {
+    CharacterRun_From.FromCharacterRun("Type")(s, VoidError)
 }
 
-tp Summary mt (self Computer_Types) () (s String) {
+tp Summary mt (self Types) () (s String) {
     CharacterRun_From.FromCharacterRun("Collection of Type definitions")(s, VoidError)
 }
 
-tp Overview mt (self Computer_Types) () (s String) {
-    CharacterRun_From.FromCharacterRun("Computer_Types is a read-only collection of Type definitions. It composes READONLY_Type to expose element access, membership, count, and iteration for Type values.")(s, VoidError)
+tp Overview mt (self Types) () (s String) {
+    CharacterRun_From.FromCharacterRun("Types is a read-only collection of Type definitions. It composes READONLY_Type to expose element access, membership, count, and iteration for Type values.")(s, VoidError)
 }
 
-tp UserActionNote mt (self Computer_Types) () (s String) {
+tp UserActionNote mt (self Types) () (s String) {
     CharacterRun_From.FromCharacterRun("")(s, VoidError)
 }
 
-tp DevActionNote mt (self Computer_Types) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use Computer_Types when a contract groups several Type definitions as collection elements.")(s, VoidError)
+tp DevActionNote mt (self Types) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use Types when a contract groups several Type definitions as collection elements.")(s, VoidError)
 }

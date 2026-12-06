@@ -2,6 +2,6 @@
 
 tp READONLY_Type in "modules/computer/adt/container/protocol/container.kh"
 
-tp Computer_Types ab {
+tp Types ab {
     READONLY_Type
 }

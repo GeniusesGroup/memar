@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Get_Value_Order_Response in "modules/math/type/services/get-value-order/protocol/response.kh"
+
+tp Observer_Response_Get_Value_Order ab
+
+tp GetResponse mt (self Observer_Response_Get_Value_Order) () (value Get_Value_Order_Response)

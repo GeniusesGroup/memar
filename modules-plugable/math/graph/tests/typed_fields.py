@@ -21,7 +21,7 @@ _m_graph = import_module('modules-plugable.math.graph.graph')
 _m_types = import_module('modules.math.type.types')
 _m_variables = import_module('modules-plugable.math.graph.typed_fields')
 Refused = _m_store.Refused
-Types = _m_types.Types
+Types = _m_types.Type_Catalog
 Volatile = _m_volatile.Volatile
 Graph_Store = _m_graph.Graph_Store
 Graph_PutEdge = _m_graph.Graph_PutEdge
@@ -76,7 +76,7 @@ class String_Codec:
 
 
 def system(formats: tuple[str, ...] = ('utf-8', 'utf-16-le')):
-    types = Types()
+    types = Type_Catalog()
     types.register(String_Type())
     types.register(Variable_Type(NAME_TYPE))
     types.register(Variable_Type(LABEL_TYPE))

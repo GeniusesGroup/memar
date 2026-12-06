@@ -11,7 +11,7 @@ _m_errors = import_module('modules.math.type.errors.registry')
 Unknown = _m_errors.Unknown
 
 
-class Types:
+class Type_Catalog:
 
     def __init__(self) -> None:
         self._by_id: dict[bytes, Any] = {}

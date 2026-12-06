@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Register_Type in "modules/math/type/services/register-type/protocol/register-type.kh"
+
+tp Domain mt (self Register_Type) () (s String) {
+    CharacterRun_From.FromCharacterRun("Type")(s, VoidError)
+}
+
+tp Summary mt (self Register_Type) () (s String) {
+    CharacterRun_From.FromCharacterRun("Admit one Type declaration into the Type catalog")(s, VoidError)
+}
+
+tp Overview mt (self Register_Type) () (s String) {
+    CharacterRun_From.FromCharacterRun("Accepts an already identified Type and preserves its Type_Identifier. Refuses a second admission of the same identity. Bundle admission uses this catalog to refuse conflicting declarations before execution.")(s, VoidError)
+}
+
+tp UserActionNote mt (self Register_Type) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (self Register_Type) () (s String) {
+    CharacterRun_From.FromCharacterRun("Call Register_Type when admitting a Type definition; use Get_Type to retrieve by Type_Identifier.")(s, VoidError)
+}

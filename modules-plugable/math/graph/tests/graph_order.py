@@ -20,7 +20,7 @@ _m_graph = import_module('modules-plugable.math.graph.graph')
 _m_types = import_module('modules.math.type.types')
 Refused = _m_store.Refused
 Volatile = _m_volatile.Volatile
-Types = _m_types.Types
+Types = _m_types.Type_Catalog
 Graph_Store = _m_graph.Graph_Store
 Graph_PutEdge = _m_graph.Graph_PutEdge
 Graph_ListSidesQuery = _m_graph.Graph_ListSidesQuery
@@ -54,7 +54,7 @@ def fields_of(field: bytes, value) -> bytes:
     return json.dumps({text(field): value}, separators=(',', ':')).encode('utf-8')
 
 def bound(layout: int) -> Graph_Store:
-    types = Types()
+    types = Type_Catalog()
     types.register(Number())
     types.register(Unordered())
     g = Graph_Store(Volatile(), layout).bind_types(types)

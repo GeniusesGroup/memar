@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Register_Error in "modules/process/error/services/register-error/protocol/request.observers.kh"
+tp Observer_Response_Register_Error in "modules/process/error/services/register-error/protocol/response.observers.kh"
+
+tp Register_Error ab {
+	Service
+	Observer_Request_Register_Error
+	Observer_Response_Register_Error
+}
