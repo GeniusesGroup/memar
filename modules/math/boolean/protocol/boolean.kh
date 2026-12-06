@@ -1,5 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp bool in "./bool.kh"
+tp bool-result in "./bool-result.kh"
+
 tp Conjunction in "modules/math/logic/protocol/conjunction.kh"
 tp Disjunction in "modules/math/logic/protocol/disjunction.kh"
 tp Logic_Equivalence in "modules/math/logic/protocol/equivalence.kh"
@@ -13,13 +16,13 @@ tp Negation in "modules/math/logic/protocol/negation.kh"
 //
 // Some other languages:
 // - https://doc.rust-lang.org/stable/std/primitive.bool.html
-tp Conjunction mt (self Boolean) (with Boolean) (res Boolean)
+tp Conjunction mt (Boolean) (bool) (bool-result)
 
-tp Disjunction mt (self Boolean) (with Boolean) (res Boolean)
+tp Disjunction mt (Boolean) (bool) (bool-result)
 
-tp Equivalence mt (self Boolean) (with Boolean) (b Boolean)
+tp Equivalence mt (Boolean) (bool) (bool-result)
 
-tp Negation mt (self Boolean) (p Boolean) (ap Boolean)
+tp Negation mt (Boolean) (bool) (bool-result)
 
 tp Boolean ab {
     Conjunction

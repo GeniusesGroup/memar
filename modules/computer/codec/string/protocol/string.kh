@@ -13,9 +13,11 @@ tp Copy_String in "modules/computer/adt/marker/protocol/copy.kh"
 tp String_CharacterEncoding in "modules/computer/codec/string/protocol/character-encoding.kh"
 tp Join in "modules/computer/codec/string/protocol/join.kh"
 
-tp Compare mt (self String) (with String) (n NumberOfElement)
+tp Compare mt (String) (str) (NumberOfElement)
 
-tp Equivalence mt (self String) (with String) (b Boolean)
+tp Equivalence mt (String) (str) (Boolean)
+
+tp str in "./str.kh"
 
 tp String ab {
     Dynamic_String_Character
@@ -28,9 +30,9 @@ tp String ab {
     Split_Offset_String_String_Character
     Logic_Equivalence
 }
-tp String_CharacterEncoding_String mt (self String) () (c String_CharacterEncoding)
+tp String_CharacterEncoding_String mt (String) () (String_CharacterEncoding)
 
-tp CharacterEncoding mt (self String) () (c String_CharacterEncoding)
+tp CharacterEncoding mt (String) () (String_CharacterEncoding)
 
 // TODO(go-migrate):
 /*
