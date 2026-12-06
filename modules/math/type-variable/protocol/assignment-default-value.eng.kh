@@ -14,7 +14,7 @@ tp Summary mt (Variable_Assignment_DefaultValue) () (str) {
 }
 
 tp Overview mt (Variable_Assignment_DefaultValue) () (str) {
-    CharacterRun_From.FromCharacterRun("SetDefaultValue applies the Variable Type's default to an existing writable binding. It reports an Error if a default is unavailable or assignment is refused.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("SetDefaultValue names an operation intended to assign a Variable Type's default to a writable binding. This contract does not specify default discovery or selection, link the operation to a particular Variable Type or binding, or guarantee an error when no default is available.")(str, VoidError)
 }
 
 tp UserActionNote mt (Variable_Assignment_DefaultValue) () (str) {
