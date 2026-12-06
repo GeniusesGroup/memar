@@ -18,12 +18,12 @@ In a file that carries textual comments, two method declarations that follow eac
 In [`modules/process/timer/protocol/timer.kh`](../../../../modules/process/timer/protocol/timer.kh):
 
 ```khayyam
-tp When mt (self Timer) () (t Time)
+tp When mt (Timer) () (Time)
 
 // Status return active status of the timer.
 // It is atomic operation and return a state at a particular time and
 // can be changed just after you get the status.
-tp Status mt (self Timer) () (s Timer_Status)
+tp Status mt (Timer) () (Timer_Status)
 ```
 
 ## Why it exists

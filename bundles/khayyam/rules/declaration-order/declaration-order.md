@@ -19,7 +19,7 @@ This is the rule for where a method stands relative to the Type it belongs to. I
       Event_Time
   }
 
-  tp GetSequence mt (self Event) () (sequence W32)
+  tp GetSequence mt (Event) () (W32)
   ```
 
 - **The order binds each method to its own owner, and nothing else.** A file may declare several owners, and a method's place is fixed by where the one type its `self` names stands, not by where the file's other declarations stand. A method is also free of any order against a type it does not name.
@@ -27,7 +27,7 @@ This is the rule for where a method stands relative to the Type it belongs to. I
 - **An accessor on a capsule follows the observer abstraction's accessor of the same operation.** On the `Observer_X` / `Mutator_X` families ([observer and mutator rule](../../../../modules/computer/adt/rules/observer-mutator/observer-mutator.md)), `tp Observer_X ab` is followed by its accessors, and each capsule that holds the state declares its own accessor after its own declaration. This is the first clause applied to the families rather than a rule of its own, and the sources already keep it.
 
 ## Why this exists
-The reader of a `.kh` file meets declarations in the order the file writes them, and the name in `self` is the one name in a method declaration that the file itself is responsible for introducing. A method above its owner inverts that: the reader arrives at `(self Event)` holding a type they have not been shown, and has to look downward to learn what the method is attached to. The [import address rule](../import-address/import-address.md) makes this repository's files addressable units, and a file that cannot be read from its top without jumping is a file whose address does not tell the reader what it costs to read.
+The reader of a `.kh` file meets declarations in the order the file writes them, and the owner group names a Type the reader needs to recognize. A method above its owner inverts that: the reader arrives at `(Event)` holding a type they have not been shown, and has to look downward to learn what the method is attached to. The [import address rule](../import-address/import-address.md) makes this repository's files addressable units, and a file that cannot be read from its top without jumping is a file whose address does not tell the reader what it costs to read.
 
 The sources are close to unanimous and not unanimous, which is why the rule is stated as a rule and not as a description. Of the 752 `mt` declarations under `modules/`, 745 name an owner their own file declares, and 734 of those put the owner first. The eleven that do not are named in this rule's handoff, because a governance rule that cannot say where its own sources stand is asserting rather than holding.
 

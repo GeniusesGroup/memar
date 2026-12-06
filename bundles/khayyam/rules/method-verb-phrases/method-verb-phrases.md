@@ -20,15 +20,15 @@ A generic `Read` on a `Field_X` accessor is not recommended: when one abstractio
 
 ### Examples — good
 ```khayyam
-tp Elapsed mt (self Time) () (d Duration)
-tp ApplyTimeout mt (self AppConfig) (timeout Duration) (err Error)
-tp IsEmpty mt (self Container) () (empty Boolean)
+tp Elapsed mt (Time) () (Duration)
+tp ApplyTimeout mt (AppConfig) (Duration) (Error)
+tp IsEmpty mt (Container) () (Boolean)
 ```
 
 ### Examples — bad
 ```khayyam
-tp Scheme mt (self Field_Scheme) () (s URI_Scheme)      // noun only — action unclear
-tp Time mt (self Field_Time) () (t Time)                // noun only
+tp Scheme mt (Field_Scheme) () (URI_Scheme)      // noun only — action unclear
+tp Time mt (Field_Time) () (Time)                // noun only
 ```
 
 ## Research
