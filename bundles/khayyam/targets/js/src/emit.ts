@@ -153,18 +153,34 @@ type LocalNamer = (uri: string, exported: string) => string;
  *  A `$` begins every name the artifact writes for itself, and no identifier in
  *  the language can hold one, so a local can never collide with a name an author
  *  wrote. */
+function jsName(name: string): string {
+  return name.replaceAll("-", "$hyphen$");
+}
+
+function moduleName(name: string): string {
+  return name.includes("-") ? JSON.stringify(name) : name;
+}
+
+function exportAlias(name: string): string {
+  return name.includes("-") ? `export { ${jsName(name)} as ${moduleName(name)} };` : "";
+}
+
+function property(object: string, name: string): string {
+  return name.includes("-") ? `${object}[${JSON.stringify(name)}]` : `${object}.${name}`;
+}
+
 function namer(unit: CompiledUnit): LocalNamer {
-  const taken = new Set(Object.values(unit.exports));
+  const taken = new Set(Object.values(unit.exports).map(jsName));
   const chosen = new Map<string, string>();
   return (uri, exported) => {
     const key = `${uri} ${exported}`;
     const known = chosen.get(key);
     if (known !== undefined) return known;
-    let local = `$${exported}`;
+    let local = `${jsName(exported)}`;
     let count = 1;
     while (taken.has(local)) {
       count += 1;
-      local = `$${exported}$${count}`;
+      local = `${jsName(exported)}${count}`;
     }
     taken.add(local);
     chosen.set(key, local);
@@ -344,19 +360,19 @@ function parametersOf(method: CompiledMethod): string {
     method.ownerParameter,
     ...method.influencing.map((parameter) => parameter.name),
     ...method.influenced.map((parameter) => parameter.name),
-  ].join(", ");
+  ].map(jsName).join(", ");
 }
 
 function valueOf(local: Local): string {
-  if (local.kind === "cell") return `${local.name}$.value`;
-  if (local.kind === "scope") return `$${local.name}$`;
-  return local.name;
+  if (local.kind === "cell") return `${jsName(local.name)}$.value`;
+  if (local.kind === "scope") return `$${jsName(local.name)}$`;
+  return jsName(local.name);
 }
 
  function referenceOf(local: Local): string {
-  if (local.kind === "cell") return `${local.name}$`;
-  if (local.kind === "scope") return `$${local.name}$`;
-  return local.name;
+  if (local.kind === "cell") return `${jsName(local.name)}$`;
+  if (local.kind === "scope") return `$${jsName(local.name)}$`;
+  return jsName(local.name);
 }
 
 function markerExpression(
@@ -366,7 +382,7 @@ function markerExpression(
   local: LocalNamer,
 ): string {
   const marker = markerOf(program, unit, name);
-  return marker.uri === unit.uri ? marker.exported : local(marker.uri, marker.exported);
+  return marker.uri === unit.uri ? jsName(marker.exported) : local(marker.uri, marker.exported);
 }
 
 function emitMethod(
@@ -380,26 +396,27 @@ function emitMethod(
     const parameters = parametersOf(method);
     const variables = [...method.influencing, ...method.influenced];
     const handed = [
-      method.ownerParameter,
-      ...variables.map((parameter) => `${parameter.name}$`),
+      jsName(method.ownerParameter),
+      ...variables.map((parameter) => `${jsName(parameter.name)}$`),
     ].join(", ");
     const cells = variables.map(
-      (parameter) => `${indent(1)}const ${parameter.name}$ = ${parameter.name};`,
+      (parameter) => `${indent(1)}const ${jsName(parameter.name)}$ = ${jsName(parameter.name)};`,
     );
     return [
-      `export function ${method.exportedAs}(${parameters}) {`,
+      `${method.exportedAs.includes("-") ? "" : "export "}function ${jsName(method.exportedAs)}(${parameters}) {`,
       ...cells,
       `${indent(1)}return $supplied["${method.exportedAs}"](${handed});`,
       "}",
-    ];
+      exportAlias(method.exportedAs),
+    ].filter(Boolean);
   }
   const block = bind(method);
   const lines: string[] = [];
   for (const parameter of [...method.influencing, ...method.influenced]) {
-    lines.push(`${indent(1)}const ${parameter.name}$ = ${parameter.name};`);
+    lines.push(`${indent(1)}const ${jsName(parameter.name)}$ = ${jsName(parameter.name)};`);
   }
   lines.push(...emitBlock(program, unit, method, block, [block], 1, local));
-  return [`export function ${method.exportedAs}(${parametersOf(method)}) {`, ...lines, "}"];
+  return [`${method.exportedAs.includes("-") ? "" : "export "}function ${jsName(method.exportedAs)}(${parametersOf(method)}) {`, ...lines, "}", exportAlias(method.exportedAs)].filter(Boolean);
 }
 
 function emitBlock(
@@ -415,10 +432,10 @@ function emitBlock(
   for (const bound of block.cells.values()) {
     if (bound.kind !== "cell") continue;
     if (isParameter(method, bound.name)) continue;
-    lines.push(`${indent(depth)}const ${bound.name}$ = { value: undefined };`);
+    lines.push(`${indent(depth)}const ${jsName(bound.name)}$ = { value: undefined };`);
   }
   for (const scope of block.scopes) {
-    lines.push(`${indent(depth)}function $${scope.name}$() {`);
+    lines.push(`${indent(depth)}function $${jsName(scope.name)}$() {`);
     lines.push(
       ...emitBlock(program, unit, method, scope.block, [...chain, scope.block], depth + 1, local),
     );
@@ -428,20 +445,20 @@ function emitBlock(
     if (command.form !== "invoke") continue;
     const reading = read(program, unit, method, chain, command);
     const bound = findLocal(chain, command.receiver);
-    const owner = method.ownerParameter;
+    const owner = jsName(method.ownerParameter);
     const receiver =
       reading.receiverField !== undefined
-        ? `${owner}.${reading.receiverField}.value`
+        ? `${property(owner, reading.receiverField)}.value`
         : bound === undefined
           ? markerExpression(program, unit, command.receiver, local)
           : valueOf(bound);
     const name =
       reading.method.uri === unit.uri
-        ? reading.method.exported
+        ? jsName(reading.method.exported)
         : local(reading.method.uri, reading.method.exported);
     const influencing = reading.influencing
       .map((argument) => {
-        if (argument.field !== undefined) return `${owner}.${argument.field}`;
+        if (argument.field !== undefined) return property(owner, argument.field);
         const found = findLocal(chain, argument.name);
         return found === undefined
           ? markerExpression(program, unit, argument.name, local)
@@ -449,7 +466,7 @@ function emitBlock(
       })
       .join(", ");
     const influenced = reading.influenced
-      .map((argument) => `${findLocal(chain, argument)!.name}$`)
+      .map((argument) => `${jsName(findLocal(chain, argument)!.name)}$`)
       .join(", ");
     const arguments_ = [receiver, influencing, influenced]
       .filter((part) => part !== "")
@@ -488,7 +505,7 @@ export function emitUnit(program: CompiledProgram, uri: string): string {
   const lines: string[] = [`// ${uri}`, ...PROVENANCE, ""];
   for (const dependency of imports) {
     const bindings = dependency.bindings
-      .map((binding) => `${binding.exported} as ${binding.local}`)
+      .map((binding) => `${moduleName(binding.exported)} as ${binding.local}`)
       .join(", ");
     lines.push(`import { ${bindings} } from "${dependency.specifier}";`);
   }
@@ -497,22 +514,23 @@ export function emitUnit(program: CompiledProgram, uri: string): string {
   for (const [name, fields] of Object.entries(unit.fields)) {
     lines.push(
       fields.length === 0
-        ? `export class ${name} { }`
+        ? `${name.includes("-") ? "" : "export "}class ${jsName(name)} { }`
         : [
-            `export class ${name} {`,
+            `${name.includes("-") ? "" : "export "}class ${jsName(name)} {`,
             "    constructor(values) {",
             ...fields.map(
               (field) =>
-                `        this.${field.name} = { value: values === undefined ? undefined : values.${field.name} };`,
+                `        ${property("this", field.name)} = { value: values === undefined ? undefined : ${property("values", field.name)} };`,
             ),
             "    }",
             "}",
           ].join("\n"),
+      exportAlias(name),
       "",
     );
   }
   for (const name of Object.keys(unit.composition)) {
-    lines.push(`export const ${name} = { type: "${name}" };`, "");
+    lines.push(`${name.includes("-") ? "" : "export "}const ${jsName(name)} = { type: "${name}" };`, exportAlias(name), "");
   }
   for (const method of Object.values(unit.methods)) {
     // A contract is a statement about an implementing capsule, so there is
