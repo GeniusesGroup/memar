@@ -525,12 +525,12 @@ export function emitUnit(program: CompiledProgram, uri: string): string {
             "    }",
             "}",
           ].join("\n"),
-      exportAlias(name),
+      ...(name.includes("-") ? [exportAlias(name)] : []),
       "",
     );
   }
   for (const name of Object.keys(unit.composition)) {
-    lines.push(`${name.includes("-") ? "" : "export "}const ${jsName(name)} = { type: "${name}" };`, exportAlias(name), "");
+    lines.push(`${name.includes("-") ? "" : "export "}const ${jsName(name)} = { type: "${name}" };`, ...(name.includes("-") ? [exportAlias(name)] : []), "");
   }
   for (const method of Object.values(unit.methods)) {
     // A contract is a statement about an implementing capsule, so there is

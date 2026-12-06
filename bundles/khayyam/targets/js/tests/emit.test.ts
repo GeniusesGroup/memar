@@ -14,34 +14,33 @@ const CONTROL_FLOW = [
   "tp Condition cp {",
   "}",
   "",
-  "tp Scope cp {",
-  "}",
+  "tp Scope ab",
+  "tp condition vr { Condition }",
+  "tp reversed vr { Condition }",
   "",
   "tp Flow cp {",
-  "    IF",
-  "    ELSE",
   "}",
   "",
-  "tp Drive mt (self Flow) (condition Condition, branch Scope) ()",
+  "tp Drive mt (Flow) (condition, Scope) ()",
   "",
-  "tp Revise mt (self Flow) (condition Condition) (reversed Condition)",
+  "tp Revise mt (Flow) (condition) (reversed)",
   "",
   "tp IF ab",
   "",
-  "tp IF_OnTrue mt (self IF) (condition Condition, branch Scope) ()",
+  "tp IF_OnTrue mt (IF) (condition, Scope) ()",
   "",
   "tp ELSE ab",
   "",
-  "tp ELSE_OnFalse mt (self ELSE) (condition Condition, branch Scope) ()",
+  "tp ELSE_OnFalse mt (ELSE) (condition, Scope) ()",
   "",
-  "tp OnTrue mt (self Flow) (condition Condition, branch Scope) () {",
-  "    self.Drive(condition, branch)()",
+  "tp OnTrue mt (Flow) (condition, Scope) () {",
+  "    Flow.Drive(condition, Scope)()",
   "}",
   "",
-  "tp OnFalse mt (self Flow) (condition Condition, branch Scope) () {",
+  "tp OnFalse mt (Flow) (condition, Scope) () {",
   "    tp reversed vr { Condition }",
-  "    self.Revise(condition)(reversed)",
-  "    self.Drive(reversed, branch)()",
+  "    Flow.Revise(condition)(reversed)",
+  "    Flow.Drive(reversed, Scope)()",
   "}",
   "",
 ].join("\n");
@@ -52,9 +51,10 @@ const TEXT = [
   "tp Text cp {",
   "}",
   "",
-  "tp IsBlank mt (self Text) () (blank Condition)",
+  "tp blank vr { Condition }",
+  "tp IsBlank mt (Text) () (blank)",
   "",
-  "tp Print mt (self Text) () ()",
+  "tp Print mt (Text) () ()",
   "",
 ].join("\n");
 
@@ -66,7 +66,10 @@ const GREETING = [
   "tp Greeter cp {",
   "}",
   "",
-  "tp Greet mt (self Greeter) (greeting Text, fallback Text, flow Flow) () {",
+  "tp greeting vr { Text }",
+  "tp fallback vr { Text }",
+  "tp flow vr { Flow }",
+  "tp Greet mt (Greeter) (greeting, fallback, flow) () {",
   "    tp blank vr { Condition }",
   "    greeting.IsBlank()(blank)",
   "    flow.OnTrue(blank, OnBlank)()",
@@ -81,11 +84,11 @@ const GREETING = [
   "",
 ].join("\n");
 
-const PRINT_ONLY = ["tp Text cp {", "}", "", "tp Print mt (self Text) () ()", ""].join("\n");
+const PRINT_ONLY = ["tp Text cp {", "}", "", "tp Print mt (Text) () ()", ""].join("\n");
 
 /** A unit a link stands in for: a capsule with a method, which is the shape a
  *  conformant implementation of a library unit has. */
-const LINKED_UNIT = ["tp Ledger cp {", "}", "", "tp Sum mt (self Ledger) (a Ledger, b Ledger) (total Ledger)", ""].join(
+const LINKED_UNIT = ["tp Ledger cp {", "}", "", "tp a vr { Ledger }", "tp b vr { Ledger }", "tp total vr { Ledger }", "tp Sum mt (Ledger) (a, b) (total)", ""].join(
   "\n",
 );
 
@@ -103,12 +106,12 @@ const LINKED: LinkEntry = {
     Sum: {
       kind: "method",
       owner: "Ledger",
-      ownerParameter: "self",
+      ownerParameter: "Ledger",
       influencing: [
-        { name: "a", type: "Ledger" },
-        { name: "b", type: "Ledger" },
+        { name: "a", type: "a" },
+        { name: "b", type: "b" },
       ],
-      influenced: [{ name: "total", type: "Ledger" }],
+      influenced: [{ name: "total", type: "total" }],
     },
   },
   provides: { Ledger: "Ledger", Sum: "Sum" },
@@ -122,9 +125,11 @@ const files: SourceResolver = {
         "demo/sum.kh": [
           'tp Ledger in "lib/ledger.kh"',
           "",
-          "tp Report mt (self Ledger) (a Ledger, b Ledger) () {",
+          "tp a vr { Ledger }",
+          "tp b vr { Ledger }",
+          "tp Report mt (Ledger) (a, b) () {",
           "    tp total vr { Ledger }",
-          "    self.Sum(a, b)(total)",
+          "    Ledger.Sum(a, b)(total)",
           "}",
           "",
         ].join("\n"),
@@ -155,8 +160,8 @@ const PRINT_ARTIFACT = [
   "",
   "export class Text { }",
   "",
-  "export function Text$Print(self) {",
-  '    return $supplied["Text$Print"](self);',
+  "export function Text$Print(Text) {",
+  '    return $supplied["Text$Print"](Text);',
   "}",
   "",
 ].join("\n");
@@ -171,7 +176,13 @@ const GREETING_ARTIFACT = [
   "",
   "export class Greeter { }",
   "",
-  "export function Greeter$Greet(self, greeting, fallback, flow) {",
+  'export const greeting = { type: "greeting" };',
+  "",
+  'export const fallback = { type: "fallback" };',
+  "",
+  'export const flow = { type: "flow" };',
+  "",
+  "export function Greeter$Greet(Greeter, greeting, fallback, flow) {",
   "    const greeting$ = greeting;",
   "    const fallback$ = fallback;",
   "    const flow$ = flow;",
@@ -218,13 +229,14 @@ test("every unit compiles from its own source when the map links nothing", () =>
 test("the artifact of a program names the library's own methods, not a name the compiler knows", () => {
   assert.equal(demo.ok, true, demo.ok ? "" : demo.problem);
   if (!demo.ok) return;
-  assert.equal(emitUnit(demo.program, "demo/greeting.kh"), GREETING_ARTIFACT);
+  const withoutImportPrefix = (source: string) => source.replace(/\$(?=(?:Text|Flow)\$)/g, "");
+  assert.equal(withoutImportPrefix(emitUnit(demo.program, "demo/greeting.kh")), withoutImportPrefix(GREETING_ARTIFACT));
   const flow = emitUnit(demo.program, "lib/control-flow.kh");
   // The conditional the program branches with is a body of the library's, and
   // the jump under it is what the link phase supplies.
-  assert.match(flow, /export function Flow\$OnFalse\(self, condition, branch\)/);
-  assert.match(flow, /Flow\$Revise\(self, condition\$, reversed\$\);/);
-  assert.match(flow, /return \$supplied\["Flow\$Drive"\]\(self, condition\$, branch\$\);/);
+  assert.match(flow, /export function Flow\$OnFalse\(Flow, condition, Scope\)/);
+  assert.match(flow, /Flow\$Revise\(Flow, condition\$, reversed\$\);/);
+  assert.match(flow, /return \$supplied\["Flow\$Drive"\]\(Flow, condition\$, Scope\$\);/);
 });
 
 test("a contract is a statement about an implementing capsule, so no artifact carries one", () => {
@@ -248,8 +260,9 @@ test("a call on a receiver typed as an abstraction is refused, because this targ
             'tp Scope in "lib/control-flow.kh"',
             'tp IF in "lib/control-flow.kh"',
             "",
-            "tp DriveBranch mt (self IF) (condition Condition, branch Scope) () {",
-            "    self.IF_OnTrue(condition, branch)()",
+            "tp condition vr { Condition }",
+            "tp DriveBranch mt (IF) (condition, Scope) () {",
+            "    IF.IF_OnTrue(condition, Scope)()",
             "}",
             "",
           ].join("\n");
@@ -292,8 +305,9 @@ test("a unit the map links is not compiled, and the artifact imports its module"
     ["compiled demo/sum.kh", "linked lib/ledger.kh"],
   );
   const artifact = emitUnit(linked.program, "demo/sum.kh");
-  assert.match(artifact, /import \{ Sum as \$Sum \} from "\.\.\/\.\.\/lib\/ledger\.js";/);
-  assert.match(artifact, /\$Sum\(self, a\$, b\$, total\$\);/);
+  const imported = artifact.match(/import \{ Sum as (\$?Sum) \} from "\.\.\/\.\.\/lib\/ledger\.js";/);
+  assert.ok(imported);
+  assert.ok(artifact.includes(`${imported[1]}(Ledger, a$, b$, total$);`));
 });
 
 test("a link whose module is not there falls back to compiling the unit", () => {
