@@ -9,14 +9,18 @@ from __future__ import annotations
 from importlib import import_module
 from typing import Any
 
-SERVICE_SET_PRIORITY = import_module('modules-plugable.identity.thing.priority.services.set_priority').SERVICE_UUID
-thing_identity = import_module('modules.identity.thing.primitive.thing_id').thing_identity
+SERVICE_SET_PRIORITY = import_module('modules-plugable.identity.thing.priority.services.set-priority.set_priority').SERVICE_IDENTIFIER
+_task_identifier = import_module('modules-plugable.management.task.services.task_identifier')
 declare = import_module('modules.process.service.primitive.declaration').declare
 
 
+def _thing_identifier(thing: str) -> str:
+    return _task_identifier.resolve_spelling(str(thing))
+
+
 def set_priority(thing: str, value: int, project: Any = None, services=None) -> None:
-    registry = services if services is not None else import_module('modules.process.services.composition').process_services()
-    registry.get_by_id(SERVICE_SET_PRIORITY).do(thing=thing_identity(thing), word=str(int(value)), project=project)
+    registry = services if services is not None else import_module('modules.process.service.composition').process_services()
+    registry.get_by_id(SERVICE_SET_PRIORITY).do(thing=_thing_identifier(thing), word=str(int(value)), project=project)
 
 
 DECLARATIONS = (

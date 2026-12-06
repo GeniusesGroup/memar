@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp Observer_Service_Identifiers in "modules/process/service/protocol/identifiers.observers.kh"
+tp Observer_Offset in "modules/computer/adt/container/protocol/pagination.observers.kh"
+
+// Identities only. Observer_Offset is the next page offset; empty means last page.
+// No Service detail here — callers that need one Service use Get_Service.
+tp List_Services_Response ab {
+	Process_Response
+	Observer_Service_Identifiers
+	Observer_Offset
+}

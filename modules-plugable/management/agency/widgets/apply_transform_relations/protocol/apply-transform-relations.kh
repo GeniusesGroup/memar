@@ -1,0 +1,36 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
+tp Apply_Transform_Relations_Request in "modules-plugable/management/agency/widgets/apply_transform_relations/apply_transform_relations/protocol/request.kh"
+tp Apply_Transform_Relations_Response in "modules-plugable/management/agency/widgets/apply_transform_relations/apply_transform_relations/protocol/response.kh"
+tp Observer_Request_Apply_Transform_Relations in "modules-plugable/management/agency/widgets/apply_transform_relations/apply_transform_relations/protocol/request.observers.kh"
+tp Observer_Response_Apply_Transform_Relations in "modules-plugable/management/agency/widgets/apply_transform_relations/apply_transform_relations/protocol/response.observers.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
+tp AI_Transform_Input_Bag in "modules-plugable/knowledge/ai/services/transform/protocol/input-bag.kh"
+tp AI_Transform_Relations in "modules-plugable/knowledge/ai/services/transform/protocol/relations.kh"
+tp Transform_Relation_Providers in "modules-plugable/management/agency/widgets/transform_relation_providers/protocol/transform-relation-providers.kh"
+tp AI_Apply_Transform_Relation in "modules-plugable/knowledge/ai/services/apply-transform-relation/protocol/apply-transform-relation.kh"
+tp AI_Apply_Transform_Relation_Request in "modules-plugable/knowledge/ai/services/apply-transform-relation/protocol/request.kh"
+tp AI_Apply_Transform_Relation_Response in "modules-plugable/knowledge/ai/services/apply-transform-relation/protocol/response.kh"
+tp Get_Service in "modules/process/service/services/get-service/protocol/get-service.kh"
+tp Get_Service_Request in "modules/process/service/services/get-service/protocol/request.kh"
+tp Get_Service_Response in "modules/process/service/services/get-service/protocol/response.kh"
+
+tp Agency_Apply_Transform_Relations ab {
+	Widget
+	Apply_Transform_Relations_Request
+	Apply_Transform_Relations_Response
+	Observer_Request_Apply_Transform_Relations
+	Observer_Response_Apply_Transform_Relations
+	Transform_Relation_Providers
+	AI_Apply_Transform_Relation
+	AI_Apply_Transform_Relation_Request
+	AI_Apply_Transform_Relation_Response
+	Get_Service
+	Get_Service_Request
+	Get_Service_Response
+}
+
+tp Apply_Transform_Relations mt (self Agency_Apply_Transform_Relations) (request Apply_Transform_Relations_Request) (response Apply_Transform_Relations_Response, err Error)
+

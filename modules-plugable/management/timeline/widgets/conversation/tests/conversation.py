@@ -13,8 +13,8 @@ The subject is the Khayyam of `conversation.kh` (`Post`, `Latest`, `Share`) over
              Timeline_Error_SameContent and creates nothing; a refused placement leaves the content unplaced;
              `Latest` answers the latest text of a kind; `Share` places a content with the kind it was created with.
   Verb       `memar conversation_post` reads the text from a file or standard input and places it in the timeline
-             of the UUID; a second post follows it; a text equal to the latest of the kind is refused and nothing
-             is written; a stale latest is refused and nothing is written; a UUID that is no timeline, or a task
+             of the Identifier; a second post follows it; a text equal to the latest of the kind is refused and nothing
+             is written; a stale latest is refused and nothing is written; an Identifier that is no timeline, or a task
              in the old shape, is refused; `latest` prints the text.
 """
 from __future__ import annotations
@@ -59,9 +59,9 @@ class Memory:
         self.fail_with = None
 
     def add_content(self, kind, text):
-        uuid = f'c-{len(self.contents) + 1}'
-        self.contents[uuid] = (kind, text)
-        return uuid
+        content_key = f'c-{len(self.contents) + 1}'
+        self.contents[content_key] = (kind, text)
+        return content_key
 
     def read_content(self, content):
         kind, text = self.contents.get(content, ('', ''))
@@ -252,6 +252,13 @@ class Verb(Fixture):
             post.post_text('T-1', 'plan', None, None)
         file_timeline.assert_called_once_with('T-1', (), project=self.project)
 
+    def test_post_resolves_a_canonical_project_name_before_opening_timeline_files(self) -> None:
+        project_find = import_module('modules.computer.software.services.project_find')
+        with unittest.mock.patch.object(project_find, 'project_by_name', return_value=self.project) as by_name, unittest.mock.patch.object(post, 'checked_refs', return_value=()), unittest.mock.patch.object(post, 'read_facts', return_value={'project': 'memar'}), unittest.mock.patch.object(post, 'checked_kind', return_value='plan'), unittest.mock.patch.object(post, 'read_text', return_value='Plan text\n'), unittest.mock.patch.object(post._m_conversation, 'file_timeline', return_value='files') as file_timeline, unittest.mock.patch.object(post._m_latest, 'read_latest', return_value=(0, '', False)), unittest.mock.patch.object(post.Conversation, 'post', return_value=1):
+            post.post_text('T-1', 'plan', None, None)
+        by_name.assert_called_once_with('memar')
+        file_timeline.assert_called_once_with('T-1', (), project=self.project)
+
     def test_post_ensures_label_policy_through_the_label_widget_before_resolution(self) -> None:
         events = []
         widget = import_module('modules-plugable.knowledge.label.widgets.ensure-allowed-label-kinds.ensure_allowed_label_kinds')
@@ -270,7 +277,7 @@ class Verb(Fixture):
                 events.append(('resolve', request.GetSubjectIdentifier(), request.GetLabelWord()))
                 class Response:
                     def GetLabel(self):
-                        return 'Topic=Act(018f8d2e-6f28-7ab3-8c2a-7f34bcdd1003)'
+                        return 'Topic=Act(19730725-T155546.280487603Z-8C2A7F34BCDD1003)'
                 return Response(), None
 
         class AttachmentService:
@@ -291,13 +298,13 @@ class Verb(Fixture):
             events.append(('post', resolved))
             return 1
 
-        composition = import_module('modules.process.services.composition')
+        composition = import_module('modules.process.service.composition')
         with unittest.mock.patch.object(composition, 'process_services', return_value=ServiceRegistry()), unittest.mock.patch.object(post, 'checked_refs', return_value=()), unittest.mock.patch.object(post, 'read_facts', return_value={'project': str(self.project)}), unittest.mock.patch.object(post, 'checked_kind', return_value='plan'), unittest.mock.patch.object(post, 'read_text', return_value='Plan text\n'), unittest.mock.patch.object(post._m_conversation, 'file_timeline', return_value='files'), unittest.mock.patch.object(post._m_latest, 'read_latest', return_value=(0, '', False)), unittest.mock.patch.object(post.Conversation, 'post', side_effect=post_with_resolution):
             with contextlib.redirect_stdout(io.StringIO()):
                 post.post_text('T-1', 'plan', None, None, labels=('Topic=Act',))
         self.assertEqual(events[0], ('policy', content_type.CONTENT_TYPE_IDENTIFIER, self.project))
         self.assertEqual(events[1], ('resolve', content_type.CONTENT_TYPE_IDENTIFIER, 'Topic=Act'))
-        self.assertEqual(events[2], ('post', 'Topic=Act(018f8d2e-6f28-7ab3-8c2a-7f34bcdd1003)'))
+        self.assertEqual(events[2], ('post', 'Topic=Act(19730725-T155546.280487603Z-8C2A7F34BCDD1003)'))
 
     def test_a_plan_is_posted_to_a_new_task_and_its_number_printed(self) -> None:
         self.made()
@@ -420,7 +427,7 @@ class Verb(Fixture):
         said = self.refused(post.checked_kind, 'Topic', self.project)
         self.assertIn('--label', said)
 
-    def test_a_uuid_that_is_no_timeline_is_refused(self) -> None:
+    def test_an_identifier_that_is_no_timeline_is_refused(self) -> None:
         said = self.refused(self.posted, 'plan', 'x\n')
         self.assertIn('T-1', said)
 

@@ -8,7 +8,7 @@ from machine.console import fail
 
 add_project_flags = import_module('modules.computer.software.services.project_find').add_project_flags
 project_from_args = import_module('modules.computer.software.services.project_find').project_from_args
-process_services = import_module('modules.process.services.composition').process_services
+process_services = import_module('modules.process.service.composition').process_services
 
 VERB = 'service'
 SUMMARY = 'call a service by its Service_Identifier (transitional; remove when verbs are gone)'

@@ -12,13 +12,17 @@ from importlib import import_module
 from typing import Any
 
 SERVICE_SET_STATUS = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status').SERVICE_SET
-thing_identity = import_module('modules.identity.thing.primitive.thing_id').thing_identity
+_task_identifier = import_module('modules-plugable.management.task.services.task_identifier')
 declare = import_module('modules.process.service.primitive.declaration').declare
 
 
+def _thing_identifier(thing: str) -> str:
+    return _task_identifier.resolve_spelling(str(thing))
+
+
 def set_status(thing: str, word: str, project: Any = None, only_from: tuple[str, ...] | None = None, services=None) -> None:
-    registry = services if services is not None else import_module('modules.process.services.composition').process_services()
-    arguments = {'thing': thing_identity(thing), 'word': word, 'project': project}
+    registry = services if services is not None else import_module('modules.process.service.composition').process_services()
+    arguments = {'thing': _thing_identifier(thing), 'word': word, 'project': project}
     if only_from is not None:
         arguments['only_from'] = only_from
     registry.get_by_id(SERVICE_SET_STATUS).do(**arguments)

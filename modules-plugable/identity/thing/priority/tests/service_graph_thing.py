@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from modules.identity.identifier.spelling import parse
 TIER = 'unit'
 BUDGET_SECONDS = 60
 import sys
 import unittest
-import uuid
 from importlib import import_module
 from pathlib import Path
 TESTS = Path(__file__).resolve().parent
@@ -15,11 +15,11 @@ sys.path.insert(1, str(TOP / 'bundles' / 'memar'))
 sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
-_m_graph = import_module('modules-plugable.computer.memory.store.graph.graph')
-_m_services = import_module('modules.process.services.services')
+_m_graph = import_module('modules-plugable.math.graph.graph')
+_m_services = import_module('modules.process.service.primitive.registry')
 _m_rank_ops = import_module('modules-plugable.identity.thing.priority.services.graph_priority_ops')
 _m_label_ops = import_module('modules-plugable.knowledge.label.services.graph_label_ops')
-GraphWiring = import_module('modules-plugable.management.task.services.graph_wiring').GraphWiring
+GraphWiring = import_module('modules-plugable.knowledge.label.services.graph-wiring.graph_wiring').GraphWiring
 _m_rank = import_module('modules-plugable.identity.thing.priority.primitive.rank')
 _m_priority = import_module('modules-plugable.identity.thing.priority.labels.Priority')
 _m_memory = import_module('modules.knowledge.label.tests.memory_labels')
@@ -32,14 +32,14 @@ priority_on_graph = _m_rank_ops.priority_on_graph
 labels_on_graph = _m_label_ops.labels_on_graph
 Priority_Rank = _m_rank.Priority_Rank
 Label_Priority = _m_priority.Label_Priority
-Process_Services = _m_services.Process_Services
+Registry = _m_services.Registry
 Memory = _m_memory.Memory
 MemoryRankStore = _m_ranks.MemoryRankStore
-SET = faces.SET_UUID
-READ = faces.READ_UUID
+SET = faces.SET_IDENTIFIER
+READ = faces.READ_IDENTIFIER
 TITLES = {Label_Priority.as_label.id: Label_Priority.as_label.title}
-THING_TEXT = '01900000-0000-7000-8000-0000000000e1'
-THING = uuid.UUID(THING_TEXT).bytes
+THING_TEXT = '19730727-T025950.684291072Z-80000000000000E1'
+THING = parse(THING_TEXT)
 PROJECT = 'p'
 
 
@@ -53,7 +53,7 @@ class Fixture(unittest.TestCase):
             self.opened.append(project)
             return self.graph
         self.opener = GraphWiring(open_graph, TITLES.get)
-        self.services = Process_Services()
+        self.services = Registry()
         faces.register_services(self.services, opener=lambda: self.opener)
 
     def call(self, service_id, **arguments):

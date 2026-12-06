@@ -4,17 +4,18 @@ from __future__ import annotations
 from importlib import import_module
 import hashlib
 import re
-import subprocess
 import sys
-_m_set_status = import_module('modules-plugable.knowledge.label.status.services.set_status')
+_m_set_status = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status')
 from bundles.memar_adaptor.cli.call_names import call_of_module
 _m_status_face = import_module('modules-plugable.knowledge.label.status.services.status_of_thing')
 SET_STATUS_LINE = f"memar {call_of_module(_m_status_face.__name__, 'set')} ID WORD --project NAME"
 Steps = import_module('modules-plugable.knowledge.documentation.plan.primitive.steps').Steps
-from machine.console import called_through_mcp, fail
+from machine.console import fail
 from machine.console_parts import bound, next_command
 from machine.console_parts import part_text as parted
 from modules.knowledge.content.services.reference import content_root, read_text
+from modules.knowledge.label.primitive.label import Label
+from modules.knowledge.label.primitive.declared_label import DeclaredLabel
 _m_entity = import_module('modules.knowledge.content.primitive.addressable_entity')
 AddressableEntity = _m_entity.AddressableEntity
 _m_comp = import_module('modules-plugable.management.agency.protocol.composition')
@@ -39,39 +40,24 @@ TEMP_SENTENCE = _m_temp.TEMP_SENTENCE
 _m_ensure = import_module('modules-plugable.management.task.services.ensure')
 ensure_task = _m_ensure.ensure_task
 from modules.computer.software.edges.manifest.services.preferences import MOST_CHARACTERS_KEY, PREFERENCES_RELATIVE, most_characters_preference
-registry_of = import_module('modules-plugable.knowledge.documentation.plan.services.plan_registry').registry_of
-_m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
-_m_plan_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
-_m_plan_key = import_module('modules-plugable.knowledge.documentation.plan.primitive.plan_key')
-_m_plan_acts = import_module('modules-plugable.knowledge.documentation.plan.services.plan_acts')
-MODEL_RULE = _m_plan_acts.MODEL_RULE
-ACTS = _m_plan_acts.ACTS
-act_of = import_module('modules-plugable.knowledge.documentation.plan.services.plan_front').act_of
-_m_task_context = import_module('modules-plugable.management.task.services.task_context.task_context')
-Composed = _m_task_context.Composed
-Ref = _m_task_context.Ref
-context = _m_task_context.context
-context_places = _m_task_context.context_places
-write_record = _m_task_context.write_record
+MODEL_RULE = '/modules-plugable/management/agency/rules/model-follows-need/model-follows-need.md'
+_m_act_context = import_module('modules-plugable.management.agency.widgets.context_index.context_index')
+Composed = _m_act_context.Composed
+Ref = _m_act_context.Ref
+context = _m_act_context.context
+context_places = _m_act_context.context_places
+write_record = _m_act_context.write_record
 _m_acts = import_module('modules.management.agency.labels.acts')
-Acts = _m_acts.Acts
+_m_acts.Acts.all()
+_m_act_label = import_module('modules.management.agency.labels.Act')
 from modules.computer.software.primitive.project_name import ProjectName
 from modules.computer.software.primitive.project_path import ProjectPath
 from modules.process.service.primitive.call_name import call_name
 _m_task_id = import_module('modules-plugable.management.task.primitive.task_id')
 TaskId = _m_task_id.TaskId
 START_COMMAND = 'get-task-init-context'
-commands = import_module('bundles.memar_adaptor.cli.services.commands')
-MOST_NAMED_COMMANDS = 8
-HELP_TIMEOUT_SECONDS = 60
 STEP_DOCUMENT = re.compile('(?<![\\w./-])/?((?:docs|modules|modules-plugable|bundles|\\.agents)/[\\w./-]+?\\.md)(?:#([\\w-]+))?')
-NAMED_COMMAND = re.compile('`memar ([^`]+)`')
-COMMAND_WORD = re.compile('[a-z][a-z0-9_-]*$')
-MOST_COMMAND_WORDS = 3
 MARK = '==='
-ALWAYS_HELP = (('task_ensure',), ('conversation_post',), ('content_write',))
-CARD_LISTS_VERBS = ()
-CARD_POINTER = 'Its verbs, each with its call shape, are on the card above (`=== commands ===`).'
 ENDING = f"Do what the plan's Request says, without rewriting that Request. A read-only step takes no development or modeling act, so beyond what this prints it reads only what its step needs.\nEnd with a report content (kind report) and Status: post the report through `memar conversation_post --timeline ID --kind report` with the text on standard input (or the verb's `text`), or `--content-file SCRATCHFILE` only under the project's `{_m_temp.TEMP_FOLDER}/` scratch root — never under `.agents/` and never as `.agents/tmp_*` — then set Status with `{SET_STATUS_LINE}`. Where you may only return text, return the report as your final text, and the delegating task posts it as kind report and sets Status before its next step.\n{TEMP_SENTENCE}\n- A text of a task is added as a new content with `memar conversation_post`, never written over; the current plan is the latest content of kind plan and the current report the latest of kind report; read them with `memar git_show_task_records` (by kind); a fact of a task (status, title, …) is changed through its task verbs, never by naming a facts filename."
 
 class _Storage:
@@ -102,20 +88,13 @@ class _Storage:
 
     def skill_relative(self):
         _m_fs = import_module('bundles.memar.services.location.memar_location')
-        return (_m_fs.SKILL_RELATIVE / 'SKILL.md').as_posix()
+        return f'{_m_fs.SKILL_RELATIVE}/SKILL.md'
 
     def skill_text(self, root) -> str:
         return read_text(root / self.skill_relative())
 
     def content_root(self):
         return content_root()
-
-    def help_of(self, words: tuple[str, ...]) -> str | None:
-        try:
-            done = subprocess.run([*import_module('bundles.memar.services.location.memar_location').program(), *words, '--help'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=HELP_TIMEOUT_SECONDS)
-        except (OSError, subprocess.TimeoutExpired):
-            return None
-        return done.stdout.strip() if done.returncode == 0 and done.stdout.strip() else None
 
 _storage = _Storage()
 
@@ -133,10 +112,10 @@ def _task_part(task_id: str) -> str:
 def model_part(kind: str) -> str:
     rule = f'The model a task runs on follows what it needs, not its kind alone: the rule is {MODEL_RULE} (`memar content_resolve_path {MODEL_RULE}` gives its path); the plan states the facts it reads.'
     too_weak = 'If you judge your reasoning too weak for this task, write that and why in its report, name the level you ran at and what it lacked, end Blocked, and ask for another agent one level above to take it up.'
-    if kind in Acts.titles():
+    if kind in act_titles():
         body = f'kind: {kind}\n{rule} The kind is its starting point. {too_weak}'
     elif kind:
-        body = f"kind: {kind}\n{kind!r} is not a kind; the kinds are {', '.join(ACTS)}. End Blocked saying so, for the task that handed you the task to correct it."
+        body = f"kind: {kind}\n{kind!r} is not a kind; the kinds are {', '.join(act_titles())}. End Blocked saying so, for the task that handed you the task to correct it."
     else:
         body = f'kind: the plan states no kind.\n{rule} Determine the act from the work and fetch its required context before acting. {too_weak}'
     return marked_part('model', body)
@@ -170,7 +149,7 @@ def documents(root, kinds: list, named: list, project) -> Composed:
     return context(places, kinds, extra=named, project_named=project is not None, place_problems=problems)
 
 def documents_bootstrap(kind: str, composed: Composed) -> str:
-    if kind in Acts.titles():
+    if kind in act_titles():
         head = f'kinds: {kind}; index only — bodies are not dumped in init'
     elif kind:
         head = f'kinds: {kind!r} is not a kind; index only — bodies are not dumped in init'
@@ -179,29 +158,54 @@ def documents_bootstrap(kind: str, composed: Composed) -> str:
     paths: list[str] = []
     for printed in composed.printed:
         paths.append(f'{printed.path}#{printed.anchor}' if printed.anchor else printed.path)
-    fetch = 'Fetch act passages with `memar content_get_act_context --kind K` when the act begins; per step call `memar ai_get_rules_for_subject` with the subject. Do not treat this init as the normative dump.'
+    fetch = 'This is a bounded reference index, not a passage dump. Before each step, call `memar agency_get_rules_for_subject` with its subject and read the governing sections needed for that step. Use `memar agency_get_act_context` only when the task explicitly audits or compares a complete act list.'
     index = '\n'.join(paths) if paths else '(no index entries)'
     return marked_part('documents', f'{head}\n{fetch}\nIndex:\n{index}')
 
 def _kinds(kind: str) -> list:
-    found = Acts.read(kind)
+    found = DeclaredLabel.read_among(act_labels(), kind)
     return [found] if found else []
 
-def named_commands(plan: str) -> list[tuple[str, ...]]:
-    found: list[tuple[str, ...]] = []
-    for text in NAMED_COMMAND.findall(plan):
-        words: list[str] = []
-        for word in text.split():
-            if not COMMAND_WORD.match(word) or len(words) == MOST_COMMAND_WORDS:
-                break
-            words.append(word)
-        command = tuple(words)
-        if command and command not in found and (command not in ALWAYS_HELP):
-            found.append(command)
-    return found
 
-def _help_of(words: tuple[str, ...]) -> str | None:
-    return _storage.help_of(_flat_words(words))
+def act_labels() -> tuple[type, ...]:
+    """Read the Agency's Act Labels from their Label_Act classification."""
+    return _m_acts.Acts.all()
+
+
+def act_titles() -> tuple[str, ...]:
+    return tuple(label.title for label in act_labels())
+
+
+def act_from_labels(labels) -> str:
+    """Return the one Act Label attached to the current plan Content, if any."""
+    act_kind = import_module('modules.management.agency.labels.Act').Label_Act
+    found = []
+    for label in labels:
+        declared = DeclaredLabel.of(label)
+        if declared is not None and act_kind in declared.labels:
+            found.append(label.title)
+    if len(found) > 1:
+        fail('the plan Content carries multiple Act Labels; it must carry at most one')
+    return found[0] if found else ''
+
+
+def act_of_plan_content(task_id: str, project) -> str:
+    """Read the current plan Content's Labels through the Label domain."""
+    timeline = import_module('modules.management.timeline.services.timeline_files')
+    folder = import_module('modules-plugable.management.task.services.folder').folder_of(task_id)
+    current = timeline.latest_content(folder, 'plan')
+    if current is None or not current.header.get('content') or project is None:
+        return ''
+    service_module = import_module('modules-plugable.knowledge.label.services.read-labels-service.read_labels_service')
+    services = import_module('modules.process.service.composition').process_services()
+    service = services.get_by_id(service_module.SERVICE_IDENTIFIER)
+    if service is None:
+        fail('the Label domain Read Labels service is not registered')
+    raw = service.do(thing=current.header['content'], project=project)
+    labels = tuple(label for line in raw.splitlines() if (label := Label.read(line)) is not None)
+    if raw.strip() and len(labels) != len(raw.splitlines()):
+        fail(f'plan Content {current.header["content"]} has a Label that cannot be resolved')
+    return act_from_labels(labels)
 
 def _flat_words(words: tuple[str, ...]) -> tuple[str, ...]:
     """Replace a leading legacy command path with its flat parser name, retaining extras."""
@@ -217,34 +221,8 @@ def _flat_words(words: tuple[str, ...]) -> tuple[str, ...]:
 
     return (call_name(LegacyDetails()), *words[2:])
 
-def _help_part(plan: str) -> list[str]:
-    named = named_commands(plan)
-    shown, left = (named[:MOST_NAMED_COMMANDS], named[MOST_NAMED_COMMANDS:])
-    blocks = []
-    for words in (*ALWAYS_HELP, *shown):
-        words = _flat_words(words)
-        command = 'memar ' + ' '.join(words)
-        found = _help_of(words)
-        if found is not None and words in CARD_LISTS_VERBS:
-            found = found.split('\noptions:', 1)[0].rstrip() + '\n\n' + CARD_POINTER
-        blocks.append(f'--- `{command} --help` ---\n' + (found if found is not None else f'no such command: `{command}`'))
-    if left:
-        blocks.append('--- not printed ---\n' + '\n'.join((f"`memar {' '.join(words)}`: ask `--help` of it" for words in left)))
-    return marked_passages('help', blocks)
-
 def plan_project(task_id: str):
     return _storage.project_named(task_id)
-
-def _plan_front(plan: str, project) -> dict[str, str]:
-    front, _ = _m_plan_text.front_matter(plan.splitlines())
-    current = _m_plan_record.PLAN.current({
-        key.lower(): value
-        for key, value in (front or {}).items()
-        if key == _m_plan_text.front_key(key)
-    })
-    if project is not None:
-        current[_m_plan_key.PlanKey.PROJECT.key] = str(project)
-    return current
 
 def _mark_of(text: str) -> bytes:
     return hashlib.sha256(text.encode('utf-8')).digest()
@@ -289,8 +267,7 @@ class ContextCompose:
             fail(unmet)
         ensure_task(task_id)
         plan = store.plan_text(task_id)
-        front = _plan_front(plan, store.project_named(task_id))
-        kind = act_of(front, registry_of(front))
+        kind = act_of_plan_content(task_id, store.project_named(task_id))
         root = store.content_root()
         composed = documents(root, _kinds(kind), step_documents(root, _heading_part(plan, Steps.heading)), store.project_named(task_id))
         write_record(task_id, composed.printed)
@@ -302,7 +279,7 @@ class ContextCompose:
         expected = ([skill_relative] if with_skill else []) + [printed.path for printed in composed.printed]
         if [entry.locator.document for entry in ordered.entries] != expected:
             fail('ResolveComposition returned a different Stable order than Bind stored')
-        passages = [_task_part(task_id), model_part(kind), marked_part('plan', plan), _folder_part(task_id), *([marked_part('skill', store.skill_text(root))] if with_skill else []), documents_bootstrap(kind, composed), *([] if called_through_mcp() else [marked_part('commands', commands.card_text()), *_help_part(plan)]), marked_part('ending', ENDING)]
+        passages = [_task_part(task_id), model_part(kind), marked_part('plan', plan), _folder_part(task_id), *([marked_part('skill', store.skill_text(root))] if with_skill else []), documents_bootstrap(kind, composed), marked_part('ending', ENDING)]
         return [passage + '\n' for passage in passages[:-1]] + passages[-1:]
 
 def start_passages(task_id: str, with_skill: bool=True) -> list[str]:
@@ -329,8 +306,8 @@ DECLARATIONS = (
     declare(
         task_init_context,
         name=START_COMMAND,
-        summary='print, in one output, everything an agent taking up a task needs in its context',
-        description=f"""For every agent that takes up a task: a sub-agent handed one, and the agent of a task after\n`ensure` opened its own. Print, in parts each opened by a line `=== NAME ===`, and in this\norder: the task's id, the model its Kind needs, its plan (latest content of kind plan), the\nfolder's listing, the Memar skill, the passages of Memar's documents the plan's Kind requires\n(as `memar content_get_act_context --kind K` prints them; the core alone for a plan with no\nKind) and then the documents the plan's Steps name that those do not hold, the help of the\ncommands every task uses and those the plan names, and how to end. Run it first, once, and\nread nothing else before acting on the plan.\n\nA text too long for one tool output prints in ordered parts, each at most --most-characters\nlong: each part but the last ends with the exact command for the next (--part N), to run\nat once; read every part before acting. The same task prints the same parts, and each\npart says "part N of M of text H", H a hash of the whole text: a part naming another H\nis of another version of it.\n\nThe kinds a plan carries: {', '.join(ACTS)}.\n\nA task holds contents: its plan is its latest content of kind plan and its report its latest\nof kind report; a new plan or report is added with `memar conversation_post`, never written\nover. Read them with `memar git_show_task_records` (by kind). Facts change through task verbs\n(`{SET_STATUS_LINE}`, …).\n\nIt is `task_ensure --task-id ID` as well, so the role folders are there after it; it opens no new\ntask, and refuses an ID that has no plan on its timeline.""",
+        summary='print a task plan and bounded context index for an agent taking up a task',
+        description=f"""For every agent that takes up a task: a sub-agent handed one, and the agent of a task after\n`ensure` opened its own. Print, in parts each opened by a line `=== NAME ===`, and in this\norder: the task's id, the model its Kind needs, its plan (latest content of kind plan), the\nfolder's listing, the Memar skill, a bounded index of governing documents (paths and\nheadings, without their bodies), the documents the plan's Steps name that the index does not\nhold, and how to end. Do not prefetch command help. At the step that uses a command, request\nits live help only if needed. Run this context request first, once, and read nothing else before\nacting on the plan. Load governing sections by searching for the subject of each step; do not\nfetch the complete kind-wide packet by default.\n\nA text too long for one tool output prints in ordered parts, each at most --most-characters\nlong: each part but the last ends with the exact command for the next (--part N), to run\nat once; read every part before acting. The same task prints the same parts, and each\npart says "part N of M of text H", H a hash of the whole text: a part naming another H\nis of another version of it.\n\nThe kinds a plan carries: {', '.join(act_titles())}.\n\nA task holds contents: its plan is its latest content of kind plan and its report its latest\nof kind report; a new plan or report is added with `memar conversation_post`, never written\nover. Read them with `memar git_show_task_records` (by kind). Facts change through task verbs\n(`{SET_STATUS_LINE}`, …).\n\nIt is `task_ensure --task-id ID` as well, so the role folders are there after it; it opens no new\ntask, and refuses an ID that has no plan on its timeline.""",
         help={'task_id': 'the task handed to you', 'without_skill': 'leave the Memar skill out, for an agent whose runtime already loaded it', 'part': 'print part N of a text too long for one output; each part names the command for the next', 'most_characters': 'the most characters one part holds; when not given, the preference of the project the plan names, else the default below the smallest output cut known among the runtimes in use'},
     ),
 )

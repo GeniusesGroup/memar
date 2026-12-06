@@ -5,14 +5,18 @@ from __future__ import annotations
 from importlib import import_module
 from typing import Any
 
-SERVICE_ATTACH_LABEL = import_module('modules-plugable.knowledge.label.services.attach-label-service.attach_label_service').SERVICE_UUID
-thing_identity = import_module('modules.identity.thing.primitive.thing_id').thing_identity
+SERVICE_ATTACH_LABEL = import_module('modules-plugable.knowledge.label.services.attach-label-service.attach_label_service').SERVICE_IDENTIFIER
+_task_identifier = import_module('modules-plugable.management.task.services.task_identifier')
 declare = import_module('modules.process.service.primitive.declaration').declare
 
 
+def _thing_identifier(thing: str) -> str:
+    return _task_identifier.resolve_spelling(str(thing))
+
+
 def attach_label(thing: str, word: str, project: Any = None, services=None) -> None:
-    registry = services if services is not None else import_module('modules.process.services.composition').process_services()
-    registry.get_by_id(SERVICE_ATTACH_LABEL).do(thing=thing_identity(thing), word=str(word), project=project)
+    registry = services if services is not None else import_module('modules.process.service.composition').process_services()
+    registry.get_by_id(SERVICE_ATTACH_LABEL).do(thing=_thing_identifier(thing), word=str(word), project=project)
 
 
 DECLARATIONS = (

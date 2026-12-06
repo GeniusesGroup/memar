@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from modules.identity.identifier.spelling import parse
 TIER = 'unit'
 BUDGET_SECONDS = 60
 import sys
 import unittest
-import uuid
 from importlib import import_module
 from pathlib import Path
 TESTS = Path(__file__).resolve().parent
@@ -16,27 +16,27 @@ sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
 from modules.knowledge.label.primitive.declared_label import DeclaredLabel
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
-_m_graph = import_module('modules-plugable.computer.memory.store.graph.graph')
+_m_graph = import_module('modules-plugable.math.graph.graph')
 _m_label_ops = import_module('modules-plugable.knowledge.label.services.graph_label_ops')
-GraphWiring = import_module('modules-plugable.management.task.services.graph-wiring.graph_wiring').GraphWiring
-_m_services = import_module('modules.process.services.services')
+GraphWiring = import_module('modules-plugable.knowledge.label.services.graph-wiring.graph_wiring').GraphWiring
+_m_services = import_module('modules.process.service.primitive.registry')
 detach_service = import_module('modules-plugable.knowledge.label.services.detach-label-service.detach_label_service')
 faces = import_module('modules-plugable.knowledge.label.services.register_services')
-composition = import_module('modules.process.services.composition')
+composition = import_module('modules.process.service.composition')
 Volatile = _m_volatile.Volatile
 Graph_Store = _m_graph.Graph_Store
 Graph_PutEdge = _m_graph.Graph_PutEdge
 Graph_ListSidesQuery = _m_graph.Graph_ListSidesQuery
 LAYOUT_COMPACT = _m_graph.LAYOUT_COMPACT
-Process_Services = _m_services.Process_Services
-ATTACH = '4b2d85c3-fc90-5183-9a57-6be190163752'
-READ = '711433c0-7a70-53d7-b53d-ae14c4e1117e'
-DETACH = 'cd44554e-901e-500d-ab3c-3cfaf91828d7'
-THING_TEXT = '01900000-0000-7000-8000-0000000000e1'
-THING = uuid.UUID(THING_TEXT).bytes
+Registry = _m_services.Registry
+ATTACH = import_module('modules-plugable.knowledge.label.services.attach-label-service.attach_label_service').SERVICE_IDENTIFIER
+READ = import_module('modules-plugable.knowledge.label.services.read-labels-service.read_labels_service').SERVICE_IDENTIFIER
+DETACH = detach_service.SERVICE_IDENTIFIER
+THING_TEXT = '19730727-T025950.684291072Z-80000000000000E1'
+THING = parse(THING_TEXT)
 PROJECT = 'p'
-PROBE_ID = '01900000-0000-7000-8000-0000000000f1'
-OTHER_ID = '01900000-0000-7000-8000-0000000000f2'
+PROBE_ID = '19730727-T025950.684291072Z-80000000000000F1'
+OTHER_ID = '19730727-T025950.684291072Z-80000000000000F2'
 
 
 class Label_Probe(DeclaredLabel):
@@ -65,12 +65,16 @@ class Fixture(unittest.TestCase):
         self.volatile = Counting()
         self.graph = Graph_Store(self.volatile, LAYOUT_COMPACT)
         self.opened = []
+        allow = import_module('modules-plugable.knowledge.label.services.allow-label.allow-label').allow
+        for label_id in (PROBE_ID, OTHER_ID):
+            allow(self.graph, parse(label_id), THING)
+        self.volatile.batches = 0
 
         def open_graph(project, needs):
             self.opened.append(project)
             return self.graph
         self.opener = GraphWiring(open_graph, TITLES.get)
-        self.services = Process_Services()
+        self.services = Registry()
         faces.register_services(self.services, lambda: self.opener)
 
     def call(self, service_id, **arguments):
@@ -80,13 +84,13 @@ class Fixture(unittest.TestCase):
         return tuple(self.graph.list_sides(Graph_ListSidesQuery(THING, _m_label_ops.LABEL)))
 
     def copies(self, label_id: str) -> int:
-        target = uuid.UUID(label_id).bytes
+        target = parse(label_id)
         return sum(1 for side in self.sides() if side.To == target)
 
     def seed_copy(self, label_id: str) -> None:
         held = self.sides()
         token = held[0].Token if held else b''
-        self.graph.put_edge(Graph_PutEdge(self.graph.layout, THING, _m_label_ops.LABEL, uuid.UUID(label_id).bytes, _m_label_ops.LABEL_OF, b'', token))
+        self.graph.put_edge(Graph_PutEdge(self.graph.layout, THING, _m_label_ops.LABEL, parse(label_id), _m_label_ops.LABEL_OF, b'', token))
 
     def read_lines(self) -> list:
         return [line for line in self.call(READ, thing=THING_TEXT, project=PROJECT).splitlines() if line.strip()]
@@ -94,15 +98,16 @@ class Fixture(unittest.TestCase):
 
 class Registered(Fixture):
 
-    def test_the_service_is_registered_under_its_uuid(self) -> None:
-        self.assertEqual(detach_service.SERVICE_UUID, DETACH)
+    def test_the_service_is_registered_under_its_identifier(self) -> None:
+        self.assertEqual(detach_service.SERVICE_IDENTIFIER, DETACH)
         self.assertEqual(self.services.get_by_id(DETACH).operation_id(), DETACH)
 
-    def test_the_uuid_is_the_uuid5_of_the_folder_path_under_memar(self) -> None:
-        self.assertEqual(DETACH, str(uuid.uuid5(uuid.NAMESPACE_URL, 'memar://modules-plugable/knowledge/label/services/detach-label-service')))
+    def test_the_identifier_carries_the_day_the_service_file_was_committed(self) -> None:
+        from modules.identity.identifier.readable import encode_readable
+        self.assertTrue(encode_readable(parse(DETACH)).startswith('20261122-T062807.'))
 
     def test_the_default_composition_registers_it(self) -> None:
-        services = Process_Services()
+        services = Registry()
         composition.register_defaults(services)
         self.assertEqual(services.get_by_id(DETACH).operation_id(), DETACH)
 

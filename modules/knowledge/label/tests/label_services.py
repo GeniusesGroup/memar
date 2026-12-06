@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from modules.identity.identifier.spelling import parse
 TIER = 'unit'
 BUDGET_SECONDS = 60
 import sys
 import unittest
-import uuid
 from importlib import import_module
 from pathlib import Path
 TESTS = Path(__file__).resolve().parent
@@ -16,23 +16,23 @@ sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
 from modules.knowledge.label.primitive.declared_label import DeclaredLabel
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
-_m_graph = import_module('modules-plugable.computer.memory.store.graph.graph')
-_m_services = import_module('modules.process.services.services')
+_m_graph = import_module('modules-plugable.math.graph.graph')
+_m_services = import_module('modules.process.service.primitive.registry')
 attach_service = import_module('modules-plugable.knowledge.label.services.attach-label-service.attach_label_service')
 read_service = import_module('modules-plugable.knowledge.label.services.read-labels-service.read_labels_service')
 faces = import_module('modules-plugable.knowledge.label.services.register_services')
 Volatile = _m_volatile.Volatile
 Graph_Store = _m_graph.Graph_Store
 LAYOUT_COMPACT = _m_graph.LAYOUT_COMPACT
-GraphWiring = import_module('modules-plugable.management.task.services.graph-wiring.graph_wiring').GraphWiring
-Process_Services = _m_services.Process_Services
-ATTACH = '4b2d85c3-fc90-5183-9a57-6be190163752'
-READ = '711433c0-7a70-53d7-b53d-ae14c4e1117e'
-THING_TEXT = '01900000-0000-7000-8000-0000000000e1'
-THING = uuid.UUID(THING_TEXT).bytes
+GraphWiring = import_module('modules-plugable.knowledge.label.services.graph-wiring.graph_wiring').GraphWiring
+Registry = _m_services.Registry
+ATTACH = attach_service.SERVICE_IDENTIFIER
+READ = read_service.SERVICE_IDENTIFIER
+THING_TEXT = '19730727-T025950.684291072Z-80000000000000E1'
+THING = parse(THING_TEXT)
 PROJECT = 'p'
-PROBE_ID = '01900000-0000-7000-8000-0000000000f1'
-OTHER_ID = '01900000-0000-7000-8000-0000000000f2'
+PROBE_ID = '19730727-T025950.684291072Z-80000000000000F1'
+OTHER_ID = '19730727-T025950.684291072Z-80000000000000F2'
 
 
 class Label_Probe(DeclaredLabel):
@@ -61,12 +61,16 @@ class Fixture(unittest.TestCase):
         self.volatile = Counting()
         self.graph = Graph_Store(self.volatile, LAYOUT_COMPACT)
         self.opened = []
+        allow = import_module('modules-plugable.knowledge.label.services.allow-label.allow-label').allow
+        for label_id in (PROBE_ID, OTHER_ID):
+            allow(self.graph, parse(label_id), THING)
+        self.volatile.batches = 0
 
         def open_graph(project, needs):
             self.opened.append(project)
             return self.graph
         self.opener = GraphWiring(open_graph, TITLES.get)
-        self.services = Process_Services()
+        self.services = Registry()
         faces.register_services(self.services, lambda: self.opener)
 
     def call(self, service_id, **arguments):
@@ -79,15 +83,17 @@ class Fixture(unittest.TestCase):
 
 class Registered(Fixture):
 
-    def test_both_services_are_registered_under_their_uuids(self) -> None:
-        self.assertEqual(attach_service.SERVICE_UUID, ATTACH)
-        self.assertEqual(read_service.SERVICE_UUID, READ)
+    def test_both_services_are_registered_under_their_identifiers(self) -> None:
+        self.assertEqual(attach_service.SERVICE_IDENTIFIER, ATTACH)
+        self.assertEqual(read_service.SERVICE_IDENTIFIER, READ)
         self.assertEqual(self.services.get_by_id(ATTACH).operation_id(), ATTACH)
         self.assertEqual(self.services.get_by_id(READ).operation_id(), READ)
 
-    def test_the_uuids_are_the_uuid5_of_the_folder_paths_under_memar(self) -> None:
-        self.assertEqual(ATTACH, str(uuid.uuid5(uuid.NAMESPACE_URL, 'memar://modules-plugable/knowledge/label/services/attach-label-service')))
-        self.assertEqual(READ, str(uuid.uuid5(uuid.NAMESPACE_URL, 'memar://modules-plugable/knowledge/label/services/read-labels-service')))
+    def test_service_identifiers_carry_the_day_the_service_file_was_committed(self) -> None:
+        from modules.identity.identifier.readable import encode_readable
+        self.assertTrue(encode_readable(parse(ATTACH)).startswith('20261122-T062807.'))
+        self.assertTrue(encode_readable(parse(READ)).startswith('20261122-T062807.'))
+        self.assertNotEqual(encode_readable(parse(ATTACH)), encode_readable(parse(READ)))
 
 
 class Attach(Fixture):

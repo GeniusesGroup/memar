@@ -20,7 +20,7 @@ BUDGET_SECONDS = 30
 
 Memory = import_module('modules-plugable.management.task.tests.plan_cores').Memory
 service = import_module('modules.process.service.service')
-composition = import_module('modules.process.services.composition')
+composition = import_module('modules.process.service.composition')
 faces = import_module('modules-plugable.knowledge.label.status.services.register_services')
 SET = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status').SERVICE_SET
 READ = import_module('modules-plugable.knowledge.label.status.services.read-status.read_status').SERVICE_READ
@@ -82,7 +82,7 @@ class Handlers(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_service(arguments(SET))
 
-    def test_describe_names_both_services_with_their_uuids(self) -> None:
+    def test_describe_names_both_services_with_their_identifiers(self) -> None:
         parser = argparse.ArgumentParser()
         service.describe(parser.add_subparsers())
         sub = parser._subparsers._group_actions[0].choices['service']

@@ -14,7 +14,7 @@ A rule of this repository, held for [Service](../../service.md). Owner (2026-11-
 - **What the service acts on is reached through the owner's port, not through a path.** When the service is rewritten it also leaves the filesystem ([A Rewritten Service Leaves the Filesystem](../rewrite-uses-memory-adapter/rewrite-uses-memory-adapter.md)).
 
 ## Why it exists
-`content_edit` and `content_write` were moved into the filesystem domain because they stood in the filesystem folder, not because they act on files; they act on text. The move had to be done again (task 20261105-T064701Z-1260, decision 8 of timeline 20261101-T060800Z-24804). The question asked first costs one sentence; the wrong home costs a second move and a second repointing of every importer.
+The faces then named `content_edit` and `content_write` (now `text_edit` and `text_write`) were moved into the filesystem domain because they stood in the filesystem folder, not because they act on files; they act on text. The move had to be done again (task 20261105-T064701Z-1260, decision 8 of timeline 20261101-T060800Z-24804). The question asked first costs one sentence; the wrong home costs a second move and a second repointing of every importer.
 
 ## Keep it or drop it
 An organization may place services by the library they wrap and remain conformant to Memar's concepts, at the cost that a change of library moves the service and every caller of it.

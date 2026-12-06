@@ -78,15 +78,27 @@ def checked_refs(values, timeline: str) -> tuple:
     return tuple(found)
 
 
+def project_from_facts(value: str | None) -> Path | None:
+    """Resolve the project fact as a registered name or an explicit folder path."""
+    if not value or not value.strip():
+        return None
+    value = value.strip()
+    project_find = import_module('modules.computer.software.services.project_find')
+    project_path = import_module('modules.computer.software.primitive.project_path')
+    if project_path.ProjectPath.written_like(value):
+        return project_find.project_by_path(value)
+    return project_find.project_by_name(value)
+
+
 def post_text(timeline: str, kind: str, content_file: str | None, author: str | None, refs=(), provenance=None, labels=(), *, stdin=None, stdout=None) -> int:
     stdout = sys.stdout if stdout is None else stdout
     held = checked_refs(refs, timeline)
     facts = read_facts(timeline) or {}
-    project = (facts.get('project') or '').strip()
-    files = _m_conversation.file_timeline(timeline, held, project=Path(project) if project else None)
+    project = project_from_facts(facts.get('project'))
+    files = _m_conversation.file_timeline(timeline, held, project=project)
     store = import_module('bundles.memar_adaptor.git.services.task_store')
-    word = checked_kind(kind, Path(project) if project else None)
-    services = import_module('modules.process.services.composition').process_services()
+    word = checked_kind(kind, project)
+    services = import_module('modules.process.service.composition').process_services()
     content_type = import_module('modules.knowledge.content.content_type')
     _m_policy = import_module('modules-plugable.knowledge.label.widgets.ensure-allowed-label-kinds.ensure_allowed_label_kinds')
     _m_label_resolve = import_module('modules-plugable.knowledge.label.services.resolve-label-for-subject.resolve_label_for_subject')
@@ -103,7 +115,7 @@ def post_text(timeline: str, kind: str, content_file: str | None, author: str | 
             fail('a Content Label needs the named project so Label policy can be provisioned and checked before writing')
         policy_response, policy_error = policy_service.Do(_m_policy.Ensure_Allowed_Label_Kinds_Request(
             subject=content_type.CONTENT_TYPE_IDENTIFIER,
-            project=Path(project),
+            project=project,
         ))
         if policy_error is not None:
             fail(str(policy_error))
@@ -113,14 +125,14 @@ def post_text(timeline: str, kind: str, content_file: str | None, author: str | 
         request = _m_label_resolve.Label_Resolve_For_Subject_Request(
             subject=content_type.CONTENT_TYPE_IDENTIFIER,
             word=word,
-            project=Path(project) if project else None,
+            project=project,
         )
         response, error = resolve_service.Do(request)
         if error is not None:
             fail(str(error))
         return str(response.GetLabel())
-    attach = lambda identifier, label: label_service.do(thing=identifier, word=label, project=Path(project) if project else None)
-    detach = lambda identifier, label: detach_service.do(thing=identifier, word=label, project=Path(project) if project else None)
+    attach = lambda identifier, label: label_service.do(thing=identifier, word=label, project=project)
+    detach = lambda identifier, label: detach_service.do(thing=identifier, word=label, project=project)
     try:
         text = read_text(content_file, stdin=stdin)
         number, _, found = _m_latest.read_latest(files, timeline, word)
@@ -142,11 +154,11 @@ def post_text(timeline: str, kind: str, content_file: str | None, author: str | 
 
 def describe(verbs) -> Callable[[argparse.Namespace], None]:
     poster = verbs.add_parser(POST_COMMAND, help='post a text to a timeline as a content of a kind', description=f"Post a text into timeline TIMELINE as a Content of template KIND and print its placement number. The text is checked for bytes and substance before writing. KIND is a declared Content template, such as plan, report, changelog, question, decision, assumption, anticipated-work, research, approval, or message. Act Labels such as implement belong on the Content Identifier with repeatable --label flags; they are not Content kinds and are never task labels or front matter. The text is read from --content-file, or from standard input when none is given. The placer defaults to the agent name '{AUTHOR}', never to a person. A placement is added and never written over: the current plan of a task is its latest content of kind plan, so to change it post a new one. When the text equals the latest content of the kind already placed, nothing is written and the call is refused, naming that placement. When another content of the kind is placed between the read and the write, nothing is written and the call is refused: post it again. A timeline in the old shape (fixed plan/report filenames) is refused and nothing is written to it.")
-    poster.add_argument('--timeline', required=True, metavar='UUID', help='the UUID of the timeline; the UUID of a task is the UUID of its timeline')
+    poster.add_argument('--timeline', required=True, metavar='IDENTIFIER', help='the Identifier of the timeline; a task uses its own Identifier as its timeline')
     poster.add_argument('--kind', required=True, metavar='KIND', help='the Content template: message, a documentation template kind (plan, report, changelog, question, decision, assumption, anticipated-work, research), or a word the project declares')
     poster.add_argument('--label', dest='labels', action='append', default=None, metavar='LABEL', help='a Label attached to the new Content Identifier; repeat for more than one')
     poster.add_argument('--content-file', default=None, metavar='FILE', help='the file holding the text; standard input when not given')
-    poster.add_argument('--author', default=None, metavar='USERUUID', help=f"who places the text; the agent name '{AUTHOR}' when not given")
+    poster.add_argument('--author', default=None, metavar='USER_IDENTIFIER', help=f"who places the text; the agent name '{AUTHOR}' when not given")
     poster.add_argument('--refs', action='append', default=None, metavar='TIMELINE:NUMBER', help='a content this one refers to, written to its refs; TIMELINE:NUMBER, or only NUMBER for a content of this timeline; give the flag again for each reference')
     return run
 

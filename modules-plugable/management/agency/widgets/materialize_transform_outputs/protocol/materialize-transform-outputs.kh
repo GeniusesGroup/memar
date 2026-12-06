@@ -1,0 +1,56 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
+tp Materialize_Transform_Outputs_Request in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/request.kh"
+tp Materialize_Transform_Outputs_Response in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/response.kh"
+tp Observer_Request_Materialize_Transform_Outputs in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/request.observers.kh"
+tp Observer_Response_Materialize_Transform_Outputs in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/response.observers.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp User_Identifier in "modules/identity/user/protocol/identifier.kh"
+tp AI_Transform_Output_Contents in "modules-plugable/knowledge/ai/services/transform/protocol/output-contents.kh"
+tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
+tp Component_Value_Writers in "modules-plugable/management/agency/widgets/component_value_writers/protocol/component-value-writers.kh"
+tp AI_Materialize_Component_Value in "modules-plugable/knowledge/ai/services/materialize-component-value/protocol/materialize-component-value.kh"
+tp AI_Materialize_Component_Value_Request in "modules-plugable/knowledge/ai/services/materialize-component-value/protocol/request.kh"
+tp AI_Materialize_Component_Value_Response in "modules-plugable/knowledge/ai/services/materialize-component-value/protocol/response.kh"
+tp Content_Component_Seeds in "modules/knowledge/content/widgets/create_content/protocol/component-seeds.kh"
+tp Create_Content in "modules/knowledge/content/widgets/create_content/create/protocol/create-content.kh"
+tp Create_Content_Request in "modules/knowledge/content/widgets/create_content/create/protocol/request.kh"
+tp Create_Content_Response in "modules/knowledge/content/widgets/create_content/create/protocol/response.kh"
+tp Label_Attach in "modules/knowledge/label/services/attach-label/protocol/attach-label.kh"
+tp Label_Attach_Request in "modules/knowledge/label/services/attach-label/protocol/request.kh"
+tp Label_Attach_Response in "modules/knowledge/label/services/attach-label/protocol/response.kh"
+tp Add_Creator in "modules/rights/ownership/services/add-creator/protocol/add-creator.kh"
+tp Add_Creator_Request in "modules/rights/ownership/services/add-creator/protocol/request.kh"
+tp Add_Creator_Response in "modules/rights/ownership/services/add-creator/protocol/response.kh"
+tp Get_Service in "modules/process/service/services/get-service/protocol/get-service.kh"
+tp Get_Service_Request in "modules/process/service/services/get-service/protocol/request.kh"
+tp Get_Service_Response in "modules/process/service/services/get-service/protocol/response.kh"
+
+tp Agency_Materialize_Transform_Outputs ab {
+	Widget
+	Materialize_Transform_Outputs_Request
+	Materialize_Transform_Outputs_Response
+	Observer_Request_Materialize_Transform_Outputs
+	Observer_Response_Materialize_Transform_Outputs
+	Component_Value_Writers
+	AI_Materialize_Component_Value
+	AI_Materialize_Component_Value_Request
+	AI_Materialize_Component_Value_Response
+	Create_Content
+	Create_Content_Request
+	Create_Content_Response
+	Content_Component_Seeds
+	Label_Attach
+	Label_Attach_Request
+	Label_Attach_Response
+	Add_Creator
+	Add_Creator_Request
+	Add_Creator_Response
+	Get_Service
+	Get_Service_Request
+	Get_Service_Response
+}
+
+tp Materialize_Transform_Outputs mt (self Agency_Materialize_Transform_Outputs) (request Materialize_Transform_Outputs_Request) (response Materialize_Transform_Outputs_Response, err Error)
+
