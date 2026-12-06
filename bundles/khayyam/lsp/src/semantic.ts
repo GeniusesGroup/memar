@@ -111,8 +111,8 @@ function walk(
             }
           }
           if (declaration.form === "tp-mt") {
-            const parameters = signatureRoles(declaration, items, line, emitter);
-            if (depthAfter > depthHere) blocks.opened("mt", depthAfter, { parameters });
+            signatureRoles(declaration, items, emitter);
+            if (depthAfter > depthHere) blocks.opened("mt", depthAfter);
           }
           if (declaration.form === "tp-sc" && depthAfter > depthHere) {
             blocks.opened("sc", depthAfter);
@@ -151,7 +151,6 @@ function walk(
     const method = blocks.method();
     const scope = block?.kind === "sc" ? block : undefined;
     statementRoles(items, method === undefined && scope === undefined ? undefined : {
-      parameters: method?.parameters ?? new Map(),
       declares: (text) => blocks.declares(text),
       declaresMethod: (text) => bindings.bindingOf(text)?.form === "tp-mt",
     }, emitter);

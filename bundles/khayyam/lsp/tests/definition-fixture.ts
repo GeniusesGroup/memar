@@ -17,13 +17,19 @@ export const SOURCE = [
   "tp Buffer cp { data }",
   "tp Reader ab",
   "",
-  "tp Set mt (self Reader) (key String) (err Error) {",
+  "tp Set mt (Reader) (key) (err) {",
   "\ttp local vr { Buffer }",
   "\tkey.CopyFrom(local)(err)",
   "\tBool.IsTrue()",
   "\tlimit.Compare()",
   "}",
   'tp limit in "math/limit.kh"',
+  "tp key vr { Bool }",
+  "tp Error cp {}",
+  "tp err vr { Error }",
+  "tp CopyFrom mt (key) (Buffer) (err)",
+  "tp IsTrue mt (Bool) () ()",
+  "tp Compare mt (limit) () ()",
   "",
 ].join("\n");
 
@@ -89,7 +95,7 @@ export const emptyReach: Reach = {
  *  has to leave the document starts from. */
 export const INCLUDING = [
   'tp Bool in "math/boolean.kh"',
-  "tp Run mt (self Bool) () () {",
+  "tp Run mt (Bool) () () {",
   "\tBool.IsTrue()",
   "}",
   "",

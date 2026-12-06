@@ -12,7 +12,7 @@ import { semanticRoles } from "../src/semantic.ts";
 // reach is anything about it no real document produces — a role the contract does not
 // define being among them, which is answered by not sending it at all.
 
-const SOURCE = ["tp Reader ab", "tp Run mt (self Reader) (err Error) () {", "\terr.Copy()", "}", ""].join("\n");
+const SOURCE = ["tp Reader ab", "tp Run mt (Reader) (Error) () {", "\tError.Copy()", "}", ""].join("\n");
 
 /** A role as the reading answers it, for a stream the sources cannot produce. */
 const roleAt = (line: number, startChar: number, length: number, role: string, text: string): SemanticToken => ({
@@ -59,7 +59,7 @@ test("the first token stands at the origin, and each token after it is a delta",
 
 test("a token's type is the role's index in the contract's legend, and its modifiers are none", () => {
   const data = encodeTokens(semanticRoles("tp Reader ab\n"));
-  assert.deepEqual(data, [0, 0, 2, 0, 0, 0, 3, 6, 6, 0, 0, 7, 2, 1, 0]);
+  assert.deepEqual(data, [0, 0, 2, 0, 0, 0, 3, 6, 5, 0, 0, 7, 2, 1, 0]);
   // The contract's roles in its own order: `keyword` is the first and `subtype` the
   // second, and a type sent by a role's own name would be a number no legend names.
   assert.deepEqual(data.filter((_, at) => at % 5 === 4), [0, 0, 0], "no token carries a modifier");

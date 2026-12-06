@@ -9,23 +9,31 @@ A Variable Type is an identity-bearing Type that names a variable contract and r
 
 ## Type relation
 
-The Variable role composes the shared [Type](../type/protocol/type.kh) contract and [Observer_Parent_Type_Identifier](protocol/parent-type-identifier.observers.kh). This makes the role more specific than an alias for Type: a Variable Type exposes the identity of its one declared immediate parent through the existing [Type_Identifier](../type/protocol/identifier.kh) type. The observer does not mint a parent identifier, define a runtime Variable identity, or refer to an instance. It is also distinct from Type classification and Abstraction conformance.
+The Variable role composes the shared [Type](../type/protocol/type.kh) contract and the Variable-specific parent query in [variable.kh](protocol/variable.kh). A Variable Type exposes the identity of its one declared immediate parent through the existing [Type_Identifier](../type/protocol/identifier.kh) type. This is distinct from Type classification and Abstraction conformance.
 
 A Variable Type keeps its own Type identity and does not inherit the parent's identity. In Khayyam, the concrete `vr` declaration supplies the child-parent relation; the language's inheritance relation makes the parent's declared structure and callable Methods available through the child. The Variable role contract describes that parent relation without duplicating or implementing the parent's Methods.
 
 Two Variable Types may share a parent and still remain distinct Types. Reuse of one Variable Type declaration across multiple owning Types preserves the identity of that single definition. The Type name describes the definition; [Type_Identifier](../type/protocol/identifier.kh) identifies it, and [Get_Type](../type/services/get-type/protocol/get-type.kh) resolves that definition by its identifier.
 
-Inheritance expresses a Type relation. It does not, by itself, mean structural conformance, behavioral substitution, value creation, or identity transfer. [Type](../type/type.md) and [Type Abstraction](../type-abstraction/type-abstraction.md) own those distinct relations.
+Inheritance expresses a Type relation. Structural conformance, behavioral substitution, value creation, and identity transfer are separate relations; the Type Variable contract makes no claim that one follows from another.
+
+## Variable Type collections
+
+[Variables](protocol/variables.kh) defines the contract for a collection of Variable Type definitions supplied to a use. `GetVariable` selects a definition in that collection by its `Type_Identifier` and returns it under the shared `Variable` contract, or reports an error. The collection does not register definitions or act as a global catalog; general Type admission and lookup remain in the Type domain. It contains Type definitions, not runtime values, bindings, or references.
 
 ## Definition and runtime boundary
 
-A Type definition is not an instance value. A binding that names a value, a runtime value that conforms to a Type, and a reference used to reach a referent are separate concepts and relations. The Variable Type role does not create an instance, choose a binding identity, initialize a value, or define storage and reclamation.
+A Type definition identifies a contract and parent relation. A binding names a value, a runtime value conforms to a Type, and a reference reaches a referent; these are separate concepts and relations. The Variable Type role does not create an instance, choose a binding identity, initialize a value, or define storage and reclamation.
 
 Initialization and reference behavior belong to the respective construction, runtime, scope, and Memory/Reference contracts. The Variable Type role does not impose a stack, heap, garbage-collection, or aliasing strategy.
 
+The current `Variable_Accessor.Get` and `Variable_Assignment.Set` protocols accept or return a Variable Type whose parent is the general `Type` contract. They do not express that the payload's Type must equal the receiver Variable Type's parent. `Get__ParentTypeIdentifier` exposes the declared relation but does not enforce it for either operation. Parent-dependent read/write typing remains unresolved; these signatures must not be treated as that guarantee.
+
 ## Policy boundary
 
-Optional value presence, default selection, and authorization are policies with their own meanings and owners. [Type_Value_Optional](../type/protocol/type-value-optional.kh) states whether a Type permits its value to be absent. A policy may be checked against a Variable Type in any context where that Type is used; it is not limited to one kind of containing Type. The Variable Type role does not choose a representation for absence, define when a default is selected, or decide which actor may use a value or operation.
+Optionality belongs to the Variable Type identity, not to its parent value Type: two Variable Types with the same parent can have different absence policies. [Optional](protocol/optional.kh) is a separately inspectable contract; in this domain, only a vr definition may claim it as a slot policy. An ab, sc, in, or cp does not become a Variable Type by satisfying a similar method shape. Optional does not prescribe whether absence is represented by Null, an empty Container, or another realization. Type-use authorization remains an independent Type or operation policy; it is not Optionality.
+
+A default is specific to a Variable Type identity. A vr definition may declare its own GetDefaultValue Method whose result Type is exactly that vr's declared parent; a vr without that Method declares no default. This uses existing direct Type-reference signatures, not a Type-wide property or a generic DefaultValue abstraction. Variable_Assignment_DefaultValue.SetDefaultValue names an intended operation, but its current generic receiver and signature do not link it to a particular vr's GetDefaultValue or to a binding. It does not yet guarantee default discovery or application. Construction must reject a required Variable Type with neither an initial value nor a default, but the repository currently has no construction contract that owns or expresses this failure. The existing uninitialized-read refusal does not establish construction-time failure.
 
 ## Responsibility boundary
 
@@ -33,7 +41,9 @@ Optional value presence, default selection, and authorization are policies with 
 | --- | --- |
 | Variable Type role and parent relation | Type and Type Variable |
 | Type identity and lookup | Type and Types |
+| Collection of Variable Type definitions | Type Variable (`Variables`) |
 | Runtime value identity and encoding | Runtime and the value-owning Type |
 | Binding and activation | Scope and runtime |
 | Indirect access and initialization | Memory/Reference and construction |
-| Optionality, defaults, and authorization | Their policy domains |
+| Optionality and a Variable Type's default | Type Variable |
+| Type-use and operation authorization | Type or the operation's domain |

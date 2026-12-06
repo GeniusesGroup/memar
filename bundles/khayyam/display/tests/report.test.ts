@@ -26,11 +26,11 @@ test("the verdict names the mechanism that answers a role, the roles each answer
   // selects none.
   assert.equal(
     verdict.verdict,
-    "OK: 18 roles implemented by a grammar scope and 0 declared server-only, each with its reason " +
-      "stated in the contract; 18 roles over 12 kinds read against the host's own 24 registered token types: 10 " +
+    "OK: 17 roles implemented by a grammar scope and 0 declared server-only, each with its reason " +
+      "stated in the contract; 17 roles over 11 kinds read against the host's own 24 registered token types: 9 " +
       "declare a super type, 4 are this language's own root (scope, identifier-reference, invalid-number, " +
-      "invalid-operator), 4 stand as a standard type of their own name and are registered nowhere; 36 role-attribute " +
-      "pairs valued in every theme; every one of the 18 legend entries is a name the host can match and is carried by 2 " +
+      "invalid-operator), 4 stand as a standard type of their own name and are registered nowhere; 34 role-attribute " +
+      "pairs valued in every theme; every one of the 17 legend entries is a name the host can match and is carried by 2 " +
       "contributed themes under that spelling, each with its own sheet's value, so the contract's value is the one that " +
       "reaches a reader; the lowest measured value is 4.54:1 against a floor of 4.5:1 and the warm band is held by the two " +
       "refusals alone; the [khayyam] default carries khayyam-dark.json for a reader who selects no theme, and the " +
@@ -39,7 +39,7 @@ test("the verdict names the mechanism that answers a role, the roles each answer
   // The per-theme count is on its own line, in the order the manifest offers the themes,
   // because a theme can be worth a full sheet and be offered by nothing.
   const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
-  const counts = manifest.contributes.themes.map((theme: any) => `${basename(theme.path)} 36/36 pairs`).join(", ");
+  const counts = manifest.contributes.themes.map((theme: any) => `${basename(theme.path)} 34/34 pairs`).join(", ");
   assert.match(verdict.out, new RegExp(`^themes {5}: 2 \\(${counts.replaceAll(".", "\\.")}\\)$`, "m"));
 });
 
@@ -89,8 +89,8 @@ test("the verdict names the kinds, the roots, and the score that decides which v
   assert.equal(verdict.status, 0, `the check refused something:\n${verdict.refusals.join("\n")}`);
   assert.ok(
     verdict.verdict.startsWith(
-      "OK: 18 roles implemented by a grammar scope and 0 declared server-only, each with its reason " +
-        "stated in the contract; 18 roles over 12 kinds read against the host's own 24 registered token types: 10 " +
+      "OK: 17 roles implemented by a grammar scope and 0 declared server-only, each with its reason " +
+        "stated in the contract; 17 roles over 11 kinds read against the host's own 24 registered token types: 9 " +
         "declare a super type, 4 are this language's own root (scope, identifier-reference, invalid-number, " +
         "invalid-operator), 4 stand as a standard type of their own name and are registered nowhere",
     ),

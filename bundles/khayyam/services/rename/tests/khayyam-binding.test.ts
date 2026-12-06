@@ -45,18 +45,19 @@ const LICENSE = readFileSync(
 const TARGET = `${LICENSE}
 
 // Target is the thing a listener registers on. Target stays spelled here in prose.
-// TargetKeeper composes it, and a parameter may be spelled Target too.
+// TargetKeeper composes it, while a Variable Type named target may inherit it.
 tp Target ab
 
 // Fire fires it.
-tp Fire mt (self Target) (t Target) ()
+tp Fire mt (Target) (Target) ()
 
 tp TargetKeeper ab {
     Target
 }
 
-// Compare names a parameter Target, which is a parameter and not the type.
-tp Compare mt (self TargetKeeper) (Target TargetKeeper) ()
+// target is a Variable Type with its own identity and parent Type.
+tp target vr { Target }
+tp Compare mt (TargetKeeper) (target) ()
 
 tp Target_Seen vr { Target }
 `;
@@ -69,7 +70,7 @@ tp Target in "modules/e/protocol/Target.kh"
 tp Detector ab {
     Target
 }
-tp Detect mt (self Detector) (t Target) ()
+tp Detect mt (Detector) (Target) ()
 
 // TODO(go-migrate):
 /*
@@ -145,9 +146,10 @@ test("every place that names the declaration is planned, and nothing else is", (
       "modules/e/protocol/Target.kh:8:signature",
       "modules/e/protocol/Target.kh:8:signature",
       "modules/e/protocol/Target.kh:11:abstraction-composition",
-      "modules/e/protocol/Target.kh:17:type-parent",
+      "modules/e/protocol/Target.kh:15:type-parent",
+    "modules/e/protocol/Target.kh:18:type-parent",
       "modules/e/protocol/detector.kh:4:inclusion",
-      "modules/e/protocol/detector.kh:7:capsule-member",
+      "modules/e/protocol/detector.kh:7:abstraction-composition",
       "modules/e/protocol/detector.kh:9:signature",
     ],
   );
@@ -182,12 +184,12 @@ test("the write renames every planned place and nothing else", () => {
   const target = at(root, "modules/e/protocol/Target.kh");
   const detector = at(root, "modules/e/protocol/detector.kh");
   assert.match(target, /\ntp EventTarget ab\n/);
-  assert.match(target, /\ntp Fire mt \(self EventTarget\) \(t EventTarget\) \(\)/);
+  assert.match(target, /\ntp Fire mt \(EventTarget\) \(EventTarget\) \(\)/);
   assert.match(target, /\ntp TargetKeeper ab \{\n {4}EventTarget\n\}/);
   assert.match(target, /\ntp Target_Seen vr \{ EventTarget \}\n/);
   assert.match(detector, /\ntp EventTarget in "modules\/e\/protocol\/Target\.kh"/);
   assert.match(detector, /\ntp Detector ab \{\n {4}EventTarget\n\}/);
-  assert.match(detector, /\ntp Detect mt \(self Detector\) \(t EventTarget\) \(\)/);
+  assert.match(detector, /\ntp Detect mt \(Detector\) \(EventTarget\) \(\)/);
   assert.deepEqual(summary.files_changed, [
     "modules/e/protocol/Target.kh",
     "modules/e/protocol/detector.kh",
@@ -209,13 +211,12 @@ test("a name in a comment is left alone and reported", () => {
     [
       "modules/e/protocol/Target.kh:3",
       "modules/e/protocol/Target.kh:4",
-      "modules/e/protocol/Target.kh:14",
       "modules/e/protocol/detector.kh:3",
     ],
   );
   const after = at(root, "modules/e/protocol/Target.kh");
   assert.match(after, /\/\/ Target is the thing a listener registers on\. Target stays spelled here in prose\./);
-  assert.match(after, /\/\/ Compare names a parameter Target,/);
+  assert.match(after, /\/\/ target is a Variable Type/);
   assert.match(after, /\ntp EventTarget ab\n/);
 });
 
@@ -245,9 +246,8 @@ test("a longer name carrying the name is a different declaration, and is reporte
     inside.map((entry) => `${entry.path}:${entry.line}:${entry.text}`).sort(),
     [
       "modules/e/protocol/Target.kh:10:TargetKeeper",
-      "modules/e/protocol/Target.kh:15:TargetKeeper",
-      "modules/e/protocol/Target.kh:15:TargetKeeper",
-      "modules/e/protocol/Target.kh:17:Target_Seen",
+      "modules/e/protocol/Target.kh:16:TargetKeeper",
+      "modules/e/protocol/Target.kh:18:Target_Seen",
     ],
   );
   assert.deepEqual(
@@ -259,22 +259,15 @@ test("a longer name carrying the name is a different declaration, and is reporte
   assert.match(target, /\ntp Target_Seen vr \{ EventTarget \}\n/);
 });
 
-test("a parameter named like the declaration is a parameter and not the type", () => {
+test("a Variable Type keeps its identity in a signature when its parent Type is renamed", () => {
   const root = corpus({
     "modules/e/protocol/Target.kh": TARGET,
     "modules/e/protocol/detector.kh": DETECTOR,
   });
-  const summary = rename(root, { write: true });
-  assert.deepEqual(
-    summary.left_alone
-      .filter((site) => site.role === "parameter-name")
-      .map((site) => `${site.path}:${site.line}:${site.why}`),
-    ["modules/e/protocol/Target.kh:15:a parameter names a value, not a type"],
-  );
-  assert.match(
-    at(root, "modules/e/protocol/Target.kh"),
-    /\ntp Compare mt \(self TargetKeeper\) \(Target TargetKeeper\) \(\)/,
-  );
+  rename(root, { write: true });
+  const target = at(root, "modules/e/protocol/Target.kh");
+  assert.match(target, /\ntp target vr \{ EventTarget \}\n/);
+  assert.match(target, /\ntp Compare mt \(TargetKeeper\) \(target\) \(\)/);
 });
 
 // A file whose name carries the name
@@ -334,7 +327,7 @@ test("the residue mode rewrites a whole Go identifier inside the block and names
   );
   const detector = at(root, "modules/e/protocol/detector.kh");
   assert.match(detector, /type Detector interface \{\n {4}EventTarget\n\}/);
-  assert.match(detector, /\ntp Detect mt \(self Detector\) \(t EventTarget\) \(\)/);
+  assert.match(detector, /\ntp Detect mt \(Detector\) \(EventTarget\) \(\)/);
 });
 
 test("the residue mode reads past the characters Go spells that this scanner does not", () => {

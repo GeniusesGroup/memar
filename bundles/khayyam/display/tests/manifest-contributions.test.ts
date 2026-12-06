@@ -21,13 +21,13 @@ test("a manifest that contributes a bridge is refused, and the refusal names the
   // the contract states, so its presence is the defect rather than a missing value.
   const copy = manifestWith((manifest) => {
     manifest.contributes.semanticTokenScopes = [
-      { language: "khayyam", scopes: { "method-argument": ["variable.parameter.khayyam"] } },
+      { language: "khayyam", scopes: { "method-owner-type": ["entity.name.type.owner.khayyam"] } },
     ];
   });
   const verdict = run(CONTRACT, copy);
   assert.equal(verdict.status, 1, "a manifest that offers a bridge cannot pass");
   assert.ok(
-    verdict.refusals.some((line) => line.startsWith("package.json: contributes semanticTokenScopes for [method-argument],")),
+    verdict.refusals.some((line) => line.startsWith("package.json: contributes semanticTokenScopes for [method-owner-type],")),
     `the bridge was not among what was refused:\n${verdict.refusals.join("\n")}\n${verdict.out}`,
   );
 });
@@ -39,13 +39,13 @@ test("a role the colour rules leave out is refused, and the message says the bri
     const rules = manifest.contributes.configurationDefaults["[khayyam]"][
       "editor.semanticTokenColorCustomizations"
     ].rules;
-    delete rules["method-argument"];
+    delete rules["method-argument-type"];
   });
   const verdict = run(CONTRACT, copy);
   assert.equal(verdict.status, 1);
   assert.ok(
     verdict.refusals.includes(
-      "package.json: the legend entry 'method-argument' keys no editor.semanticTokenColorCustomizations rule under " +
+      "package.json: the legend entry 'method-argument-type' keys no editor.semanticTokenColorCustomizations rule under " +
         "that spelling, so the token the server answers with it reaches no colour of its own, and the manifest " +
         "contributes no semanticTokenScopes that could style it",
     ),
@@ -63,14 +63,14 @@ test("a rule keyed a spelling of its own is refused, and so is the legend entry 
     const rules = manifest.contributes.configurationDefaults["[khayyam]"][
       "editor.semanticTokenColorCustomizations"
     ].rules;
-    rules["method_argument"] = rules["method-argument"];
-    delete rules["method-argument"];
+    rules["method_argument_type"] = rules["method-argument-type"];
+    delete rules["method-argument-type"];
   });
   const verdict = run(CONTRACT, copy);
   assert.equal(verdict.status, 1);
   assert.ok(
     verdict.refusals.includes(
-      "package.json: the legend entry 'method-argument' keys no editor.semanticTokenColorCustomizations rule under " +
+      "package.json: the legend entry 'method-argument-type' keys no editor.semanticTokenColorCustomizations rule under " +
         "that spelling, so the token the server answers with it reaches no colour of its own, and the manifest " +
         "contributes no semanticTokenScopes that could style it",
     ),
@@ -78,7 +78,7 @@ test("a rule keyed a spelling of its own is refused, and so is the legend entry 
   );
   assert.ok(
     verdict.refusals.includes(
-      "package.json: editor.semanticTokenColorCustomizations.rules styles 'method_argument', which is no name in the " +
+      "package.json: editor.semanticTokenColorCustomizations.rules styles 'method_argument_type', which is no name in the " +
         "server's advertised legend",
     ),
     `the rule with no entry was not among what was refused:\n${verdict.refusals.join("\n")}\n${verdict.out}`,

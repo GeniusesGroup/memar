@@ -25,7 +25,7 @@ const local = (line: number, role = "variable-type"): Declared => ({
 
 test("a block the file enters is the block the lines inside it stand in", () => {
   const blocks = openBlocks();
-  const signature = blocks.entered(linesOf("tp Run mt (self Reader) () () {"));
+  const signature = blocks.entered(linesOf("tp Run mt (Reader) () () {"));
   assert.deepEqual(signature, { before: 0, after: 1 }, "the signature leaves one block open behind it");
   blocks.opened("mt", signature.after);
   const statement = blocks.entered(linesOf("\tCopy(reader)"));
@@ -54,7 +54,7 @@ test("a brace on a line no declaration opened still counts towards the depth", (
   // A body statement may open a block no declaration opened, and a count that read
   // only the declaration lines lost its place on the first one.
   const blocks = openBlocks();
-  const signature = blocks.entered(linesOf("tp Run mt (self Reader) () () {"));
+  const signature = blocks.entered(linesOf("tp Run mt (Reader) () () {"));
   blocks.opened("mt", signature.after);
   const opensInBody = blocks.entered(linesOf("\tif d {"));
   assert.equal(opensInBody.after, 2, "the statement's own brace is counted");
@@ -75,7 +75,7 @@ test("the nearest block that declares a name is the one the name is", () => {
   // collision is an architecture error rather than a disambiguation problem, and the
   // reader is told which of the two it is looking at.
   const blocks = openBlocks();
-  const method = blocks.entered(linesOf("tp Run mt (self Reader) () () {"));
+  const method = blocks.entered(linesOf("tp Run mt (Reader) () () {"));
   blocks.opened("mt", method.after);
   blocks.enclosing()!.locals.set("same", local(1));
   const scope = blocks.entered(linesOf("\ttp Step sc {"));
@@ -87,7 +87,7 @@ test("the nearest block that declares a name is the one the name is", () => {
 
 test("a name only an enclosing block declares is still declared here", () => {
   const blocks = openBlocks();
-  const method = blocks.entered(linesOf("tp Run mt (self Reader) () () {"));
+  const method = blocks.entered(linesOf("tp Run mt (Reader) () () {"));
   blocks.opened("mt", method.after);
   blocks.enclosing()!.locals.set("held", local(1));
   const scope = blocks.entered(linesOf("\ttp Step sc {"));
@@ -99,7 +99,7 @@ test("a statement belongs to the nearest method that is open", () => {
   // A scope's statements are written inside the method that holds it, so a parameter
   // of that method is that parameter wherever in its body it is used.
   const blocks = openBlocks();
-  const method = blocks.entered(linesOf("tp Run mt (self Reader) () () {"));
+  const method = blocks.entered(linesOf("tp Run mt (Reader) () () {"));
   blocks.opened("mt", method.after);
   const scope = blocks.entered(linesOf("\ttp Step sc {"));
   blocks.opened("sc", scope.after);
@@ -121,17 +121,13 @@ test("a block that is no method is no method a statement belongs to", () => {
   assert.equal(blocks.method(), undefined, "a capsule's field line declares, so it is not a statement");
 });
 
-test("a block a declaration gives names to is held with those names", () => {
+test("a block holds only declarations made in its body", () => {
   const blocks = openBlocks();
-  const line = blocks.entered(linesOf("tp Set mt (self Reader) (key String) {}"));
-  blocks.opened("mt", line.after, {
-    parameters: new Map([["key", { line: 0, startChar: 27, length: 3 }]]),
-    fields: new Set(["data"]),
-    composition: new Set(["Reader"]),
-  });
+  const line = blocks.entered(linesOf("tp Set mt (Reader) (String) {}"));
+  blocks.opened("mt", line.after);
   const block = blocks.enclosing()!;
-  assert.equal(block.parameters.get("key")?.startChar, 27);
-  assert.deepEqual([...block.fields], ["data"]);
-  assert.deepEqual([...block.composition], ["Reader"]);
-  assert.deepEqual([...block.locals], [], "a block starts with nothing declared in its body");
+  assert.deepEqual([...block.locals], [], "a signature Type does not create a body binding");
+  const declaration = local(0);
+  block.locals.set("key", declaration);
+  assert.deepEqual(block.locals.get("key"), declaration, "a body Variable Type is held at its own declaration");
 });

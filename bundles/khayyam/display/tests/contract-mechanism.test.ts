@@ -54,13 +54,13 @@ test("a role declared server-only that names a scope is refused", () => {
     const role = roleNamed(contract, "variable-type");
     role.implementedBy = "server-only";
     role.serverOnlyBecause = "the test models a role without a grammar scope";
-    role.scopes = ["variable.other.khayyam"];
+    role.scopes = ["entity.name.type.variable.khayyam"];
   });
   const verdict = run(path);
   assert.equal(verdict.status, 1);
   assert.equal(
     verdict.refusals[0],
-    "contract: role 'variable-type' is declared server-only but names the scope(s) [variable.other.khayyam], which " +
+    "contract: role 'variable-type' is declared server-only but names the scope(s) [entity.name.type.variable.khayyam], which " +
       "is what a grammar emits and is exactly what 'server-only' denies",
   );
 });

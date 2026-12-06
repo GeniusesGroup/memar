@@ -1,8 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp Variable in "./variable.kh"
 tp new-value in "./new-value.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
-tp Variable_Assignment ab
+tp Variable_Assignment ab { Variable }
 
 tp Set mt (Variable_Assignment) (new-value) (err)

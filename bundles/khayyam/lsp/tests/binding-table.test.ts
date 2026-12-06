@@ -17,7 +17,7 @@ import { readUnit } from "../../core/src/parse.ts";
 const SOURCE = [
   'tp Bool in "math/boolean"',
   "tp Reader ab",
-  "tp Set mt (self Reader) (key String) (err Error) {}",
+  "tp Set mt (Reader) (String) (Error) {}",
   "tp held vr { Reader }",
   "",
 ].join("\n");
@@ -100,7 +100,7 @@ test("a later declaration of the same name does not displace an inclusion", () =
 test("the declaration the parse read on a line is that line's declaration", () => {
   assert.equal(TABLE.declarationOnLine(2), TABLE.bindingOf("Reader"), "lines are one-based, as the representation counts them");
   assert.equal(TABLE.declarationOnLine(3)?.form, "tp-mt");
-  assert.equal(TABLE.declarationOnLine(4)?.form, "vr");
+  assert.equal(TABLE.declarationOnLine(4)?.form, "tp-vr");
   assert.equal(TABLE.declarationOnLine(99), undefined, "a line no declaration stands on has no declaration");
 });
 

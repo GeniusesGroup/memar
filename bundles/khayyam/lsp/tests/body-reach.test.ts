@@ -25,7 +25,7 @@ test("a declaration is bound in the block that contains the statement, not the b
   // case, because the block holding that statement is the scope.
   const source = [
     "tp Host ab",
-    "tp Run mt (self Host) () () {",
+    "tp Run mt (Host) () () {",
     "    tp First sc {",
     "        tp only vr { Host }",
     "    }",
@@ -53,10 +53,10 @@ test("a declaration is bound in the block that contains the statement, not the b
 test("a body's name does not leave the body", () => {
   const source = [
     "tp Host ab",
-    "tp Run mt (self Host) () () {",
+    "tp Run mt (Host) () () {",
     "    tp held vr { Host }",
     "}",
-    "tp Other mt (self Host) () () {",
+    "tp Other mt (Host) () () {",
     "    held.Enter()()",
     "}",
     "",
@@ -70,7 +70,7 @@ test("a file-level name of the same text keeps its own role where a body does no
   const source = [
     "tp Host ab",
     "tp held vr { Host }",
-    "tp Run mt (self Host) () () {",
+    "tp Run mt (Host) () () {",
     "    held.Enter()()",
     "}",
     "",

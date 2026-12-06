@@ -28,9 +28,10 @@ const SOURCE = [
   'tp Error in "math/boolean.kh"', //         0  a type that arrived by an address
   "tp Capsule cp {}", //                          1  a declaration this file makes
   'tp external_vr in "math/boolean.kh"', //     2  a variable that arrived by one
-  "tp Run mt (self Capsule) (n Error) () {", //   3  a parameter
-  "\ttp scratch vr { Capsule }", //                      4  a declaration in a body
-  "\tscratch.Copy(n)(external_vr)", //           5  a body naming three of them
+  "tp n vr { Error }", //                         3  the slot's Variable Type identity
+  "tp Run mt (Capsule) (n) () {", //              4  direct Type reference
+  "\ttp scratch vr { Capsule }", //               5  a declaration in a body
+  "\tscratch.Copy(n)(external_vr)", //            6  a body naming three of them
   "}",
   "",
 ].join("\n");
@@ -55,19 +56,15 @@ test("the three names this document declares reach the places they are declared 
   };
 
   // A name in a method body: the variable that body declared.
-  assert.deepEqual(await ask(5, at(5, "scratch")), { uri: files.uri, range: here(4, "scratch") });
-  // A parameter, asked where the body uses it and where the signature writes it. Its name
-  // is a letter that occurs earlier in the line — in `Run` — so it is found from the
-  // parentheses the signature writes it in.
-  const parameter = {
-    start: { line: 3, character: at(3, "(n Error)") + 1 },
-    end: { line: 3, character: at(3, "(n Error)") + 2 },
-  };
-  assert.deepEqual(await ask(5, at(5, "n)")), { uri: files.uri, range: parameter });
-  assert.deepEqual(await ask(3, at(3, "(n Error)") + 1), { uri: files.uri, range: parameter });
+  assert.deepEqual(await ask(6, at(6, "scratch")), { uri: files.uri, range: here(5, "scratch") });
+  // The signature names the same Variable Type identity that the body uses. Neither
+  // occurrence creates a separate parameter declaration.
+  const slot = { uri: files.uri, range: here(3, "n") };
+  assert.deepEqual(await ask(6, at(6, "n)")), slot);
+  assert.deepEqual(await ask(4, at(4, "(n)") + 1), slot);
   // A declaration's own name, asked at the declaration and at a use of it: one place.
   assert.deepEqual(await ask(1, at(1, "Capsule")), { uri: files.uri, range: here(1, "Capsule") });
-  assert.deepEqual(await ask(3, at(3, "Capsule")), await ask(1, at(1, "Capsule")));
+  assert.deepEqual(await ask(4, at(4, "Capsule")), await ask(1, at(1, "Capsule")));
 });
 
 test("the two names that arrived by an address reach no place, and are told why", async (t) => {
@@ -87,7 +84,7 @@ test("the two names that arrived by an address reach no place, and are told why"
     });
 
   assert.equal(await ask(0, at(0, "Error")), null, "a type that arrived by an address");
-  assert.equal(await ask(5, at(5, "external_vr")), null, "and a variable that arrived by one");
+  assert.equal(await ask(6, at(6, "external_vr")), null, "and a Variable Type that arrived by one");
   assert.equal(await ask(2, at(2, "external_vr")), null, "asked where the document names it too");
 
   const published = await server.firstPublishedFor(files.uri);

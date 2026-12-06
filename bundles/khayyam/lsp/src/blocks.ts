@@ -18,12 +18,6 @@ import { braceDepth, type Item, type Place } from "./document-items.ts";
 
 export interface Block {
   kind: "cp" | "ab" | "mt" | "sc";
-  /** The parameters of a method, each mapped to where its name stands in the signature,
-   *  and mapped to nothing when the walk did not find it there. A method's parameters
-   *  are read from the parse, so a name is known to be one even where the walk over the
-   *  line missed it — a file read with recovery can hold such a line — and a definition
-   *  asked at that name is then no answer rather than one that points somewhere else. */
-  parameters: Map<string, Place | undefined>;
   /** What the block has had declared in it, each mapped to the role the name carries and
    *  where it stands. Variable Type role is independent of its lexical binding scope. */
   locals: Map<string, Declared>;
@@ -44,11 +38,6 @@ export interface Declared {
   place: Place;
 }
 
-/** What a declaration gives the block it opens, beyond its kind and depth. */
-export interface Carries {
-  parameters?: Map<string, Place | undefined>;
-}
-
 /** How far a line's braces carry the file: where it stood before the line, and where it
  *  stands after it. */
 export interface Depth {
@@ -62,7 +51,7 @@ export interface OpenBlocks {
    *  brace closes nothing. */
   entered(items: Item[]): Depth;
   /** A block the file has entered and not come back out of. */
-  opened(kind: Block["kind"], depth: number, carries?: Carries): void;
+  opened(kind: Block["kind"], depth: number): void;
   /** The block a line stands in: the last one entered that the file has not come back
    *  out of. */
   enclosing(): Block | undefined;
@@ -97,7 +86,7 @@ export function openBlocks(alreadyDeclared?: Map<string, Declared>[]): OpenBlock
       while (stack.length > 0 && stack[stack.length - 1]!.depth > before) stack.pop();
       return { before, after: depth };
     },
-    opened: (kind, at, carries) => {
+    opened: (kind, at) => {
       // A second walk begins with what the first one found here already bound, so a use
       // is resolved against the whole of what its body declares rather than against what
       // it has been preceded by. Copied, so the record the first walk returns is its own.
@@ -105,7 +94,6 @@ export function openBlocks(alreadyDeclared?: Map<string, Declared>[]): OpenBlock
       log.push(locals);
       stack.push({
         kind,
-        parameters: carries?.parameters ?? new Map(),
         locals,
         depth: at,
       });

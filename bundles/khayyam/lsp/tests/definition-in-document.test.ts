@@ -13,17 +13,17 @@ import { at, asking, LINES, SOURCE, URI } from "./definition-fixture.ts";
 // and what a body's order does to any of it is
 // [body-order.test.ts](./body-order.test.ts).
 
-test("a name used in a method body reaches the parameter it names", () => {
+test("a name used in a method body reaches the Variable Type that names the slot", () => {
   assert.deepEqual(definitionAt(URI, SOURCE, { line: 7, character: at(7, "key") }, asking), {
     uri: URI,
-    line: 5,
-    startChar: at(5, "key"),
+    line: 12,
+    startChar: at(12, "key"),
     length: 3,
     name: "key",
   });
 });
 
-test("a parameter named in a signature reaches that slot, and a use of it reaches the same place", () => {
+test("a Variable Type named in a signature and body reaches its declaration", () => {
   // One name is one binding at every position it stands in, so the two answers are the
   // same place. A definition that answered the use and not the signature would be
   // saying the name is two things.
@@ -38,7 +38,7 @@ test("a name declared in a method body reaches the declaration in that body, not
   const source = [
     "tp Buffer cp {}",
     "tp held vr { Buffer }",
-    "tp Run mt (self Buffer) () () {",
+    "tp Run mt (Buffer) () () {",
     "\ttp held vr { Buffer }",
     "\tCopy(held)()",
     "}",
@@ -60,7 +60,7 @@ test("a name declared in a method body reaches the declaration in that body, not
 });
 
 test("a declaration's own name reaches itself", () => {
-  for (const [line, name] of [[1, "Reader"], [5, "Set"], [3, "data"]] as const) {
+  for (const [line, name] of [[3, "Reader"], [5, "Set"], [1, "data"]] as const) {
     assert.deepEqual(
       definitionAt(URI, SOURCE, { line, character: at(line, name) }, asking),
       { uri: URI, line, startChar: at(line, name), length: name.length, name },
@@ -72,8 +72,8 @@ test("a declaration's own name reaches itself", () => {
 test("a name this file declares, used in a signature, reaches the declaration", () => {
   assert.deepEqual(definitionAt(URI, SOURCE, { line: 5, character: at(5, "Reader") }, asking), {
     uri: URI,
-    line: 1,
-    startChar: at(1, "Reader"),
+    line: 3,
+    startChar: at(3, "Reader"),
     length: 6,
     name: "Reader",
   });
@@ -85,7 +85,7 @@ test("the extent is the declared name and nothing else", () => {
   // different question from the one that was asked. Asked at a declaration the answer is
   // on the line it was asked about, and asked at a use it is the same name where it was
   // declared; either way the extent is the name and never the whole declaration.
-  for (const [line, name] of [[1, "Reader"], [5, "Set"], [5, "err"], [3, "data"], [7, "local"]] as const) {
+  for (const [line, name] of [[3, "Reader"], [5, "Set"], [5, "err"], [1, "data"], [6, "local"]] as const) {
     const found = definitionAt(URI, SOURCE, { line, character: at(line, name) }, asking);
     assert.ok(found, `${name} at line ${line} has no definition`);
     assert.equal(LINES[found!.line]!.slice(found!.startChar, found!.startChar + found!.length), name);

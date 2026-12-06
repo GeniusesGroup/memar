@@ -63,13 +63,13 @@
 
   "fontStyleChannel": {
     "purpose": "So that a theme is not choosing style values arbitrarily, this contract assigns the second channel one meaning: it says how a name entered this file.",
-    "rule": "A name that entered this file from another file is italic. A name that entered this file from outside the method it appears in is bold. Every other role takes the empty value, because for them color already carries the whole distinction.",
-    "consequence": "In both sheets, `included-type` is italic and `method-argument` is bold. The light sheet also italicizes `comment`. `variable-type` is a Type role and uses the Type family; it has no runtime-variable display role."
+    "rule": "A name that entered this file from another file is italic. Every other role takes the empty value, because for them color already carries the whole distinction.",
+    "consequence": "In both sheets, `included-type` is italic. The light sheet also italicizes `comment`. `variable-type` is a Type role and uses the Type family; it has no runtime-variable display role."
   },
 
   "classification": {
     "statement": "A role names an identity; a KIND says what kind of thing that identity is. The kind is a separate question from the role's name, from where the name came from, and from how wide its validity is, and a host that already classifies tokens can only be told the second of those. So every role states its kind, and a kind is one of exactly three answers: the standard type the host registers that this role is a kind of; this language's own root, declared with no standard counterpart and with the reason why; or the host's own standard type under the role's own name, which is a kind the host already registers and which is therefore declared nowhere.",
-    "whyItIsSeparate": "The eighteen roles are a re-derivation of a classification the host already publishes, and the re-derivation spread three questions into one column: what kind of thing a name is, where it came from, and whether it is valid. A super type carries the first and nothing else. What it does not carry, and what this contract names as residue rather than spreading across new kinds, is origin - a name that arrived by inclusion against one declared here - and validity - a name valid for a whole file against one valid for a method body.",
+    "whyItIsSeparate": "The seventeen roles are a re-derivation of a classification the host already publishes, and the re-derivation spread three questions into one column: what kind of thing a name is, where it came from, and whether it is valid. A super type carries the first and nothing else. What it does not carry, and what this contract names as residue rather than spreading across new kinds, is origin - a name that arrived by inclusion against one declared here - and validity - a name valid for a whole file against one valid for a method body.",
     "kinds": {
       "standardType": "A name the host registers as a token type. It is read out of the host's own product, not from a list written here, and a role naming one is refused if the host does not register it. A realization states it by contributing the role as a semantic token type whose `superType` is that name, which is what makes a reader's own rule for the standard class reach our roles.",
       "root": "This language's own kind, with no standard counterpart. A root's type hierarchy is exactly itself, so no rule keyed on a standard type ever reaches it and a theme's value for it is mandatory rather than a formality. A root is a real result and not a failure: it is what the language adds to the host's vocabulary. It declares no super type anywhere, because a super type is the only thing that would make it reachable, and a host told a root is a kind of a standard type has been told something false.",
@@ -80,7 +80,7 @@
     "residue": [
       "Origin. `included-type` and `type-reference` are one Type kind and differ by inclusion origin. The `variable-type` role is a Type category and shares the Type palette family.",
       "Declaration site does not create another role: a Variable Type declaration is displayed as a Type category whether it stands at file level or inside a method body. Runtime validity and access policy belong to their own contracts.",
-      "Position. `method-argument-type` and `method-owner-type` are one kind (`type`) and differ only in which parenthesis of a signature they stand in. The language requires the three groups to be separated and the contract keeps the two roles because a reader must be able to tell them; nothing in the host's classification distinguishes them."
+      "Position. `method-argument-type` and `method-owner-type` mark the argument and owner groups for unresolved Type names. A resolved Type keeps its declared role at every occurrence; the fallback roles do not assert a Type category or a runtime binding."
     ],
     "authority": "The editor token class hierarchy is a display classification, not Khayyam's Type-inheritance relation. Khayyam has five Type roles, including Variable Type; `vr` names that role and a Variable Type declaration has its own Type identity. This display contract maps source roles to editor token classes and does not define Type or instance identity."
   },
@@ -117,7 +117,7 @@
           "theme": "dark",
           "pair": "abstraction/type-reference",
           "worst": "deuteranopia 8.9",
-          "reason": "An Abstraction (kind `interface`) and a Type named in a type position (kind `type`), 68 degrees apart and 11 L* apart. The position separates them: an Abstraction is a declaration, opened by `ab`, and a type reference is a use in a `vr` or a bare line of a composition block. The same record covers `method-argument-type` and `method-owner-type`, which carry this role's one value."
+          "reason": "An Abstraction (kind `interface`) and a Type named in a type position (kind `type`), 68 degrees apart and 11 L* apart. The position separates them: an Abstraction is a declaration, opened by `ab`, and a type reference is a use in a `vr`, a Method signature, or a bare line of a composition block. The same record covers `method-argument-type` and `method-owner-type`, which carry this role's one value when no local declaration resolves it."
         }
       ]
     }
@@ -265,27 +265,14 @@
       "attributes": { "color": "khayyam.variable-type.color", "fontStyle": "khayyam.variable-type.fontStyle" }
     },
     {
-      "name": "method-argument",
-      "kind": {
-        "standardType": "parameter",
-        "statement": "A parameter, in the host's sense of a name a signature introduces. The host's `declaration` modifier would mark the signature and not every use, and the legend this contract names carries no modifier, so the kind is what the type says and the rest is the palette's bold."
-      },
-      "origin": "owner",
-      "identity": "An influencing or influenced variable named in a method signature.",
-      "appliesTo": "A name in the second or third parenthesis of `tp {name} mt (self {owner}) (influencing) (influenced)` (modules/math/type-method/type-method.md; sr.ts - Param).",
-      "implementedBy": "grammar-scope",
-      "scopes": ["variable.parameter.khayyam"],
-      "attributes": { "color": "khayyam.method-argument.color", "fontStyle": "khayyam.method-argument.fontStyle" }
-    },
-    {
       "name": "method-argument-type",
       "kind": {
         "standardType": "type",
-        "statement": "A Type. That it is an argument's declared type is a position, and a super type expresses kind and not position: this role and `method-owner-type` are one kind, told apart by the parentheses they stand in."
+        "statement": "A Type. This fallback role marks an unresolved Type name by the argument group it stands in; a resolved name keeps its declared Type role."
       },
       "origin": "owner",
-      "identity": "The declared type of a method argument.",
-      "appliesTo": "The type beside an argument name in a method signature.",
+        "identity": "An unresolved Type reference in the influencing or influenced group of a Method signature.",
+        "appliesTo": "A Type name in the second or third parenthesis of a Method signature; resolved Type names carry their own declared role.",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.type.parameter.khayyam"],
       "attributes": { "color": "khayyam.method-argument-type.color", "fontStyle": "khayyam.method-argument-type.fontStyle" }
@@ -297,8 +284,8 @@
         "statement": "A Type. That it is the owner is a position, and a super type expresses kind and not position: this role and `method-argument-type` are one kind, told apart by the parentheses they stand in."
       },
       "origin": "proposed",
-      "identity": "The owner type a method is attached to.",
-      "appliesTo": "The type in the first parenthesis, `(self {owner})`. The language requires the owner, the influencing and the influenced groups to be separated (modules/math/type-method/type-method.md), so this is a distinct position from an argument's type.",
+        "identity": "An unresolved Type reference in the owner group of a Method signature.",
+        "appliesTo": "A Type name in the first parenthesis of a Method signature; resolved Type names carry their own declared role.",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.type.owner.khayyam"],
       "attributes": { "color": "khayyam.method-owner-type.color", "fontStyle": "khayyam.method-owner-type.fontStyle" }
@@ -392,7 +379,7 @@
     "lsp": {
       "mechanism": "A language server resolves each identifier to its declaration and emits an LSP semantic token. The role is the resolved identity, and a client maps roles to theme values.",
       "identity": "Full: every use site carries the role of the declaration it resolves to, which is what the textmate profile cannot do. It is also the only profile that can answer a role no scope can carry, because it holds the document whole and a declaration's block is a fact about the document rather than about the line.",
-      "alignment": "The standard semantic token types are a subset of what this specification needs, and a host that classifies tokens can only be told a role's kind by declaring it: a realization contributes the role as a semantic token type whose super type is the standard type in the role's `kind`. That declaration is what makes a reader's own rule for the standard class reach our roles at all, because a rule's key is matched against the token's whole type hierarchy and a type that declares no super type has a hierarchy of exactly itself. `classification` says which of the eighteen declare one, which four are this language's own roots and are declared nowhere, and which four stand as a standard type of their own name and are registered nowhere because registering them would replace the host's own entry. Where a role has no standard counterpart, this specification is authoritative. The list the host registers is not the list the protocol's specification names - this host registers `member` and not `modifier`, and no `defaultLibrary` - so a decision about which names exist is made against the host's own list, read out of the host's own product."
+      "alignment": "The standard semantic token types are a subset of what this specification needs, and a host that classifies tokens can only be told a role's kind by declaring it: a realization contributes the role as a semantic token type whose super type is the standard type in the role's `kind`. That declaration is what makes a reader's own rule for the standard class reach our roles at all, because a rule's key is matched against the token's whole type hierarchy and a type that declares no super type has a hierarchy of exactly itself. `classification` says which of the seventeen declare one, which four are this language's own roots and are declared nowhere, and which four stand as a standard type of their own name and are registered nowhere because registering them would replace the host's own entry. Where a role has no standard counterpart, this specification is authoritative. The list the host registers is not the list the protocol's specification names - this host registers `member` and not `modifier`, and no `defaultLibrary` - so a decision about which names exist is made against the host's own list, read out of the host's own product."
     }
   },
 

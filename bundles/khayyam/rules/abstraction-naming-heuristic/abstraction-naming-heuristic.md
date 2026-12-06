@@ -8,7 +8,7 @@ ID: "497401"
 This is the rule for how an abstraction name should frame a domain concept rather than a technical capability. It is a governance rule of this repository, companion to the [identifier naming rule](../identifier-naming/identifier-naming.md).
 
 ## The rule
-An abstraction name uses PascalCase and domain-concept framing — what the abstraction *is* in the domain (`Reader`, `Writer`, `Repository`). Names that frame a technical capability or adjective (`Readable`, `Writable`, `Filterable`) are discouraged in this repository: they often signal over-abstraction risk and obscure which domain concept owns the behavior.
+An abstraction name should frame a domain concept — what the abstraction *is* in the domain (`Reader`, `Writer`, `Repository`). This heuristic recommends domain-concept framing, not casing or separator patterns; PascalCase is not a Khayyam language requirement. Names that frame a technical capability or adjective (`Readable`, `Writable`, `Filterable`) are discouraged in this repository: they often signal over-abstraction risk and obscure which domain concept owns the behavior.
 
 ## Why it exists
 Abstractions are pure behavioral specifications ([Type Abstraction](../../../../modules/computer/khayyam/khayyam.md)); their names are what the rest of the sources must write. A capability suffix invites interfaces that describe what code *can do* rather than what domain role it plays, which is the same trajectory that produces `Filterable` beside `User` instead of a named domain abstraction.

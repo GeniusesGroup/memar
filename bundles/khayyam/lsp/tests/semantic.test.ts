@@ -19,10 +19,14 @@ import { semanticRoles } from "../src/semantic.ts";
 const SOURCE = [
   'tp Bool in "memar/math/boolean"',
   'tp Reader ab',
-  "tp Buffer cp {",
-  "\tdata U8",
-  "}",
-  "tp Set mt (self Reader) (key String) (err Error) {",
+  'tp String cp {}',
+  'tp key vr { String }',
+  'tp Error cp {}',
+  'tp err vr { Error }',
+  'tp U8 cp {}',
+  'tp data vr { U8 }',
+  "tp Buffer cp { data }",
+  "tp Set mt (Reader) (key) (err) {",
   "\ttp local vr { Buffer }",
   "\tkey.CopyFrom(local)(err)",
   "\tBool.IsTrue()",
@@ -53,22 +57,23 @@ test("an inclusion and a local abstraction do not share a role", () => {
   assert.equal(roleOf("Reader", 0), "abstraction"); // the declaration
 });
 
-test("a parameter keeps the parameter role in the signature and in the body", () => {
-  assert.equal(roleOf("key", 0), "method-argument");
-  assert.equal(roleOf("key", 1), "method-argument");
+test("a direct Variable Type signature identifies the slot and its body binding", () => {
+  assert.equal(roleOf("key", 0), "variable-type"); // the slot's Variable Type declaration
+  assert.equal(roleOf("key", 1), "variable-type"); // the direct Type reference
+  assert.equal(roleOf("key", 2), "variable-type"); // the body refers to the same Type identity
 });
 
-test("a parameter and an included type do not share a role", () => {
-  assert.notEqual(roleOf("key", 0), roleOf("Bool", 0));
+test("a slot Variable Type and an included Type keep their own roles", () => {
+  assert.notEqual(roleOf("key", 1), roleOf("Bool", 0));
 });
 
-test("a variable declared in a method body is not a parameter", () => {
+test("a body Variable Type keeps its role when used", () => {
   // The owner's split of 2026-09-28: a `vr` in a body and a `vr` at file level are
   // two identities with two different scopes of validity, so they are two roles
   // (display.json -> variable-type). This assertion was `variable` until the split;
   // the shape it fixes is the name the body declaration now carries.
   assert.equal(roleOf("local", 0), "variable-type");
-  assert.notEqual(roleOf("local", 0), roleOf("key", 0));
+  assert.equal(roleOf("local", 0), roleOf("key", 2));
 });
 
 test("a name declared in a method body carries its role at its declaration and at its use", () => {
@@ -78,13 +83,14 @@ test("a name declared in a method body carries its role at its declaration and a
   assert.equal(roleOf("local", 1), "variable-type");
 });
 
-test("a parameter, a name declared in a body and a name declared at file level are three roles", () => {
-  // The three the owner named, side by side in one body, so a reader of the stream
-  // has all three at once and the answer is not two roles where three were asked for.
+test("signature Type identities and body Variable Types keep their declared roles", () => {
+  // A signature refers to an existing Type identity; it does not introduce a second
+  // parameter identity. Each name therefore carries its declaration's role everywhere.
   const source = [
     "tp Buffer cp {}",
     "tp held vr { Buffer }",
-    "tp Run mt (self Buffer) (p Buffer) () {",
+    "tp p vr { Buffer }",
+    "tp Run mt (Buffer) (p) () {",
     "\ttp scratch vr { Buffer }",
     "\tscratch.Copy(p)(held)",
     "}",
@@ -94,10 +100,10 @@ test("a parameter, a name declared in a body and a name declared at file level a
     semanticRoles(source)
       .filter((token) => token.text === text)
       .map((token) => token.role);
-  assert.deepEqual(rolesOf("p"), ["method-argument", "method-argument"]);
+  assert.deepEqual(rolesOf("p"), ["variable-type", "variable-type", "variable-type"]);
   assert.deepEqual(rolesOf("scratch"), ["variable-type", "variable-type"]);
   assert.deepEqual(rolesOf("held"), ["variable-type", "variable-type"]);
-  assert.equal(new Set([...rolesOf("p"), ...rolesOf("scratch"), ...rolesOf("held")]).size, 2);
+  assert.equal(new Set([...rolesOf("p"), ...rolesOf("scratch"), ...rolesOf("held")]).size, 1);
 });
 
 test("a name declared at file level keeps the file-level role inside a body", () => {
@@ -106,7 +112,7 @@ test("a name declared at file level keeps the file-level role inside a body", ()
   const source = [
     "tp Buffer cp {}",
     "tp held vr { Buffer }",
-    "tp Run mt (self Buffer) () () {",
+    "tp Run mt (Buffer) () () {",
     "\ttp scratch vr { Buffer }",
     "\tCopy(held)(scratch)",
     "}",
@@ -128,7 +134,7 @@ test("a body declaration that shadows a file-level name is the body's own", () =
   const source = [
     "tp Buffer cp {}",
     "tp same vr { Buffer }",
-    "tp Run mt (self Buffer) () () {",
+    "tp Run mt (Buffer) () () {",
     "\ttp same vr { Buffer }",
     "\tCopy(same)()",
     "}",
@@ -165,7 +171,7 @@ test("an inclusion path is a file uri", () => {
 });
 
 test("a Capsule member names its separately declared Variable Type", () => {
-  assert.equal(roleOf("data"), "type-reference");
+  assert.equal(roleOf("data"), "variable-type");
 });
 
 test("no two tokens cover the same place in the document", () => {
@@ -184,14 +190,14 @@ test("no two tokens cover the same place in the document", () => {
 test("an unbound name is an identifier reference, never a declaration", () => {
   const tokens = semanticRoles("tp other vr { Nothing }\n");
   const roles = tokens.map((token) => `${token.text}:${token.role}`);
-  assert.deepEqual(roles, ["tp:keyword", "other:variable-type", "Nothing:type-reference"]);
+  assert.deepEqual(roles, ["tp:keyword", "other:variable-type", "vr:subtype", "Nothing:type-reference"]);
 });
 
 test("a quoted form that is no inclusion's path is not a path", () => {
   // The contract gives a quoted literal the `string` role and names the role
   // reserved; `file-uri` is the path an `in` inclusion routes to, so a literal in a
   // body is not one.
-  const source = ["tp Host ab", "tp Run mt (self Host) () () {", '\td.Copy("2")', "}", ""].join("\n");
+  const source = ["tp Host ab", "tp Run mt (Host) () () {", '\td.Copy("2")', "}", ""].join("\n");
   const literal = semanticRoles(source).find((token) => token.role === "string");
   assert.ok(literal);
   assert.equal(literal!.text, '"2"');

@@ -21,7 +21,7 @@ import { characterOn, linesOf } from "./definition-fixture.ts";
 
 const SOURCE = [
   'tp Bool in "math/boolean.kh"',
-  "tp Run mt (self Bool) () () {",
+  "tp Run mt (Bool) () () {",
   "\tBool.IsTrue()",
   "}",
   "",

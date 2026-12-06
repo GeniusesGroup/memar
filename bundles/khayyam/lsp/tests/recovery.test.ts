@@ -14,17 +14,20 @@ import { analyse, semanticRoles } from "../src/semantic.ts";
 
 test("a lexical fault does not take the display of everything before it with it", () => {
   const source = [
+    "tp String cp {}",
     "tp Reader ab",
-    "tp Set mt (self Reader) (key String) (err String) {",
+    "tp Set mt (Reader) (key) (err) {",
     "    key.CopyFrom(reader)(err)",
     "}",
     'tp Broken in "unterminated',
+    "tp key vr { String }",
+    "tp err vr { String }",
     "",
   ].join("\n");
   // The roles of a document the parser refuses are a guess, and are not what is
   // claimed here: what is claimed is that the lines before the fault are still
   // found, and found at the place they occupy.
-  const body = semanticRoles(source).filter((token) => token.line === 2);
+  const body = semanticRoles(source).filter((token) => token.line === 3);
   assert.deepEqual(
     body.map((token) => [token.startChar, token.length, token.text]),
     [
@@ -43,7 +46,7 @@ test("a lexical fault does not take the display of everything before it with it"
 const UNREADABLE = [
   'tp Error in ""',
   "tp Capsule cp {}",
-  "tp Run mt (self Capsule) (d Capsule) () {",
+  "tp Run mt (Capsule) (Capsule) () {",
   "    goto end",
   "    tp loop sc {",
   "        if d>1 {",

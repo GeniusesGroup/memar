@@ -24,7 +24,7 @@ test("a type that arrived by an inclusion reaches the declaration in the file it
 test("a variable that arrived by an inclusion reaches its declaration the same way", () => {
   assert.deepEqual(definitionAt(URI, SOURCE, { line: 9, character: at(9, "limit") }, asking), {
     uri: "file:///w/math/limit.kh",
-    line: 0,
+    line: 1,
     startChar: 3,
     length: 5,
     name: "limit",
@@ -86,7 +86,7 @@ test("a file behind an inclusion that names nothing has no declaration to reach"
   // The URI resolves and the file is there, but it declares no name by that name. A
   // server that answered the inclusion line would send a reader to a place that holds
   // no declaration of anything.
-  const source = ['tp Gone in "math/absent"', "tp Run mt (self Gone) () () {", "\tGone.Copy()", "}", ""].join("\n");
+  const source = ['tp Gone in "math/absent"', "tp Run mt (Gone) () () {", "\tGone.Copy()", "}", ""].join("\n");
   const lines = linesOf(source);
   assert.equal(
     definitionAt(
@@ -130,7 +130,7 @@ test("a file behind an inclusion that the scanner refuses is read up to the faul
 });
 
 test("a reach with nothing behind it costs only the names that left the document", () => {
-  const source = ['tp Bool in "math/boolean.kh"', "tp Reader ab", "tp Run mt (self Reader) () () {", "\tBool.IsTrue()", "}", ""].join("\n");
+  const source = ['tp Bool in "math/boolean.kh"', "tp Reader ab", "tp Run mt (Reader) () () {", "\tBool.IsTrue()", "}", ""].join("\n");
   const lines = linesOf(source);
   const nothing = emptyReach;
   assert.equal(definitionAt(URI, source, { line: 3, character: characterOn(lines, 3, "Bool") }, nothing), null);

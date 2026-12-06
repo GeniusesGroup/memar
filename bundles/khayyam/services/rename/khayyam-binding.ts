@@ -70,7 +70,6 @@ export type Role =
 /** Why an identifier token the scanner read is not rewritten. */
 type LeftAlone =
   | "declaration"
-  | "parameter-name"
   | "unbound"
   | "qualified-reference"
   | "unresolved-import"
@@ -213,7 +212,7 @@ function roleOf(declaration: Declaration): Role {
  *  which is where its signature ends (`modules/computer/khayyam/khayyam.md`, Method). The places stop
  *  at the groups — a body is opaque text to the reader, so no name in one is a reference
  *  the reader counted — and this is the one place their answer does not reach, and the
- *  whole of what tells an identifier in a body apart from a parameter name. Negative
+ *  whole of what tells a body token apart from a direct Type reference in the signature. Negative
  *  where the groups do not stand where the form says they do, which leaves every
  *  identifier in the declaration to be reported as one nothing accounts for. */
 function signatureEnd(tokens: Token[]): number {
@@ -466,11 +465,10 @@ function occurrences(
           }
         }
 
-        // Everything else the scanner read in the declaration. A parameter names a value,
-        // never a type, so one spelled like the declaration is left alone and reported
-        // because a reader of the line is owed the distinction; and the reader describes a
-        // declaration's types and not its body's, so an identifier in a body is left
-        // alone and reported rather than guessed at.
+        // Everything else the scanner read in the declaration is unaccounted for by the
+        // reader's Type-reference places. Method signatures contain direct Type identities,
+        // so no signature-local parameter-name category exists. A body remains opaque to
+        // the Type-reference reader and is reported separately rather than guessed at.
         const bodyFrom = declaration.form === "tp-mt" ? signatureEnd(tokens) : -1;
         const placed = new Set(places.map((place) => `${place.line}:${place.column}`));
         for (let index = 0; index < tokens.length; index += 1) {
@@ -482,8 +480,8 @@ function occurrences(
               site(
                 reading,
                 atToken(token),
-                "parameter-name",
-                "a parameter names a value, not a type",
+                "walk",
+                "the reader does not place this token as a direct Type reference in the Method signature",
               ),
             );
           } else if (bodyFrom >= 0) {

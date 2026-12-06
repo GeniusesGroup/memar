@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { bindingsIn } from "../src/binding-table.ts";
-import { itemsOnLine, type Place } from "../src/document-items.ts";
+import { itemsOnLine } from "../src/document-items.ts";
 import { emitterInto, type SemanticToken } from "../src/role-emitter.ts";
 import { signatureRoles } from "../src/signature-roles.ts";
 import { semanticRoles } from "../src/semantic.ts";
@@ -51,10 +51,11 @@ const DECLARATIONS = readUnit("document.kh", SOURCE).unit.declarations;
 const METHOD = DECLARATIONS.find((declaration) => declaration.form === "tp-mt") as MethodDecl;
 
 /** One signature walked, and the tokens it answered with. */
-function answered(): { tokens: SemanticToken[]; parameters: Map<string, Place | undefined> } {
+function answered(): { tokens: SemanticToken[] } {
   const tokens: SemanticToken[] = [];
   const emitter = emitterInto(tokens, 2, bindingsIn(DECLARATIONS, itemsOnLine(SOURCE)));
-  return { tokens, parameters: signatureRoles(METHOD, ITEMS, 2, emitter) };
+  signatureRoles(METHOD, ITEMS, emitter);
+  return { tokens };
 }
 
 test("all three groups highlight direct Type references", () => {
@@ -76,26 +77,11 @@ test("a type named in a signature is still that type, wherever it was declared",
   });
 });
 
-test("each parameter is a slot, declared where its name stands", () => {
-  // The parameter's name is the slot it is declared in, so a use of it in the body
-  // reaches here. A method's parameters are read from the parse and this walk finds
-  // where each name stands, so both halves are asked for: the names, and the places.
-  const { parameters } = answered();
-  assert.deepEqual(Object.fromEntries(parameters), {
-    Timer: { line: 2, startChar: 11, length: 5 },
-    Duration: { line: 2, startChar: 19, length: 8 },
-    Error: { line: 2, startChar: 30, length: 5 },
-  });
-});
-
-test("a parameter the parse read and this walk did not find is a slot with no place", () => {
-  // A file read with recovery can hold a line whose items are not the signature the
-  // parse read from it. The parameter is known to be one even where the walk missed it,
-  // and it carries no place — so a definition asked at that name is no answer rather
-  // than one that points somewhere else.
+test("signature references do not create an extra binding at their position", () => {
+  // Direct Type references are the binding identity. The signature walk marks their
+  // occurrence but never invents a parameter place separate from the Type declaration.
   const tokens: SemanticToken[] = [];
   const emitter = emitterInto(tokens, 2, bindingsIn(DECLARATIONS, itemsOnLine(SOURCE)));
-  const parameters = signatureRoles(METHOD, [{ kind: "ident", text: "tp", startChar: 0 }], 2, emitter);
-  assert.deepEqual(Object.fromEntries(parameters), { Timer: undefined, Duration: undefined, Error: undefined });
-  assert.deepEqual(tokens, [], "no name of that line is a parameter of this signature");
+  signatureRoles(METHOD, [{ kind: "ident", text: "tp", startChar: 0 }], emitter);
+  assert.deepEqual(tokens, [], "no direct Type reference stands on this malformed line");
 });

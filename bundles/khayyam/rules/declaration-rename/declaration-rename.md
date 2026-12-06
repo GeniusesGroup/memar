@@ -25,12 +25,12 @@ Its members, in the rule model's terms:
 A run is dry. It prints, per file, how many occurrences it would change and shows sample old→new pairs; `--report` writes the whole plan as JSON. `--write` is what writes anything, and a write that would make any file newly refused by `analyze()` ([`core/src/frontend.ts`](../../core/src/frontend.ts)) is refused and nothing is written: a rename that breaks the build is worse than no rename.
 
 ### What counts as a place that binds the name
-Six, and the report names which one each site is:
+Five, and the report names which one each site is:
 
 - **`declaration`** — the name at the declaration itself.
 - **`inclusion`** — the name in a `tp {name} in "{path}"` line. The path is a URI and is never rewritten by this rule ([Khayyam → Type Inclusion (`in`) → The path is a URI](../../../../modules/math/type-include/type-include.md)); rewriting that URI after a path move is [`Rewrite_Inclusion_URI`](../../services/rewrite-inclusion-uri/protocol/rewrite-inclusion-uri.kh).
-- **`signature`** — the name as the owner type or as a parameter type of a method's three groups ([Type Method](../../../../modules/math/type-method/type-method.md)).
-- **`capsule-member`** — a Variable Type named in a Capsule body ([Type Capsule](../../../../modules/math/type-capsule/type-capsule.md#responsibility)).
+- **`signature`** — a Type identity directly named as the owner, influencing Type, or influenced Type in a Method's three groups ([Type Method](../../../../modules/math/type-method/type-method.md)).
+- **`capsule-member`** — a Variable Type named in a Capsule body ([Type Capsule](../../../../modules/math/type-capsule/type-capsule.md#responsibility-and-membership)).
 - **`type-parent`** — the parent Type named by `tp Name vr { Parent }`.
 
 ### What the run leaves alone, and says so
@@ -38,7 +38,6 @@ The report's `left_alone` and `unread` sections carry every occurrence of the na
 
 - **A comment.** A `//` line, a `/* */` block, and a string literal are not tokens ([Khayyam → Comment Forms](../comment-forms/comment-forms.md)), so the scanner reads no token there and the run rewrites nothing. Prose naming a type is documentation, and the [comment policy rule](../comment-policy/comment-policy.md) is where this repository keeps it — an author's sentence, not a binding. Every such place is reported so that the prose needing an edit is visible in one list.
 - **A name inside a longer name.** An identifier is a whole token ([Khayyam → Keywords → Language Keyword in a Glance](../../../../modules/computer/khayyam/khayyam.md)), so `Target_Race_Event` is a token that is not `Target`, and `GUI_Element_Type` is not `Type`. Both are reported as `part-of-longer-identifier`, and every declaration whose own name carries this name is listed under its own heading, because such a declaration is a separate rename and its own run.
-- **A parameter spelled like the declaration.** A parameter names a value; it is reported as `parameter-name` and not rewritten.
 - **A method body.** The reader reads a method body as opaque text (The module handoff → M1 scope boundaries), so what an identifier inside one binds is undecided. It is reported as `method-body` and not rewritten.
 - **A qualified reference.** `pkg.Type` is accepted without a binding check and its resolution is undecided ([Unbound Type Name → Open questions](../unbound-type-name/unbound-type-name.md)), so it is reported as `qualified-reference` and not rewritten.
 - **A file name.** A file whose own name is the declaration's name, spelled with any case and separators, is reported. No file is ever renamed: which spelling a repository gives a file is the [import address rule](../import-address/import-address.md)'s owner, and a tool that renamed files would be choosing a convention rather than applying one.

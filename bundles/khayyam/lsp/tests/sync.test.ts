@@ -25,11 +25,11 @@ const SCRATCH = [
   '// tp incl in "in"',
   "",
   "tp Capsule cp {}",
-  "tp n ab {}",
+  "tp err vr { Error }",
   "",
-  "tp Test mt (a AT) (b BT, c CT) (d DT, err Error) {}",
+  "tp Test mt (Capsule) (external_vr, Error) (CF, Error) {}",
   "",
-  "tp Omid mt () (a arguments) () {",
+  "tp Omid mt () (external_vr) () {",
   "    goto end",
   "    tp loop sc {",
   '        if "d>1" {',
@@ -42,7 +42,7 @@ const SCRATCH = [
   "tp vr2 vr { VR2 }",
   "",
   "//",
-  "tp ttt mt (self Capsule) (arg1 capsuleType) (capsuleName capsuleType, err Error) {",
+  "tp ttt mt (Capsule) (external_vr) (err) {",
   "    tp index vr { U32 }",
   "",
   "    CF.IF(condition, ifProcess, external_vr)",
@@ -65,7 +65,7 @@ const SCRATCH = [
 const FAULTY = [
   'tp Error in ""',
   "tp Capsule cp {}",
-  "tp Run mt (self Capsule) (d Capsule) () {",
+  "tp Run mt (Capsule) (Capsule) () {",
   "    tp step sc {",
   "        if d>1 {",
   "        }",
@@ -140,7 +140,7 @@ test("a corrected document is read whole, so its fault clears and its roles foll
   assert.deepEqual(placed, [
     "tp", "Error", "in", '""',
     "tp", "Capsule", "cp",
-    "tp", "Run", "mt", "Capsule", "d", "Capsule",
+    "tp", "Run", "mt", "Capsule", "Capsule",
     "tp", "step", "sc",
     "if", "BiggerThan", "d", "One",
   ]);
@@ -266,7 +266,7 @@ function placed(tokens: number[], legend: string[]): Array<{ line: number; chara
   return out;
 }
 
-test("the stream carries a parameter's role at its use in a body as well as at its signature", async (t) => {
+test("the stream carries the Variable Type identity role at its signature and body use", async (t) => {
   // Measured on the wire against the owner's scratch file, because a question about
   // what the stream carries at a position is not answerable by reading the code that
   // builds it. The load-bearing rule of the display contract is that a name carries the
@@ -280,7 +280,7 @@ test("the stream carries a parameter's role at its use in a body as well as at i
   const signature = lines.findIndex((text) => text.startsWith("tp ttt mt"));
   const use = lines.findIndex((text) => text.trimStart().startsWith("err.Clone"));
   const at = (line: number, text: string) => lines[line]!.indexOf(text);
-  assert.ok(lines[signature]!.includes("err Error"), "the signature line is the one this test is about");
+  assert.ok(lines[signature]!.includes("(err)"), "the signature line is the one this test is about");
   assert.ok(lines[use]!.trimStart().startsWith("err."), "the body line is the one this test is about");
 
   const server = new Server();
@@ -298,14 +298,14 @@ test("the stream carries a parameter's role at its use in a body as well as at i
   const answer = (line: number, character: number) =>
     tokens.filter((token) => token.line === line && token.character === character);
   assert.deepEqual(
-    answer(signature, at(signature, "err Error")),
-    [{ line: signature, character: at(signature, "err Error"), length: 3, type: "method-argument" }],
-    "the parameter in the signature carries the role the contract gives it",
+    answer(signature, at(signature, "(err)") + 1),
+    [{ line: signature, character: at(signature, "(err)") + 1, length: 3, type: "variable-type" }],
+    "the signature reference carries the Variable Type identity's role",
   );
   assert.deepEqual(
     answer(use, at(use, "err.Clone")),
-    [{ line: use, character: at(use, "err.Clone"), length: 3, type: "method-argument" }],
-    "the same parameter, used in the body, carries that same role in the stream the server sends",
+    [{ line: use, character: at(use, "err.Clone"), length: 3, type: "variable-type" }],
+    "the same Type identity used in the body carries that role in the stream the server sends",
   );
   // The neighbour on that line is there too, so the two answers are a pair rather than a
   // single token that happens to be alone: the method call is the one identity, and it

@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp Variable_Assignment in "./assignment.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
-tp Variable_Assignment_DefaultValue ab
-// SetDefaultValue CAN return some types of error e.g. READONLY capsule.
+tp Variable_Assignment_DefaultValue ab { Variable_Assignment }
 tp SetDefaultValue mt (Variable_Assignment_DefaultValue) () (err)

@@ -13,7 +13,7 @@ import type { Diagnostic } from "./wire.ts";
 // than by the gate they never ran.
 //
 // The defect this is for is one the sources held: an abstraction renamed by hand to
-// `EventTarget` while three of its method signatures still said `(self Target)`. The gate
+// `EventTarget` while three of its method signatures still said `(Target)`. The gate
 // refuses that unit ([core/src/frontend.ts](../../../core/src/frontend.ts)) and the editor
 // said nothing, so the file read as a file the toolchain had no trouble with.
 //
@@ -32,12 +32,12 @@ import type { Diagnostic } from "./wire.ts";
 const DOCUMENT = [
   "tp EventTarget ab", //                                       0
   "", //                                                        1
-  "tp DispatchEvent mt (self Target) (event Event) (err Error)", // 2  the owner slot
+  "tp DispatchEvent mt (Target) (Event) (Error)", //            2  direct Type references
   "tp Event cp {}", //                                          3
   "tp Error cp {}", //                                          4
   "", //                                                        5
   "tp Holder cp {", //                                          6
-  "\ttarget Target", //                                         7  a capsule field
+  "\tTarget", //                                                7  a capsule member Type
   "}", //                                                       8
   "tp Nothing ab {", //                                         9
   "\tPhantom", //                                               10  an abstraction composition
@@ -63,11 +63,11 @@ const DEFECT = [
   "tp Event cp {}",
   "tp Error cp {}",
   "tp EventTarget ab",
-  "tp DispatchEvent mt (self Target) (event Event) (err Error)",
+  "tp DispatchEvent mt (Target) (Event) (Error)",
   "",
 ].join("\n");
-const REPAIRED = DEFECT.replace("(self Target)", "(self EventTarget)");
-const QUALIFIED = DEFECT.replace("(self Target)", "(self pkg.Target)");
+const REPAIRED = DEFECT.replace("(Target)", "(EventTarget)");
+const QUALIFIED = DEFECT.replace("(Target)", "(pkg.Target)");
 
 const codesOf = (diagnostics: Diagnostic[]): string[] => diagnostics.map((d) => d.code);
 
@@ -108,7 +108,7 @@ test("what this check does not ask about is published as nothing", async (t) => 
   // Three documents, and one empty publication each. A check that marked any of them would be
   // a check of something the gate does not refuse a unit over, which is the disagreement this
   // server may not have with the toolchain it is the front of.
-  const variable = ["tp held vr { Target }", ""].join("\n");
+  const variable = ["tp Event cp {}", "tp held vr { Event }", ""].join("\n");
   for (const [why, source] of [
     ["the defect with the signature repaired", REPAIRED],
     ["the same name qualified, which the rule states carries no check today", QUALIFIED],
@@ -125,7 +125,7 @@ test("a name an `in` brings in is bound by the file's own word, whatever the add
   // claim cannot be accounted for, and the name it brings is still a name this file binds.
   // A reader told the second because of the first would rename a declaration that is right.
   const server = await holding(
-    ['tp Ghost in "math/nowhere.kh"', "tp Holder cp {", "\ttarget Ghost", "}", ""].join("\n"),
+    ['tp Ghost in "math/nowhere.kh"', "tp Holder cp {", "\tGhost", "}", ""].join("\n"),
   );
   t.after(() => server.stop());
   const published = await server.firstPublishedFor(PROBE);
@@ -141,7 +141,7 @@ test("the two answers a document already carried are still published beside this
   const server = await holding([
     'tp Ghost in "math/nowhere.kh"', //                                     0  a claim
     "tp EventTarget ab", //                                                 1
-    "tp DispatchEvent mt (self Target) (event Ghost) (err Event)", //        2  a name
+    "tp DispatchEvent mt (Target) (Ghost) (Event)", //              2  a name
     "tp Event cp {}", //                                                    3
     "/* the writer left this open", //                                       4  reading stops here
     "", //                                                                  5
@@ -160,7 +160,7 @@ test("one unbound name in two places is two findings, because a reader has two l
   // half of the same question: the gate does not ask about a variable's type, so neither
   // does this, and a walk over the signatures rather than over the gate's own references
   // would have marked it.
-  const source = ["tp EventTarget ab", "tp DispatchEvent mt (self Target) (event Target) ()", "tp other vr { Target }", ""].join("\n");
+  const source = ["tp EventTarget ab", "tp DispatchEvent mt (Target) (Target) ()", "tp other vr { EventTarget }", ""].join("\n");
   const lines = linesOf(source);
   const server = await holding(source);
   t.after(() => server.stop());
@@ -169,8 +169,8 @@ test("one unbound name in two places is two findings, because a reader has two l
   assert.deepEqual(
     published.map((diagnostic) => diagnostic.range.start.character),
     [
-      characterOn(lines, 1, "(self Target)") + "(self ".length,
-      characterOn(lines, 1, "(event Target)") + "(event ".length,
+      characterOn(lines, 1, "(Target)") + "(".length,
+      lines[1]!.indexOf("(Target)", lines[1]!.indexOf("(Target)") + 1) + "(".length,
     ],
     "one finding on each of the two places the name stands, and none on the variable's",
   );

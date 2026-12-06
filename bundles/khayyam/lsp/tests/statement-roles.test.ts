@@ -4,14 +4,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { bindingsIn } from "../src/binding-table.ts";
-import { type Item, type Place } from "../src/document-items.ts";
+import type { Item } from "../src/document-items.ts";
 import { emitterInto, type SemanticToken } from "../src/role-emitter.ts";
 import { statementRoles, type StatementScope } from "../src/statement-roles.ts";
 
 // What a line that declares nothing says about the names standing on it: a statement
 // inside a method body, or a line outside any declaration. The two are one walk,
 // because a bare use is a bare use either way — what the body adds is the knowledge
-// the body has (a parameter of the method above, a variable this body declared), and
+// the body has (a Variable Type this body declared), and
 // that is what this measures on its own.
 
 /** Nothing is bound here, so every name is answered by what the walk says about it
@@ -26,7 +26,6 @@ function answered(items: Item[], scope: StatementScope | undefined): SemanticTok
 }
 
 const IN_A_BODY: StatementScope = {
-  parameters: new Map([["err", { line: 4, startChar: 3, length: 3 } as Place]]),
   declares: (text) =>
     text === "scratch"
       ? {
@@ -53,14 +52,14 @@ test("a name before the opening parenthesis is a Method called there", () => {
   assert.equal(tokens[0]!.declaredAt, undefined, "a call site is not a place a name is declared at");
 });
 
-test("a parameter keeps the parameter role wherever in the body it is used", () => {
+test("a name absent from the Type table gets no synthetic parameter binding", () => {
   const tokens = answered([ident("err"), punct("("), ident("reader"), punct(")")], IN_A_BODY);
   assert.deepEqual(
     tokens.map((token) => `${token.text}:${token.role}`),
-    ["err:method-argument", "reader:identifier-reference"],
+    ["err:method", "reader:identifier-reference"],
   );
-  assert.equal(tokens[0]!.resolvedTo, "a parameter of the method above");
-  assert.deepEqual(tokens[0]!.declaredAt, { line: 4, startChar: 3, length: 3 });
+  assert.equal(tokens[0]!.resolvedTo, "a Method called here");
+  assert.equal(tokens[0]!.declaredAt, undefined);
 });
 
 test("a name the body declared carries its role at its use", () => {

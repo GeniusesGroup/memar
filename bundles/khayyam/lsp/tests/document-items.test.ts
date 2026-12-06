@@ -19,9 +19,12 @@ test("a line's items are the ones the scanner read, in the columns the editor co
     { kind: "ident", text: "ab", startChar: 10 },
   ]);
   assert.deepEqual(byLine.get(1), [
-    { kind: "ident", text: "vr", startChar: 0 },
+    { kind: "ident", text: "tp", startChar: 0 },
     { kind: "ident", text: "held", startChar: 3 },
-    { kind: "ident", text: "Reader", startChar: 8 },
+    { kind: "ident", text: "vr", startChar: 8 },
+    { kind: "punct", text: "{", startChar: 11 },
+    { kind: "ident", text: "Reader", startChar: 13 },
+    { kind: "punct", text: "}", startChar: 20 },
   ]);
 });
 
@@ -30,7 +33,7 @@ test("the breaks between lines and the end of the file stand on no line of items
   assert.equal(byLine.has(1), false, "a blank line carries no item and is not a hole in the walk");
   assert.deepEqual(
     byLine.get(2)!.map((item) => item.text),
-    ["vr", "held", "Reader"],
+    ["tp", "held", "vr", "{", "Reader", "}"],
   );
   assert.equal(byLine.size, 2, "the file ends after its last line and no line stands on nothing");
 });

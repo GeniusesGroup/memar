@@ -28,7 +28,7 @@ const rolesOf = (source: string, name: string): string[] =>
  *  after it, and a call to a method the file declares below the body. */
 const BEFORE_AND_AFTER = [
   "tp Host ab",
-  "tp Run mt (self Host) () () {",
+  "tp Run mt (Host) () () {",
   "    Use(Step)", //        a scope named before the line that declares it
   "    tp Step sc {",
   "        Step.Enter()()", //   the scope's own name, inside the scope
@@ -37,7 +37,7 @@ const BEFORE_AND_AFTER = [
   "    tp Later vr { Host }",
   "    Add()", //            a call to a method the file declares below the body
   "}",
-  "tp Add mt (self Host) () () {}",
+  "tp Add mt (Host) () () {}",
   "",
 ].join("\n");
 
@@ -81,7 +81,7 @@ test("a call to a method this file declares reaches that method, wherever the ca
     length: 3,
     name: "Add",
   });
-  const source = ["tp Host ab", "tp Run mt (self Host) () () {", "\tAbsent.Enter()()", "}", ""].join("\n");
+  const source = ["tp Host ab", "tp Run mt (Host) () () {", "\tAbsent.Enter()()", "}", ""].join("\n");
   const lines = linesOf(source);
   // `Enter` is the name before the parenthesis, so it is the one a call names; `Absent`
   // is the receiver the call is made on, and this file declares no such name.
@@ -96,7 +96,7 @@ test("a body that could not be read in full still binds what it did read", () =>
   // are still bound, and a use of one reaches it whichever side of the fault it stands.
   const source = [
     "tp Host ab",
-    "tp Run mt (self Host) () () {",
+    "tp Run mt (Host) () () {",
     "    tp First sc {",
     "    }",
     "    use> here",

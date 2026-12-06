@@ -98,7 +98,7 @@ test("the extension's own request, over the real server, is answered with what t
   // request nothing sends is not a feature, and this is the check that the request exists.
   const files = tree();
   t.after(() => discard(files));
-  const source = ["tp Capsule cp {}", "tp Run mt (self Capsule) () () {", "\tEnter()()", "}", ""].join("\n");
+  const source = ["tp Capsule cp {}", "tp Run mt (Capsule) () () {", "\tEnter()()", "}", ""].join("\n");
   writeFileSync(join(files.root, "set.kh"), source, "utf8");
   const server = await holding(source, { uri: files.uri });
   t.after(() => server.stop());
@@ -117,7 +117,7 @@ test("the extension's own request, over the real server, is answered with what t
 
   // And a name that arrived by an address is refused rather than guessed at, which the
   // extension's reader answers as no definition and the editor shows as nothing to go to.
-  const claimed = ['tp Bool in "math/boolean.kh"', "tp Run mt (self Bool) () () {", "\tBool.IsTrue()", "}", ""].join("\n");
+  const claimed = ['tp Bool in "math/boolean.kh"', "tp Run mt (Bool) () () {", "\tBool.IsTrue()", "}", ""].join("\n");
   server.notify("textDocument/didChange", {
     textDocument: { uri: files.uri, version: 2 },
     contentChanges: [{ text: claimed }],

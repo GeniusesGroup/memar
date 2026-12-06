@@ -20,7 +20,7 @@ import { asking, characterOn, emptyReach, linesOf, URI } from "./definition-fixt
 // claimed is that the rule lives in the reach, so that turning addresses on cannot be the
 // thing that forgets it.
 
-const INCLUDING = ['tp Bool in "math/boolean.kh"', "tp Run mt (self Bool) () () {", "\tBool.IsTrue()", "}", ""].join("\n");
+const INCLUDING = ['tp Bool in "math/boolean.kh"', "tp Run mt (Bool) () () {", "\tBool.IsTrue()", "}", ""].join("\n");
 const ON_DISK = ["// a", "// b", "tp Bool cp {}", ""].join("\n");
 const IN_THE_EDITOR = ["tp Bool cp {}", ""].join("\n");
 const TARGET = "file:///w/math/boolean.kh";

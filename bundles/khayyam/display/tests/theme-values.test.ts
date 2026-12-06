@@ -35,15 +35,15 @@ test("the check refuses a warm value on a role that is not one of the two refusa
   // interval on the OKLCH hue circle, so the refusal names the measured hue.
   const root = themesRoot();
   themeIn(root, "khayyam-dark.json", (theme) => {
-    theme.khayyamDisplay["khayyam.variable.color"] = "#FEB98B";
-    theme.semanticTokenColors.variable.foreground = "#FEB98B";
+    theme.khayyamDisplay["khayyam.method-argument-type.color"] = "#FEB98B";
+    theme.semanticTokenColors["method-argument-type"].foreground = "#FEB98B";
     for (const rule of theme.tokenColors)
-      if (rule.scope === "variable.other.khayyam") rule.settings.foreground = "#FEB98B";
+      if (rule.scope === "entity.name.type.parameter.khayyam") rule.settings.foreground = "#FEB98B";
   });
   const verdict = run(CONTRACT, MANIFEST, root);
   assert.equal(verdict.status, 1, "a warm value on an ordinary role cannot pass");
   assert.ok(
-    verdict.refusals.some((line) => /'khayyam-dark.json': 'variable' is warm \(OKLCH hue 55, chroma 0\.\d+, inside the band 15-120\) and is not one of the two refusals/.test(line)),
+    verdict.refusals.some((line) => /'khayyam-dark.json': 'method-argument-type' is warm \(OKLCH hue 55, chroma 0\.\d+, inside the band 15-120\) and is not one of the two refusals/.test(line)),
     `the warm value was not among what was refused:\n${verdict.refusals.join("\n")}\n${verdict.out}`,
   );
 });
