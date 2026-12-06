@@ -57,7 +57,7 @@ Tang and colleagues study encodings for particular structural record and variant
 
 ## Examples of the relations
 
-The distinction between an Abstraction contract and a concrete Type appears in [Float](../../math/protocol/float.kh) and [R64](../../math/float/float-64.kh): the declarations keep the behavioral concept and the 64-bit realization as separate Type identities. The implementation-intent annotation in the realization records a tooling claim, but it does not by itself prove that every required signature is satisfied. The declared Method contracts and the applicable satisfaction check remain the evidence for that relation.
+The distinction between an Abstraction contract and a concrete Type appears in [Float](../float/protocol/float.kh) and [R64](../../math/float/float-64.kh): the declarations keep the behavioral concept and the 64-bit realization as separate Type identities. The implementation-intent annotation in the realization records a tooling claim, but it does not by itself prove that every required signature is satisfied. The declared Method contracts and the applicable satisfaction check remain the evidence for that relation.
 
 A Reader contract can require reading and closing behavior. FileReader and NetworkReader are conceptual examples of Types with different identities and representations that could satisfy that contract. An Archive operation that depends only on Reader's required behavior can accept either satisfying Type at its Reader position; the concrete Types do not need to inherit from one another or share identity. The contract neither describes a concrete reader's representation nor provides operations to construct that concrete Type.
 

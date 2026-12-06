@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Math_Decimal in "modules/math/decimal/protocol/decimal.kh"
+tp Number in "modules/math/number/protocol/number.kh"
 
 // Operations are calculation by mathematical methods.
 //
@@ -10,47 +10,23 @@ tp Math_Decimal in "modules/math/decimal/protocol/decimal.kh"
 // Implementors can provide more useful methods like
 // - Increment() { i++ }
 // - Decrement() { i-- }
-tp Operations ab
+tp Number_Operations ab
 
-tp Operations_Math_Decimal ab
-tp Multiple mt (self Operations_Math_Decimal) (of Math_Decimal) ()
+// Multiplication is an arithmetic operation that is the inverse of division; the product of two numbers is computed.
+tp Multiplication mt (self Number_Operations) (by Number) ()
 
-tp Addition mt (self Operations_Math_Decimal) (from Math_Decimal) ()
+tp Multiple mt (self Number_Operations) (of Number) ()
 
-tp Subtraction mt (self Operations_Math_Decimal) (from Math_Decimal) ()
+// Addition is the arithmetic operation of summing; calculating the sum of two or more numbers
+// Addition is inverse operation.
+tp Addition mt (self Number_Operations) (from Number) ()
 
-tp Division mt (self Operations_Math_Decimal) (by Math_Decimal) ()
+// Subtraction is an arithmetic operation in which the difference between two numbers is calculated
+// Subtraction us inverse operation.
+tp Subtraction mt (self Number_Operations) (from Number) ()
 
-// TODO(go-migrate):
-/*
-package math_p
+// Division is an arithmetic operation that is the inverse of multiplication; the quotient of two numbers is computed.
+// Implementors MUST care for division by zero.
+tp Division mt (self Number_Operations) (by Number) ()
 
-// Operations are calculation by mathematical methods.
-//
-// Inverse operations are operations which reverse or “undo” another operation.
-// They are also sometimes referred to as 'opposite operations'.
-//
-// Implementors can provide more useful methods like
-// - Increment() { i++ }
-// - Decrement() { i-- }
-type Operations[T any] interface {
-	// Multiplication is an arithmetic operation that is the inverse of division; the product of two numbers is computed.
-	Multiplication(by any)
-
-	Multiple(of T)
-
-	// Addition is the arithmetic operation of summing; calculating the sum of two or more numbers
-	// Addition is inverse operation.
-	Addition(from T)
-
-	// Subtraction is an arithmetic operation in which the difference between two numbers is calculated
-	// Subtraction us inverse operation.
-	Subtraction(from T)
-
-	// Division is an arithmetic operation that is the inverse of multiplication; the quotient of two numbers is computed.
-	// Implementors MUST care for division by zero.
-	Division(by T)
-
-	// comparison??
-}
-*/
+// comparison??

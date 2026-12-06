@@ -1,12 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-// TODO(go-migrate):
-/*
-package math_p
+tp Number_Operations in "modules/math/number/protocol/operations.kh"
 
-// Enumerable
-
-type Number interface {
-	Integer | Float
+tp Number ab {
+	Number_Operations
 }
-*/
+
+// Enumerable??

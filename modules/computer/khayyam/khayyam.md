@@ -74,7 +74,7 @@ A Method is callable through an explicit owner relation. The owner can be a Type
 
 #### Repository declarations and calls
 
-Use repository declarations as the concrete syntax examples: [Time_Point methods](../../time/time_point/protocol/time-point.kh) show body-less signatures, [their language details](../../time/time_point/protocol/time-point.eng.kh) show bodies, and [Float](../../math/protocol/float.kh) shows Abstraction-owned Method Types. Calls through a Type name appear in [exact_parts.eng.kh](../../time/time_point/errors/exact_parts.eng.kh); calls through a value receiver appear in [nano-second.kh](../../time/duration/nano-second.kh).
+Use repository declarations as the concrete syntax examples: [Time_Point methods](../../time/time_point/protocol/time-point.kh) show body-less signatures, [their language details](../../time/time_point/protocol/time-point.eng.kh) show bodies, and [Float](../../math/float/protocol/float.kh) shows Abstraction-owned Method Types. Calls through a Type name appear in [exact_parts.eng.kh](../../time/time_point/errors/exact_parts.eng.kh); calls through a value receiver appear in [nano-second.kh](../../time/duration/nano-second.kh).
 
 #### One callable role and explicit steps
 
@@ -92,7 +92,7 @@ A quoted form may appear in an influencing position. The Compiler contract expla
 
 ### Abstraction declarations
 
-The `ab` form declares an Abstraction Type. Its required Methods are separate Method Type declarations associated with the Abstraction. A composition body, when present, names other Abstraction Types and includes their requirements; it is not an executable Method body. The repository's [Float contract](../../math/protocol/float.kh) is a concrete declaration example.
+The `ab` form declares an Abstraction Type. Its required Methods are separate Method Type declarations associated with the Abstraction. A composition body, when present, names other Abstraction Types and includes their requirements; it is not an executable Method body. The repository's [Float contract](../../math/float/protocol/float.kh) is a concrete declaration example.
 
 An Abstraction-owned Method uses direct Type references in its signature. Its influencing and influenced groups refuse a Capsule Type. A Variable Type reference identifies its definition and policies. Structural satisfaction relates independently identified Types and their Methods through the applicable signature contract.
 
@@ -102,7 +102,7 @@ Abstraction satisfaction is Khayyam's stated route for using different Types thr
 
 An Abstraction does not provide a default Method body. Required behavior stays in the contract, while executable behavior belongs to the Type that supplies it. A Type that wants to reuse behavior calls or delegates to its owner explicitly; the source form does not route a call through an implicit default. [nano-second.kh](../../time/duration/nano-second.kh) provides a concrete body-bearing example of one Method calling another. Compiler and target contracts own lookup and dispatch.
 
-The [Float Abstraction](../../math/protocol/float.kh) and [R64 Capsule](../../math/float/float-64.kh) illustrate distinct contract and realization identities. An Abstraction declaration names its own Type and can compose other Abstraction Types; Method signatures state the Type of each position directly.
+The [Float Abstraction](../../math/float/protocol/float.kh) and [R64 Capsule](../../math/float/float-64.kh) illustrate distinct contract and realization identities. An Abstraction declaration names its own Type and can compose other Abstraction Types; Method signatures state the Type of each position directly.
 
 ### Scope declarations
 
@@ -110,7 +110,7 @@ The `sc` form declares a Scope Type. Scope is a semantic boundary, not simply a 
 
 ## Domain operations
 
-Khayyam's declaration forms do not give arithmetic its domain meaning. Mathematical operations are Methods owned by the Types whose contracts define them; for example, [Float](../../math/protocol/float.kh) declares behavior for the mathematical concept while each realization keeps its own Type identity. A token or operation gains domain meaning from its owning contract, not from the fact that source can parse it.
+Khayyam's declaration forms do not give arithmetic its domain meaning. Mathematical operations are Methods owned by the Types whose contracts define them; for example, [Float](../../math/float/protocol/float.kh) declares behavior for the mathematical concept while each realization keeps its own Type identity. A token or operation gains domain meaning from its owning contract, not from the fact that source can parse it.
 
 ## Metaprogramming boundary
 
