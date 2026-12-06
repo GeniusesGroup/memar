@@ -10,11 +10,11 @@ tp Domain mt (Variable_Assignment_DefaultValue) () (str) {
 }
 
 tp Summary mt (Variable_Assignment_DefaultValue) () (str) {
-    CharacterRun_From.FromCharacterRun("Assign a Type's default value")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Assign a Variable Type's default to its binding")(str, VoidError)
 }
 
 tp Overview mt (Variable_Assignment_DefaultValue) () (str) {
-    CharacterRun_From.FromCharacterRun("Variable_Assignment_DefaultValue declares SetDefaultValue so a Type can apply its default value and report an Error when assignment is refused.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("SetDefaultValue applies the Variable Type's default to an existing writable binding. It reports an Error if a default is unavailable or assignment is refused.")(str, VoidError)
 }
 
 tp UserActionNote mt (Variable_Assignment_DefaultValue) () (str) {

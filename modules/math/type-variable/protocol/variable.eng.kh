@@ -10,11 +10,11 @@ tp Domain mt (Variable) () (str) {
 }
 
 tp Summary mt (Variable) () (str) {
-    CharacterRun_From.FromCharacterRun("A Type role that identifies a variable and its value-presence policy")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A Type role that identifies a variable definition and its parent value Type")(str, VoidError)
 }
 
 tp Overview mt (Variable) () (str) {
-    CharacterRun_From.FromCharacterRun("AllowsValueAbsence states whether this Variable Type's value may be absent. The policy belongs to the Variable Type identity, not to its inherited value Type: two Variable Types with the same parent may differ. The answer does not choose the representation or runtime handling of absence.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Optional exposes AllowsValueAbsence for a Variable Type. The policy belongs to the Variable Type identity, not to its inherited value Type: two Variable Types with the same parent may differ. The answer does not choose the representation or runtime handling of absence.")(str, VoidError)
 }
 
 tp UserActionNote mt (Variable) () (str) {

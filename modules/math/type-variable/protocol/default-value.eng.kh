@@ -14,7 +14,7 @@ tp Summary mt (Variable_DefaultValue) () (str) {
 }
 
 tp Overview mt (Variable_DefaultValue) () (str) {
-    CharacterRun_From.FromCharacterRun("Variable_DefaultValue names the Variable Type policy for supplying a default to its slot. A required slot with no supplied value and no default reports an error when a value is required.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A binding uses its explicitly supplied value first. When no value is supplied, it uses the default of its Variable Type if defined. Otherwise Optional permits absence, and a required binding reports an error. A default conforms to the parent value Type of that Variable Type.")(str, VoidError)
 }
 
 tp UserActionNote mt (Variable_DefaultValue) () (str) {
