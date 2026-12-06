@@ -12,10 +12,10 @@
 tp Text cp {
 }
 
-tp Emit mt (self Text) (body Method) () {
-    body.Run()()
+tp Emit mt (Text) (Method) () {
+    Method.Run()()
 }
 
-tp Run mt (self Text) () () {
-    self.Print()()
+tp Run mt (Text) () () {
+    Text.Print()()
 }

@@ -12,15 +12,19 @@
 tp Text cp {
 }
 
-tp Print mt (self Text) () ()
+tp answer vr { Text }
+tp asked vr { Text }
+tp what vr { Text }
 
-tp Ask mt (self Text) (answer Text) (asked Text) {
+tp Print mt (Text) () ()
+
+tp Ask mt (Text) (answer) (asked) {
 }
 
-tp Do mt (self Text) (what Text) () {
+tp Do mt (Text) (what) () {
     tp Then sc {
-        self.Print()()
+        Text.Print()()
     }
     tp askedText vr { Text }
-    self.Ask(what)(askedText)
+    Text.Ask(what)(askedText)
 }

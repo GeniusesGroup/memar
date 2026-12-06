@@ -16,7 +16,10 @@ tp Character cp {
 tp Text cp {
 }
 
-tp CharacterAt mt (self Text) (at Count) (character Character)
+tp at vr { Count }
+tp character vr { Character }
+
+tp CharacterAt mt (Text) (at) (character)
 
 tp Count cp {
 }

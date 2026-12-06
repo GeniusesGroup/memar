@@ -22,7 +22,10 @@ tp Cursor cp {
 tp Reader cp {
 }
 
-tp Next mt (self Reader) (cursor Cursor) (more Text) {
+tp cursor vr { Cursor }
+tp more vr { Text }
+
+tp Next mt (Reader) (cursor) (more) {
     tp KeepGoing sc {
     }
 }

@@ -115,18 +115,23 @@ const CURSOR = [
   "tp Count cp {",
   "}",
   "",
-  "tp Store mt (self Cursor) (value Count) (stored Count)",
+  "tp value vr { Count }",
+  "tp stored vr { Count }",
+  "tp step vr { Count }",
+  "tp position vr { Count }",
   "",
   "tp Cursor cp {",
-  "    position Count",
+  "    position",
   "}",
   "",
-  "tp Bump mt (self Cursor) (step Count) (moved Count) {",
-  "    self.Store(step)(step)",
+  "tp Store mt (Cursor) (value) (stored)",
+  "",
+  "tp Bump mt (Cursor) (step) () {",
+  "    Cursor.Store(step)(step)",
   "}",
   "",
-  "tp Move mt (self Cursor) (step Count) (moved Count) {",
-  "    self.Bump(self.position, step)()",
+  "tp Move mt (Cursor) () () {",
+  "    Cursor.Bump(Cursor.position)()",
   "}",
   "",
 ].join("\n");
@@ -144,7 +149,7 @@ test("a capsule's own method hands its field to the method that writes it, and t
   const artifact = emitUnit(result.program, uri);
   // The field is handed over as the slot it is, not as what is in it, which is
   // the whole of what makes the write land.
-  assert.match(artifact, /Cursor\$Bump\(self, self\.position, step\$\);/);
+  assert.match(artifact, /Cursor\$Bump\(Cursor, Cursor\.position\);/);
   const module = (await import(
     `data:text/javascript,${encodeURIComponent(artifact)}`
   )) as Record<string, unknown>;
@@ -160,10 +165,7 @@ test("a capsule's own method hands its field to the method that writes it, and t
   });
   const before = { at: 1 };
   const cursor = new Cursor({ position: before });
-  (module["Cursor$Move"] as (owner: unknown, step: unknown) => void)(
-    cursor,
-    { value: 2 },
-  );
+  (module["Cursor$Move"] as (owner: unknown) => void)(cursor);
   assert.equal(cursor.position.value, 2, "the field the method was handed is the field it changed");
   assert.notEqual(cursor.position.value, before, "and it is not the value it held before");
 });

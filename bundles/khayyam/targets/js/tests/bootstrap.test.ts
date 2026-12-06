@@ -46,12 +46,12 @@ test("a program can already do what this target's libraries are made of", () => 
   // and what the probe shows in its place is that a body may hold no command at
   // all: the two slot declarations and nothing between them.
   assert.match(result.artifact, /function \$Then\$\(\)/);
-  assert.match(result.artifact, /Text\$Print\(self\);/);
+  assert.match(result.artifact, /Text\$Print\(Text\);/);
   assert.match(result.artifact, /const askedText\$ = \{ value: undefined \};/);
-  assert.match(result.artifact, /Text\$Ask\(self, what\$, askedText\$\);/);
+  assert.match(result.artifact, /Text\$Ask\(Text, what\$, askedText\$\);/);
   assert.match(
     result.artifact,
-    /export function Text\$Ask\(self, answer, asked\) \{\n {4}const answer\$ = answer;\n {4}const asked\$ = asked;\n\}/,
+    /export function Text\$Ask\(Text, answer, asked\) \{\n {4}const answer\$ = answer;\n {4}const asked\$ = asked;\n\}/,
   );
 });
 
@@ -64,7 +64,7 @@ test("a program's own code cannot reach a character of a text it holds", () => {
   assert.equal(result.ok, true, result.ok ? "" : result.problem);
   if (!result.ok) return;
   assert.match(result.artifact, /const at\$ = at;/);
-  assert.match(result.artifact, /return \$supplied\["Text\$CharacterAt"\]\(self, at\$, character\$\);/);
+  assert.match(result.artifact, /return \$supplied\["Text\$CharacterAt"\]\(Text, at\$, character\$\);/);
 });
 
 test("a program cannot make the value a method was asked to produce", () => {
@@ -74,8 +74,8 @@ test("a program cannot make the value a method was asked to produce", () => {
   assert.equal(result.ok, true, result.ok ? "" : result.problem);
   if (!result.ok) return;
   assert.match(result.artifact, /const made\$ = \{ value: undefined \};/);
-  assert.match(result.artifact, /Holder\$Make\(self, made\$\);/);
-  assert.match(result.artifact, /return \$supplied\["Holder\$Fill"\]\(self, count\$\);/);
+  assert.match(result.artifact, /Holder\$Make\(Holder, made\$\);/);
+  assert.match(result.artifact, /return \$supplied\["Holder\$Fill"\]\(Holder, count\$\);/);
 });
 
 test("a Capsule method reaches a declared member and calls on its held value", () => {
@@ -85,7 +85,7 @@ test("a Capsule method reaches a declared member and calls on its held value", (
   // The slot is the language's, and what is in it is the host's: the field is a
   // cell the constructor fills from the values a host hands over.
   assert.match(result.artifact, /this\.position = \{ value: values === undefined \? undefined : values\.position \};/);
-  assert.match(result.artifact, /Count\$Increment\(self\.position\.value, step\$\);/);
+  assert.match(result.artifact, /Count\$Increment\(Cursor\.position\.value, step\$\);/);
 });
 
 test("a call cannot be given a field to write, which is the rule this level holds open", () => {
@@ -94,7 +94,7 @@ test("a call cannot be given a field to write, which is the rule this level hold
   if (result.ok) return;
   assert.match(
     result.problem,
-    /self\.position: a call cannot influence a field: what a call writes is a name the body binds/,
+    /Cursor\.position: a call cannot influence a field: what a call writes is a name the body binds/,
   );
 });
 

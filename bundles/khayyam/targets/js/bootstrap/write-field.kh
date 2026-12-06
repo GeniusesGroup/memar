@@ -23,11 +23,14 @@ tp Cursor cp {
     position
 }
 
-tp Next mt (self Cursor) (step Count) (moved Count) {
+tp step vr { Count }
+tp moved vr { Count }
+
+tp Next mt (Cursor) (step) (moved) {
 }
 
-tp Advance mt (self Cursor) (step Count) (moved Count) {
+tp Advance mt (Cursor) (step) (moved) {
     tp local vr { Count }
-    self.Next(local)(local)
-    self.Next(local)(self.position)
+    Cursor.Next(local)(local)
+    Cursor.Next(local)(Cursor.position)
 }

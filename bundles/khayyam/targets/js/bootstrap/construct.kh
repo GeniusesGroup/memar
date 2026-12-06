@@ -6,12 +6,15 @@ tp Count cp {
 tp Holder cp {
 }
 
-tp Fresh mt (self Holder) (count Count) () {
+tp count vr { Count }
+tp made vr { Count }
+
+tp Fresh mt (Holder) (count) () {
     tp made vr { Count }
-    self.Make()(made)
-    self.Fill(made)()
+    Holder.Make()(made)
+    Holder.Fill(made)()
 }
 
-tp Make mt (self Holder) () (made Count)
+tp Make mt (Holder) () (made)
 
-tp Fill mt (self Holder) (count Count) ()
+tp Fill mt (Holder) (count) ()

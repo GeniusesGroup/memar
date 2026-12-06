@@ -3,9 +3,15 @@
 tp Count cp {
 }
 
-tp Increment mt (self Count) (by Count) ()
+tp by vr { Count }
+tp value vr { Count }
+tp stored vr { Count }
+tp step vr { Count }
+tp moved vr { Count }
 
-tp Store mt (self Cursor) (value Count) (stored Count)
+tp Increment mt (Count) (by) ()
+
+tp Store mt (Cursor) (value) (stored)
 tp position vr { Count }
 tp length vr { Count }
 
@@ -15,14 +21,14 @@ tp Cursor cp {
     length
 }
 
-tp Advance mt (self Cursor) (step Count) (moved Count) {
-    self.position.Increment(step)()
+tp Advance mt (Cursor) (step) (moved) {
+    Cursor.position.Increment(step)()
 }
 
-tp Bump mt (self Cursor) (step Count) (moved Count) {
-    self.Store(step)(step)
+tp Bump mt (Cursor) (step) (moved) {
+    Cursor.Store(step)(step)
 }
 
-tp Move mt (self Cursor) (step Count) (moved Count) {
-    self.Bump(self.position, step)()
+tp Move mt (Cursor) (step) (moved) {
+    Cursor.Bump(Cursor.position)(moved)
 }
