@@ -4,7 +4,7 @@ tp Time_Creation in "modules/process/time/protocol/creation.kh"
 tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
 tp Duration in "modules/time/duration/protocol/duration.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 
 tp Time_Creation_Admission ab {
     Type

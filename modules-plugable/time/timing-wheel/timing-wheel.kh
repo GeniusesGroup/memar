@@ -3,7 +3,7 @@
 tp Error in "modules/process/error/protocol/error.kh"
 tp Timer in "modules/time/timer/protocol/timer.kh"
 tp Timing in "modules/time/timer/protocol/timing.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 
 tp Timing_Wheel cp {
     Type

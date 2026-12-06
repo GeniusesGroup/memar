@@ -2,7 +2,7 @@
 
 tp Duration in "modules/time/duration/protocol/duration.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 
 tp Ticker ab {
 	Type

@@ -31,7 +31,7 @@ type rootCommand struct {
 
 // Init use to initialize all services and register them in the RootCommand.
 //
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (s *rootCommand) Init() (err error_p.Error) {
 	// app.Command.Init(s)
 	// json.Command.Init(s)
@@ -62,7 +62,7 @@ func (s *rootCommand) ExpireInFavorOf() datatype_p.DataType { return nil }
 func (s *rootCommand) Request() datatype_p.DataType  { return nil }
 func (s *rootCommand) Response() datatype_p.DataType { return nil }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (s *rootCommand) Name() string         { return "memar" }
 func (c *rootCommand) Abbreviation() string { return "" }
 func (s *rootCommand) Aliases() []string    { return []string{} }

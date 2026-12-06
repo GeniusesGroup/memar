@@ -5,8 +5,8 @@
   "scope": "How a Khayyam source is displayed to whoever reads it. A reader may be a person in an editor, a person on a code-hosting page, or a person reading a rendered document; the same contract governs all three, and nothing here is a setting of any one tool. It does not govern the language's syntax, semantics, or governance - it governs only the reading of what the language already states.",
   "authority": {
     "language": "modules/computer/khayyam/khayyam.md (Source units; Type roles)",
-    "categories": "modules/computer/type/type.md (Categories of Type); modules/computer/type-variable/type-variable.md; modules/computer/type-capsule/type-capsule.md; modules/computer/type-method/type-method.md; modules/computer/type-abstraction/type-abstraction.md; modules/computer/type-scope/type-scope.md - Capsule, Abstraction, Method, Scope and Variable Type are categories of one concept, Type, and the subtype keyword names the category",
-    "compositionBlock": "modules/computer/type-capsule/encapsulation.md (Declared members and Methods) - a Capsule bodies list separately declared Variable Type names; composition entries are Type references",
+    "categories": "modules/math/type/type.md (Categories of Type); modules/math/type-variable/type-variable.md; modules/math/type-capsule/type-capsule.md; modules/math/type-method/type-method.md; modules/math/type-abstraction/type-abstraction.md; modules/math/type-scope/type-scope.md - Capsule, Abstraction, Method, Scope and Variable Type are categories of one concept, Type, and the subtype keyword names the category",
+    "compositionBlock": "modules/computer/khayyam/khayyam.md (Capsule declarations) - a Capsule bodies list separately declared Variable Type names; composition entries are Type references",
     "identityVocabulary": "bundles/khayyam/core/src/sr.ts - the toolchain's semantic representation already names these identities (CapsuleDecl, AbstractionDecl, MethodDecl, ScopeDecl, TypeInclude, VariableTypeDecl, Param, Subtype); a role name is the display name of one of them"
   },
   "consumers": [
@@ -165,7 +165,7 @@
       },
       "origin": "owner (named \"included identifier\")",
       "identity": "A Type whose name arrived in this file through Type Inclusion.",
-      "appliesTo": "The name in `tp {name} in \"{path}\"` (modules/computer/type-include/type-include.md; bundles/khayyam/core/src/sr.ts - TypeInclude).",
+      "appliesTo": "The name in `tp {name} in \"{path}\"` (modules/math/type-include/type-include.md; bundles/khayyam/core/src/sr.ts - TypeInclude).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.import.khayyam"],
       "attributes": { "color": "khayyam.included-type.color", "fontStyle": "khayyam.included-type.fontStyle" }
@@ -178,7 +178,7 @@
       },
       "origin": "owner (named \"file URL\")",
       "identity": "The path an inclusion routes to.",
-      "appliesTo": "The quoted `{path}` of an `in` inclusion. The URI is the source-level Type Include address; how a project resolves it is a tooling responsibility (modules/computer/type-include/type-include.md, Type identity) - so the role is not named `url`.",
+      "appliesTo": "The quoted `{path}` of an `in` inclusion. The URI is the source-level Type Include address; how a project resolves it is a tooling responsibility (modules/math/type-include/type-include.md, Type identity) - so the role is not named `url`.",
       "implementedBy": "grammar-scope",
       "scopes": ["string.quoted.double.file-uri.khayyam"],
       "attributes": { "color": "khayyam.file-uri.color", "fontStyle": "khayyam.file-uri.fontStyle" }
@@ -191,7 +191,7 @@
       },
       "origin": "proposed (split of the owner's \"type\", by Type category)",
       "identity": "A Capsule: a stateful Type, declared here.",
-      "appliesTo": "The name in `tp {name} cp { ... }` (modules/computer/type-capsule/type-capsule.md; sr.ts - CapsuleDecl).",
+      "appliesTo": "The name in `tp {name} cp { ... }` (modules/math/type-capsule/type-capsule.md; sr.ts - CapsuleDecl).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.class.khayyam"],
       "attributes": { "color": "khayyam.capsule.color", "fontStyle": "khayyam.capsule.fontStyle" }
@@ -204,7 +204,7 @@
       },
       "origin": "proposed (split of the owner's \"type\")",
       "identity": "An Abstraction: a behavioral specification Type, declared here.",
-      "appliesTo": "The name in `tp {name} ab { ... }` (modules/computer/type-abstraction/type-abstraction.md; sr.ts - AbstractionDecl).",
+      "appliesTo": "The name in `tp {name} ab { ... }` (modules/math/type-abstraction/type-abstraction.md; sr.ts - AbstractionDecl).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.interface.khayyam"],
       "attributes": { "color": "khayyam.abstraction.color", "fontStyle": "khayyam.abstraction.fontStyle" }
@@ -218,7 +218,7 @@
       },
       "origin": "owner (\"local method identifier\" and \"method call identifier\" are this one identity)",
       "identity": "A Method: a callable Type, wherever it appears.",
-      "appliesTo": "The name in `tp {name} mt (...)` and the method name at a call site. A call is `receiver.Method(args)(outs)`, and the single dot operator is the language's only invocation form (modules/computer/type-method/type-method.md), so the name before the opening parenthesis at a call site is a Method.",
+      "appliesTo": "The name in `tp {name} mt (...)` and the method name at a call site. A call is `receiver.Method(args)(outs)`, and the single dot operator is the language's only invocation form (modules/math/type-method/type-method.md), so the name before the opening parenthesis at a call site is a Method.",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.function.khayyam"],
       "attributes": { "color": "khayyam.method.color", "fontStyle": "khayyam.method.fontStyle" },
@@ -233,7 +233,7 @@
       },
       "origin": "proposed (split of the owner's \"type\")",
       "identity": "A Scope: a Type that delimits an area of action, declared here.",
-      "appliesTo": "The name in `tp {name} sc { ... }` (modules/computer/type-scope/type-scope.md; sr.ts - ScopeDecl).",
+      "appliesTo": "The name in `tp {name} sc { ... }` (modules/math/type-scope/type-scope.md; sr.ts - ScopeDecl).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.scope.khayyam"],
       "attributes": { "color": "khayyam.scope.color", "fontStyle": "khayyam.scope.fontStyle" }
@@ -246,7 +246,7 @@
       },
       "origin": "proposed",
       "identity": "A Type named in a type position, whose category and origin this file does not state.",
-      "appliesTo": "The parent Type of a Variable Type declaration and a Type name in a Capsule or Abstraction composition (modules/computer/type-capsule/encapsulation.md, Declared members and Methods).",
+      "appliesTo": "The parent Type of a Variable Type declaration and a Type name in a Capsule or Abstraction composition (modules/computer/khayyam/khayyam.md, Capsule declarations).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.type.khayyam"],
       "attributes": { "color": "khayyam.type-reference.color", "fontStyle": "khayyam.type-reference.fontStyle" }
@@ -259,7 +259,7 @@
       },
       "origin": "proposed (Variable Type category)",
       "identity": "A Variable Type declared here, with its own Type identity and inherited parent structure.",
-      "appliesTo": "The name in `tp {name} vr { Parent }`, at file level or inside a method body (modules/computer/type-variable/type-variable.md).",
+      "appliesTo": "The name in `tp {name} vr { Parent }`, at file level or inside a method body (modules/math/type-variable/type-variable.md).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.type.variable.khayyam"],
       "attributes": { "color": "khayyam.variable-type.color", "fontStyle": "khayyam.variable-type.fontStyle" }
@@ -272,7 +272,7 @@
       },
       "origin": "owner",
       "identity": "An influencing or influenced variable named in a method signature.",
-      "appliesTo": "A name in the second or third parenthesis of `tp {name} mt (self {owner}) (influencing) (influenced)` (modules/computer/type-method/type-method.md; sr.ts - Param).",
+      "appliesTo": "A name in the second or third parenthesis of `tp {name} mt (self {owner}) (influencing) (influenced)` (modules/math/type-method/type-method.md; sr.ts - Param).",
       "implementedBy": "grammar-scope",
       "scopes": ["variable.parameter.khayyam"],
       "attributes": { "color": "khayyam.method-argument.color", "fontStyle": "khayyam.method-argument.fontStyle" }
@@ -298,7 +298,7 @@
       },
       "origin": "proposed",
       "identity": "The owner type a method is attached to.",
-      "appliesTo": "The type in the first parenthesis, `(self {owner})`. The language requires the owner, the influencing and the influenced groups to be separated (modules/computer/type-method/type-method.md), so this is a distinct position from an argument's type.",
+      "appliesTo": "The type in the first parenthesis, `(self {owner})`. The language requires the owner, the influencing and the influenced groups to be separated (modules/math/type-method/type-method.md), so this is a distinct position from an argument's type.",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.type.owner.khayyam"],
       "attributes": { "color": "khayyam.method-owner-type.color", "fontStyle": "khayyam.method-owner-type.fontStyle" }

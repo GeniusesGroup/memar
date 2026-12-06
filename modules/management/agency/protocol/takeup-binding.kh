@@ -5,7 +5,7 @@ tp Addressable_Entity in "modules/knowledge/content/protocol/addressable-entity.
 tp User_Identifier in "modules/identity/user/protocol/identifier.kh"
 tp Observer_User_Identifier in "modules/identity/user/protocol/identifier.observers.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Details in "modules/computer/type/protocol/detail.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
 
 tp Takeup_Binding ab {
 	Details

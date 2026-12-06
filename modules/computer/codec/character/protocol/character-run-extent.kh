@@ -3,7 +3,7 @@
 tp CharacterRun in "modules/computer/codec/character/protocol/character-run.kh"
 tp CharacterRun_Position in "modules/computer/codec/character/protocol/character-run.kh"
 tp CharacterRun_Extent_Source in "modules/computer/codec/character/protocol/character-run-extent-source.kh"
-tp Details in "modules/computer/type/protocol/detail.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
 
 tp CharacterRun_Extent ab { Details }
 

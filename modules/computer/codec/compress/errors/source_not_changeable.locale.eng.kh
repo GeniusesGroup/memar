@@ -8,7 +8,7 @@
 
 package errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (self *sourceNotChangeable) Domain() string  { return domainEnglish }
 func (self *sourceNotChangeable) Summary() string { return "Source not Changeable" }
 func (self *sourceNotChangeable) Overview() string {
@@ -18,7 +18,7 @@ func (self *sourceNotChangeable) UserActionNote() string { return "" }
 func (self *sourceNotChangeable) DevActionNote() string  { return "" }
 func (self *sourceNotChangeable) TAGS() []string         { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (self *sourceNotChangeable) Name() string         { return "" }
 func (self *sourceNotChangeable) Abbreviation() string { return "" }
 func (self *sourceNotChangeable) Aliases() []string    { return []string{} }

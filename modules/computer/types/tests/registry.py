@@ -1,5 +1,6 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from modules.identity.identifier.spelling import parse
 TIER = 'unit'
 BUDGET_SECONDS = 30
 COST = {'subprocesses': 0, 'writes_files': False, 'clock_waits': False}
@@ -7,7 +8,6 @@ SUBJECT = 'Types complete-identity catalog admission'
 CONTRACT = 'modules/computer/types/protocol/types.eng.kh'
 import sys
 import unittest
-import uuid
 from importlib import import_module
 from pathlib import Path
 TESTS = Path(__file__).resolve().parent
@@ -19,8 +19,8 @@ _m_errors = import_module('modules.computer.types.errors.errors')
 Types = _m_types.Types
 Unknown = _m_errors.Unknown
 from modules.identity.identifier.errors.value import Identifier_Error_InvalidBytes
-ID = uuid.UUID('01900000-0000-7000-8000-0000000000a1').bytes
-OTHER = uuid.UUID('01900000-0000-7000-8000-0000000000a2').bytes
+ID = parse('19730727-T025950.684291072Z-80000000000000A1')
+OTHER = parse('19730727-T025950.684291072Z-80000000000000A2')
 
 class Equal:
     type_id = ID

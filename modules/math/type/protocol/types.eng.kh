@@ -3,7 +3,7 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Computer_Types in "modules/computer/type/protocol/types.kh"
+tp Computer_Types in "modules/math/type/protocol/types.kh"
 
 tp Domain mt (self Computer_Types) () (s String) {
     CharacterRun_From.FromCharacterRun("Computer Type")(s, VoidError)

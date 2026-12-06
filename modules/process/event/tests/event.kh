@@ -10,10 +10,10 @@
 // the form the Test protocol gives an expectation the domain cannot execute. Nothing in this file
 // has been observed; each expectation is open until an observer reports what the observation found.
 
-// E1 — An Event composes `Observer_DataType`, `Observer_Time`, and `Logic_Equivalence`, and nothing
+// E1 — An Event composes `Observer_DataType`, `Observer_Time_Point`, and `Logic_Equivalence`, and nothing
 // else the protocol requires.
 // Stated at: `modules/process/event/event.md` -> What an Event Is, which shows the composition as
-// `Observer_DataType`, `Observer_Time`, `Logic_Equivalence`.
+// `Observer_DataType`, `Observer_Time_Point`, `Logic_Equivalence`.
 // Decided by: open `modules/process/event/protocol/event.kh` and read the block of `tp Event ab`.
 // Three entries decide for E1. A fourth entry decides against it, whatever the fourth names.
 // A block that lists fewer than three decides against it.
@@ -21,7 +21,7 @@
 // E2 — Every member of that composition is an abstraction, so the base contract names behavior and
 // no type identity.
 // Stated at: `modules/process/event/event.md` -> What an Event Is, which grounds the composition in
-// `modules/computer/type-abstraction/type-abstraction.md` -> Contract and satisfaction; and What an Event Is Not, whose third
+// `modules/math/type-abstraction/type-abstraction.md` -> Contract and satisfaction; and What an Event Is Not, whose third
 // separation refuses the composition any representation.
 // Decided by: for each entry of the block E1 read, follow its `in` to the file it names and read the
 // kind of the declaration behind that name. Three `ab` declarations decide for E2. Any entry whose
@@ -39,8 +39,8 @@
 // receiver is promised; the satisfaction itself is `modules/computer/khayyam/khayyam.md` -> Abstraction
 // Realization, which judges it by method name and receiver and not by where either was written.
 // Decided by: read `modules/process/event/event.kh` for the methods whose owner group names `Event`,
-// then read `modules/computer/type/protocol/type.observers.kh` and
-// `modules/time/protocol/time.observers.kh` for the two each names. A method on `self Event` named
+// then read `modules/math/type/protocol/type.observers.kh` and
+// `modules/time/time_point/protocol/time-point.observers.kh` for the two each names. A method on `self Event` named
 // as those two name them, with the same number of influencing variables and the same influenced
 // variables and their types in order, decides for that member. The receiver differing from the
 // abstraction's own receiver is what that document calls "by design" and is not a failure.

@@ -8,7 +8,7 @@
 
 package command_errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errServiceNotAcceptCLI) Domain() string { return domainPersian }
 func (d *errServiceNotAcceptCLI) Summary() string {
 	return "پروتکل CLI پشتیبانی نمی شود"
@@ -24,7 +24,7 @@ func (d *errServiceNotAcceptCLI) DevActionNote() string {
 }
 func (d *errServiceNotAcceptCLI) TAGS() []string { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errServiceNotAcceptCLI) Name() string         { return "" }
 func (d *errServiceNotAcceptCLI) Abbreviation() string { return "" }
 func (d *errServiceNotAcceptCLI) Aliases() []string    { return []string{} }

@@ -2,7 +2,7 @@
 
 tp Container_Contain in "modules/computer/adt/container/protocol/contain.kh"
 tp Container_GetElement in "modules/computer/adt/container/protocol/get-element.kh"
-tp Details in "modules/computer/type/protocol/detail.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
 tp Observer_Container_OccupiedLength in "modules/computer/adt/container/protocol/length.observers.kh"
 
 tp Labels ab {

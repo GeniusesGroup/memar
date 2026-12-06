@@ -5,7 +5,7 @@
 package module
 
 import (
-	function_p "memar/computer/function/protocol"
+	method_p "memar/computer/type-method/protocol"
 	"memar/computer/datatype"
 	datatype_p "memar/computer/datatype/protocol"
 	error_p "memar/process/error/protocol"
@@ -28,7 +28,7 @@ type command struct {
 
 // Init use to initialize all services and register them in the given parent.
 //
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (s *command) Init(parent command_p.Command) (err error_p.Error) {
 	// err = s.MT.Init("html.spec.whatwg.org")
 
@@ -51,7 +51,7 @@ func (s *command) ExpireInFavorOf() mediatype_p.MediaType { return nil }
 
 //memar:impl memar/process/command/protocol.Object
 func (s *command) Fields() []protocol.DataType  { return nil }
-func (s *command) Methods() []function_p.Method { return nil }
+func (s *command) Methods() []method_p.Method { return nil }
 
 //memar:impl memar/protocol.Service
 func (s *command) URI() string                        { return "" }
@@ -62,7 +62,7 @@ func (s *command) ActionType() operation_p.ActionType { return operation_p.Actio
 func (s *command) Request() protocol.DataType  { return nil }
 func (s *command) Response() protocol.DataType { return nil }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (s *command) Name() string         { return "gui" }
 func (c *command) Abbreviation() string { return "" }
 func (s *command) Aliases() []string    { return []string{"ui"} }

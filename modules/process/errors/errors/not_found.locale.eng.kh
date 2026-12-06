@@ -8,7 +8,7 @@
 
 package errors_errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errNotFound) Domain() string  { return domainEnglish }
 func (d *errNotFound) Summary() string { return "Not Found" }
 func (d *errNotFound) Overview() string {
@@ -22,7 +22,7 @@ func (d *errNotFound) DevActionNote() string {
 }
 func (d *errNotFound) TAGS() []string { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errNotFound) Name() string         { return "" }
 func (d *errNotFound) Abbreviation() string { return "" }
 func (d *errNotFound) Aliases() []string    { return []string{} }

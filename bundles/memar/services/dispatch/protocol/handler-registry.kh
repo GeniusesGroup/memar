@@ -3,13 +3,21 @@
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Codec in "modules/computer/codec/protocol/codec.kh"
 tp Error in "modules/process/error/protocol/error.kh"
+tp Error_Memar_Dispatch_Error in "bundles/memar/services/dispatch/errors/errors.kh"
 tp Handler_Registration in "./handler-registration.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Authenticated_Server_Call in "bundles/memar/services/dispatch/protocol/authenticated-server-call.kh"
+tp Selected_Service_Call in "bundles/memar/services/dispatch/protocol/selected-service-call.kh"
+tp Request_Boundary_Response in "modules-plugable/process/widgets/request-boundary/protocol/response.kh"
+tp Server_Answer in "./response.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 
 tp Handler_Registry ab
 
 tp ValidateRegisteredRequest mt (self Handler_Registry) (registration Handler_Registration, requestType Type, codec Codec) (accepted Boolean, err Error)
+tp ValidateRegisteredAuthorizationProjection mt (self Handler_Registry) (registration Handler_Registration, requestType Type) (accepted Boolean, err Error)
 tp ValidateRegisteredSuccess mt (self Handler_Registry) (registration Handler_Registration, responseType Type, codec Codec) (accepted Boolean, err Error)
 tp ValidateRegisteredFailure mt (self Handler_Registry) (registration Handler_Registration, errorType Type, codec Codec) (accepted Boolean, err Error)
-tp SupportsConcurrentInvocation mt (self Handler_Registry) (registration Handler_Registration) (supported Boolean, found Boolean, err Error)
+tp SupportsConcurrentInvocation mt (self Handler_Registration) () (supported Boolean, found Boolean, err Error)
 
+tp SelectServiceCall mt (self Handler_Registry) (call Authenticated_Server_Call) (selected Selected_Service_Call, err Error_Memar_Dispatch_Error)
+tp InvokeSelectedCall mt (self Handler_Registry) (selected Selected_Service_Call, admission Request_Boundary_Response) (answer Server_Answer, err Error_Memar_Dispatch_Error)

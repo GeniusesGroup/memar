@@ -5,7 +5,7 @@ Start Date: 2026-09-26
 ID: "497332"
 ---
 # Unresolved Import
-This is the first of the four import-resolution rules. It is a compiler-gate rule of this toolchain, not a statement of the language: [Khayyam → Type Inclusion (`in`)](../../../../modules/computer/type-include/type-include.md) states that the value is a URI, and what a tool does when the URI it names resolves to nothing is the tool's own condition.
+This is the first of the four import-resolution rules. It is a compiler-gate rule of this toolchain, not a statement of the language: [Khayyam → Type Inclusion (`in`)](../../../../modules/math/type-include/type-include.md) states that the value is a URI, and what a tool does when the URI it names resolves to nothing is the tool's own condition.
 
 ## The rule
 An `in` declaration whose URI resolves to nothing refuses the unit, with the implementation label `unresolved-import`. [core/src/frontend.ts](../../core/src/frontend.ts) checks this by reading the URI through the injected file system; the matrix's row is *an unresolvable import path (a URI with no file behind it)*.

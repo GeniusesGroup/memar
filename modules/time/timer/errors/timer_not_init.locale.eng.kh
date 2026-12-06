@@ -8,7 +8,7 @@
 
 package timer_errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errTimerNotInit) Domain() string  { return domainEnglish }
 func (d *errTimerNotInit) Summary() string { return "Timer Not Initialized" }
 func (d *errTimerNotInit) Overview() string {
@@ -18,7 +18,7 @@ func (d *errTimerNotInit) UserActionNote() string { return "" }
 func (d *errTimerNotInit) DevActionNote() string  { return "" }
 func (d *errTimerNotInit) TAGS() []string         { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errTimerNotInit) Name() string         { return "" }
 func (d *errTimerNotInit) Abbreviation() string { return "" }
 func (d *errTimerNotInit) Aliases() []string    { return []string{} }

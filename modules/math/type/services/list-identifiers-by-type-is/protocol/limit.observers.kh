@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Type_Identifier_Page_Limit in "./limit.kh"
+
+tp Observer_Type_Identifier_Page_Limit ab
+tp GetLimit mt (self Observer_Type_Identifier_Page_Limit) () (limit Type_Identifier_Page_Limit)

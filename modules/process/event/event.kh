@@ -1,8 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Type in "modules/computer/type/protocol/type.kh"
-tp Time in "modules/time/protocol/time.kh"
-tp dt vr { Type }
+tp Type in "modules/math/type/protocol/type.kh"
+tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+tp type vr { Type }
 tp time vr { Time }
 
 
@@ -10,41 +12,21 @@ tp time vr { Time }
 // supplies and the time it occurred, and nothing else the protocol requires. Where the contract is
 // stated: `modules/process/event/event.md` -> What an Event Is.
 //
-//memar:impl memar/process/event/protocol.Event
+//memar:impl memar/modules/process/event/protocol.Event
 tp Event cp {
-    dt
+    type
     time
 }
 
 //memar:impl memar/computer/datatype/protocol.Observer_DataType
-tp GetType mt (self Event) () (d Type)
+tp GetType mt (self Event) () (d Type) {}
 
-//memar:impl memar/time/protocol.Observer_Time
-tp GetTime mt (self Event) () (t Time)
+//memar:impl memar/time/time_point/protocol.Observer_Time_Point
+tp GetTime mt (self Event) () (t Time_Point) {}
 
 // Initialization is the capsule's own behavior carrying its own domain arguments, which is what
 // `Capsule_LifeCycle` states when it declines to name an `Init` of its own.
-tp Init mt (self Event) (dt Type, time Time) ()
-
-// TODO(go-migrate):
-/*
-package event
-
-import (
-	datatype_p "memar/computer/datatype/protocol"
-	event_p "memar/process/event/protocol"
-	time_p "memar/time/protocol"
-	"memar/time/unix"
-)
-
-// Event implement memar/process/event/protocol.Event
-//
-//memar:impl memar/process/event/protocol.Event
-type Event struct {
-	dt   datatype_p.DataType
-	time unix.Time
-}
+tp Init mt (self Event) (type Type, time Time_Point) () {}
 
 //memar:impl memar/math/logic/protocol.Equivalence
-func (self *Event) Equivalence(with event_p.Event) bool { return self.DataType() == with.DataType() }
-*/
+tp Equivalence mt (self Event) (with Event) (b Boolean) { return self.GetType() == with.DataType() }

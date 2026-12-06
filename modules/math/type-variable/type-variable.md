@@ -13,7 +13,7 @@ The Variable role composes the shared [Type](../type/protocol/type.kh) contract 
 
 A Variable Type keeps its own Type identity and does not inherit the parent's identity. In Khayyam, the concrete `vr` declaration supplies the child-parent relation; the language's inheritance relation makes the parent's declared structure and callable Methods available through the child. The Variable role contract describes that parent relation without duplicating or implementing the parent's Methods.
 
-Two Variable Types may share a parent and still remain distinct Types. Reuse of one Variable Type declaration across multiple owning Types preserves the identity of that single definition. The Type name describes the definition; [Type_Identifier](../type/protocol/identifier.kh) identifies it, and [computer/types registry operation Types.GetByID](../types/protocol/types.kh) resolves that definition by its identifier.
+Two Variable Types may share a parent and still remain distinct Types. Reuse of one Variable Type declaration across multiple owning Types preserves the identity of that single definition. The Type name describes the definition; [Type_Identifier](../type/protocol/identifier.kh) identifies it, and [computer/types registry operation Types.GetByID](../../computer/types/protocol/types.kh) resolves that definition by its identifier.
 
 Inheritance expresses a Type relation. It does not, by itself, mean structural conformance, behavioral substitution, value creation, or identity transfer. [Type](../type/type.md) and [Type Abstraction](../type-abstraction/type-abstraction.md) own those distinct relations.
 

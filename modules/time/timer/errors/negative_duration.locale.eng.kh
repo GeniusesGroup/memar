@@ -8,7 +8,7 @@
 
 package timer_errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *negativeDuration) Domain() string  { return domainEnglish }
 func (d *negativeDuration) Summary() string { return "Negative Duration" }
 func (d *negativeDuration) Overview() string {
@@ -18,7 +18,7 @@ func (d *negativeDuration) UserActionNote() string { return "" }
 func (d *negativeDuration) DevActionNote() string  { return "" }
 func (d *negativeDuration) TAGS() []string         { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *negativeDuration) Name() string         { return "" }
 func (d *negativeDuration) Abbreviation() string { return "" }
 func (d *negativeDuration) Aliases() []string    { return []string{} }

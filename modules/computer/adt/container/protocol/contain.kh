@@ -4,7 +4,7 @@
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 tp Character in "modules/computer/codec/character/protocol/character.kh"
 
 // Reversed is a container level operation.

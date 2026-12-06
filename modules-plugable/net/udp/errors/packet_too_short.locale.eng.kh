@@ -8,7 +8,7 @@
 
 package errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errPacketTooShort) Domain() string  { return domainEnglish }
 func (d *errPacketTooShort) Summary() string { return "Packet Too Short" }
 func (d *errPacketTooShort) Overview() string {
@@ -18,7 +18,7 @@ func (d *errPacketTooShort) UserActionNote() string { return }
 func (d *errPacketTooShort) DevActionNote() string  { return }
 func (d *errPacketTooShort) TAGS() []string         { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errPacketTooShort) Name() string         { return "" }
 func (d *errPacketTooShort) Abbreviation() string { return "" }
 func (d *errPacketTooShort) Aliases() []string    { return []string{} }

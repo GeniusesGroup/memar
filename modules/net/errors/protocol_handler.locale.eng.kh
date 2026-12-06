@@ -8,7 +8,10 @@
 
 package errs
 
-//memar:impl errProtocolHandler memar/protocol.Details
+//memar:impl errProtocolHandler memar/modules/math/type/protocol/detail.kh/Details
+func (dt *errProtocolHandler) Name() string         { return "" }
+func (dt *errProtocolHandler) Abbreviation() string { return "" }
+func (dt *errProtocolHandler) Aliases() []string    { return []string{} }
 func (dt *errProtocolHandler) Domain() string  { return domainEnglish }
 func (dt *errProtocolHandler) Summary() string { return "Protocol Handler" }
 func (dt *errProtocolHandler) Overview() string {
@@ -22,8 +25,4 @@ func (dt *errProtocolHandler) DevActionNote() string {
 }
 func (dt *errProtocolHandler) TAGS() []string { return []string{} }
 
-//memar:impl errProtocolHandler memar/protocol.Quiddity
-func (dt *errProtocolHandler) Name() string         { return "" }
-func (dt *errProtocolHandler) Abbreviation() string { return "" }
-func (dt *errProtocolHandler) Aliases() []string    { return []string{} }
 */

@@ -1,4 +1,4 @@
-# Implements Rules (`modules/computer/type-implements/rules/`)
+# Implements Rules (`modules/math/type-implements/rules/`)
 
 
 Executable conditions for [Implements](../implements.md). One rule per folder.

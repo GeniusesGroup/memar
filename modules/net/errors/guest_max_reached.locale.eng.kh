@@ -8,7 +8,7 @@
 
 package errs
 
-//memar:impl GuestMaxReached memar/protocol.Details
+//memar:impl GuestMaxReached memar/modules/math/type/protocol/detail.kh/Details
 func (dt *guestMaxReached) Domain() string  { return domainEnglish }
 func (dt *guestMaxReached) Summary() string { return "Guest Max Reached" }
 func (dt *guestMaxReached) Overview() string {
@@ -22,7 +22,7 @@ func (dt *guestMaxReached) DevActionNote() string {
 }
 func (dt *guestMaxReached) TAGS() []string { return []string{} }
 
-//memar:impl GuestMaxReached memar/protocol.Quiddity
+//memar:impl GuestMaxReached memar/modules/math/type/protocol/detail.kh/Details
 func (dt *guestMaxReached) Name() string         { return "" }
 func (dt *guestMaxReached) Abbreviation() string { return "" }
 func (dt *guestMaxReached) Aliases() []string    { return []string{} }

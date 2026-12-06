@@ -68,7 +68,7 @@ KNOWN_GO_INTERFACES = {
 # never rewrites them. Their identifiers are reserved so the port cannot
 # declare a name the archive already owns.
 PRE_EXISTING_KHAYYAM: tuple[str, ...] = (
-    "modules/computer/type-capsule/protocol/life_cycle.kh",
+    "modules/math/type-capsule/protocol/life_cycle.kh",
     "modules/computer/runtime/protocol/blocking.kh",
     "modules/computer/runtime/protocol/concurrency.kh",
     "modules/process/control-flow/protocol/break.kh",
@@ -378,8 +378,8 @@ def module_prefixes(module: str) -> set[str]:
 
 def counterpart_tiers(go_name: str, names: Iterable[str], module: str) -> list[list[str]]:
     """Khayyam names that stand for the Go name `go_name` of `module`, best
-    first: the name that carries its module stepped up (`TimerStatus` ->
-    `Timer_Status`), the name itself, and the name qualified by its module
+    first: the name that carries its module stepped up (`RequestID` ->
+    `Request_ID`), the name itself, and the name qualified by its module
     (`Scroll` -> `GUI_Scroll`) -- the qualified names rule's three spellings."""
     prefixes = module_prefixes(module)
     step_up: list[str] = []

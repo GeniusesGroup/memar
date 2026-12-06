@@ -2,7 +2,7 @@
 
 tp Observer_Codec_Length in "modules/computer/codec/protocol/length.observers.kh"
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 // Codec wraps some other interfaces that need an data structure be a codec.

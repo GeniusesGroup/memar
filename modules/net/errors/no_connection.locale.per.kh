@@ -8,7 +8,7 @@
 
 package errs
 
-//memar:impl errNoConnection memar/protocol.Details
+//memar:impl errNoConnection memar/modules/math/type/protocol/detail.kh/Details
 func (dt *errNoConnection) Domain() string  { return domainPersian }
 func (dt *errNoConnection) Summary() string { return "ارتباط قطع" }
 func (dt *errNoConnection) Overview() string {
@@ -22,7 +22,7 @@ func (dt *errNoConnection) DevActionNote() string {
 }
 func (dt *errNoConnection) TAGS() []string { return []string{} }
 
-//memar:impl errNoConnection memar/protocol.Quiddity
+//memar:impl errNoConnection memar/modules/math/type/protocol/detail.kh/Details
 func (dt *errNoConnection) Name() string         { return "" }
 func (dt *errNoConnection) Abbreviation() string { return "" }
 func (dt *errNoConnection) Aliases() []string    { return []string{} }

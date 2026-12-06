@@ -3,7 +3,7 @@
 tp CompressOptions in "modules/computer/codec/compress/protocol/compress-options.kh"
 tp Observer_ContentEncoding in "modules/computer/codec/compress/protocol/content_encoding.observers.kh"
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 // CompressType is the standard shape of any compression coding type.

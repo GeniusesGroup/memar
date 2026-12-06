@@ -8,7 +8,7 @@
 
 package timer_errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errNegativePeriodNumber) Domain() string  { return domainEnglish }
 func (d *errNegativePeriodNumber) Summary() string { return "Negative Period Number" }
 func (d *errNegativePeriodNumber) Overview() string {
@@ -18,7 +18,7 @@ func (d *errNegativePeriodNumber) UserActionNote() string { return "" }
 func (d *errNegativePeriodNumber) DevActionNote() string  { return "" }
 func (d *errNegativePeriodNumber) TAGS() []string         { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errNegativePeriodNumber) Name() string         { return "" }
 func (d *errNegativePeriodNumber) Abbreviation() string { return "" }
 func (d *errNegativePeriodNumber) Aliases() []string    { return []string{} }

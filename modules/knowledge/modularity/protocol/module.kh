@@ -1,45 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Array_Dynamic in "modules/computer/adt/array/protocol/dynamic.kh"
-tp Capsule_LifeCycle in "modules/computer/type-capsule/protocol/life_cycle.kh"
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
-tp Type_Identifier in "modules/computer/type/protocol/identifier.kh"
-tp MediaType in "modules/computer/mediatype/protocol/media-type.kh"
-tp Service in "modules/process/service/protocol/service.kh"
-tp Error in "modules/process/error/protocol/error.kh"
-tp Observer_Module_Identifier in "modules/knowledge/modularity/protocol/identifier.observers.kh"
+tp Module_Model in "modules/knowledge/modularity/protocol/model.kh"
 
-// Module — kernel Modularity. Optional contributions (e.g. GUI pages) attach under
-// modules-plugable/knowledge/modularity, not on this type.
-
-tp Array_Module ab {
-	Array_Dynamic
-}
-
-tp Array_Service ab {
-	Array_Dynamic
-}
-
+// A semantic Module is an identified Thing. Its content and dependencies are
+// separate Modularity-owned graph relations; it has no path or runtime lifecycle.
 tp Module ab {
-	Type
-	MediaType
-	Capsule_LifeCycle
-	Observer_Module_Identifier
+	Module_Model
 }
-
-tp Source mt (self Module) () (s String)
-
-tp DependOn mt (self Module) () (d Array_Module)
-
-tp Services mt (self Module) () (s Array_Service)
-
-tp Computer_Modules ab
-
-tp RegisterModule mt (self Computer_Modules) (m Module) ()
-
-tp Modules mt (self Computer_Modules) () (m Array_Module)
-
-tp GetModuleByID mt (self Computer_Modules) (id Type_Identifier) (m Module, err Error)
-
-tp GetModuleByMediaType mt (self Computer_Modules) (mediaType MediaType) (m Module, err Error)

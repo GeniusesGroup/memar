@@ -5,7 +5,7 @@ Start Date: 2026-09-26
 ID: "497331"
 ---
 # Import Address
-This is the rule for the form of the URI an `in` declaration carries. It is a rule of this toolchain, not a statement of the language: [Khayyam → Type Inclusion (`in`)](../../../../modules/computer/type-include/type-include.md) states that the value is a URI — the file URI system is the source of truth, and which file URI resolves to which version is a build/tooling-layer concern — and where a named file is found is a resolver's business.
+This is the rule for the form of the URI an `in` declaration carries. It is a rule of this toolchain, not a statement of the language: [Khayyam → Type Inclusion (`in`)](../../../../modules/math/type-include/type-include.md) states that the value is a URI — the file URI system is the source of truth, and which file URI resolves to which version is a build/tooling-layer concern — and where a named file is found is a resolver's business.
 
 ## The rule
 The value an `in` declaration carries is a **URI**, the language fixes no scheme for it, and which scheme a project writes its URIs in is dependency management's choice. This toolchain does not grade a URI's shape: it accepts a URI carrying no extension, a URI carrying a foreign extension, and a URI carrying no path separator at all, and it refuses only a URI it cannot account for. The one thing it insists on is that the URI resolve, and it refuses with `unresolved-import` when nothing accounts for it.

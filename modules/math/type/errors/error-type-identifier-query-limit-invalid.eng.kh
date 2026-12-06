@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Type_Identifier_Query_Limit_Invalid in "./error-type-identifier-query-limit-invalid.kh"
+
+tp Domain mt (self Error_Type_Identifier_Query_Limit_Invalid) () (s String) {
+	CharacterRun_From.FromCharacterRun("Type_Identifier page limit must be between 1 and 256, inclusive.")(s, VoidError)
+}

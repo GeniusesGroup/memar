@@ -8,7 +8,7 @@
 
 package timer_errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errTimerRacyAccess) Domain() string  { return domainEnglish }
 func (d *errTimerRacyAccess) Summary() string { return "Racy Access" }
 func (d *errTimerRacyAccess) Overview() string {
@@ -24,7 +24,7 @@ See issue https://github.com/golang/go/issues/25686`
 }
 func (d *errTimerRacyAccess) TAGS() []string { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errTimerRacyAccess) Name() string         { return "" }
 func (d *errTimerRacyAccess) Abbreviation() string { return "" }
 func (d *errTimerRacyAccess) Aliases() []string    { return []string{} }

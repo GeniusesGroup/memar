@@ -15,7 +15,7 @@ This file routes and nothing else, and it knows no verb: only which module holds
 each domain. Every module of a domain, its own file and each file in its
 `services/` folder, that has a command-line face declares it through one function,
 `describe(verbs)`, the way every Memar type introduces itself
-(modules/computer/type/protocol/detail.kh): the consumer calls only the method
+(modules/math/type/protocol/detail.kh): the consumer calls only the method
 it needs, and the declaration stays the one authority for what a verb accepts
 and what its help says. A router that restated either would be a second
 interface for one behavior, and the two would drift.

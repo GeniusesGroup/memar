@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Put_Type_Is_Response in "./response.kh"
+
+tp Observer_Response_Put_Type_Is ab
+tp GetResponse mt (self Observer_Response_Put_Type_Is) () (value Put_Type_Is_Response)

@@ -1,7 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Type_Identifier in "modules/computer/type/protocol/identifier.kh"
+tp Type_Identifier in "modules/math/type/protocol/identifier.kh"
 
+// A Service has a Type identity; Service_Identifier is the domain-role name for that same Identifier.
 tp Service_Identifier ab {
     Type_Identifier
 }

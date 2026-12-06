@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Details in "modules/computer/type/protocol/detail.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 tp Flow_Analysis_Snapshot in "modules/computer/compiler/protocol/flow-analysis-snapshot.kh"
 tp Pin_Identifier in "modules/computer/compiler/protocol/identifier.kh"
 tp Flow_Normal_Case in "modules/computer/compiler/protocol/flow-normal-case.kh"

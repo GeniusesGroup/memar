@@ -13,7 +13,7 @@ Type Field defines the Field role and the shared Fields collection contract for 
 
 ## Fields
 
-[Fields](protocol/fields.kh) composes the generic [Container_Iterate](../adt/container/protocol/iterate.kh) contract. The owning Type selects the generic Container_Element and defines what its membership means.
+[Fields](protocol/fields.kh) composes the generic [Container_Iterate](../../computer/adt/container/protocol/iterate.kh) contract. The owning Type selects the generic Container_Element and defines what its membership means.
 
 Capsule, Graph, and File_Metadata use the same Fields contract. Their owning Type defines the elements it exposes and the operations that act on them. Container_ElementIndex identifies a traversal position.
 

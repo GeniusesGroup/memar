@@ -2,7 +2,7 @@
 
 tp Observer_Identifier in "modules/identity/identifier/protocol/identifier.observers.kh"
 tp Observer_Title in "modules-plugable/identity/uri/edges/title/protocol/title.observers.kh"
-tp Details in "modules/computer/type/protocol/detail.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
 
 tp Title_Model ab {
 	Details

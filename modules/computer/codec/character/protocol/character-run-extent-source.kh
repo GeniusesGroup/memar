@@ -3,7 +3,7 @@
 tp CharacterRun in "modules/computer/codec/character/protocol/character-run.kh"
 tp CharacterRun_Position in "modules/computer/codec/character/protocol/character-run.kh"
 tp CharacterRun_Extent in "modules/computer/codec/character/protocol/character-run-extent.kh"
-tp Details in "modules/computer/type/protocol/detail.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 

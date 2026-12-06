@@ -26,7 +26,7 @@ type command struct {
 
 // Init use to initialize all services and register them in the given parent.
 //
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (s *command) Init(parent command_p.Command) (err error_p.Error) {
 	initialize.Service.Init(s)
 
@@ -51,7 +51,7 @@ func (s *command) ActionType() operation_p.ActionType { return operation_p.Actio
 func (s *command) Request() datatype_p.DataType  { return nil }
 func (s *command) Response() datatype_p.DataType { return nil }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (s *command) Name() string         { return "application" }
 func (s *command) Abbreviation() string { return "app" }
 func (s *command) Aliases() []string    { return []string{} }

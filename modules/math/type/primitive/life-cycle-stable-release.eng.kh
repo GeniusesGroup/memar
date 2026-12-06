@@ -3,8 +3,8 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
-tp Type_LifeCycle_StableRelease in "modules/computer/type/primitive/life-cycle-stable-release.kh"
+tp Type in "modules/math/type/protocol/type.kh"
+tp Type_LifeCycle_StableRelease in "modules/math/type/primitive/life-cycle-stable-release.kh"
 
 tp Domain mt (self Type_LifeCycle_StableRelease) () (s String) {
     Type.Domain()(s)

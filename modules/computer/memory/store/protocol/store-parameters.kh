@@ -5,7 +5,7 @@ tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
 tp W32 in "modules/math/integer/unsigned-32.kh"
 tp W64 in "modules/math/integer/unsigned-64.kh"
-tp Type_Identifier in "modules/computer/type/protocol/identifier.kh"
+tp Type_Identifier in "modules/math/type/protocol/identifier.kh"
 
 tp Store_Parameters ab
 

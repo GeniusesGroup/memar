@@ -6,7 +6,7 @@ package invoice_p
 
 import (
 	rule_p "org/modules/process/rule/protocol"
-	datatype_p "org/modules/computer/type/protocol"
+	datatype_p "org/modules/math/type/protocol"
 )
 
 type GUI_Page_UsedDomains interface {

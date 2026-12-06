@@ -8,7 +8,7 @@
 
 package errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errPacketWrongLength) Domain() string  { return domainEnglish }
 func (d *errPacketWrongLength) Summary() string { return "Packet Wrong Length" }
 func (d *errPacketWrongLength) Overview() string {
@@ -18,7 +18,7 @@ func (d *errPacketWrongLength) UserActionNote() string { return }
 func (d *errPacketWrongLength) DevActionNote() string  { return }
 func (d *errPacketWrongLength) TAGS() []string         { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errPacketWrongLength) Name() string         { return "" }
 func (d *errPacketWrongLength) Abbreviation() string { return "" }
 func (d *errPacketWrongLength) Aliases() []string    { return []string{} }

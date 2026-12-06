@@ -3,7 +3,7 @@
 tp Observer_Codec_Length in "modules/computer/codec/protocol/length.observers.kh"
 tp Codec_Length in "modules/computer/codec/protocol/length.kh"
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Codec_Marshalling ab {

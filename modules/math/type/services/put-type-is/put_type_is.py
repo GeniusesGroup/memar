@@ -4,8 +4,8 @@ from __future__ import annotations
 import uuid
 from importlib import import_module
 from typing import Any
-from modules.computer.type.labels.classifies import Label_Classifies
-from modules.computer.type.labels.type_is import Label_Type_Is
+from modules.math.type.labels.classifies import Label_Classifies
+from modules.math.type.labels.type_is import Label_Type_Is
 
 _m_graph = import_module('modules-plugable.computer.memory.store.graph.graph')
 Graph_PutEdge = _m_graph.Graph_PutEdge

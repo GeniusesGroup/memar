@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Put_Type_Is_Request in "./request.kh"
+
+tp Observer_Request_Put_Type_Is ab
+tp GetRequest mt (self Observer_Request_Put_Type_Is) () (value Put_Type_Is_Request)

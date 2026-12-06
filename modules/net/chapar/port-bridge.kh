@@ -18,7 +18,7 @@ type BridgePort struct {
 	net_p.OSI_Physical
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (p *BridgePort) Init(sidePortNumber, portNumber byte, physicalMux *Multiplexer, physicalConnection net_p.OSI_Physical) (err error_p.Error) {
 	p.sidePortNumber = sidePortNumber
 	p.portNumber = portNumber
@@ -29,7 +29,7 @@ func (p *BridgePort) Init(sidePortNumber, portNumber byte, physicalMux *Multiple
 func (p *BridgePort) Reinit() (err error_p.Error) { return }
 func (p *BridgePort) Deinit() (err error_p.Error) { return }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (p *BridgePort) Name() string         { return "bridge" }
 func (p *BridgePort) Abbreviation() string { return "" }
 func (p *BridgePort) Aliases() []string    { return nil }

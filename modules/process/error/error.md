@@ -82,11 +82,14 @@ The set admits more than these three. A new orthogonal capability interface is p
 A method that can fail in more than one way returns the `Error` abstraction; a method with exactly one possible failure cause returns that concrete type directly (a covariant-return consequence of the underlying [Type](../../computer/type/type.md) identity principle):
 
 ```khayyam
-tp Authorize mt (self Service) (token Token) (result AuthResult) (err ErrPermissionDenied)
-tp Find mt (self Service) (id ID) (result Result) (err Error)
+tp Decoder ab
+tp Decode mt (self Decoder) (input Input) (result Output, err ErrMalformedInput)
+
+tp Reader ab
+tp Read mt (self Reader) (id Identifier) (result Record, err Error)
 ```
 
-`Authorize` can fail in exactly one way (the token does not authorize), so its error type is the concrete `ErrPermissionDenied` — the caller can dispatch on the type directly and the realization's covariant-return support gives this no runtime cost. `Find`, by contrast, can fail for several distinct reasons (not found, storage unavailable, timeout, permission denied) and so returns the abstraction; the caller uses the realization's type inspection to recover the specific cause.
+`Decode` can fail in exactly one way (the input is malformed), so its error type is the concrete `ErrMalformedInput` — the caller can dispatch on the type directly and the realization's covariant-return support gives this no runtime cost. `Read`, by contrast, can fail for several distinct reasons (not found, storage unavailable, timeout, malformed data) and so returns the abstraction; the caller uses the realization's type inspection to recover the specific cause.
 
 ### Declining the error
 `err Error` stays in a shared abstraction's signature even where an implementation cannot fail, so that no implementation is written as if it alone existed. A caller that does not want the error passes the discard value this module provides: a variable, not a capsule, whose `Error` implementation takes what is written to it and keeps nothing. The abstraction is not bypassed, and the call says at its site that it takes no error. Every abstraction whose influenced output a caller may decline has its own module provide its own discard value in the same way; the compiler knows none of them ([Compiler → The compiler recognizes language primitives, not library names](../../computer/compiler/compiler.md#the-compiler-recognizes-language-primitives-not-library-names)). The discard value's name and file are not settled here.
@@ -200,8 +203,8 @@ The following clarifications apply to the rule's scope:
 
 A companion document specifying the concrete API of the recommended Memar logging capsule (the shape of `TransactionFailureLog`, the `Logger` interface, and standard context-attachment methods) is the natural next step once this boundary-translation discipline itself is finalized — tracked in this document's handoff.
 
-### Detail and Quiddity fields — two audiences, not one
-`Error` inherits, via `Type`, a bundle of locale-resolved text fields (`Summary`, `Overview`, `UserActionNote`, `DevActionNote`, `TAGS`, `Domain`, from `Detail`; `Name`, `Abbreviation`, `Aliases`, from `Quiddity`). These serve two distinct audiences and must not be conflated:
+### Details fields — two audiences, not one
+`Error` inherits, via `Type`, a bundle of locale-resolved text fields (`Name`, `Abbreviation`, `Aliases`, `Summary`, `Overview`, `UserActionNote`, `DevActionNote`, `TAGS`, `Domain`, from `Details`). These serve two distinct audiences and must not be conflated:
 
 - **Type documentation** (`Summary`, `Overview`, `Domain`, `TAGS`): describes the concept in general, read independently of any specific occurrence — for example a manager reviewing what a service can fail with. `Domain`, specifically, is a locale-translated, display-oriented grouping label for humans; it is NOT a stable, programmatically-safe classification signal (that role belongs to the optional capability interfaces above, which are type-safe and locale-independent).
 - **Occurrence guidance** (`UserActionNote`, `DevActionNote`): addressed to whoever is facing a live occurrence of this error, describing what to do next — `UserActionNote` for the end user, `DevActionNote` for the developer/integrator. These names were chosen over the shorter `UserNote`/`DevNote` specifically to make the "what to do" framing explicit.
@@ -215,7 +218,7 @@ An `Error` value describes an error occurrence. A method that returns `err Error
 `Error` does not compose a domain-specific intent marker. A capsule that wants tooling to discover its intent to become an `Error` before it structurally qualifies implements [`DeclaredAbstractions`](../../computer/type-implements/protocol/implements.kh) and `Push`es `Error` into the influenced [`Abstractions`](../../computer/type-abstraction/protocol/abstractions.kh) slot, per [Intent via Type_Implementation_Intent](../../computer/type-implements/rules/intent-via-implements/intent-via-implements.md). The caller (or tooling) supplies that slot; the body does not construct it. `Push`'s `Error` path is typed like any other; tooling-facing bodies commonly hand [`VoidError`](./primitive/void-error.kh) when they disregard it.
 
 ```khayyam
-tp Abstractions in "modules/computer/type-abstraction/protocol/abstractions.kh"
+tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 

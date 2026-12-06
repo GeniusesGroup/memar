@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp List_Identifiers_By_Type_Is in "./list-identifiers-by-type-is.kh"
+
+tp Domain mt (self List_Identifiers_By_Type_Is) () (s String) {
+	CharacterRun_From.FromCharacterRun("Type")(s, VoidError)
+}
+
+tp Summary mt (self List_Identifiers_By_Type_Is) () (s String) {
+	CharacterRun_From.FromCharacterRun("Lists a bounded page of Identifier values classified by one Type")(s, VoidError)
+}
+
+tp Overview mt (self List_Identifiers_By_Type_Is) () (s String) {
+	CharacterRun_From.FromCharacterRun("The request names one Graph_Identifier, one Type_Identifier, a limit from 1 through 256, and an optional opaque Type cursor. Graph_Identifier is the semantic scope because it selects the independent Graph relation collection whose Type_Is facts this request queries. The response contains only Identifier values in deterministic outgoing Classifies index order (the stable Graph relation-identifier order) and an optional opaque next cursor. The Type owner queries the outgoing Classifies edge index through a Graph capability opened for the requested Graph_Identifier; clients supply no Store_Identifier, Store, or MemoryAddress. Cursors bind the Type query and the underlying Graph revision. A changed revision, changed query, or malformed cursor is refused with Error_Type_Identifier_Query_Stale; an invalid Graph_Identifier or Type_Identifier is refused with Error_Type_Identifier_Query_Invalid; an out-of-range limit is refused with Error_Type_Identifier_Query_Limit_Invalid. If the Type endpoint has no outgoing classifications, the first page is empty and terminal; this query does not validate Type catalog membership. A capability failure or a page that cannot be made consistent is refused with Error_Type_Identifier_Query_Unavailable. Each page is one Graph revision, and this service does not return relation records or hydrate the classified entities.")(s, VoidError)
+}

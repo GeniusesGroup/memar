@@ -3,10 +3,16 @@
 tp Error in "modules/process/error/protocol/error.kh"
 tp Label in "modules/knowledge/label/protocol/label.kh"
 tp Service in "modules/process/service/protocol/service.kh"
-tp Thing_Identifier in "modules/identity/thing/protocol/identifier.kh"
+tp Label_Allowed_Relation in "modules/knowledge/label/edges/label-allowed/protocol/relation.kh"
+tp Type_Type_Is_Relation in "modules/math/type/edges/type_is/protocol/relation.kh"
+tp Label_Resolve_ForSubject in "modules-plugable/knowledge/label/widgets/resolve-for-subject/protocol/resolve-for-subject.kh"
+tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
 
 tp Label_Replace ab {
 	Service
+	Label_Allowed_Relation
+	Type_Type_Is_Relation
+	Label_Resolve_ForSubject
 }
 
-tp Replace mt (self Label_Replace) (thing Thing_Identifier, old Label, new Label) (err Error)
+tp Replace mt (self Label_Replace) (identifier Identifier, old Label, new Label) (err Error)

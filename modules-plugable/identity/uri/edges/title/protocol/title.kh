@@ -2,7 +2,7 @@
 
 
 tp Text in "modules/knowledge/text/protocol/dt-text.kh"
-tp Details in "modules/computer/type/protocol/detail.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
 
 tp Title ab {
 	Text

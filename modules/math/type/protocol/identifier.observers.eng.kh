@@ -3,7 +3,7 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Observer_Type_Identifier in "modules/computer/type/protocol/identifier.observers.kh"
+tp Observer_Type_Identifier in "modules/math/type/protocol/identifier.observers.kh"
 
 tp Domain mt (self Observer_Type_Identifier) () (s String) {
     CharacterRun_From.FromCharacterRun("Type")(s, VoidError)

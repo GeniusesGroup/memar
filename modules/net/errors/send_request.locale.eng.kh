@@ -8,7 +8,7 @@
 
 package errs
 
-//memar:impl errSendRequest memar/protocol.Details
+//memar:impl errSendRequest memar/modules/math/type/protocol/detail.kh/Details
 func (dt *errSendRequest) Domain() string  { return domainEnglish }
 func (dt *errSendRequest) Summary() string { return "Send Request" }
 func (dt *errSendRequest) Overview() string {
@@ -22,7 +22,7 @@ func (dt *errSendRequest) DevActionNote() string {
 }
 func (dt *errSendRequest) TAGS() []string { return []string{} }
 
-//memar:impl errSendRequest memar/protocol.Quiddity
+//memar:impl errSendRequest memar/modules/math/type/protocol/detail.kh/Details
 func (dt *errSendRequest) Name() string         { return "" }
 func (dt *errSendRequest) Abbreviation() string { return "" }
 func (dt *errSendRequest) Aliases() []string    { return []string{} }

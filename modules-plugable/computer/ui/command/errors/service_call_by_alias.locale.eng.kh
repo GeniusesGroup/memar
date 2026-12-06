@@ -8,7 +8,7 @@
 
 package command_errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errServiceCallByAlias) Domain() string  { return domainEnglish }
 func (d *errServiceCallByAlias) Summary() string { return "Service Call By Alias" }
 func (d *errServiceCallByAlias) Overview() string {
@@ -22,7 +22,7 @@ func (d *errServiceCallByAlias) DevActionNote() string {
 }
 func (d *errServiceCallByAlias) TAGS() []string { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errServiceCallByAlias) Name() string         { return "" }
 func (d *errServiceCallByAlias) Abbreviation() string { return "" }
 func (d *errServiceCallByAlias) Aliases() []string    { return []string{} }

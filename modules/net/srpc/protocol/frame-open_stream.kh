@@ -5,7 +5,7 @@ tp Observer_Stream_Identifier in "modules/net/srpc/protocol/stream.observers.kh"
 tp Observer_Service_Identifier in "modules/process/service/protocol/identifier.observers.kh"
 tp Observer_Compression_Identifier in "modules/computer/codec/compress/protocol/identifier.observers.kh"
 tp Observer_Weight in "modules/process/operation/protocol/weight.observers.kh"
-tp Observer_Type_Identifier in "modules/computer/type/protocol/identifier.observers.kh"
+tp Observer_Type_Identifier in "modules/math/type/protocol/identifier.observers.kh"
 tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
 
 tp SRPC_Frame_OpenStream ab {

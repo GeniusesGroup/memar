@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Capsule_LifeCycle in "modules/computer/type-capsule/protocol/life_cycle.kh"
+tp Capsule_LifeCycle in "modules/math/type-capsule/protocol/life_cycle.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp Observer_Error in "modules/process/error/protocol/error.observers.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"

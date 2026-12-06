@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Type_Is_Identifiers in "./identifiers.kh"
+
+tp Observer_Type_Is_Identifiers ab
+tp GetIdentifiers mt (self Observer_Type_Is_Identifiers) () (identifiers Type_Is_Identifiers)

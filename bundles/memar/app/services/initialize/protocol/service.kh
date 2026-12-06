@@ -24,7 +24,7 @@ type serv struct {
 
 // Init use to initialize all services and register them in the given parent.
 //
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (s *serv) Init(parent command_p.Command) (err error_p.Error) {
 	err = s.Command.Init(parent)
 	return
@@ -46,7 +46,7 @@ func (s *serv) ActionType() operation_p.ActionType { return operation_p.ActionTy
 func (s *serv) Request() protocol.DataType  { return nil }
 func (s *serv) Response() protocol.DataType { return nil }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (s *serv) Name() string         { return "initialize" }
 func (s *serv) Abbreviation() string { return "init" }
 func (s *serv) Aliases() []string    { return []string{} }

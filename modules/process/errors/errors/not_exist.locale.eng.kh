@@ -8,7 +8,7 @@
 
 package errors_errs
 
-//memar:impl memar/protocol.Details
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errNotExist) Domain() string   { return domainEnglish }
 func (d *errNotExist) Summary() string  { return "Not Exist" }
 func (d *errNotExist) Overview() string { return "Given Error is not exist" }
@@ -20,7 +20,7 @@ func (d *errNotExist) DevActionNote() string {
 }
 func (d *errNotExist) TAGS() []string { return []string{} }
 
-//memar:impl memar/protocol.Quiddity
+//memar:impl memar/modules/math/type/protocol/detail.kh/Details
 func (d *errNotExist) Name() string         { return "" }
 func (d *errNotExist) Abbreviation() string { return "" }
 func (d *errNotExist) Aliases() []string    { return []string{} }

@@ -2,7 +2,7 @@
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Type in "modules/computer/type/protocol/type.kh"
+tp Type in "modules/math/type/protocol/type.kh"
 tp Observer_Graph_Identifier in "modules/math/graph/protocol/graph-identifier.observers.kh"
 tp Observer_Graph_Nodes in "modules/math/graph/protocol/nodes.observers.kh"
 tp Observer_Graph_Edges in "modules/math/graph/protocol/edges.observers.kh"
@@ -13,7 +13,7 @@ tp Graph_Nodes in "modules/math/graph/protocol/nodes.kh"
 tp Graph_Edge in "modules/math/graph/protocol/edge.kh"
 tp Graph_Slice in "modules/math/graph/protocol/slice.kh"
 tp Graph_Edge_Identifier in "modules/math/graph/protocol/edge-identifier.kh"
-tp Fields in "modules/computer/type-field/protocol/fields.kh"
+tp Fields in "modules/math/type-field/protocol/fields.kh"
 tp Graph_Edges in "modules/math/graph/protocol/edges.kh"
 
 tp Graph ab {
