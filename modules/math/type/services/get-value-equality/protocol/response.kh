@@ -1,10 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
-tp Type_Value_Equality in "modules/math/type/protocol/value-order.kh"
+tp Observer_Type_Value_Equality in "modules/math/type/protocol/value-order.observers.kh"
 
 tp Get_Value_Equality_Response ab {
 	Process_Response
+	Observer_Type_Value_Equality
 }
-
-tp GetValueEquality mt (self Get_Value_Equality_Response) () (equality Type_Value_Equality)

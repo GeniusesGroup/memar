@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_Old_URI in "bundles/khayyam/services/rewrite-inclusion-uri/protocol/old-uri.observers.kh"
+tp Observer_New_URI in "bundles/khayyam/services/rewrite-inclusion-uri/protocol/new-uri.observers.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+// Old and new are distinct observations of URI, so they are not one Observer_URI composed
+// twice. Apply is true only when the corpus may be written; false is dry-run.
+tp Rewrite_Inclusion_URI_Request ab {
+	Process_Request
+	Observer_Old_URI
+	Observer_New_URI
+}
+tp GetApply mt (self Rewrite_Inclusion_URI_Request) () (apply Boolean)

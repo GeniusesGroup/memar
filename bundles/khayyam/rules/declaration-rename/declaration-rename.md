@@ -28,7 +28,7 @@ A run is dry. It prints, per file, how many occurrences it would change and show
 Six, and the report names which one each site is:
 
 - **`declaration`** — the name at the declaration itself.
-- **`inclusion`** — the name in a `tp {name} in "{path}"` line. The path is a URI and is never rewritten ([Khayyam → Type Inclusion (`in`) → The path is a URI](../../../../modules/math/type-include/type-include.md)).
+- **`inclusion`** — the name in a `tp {name} in "{path}"` line. The path is a URI and is never rewritten by this rule ([Khayyam → Type Inclusion (`in`) → The path is a URI](../../../../modules/math/type-include/type-include.md)); rewriting that URI after a path move is [`Rewrite_Inclusion_URI`](../../services/rewrite-inclusion-uri/protocol/rewrite-inclusion-uri.kh).
 - **`signature`** — the name as the owner type or as a parameter type of a method's three groups ([Type Method](../../../../modules/math/type-method/type-method.md)).
 - **`capsule-member`** — a Variable Type named in a Capsule body ([Type Capsule](../../../../modules/math/type-capsule/type-capsule.md#responsibility)).
 - **`type-parent`** — the parent Type named by `tp Name vr { Parent }`.

@@ -1,10 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Process_Request in "modules/process/request/protocol/request.kh"
-tp Type in "modules/math/type/protocol/type.kh"
+tp Observer_Type in "modules/math/type/protocol/type.observers.kh"
 
+// The Type being admitted is observed here; Register does not invent a second shape for it.
 tp Register_Type_Request ab {
 	Process_Request
+	Observer_Type
 }
-
-tp GetType mt (self Register_Type_Request) () (dt Type)

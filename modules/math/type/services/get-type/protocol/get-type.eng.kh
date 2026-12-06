@@ -14,7 +14,7 @@ tp Summary mt (self Get_Type) () (s String) {
 }
 
 tp Overview mt (self Get_Type) () (s String) {
-    CharacterRun_From.FromCharacterRun("Returns the Type definition admitted under the supplied Type_Identifier. It does not mint identity, create an instance, or look up by a generic Identifier — that is Get_Type_By_Identifier.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("Returns the Type definition admitted under the supplied Type_Identifier, taken through Observer_Type_Identifier. It does not mint identity or create an instance.")(s, VoidError)
 }
 
 tp UserActionNote mt (self Get_Type) () (s String) {

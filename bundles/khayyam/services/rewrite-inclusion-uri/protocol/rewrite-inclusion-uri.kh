@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Rewrite_Inclusion_URI in "bundles/khayyam/services/rewrite-inclusion-uri/protocol/request.observers.kh"
+tp Observer_Response_Rewrite_Inclusion_URI in "bundles/khayyam/services/rewrite-inclusion-uri/protocol/response.observers.kh"
+
+// Rewrites every Khayyam `tp-in` inclusion URI that depends on an old address so it names
+// the new address. Acts on `.kh` units only. Does not rename declarations; does not rewrite
+// prose or foreign extensions.
+tp Rewrite_Inclusion_URI ab {
+	Service
+	Observer_Request_Rewrite_Inclusion_URI
+	Observer_Response_Rewrite_Inclusion_URI
+}

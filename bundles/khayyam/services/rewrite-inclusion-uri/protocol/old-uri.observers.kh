@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp URI in "modules-plugable/net/uri/protocol/uri.kh"
+
+tp Observer_Old_URI ab
+
+tp GetOldURI mt (self Observer_Old_URI) () (uri URI)

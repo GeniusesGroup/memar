@@ -1,10 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Process_Request in "modules/process/request/protocol/request.kh"
-tp Type_Identifier in "modules/math/type/protocol/identifier.kh"
+tp Observer_Type_Identifier in "modules/math/type/protocol/identifier.observers.kh"
 
 tp Get_Value_Equality_Request ab {
 	Process_Request
+	Observer_Type_Identifier
 }
-
-tp GetTypeID mt (self Get_Value_Equality_Request) () (id Type_Identifier)

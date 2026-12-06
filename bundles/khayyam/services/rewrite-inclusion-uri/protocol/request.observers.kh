@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Rewrite_Inclusion_URI_Request in "bundles/khayyam/services/rewrite-inclusion-uri/protocol/request.kh"
+
+tp Observer_Request_Rewrite_Inclusion_URI ab
+
+tp GetRequest mt (self Observer_Request_Rewrite_Inclusion_URI) () (request Rewrite_Inclusion_URI_Request)
