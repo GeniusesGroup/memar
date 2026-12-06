@@ -8,7 +8,7 @@ from typing import Any, Callable
 from modules.identity.identifier.spelling import parse, text
 from modules.identity.identifier.errors.invalid_value import Identifier_Error_InvalidValue
 from modules.identity.identifier.errors.value import Identifier_Error_InvalidBytes
-from modules.computer.types.errors.errors import Unknown
+from modules.math.type.errors.registry import Unknown
 _m_graph = import_module('modules-plugable.math.graph.graph')
 _m_errors = import_module('modules-plugable.math.graph.errors.errors')
 Bad = _m_errors.Bad

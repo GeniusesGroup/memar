@@ -3,8 +3,8 @@
 tp Type in "modules/math/type/protocol/type.kh"
 tp Type_Identifier in "modules/math/type/protocol/identifier.kh"
 tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
-tp Type_Value_Equality in "modules/computer/types/protocol/value-order.kh"
-tp Type_Value_Order in "modules/computer/types/protocol/value-order.kh"
+tp Type_Value_Equality in "modules/math/type/protocol/value-order.kh"
+tp Type_Value_Order in "modules/math/type/protocol/value-order.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Types ab

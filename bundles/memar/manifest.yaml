@@ -52,8 +52,6 @@ modules:
   - bundles.memar_adaptor.fs.errors.errors
   - bundles.memar_adaptor.fs.fs
   - bundles.memar_adaptor.fs.services._edge
-  - bundles.memar_adaptor.fs.services.content_text_edit
-  - bundles.memar_adaptor.fs.services.content_text_write
   - bundles.memar_adaptor.fs.services.fs_copy
   - bundles.memar_adaptor.fs.services.fs_lock
   - bundles.memar_adaptor.fs.services.fs_trash
@@ -108,9 +106,9 @@ modules:
   - machine.plugable_import
   - machine.resident
   - machine.windows_file_icon
-  - modules-plugable.management.agency.services.act_context.act_context
+  - modules-plugable.management.agency.widgets.context_index.context_index
   - modules-plugable.management.agency.services.agent_task_storage.agent_task_storage
-  - modules-plugable.management.agency.services.get_act_context.get_act_context
+  - modules-plugable.management.agency.widgets.context_index_audit.audit_context_index
   - modules-plugable.management.task.services.task_get_decisions_digest.task_get_decisions_digest
   - modules-plugable.computer.codec.markdown.services.content_backlinks
   - modules-plugable.computer.codec.markdown.services.content_get_meta
@@ -167,7 +165,6 @@ modules:
   - modules-plugable.knowledge.documentation.plan.services.plan-front.plan_front
   - modules-plugable.knowledge.documentation.plan.services.plan-registry.plan_registry
   - modules-plugable.knowledge.documentation.plan.services.plan_text
-  - modules-plugable.knowledge.documentation.plan.widgets.plan-label.plan-label
   - modules-plugable.knowledge.documentation.practice.primitive.practice_key
   - modules-plugable.knowledge.documentation.primitive.record
   - modules-plugable.knowledge.documentation.report.labels.Report
@@ -262,9 +259,7 @@ modules:
   - modules-plugable.management.task.services.layout
   - modules-plugable.management.task.services.list
   - modules-plugable.management.task.services.new
-  - modules-plugable.management.task.services.parts_ensure
   - modules-plugable.management.task.services.plan_depends
-  - modules-plugable.management.task.services.plan_write
   - modules-plugable.management.task.services.task_files
   - modules-plugable.management.task.services.task_g2_encode
   - modules-plugable.management.task.services.task_generation
@@ -276,6 +271,7 @@ modules:
   - modules-plugable.management.task.task_type
   - modules-plugable.management.task.services.temp
   - modules-plugable.management.task.widgets.ensure.ensure
+  - modules-plugable.management.task.widgets.ensure.widgets.queue.queue
   - modules-plugable.management.task.widgets.intake.intake
   - modules-plugable.management.task.widgets.migrate_status.errors.errors
   - modules-plugable.management.task.widgets.migrate_status.migrate_status
@@ -301,12 +297,12 @@ modules:
   - modules.computer.software.services.project_registry
   - modules.computer.software.services.project_remove
   - modules.computer.software.software
-  - modules.computer.types.errors.errors
-  - modules.computer.types.types
-  - modules.computer.type.labels.classifies
-  - modules.computer.type.labels.type_is
-  - modules.computer.type.services.put-type-is.put_type_is
-  - modules.computer.type.services.register_services
+  - modules.math.type.errors.registry
+  - modules.math.type.types
+  - modules.math.type.labels.classifies
+  - modules.math.type.labels.type_is
+  - modules.math.type.services.put-type-is.put_type_is
+  - modules.math.type.services.register_services
   - modules.knowledge.content.content
   - modules.knowledge.content.content_type
   - modules.knowledge.content.labels.Topic
@@ -337,8 +333,9 @@ modules:
   - modules.knowledge.text.primitive.corpus_source
   - modules.knowledge.text.primitive.section
   - modules.knowledge.text.primitive.word
-  - modules.knowledge.text.services.content_find
-  - modules.knowledge.text.services.content_search
+  - modules.knowledge.text.services.text_find
+  - modules.knowledge.text.services.text_search
+  - modules.knowledge.text.services.text_write
   - modules.knowledge.text.services.corpus
   - modules.knowledge.text.services.file_text
   - modules.knowledge.text.services.fold-text.fold-text
@@ -367,8 +364,8 @@ modules:
   - modules.process.service.service
   - modules.process.error.labels.software_error
   - modules.process.error.labels.error_raised_by
-  - modules.process.services.composition
-  - modules.process.services.primitive.registry
+  - modules.process.service.composition
+  - modules.process.service.primitive.registry
   - modules.process.test.services.test_scratch
   - resident.services.serve
   - bundles.memar_adaptor.git.services._blob_cache
@@ -378,8 +375,6 @@ modules:
   - modules-plugable.management.agency.services.bag_discipline_eval.bag_discipline_eval
   - modules-plugable.management.agency.widgets.step_compose.step_compose
   - modules-plugable.management.task.services.task_identifier
-  - modules-plugable.management.task.services.write-block.write-block
-  - modules-plugable.management.task.services.write-part.write-part
   - modules-plugable.management.timeline.widgets.conversation.get-latest.timeline_latest
   - modules-plugable.math.graph.identifier_migration
   - modules-plugable.math.graph.layout_value

@@ -5,7 +5,7 @@ TIER = 'unit'
 BUDGET_SECONDS = 30
 COST = {'subprocesses': 0, 'writes_files': False, 'clock_waits': False}
 SUBJECT = 'Types complete-identity catalog admission'
-CONTRACT = 'modules/computer/types/protocol/types.eng.kh'
+CONTRACT = 'modules/math/type/protocol/types-registry.eng.kh'
 import sys
 import unittest
 from importlib import import_module
@@ -14,8 +14,8 @@ TESTS = Path(__file__).resolve().parent
 TOP = next((p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()))
 sys.path.insert(0, str(TOP))
 sys.dont_write_bytecode = True
-_m_types = import_module('modules.computer.types.types')
-_m_errors = import_module('modules.computer.types.errors.errors')
+_m_types = import_module('modules.math.type.types')
+_m_errors = import_module('modules.math.type.errors.registry')
 Types = _m_types.Types
 Unknown = _m_errors.Unknown
 from modules.identity.identifier.errors.value import Identifier_Error_InvalidBytes

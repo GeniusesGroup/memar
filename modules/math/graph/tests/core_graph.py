@@ -18,7 +18,7 @@ _store_catalog = import_module('modules.computer.memory.store.catalog')
 _graph = import_module('modules.math.graph.graph')
 _store = import_module('modules.computer.memory.store.protocol.store')
 _typed_fields = import_module('modules-plugable.math.graph.typed_fields')
-_type_errors = import_module('modules.computer.types.errors.errors')
+_type_errors = import_module('modules.math.type.errors.registry')
 
 class Type_Value:
 

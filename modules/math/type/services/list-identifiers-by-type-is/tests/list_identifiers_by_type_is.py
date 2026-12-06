@@ -141,7 +141,7 @@ class ListIdentifiersByTypeIs(unittest.TestCase):
     def test_type_service_is_registered_with_a_graph_opener(self) -> None:
         close_calls = []
         self.graph.close = lambda: close_calls.append(True)
-        composition = import_module('modules.process.services.composition')
+        composition = import_module('modules.process.service.composition')
         composition.reset_for_tests()
         self.addCleanup(composition.reset_for_tests)
         register_type = import_module('modules.math.type.services.register_services').register_services

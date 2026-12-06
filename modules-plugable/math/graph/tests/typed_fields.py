@@ -18,7 +18,7 @@ from modules.identity.identifier.spelling import specimen, text
 _m_store = import_module('modules.computer.memory.store.protocol.store')
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
 _m_graph = import_module('modules-plugable.math.graph.graph')
-_m_types = import_module('modules.computer.types.types')
+_m_types = import_module('modules.math.type.types')
 _m_variables = import_module('modules-plugable.math.graph.typed_fields')
 Refused = _m_store.Refused
 Types = _m_types.Types

@@ -7,7 +7,7 @@ from typing import Any
 from modules.identity.identifier.identifier import complete_bytes
 from modules.identity.identifier.errors.value import Identifier_Error_InvalidBytes
 
-_m_errors = import_module('modules.computer.types.errors.errors')
+_m_errors = import_module('modules.math.type.errors.registry')
 Unknown = _m_errors.Unknown
 
 
