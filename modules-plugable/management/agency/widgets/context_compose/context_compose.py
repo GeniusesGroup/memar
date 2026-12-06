@@ -110,7 +110,7 @@ def _task_part(task_id: str) -> str:
     return marked_part('task', f'task_id: {task_id}\nplan: (latest content of kind plan)\nreport: (latest content of kind report)')
 
 def model_part(kind: str) -> str:
-    rule = f'The model a task runs on follows what it needs, not its kind alone: the rule is {MODEL_RULE} (`memar content_resolve_path {MODEL_RULE}` gives its path); the plan states the facts it reads.'
+    rule = f'The model a task runs on follows what it needs, not its kind alone: the rule is {MODEL_RULE} (`memar fs_resolve_path {MODEL_RULE}` gives its path); the plan states the facts it reads.'
     too_weak = 'If you judge your reasoning too weak for this task, write that and why in its report, name the level you ran at and what it lacked, end Blocked, and ask for another agent one level above to take it up.'
     if kind in act_titles():
         body = f'kind: {kind}\n{rule} The kind is its starting point. {too_weak}'

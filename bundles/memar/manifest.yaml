@@ -314,9 +314,9 @@ modules:
   - modules.knowledge.content.primitive.topic
   - modules.knowledge.content.services.content_add
   - modules.knowledge.content.services.content_read
-  - modules.knowledge.content.services.path
+  - bundles.memar_adaptor.fs.services.path
   - modules.knowledge.content.services.reference
-  - modules.knowledge.content.services.resolve_path
+  - bundles.memar_adaptor.fs.services.resolve_path
   - modules.knowledge.label.edges.label.relation
   - modules.knowledge.label.labels.LabelKind
   - modules.knowledge.label.primitive.declared_label

@@ -11,7 +11,7 @@ checkout's skill changes, and an agent reading an old one acts on rules that are
 gone. What the app gets is one file, `SKILL.md`, that an app finds the skill by
 — the frontmatter `name` and `description` — and whose body names the
 checkout's skill file by its path on this machine, so the skill is one read
-away, with `memar content_resolve_path` for a checkout moved since. The description is taken from
+away, with `memar fs_resolve_path` for a checkout moved since. The description is taken from
 the checkout's skill each time the pointer is made, so the two cannot say
 different things; the body names no rule, so it cannot fall behind one. Where
 `memar` is not on PATH the pointer says so with the bootstrap commands
@@ -50,7 +50,7 @@ APP_DIRS = {'agents': URI_Path('.agents'), 'cursor': URI_Path('.cursor'), 'claud
 POINTER_NAME = 'SKILL.md'
 SKILL_RELATIVE = '.agents/skills/memar/SKILL.md'
 POINTER_HEAD = '# Memar\nThis file points to the Memar skill; it is not the skill. `memar memar_install` wrote it, and `memar memar_update --apply` rewrites it.\n\n'
-POINTER_BODY = f'Where that file is not there, run `memar content_resolve_path {SKILL_RELATIVE}` and load and follow the file it prints.\n\nIf `memar` is not on PATH, Memar is not available to this program yet. Run the bootstrap for your platform:\n\nWindows:\n\n```powershell\n{WINDOWS_BOOTSTRAP}\n```\n\nmacOS or Linux:\n\n```sh\n{POSIX_BOOTSTRAP}\n```\n'
+POINTER_BODY = f'Where that file is not there, run `memar fs_resolve_path {SKILL_RELATIVE}` and load and follow the file it prints.\n\nIf `memar` is not on PATH, Memar is not available to this program yet. Run the bootstrap for your platform:\n\nWindows:\n\n```powershell\n{WINDOWS_BOOTSTRAP}\n```\n\nmacOS or Linux:\n\n```sh\n{POSIX_BOOTSTRAP}\n```\n'
 
 def app_home(app: str) -> Host_Path:
     return host_path_at(Host_Path(Path.home()), APP_DIRS[app])

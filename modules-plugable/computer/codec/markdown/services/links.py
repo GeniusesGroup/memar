@@ -3,7 +3,7 @@
 
 """modules-plugable/computer/codec/markdown/services/links.py — the links and anchors of a Markdown document judged: headings and relative links.
 
-What `memar content check` asks of a document's links, apart from its encoding and the folder walk
+What `memar content_check` asks of a document's links, apart from its encoding and the folder walk
 (`content_check`): the fragment a heading produces, and whether an in-page anchor and a relative or
 root-relative link resolve to a file and a heading. These are Memar's own written-surface conventions; whether
 they apply to a file is decided by the caller.
@@ -13,6 +13,7 @@ from importlib import import_module
 import re
 from pathlib import Path
 _m_markdown = import_module('modules-plugable.computer.codec.markdown.services.markdown')
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 EXTERNAL_LINK = _m_markdown.EXTERNAL_LINK
 without_code = _m_markdown.without_code
 from modules.knowledge.content.services.reference import under_root
@@ -57,7 +58,7 @@ def fragments(slugs: list[str]) -> list[str]:
         answers.append(slug if not slug or count == 0 else f'{slug}-{count}')
     return answers
 
-def _fragments_of(path: Path, cache: dict[str, set[str] | None]) -> set[str] | None:
+def _fragments_of(path: Path, cache: dict[str, set[str] | None], root: Path) -> set[str] | None:
     """Every heading fragment `path` answers to, or None when it cannot be read.
 
     Cached per run because a doc set links to the same governing documents
@@ -69,7 +70,7 @@ def _fragments_of(path: Path, cache: dict[str, set[str] | None]) -> set[str] | N
     key = str(path)
     if key not in cache:
         try:
-            text = path.read_text(encoding='utf-8')
+            text = _m_fs_storage.Storage_File(path, watch_root=root).get_file_data().decode('utf-8')
         except (OSError, UnicodeDecodeError):
             cache[key] = None
         else:
@@ -99,7 +100,7 @@ def is_root_relative(file_part: str) -> bool:
 
 def link_target(path: Path, file_part: str, root: Path) -> Path:
     """The file a link in `path` names: a root-relative one under the checkout `root`, as
-    `memar content resolve-path` resolves it; any other from `path`'s own folder."""
+    `memar fs_resolve_path` resolves it; any other from `path`'s own folder."""
     if is_root_relative(file_part):
         return under_root(file_part, root)
     return path.parent / file_part
@@ -110,7 +111,7 @@ def link_problems(path: Path, visible: str, cache: dict, root: Path) -> list[str
     Both halves of a link are checked, because both break the same way and a
     document moved one folder deep takes its links' paths and their anchors with
     it: the file the link names, and the heading inside that file. A
-    root-relative link resolves under `root`, the checkout `memar content resolve-path`
+    root-relative link resolves under `root`, the checkout `memar fs_resolve_path`
     resolves against.
     """
     problems: list[str] = []
@@ -118,7 +119,7 @@ def link_problems(path: Path, visible: str, cache: dict, root: Path) -> list[str
         target = link_target(path, file_part, root)
         if is_root_relative(file_part):
             kind = 'root-relative link'
-            breaks = f'It is resolved under {root}, the checkout `memar content resolve-path` resolves against, and what breaks it is the target moving.'
+            breaks = f'It is resolved under {root}, the checkout `memar fs_resolve_path` resolves against, and what breaks it is the target moving.'
         else:
             kind = 'relative link'
             breaks = 'Moving a document is what breaks one silently: nothing about the link changes, only the folder it was written from.'
@@ -127,7 +128,7 @@ def link_problems(path: Path, visible: str, cache: dict, root: Path) -> list[str
             continue
         if not fragment or not target.is_file() or target.suffix.lower() != '.md':
             continue
-        present = _fragments_of(target, cache)
+        present = _fragments_of(target, cache, root)
         if present is not None and fragment not in present:
             problems.append(f'line {line}: {kind} {link} names no heading in {file_part}. The file is there and the anchor is not, so a reader lands on the document rather than on the part of it the link was written to point at.')
     return problems

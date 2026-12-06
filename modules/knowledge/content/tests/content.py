@@ -33,7 +33,7 @@ def flat_of(verb: str) -> str:
     return 'content_' + verb.replace('-', '_')
 
 class FlatContentCalls(unittest.TestCase):
-    EVERY_VERB = ('backlinks', 'check', 'edit', 'find', 'get-act-context', 'get-meta', 'get-section', 'hour-id', 'list-ai-only-changelog-records', 'list-undischarged-propagations', 'meta', 'path', 'questions', 'resolve-path', 'search', 'section', 'write')
+    EVERY_VERB = ('backlinks', 'check', 'edit', 'find', 'get-act-context', 'get-meta', 'get-section', 'hour-id', 'list-ai-only-changelog-records', 'list-undischarged-propagations', 'meta', 'questions', 'search', 'section', 'write')
 
     def test_every_flat_call_has_help(self) -> None:
         for verb in self.EVERY_VERB:

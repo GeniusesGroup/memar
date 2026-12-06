@@ -62,7 +62,7 @@ DRY_RUN_WRITE = re.compile('^dry-run: write (.+)$')
 OBSOLETE_README = Path('.agents/memar/README.md')
 OBSOLETE_PREFERENCES = Path('.agents/memar/preferences.md')
 AGENTS_FILE = 'AGENTS.md'
-EXPECTED_SECTION = '## Memar\nBefore any other work in a task, load and follow the Memar skill: `memar content_resolve_path .agents/skills/memar/SKILL.md` prints its file. Where `memar` is not on PATH, install Memar with `.agents/scripts/install.sh` or `.agents/scripts/install.ps1` (https://raw.githubusercontent.com/GeniusesGroup/memar/main/.agents/scripts/), or run `memar memar_install --help`.'
+EXPECTED_SECTION = '## Memar\nBefore any other work in a task, load and follow the Memar skill: `memar fs_resolve_path .agents/skills/memar/SKILL.md` prints its file. Where `memar` is not on PATH, install Memar with `.agents/scripts/install.sh` or `.agents/scripts/install.ps1` (https://raw.githubusercontent.com/GeniusesGroup/memar/main/.agents/scripts/), or run `memar memar_install --help`.'
 EXPECTED_MEMAR_SECTION = '## Memar\nBefore any other work in a task, load and follow [`.agents/skills/memar/SKILL.md`](.agents/skills/memar/SKILL.md).'
 
 class ReachedByTheCommand(unittest.TestCase):

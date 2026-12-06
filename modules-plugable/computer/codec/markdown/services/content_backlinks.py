@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules-plugable/computer/codec/markdown/services/content_backlinks.py — `memar content backlinks`: which documents link to a file, or to one section of it.
+"""modules-plugable/computer/codec/markdown/services/content_backlinks.py — `memar content_backlinks`: which documents link to a file, or to one section of it.
 
 The question an agent changing a document has to ask first: who depends on it.
 Answered by resolved path, never by prose — a mention without a link is not a
 backlink, a link quoted in code is text about links, and the target's own
 in-page links are navigation rather than dependence. A root-relative link
-(`/docs/...`) is resolved as `memar content resolve-path` resolves it, against the
+(`/docs/...`) is resolved as `memar fs_resolve_path` resolves it, against the
 checkout, so the Memar skill's links, all of that form, are counted.
 """
 from __future__ import annotations
 from importlib import import_module
-import argparse
 from pathlib import Path
 from modules.knowledge.text.services.corpus import content_files
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 _m_links = import_module('modules-plugable.computer.codec.markdown.services.links')
 file_links = _m_links.file_links
 headings_by_fragment = _m_links.headings_by_fragment
@@ -23,15 +23,10 @@ _m_markdown = import_module('modules-plugable.computer.codec.markdown.services.m
 without_code = _m_markdown.without_code
 from modules.knowledge.content.services.reference import content_root, resolve_ref
 
-def describe(verbs):
-    parser = verbs.add_parser('backlinks', help='list the documents linking to each file', description='List the documents linking to each FILE, by resolved path: relative links, and root-relative ones (/docs/...) resolved as `memar content resolve-path` resolves them. FILE#anchor keeps only the links whose fragment is that anchor.', formatter_class=argparse.HelpFormatter)
-    parser.add_argument('files', nargs='+', help='FILE or FILE#anchor')
-    return run
+def backlinks(files: tuple[str, ...], /) -> str:
+    return backlinks_from(files, content_root())
 
-def run(args: argparse.Namespace) -> None:
-    cmd_backlinks(args, content_root())
-
-def _outgoing_file_links(path: Path) -> list[tuple[str, str, int]]:
+def _outgoing_file_links(path: Path, root: Path) -> list[tuple[str, str, int]]:
     """Every link to a file `path` makes, as (file part, fragment, line).
 
     The same walk the checker judges (`content_links.file_links`), collected
@@ -39,7 +34,7 @@ def _outgoing_file_links(path: Path) -> list[tuple[str, str, int]]:
     document and are left out here as they are there.
     """
     try:
-        text = path.read_text(encoding='utf-8')
+        text = _m_fs_storage.Storage_File(path, watch_root=root).get_file_data().decode('utf-8')
     except (OSError, UnicodeDecodeError):
         return []
     return [(file_part, fragment, line) for line, _, file_part, fragment in file_links(without_code(text))]
@@ -61,7 +56,7 @@ def find_backlinks(target: Path, docs: list[Path], root: Path, anchor: str | Non
         resolved_doc = doc.resolve()
         if resolved_doc == wanted:
             continue
-        for file_part, fragment, line in _outgoing_file_links(doc):
+        for file_part, fragment, line in _outgoing_file_links(doc, root):
             if anchor is not None and fragment != anchor:
                 continue
             try:
@@ -71,16 +66,17 @@ def find_backlinks(target: Path, docs: list[Path], root: Path, anchor: str | Non
                 continue
     return sorted(found, key=lambda hit: (str(hit[0]), hit[1]))
 
-def _answers_to(target: Path, anchor: str) -> bool:
+def _answers_to(target: Path, anchor: str, root: Path) -> bool:
     """Whether a heading of `target` produces `anchor`; True when the file cannot be read, so nothing false is said."""
     try:
-        text = target.read_text(encoding='utf-8')
+        text = _m_fs_storage.Storage_File(target, watch_root=root).get_file_data().decode('utf-8')
     except (OSError, UnicodeDecodeError):
         return True
     return anchor in headings_by_fragment(without_code(text), text)
 
-def cmd_backlinks(args: argparse.Namespace, root: Path) -> None:
-    for file_ref in args.files:
+def backlinks_from(files: tuple[str, ...], root: Path) -> str:
+    out = []
+    for file_ref in files:
         _, hash_mark, fragment = file_ref.partition('#')
         anchor = fragment if hash_mark else None
         target = resolve_ref(file_ref, root, None)
@@ -88,17 +84,25 @@ def cmd_backlinks(args: argparse.Namespace, root: Path) -> None:
             shown = target.relative_to(root)
         except ValueError:
             shown = target
-        print(f"== {shown}{('#' + anchor if anchor is not None else '')} ==")
+        out.append(f"== {shown}{('#' + anchor if anchor is not None else '')} ==")
         hits = find_backlinks(target, content_files(root), root, anchor)
         if not hits:
-            print('(no incoming links)')
-        if anchor is not None and target.suffix.lower() == '.md' and (not _answers_to(target, anchor)):
-            print(f'(no heading in this file answers to #{anchor})')
+            out.append('(no incoming links)')
+        if anchor is not None and target.suffix.lower() == '.md' and (not _answers_to(target, anchor, root)):
+            out.append(f'(no heading in this file answers to #{anchor})')
         for linker, line, link_fragment in hits:
             where = f'#{link_fragment}' if link_fragment else ''
             try:
                 linker_shown = linker.relative_to(root)
             except ValueError:
                 linker_shown = linker
-            print(f'{linker_shown}:{line}{where}')
-        print()
+            out.append(f'{linker_shown}:{line}{where}')
+        out.append('')
+    return '\n'.join(out)
+
+declare = import_module('modules.process.service.primitive.declaration').declare
+DECLARATIONS = (
+    declare(backlinks, name='backlinks', summary='list the documents linking to each file',
+            description='List the documents linking to each FILE, by resolved path: relative links, and root-relative ones (/docs/...) resolved as `memar fs_resolve_path` resolves them. FILE#anchor keeps only the links whose fragment is that anchor.',
+            help={'files': 'FILE or FILE#anchor'}),
+)

@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules/knowledge/content/services/resolve_path.py — `memar content_resolve_path`: a reference turned into the file it means.
+"""bundles/memar_adaptor/fs/services/resolve_path.py — `memar fs_resolve_path`: a reference turned into the file it means.
 
-The way into the checkout: a link copied out of a Memar document, with its
-anchor, becomes the absolute path a reader opens, resolved the way
-`content_reference` resolves every reference. The anchor is carried through
-untouched, because the file is what is resolved and the heading is the reader's.
+Filesystem-adaptor face under the resolve-path verb; same job as `fs_path`.
+Lives here so domain services do not depend on the filesystem.
 """
 from __future__ import annotations
 import argparse

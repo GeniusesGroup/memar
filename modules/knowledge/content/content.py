@@ -4,9 +4,9 @@
 """modules/knowledge/content/content.py — the written content of a Memar checkout: read it, relate it, audit it, write it.
 
 Neighbouring domains expose their own flat calls (`text_search`, `text_find`,
-`text_edit`, `text_write`, Markdown section faces, documentation check, …).
-This folder keeps `resolve-path` and `path`, the two verbs that turn a
-reference into a file, and the reference they share (owner, 2026-10-24).
+`text_edit`, `text_write`, `fs_path`, `fs_resolve_path`, Markdown section
+faces, documentation check, …). Path resolution faces live in the filesystem
+adaptor (`bundles/memar_adaptor/fs`); this module does not own them.
 Usage is the interface; each call's own `--help` is the authority for what it
 accepts. What is left here is what a help text cannot carry: why this domain
 exists, what its boundary is, and what it cannot do.
@@ -40,4 +40,4 @@ and the repository test are reached inside the verb that uses them.
 """
 from __future__ import annotations
 VERB = 'content'
-# No `describe`: path/resolve-path declare their own flat faces.
+# No `describe`: Content's public faces are declared by their own service files.

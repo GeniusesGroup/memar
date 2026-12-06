@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for `memar content backlinks` in `modules-plugable/computer/codec/markdown/services/content_backlinks.py`.
+"""Tests for `memar content_backlinks` in `modules-plugable/computer/codec/markdown/services/content_backlinks.py`.
 
     python modules-plugable/computer/codec/markdown/tests/content_backlinks.py
 
@@ -23,20 +23,22 @@ Usage is the interface. Do not duplicate these recipes as prose catalogs.
 """
 from __future__ import annotations
 from importlib import import_module
-_m_test_scratch = import_module('modules.process.test.services.test_scratch')
-suite_scratch = _m_test_scratch.suite_scratch
 import contextlib
 import io
 import sys
 import tempfile
 import unittest
-from argparse import Namespace
+from unittest.mock import patch
 from pathlib import Path
 TESTS = Path(__file__).resolve().parent
 SCRIPTS = next(p for p in TESTS.parents if p.name == 'modules-plugable').parent / 'bundles' / 'memar'
 sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(SCRIPTS / 'services'))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
+_m_test_scratch = import_module('modules.process.test.services.test_scratch')
+suite_scratch = _m_test_scratch.suite_scratch
+BUDGET_SECONDS = 20
 content_backlinks = import_module('modules-plugable.computer.codec.markdown.services.content_backlinks')
 
 class BacklinksAreResolvedPaths(unittest.TestCase):
@@ -64,7 +66,7 @@ class BacklinksAreResolvedPaths(unittest.TestCase):
                         the verb stays an answer rather than an empty run.
       RootRelativeCounts A link written from the checkout's root
                         (`/docs/...`), the form the Memar skill writes every
-                        link in, resolves as `memar content resolve-path` resolves it,
+                        link in, resolves as `memar fs_resolve_path` resolves it,
                         against the checkout, and is a backlink like any other.
       PerAnchor         `FILE#anchor` keeps only the links whose fragment is
                         that anchor, so the dependents of one section are
@@ -129,13 +131,17 @@ class BacklinksAreResolvedPaths(unittest.TestCase):
 
     def test_cmd_prints_linker_hits_per_target(self) -> None:
         self.make_tree()
-        with contextlib.redirect_stdout(io.StringIO()) as printed:
-            content_backlinks.cmd_backlinks(Namespace(files=['docs/target.md']), self.root)
-        out = printed.getvalue()
+        with patch.object(content_backlinks, 'content_root', return_value=self.root):
+            out = content_backlinks.backlinks(('docs/target.md',))
         self.assertIn(f"== {Path('docs/target.md')} ==", out)
         self.assertIn(f"{Path('docs/a.md')}:2#part", out)
         self.assertIn(f"{Path('docs/b.md')}:2", out)
         self.assertNotIn('unrelated', out)
+
+    def test_declaration_accepts_the_remaining_file_words(self) -> None:
+        declaration, = content_backlinks.DECLARATIONS
+        self.assertEqual(declaration.name, 'backlinks')
+        self.assertEqual([(f.name, f.shape) for f in declaration.fields], [('files', 'words')])
 
     def test_a_root_relative_link_is_a_backlink(self) -> None:
         target = self.make_tree()
@@ -162,7 +168,7 @@ class BacklinksAreResolvedPaths(unittest.TestCase):
     def test_cmd_takes_file_hash_anchor(self) -> None:
         self.make_tree()
         with contextlib.redirect_stdout(io.StringIO()) as printed:
-            content_backlinks.cmd_backlinks(Namespace(files=['docs/target.md#part']), self.root)
+            print(content_backlinks.backlinks_from(('docs/target.md#part',), self.root))
         out = printed.getvalue()
         self.assertIn(f"== {Path('docs/target.md')}#part ==", out)
         self.assertIn(f"{Path('docs/a.md')}:2#part", out)
@@ -171,7 +177,7 @@ class BacklinksAreResolvedPaths(unittest.TestCase):
     def test_cmd_says_when_no_heading_answers_to_the_anchor(self) -> None:
         self.make_tree()
         with contextlib.redirect_stdout(io.StringIO()) as printed:
-            content_backlinks.cmd_backlinks(Namespace(files=['docs/target.md#gone']), self.root)
+            print(content_backlinks.backlinks_from(('docs/target.md#gone',), self.root))
         out = printed.getvalue()
         self.assertIn('(no incoming links)', out)
         self.assertIn('no heading in this file answers to #gone', out)

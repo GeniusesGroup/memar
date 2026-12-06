@@ -20,7 +20,7 @@ What is pinned, and what each pin is for:
   PointerNotCopy           An app gets one file, SKILL.md: frontmatter with
                            `name: memar` and the checkout's description, and a
                            body that sends the agent to the checkout's skill by
-                           `memar content_resolve_path` with the bootstrap for when
+                           `memar fs_resolve_path` with the bootstrap for when
                            `memar` is not on PATH. Nothing else of the skill is
                            copied. A dry run writes nothing and prints the
                            pointer it would write.
@@ -106,7 +106,7 @@ class PointerNotCopy(Checkout):
         self.assertIn('`memar memar_install` wrote it', text)
         self.assertIn('`memar memar_update --apply` rewrites it', text)
         self.assertIn(f"Load and follow the Memar skill, the file `{(self.source / 'SKILL.md').as_posix()}`.", text)
-        self.assertIn('run `memar content_resolve_path .agents/skills/memar/SKILL.md` and load and follow the file it prints', text)
+        self.assertIn('run `memar fs_resolve_path .agents/skills/memar/SKILL.md` and load and follow the file it prints', text)
         self.assertIn('If `memar` is not on PATH', text)
         self.assertIn(WINDOWS_BOOTSTRAP, text)
         self.assertIn(POSIX_BOOTSTRAP, text)
@@ -132,7 +132,7 @@ class PointerNotCopy(Checkout):
         self.assertFalse((self.home / '.agents').exists())
         self.assertFalse((self.home / '.claude' / 'skills').exists())
         self.assertIn(f"dry-run: write {self.home / '.agents' / 'skills' / 'memar' / 'SKILL.md'}", out)
-        self.assertIn('memar content_resolve_path .agents/skills/memar/SKILL.md', out)
+        self.assertIn('memar fs_resolve_path .agents/skills/memar/SKILL.md', out)
 
 class ReplacingTrashesIt(Checkout):
     """What is in an app's skill folder is trashed, not deleted, before the pointer lands."""
