@@ -8,7 +8,7 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 tp Rewrite_Inclusion_URI_Response ab {
 	Process_Response
 }
-tp GetDependentCount mt (self Rewrite_Inclusion_URI_Response) () (count NumberOfElement)
-tp GetRewriteCount mt (self Rewrite_Inclusion_URI_Response) () (count NumberOfElement)
-tp GetWritten mt (self Rewrite_Inclusion_URI_Response) () (written Boolean)
-tp GetPlan mt (self Rewrite_Inclusion_URI_Response) () (plan String)
+tp GetDependentCount mt (Rewrite_Inclusion_URI_Response) () (NumberOfElement)
+tp GetRewriteCount mt (Rewrite_Inclusion_URI_Response) () (NumberOfElement)
+tp GetWritten mt (Rewrite_Inclusion_URI_Response) () (Boolean)
+tp GetPlan mt (Rewrite_Inclusion_URI_Response) () (String)

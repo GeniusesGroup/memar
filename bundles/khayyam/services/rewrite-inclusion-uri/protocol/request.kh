@@ -12,4 +12,4 @@ tp Rewrite_Inclusion_URI_Request ab {
 	Observer_Old_URI
 	Observer_New_URI
 }
-tp GetApply mt (self Rewrite_Inclusion_URI_Request) () (apply Boolean)
+tp GetApply mt (Rewrite_Inclusion_URI_Request) () (Boolean)

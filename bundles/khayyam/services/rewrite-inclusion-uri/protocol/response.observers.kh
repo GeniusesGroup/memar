@@ -4,4 +4,4 @@ tp Rewrite_Inclusion_URI_Response in "bundles/khayyam/services/rewrite-inclusion
 
 tp Observer_Response_Rewrite_Inclusion_URI ab
 
-tp GetResponse mt (self Observer_Response_Rewrite_Inclusion_URI) () (response Rewrite_Inclusion_URI_Response)
+tp GetResponse mt (Observer_Response_Rewrite_Inclusion_URI) () (Rewrite_Inclusion_URI_Response)

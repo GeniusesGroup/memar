@@ -93,19 +93,13 @@ test("a body-less abstraction places nothing, because it composes nothing", () =
   assert.deepEqual(referencePlaces(source, declaration(source, "Reader")), []);
 });
 
-test("a method places its three groups' types and never a parameter's own name", () => {
-  // A group alternates a parameter's name with its type (`modules/computer/khayyam/khayyam.md`, Method),
-  // and a name is a value while a type is a type: `(self Reader)` writes the same word twice
-  // for two different things, and only the slot says which. A walk that reported every
-  // identifier in a group would place a parameter spelled like a type — the influencing group
-  // here names its parameter `Reader` — and the place would be a value standing where a
-  // rename would write a type.
+test("a method places direct Type references in all three groups", () => {
   const source =
-    "tp Reader ab\ntp Element ab\ntp Error ab\ntp Read mt (self Reader) (Reader Element) (err Error)\n";
+    "tp Reader ab\ntp Element ab\ntp Error ab\ntp Read mt (Reader) (Element) (Error)\n";
   assert.deepEqual(stands(referencePlaces(source, declaration(source, "Read"))), [
-    "4:18 Reader",
-    "4:34 Element",
-    "4:48 Error",
+    "4:13 Reader",
+    "4:22 Element",
+    "4:32 Error",
   ]);
 });
 
@@ -113,10 +107,10 @@ test("a qualified reference is one place of the whole name", () => {
   // `pkg.Type` is one reference the reader counted once, and the dots are punctuation between
   // its tokens (`expectTypeReference`, core/src/parse.ts). One place covers the whole of it:
   // two places would let a caller rewrite half the name and read the other half as text.
-  const source = "tp Error ab\ntp Raise mt (self Error) () (err error_p.Error)\n";
+  const source = "tp Error ab\ntp Raise mt (Error) () (error_p.Error)\n";
   assert.deepEqual(referencePlaces(source, declaration(source, "Raise")), [
-    { line: 2, column: 19, length: 5, text: "Error" },
-    { line: 2, column: 34, length: 13, text: "error_p.Error" },
+    { line: 2, column: 14, length: 5, text: "Error" },
+    { line: 2, column: 25, length: 13, text: "error_p.Error" },
   ]);
 });
 
@@ -126,10 +120,10 @@ test("a method's body is not walked, and the groups beside it are kept", () => {
   // parse could not read, and the places before it are the ones it did read. The signature
   // here is on one line and the body on the lines below, which is the ordinary shape.
   const source =
-    "tp Host ab\ntp Run mt (self Host) (name String) () {\n    Host.Error()\n}\n";
+    "tp Host ab\ntp Run mt (Host) (String) () {\n    Host.Error()\n}\n";
   assert.deepEqual(stands(referencePlaces(source, declaration(source, "Run"))), [
-    "2:17 Host",
-    "2:29 String",
+    "2:12 Host",
+    "2:19 String",
   ]);
 });
 
@@ -139,7 +133,7 @@ test("a scope places nothing, and says so rather than walking its block", () => 
   // (`modules/computer/khayyam/khayyam.md`, Scope). The parse refuses the form at the top level as well
   // (`scope-placement`), so no declaration like this one is in any file; it is written out
   // because the reader would not produce it and the answer for the shape is still owed.
-  const source = "tp Host ab\ntp Run mt (self Host) () () {\n    tp Step sc {\n        a command\n    }\n}\n";
+  const source = "tp Host ab\ntp Run mt (Host) () () {\n    tp Step sc {\n        a command\n    }\n}\n";
   const scope: Declaration = { form: "tp-sc", name: "Step", line: 3, body: "a command" };
   assert.deepEqual(referencePlaces(source, scope), []);
 });
@@ -155,7 +149,7 @@ test("the places of a form the reader counts references for are the references i
     "tp ServerConfig cp {\n    Host String\n    Port W16\n    Scroll\n}\n";
   const abstraction = "tp ADT ab {\n    DataType\n    Key\n}\n";
   const method =
-    "tp Reader ab\ntp Error ab\ntp Read mt (self Reader) (data Reader) (err Error)\n";
+    "tp Reader ab\ntp Error ab\ntp Read mt (Reader) (Reader) (Error)\n";
   for (const [source, name] of [
     [capsule, "ServerConfig"],
     [abstraction, "ADT"],

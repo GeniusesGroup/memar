@@ -11,18 +11,18 @@ const reach = { held: () => undefined, resolve: () => ({ because: "no route" }) 
 const whole = (text: string) => ({ uri, version: 8, wholeText: text });
 
 test("Validate_Source exposes reader/gate refusals and bounded guarantees", () => {
-  const malformed = validateSource({ proposal: whole("tp Box cp {}\ntp Run mt (self Box) () () {\nself.Go()\n}\n") }, reach);
+  const malformed = validateSource({ proposal: whole("tp Box cp {}\ntp Run mt (Box) () () {\nBox.Go()\n}\n") }, reach);
   assert.equal(malformed.gateAccepted, false);
   assert.ok(malformed.diagnostics.some(d => d.word === "declaration-form" && d.source.uri === uri && d.range.start.line === 2));
-  const indented = validateSource({ proposal: whole("tp Box cp {}\ntp Run mt (self Box) () () {\n    self.Go()\n}\n") }, reach);
-  assert.deepEqual(indented.diagnostics.find(d => d.word === "declaration-form")!.range.start, { line: 2, character: 13 });
-  const valid = validateSource({ proposal: whole("tp Box cp {}\ntp Run mt (self Box) () () {\nself.Go()()\n}\n") }, reach);
+  const indented = validateSource({ proposal: whole("tp Box cp {}\ntp Run mt (Box) () () {\n    Box.Go()\n}\n") }, reach);
+  assert.deepEqual(indented.diagnostics.find(d => d.word === "declaration-form")!.range.start, { line: 2, character: 12 });
+  const valid = validateSource({ proposal: whole("tp Box cp {}\ntp Run mt (Box) () () {\nBox.Go()()\n}\n") }, reach);
   assert.equal(valid.gateAccepted, true);
   assert.equal(valid.snapshot.version, 8);
   assert.equal(valid.typeSafetyEstablished, false);
   assert.equal(valid.executionEstablished, false);
   assert.ok(valid.checks.some(c => c.subject === "method-and-argument-types" && c.state === "unsupported"));
-  assert.ok(validateSource({ proposal: whole("tp Run mt (self Missing) () ()\n") }, reach).diagnostics.some(d => d.word === "unbound-type-name"));
+  assert.ok(validateSource({ proposal: whole("tp Run mt (Missing) () ()\n") }, reach).diagnostics.some(d => d.word === "unbound-type-name"));
   assert.ok(validateSource({ proposal: whole('tp Box in "missing"\n') }, reach).diagnostics.some(d => d.word === "unresolved-import"));
 });
 

@@ -4,4 +4,4 @@ tp URI in "modules-plugable/net/uri/protocol/uri.kh"
 
 tp Observer_New_URI ab
 
-tp GetNewURI mt (self Observer_New_URI) () (uri URI)
+tp GetNewURI mt (Observer_New_URI) () (URI)

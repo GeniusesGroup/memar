@@ -13,91 +13,91 @@ tp Inspect_Declaration ab {
 	Service
 	Details
 }
-tp Do mt (self Inspect_Declaration) (request Declaration_Question) (answer Declaration_Answer, err Error)
+tp Do mt (Inspect_Declaration) (Declaration_Question) (Declaration_Answer, Error)
 
 tp Declaration_Question ab { Details }
-tp GetSource mt (self Declaration_Question) () (source Source_Snapshot)
-tp GetPlace mt (self Declaration_Question) () (place Source_Position)
-tp GetReach mt (self Declaration_Question) () (reach Declaration_Reach)
+tp GetSource mt (Declaration_Question) () (Source_Snapshot)
+tp GetPlace mt (Declaration_Question) () (Source_Position)
+tp GetReach mt (Declaration_Question) () (Declaration_Reach)
 
 tp Source_Snapshot ab { Details }
-tp GetIdentity mt (self Source_Snapshot) () (identity Source_Identity)
-tp GetText mt (self Source_Snapshot) () (text CharacterRun)
+tp GetIdentity mt (Source_Snapshot) () (Source_Identity)
+tp GetText mt (Source_Snapshot) () (CharacterRun)
 tp Source_Identity ab { Details }
-tp GetURI mt (self Source_Identity) () (uri URI)
-tp GetHash mt (self Source_Identity) () (hash String)
-tp GetVersion mt (self Source_Identity) () (version NumberOfElement, present Boolean)
+tp GetURI mt (Source_Identity) () (URI)
+tp GetHash mt (Source_Identity) () (String)
+tp GetVersion mt (Source_Identity) () (NumberOfElement, Boolean)
 tp Source_Position ab { Details }
-tp GetLine mt (self Source_Position) () (line NumberOfElement)
-tp GetCharacter mt (self Source_Position) () (character NumberOfElement)
+tp GetLine mt (Source_Position) () (NumberOfElement)
+tp GetCharacter mt (Source_Position) () (NumberOfElement)
 tp Source_Range ab { Details }
-tp GetStart mt (self Source_Range) () (start Source_Position)
-tp GetEnd mt (self Source_Range) () (end Source_Position)
+tp GetStart mt (Source_Range) () (Source_Position)
+tp GetEnd mt (Source_Range) () (Source_Position)
 tp Declaration_Reach ab { Details }
-tp Resolve mt (self Declaration_Reach) (address String, from URI) (resolved Inclusion_Resolution)
-tp Held mt (self Declaration_Reach) (uri URI) (snapshot Source_Snapshot, present Boolean)
+tp Resolve mt (Declaration_Reach) (String, URI) (Inclusion_Resolution)
+tp Held mt (Declaration_Reach) (URI) (Source_Snapshot, Boolean)
 
 tp Declaration_Answer ab { Details }
-tp GetState mt (self Declaration_Answer) () (state Declaration_State)
-tp GetSnapshot mt (self Declaration_Answer) () (snapshot Source_Identity)
-tp GetReach mt (self Declaration_Answer) () (reach Resolution_Evidence)
-tp GetDeclaration mt (self Declaration_Answer) () (declaration Declaration_Evidence, present Boolean)
+tp GetState mt (Declaration_Answer) () (Declaration_State)
+tp GetSnapshot mt (Declaration_Answer) () (Source_Identity)
+tp GetReach mt (Declaration_Answer) () (Resolution_Evidence)
+tp GetDeclaration mt (Declaration_Answer) () (Declaration_Evidence, Boolean)
 
 tp Declaration_State ab { Details }
-tp GetWord mt (self Declaration_State) () (word String)
+tp GetWord mt (Declaration_State) () (String)
 tp Resolution_Evidence ab { Details }
-tp GetComplete mt (self Resolution_Evidence) () (complete Boolean)
-tp GetExtent mt (self Resolution_Evidence) () (extent String)
-tp GetDocuments mt (self Resolution_Evidence) () (documents Source_Identities)
-tp GetInclusions mt (self Resolution_Evidence) () (inclusions Inclusion_Provenance)
-tp GetIssues mt (self Resolution_Evidence) () (issues Resolution_Issues)
+tp GetComplete mt (Resolution_Evidence) () (Boolean)
+tp GetExtent mt (Resolution_Evidence) () (String)
+tp GetDocuments mt (Resolution_Evidence) () (Source_Identities)
+tp GetInclusions mt (Resolution_Evidence) () (Inclusion_Provenance)
+tp GetIssues mt (Resolution_Evidence) () (Resolution_Issues)
 
 tp Source_Identities ab { Details }
-tp At mt (self Source_Identities) (index NumberOfElement) (identity Source_Identity, present Boolean)
+tp At mt (Source_Identities) (NumberOfElement) (Source_Identity, Boolean)
 
 tp Inclusion_Resolution ab { Details }
-tp GetTarget mt (self Inclusion_Resolution) () (target Source_Snapshot, present Boolean)
-tp GetMechanism mt (self Inclusion_Resolution) () (mechanism String, present Boolean)
-tp GetBase mt (self Inclusion_Resolution) () (directory URI, marker String, present Boolean)
-tp GetReason mt (self Inclusion_Resolution) () (reason String, present Boolean)
+tp GetTarget mt (Inclusion_Resolution) () (Source_Snapshot, Boolean)
+tp GetMechanism mt (Inclusion_Resolution) () (String, Boolean)
+tp GetBase mt (Inclusion_Resolution) () (URI, String, Boolean)
+tp GetReason mt (Inclusion_Resolution) () (String, Boolean)
 
 tp Resolution_Issues ab { Details }
-tp At mt (self Resolution_Issues) (index NumberOfElement) (issue Resolution_Issue, present Boolean)
+tp At mt (Resolution_Issues) (NumberOfElement) (Resolution_Issue, Boolean)
 tp Resolution_Issue ab { Details }
-tp GetWord mt (self Resolution_Issue) () (word String)
-tp GetReason mt (self Resolution_Issue) () (reason String)
-tp GetURI mt (self Resolution_Issue) () (uri URI)
-tp GetRange mt (self Resolution_Issue) () (range Source_Range, present Boolean)
+tp GetWord mt (Resolution_Issue) () (String)
+tp GetReason mt (Resolution_Issue) () (String)
+tp GetURI mt (Resolution_Issue) () (URI)
+tp GetRange mt (Resolution_Issue) () (Source_Range, Boolean)
 
 tp Declaration_Evidence ab { Details }
-tp GetName mt (self Declaration_Evidence) () (name String)
-tp GetRole mt (self Declaration_Evidence) () (role String)
-tp GetCategory mt (self Declaration_Evidence) () (category Declaration_Category)
-tp GetLocation mt (self Declaration_Evidence) () (uri URI, range Source_Range)
-tp GetSnapshot mt (self Declaration_Evidence) () (snapshot Source_Identity)
-tp GetOrigin mt (self Declaration_Evidence) () (origin Inclusion_Provenance)
-tp GetSignature mt (self Declaration_Evidence) () (signature Method_Signature_Evidence, present Boolean)
-tp GetMethods mt (self Declaration_Evidence) () (methods Method_Set_Evidence, present Boolean)
+tp GetName mt (Declaration_Evidence) () (String)
+tp GetRole mt (Declaration_Evidence) () (String)
+tp GetCategory mt (Declaration_Evidence) () (Declaration_Category)
+tp GetLocation mt (Declaration_Evidence) () (URI, Source_Range)
+tp GetSnapshot mt (Declaration_Evidence) () (Source_Identity)
+tp GetOrigin mt (Declaration_Evidence) () (Inclusion_Provenance)
+tp GetSignature mt (Declaration_Evidence) () (Method_Signature_Evidence, Boolean)
+tp GetMethods mt (Declaration_Evidence) () (Method_Set_Evidence, Boolean)
 
 tp Declaration_Category ab { Details }
-tp GetWord mt (self Declaration_Category) () (word String, known Boolean)
+tp GetWord mt (Declaration_Category) () (String, Boolean)
 tp Inclusion_Provenance ab { Details }
-tp At mt (self Inclusion_Provenance) (index NumberOfElement) (hop Inclusion_Hop, present Boolean)
+tp At mt (Inclusion_Provenance) (NumberOfElement) (Inclusion_Hop, Boolean)
 tp Inclusion_Hop ab { Details }
-tp GetSource mt (self Inclusion_Hop) () (source URI)
-tp GetAddress mt (self Inclusion_Hop) () (address String)
-tp GetResolution mt (self Inclusion_Hop) () (resolution Inclusion_Resolution)
+tp GetSource mt (Inclusion_Hop) () (URI)
+tp GetAddress mt (Inclusion_Hop) () (String)
+tp GetResolution mt (Inclusion_Hop) () (Inclusion_Resolution)
 
 tp Method_Signature_Evidence ab { Details }
-tp GetOwner mt (self Method_Signature_Evidence) () (parameters Method_Parameters)
-tp GetInfluencing mt (self Method_Signature_Evidence) () (parameters Method_Parameters)
-tp GetInfluenced mt (self Method_Signature_Evidence) () (parameters Method_Parameters)
+tp GetOwner mt (Method_Signature_Evidence) () (Method_Parameters)
+tp GetInfluencing mt (Method_Signature_Evidence) () (Method_Parameters)
+tp GetInfluenced mt (Method_Signature_Evidence) () (Method_Parameters)
 tp Method_Parameters ab { Details }
-tp At mt (self Method_Parameters) (index NumberOfElement) (parameter Method_Parameter, present Boolean)
+tp At mt (Method_Parameters) (NumberOfElement) (Method_Parameter, Boolean)
 tp Method_Parameter ab { Details }
-tp GetName mt (self Method_Parameter) () (name String)
-tp GetTypeName mt (self Method_Parameter) () (name String)
+tp GetName mt (Method_Parameter) () (String)
+tp GetTypeName mt (Method_Parameter) () (String)
 tp Method_Set_Evidence ab { Details }
-tp GetExtent mt (self Method_Set_Evidence) () (extent String)
-tp GetComplete mt (self Method_Set_Evidence) () (complete Boolean)
-tp At mt (self Method_Set_Evidence) (index NumberOfElement) (method Declaration_Evidence, present Boolean)
+tp GetExtent mt (Method_Set_Evidence) () (String)
+tp GetComplete mt (Method_Set_Evidence) () (Boolean)
+tp At mt (Method_Set_Evidence) (NumberOfElement) (Declaration_Evidence, Boolean)

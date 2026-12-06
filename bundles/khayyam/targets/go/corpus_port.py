@@ -1052,7 +1052,7 @@ class CorpusPort:
         """The name of a method or field accessor of `owner`.
 
         A method no file imports keeps the bare name: the receiver supplies the
-        context, so `tp Start mt (self Timer)` is `Start`, not `Timer_Start` --
+        context, so `tp Start mt (Timer)` is `Start`, not `Timer_Start` --
         the receiver method names rule, `bundles/khayyam/rules/receiver-method-names/`.
         A field abstraction's method never takes its owner's name: when its own
         is a declaration's, or another method's with another signature, it

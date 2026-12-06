@@ -19,57 +19,57 @@ tp Validate_Source ab {
 	Service
 	Details
 }
-tp Do mt (self Validate_Source) (request Validation_Question) (answer Validation_Answer, err Error)
+tp Do mt (Validate_Source) (Validation_Question) (Validation_Answer, Error)
 
 tp Validation_Question ab { Details }
-tp GetProposal mt (self Validation_Question) () (proposal Source_Proposal)
-tp GetReach mt (self Validation_Question) () (reach Declaration_Reach)
-tp GetOverlays mt (self Validation_Question) () (overlays Validation_Overlays)
+tp GetProposal mt (Validation_Question) () (Source_Proposal)
+tp GetReach mt (Validation_Question) () (Declaration_Reach)
+tp GetOverlays mt (Validation_Question) () (Validation_Overlays)
 
 tp Source_Proposal ab { Details }
-tp GetURI mt (self Source_Proposal) () (uri URI)
-tp GetVersion mt (self Source_Proposal) () (version NumberOfElement, present Boolean)
-tp GetWholeText mt (self Source_Proposal) () (text CharacterRun, present Boolean)
-tp GetChange mt (self Source_Proposal) () (change Source_Change, present Boolean)
+tp GetURI mt (Source_Proposal) () (URI)
+tp GetVersion mt (Source_Proposal) () (NumberOfElement, Boolean)
+tp GetWholeText mt (Source_Proposal) () (CharacterRun, Boolean)
+tp GetChange mt (Source_Proposal) () (Source_Change, Boolean)
 
 tp Source_Change ab { Details }
-tp GetBase mt (self Source_Change) () (base Source_Identity)
-tp GetEdits mt (self Source_Change) () (edits Source_Edits)
+tp GetBase mt (Source_Change) () (Source_Identity)
+tp GetEdits mt (Source_Change) () (Source_Edits)
 
 tp Source_Edits ab { Details }
-tp At mt (self Source_Edits) (index NumberOfElement) (edit Source_Edit, present Boolean)
+tp At mt (Source_Edits) (NumberOfElement) (Source_Edit, Boolean)
 
 tp Source_Edit ab { Details }
-tp GetRange mt (self Source_Edit) () (range Source_Range)
-tp GetText mt (self Source_Edit) () (text CharacterRun)
+tp GetRange mt (Source_Edit) () (Source_Range)
+tp GetText mt (Source_Edit) () (CharacterRun)
 
 tp Validation_Overlays ab { Details }
-tp At mt (self Validation_Overlays) (index NumberOfElement) (snapshot Source_Snapshot, present Boolean)
+tp At mt (Validation_Overlays) (NumberOfElement) (Source_Snapshot, Boolean)
 
 tp Validation_Answer ab { Details }
-tp GetSnapshot mt (self Validation_Answer) () (snapshot Source_Identity)
-tp GetDiagnostics mt (self Validation_Answer) () (diagnostics Validation_Diagnostics)
-tp GetDocuments mt (self Validation_Answer) () (documents Source_Identities)
-tp GetInclusions mt (self Validation_Answer) () (inclusions Inclusion_Provenance)
-tp GetChecks mt (self Validation_Answer) () (checks Validation_Checks)
-tp GetGateAccepted mt (self Validation_Answer) () (accepted Boolean)
-tp GetTypeSafetyEstablished mt (self Validation_Answer) () (established Boolean)
-tp GetExecutionEstablished mt (self Validation_Answer) () (established Boolean)
+tp GetSnapshot mt (Validation_Answer) () (Source_Identity)
+tp GetDiagnostics mt (Validation_Answer) () (Validation_Diagnostics)
+tp GetDocuments mt (Validation_Answer) () (Source_Identities)
+tp GetInclusions mt (Validation_Answer) () (Inclusion_Provenance)
+tp GetChecks mt (Validation_Answer) () (Validation_Checks)
+tp GetGateAccepted mt (Validation_Answer) () (Boolean)
+tp GetTypeSafetyEstablished mt (Validation_Answer) () (Boolean)
+tp GetExecutionEstablished mt (Validation_Answer) () (Boolean)
 
 tp Validation_Diagnostics ab { Details }
-tp At mt (self Validation_Diagnostics) (index NumberOfElement) (diagnostic Validation_Diagnostic, present Boolean)
+tp At mt (Validation_Diagnostics) (NumberOfElement) (Validation_Diagnostic, Boolean)
 
 tp Validation_Diagnostic ab { Details }
-tp GetWord mt (self Validation_Diagnostic) () (word String)
-tp GetMessage mt (self Validation_Diagnostic) () (message String)
-tp GetSource mt (self Validation_Diagnostic) () (source Source_Identity)
-tp GetRange mt (self Validation_Diagnostic) () (range Source_Range)
-tp GetPhase mt (self Validation_Diagnostic) () (phase String)
+tp GetWord mt (Validation_Diagnostic) () (String)
+tp GetMessage mt (Validation_Diagnostic) () (String)
+tp GetSource mt (Validation_Diagnostic) () (Source_Identity)
+tp GetRange mt (Validation_Diagnostic) () (Source_Range)
+tp GetPhase mt (Validation_Diagnostic) () (String)
 
 tp Validation_Checks ab { Details }
-tp At mt (self Validation_Checks) (index NumberOfElement) (check Validation_Check, present Boolean)
+tp At mt (Validation_Checks) (NumberOfElement) (Validation_Check, Boolean)
 
 tp Validation_Check ab { Details }
-tp GetSubject mt (self Validation_Check) () (subject String)
-tp GetState mt (self Validation_Check) () (state String)
-tp GetReason mt (self Validation_Check) () (reason String)
+tp GetSubject mt (Validation_Check) () (String)
+tp GetState mt (Validation_Check) () (String)
+tp GetReason mt (Validation_Check) () (String)

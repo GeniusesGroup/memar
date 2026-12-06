@@ -167,12 +167,8 @@ function readType(tokens: Token[], index: number): ReadType | undefined {
   return { place: { line: first.line, column: first.column, length: text.length, text }, end };
 }
 
-/** The place of every parameter type in the three groups of a method signature, walked in the
- *  order the groups stand, and the index past the third. A group is `( name type, … )`, so a
- *  name in one is a parameter naming a value and the type beside it is the reference. Nothing
- *  here reports a name, which is what keeps a parameter spelled like a type — `(self Reader)`
- *  — out of the places a type stands in; a name and a type are the same word and two
- *  different things at the same column, and only the slot says which. */
+/** The direct Type references in the three Method groups, in source order,
+ *  and the index past the third group. */
 function signaturePlaces(tokens: Token[], at: number, places: ReferencePlace[]): number | undefined {
   for (let group = 0; group < 3; group += 1) {
     if (tokens[at]?.text !== "(") return undefined;

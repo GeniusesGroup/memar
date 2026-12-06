@@ -90,6 +90,7 @@ from khayyam_source import (
     KhayyamParameter,
     body_is_bodyless,
     parse_khayyam_source,
+    render_khayyam_method,
 )
 from corpus_port import reemit_main
 from tidy import tidy_main
@@ -516,17 +517,6 @@ class GoToKhayyam:
             for name, influencing, influenced in promoted_methods[promoted.name]:
                 lines.append(render_khayyam_method(name, promoted.name, influencing, influenced))
         return "\n".join(lines) + ("\n" if lines else "")
-
-
-def render_khayyam_method(
-    name: str,
-    owner: str,
-    influencing: Sequence[KhayyamParameter],
-    influenced: Sequence[KhayyamParameter],
-) -> str:
-    first = ", ".join(f"{parameter.name} {parameter.type_text}" for parameter in influencing)
-    second = ", ".join(f"{parameter.name} {parameter.type_text}" for parameter in influenced)
-    return f"tp {name} mt (self {owner}) ({first}) ({second})"
 
 
 def convert_go_to_khayyam(values: Sequence[str], mode: int, only: str | None = None) -> str:

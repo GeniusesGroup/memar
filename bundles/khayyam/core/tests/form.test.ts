@@ -31,12 +31,12 @@ accepts(
 
 accepts(
   "a method with owner, influencing, and influenced groups (method.md → Method Structure)",
-  "tp Key ab\ntp String ab\ntp Error ab\ntp Set mt (self Key) (key String) (err Error) {}\n",
+  "tp Key ab\ntp String ab\ntp Error ab\ntp Set mt (Key) (String) (Error) {}\n",
 );
 
 accepts(
   "a body-less method — the contract form",
-  "tp Reader ab\ntp Element ab\ntp Error ab\ntp Read mt (self Reader) (data Element) (err Error)\n",
+  "tp Reader ab\ntp Element ab\ntp Error ab\ntp Read mt (Reader) (Element) (Error)\n",
 );
 
 accepts(
@@ -65,7 +65,7 @@ accepts(
 
 accepts(
   "a scope declared inside a method body (khayyam.md → Scope)",
-  "tp Host ab\ntp Run mt (self Host) () () {\n    tp Step sc {\n        a command\n    }\n}\n",
+  "tp Host ab\ntp Run mt (Host) () () {\n    tp Step sc {\n        a command\n    }\n}\n",
 );
 
 accepts(
@@ -83,7 +83,7 @@ accepts(
 test("the semantic representation is inspectable", () => {
   const result = analyze(
     "main.kh",
-    "tp Reader ab\ntp Read mt (self Reader) (data Reader) (err Reader)\n",
+    "tp Reader ab\ntp Read mt (Reader) (Reader) (Reader)\n",
     memory(),
   );
   assert.equal(result.outcome, "accept");

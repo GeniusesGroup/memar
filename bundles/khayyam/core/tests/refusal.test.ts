@@ -90,7 +90,7 @@ refuses(
 refuses(
   "an unbound type name (the shape of archive: if.kh's signature)",
   "unbound-type-name",
-  "tp Use mt (self Owner) () (err Error)\n",
+  "tp Use mt (Owner) () (Error)\n",
 );
 
 refuses("an unterminated capsule block", "unbalanced-block", "tp A cp {\n");
@@ -108,11 +108,11 @@ refuses(
 refuses(
   "the archive's method-without-mt form (concurrency.kh, blocking.kh)",
   "declaration-form",
-  "tp IsAsync (self Async) () (async Bool)\n",
+  "tp IsAsync (Async) () (Bool)\n",
 );
 
 refuses(
   "the archive's subtype-before-name form (weak.kh)",
   "keyword-as-identifier",
-  "tp mt ReferenceAlive (self WeakReference) () (err Error)\n",
+  "tp mt ReferenceAlive (WeakReference) () (Error)\n",
 );

@@ -11,12 +11,7 @@ import { semanticRoles } from "../src/semantic.ts";
 import { readUnit } from "../../core/src/parse.ts";
 import type { MethodDecl } from "../../core/src/sr.ts";
 
-// What the three parenthesised groups of a method signature say about the names
-// standing in them. A signature is the one line of the language where a name is
-// declared rather than used, and its three groups say three different things — which is
-// why it is walked on its own rather than as a line of statements. The first test below
-// is the one the whole-file suite already made, kept as it was and measured through the
-// whole reading; the rest measure this walk on its own, over one signature's items.
+// Direct Type references retain their declaration roles in Method signatures.
 
 test("a type keeps its own role where a signature names it", () => {
   // A role names what an identifier IS, never where it appears, so an included type
@@ -26,10 +21,9 @@ test("a type keeps its own role where a signature names it", () => {
   const source = [
     'tp Duration in "modules/time/duration"',
     "tp Timer ab",
-    "tp Set mt (self Timer) (d Duration) () {",
-    "\td.Copy()",
+    "tp Set mt (Timer) (Duration) () {",
     "}",
-    "tp Free mt (self Missing) (v Unknown) () {",
+    "tp Free mt (Missing) (Unknown) () {",
     "}",
     "",
   ].join("\n");
@@ -49,7 +43,7 @@ test("a type keeps its own role where a signature names it", () => {
 const SOURCE = [
   'tp Duration in "modules/time/duration"',
   "tp Timer ab",
-  "tp Set mt (self Timer) (d Duration) (err Error) {}",
+  "tp Set mt (Timer) (Duration) (Error) {}",
   "",
 ].join("\n");
 const ITEMS = itemsOnLine(SOURCE).get(2)!;
@@ -63,19 +57,11 @@ function answered(): { tokens: SemanticToken[]; parameters: Map<string, Place | 
   return { tokens, parameters: signatureRoles(METHOD, ITEMS, 2, emitter) };
 }
 
-test("the owner slot's own name is the receiver, and the contract gives it no role", () => {
-  // `self` in `(self Timer)` is the receiver, and the contract names no role for it, so
-  // the grammar keeps it and the server says nothing about it. What it does name is the
-  // type it belongs to, which is answered in its own right.
+test("all three groups highlight direct Type references", () => {
   const { tokens } = answered();
   assert.deepEqual(
     tokens.map((token) => `${token.text}:${token.role}`),
-    ["Timer:abstraction", "d:method-argument", "Duration:included-type", "err:method-argument", "Error:method-argument-type"],
-  );
-  assert.equal(
-    tokens.some((token) => token.text === "self"),
-    false,
-    "the receiver is answered with nothing, which is an answer and not a gap",
+    ["Timer:abstraction", "Duration:included-type", "Error:method-argument-type"],
   );
 });
 
@@ -96,8 +82,9 @@ test("each parameter is a slot, declared where its name stands", () => {
   // where each name stands, so both halves are asked for: the names, and the places.
   const { parameters } = answered();
   assert.deepEqual(Object.fromEntries(parameters), {
-    d: { line: 2, startChar: 24, length: 1 },
-    err: { line: 2, startChar: 37, length: 3 },
+    Timer: { line: 2, startChar: 11, length: 5 },
+    Duration: { line: 2, startChar: 19, length: 8 },
+    Error: { line: 2, startChar: 30, length: 5 },
   });
 });
 
@@ -109,6 +96,6 @@ test("a parameter the parse read and this walk did not find is a slot with no pl
   const tokens: SemanticToken[] = [];
   const emitter = emitterInto(tokens, 2, bindingsIn(DECLARATIONS, itemsOnLine(SOURCE)));
   const parameters = signatureRoles(METHOD, [{ kind: "ident", text: "tp", startChar: 0 }], 2, emitter);
-  assert.deepEqual(Object.fromEntries(parameters), { d: undefined, err: undefined });
+  assert.deepEqual(Object.fromEntries(parameters), { Timer: undefined, Duration: undefined, Error: undefined });
   assert.deepEqual(tokens, [], "no name of that line is a parameter of this signature");
 });

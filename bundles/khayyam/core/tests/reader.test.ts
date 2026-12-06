@@ -87,7 +87,7 @@ test("a reader reports a form the language cannot decide and leaves names to the
   // A signature naming a type the unit never declares is a form the parser reads whole; who
   // declares it is the analyser's question, and a reader that refused it would cost the
   // display every declaration in the file over one reference it cannot check.
-  const read = readUnit("main.kh", "tp Use mt (self Owner) () (err Error)\n");
+  const read = readUnit("main.kh", "tp Use mt (Owner) () (Error)\n");
   assert.deepEqual(
     read.unit.declarations.map((declaration) => `${declaration.form}:${declaration.name}`),
     ["tp-mt:Use"],
