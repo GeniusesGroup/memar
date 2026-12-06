@@ -29,7 +29,8 @@ const units = [
       "tp Greeter cp {",
       "}",
       "",
-      "tp Greet mt (self Greeter) (greeting Text) () {",
+      "tp greeting vr { Text }",
+      "tp Greet mt (Greeter) (greeting) () {",
       "    greeting.Print()()",
       "}",
       "",
@@ -37,7 +38,7 @@ const units = [
   },
   {
     uri: LIBRARY,
-    source: ["tp Text cp {", "    text Text", "}", "", "tp Print mt (self Text) () ()", ""].join("\n"),
+    source: ["tp text vr { Text }", "tp Text cp {", "    text", "}", "", "tp Print mt (Text) () ()", ""].join("\n"),
   },
 ];
 
@@ -72,7 +73,7 @@ test("a unit the page was not handed is the compiler's refusal, not a fetch", ()
   const compiled = compileUnits({ compiler, units: [units[0]!], linkMap: "{}", buildRoot: "build" });
   assert.equal(compiled.ok, false);
   if (compiled.ok) return;
-  assert.equal(compiled.problem, `${ROOT} is refused: unresolved-import at line 1`);
+  assert.equal(compiled.problem, `${ROOT} is refused: unresolved-import`);
 });
 
 test("a link map that is not a map is refused before anything compiles", () => {

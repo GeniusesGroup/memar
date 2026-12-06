@@ -25,9 +25,13 @@ const LIBRARY_SOURCE = [
   "tp Count cp {",
   "}",
   "",
-  "tp Zero mt (self Count) () (value Count)",
+  "tp value vr { Count }",
+  "tp a vr { Count }",
+  "tp b vr { Count }",
+  "tp total vr { Count }",
+  "tp Zero mt (Count) () (value)",
   "",
-  "tp Add mt (self Count) (a Count, b Count) (total Count)",
+  "tp Add mt (Count) (a, b) (total)",
   "",
 ].join("\n");
 
@@ -37,7 +41,7 @@ const ROOT_SOURCE = [
   "tp Program cp {",
   "}",
   "",
-  "tp Run mt (self Program) () () {",
+  "tp Run mt (Program) () () {",
   "    tp total vr { Count }",
   "    Count.Add(Count, Count)(total)",
   "}",
@@ -137,7 +141,7 @@ test("a change to one file compiles that file and the units that name it, and no
   once(SOURCES);
   const changed = {
     ...SOURCES,
-    [LIBRARY]: `${LIBRARY_SOURCE}\ntp Sub mt (self Count) (a Count, b Count) (difference Count)\n`,
+    [LIBRARY]: `${LIBRARY_SOURCE}\ntp difference vr { Count }\ntp Sub mt (Count) (a, b) (difference)\n`,
   };
   const second = once(changed);
   // The library changed, so it and the program that names it are compiled again;
