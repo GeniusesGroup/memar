@@ -3,7 +3,7 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Process_Errors in "modules/process/errors/protocol/errors.kh"
+tp Process_Errors in "modules/process/error/protocol/errors-registry.kh"
 
 tp Domain mt (self Process_Errors) () (s String) {
     CharacterRun_From.FromCharacterRun("Process")(s, VoidError)

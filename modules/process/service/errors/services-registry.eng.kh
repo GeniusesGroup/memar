@@ -3,9 +3,9 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Services_Error_NotFound in "modules/process/services/errors/protocol/errors.kh"
-tp Services_Error_NotProvideIdentifier in "modules/process/services/errors/protocol/errors.kh"
-tp Services_Error_DuplicateIdentifier in "modules/process/services/errors/protocol/errors.kh"
+tp Services_Error_NotFound in "modules/process/service/errors/protocol/errors.kh"
+tp Services_Error_NotProvideIdentifier in "modules/process/service/errors/protocol/errors.kh"
+tp Services_Error_DuplicateIdentifier in "modules/process/service/errors/protocol/errors.kh"
 
 tp Domain mt (self Services_Error_NotFound) () (s String) {
 	CharacterRun_From.FromCharacterRun("Service")(s, VoidError)
