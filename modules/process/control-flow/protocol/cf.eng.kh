@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp CF in "modules/process/control-flow/protocol/cf.kh"
+
+tp Domain mt (CF) () (s String) {
+    CharacterRun_From.FromCharacterRun("Control Flow")(s, VoidError)
+}
+
+tp Summary mt (CF) () (s String) {
+    CharacterRun_From.FromCharacterRun("CF — owner of generic library control-flow methods")(s, VoidError)
+}
+
+tp Overview mt (CF) () (s String) {
+    CharacterRun_From.FromCharacterRun("CF owns generic methods IF, ELSE, Break, Continue, Return, and Halt. Preferred-form branches such as OnTrue/OnFalse live on True/False, not on CF. Bodies are Scope. The compiler does not privilege these method names.")(s, VoidError)
+}
+
+tp Abbreviation mt (CF) () (s String) {
+    CharacterRun_From.FromCharacterRun("CF")(s, VoidError)
+}
+
+tp UserActionNote mt (CF) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (CF) () (s String) {
+    CharacterRun_From.FromCharacterRun("Do not declare twin abstractions for IF/Break/Return; methods on CF are enough. Prefer True.OnTrue / False.OnFalse when the receiver is a truth value.")(s, VoidError)
+}
