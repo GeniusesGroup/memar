@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Quantum_Meet in "modules/math/quantum/protocol/quantum-meet.kh"
+
+tp Domain mt (Quantum_Meet) () (s String) {
+    CharacterRun_From.FromCharacterRun("Quantum")(s, VoidError)
+}
+
+tp Summary mt (Quantum_Meet) () (s String) {
+    CharacterRun_From.FromCharacterRun("Quantum meet — ∧ for subspaces")(s, VoidError)
+}
+
+tp Overview mt (Quantum_Meet) () (s String) {
+    CharacterRun_From.FromCharacterRun("Quantum_Meet is the meet of quantum propositions (intersection of closed subspaces). It is not Boolean AND; distributivity with join may fail.")(s, VoidError)
+}
+
+tp Abbreviation mt (Quantum_Meet) () (s String) {
+    CharacterRun_From.FromCharacterRun("∧")(s, VoidError)
+}
+
+tp UserActionNote mt (Quantum_Meet) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Quantum_Meet) () (s String) {
+    CharacterRun_From.FromCharacterRun("Do not reuse AND from boolean for this role.")(s, VoidError)
+}

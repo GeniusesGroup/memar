@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+tp Domain mt (Boolean) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (Boolean) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean algebra — two-valued combinatorial logic")(s, VoidError)
+}
+
+tp Overview mt (Boolean) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean composes AND, OR, NOT, EXCEPT, XOR, NAND, NOR, XNOR, IMPLIES, Equivalence, and Equal. Connective contracts live in their own files; this abs does not redeclare their methods. Preferred-form OnTrue/OnFalse live on True/False under control flow.")(s, VoidError)
+}
+
+tp Abbreviation mt (Boolean) () (s String) {
+    CharacterRun_From.FromCharacterRun("Bool")(s, VoidError)
+}
+
+tp UserActionNote mt (Boolean) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Boolean) () (s String) {
+    CharacterRun_From.FromCharacterRun("Contracts name Boolean; capsules such as Bool realize one truth value.")(s, VoidError)
+}

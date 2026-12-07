@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp T_Norm in "modules/math/fuzzy/protocol/t-norm.kh"
+
+tp Domain mt (T_Norm) () (s String) {
+    CharacterRun_From.FromCharacterRun("Fuzzy")(s, VoidError)
+}
+
+tp Summary mt (T_Norm) () (s String) {
+    CharacterRun_From.FromCharacterRun("t-norm — fuzzy AND")(s, VoidError)
+}
+
+tp Overview mt (T_Norm) () (s String) {
+    CharacterRun_From.FromCharacterRun("A t-norm combines graded truth degrees conjunctively (the fuzzy analogue of AND). Common examples: minimum, product, Łukasiewicz.")(s, VoidError)
+}
+
+tp Abbreviation mt (T_Norm) () (s String) {
+    CharacterRun_From.FromCharacterRun("AND̃")(s, VoidError)
+}
+
+tp UserActionNote mt (T_Norm) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (T_Norm) () (s String) {
+    CharacterRun_From.FromCharacterRun("Choice of a concrete t-norm family is realization, not a second Type identity.")(s, VoidError)
+}

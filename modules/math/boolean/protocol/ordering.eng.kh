@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Ordering in "modules/math/boolean/protocol/ordering.kh"
+
+tp Domain mt (Ordering) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (Ordering) () (s String) {
+    CharacterRun_From.FromCharacterRun("Ordering — result of a three-way comparison")(s, VoidError)
+}
+
+tp Overview mt (Ordering) () (s String) {
+    CharacterRun_From.FromCharacterRun("Ordering is what Three_Way_Comparison returns: less, equal, or greater. It is not composed into Boolean; Ordered carriers use it through ComparisonOperator.")(s, VoidError)
+}
+
+tp Abbreviation mt (Ordering) () (s String) {
+    CharacterRun_From.FromCharacterRun("ord")(s, VoidError)
+}
+
+tp UserActionNote mt (Ordering) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Ordering) () (s String) {
+    CharacterRun_From.FromCharacterRun("Do not return Three_Way_Comparison from itself; return Ordering.")(s, VoidError)
+}

@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp T_Norm ab
+
+tp T_Norm mt (T_Norm) (T_Norm) (T_Norm)

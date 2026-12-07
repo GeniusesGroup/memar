@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Orthomodular_Lattice in "modules/math/quantum/protocol/orthomodular-lattice.kh"
+
+tp Domain mt (Orthomodular_Lattice) () (s String) {
+    CharacterRun_From.FromCharacterRun("Quantum")(s, VoidError)
+}
+
+tp Summary mt (Orthomodular_Lattice) () (s String) {
+    CharacterRun_From.FromCharacterRun("Orthomodular lattice — quantum propositional algebra")(s, VoidError)
+}
+
+tp Overview mt (Orthomodular_Lattice) () (s String) {
+    CharacterRun_From.FromCharacterRun("An Orthomodular_Lattice carries meet, join, and orthocomplement under orthomodular laws. Every Boolean algebra is orthomodular; the converse fails.")(s, VoidError)
+}
+
+tp Abbreviation mt (Orthomodular_Lattice) () (s String) {
+    CharacterRun_From.FromCharacterRun("OML")(s, VoidError)
+}
+
+tp UserActionNote mt (Orthomodular_Lattice) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Orthomodular_Lattice) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

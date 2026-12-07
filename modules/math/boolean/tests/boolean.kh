@@ -1,0 +1,23 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+BUDGET_SECONDS = 30
+
+// B1 — `Boolean` composes AND, OR, NOT, EXCEPT, XOR, NAND, NOR, XNOR, IMPLIES, Equivalence, Equal.
+// It does not redeclare those methods; contracts live in the connective/Equal files.
+// Decided by: read `boolean.kh` (composition only) and e.g. `and.kh`.
+
+// B2 — `Equal` and `Equivalence` are distinct; no `Logic_` prefix on Equivalence.
+// Decided by: `equal.kh` and `equivalence.kh`.
+
+// B3 — Connective contract shape is `mt (NAME) (NAME) (bool-result)` (NOT unary: `() (bool-result)`),
+// not `mt (NAME) (NAME) (NAME)`.
+// Decided by: read `and.kh` / `not.kh`.
+
+// B4 — `ComparisonOperator` / `Three_Way_Comparison` / `Ordering` are not composed into Boolean;
+// `Ordered` composes `ComparisonOperator`. Three-way returns `Ordering`.
+// Decided by: `comparison-operator.kh`, `three-way-comparison.kh`, `ordered.kh`.
+
+// B5 — No `Logical_Connective` parent abs; no `BiConditional` beside `Equivalence`.
+// Decided by: absence of those files; Equivalence in the Boolean composition list.
+
+// B6 — `True.OnTrue` / `False.OnFalse` take `Scope`; CF methods use `Scope`; no twin IF/Break abs.

@@ -1,0 +1,25 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp bool-result in "modules/math/boolean/primitive/bool-result.kh"
+tp Orthomodular_Lattice in "modules/math/quantum/protocol/orthomodular-lattice.kh"
+tp Compatible in "modules/math/quantum/protocol/compatible.kh"
+tp Quantum_Equal in "modules/math/quantum/protocol/quantum-equal.kh"
+tp Quantum_Meet in "modules/math/quantum/protocol/quantum-meet.kh"
+tp Quantum_Join in "modules/math/quantum/protocol/quantum-join.kh"
+tp Orthocomplement in "modules/math/quantum/protocol/orthocomplement.kh"
+
+tp Quantum_Proposition ab {
+    Orthomodular_Lattice
+    Compatible
+    Quantum_Equal
+}
+
+tp Quantum_Meet mt (Quantum_Proposition) (Quantum_Proposition) (Quantum_Proposition)
+
+tp Quantum_Join mt (Quantum_Proposition) (Quantum_Proposition) (Quantum_Proposition)
+
+tp Orthocomplement mt (Quantum_Proposition) () (Quantum_Proposition)
+
+tp Compatible mt (Quantum_Proposition) (Quantum_Proposition) (bool-result)
+
+tp Quantum_Equal mt (Quantum_Proposition) (Quantum_Proposition) (bool-result)

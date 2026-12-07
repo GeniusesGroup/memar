@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp True in "modules/math/boolean/primitive/true.kh"
+
+tp Domain mt (True) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (True) () (s String) {
+    CharacterRun_From.FromCharacterRun("true — the affirming Boolean value")(s, VoidError)
+}
+
+tp Overview mt (True) () (s String) {
+    CharacterRun_From.FromCharacterRun("True is the Boolean value commonly written true or 1. Preferred-form control flow attaches OnTrue here so a reader sees True.OnTrue(body) instead of a generic CF.IF.")(s, VoidError)
+}
+
+tp Abbreviation mt (True) () (s String) {
+    CharacterRun_From.FromCharacterRun("true")(s, VoidError)
+}
+
+tp UserActionNote mt (True) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (True) () (s String) {
+    CharacterRun_From.FromCharacterRun("OnTrue is a control-flow preferred-form method on True, not a Boolean algebra connective.")(s, VoidError)
+}

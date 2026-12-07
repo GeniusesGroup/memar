@@ -24,14 +24,14 @@ A numeric width is named by its number system and its width in bits: `I` for a s
 
 A width name such as `I32` does not by itself promise how overflow behaves (wrapping, panicking, or saturating), whether a conversion or change of width is implicit, which bounds apply when it is used as an index, or what byte order and alignment serialization uses. Those guarantees belong to the contracts and realizations that own each operation or representation. Nor does the width's Capsule identity promise that it is a zero-cost replacement for a host integer; the [Compiler contract](../computer/compiler/compiler.md#how-a-call-against-a-declared-specification-may-be-served) promises no universal cost or mechanism. A migration from a raw host integer to a named width therefore needs to account for the operations and boundaries it relies on; a spelling change alone does not establish drop-in behavior.
 
-Truth values follow the same split: the capsule of one truth value (1 for true and 0 for false) is distinct from the concept of Boolean truth.
+Truth values follow the same split: the capsule of one truth value (1 for true and 0 for false) is distinct from the concept of Boolean truth. Propositional algebras are sibling modules under this category — classical two-valued under [Boolean](boolean/boolean.md), orthomodular under [Quantum](quantum/quantum.md), graded under [Fuzzy](fuzzy/fuzzy.md). The word *logic* names the discipline, not a catch-all folder.
 
 Four kinds of value are not numeric widths, even where their bits look like one:
 - A complex number is an algebraic concept, not a width; no primitive capsule is a complex width.
 - A width whose size the platform chooses, signed or unsigned, may be declared, and its declaration states that its size is the platform's and that it is error-prone. A translation from a language whose integer size is chosen by the platform does not map onto it silently.
 
 ### Realization membership
-A concept belongs under `modules/math/` when its subject is a mathematical object, structure, relation, or operation, regardless of the representation used to realize it. The category itself declares no child identity; each child module owns that identity. This includes number and truth concepts, and also structures such as sets and graphs. A finite sequence's mathematical definition belongs with its mathematical concept; a concrete array or linked representation belongs with its computer realization.
+A concept belongs under `modules/math/` when its subject is a mathematical object, structure, relation, or operation, regardless of the representation used to realize it. The category itself declares no child identity; each child module owns that identity. This includes number and truth concepts, and also structures such as sets and graphs. Successive finite portions of an ordered enumeration belong with [Pagination](pagination/pagination.md). A finite sequence's mathematical definition belongs with [Sequence](sequence/sequence.md); a concrete array or linked representation belongs with its computer realization.
 
 A concept does not move to Math merely because numbers encode or measure it:
 - a span or an instant of time belongs to `modules/time/` (`modules/time/README.md`);

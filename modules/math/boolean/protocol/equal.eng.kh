@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Equal in "modules/math/boolean/protocol/equal.kh"
+
+tp Domain mt (Equal) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (Equal) () (s String) {
+    CharacterRun_From.FromCharacterRun("Equal — value sameness")(s, VoidError)
+}
+
+tp Overview mt (Equal) () (s String) {
+    CharacterRun_From.FromCharacterRun("Equal decides whether two values are the same under this algebra's notion of sameness. It is not Equivalence of propositions.")(s, VoidError)
+}
+
+tp Abbreviation mt (Equal) () (s String) {
+    CharacterRun_From.FromCharacterRun("=")(s, VoidError)
+}
+
+tp UserActionNote mt (Equal) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Equal) () (s String) {
+    CharacterRun_From.FromCharacterRun("Compose Equal for value comparison; do not reuse Equivalence for that role.")(s, VoidError)
+}

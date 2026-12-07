@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Greater_Than in "modules/math/boolean/protocol/greater-than.kh"
+
+tp Domain mt (Greater_Than) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (Greater_Than) () (s String) {
+    CharacterRun_From.FromCharacterRun("> — greater than")(s, VoidError)
+}
+
+tp Overview mt (Greater_Than) () (s String) {
+    CharacterRun_From.FromCharacterRun("Greater_Than is the comparison commonly written >.")(s, VoidError)
+}
+
+tp Abbreviation mt (Greater_Than) () (s String) {
+    CharacterRun_From.FromCharacterRun(">")(s, VoidError)
+}
+
+tp UserActionNote mt (Greater_Than) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Greater_Than) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

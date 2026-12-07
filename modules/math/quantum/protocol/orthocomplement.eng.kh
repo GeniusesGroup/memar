@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Orthocomplement in "modules/math/quantum/protocol/orthocomplement.kh"
+
+tp Domain mt (Orthocomplement) () (s String) {
+    CharacterRun_From.FromCharacterRun("Quantum")(s, VoidError)
+}
+
+tp Summary mt (Orthocomplement) () (s String) {
+    CharacterRun_From.FromCharacterRun("Orthocomplement — ⊥, not Boolean NOT")(s, VoidError)
+}
+
+tp Overview mt (Orthocomplement) () (s String) {
+    CharacterRun_From.FromCharacterRun("Orthocomplement is orthocomplementation on quantum propositions (orthogonal complement of a subspace). It is not Boolean Negation.")(s, VoidError)
+}
+
+tp Abbreviation mt (Orthocomplement) () (s String) {
+    CharacterRun_From.FromCharacterRun("⊥")(s, VoidError)
+}
+
+tp UserActionNote mt (Orthocomplement) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Orthocomplement) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

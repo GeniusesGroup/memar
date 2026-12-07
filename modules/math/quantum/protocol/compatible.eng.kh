@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Compatible in "modules/math/quantum/protocol/compatible.kh"
+
+tp Domain mt (Compatible) () (s String) {
+    CharacterRun_From.FromCharacterRun("Quantum")(s, VoidError)
+}
+
+tp Summary mt (Compatible) () (s String) {
+    CharacterRun_From.FromCharacterRun("Compatible — simultaneously decidable")(s, VoidError)
+}
+
+tp Overview mt (Compatible) () (s String) {
+    CharacterRun_From.FromCharacterRun("Compatible propositions can be tested together; they generate a Boolean subalgebra. Incompatible pairs are why quantum logic is not Boolean.")(s, VoidError)
+}
+
+tp Abbreviation mt (Compatible) () (s String) {
+    CharacterRun_From.FromCharacterRun("∥")(s, VoidError)
+}
+
+tp UserActionNote mt (Compatible) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Compatible) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

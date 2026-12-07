@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp bool-result in "modules/math/boolean/primitive/bool-result.kh"
+
+tp XOR ab
+
+tp XOR mt (XOR) (XOR) (bool-result)

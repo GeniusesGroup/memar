@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+BUDGET_SECONDS = 30
+
+// Q1 — `Quantum_Proposition` composes Orthomodular_Lattice, Compatible, and Quantum_Equal.
+// Decided by: read `modules/math/quantum/protocol/quantum-proposition.kh`.
+
+// Q2 — `Orthomodular_Lattice` composes Quantum_Meet, Quantum_Join, Orthocomplement.
+// Decided by: read `modules/math/quantum/protocol/orthomodular-lattice.kh`.
+
+// Q3 — Quantum sameness is `Quantum_Equal`, not boolean `Equal` or `Equivalence`.
+// Decided by: `quantum-equal.kh` and `quantum.md` Requirements.
+
+// Q4 — Requirements forbid restoring full meet/join distributivity inside this module.
+// Decided by: `quantum.md` Requirements the protocols must keep.
+
+// Q5 — `Orthomodular_Lattice` and `Quantum_Proposition` carry meet/join/orthocomplement method surfaces.
+// Decided by: read those two protocol files' method declarations.
+
+// Q6 — `Quantum_Proposition` carries Compatible and Quantum_Equal methods returning bool-result.
+// Decided by: `quantum-proposition.kh` method block.
+// Decided by: `quantum-equal.kh` declares `Quantum_Equal`; proposition does not import boolean Equal.

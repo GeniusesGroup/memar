@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+BUDGET_SECONDS = 30
+
+// F1 — `Fuzzy_Truth` composes T_Norm, T_Conorm, Fuzzy_Negation, Fuzzy_Implication, Fuzzy_Equivalence.
+// Decided by: read `modules/math/fuzzy/protocol/fuzzy-truth.kh`.
+
+// F2 — Fuzzy operator abstractions do not import `Boolean`.
+// Decided by: open each of t-norm, t-conorm, fuzzy-negation, fuzzy-implication, fuzzy-equivalence;
+// none contains an `in` of modules/math/boolean.
+
+// F3 — Requirements keep graded carrier, t-norm pair, own negation/implication/equivalence.
+// Decided by: `fuzzy.md` Requirements the protocols must keep.

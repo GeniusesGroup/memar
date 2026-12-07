@@ -1,12 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-// TODO(go-migrate):
-/*
-package math_p
+tp ComparisonOperator in "modules/math/boolean/protocol/comparison-operator.kh"
 
-// Ordered is a constraint that permits any ordered type: any type that supports the operators < <= >= >.
-// If future releases of Go add new ordered types, this constraint will be modified to include them.
-type Ordered interface {
-	Integer | Float | ~string
+tp Ordered ab {
+    ComparisonOperator
 }
-*/

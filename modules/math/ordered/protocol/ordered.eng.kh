@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Ordered in "./ordered.kh"
+
+tp Domain mt (Ordered) () (s String) {
+    CharacterRun_From.FromCharacterRun("Ordered")(s, VoidError)
+}
+
+tp Summary mt (Ordered) () (s String) {
+    CharacterRun_From.FromCharacterRun("Ordered — carrier that admits comparison")(s, VoidError)
+}
+
+tp Overview mt (Ordered) () (s String) {
+    CharacterRun_From.FromCharacterRun("Ordered composes ComparisonOperator (Equal, Greater_Than, Less_Than, Three_Way_Comparison). Boolean truth composes Equal alone; it is not an Ordered carrier.")(s, VoidError)
+}
+
+tp Abbreviation mt (Ordered) () (s String) {
+    CharacterRun_From.FromCharacterRun("Ordered")(s, VoidError)
+}
+
+tp UserActionNote mt (Ordered) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Ordered) () (s String) {
+    CharacterRun_From.FromCharacterRun("Compose Ordered for types that admit < <= >= >; do not force ComparisonOperator onto Boolean.")(s, VoidError)
+}

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp OR in "modules/math/boolean/protocol/or.kh"
+
+tp Domain mt (OR) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (OR) () (s String) {
+    CharacterRun_From.FromCharacterRun("OR — logical disjunction")(s, VoidError)
+}
+
+tp Overview mt (OR) () (s String) {
+    CharacterRun_From.FromCharacterRun("OR is the Boolean operator true when at least one operand is true. The traditional name Disjunction is the Abbreviation.")(s, VoidError)
+}
+
+tp Abbreviation mt (OR) () (s String) {
+    CharacterRun_From.FromCharacterRun("Disjunction")(s, VoidError)
+}
+
+tp UserActionNote mt (OR) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (OR) () (s String) {
+    CharacterRun_From.FromCharacterRun("Contracts and call sites name OR; Disjunction is the traditional Latin synonym kept as Abbreviation.")(s, VoidError)
+}

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp False in "modules/math/boolean/primitive/false.kh"
+
+tp Domain mt (False) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (False) () (s String) {
+    CharacterRun_From.FromCharacterRun("false — the denying Boolean value")(s, VoidError)
+}
+
+tp Overview mt (False) () (s String) {
+    CharacterRun_From.FromCharacterRun("False is the Boolean value commonly written false or 0. Preferred-form control flow attaches OnFalse here so a reader sees False.OnFalse(body) instead of a generic CF.IF.")(s, VoidError)
+}
+
+tp Abbreviation mt (False) () (s String) {
+    CharacterRun_From.FromCharacterRun("false")(s, VoidError)
+}
+
+tp UserActionNote mt (False) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (False) () (s String) {
+    CharacterRun_From.FromCharacterRun("OnFalse is a control-flow preferred-form method on False, not a Boolean algebra connective.")(s, VoidError)
+}

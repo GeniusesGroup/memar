@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Quantum_Proposition in "modules/math/quantum/protocol/quantum-proposition.kh"
+
+tp Domain mt (Quantum_Proposition) () (s String) {
+    CharacterRun_From.FromCharacterRun("Quantum")(s, VoidError)
+}
+
+tp Summary mt (Quantum_Proposition) () (s String) {
+    CharacterRun_From.FromCharacterRun("Quantum proposition (subspace / projection)")(s, VoidError)
+}
+
+tp Overview mt (Quantum_Proposition) () (s String) {
+    CharacterRun_From.FromCharacterRun("A Quantum_Proposition corresponds to a closed subspace or projection in the Birkhoff–von Neumann picture. Its algebra is orthomodular, not Boolean.")(s, VoidError)
+}
+
+tp Abbreviation mt (Quantum_Proposition) () (s String) {
+    CharacterRun_From.FromCharacterRun("P")(s, VoidError)
+}
+
+tp UserActionNote mt (Quantum_Proposition) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Quantum_Proposition) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

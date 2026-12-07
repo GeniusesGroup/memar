@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Fuzzy_Implication in "modules/math/fuzzy/protocol/fuzzy-implication.kh"
+
+tp Domain mt (Fuzzy_Implication) () (s String) {
+    CharacterRun_From.FromCharacterRun("Fuzzy")(s, VoidError)
+}
+
+tp Summary mt (Fuzzy_Implication) () (s String) {
+    CharacterRun_From.FromCharacterRun("Fuzzy IF THEN — graded implication")(s, VoidError)
+}
+
+tp Overview mt (Fuzzy_Implication) () (s String) {
+    CharacterRun_From.FromCharacterRun("Fuzzy_Implication is graded IF THEN, often the residuum of a t-norm — not classical material implication on {true,false} alone.")(s, VoidError)
+}
+
+tp Abbreviation mt (Fuzzy_Implication) () (s String) {
+    CharacterRun_From.FromCharacterRun("→̃")(s, VoidError)
+}
+
+tp UserActionNote mt (Fuzzy_Implication) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (Fuzzy_Implication) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp IMPLIES in "modules/math/boolean/protocol/implies.kh"
+
+tp Domain mt (IMPLIES) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (IMPLIES) () (s String) {
+    CharacterRun_From.FromCharacterRun("IMPLIES — material IF THEN")(s, VoidError)
+}
+
+tp Overview mt (IMPLIES) () (s String) {
+    CharacterRun_From.FromCharacterRun("IMPLIES is material implication (IF THEN) under Boolean algebra. It is not process Break/Continue/Return. The traditional name Conditional is the Abbreviation.")(s, VoidError)
+}
+
+tp Abbreviation mt (IMPLIES) () (s String) {
+    CharacterRun_From.FromCharacterRun("Conditional")(s, VoidError)
+}
+
+tp UserActionNote mt (IMPLIES) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (IMPLIES) () (s String) {
+    CharacterRun_From.FromCharacterRun("Contracts name IMPLIES; Conditional is Abbreviation. Control-flow IF is a different method on CF.")(s, VoidError)
+}

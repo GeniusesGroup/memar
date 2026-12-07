@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Ordering in "modules/math/boolean/protocol/ordering.kh"
+
+tp Three_Way_Comparison ab
+
+tp Three_Way_Comparison mt (Three_Way_Comparison) (Three_Way_Comparison) (Ordering)

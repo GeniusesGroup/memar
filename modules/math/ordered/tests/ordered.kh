@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+BUDGET_SECONDS = 30
+
+// O1 — `Ordered` composes `ComparisonOperator`.
+// Decided by: read `modules/math/ordered/protocol/ordered.kh`.
+
+// O2 — `Boolean` does not compose `ComparisonOperator`.
+// Decided by: read `modules/math/boolean/protocol/boolean.kh` composition block.
+
+// O3 — `Signed`, `Unsigned`, and `Float` compose `Ordered` and declare Equal, Greater_Than, Less_Than methods.
+// Decided by: read those three protocol files.

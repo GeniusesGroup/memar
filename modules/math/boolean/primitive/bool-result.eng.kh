@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp bool-result in "modules/math/boolean/primitive/bool-result.kh"
+
+tp Domain mt (bool-result) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (bool-result) () (s String) {
+    CharacterRun_From.FromCharacterRun("bool-result — Boolean connective result without import cycle")(s, VoidError)
+}
+
+tp Overview mt (bool-result) () (s String) {
+    CharacterRun_From.FromCharacterRun("bool-result is the influenced type Boolean connective methods return so Equal and other contracts need not import the Boolean abstraction and create a cycle.")(s, VoidError)
+}
+
+tp Abbreviation mt (bool-result) () (s String) {
+    CharacterRun_From.FromCharacterRun("bool-result")(s, VoidError)
+}
+
+tp UserActionNote mt (bool-result) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (bool-result) () (s String) {
+    CharacterRun_From.FromCharacterRun("Use as connective result type; do not invent a parallel Boolean return capsule.")(s, VoidError)
+}

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp XNOR in "modules/math/boolean/protocol/xnor.kh"
+
+tp Domain mt (XNOR) () (s String) {
+    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+}
+
+tp Summary mt (XNOR) () (s String) {
+    CharacterRun_From.FromCharacterRun("XNOR — exclusive-nor")(s, VoidError)
+}
+
+tp Overview mt (XNOR) () (s String) {
+    CharacterRun_From.FromCharacterRun("XNOR is true when both operands are alike. Related to Equivalence as a gate.")(s, VoidError)
+}
+
+tp Abbreviation mt (XNOR) () (s String) {
+    CharacterRun_From.FromCharacterRun("Xnor")(s, VoidError)
+}
+
+tp UserActionNote mt (XNOR) () (s String) {
+    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+}
+
+tp DevActionNote mt (XNOR) () (s String) {
+    CharacterRun_From.FromCharacterRun("Contracts name XNOR.")(s, VoidError)
+}

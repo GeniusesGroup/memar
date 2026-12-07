@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Fuzzy_Equivalence ab
+
+tp Fuzzy_Equivalence mt (Fuzzy_Equivalence) (Fuzzy_Equivalence) (Fuzzy_Equivalence)
