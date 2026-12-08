@@ -20,6 +20,6 @@ def trash(paths) -> None:
             raise TrashFailed(str(stopped.code)) from None
 
 def describe(verbs):
-    parser = verbs.add_parser('trash', help='move paths to the recycle bin, never delete them', description='Move each PATH to the OS recycle bin / Trash instead of deleting it permanently.')
+    parser = verbs.add_parser('trash', help='move paths to the recycle bin, never delete them', description='Move each PATH to the OS recycle bin / Trash instead of deleting it permanently. For a path a git repository tracks, use git_remove instead: it trashes and stages the disappearance together; this verb alone leaves the index claiming the path.')
     parser.add_argument('paths', nargs='+', type=Path)
     return guarded(lambda a: trash(a.paths))

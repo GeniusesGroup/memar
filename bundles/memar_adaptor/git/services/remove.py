@@ -36,6 +36,6 @@ def remove(paths: tuple[Path, ...], /, *, repository: Path) -> None:
 declare = import_module('modules.process.service.primitive.declaration').declare
 DECLARATIONS = (
     declare(remove, name='remove', summary='trash working-tree path then git add -u (never git rm)',
-            description='Stop tracking each PATH without deleting it: the file goes to the recycle\nbin, so it is still there if it turns out to be needed, and its\ndisappearance is staged.',
+            description='Stop tracking each PATH without deleting it: the file goes to the recycle\nbin, so it is still there if it turns out to be needed, and its\ndisappearance is staged. This is the retirement verb for tracked paths;\ndo not call fs_trash on them first. Close the staged disappearance with\nthe task\'s commit; after that commit the path must not still show as\ndeleted in the working tree.',
             help={'paths': 'paths to remove, relative to the repository or absolute', 'repository': 'the repository to act on, by a folder in it; the folder this runs from is never read'}),
 )

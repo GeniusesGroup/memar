@@ -7,7 +7,7 @@ A rule of this repository for the shape of a task's commits. The statements are 
 
 ## The rule
 - **A commit made by mistake or left incomplete, before it is pushed, is amended or folded,** and is not followed by a second commit.
-- **After committing, the status is read:** a file the same task staged and left out is a defect.
+- **After committing, the status is read:** a file the same task staged and left out is a defect; a path this step meant to remove or rename that still shows as deleted or unstaged is likewise a defect.
 - **Commits are grouped by top folder and are few,** since each costs history and review.
 - **A move that git must record as a rename is committed alone,** as a pure move with no other edit, so that git sees a rename and not a deletion and an addition; the repairs the move makes necessary follow in a later commit.
 
