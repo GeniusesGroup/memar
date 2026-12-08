@@ -13,7 +13,7 @@ sys.dont_write_bytecode = True
 Catalog = import_module('modules.knowledge.content.primitive.catalog').Catalog
 BUDGET_SECONDS = 10
 FOLDER = TESTS.parent / 'primitive'
-CATALOG = Catalog(FOLDER, 'decision-field')
+CATALOG = Catalog(['.'.join(path.relative_to(TOP).with_suffix('').parts) for path in sorted(FOLDER.glob('*.py')) if not path.name.startswith('_')], 'decision-field')
 NAMES = ('Decided', 'Reason', 'Options', 'Confidence', 'Approved by')
 
 class DecisionFieldPins(unittest.TestCase):

@@ -13,7 +13,7 @@ This document is the executable plan for running Khayyam source on any JavaScrip
 Khayyam is specified but not executable: no lexer, frontend, or backend exists in this repository yet, and the `.kh` library sources under `modules/` cannot run until a toolchain exists to compile them. Without a written plan that fixes placement, scope, order, and cache behavior before code, each session would re-derive those choices — and the fast path would risk becoming an unprincipled one.
 
 ### Methodology
-The plan follows memar's ordering discipline: modeling output and readiness review precede implementation code ([Modeling Before Implementation](../../modules/knowledge/modeling/modeling.md)); the pipeline shape comes from the Compiler and Runtime protocols rather than from ad-hoc design; scope was chosen among explicit alternatives (core-then-bootstrap vs. demo-with-simulated-control-flow vs. full-language) with the rejected alternatives recorded in the handoff. Milestones are ordered so each ends in inspectable running feedback.
+The plan follows memar's ordering discipline: modeling output and readiness review precede implementation code ([Modeling Before Implementation](../../modules/mind/modeling/modeling.md)); the pipeline shape comes from the Compiler and Runtime protocols rather than from ad-hoc design; scope was chosen among explicit alternatives (core-then-bootstrap vs. demo-with-simulated-control-flow vs. full-language) with the rejected alternatives recorded in the handoff. Milestones are ordered so each ends in inspectable running feedback.
 
 ## Explanation
 ### Goal

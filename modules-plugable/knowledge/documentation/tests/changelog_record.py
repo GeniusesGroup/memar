@@ -62,6 +62,28 @@ class WhoIsWho(Scratch):
         self.assertFalse(record.is_ai_author('ghost', self.sections))
         self.assertFalse(record.is_ai_author(None, self.sections))
 
+    def test_repeated_contributor_reads_reuse_file_content(self) -> None:
+        path = self.root / 'other.md'
+        path.write_text(CONTRIBUTORS, encoding='utf-8', newline='\n')
+        original_text = Path.read_text
+        original_bytes = Path.read_bytes
+        reads = {'text': 0, 'bytes': 0}
+
+        def count_text(file: Path, *args, **kwargs):
+            reads['text'] += 1
+            return original_text(file, *args, **kwargs)
+
+        def count_bytes(file: Path, *args, **kwargs):
+            reads['bytes'] += 1
+            return original_bytes(file, *args, **kwargs)
+
+        with unittest.mock.patch.object(Path, 'read_text', count_text), unittest.mock.patch.object(Path, 'read_bytes', count_bytes):
+            first = record.contributor_sections(path)
+            second = record.contributor_sections(path)
+
+        self.assertEqual(second, first)
+        self.assertEqual(reads['text'] + reads['bytes'], 1)
+
 
 class AiOnlyChangelogs(Scratch):
 

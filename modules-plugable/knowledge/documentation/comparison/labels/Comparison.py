@@ -6,7 +6,7 @@ from modules.knowledge.content.labels.Topic import Label_Topic
 
 class Label_Comparison(DeclaredLabel):
     title = 'comparison'
-    id = '019c5fe2-457a-7b1d-8df0-2aa1256d667b'
+    id = '20260215-T055950.394002845Z-8DF02AA1256D667B'
     labels = (Label_Topic,)
 
     @classmethod

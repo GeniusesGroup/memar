@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_User_Identifier in "modules/identity/user/protocol/identifier.observers.kh"
+tp AI_Transform_Output_Contents in "modules/mind/model/services/transform/protocol/output-contents.kh"
+tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
+
+tp Materialize_Transform_Outputs_Request ab {
+    Process_Request
+    AI_Transform_Output_Contents
+    Content_Identifiers
+    Observer_User_Identifier
+}
+
+tp GetGeneratedContentIdentifiers mt (Materialize_Transform_Outputs_Request) () (identifiers Content_Identifiers)
+tp GetCreatorIdentifier mt (Materialize_Transform_Outputs_Request) () (creator User_Identifier)

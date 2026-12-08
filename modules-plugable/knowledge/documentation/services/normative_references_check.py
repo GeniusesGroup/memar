@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules-plugable/knowledge/documentation/services/normative_references_check.py — what `memar content check` reports of a normative-references list.
+"""modules-plugable/knowledge/documentation/services/normative_references_check.py — what `memar content_check` reports of a normative-references list.
 
 The governance report of the rule
 [Normative References](../../../../modules/knowledge/content/rules/normative_references/normative_references.md):
@@ -48,8 +48,8 @@ read_list = _m_normative_references.read_list
 from modules.computer.software.edges.manifest.services.preferences import preferences_path
 _m_normative_references = import_module('modules-plugable.knowledge.documentation.services.normative_references')
 normative_reference_places = _m_normative_references.normative_reference_places
-_m_task_kind = import_module('modules.management.task.labels.task_kind')
-TaskKind = _m_task_kind.TaskKind
+_m_acts = import_module('modules.management.agency.labels.acts')
+Acts = _m_acts.Acts
 OUTSIDE_WARNING = 'not read: outside the declared places'
 CHANGED = 'changed since reviewed: re-read the section, then update the hash; if the section was split, add an entry for each part the act must read'
 EVERY_ACT_REFUSED = 'refused: the every-act sections cannot be dropped'
@@ -94,7 +94,7 @@ def list_problems(path: Path, root: Path) -> list[str]:
     if word is None or place is None:
         return []
     problems: list[str] = []
-    known = (EVERY_ACT, *TaskKind.titles())
+    known = (EVERY_ACT, *Acts.titles())
     if word not in known:
         problems.append(f"the list's word '{word}' names no kind; the words are {', '.join(known)}")
     named = every_act = None
@@ -127,7 +127,7 @@ def list_problems(path: Path, root: Path) -> list[str]:
             continue
         now = current_hash(entry)
         if entry.reviewed is None:
-            problems.append(f"{line}: no review mark: read the section, then end the entry with `{REVIEWED_MARK} {now}`, the hash `memar content get-section FILE '#anchor' --hash` prints")
+            problems.append(f"{line}: no review mark: read the section, then end the entry with `{REVIEWED_MARK} {now}`, the hash `memar content_get_section FILE '#anchor' --hash` prints")
         elif entry.reviewed != now:
             problems.append(f'{line}: {CHANGED} (it is {now} now)')
     return problems

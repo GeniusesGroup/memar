@@ -37,8 +37,8 @@ A report content is scratch, like the plan, and goes with its folder: what lasts
 is routed by closing by type.
 """
 from __future__ import annotations
-from modules.knowledge.label.labels.Status import Label_Status
 from importlib import import_module
+Label_Status = import_module('modules-plugable.knowledge.label.status.labels.Status').Label_Status
 from pathlib import Path
 files = import_module('modules-plugable.management.task.services.task_memory')
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
@@ -62,7 +62,7 @@ def report_skeleton(task: str, title: str | None=None) -> str:
     record so that a reader finds it inside the document rather than by
     reading the name of the folder the record sits in
     ([Documentation — Report](../facet.md)).
-    The task holds its Status in `task.yaml`; the report does not repeat it.
+    The task holds its Status on the project's graph; the report does not repeat it.
     """
     front = ['---', f'{ReportKey.ID.written}: {task}', *([f'{ReportKey.TITLE.written}: {title}'] if title else []), '---']
     return '\n'.join([*front, f'# {REPORT.heading}', '', *(f'## {part}' for part in REPORT.parts)]) + '\n'
@@ -78,7 +78,7 @@ def _front(lines: list[str]) -> dict[str, str]:
 def read_report_status(folder: Path) -> str:
     """Status still written in an old-shape report front matter, if any; empty for a new-shape report and when none.
 
-    A task's lifecycle Status is the task's fact in `task.yaml`, not the report's. This
+    A task's lifecycle Status is read from the project's graph, not the report's. This
     reader remains only so old-shape records and shape checks can see a
     Status line left in an earlier report content; Complete and Depends_on do
     not use it.

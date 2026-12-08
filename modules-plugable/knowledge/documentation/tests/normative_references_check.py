@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for what `memar content check` reports of a normative-references list, in `modules-plugable/knowledge/documentation/services/normative_references_check.py`.
+"""Tests for what `memar content_check` reports of a normative-references list, in `modules-plugable/knowledge/documentation/services/normative_references_check.py`.
 
     python modules-plugable/knowledge/documentation/tests/normative_references_check.py
 
@@ -84,12 +84,12 @@ list_drops = _m_normative_references_check.list_drops
 list_problems = _m_normative_references_check.list_problems
 list_warnings = _m_normative_references_check.list_warnings
 from modules.computer.software.edges.manifest.services.preferences import preferences_path, preferences_text
-_m_task_kind = import_module('modules.management.task.labels.task_kind')
-TaskKind = _m_task_kind.TaskKind
+_m_acts = import_module('modules.management.agency.labels.acts')
+Acts = _m_acts.Acts
 ROOT = SCRIPTS.parent.parent
 DOC = '# Doc\n\n## Abstract\nDOC-ABSTRACT\n\n## One\nONE-TEXT\n\n## Two\nTWO-TEXT\n'
 UP = '../../../../../'
-WORD = TaskKind.DESIGN.title
+WORD = Acts.DESIGN.title
 
 class Fixture(unittest.TestCase):
 
@@ -124,7 +124,7 @@ class Word(Fixture):
         found = self.problems('modelling', self.entry('two'))
         self.assertEqual(len(found), 1, found)
         self.assertIn("'modelling' names no kind", found[0])
-        for word in (EVERY_ACT, *TaskKind.titles()):
+        for word in (EVERY_ACT, *Acts.titles()):
             self.assertIn(word, found[0])
 
     def test_a_kinds_list_and_the_every_act_list_are_not(self) -> None:

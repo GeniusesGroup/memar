@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Plan_Registry in "modules-plugable/knowledge/documentation/plan/services/plan-registry/protocol/plan-registry.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Plan_Registry) () (str) {
+    CharacterRun_From.FromCharacterRun("Plan")(str, VoidError)
+}
+
+tp Summary mt (Plan_Registry) () (str) {
+    CharacterRun_From.FromCharacterRun("Builds the registry of labels a plan of a project may carry")(str, VoidError)
+}
+
+tp Overview mt (Plan_Registry) () (str) {
+    CharacterRun_From.FromCharacterRun("The kinds a plan carries and the plain labels of its acts, and with a project the labels its modules declare, each with the place that declares it. It is read once by a command and given as a parameter to whatever needs it. It keeps no answer: what to keep, and for how long, is the SDK's, so a declaration written between two reads is seen by the second.")(str, VoidError)
+}
+
+tp UserActionNote mt (Plan_Registry) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Plan_Registry) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

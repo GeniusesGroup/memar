@@ -107,7 +107,7 @@ Not every sequence of facts is a graph. Forcing a graph view where the natural a
 
 Prefer a **time-series** (or another non-graph) structure when **most** of the following hold:
 
-- Each new fact is meaningful on its own and does **not** primarily mean “this vertex is related to that vertex” ([Modeling → Modeling State Change as Events](../../../modules/knowledge/modeling/modeling.md#modeling-state-change-as-events-not-destructive-updates) — inherently time-series readings).
+- Each new fact is meaningful on its own and does **not** primarily mean “this vertex is related to that vertex” ([Modeling → Modeling State Change as Events](../../../modules/mind/modeling/modeling.md#modeling-state-change-as-events-not-destructive-updates) — inherently time-series readings).
 - The dominant query is a **time range** (or latest-N) on one stream, not “sides of relation R from vertex V” in both directions.
 - Maintaining a reverse edge would be noise: nothing asks “which streams mention this sample?” as a first-class neighbour read.
 
@@ -146,7 +146,7 @@ The retained runtime has structured match and path query implementations over it
 No caller-facing pattern, path, or expansion Service is declared. The previous query values used storage buffers and side references, and no production domain caller consumes them. A future query capability must name the graph by Graph_Identifier, use core graph identities, and specify ordering, limits, and refusal behavior in its own Service Request and Response. A text syntax may compile to those typed requests only after their semantics are settled.
 
 ### Inherited graph languages are references, not authority
-GQL, openCypher, SQL/PGQ, Gremlin and kin are **evidence of repeated needs**, not models to copy wholesale ([Resist defaults that arrive with the medium](../../../modules/knowledge/cognition/cognition.md#resist-defaults-that-arrive-with-the-medium)). Weaknesses to keep out of Memar’s protocol:
+GQL, openCypher, SQL/PGQ, Gremlin and kin are **evidence of repeated needs**, not models to copy wholesale ([Resist defaults that arrive with the medium](../../../modules/mind/cognition/cognition.md#resist-defaults-that-arrive-with-the-medium)). Weaknesses to keep out of Memar’s protocol:
 
 | Inherited habit | Why it fails Memar | What we do instead |
 | --- | --- | --- |

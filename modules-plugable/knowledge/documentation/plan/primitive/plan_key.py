@@ -13,6 +13,5 @@ class PlanKey(RecordKeySet):
     PROJECT = RecordKey('project', f'the git top-level of the folder {ProjectName.FLAG} or {ProjectPath.FLAG} names, else that folder')
     PARENT = RecordKey('parent', 'ID of the task this one came from, with --parent')
     CONVERSATION = RecordKey('conversation', 'the id of the first task of the conversation, with --parent')
-    PRIORITY = RecordKey('priority', 'N, with --priority')
-    LABELS = RecordKey('labels', "the written form of this content record's label edges: a block, one `- KIND: WORD` line a label, with --label KIND=WORD (Topic, TaskKind, …); Status-kind lifecycle of the task stays on the task node", 'Labels')
+    LABELS = RecordKey('labels', "legacy task-plan front matter read only by the migration; new labels are attached to Content identifiers with Label services", 'Labels')
     DEPENDS_ON = RecordKey('depends_on', 'ID, ID, ...: the tasks that must be Complete before this one can start, each an id or project/id; while one is not, this task is Blocked')

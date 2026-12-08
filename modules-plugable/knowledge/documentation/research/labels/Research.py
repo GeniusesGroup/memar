@@ -3,17 +3,17 @@
 from __future__ import annotations
 from importlib import import_module
 from modules.knowledge.label.primitive.declared_label import DeclaredLabel
-from modules.identity.thing.labels.Active import Label_Active
-from modules.identity.thing.labels.Paused import Label_Paused
-from modules.identity.thing.labels.Complete import Label_Complete
-from modules.identity.thing.labels.Withdrawn import Label_Withdrawn
+Label_Active = import_module('modules-plugable.knowledge.label.status.labels.Active').Label_Active
+Label_Paused = import_module('modules-plugable.knowledge.label.status.labels.Paused').Label_Paused
+Label_Complete = import_module('modules-plugable.knowledge.label.status.labels.Complete').Label_Complete
+Label_Withdrawn = import_module('modules-plugable.knowledge.label.status.labels.Withdrawn').Label_Withdrawn
 Label_DocumentKind = import_module(
     'modules-plugable.knowledge.documentation.labels.DocumentKind'
 ).Label_DocumentKind
 
 class Label_Research(DeclaredLabel):
     title = 'Research'
-    id = '01a14a04-653a-7a01-8a01-000000000005'
+    id = '20261017-T131924.474002561Z-8A01000000000005'
     labels = (Label_DocumentKind,)
 
     @classmethod
@@ -22,4 +22,4 @@ class Label_Research(DeclaredLabel):
 
     @classmethod
     def Overview(cls) -> str:
-        return 'A research task; the task holds Status of the inquiry.'
+        return 'A research content: may sit on a task timeline or belong to a module; not a task of its own.'

@@ -2,9 +2,11 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
 from __future__ import annotations
+from importlib import import_module
 import os
 import re
 from pathlib import Path
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 MODULE_LAYERS = ('modules', 'modules-plugable', 'bundles')
 NOT_A_MODULE_PARENT = 'rules'
 IMPORT_LINE = re.compile('^\\s*(?:tp|vr)\\s+\\w+\\s+in\\s+"([^"]+)"', re.MULTILINE)
@@ -51,11 +53,11 @@ def khayyam_files(module: Path, cache: dict) -> list[Path]:
     return cache[key]
 
 
-def _khayyam_text(path: Path, cache: dict) -> str:
+def _khayyam_text(path: Path, cache: dict, root: Path) -> str:
     key = ('document-module-text', str(path))
     if key not in cache:
         try:
-            cache[key] = path.read_text(encoding='utf-8-sig')
+            cache[key] = _m_fs_storage.Storage_File(path, watch_root=root).get_file_data().decode('utf-8-sig')
         except (OSError, UnicodeDecodeError):
             cache[key] = ''
     return cache[key]
@@ -71,7 +73,7 @@ def declared_names(module: Path, root: Path, cache: dict) -> dict[str, Path]:
         names: dict[str, Path] = {}
         for path in khayyam_files(module, cache):
             depth = 0
-            for line in _without_comments(_khayyam_text(path, cache)).splitlines():
+            for line in _without_comments(_khayyam_text(path, cache, root)).splitlines():
                 declared = DECLARATION_LINE.match(line)
                 if declared and depth == 0:
                     names.setdefault(declared.group(1).lower(), path)
@@ -97,7 +99,7 @@ def imported_modules(module: Path, root: Path, cache: dict) -> set[Path] | None:
         else:
             imported: set[Path] = set()
             for path in files:
-                for target in IMPORT_LINE.findall(_khayyam_text(path, cache)):
+                for target in IMPORT_LINE.findall(_khayyam_text(path, cache, root)):
                     other = module_of(root / target, root, cache)
                     if other is not None and other != module:
                         imported.add(other)

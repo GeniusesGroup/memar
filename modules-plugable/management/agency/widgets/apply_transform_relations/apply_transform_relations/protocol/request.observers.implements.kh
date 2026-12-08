@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
+tp Observer_Request_Apply_Transform_Relations in "modules-plugable/management/agency/widgets/apply_transform_relations/apply_transform_relations/protocol/request.observers.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp DeclaredAbstractions mt (Observer_Request_Apply_Transform_Relations) () (abstractions Abstractions) {
+    abstractions.Push(Observer_Request)(VoidError)
+}

@@ -12,7 +12,7 @@ content of kind report.
 from __future__ import annotations
 from importlib import import_module
 from machine.plugable_import import load as plugable_load
-from modules.knowledge.label.labels.Status import Label_Status
+Label_Status = import_module('modules-plugable.knowledge.label.status.labels.Status').Label_Status
 import sys
 import tempfile
 import unittest

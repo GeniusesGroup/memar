@@ -13,7 +13,7 @@ sys.dont_write_bytecode = True
 Catalog = import_module('modules.knowledge.content.primitive.catalog').Catalog
 BUDGET_SECONDS = 10
 FOLDER = TESTS.parent / 'primitive'
-CATALOG = Catalog(FOLDER, 'question-field')
+CATALOG = Catalog(['.'.join(path.relative_to(TOP).with_suffix('').parts) for path in sorted(FOLDER.glob('*.py')) if not path.name.startswith('_')], 'question-field')
 NAMES = ('Heading', 'State', 'Options', 'Anchor', 'Blocks', 'Asked')
 
 class QuestionFieldPins(unittest.TestCase):
@@ -46,7 +46,7 @@ class QuestionFieldPins(unittest.TestCase):
         self.assertIsNone(CATALOG.read('no such heading'))
 
     def test_four_carry_the_label_warned(self) -> None:
-        self.assertEqual(Catalog(FOLDER, 'warned').headings(), ('State', 'Options', 'Anchor', 'Blocks'))
+        self.assertEqual(Catalog(['.'.join(path.relative_to(TOP).with_suffix('').parts) for path in sorted(FOLDER.glob('*.py')) if not path.name.startswith('_')], 'warned').headings(), ('State', 'Options', 'Anchor', 'Blocks'))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -31,7 +31,7 @@ The task's identifier is not a field of the plan: the task is the timeline that 
 Each round of critique can end in a separate plan, so one task may hold several; the same holds for its reports ([Report → Rounds](../report/facet.md#rounds)). The owner ruled so on 2026-10-23.
 
 - **A plan is a content and is never overwritten or removed.** A later plan is one more content in the same timeline, so each round keeps its own history and nothing else needs to record it.
-- **The current plan is the latest of its kind.** A reader that wants one plan reads the current one; a reader that wants the history reads the timeline.
+- **The current plan is the terminal current Content on its `supersedes` line.** Timeline order tells when a Plan was placed; it does not by itself make an earlier Plan inactive. A revised Plan is a new Content that explicitly supersedes the previous Plan through Thing, accounts for work already produced, and tells each existing work path whether it stops or continues. Readers resolve the line with Content.Resolve_Content_Line and treat superseded Plans as history, not active instructions, unless the successor carries those instructions forward. A reader that wants the history reads the Timeline.
 - **A change to a finished task is a round or a new task by what it changes.** If the request and the check the task was agreed with are unchanged, the work was not done as asked, and the change is another round of the same task: a new plan and later a new report. If the request or the check changes, it is a new task, with an edge to the one it follows.
 
 ### Reader relationship
@@ -55,8 +55,8 @@ Each requirement is decidable from a stated input by a party that did not write 
 3. **A task may hold several plans, and a plan is never rewritten into an earlier one** ([Rounds](#rounds)).
 4. **A plan receives no record beside it** ([No Record Is Written Beside a Document](../rules/no-record-beside-a-document/no-record-beside-a-document.md)).
 
-### What the plan facet keeps beside the shape
-The plan facet owns which acts a plan may carry and the refusal text ([plan_acts](services/plan_acts.py)), the readers of a plan's front matter ([plan_front](services/plan_front.py)), the registry of the declared labels built once by a command and passed down, with no cache ([plan_registry](services/plan_registry.py)) and the widget that applies the acts policy and then resolves a written label ([plan_label](widgets/plan_label.py)). A cache of the declarations is the SDK's, not the facet's.
+### Labels on a plan
+A plan's template kind is `plan`; an act such as design or implement is a Label attached to the plan Content identifier. The plan facet does not declare which acts are valid and does not parse Label values from the text or front matter. Label owns resolution and the policy that permits a Label on a Content identifier. A task-opening or plan-writing flow supplies the requested Labels separately and attaches them through Label services before placing the Content on the task timeline. Legacy plan front matter is read only by the temporary task-content migration; ordinary plan readers never fall back to it, and a later release removes that decoder after migration verification.
 
 ### Why plan and report stay separate
 The plan and the report are two kinds and not one, on the attribute where they do not overlap: the place each is consumed. A plan is read before any work exists, to begin it; a report is read after, to account for it. They are written by different acts at different moments. They are kept apart even though they may share a type for their shape, because a shape is code and is shared without sharing a responsibility.

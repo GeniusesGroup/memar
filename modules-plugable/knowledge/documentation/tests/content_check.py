@@ -2,6 +2,7 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
 from __future__ import annotations
+from contextlib import redirect_stdout
 from importlib import import_module
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
@@ -10,6 +11,7 @@ NEVER_COPIED_PATTERNS = _m_copy_excluded.NEVER_COPIED_PATTERNS
 _m_repository = import_module('bundles.memar.services.location.repository')
 memar_repository = _m_repository
 enclosing_repository = _m_repository.enclosing_repository
+from io import StringIO
 import sys
 import tempfile
 import unittest
@@ -327,6 +329,41 @@ class MemarRulesAutoDetect(RepositoryFixture):
         inside.write_bytes(inside.read_bytes().rstrip(b'\n'))
         self.assertTrue(content_check.check_file(inside, {}, True, root=self.root))
         self.assertTrue(content_check.check_file(inside, {}, False, root=self.root))
+
+class CheckReportsOnInvocationStdout(LinkFixture):
+    """Check the CLI request boundary from Server Answers Requests Only."""
+
+    TIER = 'system'
+    SUBPROCESS_COUNT = 0
+    WRITES_FILES = True
+    WAITS_ON_CLOCK = False
+
+    def test_clean_and_failing_cli_checks_report_on_request_stdout(self) -> None:
+        from unittest.mock import patch
+        from bundles.memar.services.update.services.daily import OPT_OUT_VARIABLE
+        from bundles.memar_adaptor.cli import handler
+
+        process_stdout = StringIO()
+        cases = (
+            ('clean.txt', 'clean\n', 0, '\nchecked 1 file, 0 problems\n'),
+            ('bad.txt', 'missing newline', 1,
+             'bad.txt:\n  - no newline at end of file\n\nchecked 1 file, 1 problem\n'),
+        )
+        for name, body, status, report in cases:
+            with self.subTest(file=name):
+                path = self.write(name, body)
+                with patch.object(content_check, 'content_root', return_value=self.root), redirect_stdout(process_stdout):
+                    answer = handler.answer({
+                        'argv': ['content_check', '--memar-rules', str(path)],
+                        'cwd': str(self.root),
+                        'env': {OPT_OUT_VARIABLE: '1'},
+                    })
+
+                self.assertEqual(answer['stderr'], '')
+                self.assertEqual(answer['status'], status)
+                self.assertEqual(answer['stdout'], report)
+
+        self.assertEqual(process_stdout.getvalue(), '')
 
 class OwedMarkIsAHint(LinkFixture):
 

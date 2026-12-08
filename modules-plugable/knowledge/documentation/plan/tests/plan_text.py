@@ -28,24 +28,11 @@ What is pinned, and what each pin is for:
   ShapeProblem    A plan in an earlier shape (lower-case keys, a body `Status:`
                   line, the old words, no front matter Status beside a body
                   line) is named, with where today's shape is shown
-                  (`memar task ensure --help`) and no conversion script; a
+                  (`memar task_ensure --help`) and no conversion script; a
                   plan in today's shape, and one with no front matter, are not.
-  WritersRefuse   Setting a status or a topic on a plan in an
-                  earlier shape is refused with that message and the plan is
-                  left byte for byte; on today's shape only the line set
-                  changes.
   Complete        Only the word complete is finished.
   Title           A title is one line, and required where the caller says so.
-  Kind            A plan's kind is one of the kinds `modules/management/task/labels/task_kind.py`
-                  lets a plan carry, and one it does not let a plan carry is
-                  refused with the reason. The kind is only where the model a
-                  task needs starts (`MODEL_RULE`); a plan with several kinds
-                  reads as its first that is not `mechanical`. A new plan writes it
-                  only when given; one set later replaces the key or adds it
-                  at the end of the front matter and leaves every other line
-                  as written; a word outside the list, so a misspelling is
-                  never read as the mechanical kind, is refused; a plan with a
-                  hand-written kind outside the list still reads as written.
+  Labels          A new plan never writes Labels in its text; labels are attached to its Content identifier.
   Rewrite         Setting a status while another writer changes
                   the plan keeps both changes, not only the last; a status set
                   on the expectation that it is still one it was is refused,
@@ -57,7 +44,7 @@ Usage is the interface. Do not duplicate these recipes as prose catalogs.
 from __future__ import annotations
 from importlib import import_module
 from machine.plugable_import import load as plugable_load
-from modules.knowledge.label.labels.Status import Label_Status
+Label_Status = import_module('modules-plugable.knowledge.label.status.labels.Status').Label_Status
 import sys
 import tempfile
 import unittest
@@ -71,21 +58,11 @@ sys.dont_write_bytecode = True
 Label_Plan = plugable_load('knowledge.documentation.plan.labels.Plan').Label_Plan
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
-task_files = import_module('modules-plugable.management.task.services.task_files')
 
-def stores_over(path):
-    return task_files.stores_at(Path(path).parent)
 task_plan = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
-task_plan_status = import_module('modules-plugable.management.task.services.plan_status')
-task_plan_labels = import_module('modules-plugable.management.task.services.plan_labels')
-from modules.knowledge.label.primitive.label import Label, Labels, new_id
-_m_task_kind = import_module('modules.management.task.labels.task_kind')
-task_kind_module = _m_task_kind
-DESIGN = next((d.label for d in task_kind_module.LABEL_KIND.closed if d.label.title == 'design'))
-MECHANICAL = next((d.label for d in task_kind_module.LABEL_KIND.closed if d.label.title == 'mechanical'))
+DESIGN = import_module('modules.management.agency.labels.Design').Label_Design.as_label
 _m_plan_key = import_module('modules-plugable.knowledge.documentation.plan.primitive.plan_key')
 PlanKey = _m_plan_key.PlanKey
-TaskKind = _m_task_kind.TaskKind
 TITLE = 'Parse the header'
 OPENED = '2026-10-01T00:00:00Z'
 TASK = '20261001T000000Z-1-0'
@@ -140,6 +117,12 @@ class Skeleton(Fixture):
         self.assertEqual(front[PlanKey.PARENT.key], 'P-1')
         self.assertEqual(front[PlanKey.CONVERSATION.key], 'C-0')
 
+    def test_a_new_plan_never_embeds_label_text(self) -> None:
+        given = task_plan.plan_skeleton(TASK, TITLE, OPENED, Path('/work'))
+        self.assertNotIn('Labels', given)
+        self.assertNotIn('Kind:', given)
+        self.assertNotIn('Act:', given)
+
 class ReadsTodaysShape(Fixture):
 
     def test_the_front_matter_status_is_the_plans_in_any_case_and_an_unknown_one_as_written(self) -> None:
@@ -185,7 +168,7 @@ class ShapeProblem(Fixture):
                 found = self.problem(text)
                 self.assertIsNotNone(found)
                 self.assertIn(task_plan.EARLIER_SHAPE_REMEDY, found)
-                self.assertIn('memar task ensure --help', found)
+                self.assertIn('memar task_ensure --help', found)
                 self.assertNotIn('.py', found)
 
     def test_todays_shape_and_a_plan_without_front_matter_have_none(self) -> None:
@@ -200,15 +183,6 @@ class ShapeProblem(Fixture):
     def test_the_file_reading_form_reads_the_plan_and_says_none_for_a_missing_one(self) -> None:
         self.assertIn(task_plan.EARLIER_SHAPE_REMEDY, task_plan.plan_text_problem(self.path(old_plan('done'))))
         self.assertIsNone(task_plan.plan_text_problem(self.folder / 'missing.md'))
-
-class WritersRefuse(Fixture):
-
-    def test_the_old_word_is_not_accepted_as_a_status_to_set_or_expect(self) -> None:
-        path = self.path(new_plan('Queued'))
-        with self.assertRaises(SystemExit):
-            task_plan_status.set_status(stores_over(path), None, 'T', 'open')
-        with self.assertRaises(SystemExit):
-            task_plan_status.set_status(stores_over(path), None, 'T', 'active', only_from=('open',))
 
 class Complete(unittest.TestCase):
 
@@ -260,9 +234,9 @@ class FrontMatterBlocks(Fixture):
     """A key with nothing after it and indented lines below is a block: its value is their text, one line each, without the `- `."""
 
     def test_a_block_is_the_text_of_its_lines(self) -> None:
-        lines = ['---', 'Title: T', 'Labels:', f'  - {DESIGN}', '  - a b(01a14a04-6536-7c2e-8cc6-276de9a45ba5)', 'Status: Active', '---', '# T']
+        lines = ['---', 'Title: T', 'Labels:', f'  - {DESIGN}', '  - a b(20261017-T131924.470003118Z-8CC6276DE9A45BA5)', 'Status: Active', '---', '# T']
         front, start = task_plan.front_matter(lines)
-        self.assertEqual(front['Labels'], f'{DESIGN}\na b(01a14a04-6536-7c2e-8cc6-276de9a45ba5)')
+        self.assertEqual(front['Labels'], f'{DESIGN}\na b(20261017-T131924.470003118Z-8CC6276DE9A45BA5)')
         self.assertEqual((front['Title'], front['Status'], start), ('T', 'Active', 7))
 
     def test_a_key_with_no_value_and_no_block_is_left_out(self) -> None:
@@ -272,43 +246,6 @@ class FrontMatterBlocks(Fixture):
     def test_a_flat_front_matter_reads_as_it_did(self) -> None:
         front, _ = task_plan.front_matter(['---', 'A: b: c', 'D: e', '---'])
         self.assertEqual(front, {'A': 'b: c', 'D': 'e'})
-
-class KindOfTask(Fixture):
-
-    def test_the_kinds_are_those_the_declaration_lets_a_plan_carry(self) -> None:
-        self.assertEqual(task_plan_labels.TASK_KINDS, TaskKind.titles(carried=True))
-
-    def test_the_mechanical_kind_is_the_one_a_plan_with_other_kinds_is_not_read_as(self) -> None:
-        self.assertEqual(task_plan_labels.MECHANICAL_KIND, TaskKind.MECHANICAL.title)
-
-    def test_the_rule_the_model_follows_is_a_document_of_the_repository(self) -> None:
-        self.assertTrue((Path(__file__).resolve().parents[5] / task_plan_labels.MODEL_RULE.lstrip('/')).is_file())
-
-    def test_a_kind_no_plan_carries_is_refused_with_why(self) -> None:
-        for kind in (TaskKind.ANSWER, TaskKind.PLAN):
-            with self.subTest(kind=kind.title):
-                with self.assertRaises(SystemExit) as refused:
-                    task_plan_labels.checked_label(f'TaskKind={kind.title}', None)
-                self.assertIn(f'a plan does not carry the kind {kind.title}', str(refused.exception.code))
-                self.assertIn(kind.Overview(), str(refused.exception.code))
-
-    def test_a_new_plan_writes_the_labels_only_when_given(self) -> None:
-        given = task_plan.plan_skeleton(TASK, TITLE, OPENED, Path('/work'), labels=Labels((DESIGN, Label('a', '01a14a04-6536-7c2e-8cc6-276de9a45ba5'))))
-        self.assertIn(f'\nLabels:\n  - {DESIGN}\n  - a(01a14a04-6536-7c2e-8cc6-276de9a45ba5)\n---\n', given)
-        self.assertNotIn('Labels', task_plan.plan_skeleton(TASK, TITLE, OPENED, Path('/work')))
-        self.assertNotIn('Labels', task_plan.plan_skeleton(TASK, TITLE, OPENED, Path('/work'), labels=Labels()))
-
-    def test_a_kind_is_lower_cased_and_a_word_outside_the_list_is_refused(self) -> None:
-        self.assertEqual(task_plan_labels.checked_label('TaskKind= Design ', None), DESIGN)
-        with self.assertRaises(SystemExit) as refused:
-            task_plan_labels.checked_label('TaskKind=modelling', None)
-        self.assertIn(f"a kind is one of {', '.join(TaskKind.titles(carried=True))}", str(refused.exception.code))
-
-    def test_a_hand_written_kind_reads_as_written_in_lower_case(self) -> None:
-        self.assertEqual(task_plan_labels.task_kind_of({'labels': f'  {DESIGN} '}), 'design')
-        self.assertEqual(task_plan_labels.task_kind_of({'labels': f'modelling({new_id()})'}), '')
-        self.assertEqual(task_plan_labels.task_kind_of({}), '')
-        self.assertEqual(task_plan_labels.task_kind_of(None), '')
 
 class Rewrite(Fixture):
 

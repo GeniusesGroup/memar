@@ -31,7 +31,7 @@ def enclosing_repository(start: Path) -> Path | None:
 
     `is_memar_repository` answers about a folder you name. This answers about a
     file you name, which is the question a caller actually has when it checks
-    `modules/knowledge/cognition/cognition.md` rather than the repository root: the file is a Memar
+    `modules/mind/cognition/cognition.md` rather than the repository root: the file is a Memar
     document because of where it is, not because of what is in it. The walk stops
     at the first ancestor that qualifies, so a repository inside a repository
     resolves to the inner one — which is the one whose conventions its documents

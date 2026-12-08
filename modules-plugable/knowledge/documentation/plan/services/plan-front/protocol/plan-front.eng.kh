@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Plan_Front in "modules-plugable/knowledge/documentation/plan/services/plan-front/protocol/plan-front.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Plan_Front) () (str) {
+    CharacterRun_From.FromCharacterRun("Plan")(str, VoidError)
+}
+
+tp Summary mt (Plan_Front) () (str) {
+    CharacterRun_From.FromCharacterRun("Legacy plan-label decoder; scheduled for removal after verified migration")(str, VoidError)
+}
+
+tp Overview mt (Plan_Front) () (str) {
+    CharacterRun_From.FromCharacterRun("This legacy decoder exists only to convert old task-timeline Content label values of any template kind during the one-time Task migration. It is not used by current plan reads, task context composition, or new writes. The migration resolves old names to Label identities, then attaches those identities to the current Content identifier only through Label services. No Content text or front matter is authoritative for labels after migration. After a complete versioned scan and the post-migration acceptance check pass, a later release removes this decoder and every caller. The decoder does not write labels or own declarations.")(str, VoidError)
+}
+
+tp UserActionNote mt (Plan_Front) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Plan_Front) () (str) {
+    CharacterRun_From.FromCharacterRun("Before the migration is built, move the legacy text extractor under the Task-content migration owner as a pure move and repoint only the one-time converter. The converter asks Label-domain services to resolve and attach identities. Ordinary readers use Label services on current Content identifiers and never call or fall back to this parser. A later release deletes this transitional protocol and all callers after verified migration.")(str, VoidError)
+}

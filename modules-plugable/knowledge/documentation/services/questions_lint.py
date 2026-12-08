@@ -2,10 +2,9 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 import re
-from pathlib import Path
 from modules.knowledge.content.primitive.catalog import Catalog
 QUESTION_KIND = 'question'
-FIELDS = Catalog(Path(__file__).resolve().parent.parent / 'handoff' / 'primitive', 'warned').headings()
+FIELDS = Catalog([f'modules-plugable.knowledge.documentation.handoff.primitive.{name}' for name in ('question_anchor', 'question_blocks', 'question_options', 'question_state')], 'warned').headings()
 _FENCE = re.compile('^\\s*(```|~~~)')
 _FIELD = re.compile('^\\s*(?:[-*]\\s+)?\\*{0,2}(' + '|'.join(FIELDS) + ')(?: continuation)?(?::\\*{0,2}|\\*{0,2}\\s*:)', re.I)
 

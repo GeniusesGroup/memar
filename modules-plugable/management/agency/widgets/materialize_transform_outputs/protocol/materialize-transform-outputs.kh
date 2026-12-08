@@ -5,14 +5,14 @@ tp Materialize_Transform_Outputs_Request in "modules-plugable/management/agency/
 tp Materialize_Transform_Outputs_Response in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/response.kh"
 tp Observer_Request_Materialize_Transform_Outputs in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/request.observers.kh"
 tp Observer_Response_Materialize_Transform_Outputs in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/response.observers.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+
 tp User_Identifier in "modules/identity/user/protocol/identifier.kh"
-tp AI_Transform_Output_Contents in "modules-plugable/knowledge/ai/services/transform/protocol/output-contents.kh"
+tp AI_Transform_Output_Contents in "modules/mind/model/services/transform/protocol/output-contents.kh"
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
 tp Component_Value_Writers in "modules-plugable/management/agency/widgets/component_value_writers/protocol/component-value-writers.kh"
-tp AI_Materialize_Component_Value in "modules-plugable/knowledge/ai/services/materialize-component-value/protocol/materialize-component-value.kh"
-tp AI_Materialize_Component_Value_Request in "modules-plugable/knowledge/ai/services/materialize-component-value/protocol/request.kh"
-tp AI_Materialize_Component_Value_Response in "modules-plugable/knowledge/ai/services/materialize-component-value/protocol/response.kh"
+tp AI_Materialize_Component_Value in "modules/knowledge/modularity/services/materialize-component-value/protocol/materialize-component-value.kh"
+tp AI_Materialize_Component_Value_Request in "modules/knowledge/modularity/services/materialize-component-value/protocol/request.kh"
+tp AI_Materialize_Component_Value_Response in "modules/knowledge/modularity/services/materialize-component-value/protocol/response.kh"
 tp Content_Component_Seeds in "modules/knowledge/content/widgets/create_content/protocol/component-seeds.kh"
 tp Create_Content in "modules/knowledge/content/widgets/create_content/create/protocol/create-content.kh"
 tp Create_Content_Request in "modules/knowledge/content/widgets/create_content/create/protocol/request.kh"
@@ -26,6 +26,7 @@ tp Add_Creator_Response in "modules/rights/ownership/services/add-creator/protoc
 tp Get_Service in "modules/process/service/services/get-service/protocol/get-service.kh"
 tp Get_Service_Request in "modules/process/service/services/get-service/protocol/request.kh"
 tp Get_Service_Response in "modules/process/service/services/get-service/protocol/response.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 tp Agency_Materialize_Transform_Outputs ab {
 	Widget
@@ -52,5 +53,5 @@ tp Agency_Materialize_Transform_Outputs ab {
 	Get_Service_Response
 }
 
-tp Materialize_Transform_Outputs mt (self Agency_Materialize_Transform_Outputs) (request Materialize_Transform_Outputs_Request) (response Materialize_Transform_Outputs_Response, err Error)
+tp Materialize_Transform_Outputs mt (Agency_Materialize_Transform_Outputs) (request Materialize_Transform_Outputs_Request) (response Materialize_Transform_Outputs_Response, err)
 

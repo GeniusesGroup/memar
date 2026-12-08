@@ -319,7 +319,7 @@ class Documents(Fixture):
     def test_what_the_documents_part_printed_is_recorded_in_the_task(self) -> None:
         self.parts(plan_with())
         recorded = read_record(memar_fs.task_dir(SID))
-        self.assertIn(('memar', 'modules/knowledge/cognition/cognition.md', 'abstract'), {line[:3] for line in recorded})
+        self.assertIn(('memar', 'modules/mind/cognition/cognition.md', 'abstract'), {line[:3] for line in recorded})
         self.assertTrue(all(('\\' not in line.path for line in recorded)))
 
     def test_a_design_step_that_names_khayyam_adds_its_locator_to_the_index(self) -> None:

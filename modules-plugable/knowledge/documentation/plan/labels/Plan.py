@@ -3,17 +3,17 @@
 from __future__ import annotations
 from importlib import import_module
 from modules.knowledge.label.primitive.declared_label import DeclaredLabel
-from modules.identity.thing.labels.Queued import Label_Queued
-from modules.identity.thing.labels.Active import Label_Active
-from modules.identity.thing.labels.Blocked import Label_Blocked
-from modules.identity.thing.labels.Complete import Label_Complete
+Label_Queued = import_module('modules-plugable.knowledge.label.status.labels.Queued').Label_Queued
+Label_Active = import_module('modules-plugable.knowledge.label.status.labels.Active').Label_Active
+Label_Blocked = import_module('modules-plugable.knowledge.label.status.labels.Blocked').Label_Blocked
+Label_Complete = import_module('modules-plugable.knowledge.label.status.labels.Complete').Label_Complete
 Label_DocumentKind = import_module(
     'modules-plugable.knowledge.documentation.labels.DocumentKind'
 ).Label_DocumentKind
 
 class Label_Plan(DeclaredLabel):
     title = 'Plan'
-    id = '01a14a04-653a-7a01-8a01-000000000002'
+    id = '20261017-T131924.474002561Z-8A01000000000002'
     labels = (Label_DocumentKind,)
 
     @classmethod
@@ -22,4 +22,7 @@ class Label_Plan(DeclaredLabel):
 
     @classmethod
     def Overview(cls) -> str:
-        return 'A task plan holds the task Status; the plan content does not repeat it.'
+        return ('A task plan holds the task Status; the plan content does not repeat it. '
+                'A consumer that needs the current Plan uses the Thing.Supersedes relation: '
+                'the current Plan is one no other Content supersedes. Timeline order alone '
+                'does not establish currentness.')

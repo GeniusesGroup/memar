@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Label_Plan in "./label-plan.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Label_Plan) () (str) {
+	CharacterRun_From.FromCharacterRun("Documentation")(str, VoidError)
+}
+
+tp Summary mt (Label_Plan) () (str) {
+	CharacterRun_From.FromCharacterRun("Exposes the identifier of the Plan Label declared by this module")(str, VoidError)
+}
+
+tp Overview mt (Label_Plan) () (str) {
+	CharacterRun_From.FromCharacterRun("GetLabelIdentifier returns the Label_Identifier of the existing Label_Plan declaration in labels/Plan.py. It creates no second Label, list, or attachment policy.")(str, VoidError)
+}

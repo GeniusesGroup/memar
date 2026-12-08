@@ -34,7 +34,7 @@ What is pinned, and what each pin is for:
                repository; with no checkout given, the address names no file.
                The address is built from the one Memar is downloaded from.
   Hash         The current hash of an entry's section is what
-               `memar content get-section FILE '#anchor' --hash` prints, and None
+               `memar content_get_section FILE '#anchor' --hash` prints, and None
                for an anchor no heading answers to.
   Real         Memar's place holds a list for every kind and for every act.
 
@@ -68,8 +68,8 @@ Place = _m_normative_references.Place
 current_hash = _m_normative_references.current_hash
 lists = _m_normative_references.lists
 memar_place = _m_normative_references.memar_place
-_m_task_kind = import_module('modules.management.task.labels.task_kind')
-TaskKind = _m_task_kind.TaskKind
+_m_acts = import_module('modules.management.agency.labels.acts')
+Acts = _m_acts.Acts
 ROOT = SCRIPTS.parent.parent
 DOC = '# Doc\n\n## Abstract\nDOC-ABSTRACT\n\n## One\nONE-TEXT\n\n### Inner\nINNER-TEXT\n\n## Two\nTWO-TEXT\n'
 WORD = 'alpha'
@@ -221,7 +221,7 @@ class Real(unittest.TestCase):
 
     def test_memars_place_holds_a_list_for_every_kind_and_every_act_each_with_entries(self) -> None:
         found = {found_list.word: found_list for found_list in lists([memar_place(ROOT)])}
-        for word in (EVERY_ACT, *TaskKind.titles()):
+        for word in (EVERY_ACT, *Acts.titles()):
             with self.subTest(word=word):
                 self.assertIn(word, found)
                 self.assertTrue(found[word].entries)

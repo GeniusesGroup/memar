@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from importlib import import_module
 from machine.plugable_import import load as plugable_load
 Label_DocumentKind = plugable_load('knowledge.documentation.labels.DocumentKind').Label_DocumentKind
 Label_Explanation = plugable_load('knowledge.documentation.explanation.labels.Explanation').Label_Explanation
@@ -8,11 +9,10 @@ Label_Plan = plugable_load('knowledge.documentation.plan.labels.Plan').Label_Pla
 Label_Report = plugable_load('knowledge.documentation.report.labels.Report').Label_Report
 Label_Handoff = plugable_load('knowledge.documentation.handoff.labels.Handoff').Label_Handoff
 Label_Research = plugable_load('knowledge.documentation.research.labels.Research').Label_Research
-from modules.identity.thing.labels.Queued import Label_Queued
-from modules.identity.thing.labels.Complete import Label_Complete
-from modules.identity.thing.labels.Blocked import Label_Blocked
-from modules.identity.thing.labels.Active import Label_Active
-from importlib import import_module
+Label_Queued = import_module('modules-plugable.knowledge.label.status.labels.Queued').Label_Queued
+Label_Complete = import_module('modules-plugable.knowledge.label.status.labels.Complete').Label_Complete
+Label_Blocked = import_module('modules-plugable.knowledge.label.status.labels.Blocked').Label_Blocked
+Label_Active = import_module('modules-plugable.knowledge.label.status.labels.Active').Label_Active
 import sys
 import unittest
 from pathlib import Path
@@ -33,12 +33,11 @@ from modules.knowledge.content.primitive.record_key import ID_FIELD
 
 class PlanRecord(unittest.TestCase):
 
-    def test_the_file_and_the_parts(self) -> None:
-        self.assertEqual(PLAN.file_name, 'plan.md')
+    def test_the_parts(self) -> None:
         self.assertEqual(PLAN.parts, ('Request', 'Why', 'Steps', 'Next'))
 
     def test_the_keys_in_the_order_a_new_plan_writes_them(self) -> None:
-        self.assertEqual([key.key for key in PLAN.keys], ['id', 'title', 'start date', 'project', 'parent', 'conversation', 'priority', 'labels', 'depends_on'])
+        self.assertEqual([key.key for key in PLAN.keys], ['id', 'title', 'start date', 'project', 'parent', 'conversation', 'labels', 'depends_on'])
         self.assertFalse(hasattr(PlanKey, 'STATUS'))
 
     def test_every_key_says_what_it_holds(self) -> None:
@@ -71,8 +70,7 @@ class PlanRecord(unittest.TestCase):
 
 class ReportRecord(unittest.TestCase):
 
-    def test_the_file_and_the_parts(self) -> None:
-        self.assertEqual(REPORT.file_name, 'report.md')
+    def test_the_parts(self) -> None:
         self.assertEqual(REPORT.parts, ('What ran', 'Check', 'Result', 'Left open'))
 
     def test_the_keys(self) -> None:

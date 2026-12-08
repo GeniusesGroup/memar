@@ -7,10 +7,10 @@ tp Report ab {
 	Details
 }
 
-tp GetWhatRan mt (self Report) () (text Text)
+tp GetWhatRan mt (Report) () (text Text)
 
-tp GetCheck mt (self Report) () (text Text)
+tp GetCheck mt (Report) () (text Text)
 
-tp GetResult mt (self Report) () (text Text)
+tp GetResult mt (Report) () (text Text)
 
-tp GetLeftOpen mt (self Report) () (text Text)
+tp GetLeftOpen mt (Report) () (text Text)

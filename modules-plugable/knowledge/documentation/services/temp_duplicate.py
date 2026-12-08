@@ -5,6 +5,7 @@ from __future__ import annotations
 from importlib import import_module
 from pathlib import Path
 _m_timeline_files = import_module('modules.management.timeline.services.timeline_files')
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 
 TEMP_FOLDER = 'temp'
 
@@ -18,7 +19,9 @@ def temp_duplicate_problems(path: Path) -> list[str]:
         return []
     task = path.parent.parent
     try:
-        mine = _body(path.read_bytes()) if _m_timeline_files.content_of(0, path.read_bytes()).header == {} else path.read_bytes().decode('utf-8-sig').rstrip('\r\n')
+        raw = _m_fs_storage.Storage_File(path).get_file_data()
+        content = _m_timeline_files.content_of(0, raw)
+        mine = content.body.rstrip('\r\n') if content.header == {} else raw.decode('utf-8-sig').rstrip('\r\n')
     except (OSError, UnicodeDecodeError):
         return []
     if not mine.strip():

@@ -7,10 +7,10 @@ tp Plan ab {
 	Details
 }
 
-tp GetRequest mt (self Plan) () (text Text)
+tp GetRequest mt (Plan) () (text Text)
 
-tp GetWhy mt (self Plan) () (text Text)
+tp GetWhy mt (Plan) () (text Text)
 
-tp GetSteps mt (self Plan) () (text Text)
+tp GetSteps mt (Plan) () (text Text)
 
-tp GetNext mt (self Plan) () (text Text)
+tp GetNext mt (Plan) () (text Text)

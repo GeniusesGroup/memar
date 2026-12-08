@@ -38,18 +38,9 @@ followed blindly by a write that would put back what another changed
 meanwhile: it is checked against the plan as it is just before it lands, and
 lands whole (`task_plan_rewrite`).
 
-What a waiting task is about, and what act it is, are the plan's `labels`
-(`modules/knowledge/label/primitive/label.py` declares what a label is;
-`modules/knowledge/label/primitive/topic.py` and `modules/management/task/labels/task_kind.py` declare the kinds the plan
-carries): as many as the task needs, one `- Kind: word` line each in a block
-under the key, so that `claims` can give one agent the tasks of one topic and
-keep its context on it.
+A task may carry Topic labels used to group queued work. An Act Label is not a Task label: it is attached to the relevant plan Content identifier through Conversation and Label services. Neither kind is written into plan text or front matter. The current label values are read from their owning domain; legacy plan front matter is only migration input.
 
-One Status vocabulary serves every Memar document (modules-plugable/knowledge/documentation/documentation.md,
-section Status), declared once in `modules/knowledge/status/primitive/status.py`; the Statuses a plan may
-take are those of `PLAN.statuses` (`modules-plugable/knowledge/documentation/primitive/record.py`), and its
-Status is written in the front matter beside PascalCase keys. Only that
-shape is read. A plan written before in another (a lower-case key, a `Status:`
+Status is a Label on the Task identity; the plan Content does not repeat it. The plan's front matter contains Content record fields only. Status words and permissions are declared by Label, not encoded in plan text. A plan written before in another (a lower-case key, a `Status:`
 line in the body, the words `open` and `done`, the sectioned form) is not read
 as a plan, and is not rewritten by any writer here: `plan_shape_problem`
 names it, and says that only today's shape is read and where it is shown.
@@ -82,7 +73,6 @@ PLAN = _m_record.PLAN
 REPORT = _m_record.REPORT
 _m_plan_key = import_module('modules-plugable.knowledge.documentation.plan.primitive.plan_key')
 PlanKey = _m_plan_key.PlanKey
-from modules.knowledge.label.primitive.label import Labels
 EARLIER_SHAPE_REMEDY = "only today's shape is read, which `memar task_ensure --help` shows; rewrite it in that shape"
 EARLIER_STATUS_WORDS = ('open', 'done')
 EARLIER_LABEL_KEYS = ('topic', 'kind')
@@ -118,7 +108,7 @@ def front_key(key: str) -> str:
     """KEY as the front matter writes it: the written form a record's key declares (`ID`, `Start Date`), else PascalCase, a capital for a one-word key."""
     return WRITTEN.get(key.lower(), key.capitalize())
 
-def plan_skeleton(task: str, title: str, opened: str, project: Path, *, parent: str | None=None, conversation: str | None=None, status: str=Label_Active.key, labels: Labels | None=None, depends_on: str | None=None) -> str:
+def plan_skeleton(task: str, title: str, opened: str, project: Path, *, parent: str | None=None, conversation: str | None=None, status: str=Label_Active.key, depends_on: str | None=None) -> str:
     """A new plan content: front matter naming its task and carrying its status (active unless queued), the title as its heading, and the parts.
 
     TASK is the id of the task the plan belongs to, written into the
@@ -127,17 +117,14 @@ def plan_skeleton(task: str, title: str, opened: str, project: Path, *, parent: 
     ([Documentation — Plan](../facet.md)). Facts of the task live in `task.yaml`.
     PARENT and CONVERSATION are written only for a task opened from another
     one; a task without them is the first of its own conversation.
-    LABELS is written as a block only when it holds a label: the caller has
-    checked each against its kind (`plan_label`). DEPENDS_ON is written only when given, as the text of
+    Labels are attached to the plan Content Identifier by Label services and
+    never embedded in this text. DEPENDS_ON is written only when given, as the text of
     the type that checked it (`modules-plugable/management/task/services/dependency.py`).
     """
-    given = {PlanKey.ID: task, PlanKey.TITLE: title, PlanKey.START_DATE: opened, PlanKey.PROJECT: project, PlanKey.PARENT: parent, PlanKey.CONVERSATION: conversation, PlanKey.LABELS: labels, PlanKey.DEPENDS_ON: depends_on}
+    given = {PlanKey.ID: task, PlanKey.TITLE: title, PlanKey.START_DATE: opened, PlanKey.PROJECT: project, PlanKey.PARENT: parent, PlanKey.CONVERSATION: conversation, PlanKey.DEPENDS_ON: depends_on}
     front = ['---']
     for key in PLAN.keys:
-        if key is PlanKey.LABELS:
-            if given[key]:
-                front += [f'{key.written}:', *given[key].lines()]
-        elif given[key] not in (None, ''):
+        if given.get(key) not in (None, ''):
             front.append(f'{key.written}: {given[key]}')
     body = [f'# {title}']
     for part in PLAN.parts:

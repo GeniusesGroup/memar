@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules-plugable/knowledge/documentation/services/normative_references.py — the lists of what each act reads before it starts, read from their declared places.
+"""modules-plugable/knowledge/documentation/services/normative_references.py — the curated index of sections that may govern each act, read from declared places.
 
 The rule is [Normative References](../../../../modules/knowledge/content/rules/normative_references/normative_references.md):
-before an act starts, the agent reads every section the entries of the every-act
-list and of its kinds' lists name. This file reads those lists and nothing else;
-which kinds exist is `modules/management/task/labels/task_kind.py`'s, how the sections print is
-`modules/knowledge/content/services/act_context.py`'s, and what `memar content check` reports of a list
+the lists index potentially governing sections; Agency selects applicable context by each
+step's subject, while an explicit audit may print every indexed section. This file reads
+those lists and nothing else;
+which kinds exist is `modules/management/agency/labels/acts.py`'s, how the sections print is
+`modules-plugable/management/agency/widgets/context_index/context_index.py`'s, and what `memar content_check` reports of a list
 is `modules-plugable/knowledge/documentation/services/normative_references_check.py`'s.
 
 **Declared places.** A list is read only in a place declared to hold lists, so a
@@ -20,7 +21,7 @@ to `lists`, never inferred from the folder a command runs in.
 
 **An entry** is one line at column 0, outside a fenced block: a list item whose
 text begins with a link, then ` — ` and its why, then the review mark last, a
-code span `reviewed` and the hash `memar content get-section FILE '#anchor' --hash`
+code span `reviewed` and the hash `memar content_get_section FILE '#anchor' --hash`
 prints. An entry that begins `Not read here: ` before its link drops a passage
 and carries its reason as its why and no mark. Any other line of a list is not
 an entry: the shape is the declaration.

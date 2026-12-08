@@ -4,14 +4,13 @@
 from __future__ import annotations
 from importlib import import_module
 import re
-from pathlib import Path
 _m_catalog = import_module('modules.knowledge.content.primitive.catalog')
 Pending = import_module('modules-plugable.knowledge.documentation.changelog.primitive.pending').Pending
 import_module('modules-plugable.knowledge.documentation.changelog.primitive.done')
 import_module('modules-plugable.knowledge.documentation.changelog.primitive.rejected')
 _m_markdown = import_module('modules-plugable.computer.codec.markdown.services.markdown')
 without_code = _m_markdown.without_code
-STATES = _m_catalog.Catalog(Path(__file__).resolve().parents[1] / 'changelog' / 'primitive', 'propagation-state').words()
+STATES = _m_catalog.Catalog([f'modules-plugable.knowledge.documentation.changelog.primitive.{name}' for name in ('done', 'pending', 'rejected')], 'propagation-state').words()
 CHANGELOG_KIND = 'changelog'
 _FIELD = re.compile(r'^([ \t]*)[-*][ \t]+Propagates to:[ \t]*$')
 _ITEM = re.compile(r'^[ \t]*[-*][ \t]+(?P<artifact>\S.*?):[ \t]*(?P<state>' + '|'.join(STATES) + r')(?![A-Za-z])')

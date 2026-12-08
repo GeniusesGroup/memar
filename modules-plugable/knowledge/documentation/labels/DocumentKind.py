@@ -6,7 +6,7 @@ from modules.knowledge.label.labels.LabelKind import Label_LabelKind
 
 class Label_DocumentKind(DeclaredLabel):
     title = 'DocumentKind'
-    id = '01a14a04-6539-7a01-8a01-000000000001'
+    id = '20261017-T131924.473002561Z-8A01000000000001'
     labels = (Label_LabelKind,)
     SEQUENCE: tuple[str, ...] = ('Explanation', 'Plan', 'Report', 'Handoff', 'Research')
 

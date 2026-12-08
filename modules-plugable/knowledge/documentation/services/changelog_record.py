@@ -8,6 +8,7 @@ from pathlib import Path
 Approved = import_module('modules-plugable.knowledge.documentation.changelog.primitive.approved').Approved
 _m_markdown = import_module('modules-plugable.computer.codec.markdown.services.markdown')
 _m_refs = import_module('modules-plugable.knowledge.documentation.services.content_refs')
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 without_code = _m_markdown.without_code
 NATURAL_PERSON = 'natural person'
 LEGAL_ENTITY = 'legal entity'
@@ -42,7 +43,8 @@ def contributor_sections(path: Path) -> dict[str, ContributorSection]:
     sections: dict[str, ContributorSection] = {}
     current: list = []
     in_template = False
-    for line in lines_of(without_code(path.read_text(encoding='utf-8'))):
+    text = _m_fs_storage.Storage_File(path, watch_root=path.parent).get_file_data().decode('utf-8')
+    for line in lines_of(without_code(text)):
         heading = _HEADING.match(line)
         if heading:
             level, name = (len(heading.group(1)), heading.group(2))

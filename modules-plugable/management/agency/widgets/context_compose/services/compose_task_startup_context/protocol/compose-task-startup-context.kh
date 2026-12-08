@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Compose_Task_Startup_Context_Request in "modules-plugable/management/agency/widgets/context_compose/services/compose_task_startup_context/protocol/request.kh"
+tp Compose_Task_Startup_Context_Response in "modules-plugable/management/agency/widgets/context_compose/services/compose_task_startup_context/protocol/response.kh"
+tp Observer_Request_Compose_Task_Startup_Context in "modules-plugable/management/agency/widgets/context_compose/services/compose_task_startup_context/protocol/request.observers.kh"
+tp Observer_Response_Compose_Task_Startup_Context in "modules-plugable/management/agency/widgets/context_compose/services/compose_task_startup_context/protocol/response.observers.kh"
+
+tp Compose_Task_Startup_Context ab {
+    Service
+    Observer_Request_Compose_Task_Startup_Context
+    Observer_Response_Compose_Task_Startup_Context
+}
+
+
