@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Token in "./token.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Text_Token) () (str) {
+    CharacterRun_From.FromCharacterRun("Text token occurrence")(str, VoidError)
+}
+
+tp Summary mt (Text_Token) () (str) {
+    CharacterRun_From.FromCharacterRun("Text elevation of Mind Token: a lexical occurrence that points to the Text identity of its exact spelling and preserves text-relative positions and legacy metrics")(str, VoidError)
+}
+
+tp Overview mt (Text_Token) () (str) {
+    CharacterRun_From.FromCharacterRun("The general Token concept and Token_Identifier live under Mind. This elevation adds Observer_Text_Identifier for exact spelling and text-relative offsets. Token offsets are ordinal positions in token sequences. Character start offsets are positions in the source character sequence; the two coordinate meanings remain distinct. Weight, sentence score, text score and ranking score are retained as unsigned values from the earlier contract. Their producer, scale and interpretation are not established here.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Token) () (str) {
+    CharacterRun_From.FromCharacterRun("A repeated spelling may point to the same Text identifier while each occurrence has its own position. A spelling with a typo has its own Text identifier.")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Token) () (str) {
+    CharacterRun_From.FromCharacterRun("Do not redeclare the general Token concept here. Import Mind Token and elevate. The recovered Go contract called Token a detail of text to index and mentioned a Hit List name. It proposed weighting larger or bolder tokens and left stop-word removal as an unresolved TODO. These notes do not define the metric behavior. The legacy BackLinksNumbers line was commented out and is not a declared field.")(str, VoidError)
+}

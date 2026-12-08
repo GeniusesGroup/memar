@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Tokens in "./tokens.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Text_Tokens) () (str) {
+    CharacterRun_From.FromCharacterRun("Token occurrence collection")(str, VoidError)
+}
+
+tp Summary mt (Text_Tokens) () (str) {
+    CharacterRun_From.FromCharacterRun("A read-only sequence of Text_Token elements with general container access and occupied length observation")(str, VoidError)
+}
+
+tp Overview mt (Text_Tokens) () (str) {
+    CharacterRun_From.FromCharacterRun("Element access comes from Container_GetElement. Sequence length comes from Observer_Container_OccupiedLength. Container_Count is not a replacement for sequence length because it counts the occurrences of a supplied element.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Tokens) () (str) {
+    CharacterRun_From.FromCharacterRun("The sequence keeps repeated token occurrences even when they refer to the same exact-spelling Text identity.")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Tokens) () (str) {
+    CharacterRun_From.FromCharacterRun("No token-specific GetTokenAt or GetCount method is declared. Those responsibilities are expressed through the generic container interfaces.")(str, VoidError)
+}

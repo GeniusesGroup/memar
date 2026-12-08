@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Text_Identifier in "modules/knowledge/text/protocol/identifier.observers.kh"
+tp Lexical_Model_Identifier in "modules/computer/lexer/protocol/identifier.kh"
+tp Text_Version in "modules/knowledge/text/protocol/text-version.kh"
+tp Text_Tokens in "./tokens.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
+
+// The relation identifies the source Text and the lexical model/version used to produce these token occurrences.
+tp Text_Tokens_By_Relation ab {
+	Observer_Text_Identifier
+	Details
+}
+
+tp GetLexicalModelIdentifier mt (Text_Tokens_By_Relation) () (id Lexical_Model_Identifier)
+
+tp GetSourceVersion mt (Text_Tokens_By_Relation) () (version Text_Version)
+
+tp GetTokens mt (Text_Tokens_By_Relation) () (tokens Text_Tokens)

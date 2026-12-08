@@ -1,0 +1,38 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Token in "modules/mind/token/protocol/token.kh"
+tp Observer_Text_Identifier in "modules/knowledge/text/protocol/identifier.observers.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
+tp W64 in "modules/math/number/primitive/w64.kh"
+
+// Text elevation of Mind Token: one lexical occurrence that also names the exact-spelling Text identity and text-relative offsets.
+tp Text_Token ab {
+	Token
+	Observer_Text_Identifier
+	Details
+}
+
+// Ordinal position of this occurrence among tokens in its sentence.
+tp GetTokenOffsetInSentence mt (Text_Token) () (offset ElementIndex)
+
+// Ordinal position of this occurrence among tokens in its source Text.
+tp GetTokenOffsetInText mt (Text_Token) () (offset ElementIndex)
+
+// Character position of the first character of this token in its sentence.
+tp GetCharacterStartOffsetInSentence mt (Text_Token) () (offset ElementIndex)
+
+// Character position of the first character of this token in its source Text.
+tp GetCharacterStartOffsetInText mt (Text_Token) () (offset ElementIndex)
+
+// Legacy token metric retained. Its scale and producer are not defined by this contract.
+tp GetWeight mt (Text_Token) () (weight W64)
+
+// Legacy token metric retained. Its scale and producer are not defined by this contract.
+tp GetScoreInSentence mt (Text_Token) () (score W64)
+
+// Legacy token metric retained. Its scale and producer are not defined by this contract.
+tp GetScoreInText mt (Text_Token) () (score W64)
+
+// Legacy token metric retained. Its scale and producer are not defined by this contract.
+tp GetRankingScore mt (Text_Token) () (score W64)
