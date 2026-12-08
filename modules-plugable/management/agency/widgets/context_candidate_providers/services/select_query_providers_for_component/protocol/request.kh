@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Content_Component in "modules/knowledge/content/edges/components/protocol/content-component.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+
+tp Select_Query_Providers_For_Component_Request ab {
+    Process_Request
+    Content_Component
+}
+
+tp GetMaximumModuleMembersToScan mt (Select_Query_Providers_For_Component_Request) () (maximum NumberOfElement)

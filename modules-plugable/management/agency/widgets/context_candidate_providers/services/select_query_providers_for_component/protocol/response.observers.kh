@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Select_Query_Providers_For_Component_Response in "modules-plugable/management/agency/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/response.kh"
+
+tp Observer_Response_Select_Query_Providers_For_Component ab
+tp GetResponse mt (Observer_Response_Select_Query_Providers_For_Component) () (value Select_Query_Providers_For_Component_Response)
+

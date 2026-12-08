@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Select_Related_Content in "modules-plugable/management/agency/widgets/context_for_content/services/select_related_content/protocol/select-related-content.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Select_Related_Content) () (str) {
+    CharacterRun_From.FromCharacterRun("agency")(str, VoidError)
+}
+
+tp Name mt (Select_Related_Content) () (str) {
+    CharacterRun_From.FromCharacterRun("select_related_content")(str, VoidError)
+}
+
+tp Summary mt (Select_Related_Content) () (str) {
+    CharacterRun_From.FromCharacterRun("selects related Content identities for a current work item from owner retrieval services")(str, VoidError)
+}
+
+tp Overview mt (Select_Related_Content) () (str) {
+    CharacterRun_From.FromCharacterRun("The request provides source Content identities and identities already selected. The response contains deduplicated Content identities only; it has no caller-supplied candidate-count cap. Provider discovery is owned by the Context_For_Content Widget and must cover all providers applicable to the source components or return explicit incomplete/error. The current bounded owner-Module scan cannot be reported as exhaustive and is not approval-ready. For each source, Context_For_Content reads component identities from Content and discovers query providers through owner Type/Module services, then invokes each provider with its owning component and the exclusion set. Providers interpret only their owning component values. This operation reads no component values, text, labels or bodies, does not decide model token fit, and does not append every Content member of a Module.")(str, VoidError)
+}

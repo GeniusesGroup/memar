@@ -1,0 +1,23 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Select_Query_Providers_For_Component in "modules-plugable/management/agency/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/select-query-providers-for-component.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Select_Query_Providers_For_Component) () (str) {
+    CharacterRun_From.FromCharacterRun("agency")(str, VoidError)
+}
+
+tp Name mt (Select_Query_Providers_For_Component) () (str) {
+    CharacterRun_From.FromCharacterRun("select_query_providers_for_component")(str, VoidError)
+}
+
+tp Summary mt (Select_Query_Providers_For_Component) () (str) {
+    CharacterRun_From.FromCharacterRun("lists bounded owner query-provider Service identifiers for one Content component")(str, VoidError)
+}
+
+tp Overview mt (Select_Query_Providers_For_Component) () (str) {
+    CharacterRun_From.FromCharacterRun("The request identifies one Content component and the maximum number of owner Module members to inspect. The Widget resolves the component's Type identity as its owner Module, scans no more than that many explicit Module membership records in membership order, and returns only member Service identities whose Type_Is facet identifies List_Content_By_Query_Component. The response reports the number of Module members examined and whether the membership scan completed. A partial result is a candidate set only: it does not prove provider uniqueness or absence beyond the inspected prefix. It does not read the component value, invoke providers, or return candidate Content bodies.")(str, VoidError)
+}
+
