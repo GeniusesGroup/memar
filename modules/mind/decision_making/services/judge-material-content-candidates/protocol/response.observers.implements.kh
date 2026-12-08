@@ -2,9 +2,9 @@
 
 tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
-tp Observer_Response_Judge_Context_Content_Candidates in "modules/mind/decision_making/services/judge-context-content-candidates/protocol/response.observers.kh"
+tp Observer_Response_Judge_Material_Content_Candidates in "./response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Response_Judge_Context_Content_Candidates) () (abstractions Abstractions) {
+tp DeclaredAbstractions mt (Observer_Response_Judge_Material_Content_Candidates) () (abstractions Abstractions) {
     abstractions.Push(Observer_Response)(VoidError)
 }

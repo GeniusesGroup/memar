@@ -1,30 +1,30 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Judge_Context_Content_Candidates in "modules/mind/decision_making/services/judge-context-content-candidates/protocol/judge-context-content-candidates.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+tp Judge_Material_Content_Candidates in "./judge-material-content-candidates.kh"
 
-tp Domain mt (Judge_Context_Content_Candidates) () (s String) {
-    CharacterRun_From.FromCharacterRun("decision_making")(s, VoidError)
+tp Domain mt (Judge_Material_Content_Candidates) () (str) {
+    CharacterRun_From.FromCharacterRun("decision_making")(str, VoidError)
 }
 
-tp Name mt (Judge_Context_Content_Candidates) () (s String) {
-    CharacterRun_From.FromCharacterRun("judge_context_content_candidates")(s, VoidError)
+tp Name mt (Judge_Material_Content_Candidates) () (str) {
+    CharacterRun_From.FromCharacterRun("judge_material_content_candidates")(str, VoidError)
 }
 
-tp Summary mt (Judge_Context_Content_Candidates) () (s String) {
-    CharacterRun_From.FromCharacterRun("returns Yes/No for each Content candidate proposed for Mind-step context materialization")(s, VoidError)
+tp Summary mt (Judge_Material_Content_Candidates) () (str) {
+    CharacterRun_From.FromCharacterRun("returns Yes/No for each Content candidate proposed for Mind-step material-bag inclusion")(str, VoidError)
 }
 
-tp Overview mt (Judge_Context_Content_Candidates) () (s String) {
-    CharacterRun_From.FromCharacterRun("The Request supplies the work Content for the Mind step and a page of candidate Content identities already proposed by mechanical discovery (for example BM25) or by explicit relations, each with a provenance Identifier naming that proposal source. For every candidate the service returns one Context_Candidate_Judgment: Include=true (Yes) means that candidate’s owned value may be materialized into this step’s context through Text.Read_Text; Include=false (No) means it is not materialized for this step. The judgment is not authorization and must not invent access rights. When uncertain, prefer Yes and retain provenance so false negatives can be measured. Mechanical ranking never proves applicability by itself; Rule_Governs_Subject remains the exhaustive Rule-identity path and is not replaced here. The response is one page with cursor; it returns no bodies.")(s, VoidError)
+tp Overview mt (Judge_Material_Content_Candidates) () (str) {
+    CharacterRun_From.FromCharacterRun("The Request supplies the work Content for the Mind step and a page of candidate Content identities already proposed by mechanical discovery (for example BM25) or by explicit relations, each with a provenance Identifier naming that proposal source. For every candidate the service returns one Material_Candidate_Judgment: Include=true (Yes) means that candidate's owned value may be materialized into this step's material bag through Text.Read_Text; Include=false (No) means it is not materialized for this step. The judgment is not authorization and must not invent access rights. When uncertain, prefer Yes and retain provenance so false negatives can be measured. Mechanical ranking never proves applicability by itself; Rule_Governs_Subject remains the exhaustive Rule-identity path and is not replaced here. Agency does not own this commitment. The response is one page with cursor; it returns no bodies.")(str, VoidError)
 }
 
-tp UserActionNote mt (Judge_Context_Content_Candidates) () (s String) {
-    CharacterRun_From.FromCharacterRun("Pass only already-authorized candidate Content identities with their proposal provenance; continue pages until no cursor remains.")(s, VoidError)
+tp UserActionNote mt (Judge_Material_Content_Candidates) () (str) {
+    CharacterRun_From.FromCharacterRun("Pass only already-authorized candidate Content identities with their proposal provenance; continue pages until no cursor remains.")(str, VoidError)
 }
 
-tp DevActionNote mt (Judge_Context_Content_Candidates) () (s String) {
-    CharacterRun_From.FromCharacterRun("Decision_Making owns the Yes/No commitment surface. Do not fold this into Agency rule_context_for_subject or treat BM25 order as the decision.")(s, VoidError)
+tp DevActionNote mt (Judge_Material_Content_Candidates) () (str) {
+    CharacterRun_From.FromCharacterRun("Decision_Making owns the Yes/No commitment surface. Do not fold this into Agency composition widgets or treat BM25 order as the decision.")(str, VoidError)
 }

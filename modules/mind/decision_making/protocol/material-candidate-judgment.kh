@@ -1,13 +1,16 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Content_Identifier in "modules/knowledge/content/protocol/identifier.kh"
-
-tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
+tp Type in "modules/math/type/protocol/type.kh"
+tp Observer_Content_Identifier in "modules/knowledge/content/protocol/identifier.observers.kh"
+tp Observer_Identifier in "modules/identity/identifier/protocol/identifier.observers.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
 
-tp Context_Candidate_Judgment ab {
+// Yes/No inclusion commitment for one Material_Content_Candidate at one Mind step.
+tp Material_Candidate_Judgment ab {
+	Type
+	Observer_Content_Identifier
+	Observer_Identifier
 }
 
-tp GetContentIdentifier mt (Context_Candidate_Judgment) () (content Content_Identifier)
-tp GetInclude mt (Context_Candidate_Judgment) () (bool)
-tp GetCandidateProvenanceIdentifier mt (Context_Candidate_Judgment) () (provenance Identifier)
+// true means materialize this candidate for the step; false means leave it out for this step only.
+tp GetInclude mt (Material_Candidate_Judgment) () (bool)

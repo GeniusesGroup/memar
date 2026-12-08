@@ -1,13 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
-tp Context_Candidate_Judgments in "modules/mind/decision_making/protocol/context-candidate-judgments.kh"
+tp Material_Candidate_Judgments in "modules/mind/decision_making/protocol/material-candidate-judgments.kh"
 tp Pagination_Cursor_Response in "modules/math/pagination/protocol/pagination-cursor-response.kh"
 
-tp Judge_Context_Content_Candidates_Response ab {
-    Process_Response
-    Context_Candidate_Judgments
-    Pagination_Cursor_Response
+tp Judge_Material_Content_Candidates_Response ab {
+	Process_Response
+	Material_Candidate_Judgments
+	Pagination_Cursor_Response
 }
-
-tp GetJudgments mt (Judge_Context_Content_Candidates_Response) () (judgments Context_Candidate_Judgments)

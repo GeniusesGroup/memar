@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Judge_Context_Content_Candidates_Response in "modules/mind/decision_making/services/judge-context-content-candidates/protocol/response.kh"
+tp Judge_Material_Content_Candidates_Response in "./response.kh"
 
-tp Observer_Response_Judge_Context_Content_Candidates ab
+tp Observer_Response_Judge_Material_Content_Candidates ab
 
-tp GetResponse mt (Observer_Response_Judge_Context_Content_Candidates) () (value Judge_Context_Content_Candidates_Response)
+tp GetResponse mt (Observer_Response_Judge_Material_Content_Candidates) () (value Judge_Material_Content_Candidates_Response)
