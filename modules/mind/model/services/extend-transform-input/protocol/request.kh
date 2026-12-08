@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_AI_System_Identifier in "modules/mind/system/protocol/system-identifier.observers.kh"
+tp Observer_AI_Prepared_Input_Identifier in "modules-plugable/knowledge/ai/protocol/prepared-input-identifier.observers.kh"
+tp AI_Resolved_Transform_Input_Content in "modules/mind/model/services/transform/protocol/resolved-input-content.kh"
+
+tp AI_Extend_Transform_Input_Request ab {
+	Process_Request
+	Observer_AI_System_Identifier
+	Observer_AI_Prepared_Input_Identifier
+	AI_Resolved_Transform_Input_Content
+}

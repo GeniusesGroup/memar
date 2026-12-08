@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_AI_System_Identifier in "modules/mind/system/protocol/system-identifier.observers.kh"
+tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
+tp AI_Token_Count in "modules-plugable/knowledge/ai/protocol/ai-token-count.kh"
+
+tp Prepare_Transform_Context_Request ab {
+    Process_Request
+    Observer_AI_System_Identifier
+    Content_Identifiers
+    AI_Token_Count
+}
+
+// The request names the complete ordered Content set for this one stateless invocation.
+tp GetContentIdentifiers mt (Prepare_Transform_Context_Request) () (identifiers Content_Identifiers)
+tp GetOutputHeadroomTokens mt (Prepare_Transform_Context_Request) () (tokens AI_Token_Count)
