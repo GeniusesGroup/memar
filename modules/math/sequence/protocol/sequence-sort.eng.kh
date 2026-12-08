@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Sequence_Sort in "./sequence-sort.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Sequence_Sort) () (str) {
+    CharacterRun_From.FromCharacterRun("Sequence")(str, VoidError)
+}
+
+tp Summary mt (Sequence_Sort) () (str) {
+    CharacterRun_From.FromCharacterRun("Permutation of a finite sequence into nondecreasing order under a chosen element order")(str, VoidError)
+}
+
+tp Overview mt (Sequence_Sort) () (str) {
+    CharacterRun_From.FromCharacterRun("Sort takes an explicit ComparisonOperator on the sequence's element values and returns a sequence of the same length whose values are nondecreasing under that order and which is a permutation of the input. Sequence identity alone does not supply an element order. Stability under equivalent values requires a separate rule and is not claimed here.")(str, VoidError)
+}
+
+tp UserActionNote mt (Sequence_Sort) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Sequence_Sort) () (str) {
+    CharacterRun_From.FromCharacterRun("An in-place computer sort is a realization effect, not this pure transformation.")(str, VoidError)
+}

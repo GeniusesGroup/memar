@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// P_Adic_Integer is the completion of the integers under the p-adic metric for
+// a prime p. It is a domain-specific extension and is not an ordinary integer
+// or real number representation.
+tp P_Adic_Integer ab {
+	Number
+}

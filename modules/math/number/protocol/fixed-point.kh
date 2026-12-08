@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Rational in "modules/math/number/protocol/rational.kh"
+
+// Fixed_Point is a bounded scaled-integer representation. The scale and range
+// belong to its realization; exact operations report an out-of-range result
+// instead of wrapping or silently changing scale.
+tp Fixed_Point ab {
+	Rational
+}

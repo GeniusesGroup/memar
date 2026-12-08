@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Empty in "./empty.kh"
+tp Container_Accessor in "./accessor.kh"
+tp Container_SetElement in "./set-element.kh"
+
+tp Container ab {
+    Empty
+    Container_Accessor
+    Container_SetElement
+}

@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Offset in "modules/math/pagination/protocol/offset.kh"
+
+tp Observer_Offset ab
+
+tp Get__Offset mt (Observer_Offset) () (Offset)

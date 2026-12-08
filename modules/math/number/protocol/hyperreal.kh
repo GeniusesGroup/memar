@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+tp Signed in "modules/math/number/protocol/signed.kh"
+tp Ordered in "modules/math/ordered/protocol/ordered.kh"
+
+// Hyperreal is an ordered-field extension of Real that includes infinitesimal
+// and infinitely large values. Construction requires a chosen model (for
+// example an ultrapower); this abstraction states the mathematical laws only.
+tp Hyperreal ab {
+	Number
+	Signed
+	Ordered
+}

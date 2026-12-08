@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// Complex is the field of values a + bi with real a and b and i² = -1.
+// Multiplication is commutative and associative; there is no total order
+// compatible with its field operations.
+tp Complex ab {
+	Number
+}

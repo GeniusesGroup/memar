@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// Algebraic_Number is a complex number that is a root of a nonzero polynomial
+// with integer coefficients. This is a classification/refinement, not a
+// separate numeric representation.
+tp Algebraic_Number ab {
+	Number
+}

@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sequence_IndexOf in "modules/math/sequence/protocol/sequence-index-of.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Sequence_IndexOf) () (str) {
+    CharacterRun_From.FromCharacterRun("Search for the first matching value within a selected sequence window.")(str, VoidError)
+}
+
+tp Summary mt (Sequence_IndexOf) () (str) {
+    CharacterRun_From.FromCharacterRun("Index returns the ElementIndex of the first matching value in the selected ordered window.")(str, VoidError)
+}
+
+tp Overview mt (Sequence_IndexOf) () (str) {
+    CharacterRun_From.FromCharacterRun("Offset selects the boundary before the search window and Limit is the maximum number of positions searched. Repeated values are resolved by sequence order. A missing value returns Error.")(str, VoidError)
+}

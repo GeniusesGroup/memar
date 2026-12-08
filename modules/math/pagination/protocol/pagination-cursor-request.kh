@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Limit in "modules/math/pagination/protocol/limit.observers.kh"
+tp Observer_Cursor in "modules/math/pagination/protocol/cursor.observers.kh"
+
+tp Pagination_Cursor_Request ab {
+    Observer_Limit
+    Observer_Cursor
+}

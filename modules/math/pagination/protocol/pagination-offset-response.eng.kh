@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Pagination_Offset_Response in "modules/math/pagination/protocol/pagination-offset-response.kh"
+
+tp Domain mt (Pagination_Offset_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("Pagination")(String, VoidError)
+}
+
+tp Summary mt (Pagination_Offset_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("Total membership of the enumeration behind an ordinal window")(String, VoidError)
+}
+
+tp Overview mt (Pagination_Offset_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("Optionally reports the total cardinality of the same ordered enumeration view as the returned portion. Get__Total_Number returns that full cardinality as NumberOfElement and a Boolean that indicates whether it is available. The total is independent of the request's Limit, may be zero or greater than that Limit, and need not be computed. The continuation path does not require this response.")(String, VoidError)
+}
+
+tp UserActionNote mt (Pagination_Offset_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Pagination_Offset_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("Get__Total_Number reports optional enumeration cardinality through NumberOfElement.")(String, VoidError)
+}

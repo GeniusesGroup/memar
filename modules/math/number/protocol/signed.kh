@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// Signed marks a numeric domain or representation that can express values on
+// both sides of zero. It is not restricted to integral numbers.
+tp Signed ab {
+	Number
+}

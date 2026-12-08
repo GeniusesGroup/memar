@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// The mathematical operation is defined, but its result is outside the chosen
+// number domain (for example subtracting a larger Whole from a smaller one).
+tp Error_Number_Domain cp {
+}

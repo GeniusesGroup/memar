@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Unsigned in "modules/math/number/protocol/unsigned.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Unsigned) () (str) {
+    CharacterRun_From.FromCharacterRun("Number")(str, VoidError)
+}
+
+tp Summary mt (Unsigned) () (str) {
+    CharacterRun_From.FromCharacterRun("Nonnegative numeric value")(str, VoidError)
+}
+
+tp Overview mt (Unsigned) () (str) {
+    CharacterRun_From.FromCharacterRun("Marks a nonnegative number independently of whether it is integral and independently of storage width. Equal compares mathematical value. A numeric codec validates whether the value fits its selected encoded width and refuses an out-of-range value instead of truncating it.")(str, VoidError)
+}
+
+tp UserActionNote mt (Unsigned) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Unsigned) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

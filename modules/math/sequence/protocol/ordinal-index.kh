@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+
+tp Sequence_OrdinalIndex ab {
+    ElementIndex
+}
+
+// Increment moves one step forward in the ordinal. It must not wrap to zero or
+// fold the domain; overflow or leaving the admitted ordinal is an error path for
+// the realization, not silent modular reset.
+tp Increment mt (Sequence_OrdinalIndex) () ()
+
+// Decrement moves one step backward in the ordinal. It must not wrap from the
+// first position to the last; underflow is an error path for the realization.
+tp Decrement mt (Sequence_OrdinalIndex) () ()

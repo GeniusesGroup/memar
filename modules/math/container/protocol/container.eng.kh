@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Container in "./container.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Container) () (str) {
+    CharacterRun_From.FromCharacterRun("Math/Container")(str, VoidError)
+}
+
+tp Summary mt (Container) () (str) {
+    CharacterRun_From.FromCharacterRun("A family of values indexed by positions selected by a shape")(str, VoidError)
+}
+
+tp Overview mt (Container) () (str) {
+    CharacterRun_From.FromCharacterRun("A shape selects a position domain. Each valid position identifies a value in the family. Positions may be ordinal, a product coordinate, a key, an address, or another mathematical value. The shape determines validity.")(str, VoidError)
+}

@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Real in "modules/math/number/protocol/real.kh"
+
+// Irrational_Real is a real number outside Rational. It is a refinement, not a
+// field of its own: sums and products of irrational values can be rational.
+tp Irrational_Real ab {
+	Real
+}

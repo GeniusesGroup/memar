@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// P_Adic_Number is the completion of the rationals under the p-adic absolute
+// value for a prime p. Its topology and notion of convergence differ from the
+// real numbers.
+tp P_Adic_Number ab {
+	Number
+}

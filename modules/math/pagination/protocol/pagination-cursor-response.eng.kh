@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Pagination_Cursor_Response in "modules/math/pagination/protocol/pagination-cursor-response.kh"
+
+tp Domain mt (Pagination_Cursor_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("Pagination")(String, VoidError)
+}
+
+tp Summary mt (Pagination_Cursor_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("Continuation after one cursor portion")(String, VoidError)
+}
+
+tp Overview mt (Pagination_Cursor_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("Carries the next Cursor for a later portion. It does not require TotalNumber. An absent next cursor ends the listing.")(String, VoidError)
+}
+
+tp UserActionNote mt (Pagination_Cursor_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Pagination_Cursor_Response) () (String) {
+    CharacterRun_From.FromCharacterRun("Composes Observer_Next_Cursor.")(String, VoidError)
+}

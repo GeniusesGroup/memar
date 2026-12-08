@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Container_GetElement in "./get-element.kh"
+tp Container_Contain in "./contain.kh"
+
+tp Container_Accessor ab {
+    Container_GetElement
+    Container_Contain
+}

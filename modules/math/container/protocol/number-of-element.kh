@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Whole in "modules/math/number/protocol/whole.kh"
+
+// NumberOfElement is the finite cardinality of a container's occupied position
+// domain. It composes Whole, so length sums use Number_Operations Addition
+// (NumberOfElement + NumberOfElement as Number operands). The mathematical sum
+// is exact in Whole; a bounded computer destination reports range failure
+// instead of wrapping.
+tp NumberOfElement ab {
+    Whole
+}

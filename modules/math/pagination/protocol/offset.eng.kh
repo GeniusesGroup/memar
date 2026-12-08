@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Offset in "modules/math/pagination/protocol/offset.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Offset) () (str) {
+    CharacterRun_From.FromCharacterRun("Math/Pagination")(str, VoidError)
+}
+
+tp Summary mt (Offset) () (str) {
+    CharacterRun_From.FromCharacterRun("Number of elements skipped before a portion")(str, VoidError)
+}
+
+tp Overview mt (Offset) () (str) {
+    CharacterRun_From.FromCharacterRun("Offset is a count of elements preceding the start of a portion in a selected ordered enumeration. It is a boundary: the count may equal or exceed the enumeration's cardinality. It is not an ElementIndex and does not identify a member.")(str, VoidError)
+}
+
+tp UserActionNote mt (Offset) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Offset) () (str) {
+    CharacterRun_From.FromCharacterRun("An offset into a memory region uses the region's position or range contract, not Pagination.")(str, VoidError)
+}
+

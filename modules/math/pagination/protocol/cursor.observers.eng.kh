@@ -1,0 +1,47 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Cursor in "modules/math/pagination/protocol/cursor.observers.kh"
+tp Observer_Next_Cursor in "modules/math/pagination/protocol/cursor.observers.kh"
+
+tp Domain mt (Observer_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Pagination")(String, VoidError)
+}
+
+tp Summary mt (Observer_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Observes an optional Cursor")(String, VoidError)
+}
+
+tp Overview mt (Observer_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Observer_Cursor returns a Cursor and whether it was given. Pagination_Cursor_Request composes it.")(String, VoidError)
+}
+
+tp UserActionNote mt (Observer_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Observer_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp Domain mt (Observer_Next_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Pagination")(String, VoidError)
+}
+
+tp Summary mt (Observer_Next_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Observes the next Cursor after a portion")(String, VoidError)
+}
+
+tp Overview mt (Observer_Next_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Observer_Next_Cursor returns the continuation Cursor and whether it was given. An absent next cursor ends the listing. Pagination_Cursor_Response composes it.")(String, VoidError)
+}
+
+tp UserActionNote mt (Observer_Next_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Observer_Next_Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}

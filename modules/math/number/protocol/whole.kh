@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+tp Unsigned in "modules/math/number/protocol/unsigned.kh"
+tp Integral in "modules/math/number/protocol/integral.kh"
+tp Ordered in "modules/math/ordered/protocol/ordered.kh"
+
+// Whole is the unbounded, zero-inclusive set {0, 1, 2, ...}. A fixed-width
+// capsule such as W64 represents only a bounded portion of this domain and
+// must report a checked range error when a bounded result cannot fit.
+tp Whole ab {
+	Number
+	Unsigned
+	Integral
+	Ordered
+}

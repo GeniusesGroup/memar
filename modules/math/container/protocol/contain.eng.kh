@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Container_Contain in "./contain.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Container_Contain) () (str) {
+    CharacterRun_From.FromCharacterRun("Math/Container")(str, VoidError)
+}
+
+tp Summary mt (Container_Contain) () (str) {
+    CharacterRun_From.FromCharacterRun("Whether a value occurs at any Container position")(str, VoidError)
+}
+
+tp Overview mt (Container_Contain) () (str) {
+    CharacterRun_From.FromCharacterRun("Contain is true exactly when at least one valid position carries the supplied value. It does not confuse position zero with absence.")(str, VoidError)
+}

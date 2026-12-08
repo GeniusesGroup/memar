@@ -1,0 +1,31 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+tp Whole in "modules/math/number/protocol/whole.kh"
+tp Integer in "modules/math/number/protocol/integer.kh"
+
+// Shared Number-domain Variable Types. Kept in one file (with capsule files)
+// so role names do not explode into one file each.
+tp number vr { Number }
+tp whole vr { Whole }
+tp integer vr { Integer }
+
+// Arithmetic results are named from the operation, not from overloaded nouns
+// such as product (commerce) or opaque abbreviations.
+tp Number_Addition vr { Number }
+tp Number_Multiplication vr { Number }
+tp Number_Subtraction vr { Number }
+tp Number_Division vr { Number }
+tp Number_Remainder vr { Number }
+tp Number_Negation vr { Number }
+tp Number_Absolute vr { Number }
+tp Number_Power vr { Number }
+tp Number_exponent vr { Integer }
+
+tp GreatestCommonDivisor vr { Whole }
+tp LeastCommonMultiple vr { Whole }
+tp Factorial_value vr { Whole }
+tp BinomialCoefficient vr { Whole }
+tp ModularResidue vr { Whole }
+tp BezoutCoefficient_left vr { Integer }
+tp BezoutCoefficient_right vr { Integer }

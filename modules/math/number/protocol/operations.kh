@@ -1,32 +1,75 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Number in "modules/math/number/protocol/number.kh"
+tp Equal in "modules/math/boolean/protocol/equal.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp number in "modules/math/number/primitive/number.kh"
+tp Number_Addition in "modules/math/number/primitive/number.kh"
+tp Number_Multiplication in "modules/math/number/primitive/number.kh"
+tp Number_Subtraction in "modules/math/number/primitive/number.kh"
+tp Number_Division in "modules/math/number/primitive/number.kh"
+tp Number_Remainder in "modules/math/number/primitive/number.kh"
+tp Number_Negation in "modules/math/number/primitive/number.kh"
+tp Number_Absolute in "modules/math/number/primitive/number.kh"
+tp Number_Power in "modules/math/number/primitive/number.kh"
+tp Number_exponent in "modules/math/number/primitive/number.kh"
+tp order in "modules/math/boolean/primitive/order.kh"
 
-// Operations are calculation by mathematical methods.
-//
-// Inverse operations are operations which reverse or “undo” another operation.
-// They are also sometimes referred to as 'opposite operations'.
-//
-// Implementors can provide more useful methods like
-// - Increment() { i++ }
-// - Decrement() { i-- }
+// Number_Operations is the cohesive arithmetic contract for Number values.
+// Results typed Number have no fixed capacity: implementations must widen,
+// promote, or otherwise represent the result without machine-width overflow.
+// Exact domains return exact results; approximate formats follow their declared
+// rounding model and report inexactness when that contract requires it.
+// Error reports an undefined operation (for example division by zero), a
+// value outside the mathematical domain (for example Whole subtraction below
+// zero), or an implementation resource limit. A bounded concrete destination
+// must instead report that the exact result is outside its representable range.
 tp Number_Operations ab
 
-// Multiplication is an arithmetic operation that is the inverse of division; the product of two numbers is computed.
-tp Multiplication mt (self Number_Operations) (by Number) ()
+// Equality compares numeric values according to the domain's equality model.
+// IEEE NaN values compare unequal, including to themselves.
+tp Equal mt (Number_Operations) (number, number) (bool)
 
-tp Multiple mt (self Number_Operations) (of Number) ()
+// Exact domains return the exact multiplication. Approximate formats follow their
+// rounding contract. Error reports an undefined operation or inability to
+// complete it; fixed-width overflow is never silently accepted.
+tp Multiplication mt (Number_Operations) (number, number) (Number_Multiplication, err)
 
-// Addition is the arithmetic operation of summing; calculating the sum of two or more numbers
-// Addition is inverse operation.
-tp Addition mt (self Number_Operations) (from Number) ()
+// Multiple returns whether the receiver is an integral multiple of divisor.
+// A zero divisor is an error.
+tp Multiple mt (Number_Operations) (number, number) (bool, err)
 
-// Subtraction is an arithmetic operation in which the difference between two numbers is calculated
-// Subtraction us inverse operation.
-tp Subtraction mt (self Number_Operations) (from Number) ()
+// Addition returns the domain's addition without a fixed-width overflow condition.
+tp Addition mt (Number_Operations) (number, number) (Number_Addition, err)
 
-// Division is an arithmetic operation that is the inverse of multiplication; the quotient of two numbers is computed.
-// Implementors MUST care for division by zero.
-tp Division mt (self Number_Operations) (by Number) ()
+// Subtraction returns the difference in the domain's arithmetic model when it
+// belongs to that domain. A bounded destination reports an out-of-range error;
+// a domain such as Whole reports a domain error when the difference is below 0.
+tp Subtraction mt (Number_Operations) (number, number) (Number_Subtraction, err)
 
-// comparison??
+// Division returns the quotient in the domain's arithmetic model. Exact domains
+// return an exact quotient when closed; approximate formats follow their
+// rounding contract. Division by zero is always reported.
+tp Division mt (Number_Operations) (number, number) (Number_Division, err)
+
+// Remainder follows Euclidean integer division, so 0 <= remainder < |divisor|
+// for integral operands. Domains without a remainder operation report a domain
+// error; a zero divisor is always an error.
+tp Remainder mt (Number_Operations) (number, number) (Number_Remainder, err)
+
+// Negation returns the additive inverse when it belongs to the domain.
+tp Negation mt (Number_Operations) (number) (Number_Negation, err)
+
+// AbsoluteValue returns the domain's non-negative magnitude or norm when it is
+// defined; an unordered or unsupported domain may report a domain error.
+tp Absolute_Value mt (Number_Operations) (number) (Number_Absolute, err)
+
+// Power uses an integral exponent. A domain error is returned when the exact
+// result is not in the domain (for example zero to a negative exponent in
+// Rational); resource exhaustion is distinct from numerical overflow.
+tp Power mt (Number_Operations) (number, Number_exponent) (Number_Power, err)
+
+// Compare returns an Ordering for ordered domains. A domain with no compatible
+// order (such as Complex) reports a domain error.
+tp Compare mt (Number_Operations) (number, number) (order, err)

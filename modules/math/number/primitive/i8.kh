@@ -1,0 +1,36 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Integer in "modules/math/number/protocol/integer.kh"
+tp number in "modules/math/number/primitive/number.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+tp Equal in "modules/math/boolean/protocol/equal.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp I8_value vr { I8 }
+
+// This signed 8-bit capsule represents integers from -2^7 through 2^7-1; it is a bounded portion of Integer.
+tp I8 cp {
+}
+
+
+// Checked operations accept Number operands (including Integer and other
+// domains) and return this capsule's value role. Error when the exact
+// result is outside the representable range; never wrap, saturate, or
+// truncate silently.
+tp Addition mt (I8) (number, number) (I8_value, err)
+tp Subtraction mt (I8) (number, number) (I8_value, err)
+tp Multiplication mt (I8) (number, number) (I8_value, err)
+tp Division mt (I8) (number, number) (I8_value, err)
+tp Remainder mt (I8) (number, number) (I8_value, err)
+tp Negation mt (I8) (number) (I8_value, err)
+
+tp Equal mt (I8) (number) (bool)
+tp Greater_Than mt (I8) (number) (bool)
+tp Less_Than mt (I8) (number) (bool)
+tp ToString mt (I8) () (str, err)
+tp FromString mt (I8) (str) (err)
+
+// Conversion into this bounded capsule is checked; a nonrepresentable value returns an error.
+tp FromNumber mt (I8) (number) (err)
+tp ToNumber mt (I8) () (number, err)

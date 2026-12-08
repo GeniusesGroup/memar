@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// Decimal_Quantity is a domain-specific quantity/amount label. Unit, scale,
+// and dimensional analysis belong to the owning quantity model; this marker
+// does not make arbitrary quantities mutually addable.
+tp Decimal_Quantity ab

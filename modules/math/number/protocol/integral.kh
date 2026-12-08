@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// Integral marks number values with no fractional part. It is independent of
+// sign, so it can be composed with either Unsigned or Signed.
+tp Integral ab {
+	Number
+}

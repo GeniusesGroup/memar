@@ -1,0 +1,43 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp FiniteContainer in "modules/math/container/protocol/finite-container.kh"
+tp Sequence_Head in "./sequence-head.kh"
+tp Sequence_Tail in "./sequence-tail.kh"
+tp Sequence_Reverse in "./sequence-reverse.kh"
+tp Sequence_Concat in "./sequence-concat.kh"
+tp Sequence_SplitAt in "./sequence-split-at.kh"
+tp Sequence_LastIndex in "./sequence-last-index.kh"
+tp Sequence_IndexOf in "./sequence-index-of.kh"
+tp Sequence_LastIndexOf in "./sequence-last-index-of.kh"
+tp Sequence_Sort in "./sequence-sort.kh"
+tp Sequence_Compare in "./sequence-compare.kh"
+tp Sequence_SplitByElement in "./sequence-split-by-element.kh"
+tp Sequence_Append in "./sequence-append.kh"
+tp Sequence_Prepend in "./sequence-prepend.kh"
+tp Sequence_Insert in "./sequence-insert.kh"
+tp Sequence_Delete in "./sequence-delete.kh"
+tp Sequence_Replace in "./sequence-replace.kh"
+tp Sequence_Shift in "./sequence-shift.kh"
+tp Sequence_Resize in "./sequence-resize.kh"
+
+tp Sequence ab {
+    FiniteContainer
+    Sequence_Head
+    Sequence_Tail
+    Sequence_Reverse
+    Sequence_Concat
+    Sequence_SplitAt
+    Sequence_SplitByElement
+    Sequence_LastIndex
+    Sequence_IndexOf
+    Sequence_LastIndexOf
+    Sequence_Sort
+    Sequence_Compare
+    Sequence_Append
+    Sequence_Prepend
+    Sequence_Insert
+    Sequence_Delete
+    Sequence_Replace
+    Sequence_Shift
+    Sequence_Resize
+}

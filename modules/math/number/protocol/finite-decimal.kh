@@ -1,0 +1,29 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Rational in "modules/math/number/protocol/rational.kh"
+tp Number_Operations in "modules/math/number/protocol/operations.kh"
+tp integer in "modules/math/number/primitive/number.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Finite_Decimal_value vr { Finite_Decimal }
+
+// Finite_Decimal is an exact rational whose reduced denominator has no prime
+// factors other than 2 and 5 (equivalently, it has a terminating base-10
+// expansion). This mathematical set is closed under addition, subtraction,
+// and multiplication, but not division in general.
+tp Finite_Decimal ab {
+	Rational
+	Number_Operations
+}
+
+
+// Whole_Part returns the integer component truncated toward zero.
+tp Whole_Part mt (Finite_Decimal) () (integer, err)
+
+// Fractional_Part returns the signed fractional component, in the same exact
+// finite-decimal domain.
+tp Fractional_Part mt (Finite_Decimal) () (Finite_Decimal_value, err)
+
+// TODO(go-migrate): former fixed-scale decimal capsule residue (was modules/math/number/legacy-go/decimal/med.kh).
+// DEC(2,2) held integer int64 and decimal uint64 parts; Init/Reinit/Deinit and Integer()/Decimal() accessors.
+// TODO(go-migrate): unbounded fixed-scale decimal residue (was legacy-go/decimal/big.kh): Big held integer/decimal BigI/BigUi parts.

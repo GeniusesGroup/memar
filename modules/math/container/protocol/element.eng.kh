@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Container_Element in "./element.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Summary mt (Container_Element) () (str) {
+    CharacterRun_From.FromCharacterRun("A value assigned to a Container position")(str, VoidError)
+}
+
+tp Overview mt (Container_Element) () (str) {
+    CharacterRun_From.FromCharacterRun("Container_Element names the value role in a shape-indexed family. Equal values at distinct positions remain distinct occurrences.")(str, VoidError)
+}

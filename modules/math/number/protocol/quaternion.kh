@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// Quaternion is a four-dimensional real algebra. Multiplication is associative
+// but not commutative; do not inherit a field or commutative multiplication law.
+tp Quaternion ab {
+	Number
+}

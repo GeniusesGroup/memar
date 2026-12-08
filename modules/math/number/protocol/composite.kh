@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Whole in "modules/math/number/protocol/whole.kh"
+
+// Composite classifies a Whole value greater than one with a positive divisor
+// other than one and itself. It is a predicate/refinement, not a closed domain.
+tp Composite ab {
+	Whole
+}

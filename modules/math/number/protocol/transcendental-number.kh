@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// Transcendental_Number is a complex number that is not algebraic over the
+// integers. It classifies values; it is not closed under ordinary arithmetic.
+tp Transcendental_Number ab {
+	Number
+}

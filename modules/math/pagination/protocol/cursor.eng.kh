@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Cursor in "modules/math/pagination/protocol/cursor.kh"
+
+tp Domain mt (Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Pagination")(String, VoidError)
+}
+
+tp Summary mt (Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Opaque continuation in an ordered enumeration")(String, VoidError)
+}
+
+tp Overview mt (Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Cursor continues a continuation-based portion of an ordered enumeration. It is opaque here. A domain that mints one owns what the bytes mean: order, scope, revision, permission, and integrity. An absent cursor starts at the beginning of the listing.")(String, VoidError)
+}
+
+tp UserActionNote mt (Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Cursor) () (String) {
+    CharacterRun_From.FromCharacterRun("Observers report whether a cursor was given. Cursor is not a storage handle and not a UI page identifier.")(String, VoidError)
+}

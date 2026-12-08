@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp NumberOfElement in "./number-of-element.kh"
+tp Whole in "modules/math/number/protocol/whole.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (NumberOfElement) () (str) {
+    CharacterRun_From.FromCharacterRun("Math/Container")(str, VoidError)
+}
+
+tp Summary mt (NumberOfElement) () (str) {
+    CharacterRun_From.FromCharacterRun("Finite number of occupied element positions")(str, VoidError)
+}
+
+tp Overview mt (NumberOfElement) () (str) {
+    CharacterRun_From.FromCharacterRun("NumberOfElement is the finite cardinality of a container's occupied position domain and is a Whole value. It counts positions, including positions with equal values. It may measure a result bound or a memory region's byte positions; it is not itself physical capacity or a generic limit. Length sums use Number_Operations Addition through Whole (NumberOfElement + NumberOfElement as Number operands); the mathematical sum is exact in Whole, and a computer-sized destination checks and reports its own range instead of wrapping.")(str, VoidError)
+}
+
+tp UserActionNote mt (NumberOfElement) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (NumberOfElement) () (str) {
+    CharacterRun_From.FromCharacterRun("Pagination Limit composes NumberOfElement because it bounds the result cardinality. Computer capacity values may use this count type while remaining Computer observations.")(str, VoidError)
+}

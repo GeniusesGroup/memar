@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+tp Signed in "modules/math/number/protocol/signed.kh"
+tp Integral in "modules/math/number/protocol/integral.kh"
+tp Ordered in "modules/math/ordered/protocol/ordered.kh"
+
+// Integer is the unbounded set {..., -2, -1, 0, 1, 2, ...}.
+tp Integer ab {
+	Number
+	Signed
+	Integral
+	Ordered
+}
+
+// TODO(go-migrate): former Go constraint Integer interface { Signed | Unsigned } (was legacy-go/integer/protocol/integer-constraint.kh).
+// Reference formerly in legacy-go/integer/doc.kh: https://en.wikipedia.org/wiki/Integer_(computer_science)

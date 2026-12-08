@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Pagination_Offset_Request in "modules/math/pagination/protocol/pagination-offset-request.kh"
+
+tp Domain mt (Pagination_Offset_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("Pagination")(String, VoidError)
+}
+
+tp Summary mt (Pagination_Offset_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("A request for one ordinal window by Offset and Limit")(String, VoidError)
+}
+
+tp Overview mt (Pagination_Offset_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("Names one contiguous portion of an ordered enumeration by where that portion begins and how many members it includes. The continuation path is Pagination_Cursor_Request.")(String, VoidError)
+}
+
+tp UserActionNote mt (Pagination_Offset_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Pagination_Offset_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("Composes Observer_Offset and Observer_Limit.")(String, VoidError)
+}

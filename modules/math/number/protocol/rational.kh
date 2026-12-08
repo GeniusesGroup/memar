@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+tp Signed in "modules/math/number/protocol/signed.kh"
+tp Ordered in "modules/math/ordered/protocol/ordered.kh"
+
+// Rational is the exact set of quotients p/q for integers p and nonzero q.
+// Every value has a reduced representation with coprime numerator and positive
+// denominator; arithmetic is exact and division is closed except at zero.
+tp Rational ab {
+	Number
+	Signed
+	Ordered
+}

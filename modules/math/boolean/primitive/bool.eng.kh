@@ -1,30 +1,30 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (bool) () (s String) {
-    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+tp Domain mt (bool) () (str) {
+    CharacterRun_From.FromCharacterRun("Boolean")(str, VoidError)
 }
 
-tp Summary mt (bool) () (s String) {
-    CharacterRun_From.FromCharacterRun("bool — a Boolean-typed variable")(s, VoidError)
+tp Summary mt (bool) () (str) {
+    CharacterRun_From.FromCharacterRun("bool — a Boolean-typed variable")(str, VoidError)
 }
 
-tp Overview mt (bool) () (s String) {
-    CharacterRun_From.FromCharacterRun("bool is a variable whose type is Boolean. The Bool capsule realizes one truth value; contracts name Boolean.")(s, VoidError)
+tp Overview mt (bool) () (str) {
+    CharacterRun_From.FromCharacterRun("bool is a variable whose type is Boolean. The Bool capsule realizes one truth value; contracts name Boolean.")(str, VoidError)
 }
 
-tp Abbreviation mt (bool) () (s String) {
-    CharacterRun_From.FromCharacterRun("bool")(s, VoidError)
+tp Abbreviation mt (bool) () (str) {
+    CharacterRun_From.FromCharacterRun("bool")(str, VoidError)
 }
 
-tp UserActionNote mt (bool) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (bool) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (bool) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp DevActionNote mt (bool) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// Residue_Class is an equivalence class of integers modulo a fixed positive
+// modulus n. Addition and multiplication are defined modulo n. The modulus is
+// part of the domain identity; this is a ring, not necessarily a field.
+tp Residue_Class ab {
+	Number
+}

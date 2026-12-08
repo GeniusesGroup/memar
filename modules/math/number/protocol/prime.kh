@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Whole in "modules/math/number/protocol/whole.kh"
+
+// Prime classifies a Whole value greater than one whose only positive divisors
+// are one and itself. It is a predicate/refinement, not a closed number domain.
+tp Prime ab {
+	Whole
+}

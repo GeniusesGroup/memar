@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// A finite arithmetic format overflowed its exponent/range under the selected
+// operation policy. This is distinct from unbounded mathematical growth.
+tp Error_Number_Overflow cp {
+}

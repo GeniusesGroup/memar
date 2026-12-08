@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Container_Count in "./count.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Container_Count) () (str) {
+    CharacterRun_From.FromCharacterRun("Math/Container")(str, VoidError)
+}
+
+tp Summary mt (Container_Count) () (str) {
+    CharacterRun_From.FromCharacterRun("Number of positions carrying one value")(str, VoidError)
+}
+
+tp Overview mt (Container_Count) () (str) {
+    CharacterRun_From.FromCharacterRun("Count returns the number of valid positions whose assigned value equals the supplied value. It counts occurrences, not the container's total position cardinality.")(str, VoidError)
+}

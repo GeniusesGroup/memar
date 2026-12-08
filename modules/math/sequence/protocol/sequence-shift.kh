@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sequence in "./sequence.kh"
+tp Container_Element in "modules/math/container/protocol/element.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Sequence_Shift ab
+
+tp Shift mt (Sequence_Shift) () (el Container_Element, rest Sequence, err)

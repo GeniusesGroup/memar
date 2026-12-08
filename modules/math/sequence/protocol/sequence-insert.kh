@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sequence in "./sequence.kh"
+tp Container_Element in "modules/math/container/protocol/element.kh"
+tp Offset in "modules/math/pagination/protocol/offset.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Sequence_Insert ab
+
+tp Insert mt (Sequence_Insert) (offset Offset, el Container_Element) (extended Sequence, err)

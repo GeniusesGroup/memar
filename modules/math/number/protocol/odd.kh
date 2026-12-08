@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Integer in "modules/math/number/protocol/integer.kh"
+
+// Odd classifies integers not divisible by two. It is not closed under
+// addition or multiplication, so it is a refinement rather than a domain.
+tp Odd ab {
+	Integer
+}

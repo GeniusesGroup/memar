@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Number_Operations in "modules/math/number/protocol/operations.kh"
-
-tp Decimal_Operations ab {
-	Number_Operations
-}

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp ElementIndex in "./element-index.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (ElementIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("Math/Container")(str, VoidError)
+}
+
+tp Summary mt (ElementIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("A position in a shape-selected Container domain")(str, VoidError)
+}
+
+tp Overview mt (ElementIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("ElementIndex identifies a candidate position in the domain selected by a Container shape. Validity depends on that shape. An index may be an ordinal, a product coordinate, a key, an address, or another domain value. Universal successor and predecessor belong to Sequence_OrdinalIndex. Advance by NumberOfElement translates the index when the domain admits translation by a count and never wraps to zero; domains without translation report a domain error.")(str, VoidError)
+}
+
+tp UserActionNote mt (ElementIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (ElementIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("A byte address may be an ElementIndex in a whole memory-address domain. A bounded region may use local indices mapped to addresses.")(str, VoidError)
+}

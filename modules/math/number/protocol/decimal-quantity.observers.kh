@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Decimal_Quantity in "modules/math/number/protocol/decimal-quantity.kh"
+
+tp Observer_Quantity ab
+tp GetQuantity mt (Observer_Quantity) () (q Decimal_Quantity)

@@ -1,0 +1,25 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+tp Signed in "modules/math/number/protocol/signed.kh"
+
+tp Equal in "modules/math/boolean/protocol/equal.kh"
+tp Greater_Than in "modules/math/boolean/protocol/greater-than.kh"
+tp Less_Than in "modules/math/boolean/protocol/less-than.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+// Decimal_Floating_Point is a computational floating-point format with a
+// decimal significand and exponent. It approximates Real and is distinct from
+// exact Finite_Decimal. Rounding, range, inexactness, and exceptional values
+// are properties of the chosen format and operation.
+tp Decimal_Floating_Point ab {
+	Number
+	Signed
+}
+
+tp Greater_Than mt (Decimal_Floating_Point) (Decimal_Floating_Point) (bool)
+tp Less_Than mt (Decimal_Floating_Point) (Decimal_Floating_Point) (bool)
+tp ToString mt (Decimal_Floating_Point) () (String, Error)
+tp FromString mt (Decimal_Floating_Point) (String) (Error)

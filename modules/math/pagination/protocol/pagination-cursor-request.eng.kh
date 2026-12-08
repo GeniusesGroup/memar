@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Pagination_Cursor_Request in "modules/math/pagination/protocol/pagination-cursor-request.kh"
+
+tp Domain mt (Pagination_Cursor_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("Pagination")(String, VoidError)
+}
+
+tp Summary mt (Pagination_Cursor_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("A request for the next portion by Cursor and Limit")(String, VoidError)
+}
+
+tp Overview mt (Pagination_Cursor_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("Names the next portion by the maximum number of members it may return and by an optional Cursor from a previous portion. A zero Limit requests zero members. A cursor domain that requires forward progress may reject zero; if it accepts zero, it preserves a continuation at the same enumeration position while members remain so a later positive Limit can advance; an absent next Cursor means the enumeration has ended. The ordinal path is Pagination_Offset_Request.")(String, VoidError)
+}
+
+tp UserActionNote mt (Pagination_Cursor_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Pagination_Cursor_Request) () (String) {
+    CharacterRun_From.FromCharacterRun("Composes Observer_Limit and Observer_Cursor.")(String, VoidError)
+}

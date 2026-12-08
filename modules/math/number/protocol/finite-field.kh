@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+
+// Finite_Field is a finite field. Its cardinality is p^n for a prime p and
+// positive n. Z/nZ is a field exactly when n is prime; composite moduli define
+// residue rings with zero divisors instead.
+tp Finite_Field ab {
+	Number
+}

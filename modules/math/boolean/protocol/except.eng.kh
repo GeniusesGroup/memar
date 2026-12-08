@@ -1,30 +1,30 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp EXCEPT in "modules/math/boolean/protocol/except.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (EXCEPT) () (s String) {
-    CharacterRun_From.FromCharacterRun("Boolean")(s, VoidError)
+tp Domain mt (EXCEPT) () (str) {
+    CharacterRun_From.FromCharacterRun("Boolean")(str, VoidError)
 }
 
-tp Summary mt (EXCEPT) () (s String) {
-    CharacterRun_From.FromCharacterRun("EXCEPT — A and not B")(s, VoidError)
+tp Summary mt (EXCEPT) () (str) {
+    CharacterRun_From.FromCharacterRun("EXCEPT — A and not B")(str, VoidError)
 }
 
-tp Overview mt (EXCEPT) () (s String) {
-    CharacterRun_From.FromCharacterRun("EXCEPT is true when the receiver holds and the operand does not.")(s, VoidError)
+tp Overview mt (EXCEPT) () (str) {
+    CharacterRun_From.FromCharacterRun("EXCEPT is true when the receiver holds and the operand does not.")(str, VoidError)
 }
 
-tp Abbreviation mt (EXCEPT) () (s String) {
-    CharacterRun_From.FromCharacterRun("Except")(s, VoidError)
+tp Abbreviation mt (EXCEPT) () (str) {
+    CharacterRun_From.FromCharacterRun("Except")(str, VoidError)
 }
 
-tp UserActionNote mt (EXCEPT) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (EXCEPT) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (EXCEPT) () (s String) {
-    CharacterRun_From.FromCharacterRun("Contracts name EXCEPT.")(s, VoidError)
+tp DevActionNote mt (EXCEPT) () (str) {
+    CharacterRun_From.FromCharacterRun("Contracts name EXCEPT.")(str, VoidError)
 }

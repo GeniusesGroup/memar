@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sequence in "./sequence.kh"
+tp ComparisonOperator in "modules/math/boolean/protocol/comparison-operator.kh"
+tp Ordering in "modules/math/boolean/protocol/ordering.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Sequence_Compare ab
+
+tp Compare mt (Sequence_Compare) (with Sequence, by ComparisonOperator) (order Ordering, err)

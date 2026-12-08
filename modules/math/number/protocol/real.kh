@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+tp Signed in "modules/math/number/protocol/signed.kh"
+tp Ordered in "modules/math/ordered/protocol/ordered.kh"
+
+// Real is the mathematical real domain with its field operations and total
+// order. Finite machine floating-point formats are approximations of selected
+// real values and do not by themselves realize all of Real.
+tp Real ab {
+	Number
+	Signed
+	Ordered
+}

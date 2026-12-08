@@ -2,8 +2,13 @@
 
 tp Number_Operations in "modules/math/number/protocol/operations.kh"
 
+// Number is the representation-independent contract for mathematical values
+// that participate in the common arithmetic operations. An implementation may
+// choose its representation, but values and results exposed as Number are not
+// constrained by a fixed machine-width range. An implementation must widen,
+// promote, or otherwise represent every mathematically defined result; it must
+// report a resource or domain failure instead of wrapping, saturating, or
+// silently truncating that result.
 tp Number ab {
 	Number_Operations
 }
-
-// Enumerable??

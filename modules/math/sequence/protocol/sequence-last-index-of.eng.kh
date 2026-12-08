@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sequence_LastIndexOf in "modules/math/sequence/protocol/sequence-last-index-of.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Sequence_LastIndexOf) () (str) {
+    CharacterRun_From.FromCharacterRun("Search for the final matching value in a sequence.")(str, VoidError)
+}
+
+tp Summary mt (Sequence_LastIndexOf) () (str) {
+    CharacterRun_From.FromCharacterRun("LastIndex returns the ElementIndex of the final occurrence of a value.")(str, VoidError)
+}
+
+tp Overview mt (Sequence_LastIndexOf) () (str) {
+    CharacterRun_From.FromCharacterRun("LastIndex searches the entire finite sequence in reverse order. If the value is absent, the operation returns Error.")(str, VoidError)
+}

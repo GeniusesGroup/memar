@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Sequence_Compare in "./sequence-compare.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Sequence_Compare) () (str) {
+    CharacterRun_From.FromCharacterRun("Sequence")(str, VoidError)
+}
+
+tp Summary mt (Sequence_Compare) () (str) {
+    CharacterRun_From.FromCharacterRun("Lexicographic three-way comparison of two finite sequences under a chosen element order")(str, VoidError)
+}
+
+tp Overview mt (Sequence_Compare) () (str) {
+    CharacterRun_From.FromCharacterRun("Compare walks equal ElementIndex positions under the given ComparisonOperator until the first unequal pair and returns that Ordering. If every shared position agrees, the proper prefix is less than the longer sequence. This is ordinary lexicographic order, not length-lex order. The result is Ordering, not a count of shared positions.")(str, VoidError)
+}
+
+tp UserActionNote mt (Sequence_Compare) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Sequence_Compare) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

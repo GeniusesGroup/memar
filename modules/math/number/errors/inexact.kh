@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// The requested finite format cannot represent the exact result under the
+// selected rounding mode. Whether this is a returned error or a status is set
+// by the operation's explicit rounding contract.
+tp Error_Number_Inexact cp {
+}

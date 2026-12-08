@@ -1,0 +1,28 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Number in "modules/math/number/protocol/number.kh"
+tp Signed in "modules/math/number/protocol/signed.kh"
+
+tp Equal in "modules/math/boolean/protocol/equal.kh"
+tp Greater_Than in "modules/math/boolean/protocol/greater-than.kh"
+tp Less_Than in "modules/math/boolean/protocol/less-than.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+// Binary_Floating_Point is a computational format that stores a finite binary
+// significand and exponent, with format-specific rounding and exceptional
+// values. It approximates Real and is not the Real domain itself. Its contract
+// names rounding, overflow, underflow, inexactness, infinities, NaNs, and signed
+// zero explicitly; an operation returning Number must widen, while one
+// returning this bounded format reports overflow or underflow as specified.
+tp Binary_Floating_Point ab {
+	Number
+	Signed
+}
+
+tp Greater_Than mt (Binary_Floating_Point) (Binary_Floating_Point) (bool)
+tp Less_Than mt (Binary_Floating_Point) (Binary_Floating_Point) (bool)
+tp ToString mt (Binary_Floating_Point) () (String, Error)
+tp FromString mt (Binary_Floating_Point) (String) (Error)
+// Reference formerly in legacy-go/float/doc.kh: https://en.wikipedia.org/wiki/Floating-point_arithmetic

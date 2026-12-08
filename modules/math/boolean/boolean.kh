@@ -3,6 +3,7 @@
 tp Error in "modules/process/error/protocol/error.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 tp bool-result in "modules/math/boolean/primitive/bool-result.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Bool cp {
 }

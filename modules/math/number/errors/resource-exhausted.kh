@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// The implementation cannot continue because a declared computational or
+// resource limit was reached; this is not mathematical overflow.
+tp Error_Number_ResourceExhausted cp {
+}
