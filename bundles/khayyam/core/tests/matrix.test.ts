@@ -41,7 +41,7 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
   ["modules/math/type/protocol/types.kh", "accept"],
   ["modules/computer/adt/hash_table/protocol/accessor.kh", "accept"],
   ["modules/net/srpc/protocol/srpc.kh", "accept"],
-  ["modules/math/float/float-32.kh", "accept"],
+  ["modules/math/number/primitive/r32.kh", "accept"],
 ];
 
 for (const [path, expected, reason] of ARCHIVE_EXPECTATIONS) {

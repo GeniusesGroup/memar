@@ -2,12 +2,12 @@
 
 tp Labels in "modules/knowledge/label/protocol/labels.kh"
 tp Text in "modules/knowledge/text/protocol/dt-text.kh"
-tp W32 in "modules/math/integer/unsigned-32.kh"
+tp W32 in "modules/math/number/primitive/w32.kh"
 
 tp Find_Rules_Request ab
 
-tp GetSubject mt (self Find_Rules_Request) () (subject Text)
+tp GetSubject mt (Find_Rules_Request) () (subject Text)
 
-tp GetTopics mt (self Find_Rules_Request) () (topics Labels)
+tp GetTopics mt (Find_Rules_Request) () (topics Labels)
 
-tp GetMost mt (self Find_Rules_Request) () (most W32)
+tp GetMost mt (Find_Rules_Request) () (most W32)

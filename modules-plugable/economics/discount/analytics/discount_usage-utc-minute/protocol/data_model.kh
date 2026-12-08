@@ -1,17 +1,17 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp U64 in "modules/math/integer/unsigned-64.kh"
+tp W64 in "modules/math/number/primitive/w64.kh"
 tp Amount in "modules-plugable/economics/money/protocol/dt-money-amount.kh"
 tp Observer_MinuteElapsed in "modules-plugable/time/utc/duration-minute.observers.kh"
 tp Observer_Time_Request in "modules/process/time/protocol/request.observers.kh"
 
 tp Observer_DiscountUsageUtcMinute_TotalRedeemed ab
 
-tp GetTotalRedeemed mt (self Observer_DiscountUsageUtcMinute_TotalRedeemed) () (n U64)
+tp GetTotalRedeemed mt (Observer_DiscountUsageUtcMinute_TotalRedeemed) () (n W64)
 
 tp Observer_DiscountUsageUtcMinute_TotalRedeemedAmount ab
 
-tp GetTotalRedeemedAmount mt (self Observer_DiscountUsageUtcMinute_TotalRedeemedAmount) () (a Amount)
+tp GetTotalRedeemedAmount mt (Observer_DiscountUsageUtcMinute_TotalRedeemedAmount) () (a Amount)
 
 tp DiscountUsageUtcMinuteDataModel ab {
 	Observer_MinuteElapsed

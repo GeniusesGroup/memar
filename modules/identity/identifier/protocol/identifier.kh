@@ -1,12 +1,13 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Type in "modules/math/type/protocol/type.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+
 tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
-tp Unsigned in "modules/math/integer/protocol/unsigned.kh"
+tp Unsigned in "modules/math/number/protocol/unsigned.kh"
 tp Codec in "modules/computer/codec/protocol/codec.kh"
 tp Stringer in "modules/computer/codec/string/protocol/stringer.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Identifier ab {
     Codec
@@ -14,12 +15,12 @@ tp Identifier ab {
     Type
 }
 
-tp IsEmpty mt (self Identifier) () (b Boolean)
+tp IsEmpty mt (Identifier) () (bool)
 
-tp Generate mt (self Identifier) () (err Error)
+tp Generate mt (Identifier) () (err)
 
-tp GetIssuanceTime mt (self Identifier) () (time Time_Point, err Error)
-tp GetDiscriminator mt (self Identifier) () (value Unsigned, err Error)
-tp Equivalence mt (self Identifier) (with Identifier) (equal Boolean, err Error)
+tp GetIssuanceTime mt (Identifier) () (time Time_Point, err)
+tp GetDiscriminator mt (Identifier) () (value Unsigned, err)
+tp Equivalence mt (Identifier) (with Identifier) (bool, err)
 
-tp Precedes mt (self Identifier) (than Identifier) (precedes Boolean, err Error)
+tp Precedes mt (Identifier) (than Identifier) (bool, err)

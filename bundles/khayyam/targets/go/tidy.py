@@ -1,4 +1,4 @@
-"""`tidy`: four source-rewrite rules of `bundles/khayyam/rules/` applied in place to the
+"""`tidy`: five source-rewrite rules of `bundles/khayyam/rules/` applied in place to the
 ported sources, in this order:
   commented-generic-bindings  a Go method that names a type parameter of its
                               interface becomes a Khayyam method, the
@@ -9,7 +9,9 @@ ported sources, in this order:
   result-parameter-names      `result0`, `arg1`, ... take the first letter of
                               their type;
   method-separation           one blank line between method declarations in a
-                              file that carries comments.
+                              file that carries comments;
+  declaration-order           owner-adjacent Variable Types between a Type and
+                              its methods move before that Type.
 No Khayyam declaration is deleted, no Go declaration without a Khayyam counterpart
 leaves the block, and a second run over the output changes nothing.
 
@@ -66,7 +68,7 @@ from source_catalog import RepositorySourceCatalog
 
 
 # ---------------------------------------------------------------------------
-# Tidy: four source-rewrite rules of `bundles/khayyam/rules/` applied in place
+# Tidy: five source-rewrite rules of `bundles/khayyam/rules/` applied in place
 # to the ported sources, in this order:
 #   commented-generic-bindings  a Go method that names a type parameter of its
 #                               interface becomes a Khayyam method, the
@@ -77,7 +79,9 @@ from source_catalog import RepositorySourceCatalog
 #   result-parameter-names      `result0`, `arg1`, ... take the first letter of
 #                               their type;
 #   method-separation           one blank line between method declarations in a
-#                               file that carries comments.
+#                               file that carries comments;
+#   declaration-order           owner-adjacent Variable Types between a Type and
+#                               its methods move before that Type.
 # No Khayyam declaration is deleted, no Go declaration without a Khayyam
 # counterpart leaves the block, and a second run over the output changes
 # nothing.
@@ -88,6 +92,7 @@ TIDY_RULES = (
     "go-clue-residue",
     "result-parameter-names",
     "method-separation",
+    "declaration-order",
 )
 TIDY_EXCLUDES = ("bundles/khayyam/",)
 
@@ -184,6 +189,7 @@ class TidyReport:
     methods_realized: list[str] = field(default_factory=list)
     imports_added: list[str] = field(default_factory=list)
     renames: list[str] = field(default_factory=list)
+    moves: list[str] = field(default_factory=list)
     unresolved: list[dict[str, str]] = field(default_factory=list)
     open_parameters: list[str] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
@@ -198,6 +204,8 @@ class TidyReport:
             rules.append("result-parameter-names")
         if self.blank_lines:
             rules.append("method-separation")
+        if self.moves:
+            rules.append("declaration-order")
         return rules
 
 
@@ -862,6 +870,105 @@ def separate_methods(head: list[str], report: TidyReport) -> list[str]:
     return result
 
 
+def _vr_parent(declaration: KhDecl, lines: Sequence[str]) -> str:
+    """Parent Type name inside `vr { Parent }`, if present."""
+    if declaration.kind != "vr":
+        return ""
+    text = "".join(lines[declaration.line : declaration.end + 1])
+    match = re.search(r"\{([^}]*)\}", text)
+    if not match:
+        return ""
+    parts = match.group(1).split()
+    return parts[-1] if parts else ""
+
+
+def _comment_start(declaration: KhDecl, lines: Sequence[str], previous_end: int) -> int:
+    """First `//` line belonging with `declaration`, stopping at blanks or prior decls."""
+    start = declaration.line
+    while start - 1 > previous_end and lines[start - 1].strip().startswith("//"):
+        if GO_MIGRATE_LINE.match(lines[start - 1]):
+            break
+        start -= 1
+    return start
+
+
+def place_owner_adjacent_variables(head: list[str], report: TidyReport) -> list[str]:
+    """The declaration-order Variable-Type clause: move intervening owner-adjacent
+    `vr` declarations from between a Type and its methods to before that Type."""
+    declarations = khayyam_head(head)
+    if not declarations:
+        return head
+    skip: set[int] = set()
+    insert_before: dict[int, list[int]] = {}
+    for type_index, type_decl in enumerate(declarations):
+        if type_decl.kind not in {"cp", "ab"}:
+            continue
+        block: list[int] = []
+        cursor = type_index + 1
+        while cursor < len(declarations):
+            nxt = declarations[cursor]
+            if nxt.kind == "vr" and _vr_parent(nxt, head) == type_decl.name:
+                block.append(cursor)
+                cursor += 1
+                continue
+            break
+        if not block:
+            continue
+        has_method = False
+        for later in declarations[block[-1] + 1 :]:
+            if later.kind == "mt" and later.owner == type_decl.name:
+                has_method = True
+                break
+            if later.kind in {"cp", "ab"}:
+                break
+        if not has_method:
+            continue
+        insert_before[type_index] = block
+        skip.update(block)
+        for vr_index in block:
+            report.moves.append(f"{declarations[vr_index].name} before {type_decl.name}")
+    if not insert_before:
+        return head
+
+    line_owner = [None] * len(head)
+    previous_end = -1
+    spans: dict[int, tuple[int, int]] = {}
+    for index, declaration in enumerate(declarations):
+        start = _comment_start(declaration, head, previous_end)
+        spans[index] = (start, declaration.end)
+        for line in range(start, declaration.end + 1):
+            line_owner[line] = index
+        previous_end = declaration.end
+
+    out: list[str] = []
+    index = 0
+    while index < len(head):
+        owner = line_owner[index]
+        if owner is None:
+            out.append(head[index])
+            index += 1
+            continue
+        if owner in skip:
+            index = spans[owner][1] + 1
+            continue
+        if owner in insert_before:
+            for vr_index in insert_before[owner]:
+                start, end = spans[vr_index]
+                if out and out[-1].strip() != "":
+                    out.append("")
+                out.extend(head[start : end + 1])
+                if out and out[-1].strip() != "":
+                    out.append("")
+            start, end = spans[owner]
+            out.extend(head[start : end + 1])
+            index = end + 1
+            continue
+        start, end = spans[owner]
+        out.extend(head[start : end + 1])
+        index = end + 1
+    return out
+
+
 def tidy_text(
     text: str,
     relative: str,
@@ -921,6 +1028,8 @@ def tidy_text(
         head = rename_synthetic_parameters(head, report)
     if "method-separation" in rules:
         head = separate_methods(head, report)
+    if "declaration-order" in rules:
+        head = place_owner_adjacent_variables(head, report)
     return "\n".join([*head, *tail]), report
 
 
@@ -965,6 +1074,7 @@ def run_tidy(
         "methods_realized": sum(len(report.methods_realized) for report in reports),
         "imports_added": sum(len(report.imports_added) for report in reports),
         "renames": sum(len(report.renames) for report in reports),
+        "moves": sum(len(report.moves) for report in reports),
         "unresolved": [entry for report in reports for entry in report.unresolved],
         "open_parameters": sum(len(report.open_parameters) for report in reports),
         "reports": [
@@ -1015,6 +1125,7 @@ def tidy_main(argv: Sequence[str]) -> int:
     )
     print(f"generic methods realized {summary['methods_realized']}  imports added {summary['imports_added']}")
     print(f"result renames {summary['renames']}")
+    print(f"declaration-order moves {summary['moves']}")
     print(f"generic methods over open type parameters (not a binding, left) {summary['open_parameters']}")
     print(f"unresolved generic methods {len(summary['unresolved'])}")
     for entry in summary["unresolved"]:

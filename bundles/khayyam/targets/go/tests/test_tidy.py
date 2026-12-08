@@ -57,26 +57,26 @@ class Tidy(unittest.TestCase):
     def test_methods_are_separated_by_one_blank_line_in_a_commented_file(self):
         text = (
             f"{LICENSE}\n\n// Timer is a timer.\ntp Timer ab\n"
-            "tp Start mt (self Timer) () ()\n// Stop stops it.\ntp Stop mt (self Timer) () ()\n"
+            "tp Start mt (Timer) () ()\n// Stop stops it.\ntp Stop mt (Timer) () ()\n"
         )
         out, report = self.tidy(text, rules=("method-separation",))
         self.assertEqual(
             out,
             f"{LICENSE}\n\n// Timer is a timer.\ntp Timer ab\n"
-            "tp Start mt (self Timer) () ()\n\n// Stop stops it.\ntp Stop mt (self Timer) () ()\n",
+            "tp Start mt (Timer) () ()\n\n// Stop stops it.\ntp Stop mt (Timer) () ()\n",
         )
         self.assertEqual(report.blank_lines, 1)
         self.assertIdempotent(text, rules=("method-separation",))
 
     def test_separation_never_doubles_a_blank_line(self):
-        text = f"{LICENSE}\n\n// T.\ntp T ab\ntp A mt (self T) () ()\n\ntp B mt (self T) () ()\n"
+        text = f"{LICENSE}\n\n// T.\ntp T ab\ntp A mt (T) () ()\n\ntp B mt (T) () ()\n"
         out, report = self.tidy(text, rules=("method-separation",))
         self.assertEqual(out, text)
         self.assertEqual(report.blank_lines, 0)
 
     def test_a_file_whose_only_comments_are_license_and_marker_is_not_separated(self):
         text = (
-            f"{LICENSE}\n\ntp T ab\ntp A mt (self T) () ()\ntp B mt (self T) () ()\n\n"
+            f"{LICENSE}\n\ntp T ab\ntp A mt (T) () ()\ntp B mt (T) () ()\n\n"
             + go_block("package t", "", "type Other interface {", "\tC()", "\tD()", "}")
         )
         out, report = self.tidy(text, rules=("method-separation",))
@@ -84,19 +84,52 @@ class Tidy(unittest.TestCase):
 
     def test_separation_never_touches_the_go_block(self):
         go = go_block("package t", "", "// Other is kept.", "type Other interface {", "\tC()", "\tD()", "}")
-        text = f"{LICENSE}\n\n// T.\ntp T ab\ntp A mt (self T) () ()\ntp B mt (self T) () ()\n\n" + go
+        text = f"{LICENSE}\n\n// T.\ntp T ab\ntp A mt (T) () ()\ntp B mt (T) () ()\n\n" + go
         out, _ = self.tidy(text, rules=("method-separation",))
         self.assertTrue(out.endswith(go))
+
+    # declaration-order
+
+    def test_owner_adjacent_variable_moves_before_type(self):
+        text = (
+            f"{LICENSE}\n\n"
+            "// R32 is binary32.\n"
+            "tp R32 cp {\n}\n\n"
+            "tp R32_value vr { R32 }\n\n"
+            "tp Addition mt (R32) (number, number) (R32_value, err)\n"
+        )
+        out, report = self.tidy(text, rules=("declaration-order",))
+        self.assertEqual(
+            out,
+            f"{LICENSE}\n\n"
+            "tp R32_value vr { R32 }\n\n"
+            "// R32 is binary32.\n"
+            "tp R32 cp {\n}\n\n\n"
+            "tp Addition mt (R32) (number, number) (R32_value, err)\n",
+        )
+        self.assertEqual(report.moves, ["R32_value before R32"])
+        self.assertIdempotent(text, rules=("declaration-order",))
+
+    def test_variable_already_before_type_unchanged(self):
+        text = (
+            f"{LICENSE}\n\n"
+            "tp R32_value vr { R32 }\n\n"
+            "tp R32 cp {\n}\n\n"
+            "tp Addition mt (R32) (number, number) (R32_value, err)\n"
+        )
+        out, report = self.tidy(text, rules=("declaration-order",))
+        self.assertEqual(out, text)
+        self.assertEqual(report.moves, [])
 
     # go-clue-residue
 
     def test_a_go_method_is_removed_only_when_its_khayyam_method_exists(self):
         text = (
-            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (self Timer) () ()\n\n"
+            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (Timer) () ()\n\n"
             + go_block(GO_LICENSE, "", "package timer_p", "", "type Timer interface {", "\tStart()", "\tStop()", "}")
         )
         out, report = self.tidy(text, rules=("go-clue-residue",))
-        self.assertIn("tp Start mt (self Timer) () ()", out)
+        self.assertIn("tp Start mt (Timer) () ()", out)
         self.assertNotIn("\tStart()", out)
         self.assertIn("\tStop()", out)
         self.assertNotIn("LEGAL file in the code repository * /", out)
@@ -107,7 +140,7 @@ class Tidy(unittest.TestCase):
 
     def test_an_owner_prefixed_khayyam_method_represents_the_go_method(self):
         text = (
-            f"{LICENSE}\n\ntp Timer ab\ntp Timer_Start mt (self Timer) () ()\n\n"
+            f"{LICENSE}\n\ntp Timer ab\ntp Timer_Start mt (Timer) () ()\n\n"
             + go_block("package timer_p", "", "type Timer interface {", "\tStart()", "\tStop()", "}")
         )
         out, _ = self.tidy(text, rules=("go-clue-residue",))
@@ -116,7 +149,7 @@ class Tidy(unittest.TestCase):
 
     def test_a_method_with_another_arity_is_not_represented(self):
         text = (
-            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (self Timer) () ()\n\n"
+            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (Timer) () ()\n\n"
             + go_block("package timer_p", "", "type Timer interface {", "\tStart(d int)", "}")
         )
         out, report = self.tidy(text, rules=("go-clue-residue",))
@@ -125,14 +158,14 @@ class Tidy(unittest.TestCase):
 
     def test_a_go_comment_not_carried_in_khayyam_keeps_its_declaration(self):
         text = (
-            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (self Timer) () ()\n\n"
+            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (Timer) () ()\n\n"
             + go_block("package timer_p", "", "type Timer interface {", "\tStart() // begins counting", "}")
         )
         out, _ = self.tidy(text, rules=("go-clue-residue",))
         self.assertIn("\tStart() // begins counting", out)
 
     def test_a_fully_represented_block_and_its_marker_are_removed(self):
-        head = f"{LICENSE}\n\ntp Timer ab\n// Start begins.\ntp Start mt (self Timer) () ()\n"
+        head = f"{LICENSE}\n\ntp Timer ab\n// Start begins.\ntp Start mt (Timer) () ()\n"
         text = head + "\n" + go_block(
             GO_LICENSE, "", "package timer_p", "", "type Timer interface {", "\t// Start begins.", "\tStart()", "}"
         )
@@ -144,7 +177,7 @@ class Tidy(unittest.TestCase):
 
     def test_a_multi_line_raw_string_does_not_shift_the_removed_line(self):
         text = (
-            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (self Timer) () ()\n\n"
+            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (Timer) () ()\n\n"
             + go_block(
                 "package timer_p",
                 "",
@@ -164,7 +197,7 @@ class Tidy(unittest.TestCase):
 
     def test_a_go_function_with_a_body_is_never_removed(self):
         text = (
-            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (self Timer) () ()\n\n"
+            f"{LICENSE}\n\ntp Timer ab\ntp Start mt (Timer) () ()\n\n"
             + go_block("package timer_p", "", "func (t *Timer) Start() {", "\tt.run()", "}")
         )
         out, _ = self.tidy(text, rules=("go-clue-residue",))
@@ -179,9 +212,9 @@ class Tidy(unittest.TestCase):
         '\ttime_p "memar/t/protocol"',
         ")",
         "",
-        "type Timer[TIME time_p.Time, ST TimerStatus] interface {",
+        "type Timer[TIME time_p.Time, ST TimerState] interface {",
         "\tWhen() TIME",
-        "\t// Status reports the status.",
+        "\t// Status reports the timer state.",
         "\tStatus() ST",
         "}",
     )
@@ -190,9 +223,9 @@ class Tidy(unittest.TestCase):
         text = f"{LICENSE}\n\n// Timer is a timer.\ntp Timer ab\n\n" + go_block(*self.TIMER_GO)
         out, report = self.tidy(text)
         self.assertIn('tp Time in "modules/t/protocol/time.kh"', out)
-        self.assertIn('tp Timer_Status in "modules/t/timer/protocol/timer-status.kh"', out)
-        self.assertIn("tp When mt (self Timer) () (t Time)\n\n// Status reports the status.\n", out)
-        self.assertIn("// Status reports the status.\ntp Status mt (self Timer) () (s Timer_Status)", out)
+        self.assertIn('tp Timer_State in "modules/t/timer/protocol/timer-state.kh"', out)
+        self.assertIn("tp When mt (Timer) () (t Time)\n\n// Status reports the timer state.\n", out)
+        self.assertIn("// Status reports the timer state.\ntp Status mt (Timer) () (s Timer_State)", out)
         self.assertEqual(len(report.methods_realized), 2)
         self.assertEqual(report.unresolved, [])
         self.assertIdempotent(text)
@@ -223,19 +256,19 @@ class Tidy(unittest.TestCase):
     # result-parameter-names
 
     def test_synthetic_names_take_the_first_letter_of_their_type(self):
-        text = f"{LICENSE}\n\ntp T ab\ntp A mt (self T) (arg0 Timer_Status) (result0 Time, result1 Error)\n"
+        text = f"{LICENSE}\n\ntp T ab\ntp A mt (T) (arg0 Timer_Status) (result0 Time, result1 Error)\n"
         out, report = self.tidy(text, rules=("result-parameter-names",))
-        self.assertIn("tp A mt (self T) (s Timer_Status) (t Time, e Error)", out)
+        self.assertIn("tp A mt (T) (s Timer_Status) (t Time, e Error)", out)
         self.assertEqual(len(report.renames), 3)
         self.assertIdempotent(text, rules=("result-parameter-names",))
 
     def test_a_colliding_name_takes_two_letters_then_a_number(self):
-        text = f"{LICENSE}\n\ntp T ab\ntp A mt (self T) (s String) (result0 Status, result1 Status, result2 Status)\n"
+        text = f"{LICENSE}\n\ntp T ab\ntp A mt (T) (s String) (result0 Status, result1 Status, result2 Status)\n"
         out, _ = self.tidy(text, rules=("result-parameter-names",))
         self.assertIn("(s String) (st Status, st1 Status, st2 Status)", out)
 
     def test_author_chosen_names_are_kept(self):
-        text = f"{LICENSE}\n\ntp T ab\ntp A mt (self T) (with Bool) (ok Bool)\n"
+        text = f"{LICENSE}\n\ntp T ab\ntp A mt (T) (with Bool) (ok Bool)\n"
         out, report = self.tidy(text, rules=("result-parameter-names",))
         self.assertEqual(out, text)
         self.assertEqual(report.renames, [])

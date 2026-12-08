@@ -4,17 +4,16 @@ tp Observer_Product_Identifier in "modules/economics/product/protocol/identifier
 tp Observer_Service_Seat_Type in "modules-plugable/economics/service/edges/seat/protocol/service-seat-type.observers.kh"
 tp Observer_Request_Identifier in "modules/process/request/protocol/identifier.observers.kh"
 tp Observer_Time_Request in "modules/process/time/protocol/request.observers.kh"
-tp Record_Identifier in "modules-plugable/computer/memory/store/record/protocol/identifier.kh"
-tp U64 in "modules/math/integer/unsigned-64.kh"
-
+tp Record_Identifier in "modules-plugable/computer/memory/record/protocol/identifier.kh"
+tp W64 in "modules/math/number/primitive/w64.kh"
 tp Observer_Seat_SeatCapacity ab
 
-tp GetSeatCapacity mt (self Observer_Seat_SeatCapacity) () (n U64)
+tp GetSeatCapacity mt (Observer_Seat_SeatCapacity) () (n W64)
 
 // The map is the stored picture of the seats. Its key is a record identifier.
 tp Observer_Seat_MapID ab
 
-tp GetMapID mt (self Observer_Seat_MapID) () (m Record_Identifier)
+tp GetMapID mt (Observer_Seat_MapID) () (m Record_Identifier)
 
 tp SeatDataModel ab {
 	Observer_Product_Identifier

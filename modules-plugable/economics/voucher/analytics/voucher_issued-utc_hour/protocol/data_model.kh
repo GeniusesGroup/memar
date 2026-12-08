@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp U64 in "modules/math/integer/unsigned-64.kh"
+tp W64 in "modules/math/number/primitive/w64.kh"
 tp Amount in "modules-plugable/economics/money/protocol/dt-money-amount.kh"
 tp Observer_HourElapsed in "modules-plugable/time/utc/duration-hour.observers.kh"
 tp Observer_Request_Identifier in "modules/process/request/protocol/identifier.observers.kh"
@@ -8,11 +8,11 @@ tp Observer_Time_Request in "modules/process/time/protocol/request.observers.kh"
 
 tp Observer_VoucherIssuedUtcHour_TotalIssued ab
 
-tp GetTotalIssued mt (self Observer_VoucherIssuedUtcHour_TotalIssued) () (n U64)
+tp GetTotalIssued mt (Observer_VoucherIssuedUtcHour_TotalIssued) () (n W64)
 
 tp Observer_VoucherIssuedUtcHour_TotalIssuedAmount ab
 
-tp GetTotalIssuedAmount mt (self Observer_VoucherIssuedUtcHour_TotalIssuedAmount) () (a Amount)
+tp GetTotalIssuedAmount mt (Observer_VoucherIssuedUtcHour_TotalIssuedAmount) () (a Amount)
 
 tp VoucherIssuedUtcHourDataModel ab {
 	Observer_HourElapsed

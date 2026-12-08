@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
-tp U16 in "modules/math/integer/unsigned-16.kh"
 
+tp W16 in "modules/math/number/primitive/w16.kh"
 tp Observer_CVC ab
 
-tp GetCVC mt (self Observer_CVC) () (c U16)
+tp GetCVC mt (Observer_CVC) () (c W16)

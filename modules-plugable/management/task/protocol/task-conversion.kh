@@ -1,12 +1,13 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp U64 in "modules/math/integer/unsigned-64.kh"
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+tp W64 in "modules/math/number/primitive/w64.kh"
+
 tp Task_Identifier in "modules/management/task/protocol/identifier.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Task_Conversion ab
 
-tp ConvertTask mt (self Task_Conversion) (task Task_Identifier) (converted Boolean, err Error)
+tp ConvertTask mt (Task_Conversion) (task Task_Identifier) (bool, err)
 
-tp ConvertTasks mt (self Task_Conversion) (limit U64) (converted U64, left U64, refused U64, err Error)
+tp ConvertTasks mt (Task_Conversion) (limit W64) (converted W64, left W64, refused W64, err)

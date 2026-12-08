@@ -1,23 +1,23 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp U64 in "modules/math/integer/unsigned-64.kh"
+tp W64 in "modules/math/number/primitive/w64.kh"
 tp Amount in "modules-plugable/economics/money/protocol/dt-money-amount.kh"
 tp Discount_Type in "modules-plugable/economics/discount/protocol/dt-type.kh"
-tp Field_ProductID in "modules/economics/product/protocol/dt-uuid.kh"
+tp Observer_Product_Identifier in "modules/economics/product/protocol/identifier.observers.kh"
 
 tp Discount_Product ab {
-	Field_ProductID
+	Observer_Product_Identifier
 }
 
-tp MinAmount mt (self Discount_Product) () (n U64)
+tp MinAmount mt (Discount_Product) () (n W64)
 
-tp MaxAmount mt (self Discount_Product) () (n U64)
+tp MaxAmount mt (Discount_Product) () (n W64)
 
-tp MinPrice mt (self Discount_Product) () (a Amount)
+tp MinPrice mt (Discount_Product) () (a Amount)
 
-tp MinStock mt (self Discount_Product) () (n U64)
+tp MinStock mt (Discount_Product) () (n W64)
 
-tp Type mt (self Discount_Product) () (t Discount_Type)
+tp Type mt (Discount_Product) () (t Discount_Type)
 
 // TODO(go-migrate):
 /*
@@ -30,7 +30,7 @@ import (
 
 // DataModel or product sale indicate the domain record data fields.
 type Product interface {
-	product_p.Field_ProductID
+	product_p.Observer_Product_Identifier
 	MinAmount() uint64    // Minimum number to buy to use discount
 	MaxAmount() uint64    // Maximum number to buy to use discount
 	MinPrice() fmp.Amount // Minimum price to buy to use discount

@@ -2,10 +2,10 @@
 
 tp SRPC_Frame in "modules/net/srpc/protocol/frame.kh"
 tp Observer_Stream_Identifier in "modules/net/srpc/protocol/stream.observers.kh"
-tp Unsigned in "modules/math/integer/protocol/unsigned.kh"
+tp Unsigned in "modules/math/number/protocol/unsigned.kh"
 
 tp SRPC_Frame_CloseStream ab {
     SRPC_Frame
     Observer_Stream_Identifier
 }
-tp Reason mt (self SRPC_Frame_CloseStream) () (reason Unsigned)
+tp Reason mt (SRPC_Frame_CloseStream) () (reason Unsigned)

@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Signed in "modules/math/integer/protocol/signed.kh"
+tp Signed in "modules/math/number/protocol/signed.kh"
 tp Scroll_Behavior in "modules-plugable/computer/ui/gui/protocol/scroll-behavior.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 // Scroll indicate scroll behavior in any elements.
 // If the element's direction is rtl (right-to-left), then scrollLeft is 0 when the scrollbar is at its rightmost position
@@ -11,19 +11,19 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 tp Scroll ab
 // https://developer.mozilla.org/en-US/docs/Web/API/Window/scroll
 // Scrolls to the HTML element with the given id.
-tp ScrollToID mt (self Scroll) (id String) ()
+tp ScrollToID mt (Scroll) (id String) ()
 
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth
-tp ScrollWidth mt (self Scroll) () (s Signed)
+tp ScrollWidth mt (Scroll) () (s Signed)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollHeight
-tp ScrollHeight mt (self Scroll) () (s Signed)
+tp ScrollHeight mt (Scroll) () (s Signed)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTop
-tp ScrollTop mt (self Scroll) () (s Signed)
+tp ScrollTop mt (Scroll) () (s Signed)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollLeft
-tp ScrollLeft mt (self Scroll) () (s Signed)
+tp ScrollLeft mt (Scroll) () (s Signed)
 
 // Returns true if the scrollbars are visible; otherwise, returns false.
 // To hide/diasable/force-show scrollbars use CSS >>
@@ -35,9 +35,8 @@ tp ScrollLeft mt (self Scroll) () (s Signed)
 // 		overflow: scroll;   	/* Show scrollbars */
 // 		overflow-y: scroll; 	/* Show vertical scrollbar */
 // 		overflow-x: scroll;		/* Show horizontal scrollbar */
-tp Scrollbars mt (self Scroll) () (x Boolean, y Boolean)
+tp Scrollbars mt (Scroll) () (bool, bool)
 tp Behavior vr { Scroll_Behavior }
-
 
 // event_p.EventTarget[Scroll]
 

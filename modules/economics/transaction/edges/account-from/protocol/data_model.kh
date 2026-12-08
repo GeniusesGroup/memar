@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Observer_Quantity in "modules/math/decimal/protocol/quantity.observers.kh"
+tp Observer_Quantity in "modules/math/number/protocol/decimal-quantity.observers.kh"
 
 tp TransactionAccountFromDataModel ab {
 	Observer_Quantity
@@ -11,7 +11,7 @@ tp TransactionAccountFromDataModel ab {
 package gives_p
 
 import (
-	decimal_p "memar/math/decimal/protocol"
+	decimal_p "memar/math/number/protocol"
 )
 
 // DataModel indicate the domain record data fields.

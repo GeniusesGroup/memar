@@ -1,10 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp U64 in "modules/math/integer/unsigned-64.kh"
-
+tp W64 in "modules/math/number/primitive/w64.kh"
 tp Discount_Usage ab
 
-tp MaximumInvoice mt (self Discount_Usage) () (n U64)
+tp MaximumInvoice mt (Discount_Usage) () (n W64)
 
 // TODO(go-migrate):
 /*
