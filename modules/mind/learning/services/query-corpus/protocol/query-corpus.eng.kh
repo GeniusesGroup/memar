@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Query_Corpus in "modules/mind/model/services/query-corpus/protocol/query-corpus.kh"
+tp Query_Corpus in "modules/mind/learning/services/query-corpus/protocol/query-corpus.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Query_Corpus) () (str) {

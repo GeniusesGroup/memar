@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Select_Related_Content in "modules-plugable/management/agency/widgets/context_for_content/services/select_related_content/protocol/select-related-content.kh"
+tp Select_Related_Content in "modules-plugable/mind/cognition/widgets/context_for_content/services/select_related_content/protocol/select-related-content.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Select_Related_Content) () (str) {

@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp AI_Extend_Transform_Input_Response in "modules/mind/model/services/extend-transform-input/protocol/response.kh"
+tp AI_Extend_Transform_Input_Response in "modules/mind/transform/services/extend-transform-input/protocol/response.kh"
 
 tp Observer_Response_AI_Extend_Transform_Input ab
 tp GetResponse mt (Observer_Response_AI_Extend_Transform_Input) () (value AI_Extend_Transform_Input_Response)

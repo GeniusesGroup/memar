@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Select_Related_Content_Response in "modules-plugable/management/agency/widgets/context_for_content/services/select_related_content/protocol/response.kh"
+tp Select_Related_Content_Response in "modules-plugable/mind/cognition/widgets/context_for_content/services/select_related_content/protocol/response.kh"
 
 tp Observer_Response_Select_Related_Content ab
 tp GetResponse mt (Observer_Response_Select_Related_Content) () (value Select_Related_Content_Response)

@@ -2,7 +2,7 @@
 
 tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
-tp Observer_Response_Select_Query_Providers_For_Component in "modules-plugable/management/agency/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/response.observers.kh"
+tp Observer_Response_Select_Query_Providers_For_Component in "modules-plugable/mind/attention/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
 tp DeclaredAbstractions mt (Observer_Response_Select_Query_Providers_For_Component) () (abstractions Abstractions) {

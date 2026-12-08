@@ -2,8 +2,8 @@
 
 tp Process_Request in "modules/process/request/protocol/request.kh"
 tp Observer_AI_System_Identifier in "modules/mind/system/protocol/system-identifier.observers.kh"
-tp Observer_AI_Prepared_Input_Identifier in "modules/mind/model/protocol/prepared-input-identifier.observers.kh"
-tp AI_Resolved_Transform_Input_Content in "modules/mind/model/services/transform/protocol/resolved-input-content.kh"
+tp Observer_AI_Prepared_Input_Identifier in "modules/mind/transform/protocol/prepared-input-identifier.observers.kh"
+tp AI_Resolved_Transform_Input_Content in "modules/mind/transform/services/transform/protocol/resolved-input-content.kh"
 
 tp AI_Extend_Transform_Input_Request ab {
 	Process_Request

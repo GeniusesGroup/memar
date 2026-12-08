@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Observer_AI_Corpus_Preparation in "modules/mind/model/protocol/corpus-preparation.observers.kh"
-tp Observer_AI_Corpus_Generator_Model in "modules/mind/model/protocol/corpus-generator-model.observers.kh"
+tp Observer_AI_Corpus_Preparation in "modules/mind/learning/protocol/corpus-preparation.observers.kh"
+tp Observer_AI_Corpus_Generator_Model in "modules/mind/learning/protocol/corpus-generator-model.observers.kh"
 
 tp AI_Corpus_Preparation_Generation ab {
     Observer_AI_Corpus_Preparation

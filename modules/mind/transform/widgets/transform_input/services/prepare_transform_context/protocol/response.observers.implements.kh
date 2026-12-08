@@ -2,7 +2,7 @@
 
 tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
-tp Observer_Response_Prepare_Transform_Context in "modules/mind/model/widgets/transform_input/services/prepare_transform_context/protocol/response.observers.kh"
+tp Observer_Response_Prepare_Transform_Context in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
 tp DeclaredAbstractions mt (Observer_Response_Prepare_Transform_Context) () (abstractions Abstractions) {

@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Rule_Delivery in "modules/management/agency/widgets/rule-delivery/protocol/rule-delivery.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Rule_Delivery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Agency")(s, VoidError)
+tp Domain mt (Rule_Delivery) () (str) {
+    CharacterRun_From.FromCharacterRun("Agency")(str, VoidError)
 }
 
-tp Summary mt (self Rule_Delivery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Delivers the rules that bear on the subject of a step")(s, VoidError)
+tp Summary mt (Rule_Delivery) () (str) {
+    CharacterRun_From.FromCharacterRun("Delivers the rules that bear on the subject of a step")(str, VoidError)
 }
 
-tp Overview mt (self Rule_Delivery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Legacy Rule_Delivery abstraction. Its current implementation matches subject words against every declared Label title and passes those words to Process.Rule.Find_Rules, which rebuilds Text's private index and returns path-derived hits. The replacement is the optional Agency List_Rule_Modules_For_Subject service at modules-plugable/management/agency/widgets/rule_module_search/protocol/list-rule-modules-for-subject.kh. It returns Module identities only and retires this duplicate protocol after migration and acceptance.")(s, VoidError)
+tp Overview mt (Rule_Delivery) () (str) {
+    CharacterRun_From.FromCharacterRun("Legacy Rule_Delivery abstraction. Its current implementation matches subject words against every declared Label title and passes those words to Process.Rule.Find_Rules, which rebuilds Text's private index and returns path-derived hits. The replacement is the optional Agency List_Rule_Modules_For_Subject service at modules-plugable/mind/cognition/widgets/rule_module_search/protocol/list-rule-modules-for-subject.kh. It returns Module identities only and retires this duplicate protocol after migration and acceptance.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Rule_Delivery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Call ForSubject with the subject before an act; open and follow the rules it returns.")(s, VoidError)
+tp UserActionNote mt (Rule_Delivery) () (str) {
+    CharacterRun_From.FromCharacterRun("Call ForSubject with the subject before an act; open and follow the rules it returns.")(str, VoidError)
 }
 
-tp DevActionNote mt (self Rule_Delivery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Legacy only; do not extend the declared-Label catalogue matching or Process.Rule.Find_Rules dependency. See the optional replacement Service contract.")(s, VoidError)
+tp DevActionNote mt (Rule_Delivery) () (str) {
+    CharacterRun_From.FromCharacterRun("Legacy only; do not extend the declared-Label catalogue matching or Process.Rule.Find_Rules dependency. See the optional replacement Service contract.")(str, VoidError)
 }

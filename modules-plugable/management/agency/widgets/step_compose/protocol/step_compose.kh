@@ -1,3 +1,41 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Step_Compose ab
+tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
+tp Get_After in "modules/management/timeline/services/timeline-read/protocol/timeline-read.kh"
+tp Get_After_Request in "modules/management/timeline/services/timeline-read/protocol/request.kh"
+tp Get_After_Response in "modules/management/timeline/services/timeline-read/protocol/response.kh"
+tp Timeline_Placement in "modules/management/timeline/edges/event/protocol/timeline-placement.kh"
+tp Observer_After_Number in "modules/management/timeline/edges/event/protocol/after-number.observers.kh"
+tp Select_Related_Content in "modules-plugable/mind/cognition/widgets/context_for_content/services/select_related_content/protocol/select-related-content.kh"
+tp Select_Related_Content_Request in "modules-plugable/mind/cognition/widgets/context_for_content/services/select_related_content/protocol/request.kh"
+tp Select_Related_Content_Response in "modules-plugable/mind/cognition/widgets/context_for_content/services/select_related_content/protocol/response.kh"
+tp Compose_Task_Context in "modules-plugable/management/agency/widgets/step_compose/services/compose_task_context/protocol/compose-task-context.kh"
+tp Compose_Task_Context_Request in "modules-plugable/management/agency/widgets/step_compose/services/compose_task_context/protocol/request.kh"
+tp Compose_Task_Context_Response in "modules-plugable/management/agency/widgets/step_compose/services/compose_task_context/protocol/response.kh"
+tp Compose_Chat_Context in "modules-plugable/management/agency/widgets/step_compose/services/compose_chat_context/protocol/compose-chat-context.kh"
+tp Compose_Chat_Context_Request in "modules-plugable/management/agency/widgets/step_compose/services/compose_chat_context/protocol/request.kh"
+tp Compose_Chat_Context_Response in "modules-plugable/management/agency/widgets/step_compose/services/compose_chat_context/protocol/response.kh"
+tp Compose_Chat_Task_Context in "modules-plugable/management/agency/widgets/step_compose/services/compose_chat_task_context/protocol/compose-chat-task-context.kh"
+tp Compose_Chat_Task_Context_Request in "modules-plugable/management/agency/widgets/step_compose/services/compose_chat_task_context/protocol/request.kh"
+tp Compose_Chat_Task_Context_Response in "modules-plugable/management/agency/widgets/step_compose/services/compose_chat_task_context/protocol/response.kh"
+
+tp Step_Compose ab {
+    Widget
+    Get_After
+    Get_After_Request
+    Get_After_Response
+    Timeline_Placement
+    Observer_After_Number
+    Select_Related_Content
+    Select_Related_Content_Request
+    Select_Related_Content_Response
+    Compose_Task_Context
+    Compose_Task_Context_Request
+    Compose_Task_Context_Response
+    Compose_Chat_Context
+    Compose_Chat_Context_Request
+    Compose_Chat_Context_Response
+    Compose_Chat_Task_Context
+    Compose_Chat_Task_Context_Request
+    Compose_Chat_Task_Context_Response
+}

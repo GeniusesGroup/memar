@@ -10,9 +10,9 @@ tp List_Rule_Identifiers_Governing_Subject_Response in "modules-plugable/process
 tp Has_Type_Is in "modules/math/type/services/has-type-is/protocol/has-type-is.kh"
 tp Has_Type_Is_Request in "modules/math/type/services/has-type-is/protocol/request.kh"
 tp Has_Type_Is_Response in "modules/math/type/services/has-type-is/protocol/response.kh"
-tp Select_Rule_Modules_For_Subject in "modules-plugable/management/agency/widgets/rule_module_search/services/select_rule_modules_for_subject/protocol/select-rule-modules-for-subject.kh"
-tp Select_Rule_Modules_For_Subject_Request in "modules-plugable/management/agency/widgets/rule_module_search/services/select_rule_modules_for_subject/protocol/request.kh"
-tp Select_Rule_Modules_For_Subject_Response in "modules-plugable/management/agency/widgets/rule_module_search/services/select_rule_modules_for_subject/protocol/response.kh"
+tp Select_Rule_Modules_For_Subject in "modules-plugable/mind/cognition/widgets/rule_module_search/services/select_rule_modules_for_subject/protocol/select-rule-modules-for-subject.kh"
+tp Select_Rule_Modules_For_Subject_Request in "modules-plugable/mind/cognition/widgets/rule_module_search/services/select_rule_modules_for_subject/protocol/request.kh"
+tp Select_Rule_Modules_For_Subject_Response in "modules-plugable/mind/cognition/widgets/rule_module_search/services/select_rule_modules_for_subject/protocol/response.kh"
 
 tp Rule_Module_Search ab {
     Widget

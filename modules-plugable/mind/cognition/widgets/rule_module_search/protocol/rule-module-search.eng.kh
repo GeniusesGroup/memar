@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Rule_Module_Search in "modules-plugable/management/agency/widgets/rule_module_search/protocol/rule-module-search.kh"
+tp Rule_Module_Search in "modules-plugable/mind/cognition/widgets/rule_module_search/protocol/rule-module-search.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Rule_Module_Search) () (str) {

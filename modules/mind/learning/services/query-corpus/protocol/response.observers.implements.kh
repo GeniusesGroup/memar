@@ -2,7 +2,7 @@
 
 tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
-tp Observer_Response_Query_Corpus in "modules/mind/model/services/query-corpus/protocol/response.observers.kh"
+tp Observer_Response_Query_Corpus in "modules/mind/learning/services/query-corpus/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
 tp DeclaredAbstractions mt (Observer_Response_Query_Corpus) () (abstractions Abstractions) {

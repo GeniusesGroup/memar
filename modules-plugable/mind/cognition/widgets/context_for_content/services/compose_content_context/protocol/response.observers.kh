@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Compose_Content_Context_Response in "modules-plugable/management/agency/widgets/context_for_content/services/compose_content_context/protocol/response.kh"
+tp Compose_Content_Context_Response in "modules-plugable/mind/cognition/widgets/context_for_content/services/compose_content_context/protocol/response.kh"
 
 tp Observer_Response_Compose_Content_Context ab
 

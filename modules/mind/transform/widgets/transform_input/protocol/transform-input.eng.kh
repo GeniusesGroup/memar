@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Transform_Input in "modules/mind/model/widgets/transform_input/protocol/transform-input.kh"
+tp AI_Transform_Input in "modules/mind/transform/widgets/transform_input/protocol/transform-input.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (AI_Transform_Input) () (str) {

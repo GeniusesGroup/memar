@@ -84,7 +84,7 @@ class NothingAboutWho(unittest.TestCase):
 def sources() -> list[Path]:
     skipped = {path.resolve() for path in LABELS.glob('*.py')}
     found = [path for path in sorted(SCRIPTS.rglob('*.py')) if 'tests' not in path.relative_to(SCRIPTS).parts[:-1] and path.resolve() not in skipped]
-    for module in ('modules/knowledge/content', 'modules/process', 'modules/computer/module', 'modules-plugable/knowledge/documentation/plan', 'modules/knowledge/label', 'modules/management/task', 'modules-plugable/management/task', 'modules/mind/model', 'modules-plugable/mind/model', 'bundles/memar'):
+    for module in ('modules/knowledge/content', 'modules/process', 'modules/computer/module', 'modules-plugable/knowledge/documentation/plan', 'modules/knowledge/label', 'modules/management/task', 'modules-plugable/management/task', 'modules/mind/transform', 'modules-plugable/mind/transform', 'bundles/memar'):
         found.extend((path for path in sorted((TOP / module).rglob('*.py')) if 'tests' not in path.relative_to(TOP).parts and '__pycache__' not in path.parts and (path.resolve() not in skipped)))
     return found
 

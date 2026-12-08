@@ -11,9 +11,9 @@ tp List_Content_For_Module_Response in "modules-plugable/knowledge/modularity/co
 tp Has_Type_Is in "modules/math/type/services/has-type-is/protocol/has-type-is.kh"
 tp Has_Type_Is_Request in "modules/math/type/services/has-type-is/protocol/request.kh"
 tp Has_Type_Is_Response in "modules/math/type/services/has-type-is/protocol/response.kh"
-tp Select_Query_Providers_For_Component in "modules-plugable/management/agency/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/select-query-providers-for-component.kh"
-tp Select_Query_Providers_For_Component_Request in "modules-plugable/management/agency/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/request.kh"
-tp Select_Query_Providers_For_Component_Response in "modules-plugable/management/agency/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/response.kh"
+tp Select_Query_Providers_For_Component in "modules-plugable/mind/attention/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/select-query-providers-for-component.kh"
+tp Select_Query_Providers_For_Component_Request in "modules-plugable/mind/attention/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/request.kh"
+tp Select_Query_Providers_For_Component_Response in "modules-plugable/mind/attention/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/response.kh"
 
 tp Context_Candidate_Providers ab {
 	Widget

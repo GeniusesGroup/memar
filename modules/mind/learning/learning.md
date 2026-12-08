@@ -6,9 +6,9 @@ Start Date: "2026-12-08"
 # Learning
 
 ## Abstract
-**Learning** is the cognitive process that changes a system so later performance differs — retention, update, and acquisition of lasting structure. It is not thinking, not the artifact thinking writes, and not proof that an artifact was retained.
+**Learning** is the cognitive process that changes a system so later performance differs — retention, update, and acquisition of lasting structure. It is not thinking, not Modeling's Model concept, and not the Transform call that applies acquired structure to a Content bag.
 
 ## Explanation
 
 ### Boundary
-Thinking may intertwine with learning without collapsing into it ([Thinking → Boundary](../thinking/thinking.md#boundary)). Model owns the standing state of a model ([Model](../model/model.md)); Learning owns how that state is trained or otherwise acquired. Writing a note or a commit externalizes material; whether any learning process retained it is a separate fact.
+Thinking may intertwine with learning without collapsing into it ([Thinking → Boundary](../thinking/thinking.md#boundary)). [Modeling](../modeling/modeling.md) owns the general Model concept (a representation for a purpose). This module owns how lasting structure is trained or otherwise acquired, and the standing artifacts of that acquisition (family, artifact, state, corpus and executive faces, corpus preparation and query). [Transform](../transform/transform.md) owns applying such structure as a stateless bag→Contents+edges operation. Writing a note or a commit externalizes material; whether any learning process retained it is a separate fact.

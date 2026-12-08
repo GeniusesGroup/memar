@@ -1,14 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Error in "modules/process/error/protocol/error.kh"
 tp Text in "modules/knowledge/text/protocol/dt-text.kh"
 tp Label_Declared in "modules/knowledge/label/services/declared-labels/protocol/declared-labels.kh"
 tp Find_Rules in "modules/process/rule/services/find-rules/protocol/find-rules.kh"
 tp Rule_Hits in "modules/process/rule/services/find-rules/protocol/rule-hit.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 tp Rule_Delivery ab {
 	Label_Declared
 	Find_Rules
 }
 
-tp ForSubject mt (self Rule_Delivery) (subject Text) (hits Rule_Hits, err Error)
+tp ForSubject mt (Rule_Delivery) (subject Text) (hits Rule_Hits, err)

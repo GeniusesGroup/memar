@@ -2,7 +2,7 @@
 
 tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
-tp Observer_Request_Select_Rule_Modules_For_Subject in "modules-plugable/management/agency/widgets/rule_module_search/services/select_rule_modules_for_subject/protocol/request.observers.kh"
+tp Observer_Request_Select_Rule_Modules_For_Subject in "modules-plugable/mind/cognition/widgets/rule_module_search/services/select_rule_modules_for_subject/protocol/request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
 tp DeclaredAbstractions mt (Observer_Request_Select_Rule_Modules_For_Subject) () (abstractions Abstractions) {

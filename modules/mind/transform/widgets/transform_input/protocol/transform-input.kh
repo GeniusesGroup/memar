@@ -5,9 +5,9 @@ tp AI_Component_Value_Providers in "modules/knowledge/modularity/widgets/compone
 tp Select_Component_Value_Providers_For_Component in "modules/knowledge/modularity/widgets/component_value_providers/select_component_value_providers_for_component/protocol/select_component_value_providers_for_component.kh"
 tp Select_Component_Value_Providers_For_Component_Request in "modules/knowledge/modularity/widgets/component_value_providers/select_component_value_providers_for_component/protocol/request.kh"
 tp Select_Component_Value_Providers_For_Component_Response in "modules/knowledge/modularity/widgets/component_value_providers/select_component_value_providers_for_component/protocol/response.kh"
-tp Prepare_Transform_Context in "modules/mind/model/widgets/transform_input/services/prepare_transform_context/protocol/prepare-transform-context.kh"
-tp Prepare_Transform_Context_Request in "modules/mind/model/widgets/transform_input/services/prepare_transform_context/protocol/request.kh"
-tp Prepare_Transform_Context_Response in "modules/mind/model/widgets/transform_input/services/prepare_transform_context/protocol/response.kh"
+tp Prepare_Transform_Context in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/prepare-transform-context.kh"
+tp Prepare_Transform_Context_Request in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/request.kh"
+tp Prepare_Transform_Context_Response in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/response.kh"
 
 tp AI_Transform_Input ab {
     Widget

@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Query_Corpus_Response in "modules/mind/model/services/query-corpus/protocol/response.kh"
+tp Query_Corpus_Response in "modules/mind/learning/services/query-corpus/protocol/response.kh"
 
 tp Observer_Response_Query_Corpus ab
 

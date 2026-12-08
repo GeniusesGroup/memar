@@ -2,8 +2,8 @@
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
-tp AI_Transform_Input_Bag in "modules/mind/model/services/transform/protocol/input-bag.kh"
-tp Observer_AI_Transform_Input_Bag in "modules/mind/model/services/transform/protocol/input-bag.observers.kh"
+tp AI_Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.kh"
+tp Observer_AI_Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.observers.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
