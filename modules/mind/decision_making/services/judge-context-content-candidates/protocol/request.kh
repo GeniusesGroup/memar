@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_Content_Identifier in "modules/knowledge/content/protocol/identifier.observers.kh"
+tp Context_Content_Candidates in "modules/mind/decision_making/protocol/context-content-candidates.kh"
+tp Pagination_Cursor_Request in "modules/math/pagination/protocol/pagination-cursor-request.kh"
+
+tp Judge_Context_Content_Candidates_Request ab {
+    Process_Request
+    Observer_Content_Identifier
+    Context_Content_Candidates
+    Pagination_Cursor_Request
+}
+
+tp GetCandidates mt (Judge_Context_Content_Candidates_Request) () (candidates Context_Content_Candidates)

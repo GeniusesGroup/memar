@@ -2,8 +2,8 @@
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp Observer_AI_Transform_Input_Bag in "modules/mind/model/services/transform/protocol/input-bag.observers.kh"
-tp Observer_AI_Prepared_Input_Identifier in "modules-plugable/knowledge/ai/protocol/prepared-input-identifier.observers.kh"
-tp AI_Transform_Input_Fit in "modules-plugable/knowledge/ai/protocol/transform-input-fit.kh"
+tp Observer_AI_Prepared_Input_Identifier in "modules/mind/model/protocol/prepared-input-identifier.observers.kh"
+tp AI_Transform_Input_Fit in "modules/mind/model/protocol/transform-input-fit.kh"
 
 tp AI_Extend_Transform_Input_Response ab {
 	Process_Response

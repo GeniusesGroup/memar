@@ -1,9 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Process_Response in "modules/process/response/protocol/response.kh"
-tp AI_Transform_Component_Value in "modules/mind/model/services/transform/protocol/component-value.kh"
-
-tp AI_Provide_Component_Value_Response ab {
-	Process_Response
-	AI_Transform_Component_Value
-}

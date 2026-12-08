@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp AI_Transform_Output_Components in "./output-components.kh"
+tp Observer_Labels in "modules/knowledge/label/protocol/labels.observers.kh"
+
+tp AI_Transform_Output_Content ab {
+	AI_Transform_Output_Components
+	Observer_Labels
+}

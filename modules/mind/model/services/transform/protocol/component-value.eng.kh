@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp AI_Transform_Component_Value in "./component-value.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (AI_Transform_Component_Value) () (str) {
+	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
+}
+
+tp Name mt (AI_Transform_Component_Value) () (str) {
+	CharacterRun_From.FromCharacterRun("transform component value")(str, VoidError)
+}
+
+tp Summary mt (AI_Transform_Component_Value) () (str) {
+	CharacterRun_From.FromCharacterRun("transient media value for one component in one model invocation")(str, VoidError)
+}
+
+tp Overview mt (AI_Transform_Component_Value) () (str) {
+	CharacterRun_From.FromCharacterRun("Carries a Computer_Buffer and its MediaType for one transient invocation component. It is not a stored Content value and it does not implement encoding or decoding; the owning component domain uses its existing Codec when it needs to encode a stored value before providing it to the AI adapter.")(str, VoidError)
+}
+
+tp UserActionNote mt (AI_Transform_Component_Value) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (AI_Transform_Component_Value) () (str) {
+	CharacterRun_From.FromCharacterRun("AI input projection and owner-provided AI component readers share this transient value shape. Codec remains the owner module's encoding and decoding capability.")(str, VoidError)
+}

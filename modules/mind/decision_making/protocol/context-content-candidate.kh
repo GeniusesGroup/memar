@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Content_Identifier in "modules/knowledge/content/protocol/identifier.kh"
+tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
+
+tp Context_Content_Candidate ab {
+}
+
+tp GetContentIdentifier mt (Context_Content_Candidate) () (content Content_Identifier)
+tp GetProvenanceIdentifier mt (Context_Content_Candidate) () (provenance Identifier)

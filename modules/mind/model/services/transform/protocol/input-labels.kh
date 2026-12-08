@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp AI_Transform_Input_Label in "./input-label.kh"
+
+tp AI_Transform_Input_Labels ab
+
+tp GetLabelCount mt (AI_Transform_Input_Labels) () (count NumberOfElement)
+tp GetLabelAt mt (AI_Transform_Input_Labels) (position ElementIndex) (label AI_Transform_Input_Label)

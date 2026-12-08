@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp AI_Transform_Output_Component in "./output-component.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (AI_Transform_Output_Component) () (str) {
+	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
+}
+
+tp Name mt (AI_Transform_Output_Component) () (str) {
+	CharacterRun_From.FromCharacterRun("transform output component")(str, VoidError)
+}
+
+tp Summary mt (AI_Transform_Output_Component) () (str) {
+	CharacterRun_From.FromCharacterRun("one returned component type and transient value")(str, VoidError)
+}
+
+tp Overview mt (AI_Transform_Output_Component) () (str) {
+	CharacterRun_From.FromCharacterRun("The output names the component type and supplies its invocation value. Agency materializes it through the component owner's write service before the Content is reused or accepted.")(str, VoidError)
+}
+
+tp UserActionNote mt (AI_Transform_Output_Component) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (AI_Transform_Output_Component) () (str) {
+	CharacterRun_From.FromCharacterRun("The model does not mint component or Content identifiers.")(str, VoidError)
+}

@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Compose_Rule_Context_For_Subject in "modules-plugable/management/agency/widgets/rule_context_for_subject/services/compose_rule_context_for_subject/protocol/compose-rule-context-for-subject.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Compose_Rule_Context_For_Subject) () (str) {
+    CharacterRun_From.FromCharacterRun("agency")(str, VoidError)
+}
+
+tp Name mt (Compose_Rule_Context_For_Subject) () (str) {
+    CharacterRun_From.FromCharacterRun("compose_rule_context_for_subject")(str, VoidError)
+}
+
+tp Summary mt (Compose_Rule_Context_For_Subject) () (str) {
+    CharacterRun_From.FromCharacterRun("returns one page of Rule identities plus optional related Content references")(str, VoidError)
+}
+
+tp Overview mt (Compose_Rule_Context_For_Subject) () (str) {
+    CharacterRun_From.FromCharacterRun("The request names the Graph scope, the Rule_Governs_Subject subject/page query, and optional already-known Content identifiers for related-Content selection. The Widget requests one Rules_Governing_Subject page and returns those Rule_Identifiers with the Graph_Revision and continuation cursor as the page's coverage view. Optional related Content is selected separately through Select_Related_Content from the request's Content identifiers and cannot cap or replace Rule discovery. The response returns identities only; it reads no bodies, Label titles, or paths, and it does not call Text for applicability. Per-edge authoring Request provenance remains on the relation records owned by Rule/Graph and is not re-aggregated here. Coverage of recorded governs_subject edges requires exhausting pages at one Graph revision; omitted authoring edges remain false-negative risk. Graph or Type refusal fails the whole page. Cognitive materialization of Rule Content values and Text.Read_Text happen after this identity step.")(str, VoidError)
+}

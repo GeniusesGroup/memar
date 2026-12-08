@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp AI_Transform_Input_Content in "./input-content.kh"
+tp Observer_Label_Identifier in "modules/knowledge/label/protocol/identifier.observers.kh"
+
+tp AI_Transform_Input_Bag ab {
+	Observer_Label_Identifier
+}
+
+tp GetContentCount mt (AI_Transform_Input_Bag) () (count NumberOfElement)
+tp GetContentAt mt (AI_Transform_Input_Bag) (position ElementIndex) (content AI_Transform_Input_Content)

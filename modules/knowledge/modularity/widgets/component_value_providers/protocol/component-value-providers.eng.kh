@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Component_Value_Providers in "modules-plugable/knowledge/ai/widgets/component_value_providers/protocol/component-value-providers.kh"
+tp AI_Component_Value_Providers in "modules/knowledge/modularity/widgets/component_value_providers/protocol/component-value-providers.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (AI_Component_Value_Providers) () (str) {

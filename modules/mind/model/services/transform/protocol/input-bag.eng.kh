@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp AI_Transform_Input_Bag in "./input-bag.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (AI_Transform_Input_Bag) () (str) {
+	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
+}
+
+tp Name mt (AI_Transform_Input_Bag) () (str) {
+	CharacterRun_From.FromCharacterRun("transform input bag")(str, VoidError)
+}
+
+tp Summary mt (AI_Transform_Input_Bag) () (str) {
+	CharacterRun_From.FromCharacterRun("complete ordered unique Content and Label identities with one shared role-category marker for one stateless invocation")(str, VoidError)
+}
+
+tp Overview mt (AI_Transform_Input_Bag) () (str) {
+	CharacterRun_From.FromCharacterRun("The bag carries one shared Label Identifier that marks the AI input-role category and all Content identities selected for one invocation. Position is stable within the request and duplicate identifiers occur once. Every entry carries its Content Identifier and every Label Identifier attached to that Content. Label meaning and Content bodies are not projected as text into this contract. The selected AI_System decides whether particular Labels are required and how role Labels are interpreted; Agency imposes no global role-presence or role-cardinality rule. The adapter resolves components only through their owning domains. Text owns tokenization and cache; the selected system declares the tokenizer it needs, and the provider adapter maps token Text identities to its native input representation. The same explicit identity bag is used for input-fit estimation and Transform. No conversation history is retained.")(str, VoidError)
+}
+
+tp UserActionNote mt (AI_Transform_Input_Bag) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (AI_Transform_Input_Bag) () (str) {
+	CharacterRun_From.FromCharacterRun("The Agency Widget constructs a new complete bag for each model call; AI_Transform stores no continuation state.")(str, VoidError)
+}

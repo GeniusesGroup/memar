@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp AI_Transform_Output_Contents in "./output-contents.kh"
+tp AI_Transform_Relations in "./relations.kh"
+
+tp AI_Transform_Response ab {
+	Process_Response
+	AI_Transform_Output_Contents
+	AI_Transform_Relations
+}

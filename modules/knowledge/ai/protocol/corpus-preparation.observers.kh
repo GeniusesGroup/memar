@@ -4,4 +4,4 @@ tp AI_Corpus_Preparation in "modules/knowledge/ai/protocol/corpus-preparation.kh
 
 tp Observer_AI_Corpus_Preparation ab
 
-tp GetAICorpusPreparation mt (self Observer_AI_Corpus_Preparation) () (value AI_Corpus_Preparation)
+tp GetAICorpusPreparation mt (Observer_AI_Corpus_Preparation) () (value AI_Corpus_Preparation)

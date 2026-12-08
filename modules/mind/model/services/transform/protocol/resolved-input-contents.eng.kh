@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp AI_Resolved_Transform_Input_Contents in "./resolved-input-contents.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (AI_Resolved_Transform_Input_Contents) () (str) {
+	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
+}
+
+tp Summary mt (AI_Resolved_Transform_Input_Contents) () (str) {
+	CharacterRun_From.FromCharacterRun("ordered owner-resolved AI preparation entries")(str, VoidError)
+}
+
+tp Overview mt (AI_Resolved_Transform_Input_Contents) () (str) {
+	CharacterRun_From.FromCharacterRun("Preserves the complete input bag order while carrying the component values read through their owning services. It does not classify identities as required or optional and does not truncate the set; a fit failure is returned for the caller to handle by decomposing the work.")(str, VoidError)
+}

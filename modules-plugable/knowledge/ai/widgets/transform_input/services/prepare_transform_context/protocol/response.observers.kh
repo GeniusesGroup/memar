@@ -1,6 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Prepare_Transform_Context_Response in "modules-plugable/knowledge/ai/widgets/transform_input/services/prepare_transform_context/protocol/response.kh"
-
-tp Observer_Response_Prepare_Transform_Context ab
-tp GetResponse mt (Observer_Response_Prepare_Transform_Context) () (value Prepare_Transform_Context_Response)

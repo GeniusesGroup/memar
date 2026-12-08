@@ -38,7 +38,7 @@ Findings from the Agency/AI redesign research children bind here as constraints 
 - **Owned structure over frontier windows** (`20261116-T075429Z-32444`). Competence per activated parameter over owned Contents outranks attaching a large vendor context window; curriculum staging (substrate → Agency packs → long-context/tool packs) belongs in Model structure work, not in the transform API.
 
 ## What this domain does not own
-- Selecting the bag, the need-more loop, or compose/cache policy — Agency.
+- Selecting the bag and coordinating the need-more loop — Agency. Each domain owns the cache of its own derived data; Agency does not decide domain cache keys or invalidation. Provider prompt-cache wiring remains adaptor-owned.
 - Content identity, media facets, preparation artifacts on edges, or Normative References *lists* — Content. Composition of those lists for an act — Agency (`agency_get_act_context`).
 - World/domain concept taxonomies (human, car, dog, …) — Content / the knowledge module that owns the subject.
 - Vendor APIs and prompt-cache wiring — `memar_adaptor` parts (one-adaptor-bundle). Domain port: `transform(..., call=)` / `ModelCallResult` — injectible bag→completion; no session surface.

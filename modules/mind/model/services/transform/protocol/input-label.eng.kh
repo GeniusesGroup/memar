@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp AI_Transform_Input_Label in "./input-label.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (AI_Transform_Input_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
+}
+
+tp Summary mt (AI_Transform_Input_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("one Label identity and its role-category membership")(str, VoidError)
+}
+
+tp Overview mt (AI_Transform_Input_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("Carries one Label Identifier exactly once and whether Label.Get_Labels on that Label returned the shared role-category marker. The Boolean is request metadata; it does not decide model-specific role requirements or multiplicity.")(str, VoidError)
+}

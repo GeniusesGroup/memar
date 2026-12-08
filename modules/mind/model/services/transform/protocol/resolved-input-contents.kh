@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp AI_Resolved_Transform_Input_Content in "./resolved-input-content.kh"
+
+tp AI_Resolved_Transform_Input_Contents ab
+
+tp GetContentCount mt (AI_Resolved_Transform_Input_Contents) () (count NumberOfElement)
+tp GetContentAt mt (AI_Resolved_Transform_Input_Contents) (position ElementIndex) (content AI_Resolved_Transform_Input_Content)

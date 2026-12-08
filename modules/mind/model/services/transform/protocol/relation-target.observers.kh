@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+
+tp Observer_AI_Transform_Relation_Target ab
+tp GetTargetIndex mt (Observer_AI_Transform_Relation_Target) () (value ElementIndex)

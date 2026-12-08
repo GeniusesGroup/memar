@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp AI_Transform_Output_Content in "./output-content.kh"
+
+tp AI_Transform_Output_Contents ab
+
+tp GetOutputCount mt (AI_Transform_Output_Contents) () (count NumberOfElement)
+tp GetOutputAt mt (AI_Transform_Output_Contents) (position ElementIndex) (content AI_Transform_Output_Content)

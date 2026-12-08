@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Transform_Label_Policy in "modules-plugable/knowledge/ai/protocol/transform-label-policy.kh"
+tp AI_Transform_Label_Policy in "modules/mind/terminology/protocol/transform-label-policy.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (AI_Transform_Label_Policy) () (str) {

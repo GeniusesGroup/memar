@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
-tp Select_Component_Value_Providers_For_Component in "modules-plugable/knowledge/ai/widgets/component_value_providers/select_component_value_providers_for_component/protocol/select_component_value_providers_for_component.kh"
+tp Select_Component_Value_Providers_For_Component in "modules/knowledge/modularity/widgets/component_value_providers/select_component_value_providers_for_component/protocol/select_component_value_providers_for_component.kh"
 tp Resolve_Module_Identifier in "modules/knowledge/modularity/widgets/resolve-module-identifier/protocol/resolve-module-identifier.kh"
 tp Resolve_Module_Identifier_Request in "modules/knowledge/modularity/widgets/resolve-module-identifier/protocol/request.kh"
 tp Resolve_Module_Identifier_Response in "modules/knowledge/modularity/widgets/resolve-module-identifier/protocol/response.kh"

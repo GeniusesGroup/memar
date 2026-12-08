@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp Observer_Module_Identifiers in "modules/knowledge/modularity/protocol/identifiers.observers.kh"
+
+tp Settle_Required_Modules_For_Content_Response ab {
+    Process_Response
+    Observer_Module_Identifiers
+}
