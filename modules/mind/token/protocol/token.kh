@@ -2,15 +2,15 @@
 
 tp Observer_Token_Identifier in "modules/mind/token/protocol/identifier.observers.kh"
 tp Container_Element in "modules/math/container/protocol/element.kh"
-tp ElementIndex in "modules/math/container/protocol/element-index.kh"
-tp Details in "modules/math/type/protocol/detail.kh"
+tp Type in "modules/math/type/protocol/type.kh"
+tp offset in "modules/math/pagination/primitive/offset.kh"
 
 // One occurrence in a segmented sequence. Carrier-specific spelling or media identity is an elevation by the owner of that carrier, not a requirement of Token.
 tp Token ab {
+	Type
 	Observer_Token_Identifier
 	Container_Element
-	Details
 }
 
 // Ordinal position of this occurrence among tokens in its sequence.
-tp GetTokenOffsetInSequence mt (Token) () (offset ElementIndex)
+tp GetTokenOffsetInSequence mt (Token) () (offset)
