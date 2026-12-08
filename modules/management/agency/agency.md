@@ -6,29 +6,30 @@ ID: 496330
 # Agency
 
 ## Abstract
-Agency is modeled here as a fundamental concept for understanding systems that can act, make decisions, assume responsibilities, or act on behalf of another system. AI Agent is treated as one manifestation of Agency, not as its definition — Agent is an older and more general concept than Artificial Intelligence, and reducing it to AI discards accumulated knowledge about delegation, responsibility, authority, representation, decision-making, trust, and contracts. The document's central claim is that most problems attributed to AI Agents — ambiguous delegation, missing context, undocumented knowledge, unclear acceptance criteria — predate AI and are not solved by changing tools; they are solved by modeling Agency correctly. `Agent` and `agent_for` are treated as relational: a System occupies the Agent or Principal position within a relationship rather than becoming a new kind of entity by doing so. Delegation, Responsibility, Authority, Capability, Context, Knowledge, Trust, and Accountability are modeled as distinct, non-substitutable concepts whose conflation is identified as a recurring source of failure. Agency is both an intrinsic capability of a System and a relational condition, and a System that has both is an Agent — a thing lacking the intrinsic capability does not become an Agent by being instructed to act. The document records its remaining open questions — most centrally, how accountability propagates through delegated Agency — as deliberately left unresolved rather than forced to a premature answer, in the paired Agency Handoff.
+Agency is modeled here as a fundamental concept for understanding systems that can act, make decisions, assume responsibilities, or act on behalf of another system. AI Agent is treated as one manifestation of Agency, not as its definition — Agent is an older and more general concept than Artificial Intelligence, and reducing it to AI discards accumulated knowledge about delegation, responsibility, authority, representation, decision-making, trust, and contracts. The document's central claim is that most problems attributed to AI Agents — ambiguous delegation, missing context, undocumented knowledge, unclear acceptance criteria — predate AI and are not solved by changing tools; they are solved by modeling Agency correctly. `Agent` and `agent_for` are treated as relational: a System occupies the Agent or Principal position within a relationship rather than becoming a new kind of entity by doing so. Delegation, Responsibility, Authority, Capability, Knowledge, Trust, and Accountability are modeled as distinct, non-substitutable concepts whose conflation is identified as a recurring source of failure. Materials an Agent needs to act (often called "context" in ordinary speech) are shaped by Mind and Content owners before Agency; Agency does not own Context as a product. Agency is both an intrinsic capability of a System and a relational condition, and a System that has both is an Agent — a thing lacking the intrinsic capability does not become an Agent by being instructed to act. The document records its remaining open questions — most centrally, how accountability propagates through delegated Agency — as deliberately left unresolved rather than forced to a premature answer, in the paired Agency Handoff.
 
 ## Module home
 This document is the main document of `modules/management/agency`.
 
 ### What this module owns
-- The concepts of Agency, Agent, Principal, Delegation, Responsibility, Authority, Context, and the `agent_for` relation, as this document defines them.
-- Services and widgets that compose **context for an agent** (human UI or intelligence runtime) from other domains' contracts: what to read, in what order, what is durable across sessions, what is per-event.
-- Reaction of an agent to events on a [timeline](../timeline/timeline.md) that belongs to a [group](../group/group.md) (a task is one such subject): which context address to bind, which brief to produce, which chat or claim to open — without owning task facts, content bodies, or text search.
+- The concepts of Agency, Agent, Principal, Delegation, Responsibility, Authority, and the `agent_for` relation, as this document defines them.
+- Reaction of an agent to events on a [timeline](../timeline/timeline.md) that belongs to a [group](../group/group.md) (a task is one such subject): which brief to produce, which chat or claim to open, and which owner services to invoke — without owning task facts, content bodies, text search, or cognitive selection of material.
+- Thin composition that only joins answers from other domains' services (need-more expansion around a transform call, bag-discipline checks) without judging which Content belongs in a step.
 
 ### What this module does not own
+- **Context as cognitive material selection** — what to include for a step, Yes/No over candidates, required Modules, and body reads. Those belong to [Mind](../../mind/mind.md) ([Cognition](../../mind/cognition/cognition.md), [Attention](../../mind/attention/attention.md), [Decision Making](../../mind/decision_making/decision_making.md)) composed with Content, Text, Rule, Modularity, and Graph. Agency may invoke those owners; it does not own their meaning (Decision 180 on task `20261128-T071607.137079700Z-E341D5643EB58F75`). Existing `context_*` widgets under Agency are transitional faces pending relocation.
 - **Task** facts, relations, status, priority, claim — [task](../task/task.md) and its pluggable layer.
 - **Content** placement and kinds — [content](../../knowledge/content/content.md).
 - **Text** values, likeness, and search indexes — [text](../../knowledge/text/text.md).
-- **AI transform** (stateless bag→Contents+edges; ask kinds under AI; concepts and media in the bag as Content) — the optional [AI transform module](../../../modules-plugable/knowledge/ai/ai.md), grounded in the core [AI model](../../knowledge/ai/ai.md). Agency owns compose, need-more expansion, and bag-discipline obligations (`support-from-bag`, `need-more-Content`, `corpus-leave-aside`, `compose-loop`) — see [Eval Before Living Faces](../../../modules-plugable/management/agency/rules/eval-before-living-faces/eval-before-living-faces.md) and [Bag Discipline Eval](../../../modules-plugable/management/agency/services/bag_discipline_eval/bag_discipline_eval.md).
+- **Model transform** (stateless bag→Contents+edges) — [Model](../../mind/model/model.md) and its transform services. Agency may own need-more expansion and bag-discipline obligations around a call (`support-from-bag`, `need-more-Content`, `corpus-leave-aside`, `compose-loop`) — see [Eval Before Living Faces](../../../modules-plugable/management/agency/rules/eval-before-living-faces/eval-before-living-faces.md) and [Bag Discipline Eval](../../../modules-plugable/management/agency/services/bag_discipline_eval/bag_discipline_eval.md) — without owning the transform.
 - Aggregation of another domain's answers inside a base service — only widgets aggregate ([widget-aggregates](../../computer/ui/rules/widget-aggregates/widget-aggregates.md)).
 
 ### Redesign direction (Tentative)
-Agency composes the ordered context an Agent receives and owns the need-more loop around the optional AI transform. The transform itself only consumes the supplied Content bag and returns Content plus relations. Task context and durable composition therefore stay with Agency and their source domains; an AI capability does not acquire ownership of those concerns because it calls a model.
+Agency orchestrates acts and joins owner answers; it does not own the cognitive construction of a material bag. Mind decides orientation and inclusion; Text reads bodies; Rule pages governing identities. Transitional Agency context widgets remain composition-only until relocated. The optional Model transform only consumes a supplied Content bag and returns Content plus relations.
 
-Durable shared context across chats (research `20261103-T100552Z-14796`, owner 2026-11-03): agents pay a large Stable body of materials again on every new chat, and a vendor prompt cache is opportunistic and short-lived, so agency fixes the compose and bind structure first and connects a vendor cache, a local durable store or a light Memar-hosted model afterwards, each as an adapter. Deferring the structure is refused, for the reason early filesystem coupling of services was. A takeup of context binds a principal to an ordered composition of addressable materials, declared in [protocol/](protocol/composition-version.kh); agency holds the order and the bind, and the bodies stay with the content owners ([Addressability](../../knowledge/content/content.md#addressability)). Each entry belongs to one layer, Stable (revised by its owner), Session (an input the task owns, referenced by the bind) or Event (this message's delta), and Stable compositions are cut in segments so that one revision invalidates little. Its behaviour is the rules [A composition version fixes its entries](../../../modules-plugable/management/agency/rules/a-composition-version-fixes-its-entries/a-composition-version-fixes-its-entries.md) and [The Stable segment is reproducible](../../../modules-plugable/management/agency/rules/the-stable-segment-is-reproducible/the-stable-segment-is-reproducible.md). Context Continuity is the materials' surface of [Interaction With an Agent](#interaction-with-an-agent), one of its dimensions, and [documentation](#documentation-as-an-agency-mechanism) remains the mechanism for knowledge.
+Durable shared materials across chats (research `20261103-T100552Z-14796`) still need a Stable / Session / Event layering so a principal is not charged the same Stable body on every new chat. That structure is a Content + Mind concern (ordered, addressable materials; bodies with owners; [Addressability](../../knowledge/content/content.md#addressability)), not an Agency-owned "context" product. Transitional compose protocols under Agency ([protocol/](protocol/composition-version.kh) and related rules) remain until Mind and Content faces absorb the bind. Documentation remains the mechanism for knowledge ([Documentation as an Agency mechanism](#documentation-as-an-agency-mechanism)).
 
-**Session (compose layer) is not an AI session domain.** The Session layer names task-owned inputs in an ordered composition. Redesign hub `20261116-T070005Z-21344` refuses a separate AI chat/session domain: durable meaning stays Content + Timeline + Task + edges; the optional [AI transform](../../../modules-plugable/knowledge/ai/ai.md) stays stateless. Do not read the compose-layer word as licensing Model-side session state.
+**Session (compose layer) is not a model session domain.** The Session layer names task-owned inputs in an ordered composition. Redesign hub `20261116-T070005Z-21344` refuses a separate chat/session domain for models: durable meaning stays Content + Timeline + Task + edges; the [Model](../../mind/model/model.md) transform stays stateless. Do not read the compose-layer word as licensing Model-side session state.
 
 ## Introduction
 
@@ -129,7 +130,7 @@ Both halves of that definition hold, and neither replaces the other. The intrins
 This definition is deliberately broader than "acting on behalf of another." A system may exhibit agency without having been explicitly delegated a responsibility by another system. For example, a human may pursue a self-generated objective without acting on behalf of another person or organization. Likewise, an autonomous system may pursue an objective without receiving an individual instruction for every action it takes. Therefore, delegation is not a necessary condition for all forms of agency. However, delegation becomes fundamental when agency exists **on behalf of another system**. This distinction allows both intrinsic and relational manifestations of agency to be represented without forcing one to replace the other.
 
 #### Agency as a Property of Systems
-Agency can also be considered independently of delegation. A system may possess or exhibit agency even when no external Principal is present. Whether a Principal is external to a System that acts is relative to where that System's boundary is drawn for the analysis in hand — a boundary is an analytical choice made by the observer, not an inherent property of the system's material ([System → Key Properties](../../../modules/knowledge/system/system.md#key-properties)) — so a Principal that is one of the System's own internal Systems is not external to it, and redescribing a self-directed act as delegation to an internal System states where the boundary was drawn rather than dissolving the distinction between intrinsic and delegated Agency. Where both descriptions fit the same act, the model works with both: the two are not mutually exclusive kinds of Agency ([Intrinsic and Delegated Agency](#intrinsic-and-delegated-agency)).
+Agency can also be considered independently of delegation. A system may possess or exhibit agency even when no external Principal is present. Whether a Principal is external to a System that acts is relative to where that System's boundary is drawn for the analysis in hand — a boundary is an analytical choice made by the observer, not an inherent property of the system's material ([System → Key Properties](../../../modules/mind/system/system.md#key-properties)) — so a Principal that is one of the System's own internal Systems is not external to it, and redescribing a self-directed act as delegation to an internal System states where the boundary was drawn rather than dissolving the distinction between intrinsic and delegated Agency. Where both descriptions fit the same act, the model works with both: the two are not mutually exclusive kinds of Agency ([Intrinsic and Delegated Agency](#intrinsic-and-delegated-agency)).
 
 This allows the model to represent:
 
@@ -909,36 +910,12 @@ Therefore, escalation is not necessarily a failure of agency.
 
 It may be a designed part of the Agent's authority boundary.
 
-### Context
-An Agent cannot reliably act without some context relevant to its responsibility.
+### Context (not an Agency product)
+An Agent cannot reliably act without materials relevant to its responsibility. In ordinary language those materials are often called "context." In Memar that word must not be read as a concept Agency owns.
 
-Context may include:
+What belongs in a step — state, history, constraints, goals, policies, contracts, and other Content — is shaped **before** Agency: by [Mind](../../mind/mind.md) (orientation, attention, decision) with Content, Text, Rule, Modularity, and Graph. Agency arrives after that shaping. Its job is to act under delegation, authority, and responsibility, and to invoke owner services — not to invent or own a Context module.
 
-- current state,
-- historical information,
-- environmental conditions,
-- constraints,
-- goals,
-- relevant entities,
-- relationships,
-- previous decisions,
-- policies,
-- contracts,
-- and available knowledge.
-
-Context is not necessarily equivalent to memory.
-
-Memory is one possible mechanism for retaining information.
-
-Context is the information relevant to action at a particular point.
-
-This distinction is especially important when interacting with AI systems.
-
-A request that omits necessary context may produce an apparently reasonable but incorrect result.
-
-The problem is not necessarily the intelligence of the Agent.
-
-The problem may be insufficiently specified agency.
+Memory is one mechanism for retaining information; it is not Agency's subject either. A request that omits necessary material may produce an apparently reasonable but incorrect result. That failure is usually incomplete specification of the act and its owners' answers, not a missing Agency "context" feature.
 
 ### Knowledge
 Knowledge influences what an Agent can understand, decide, and execute.
@@ -1514,7 +1491,7 @@ It becomes harmful when it prevents communication or implies that knowledge outs
 Agency therefore requires attention to the boundaries around responsibility and knowledge.
 
 ### Professional Categories as False Taxonomies
-The professional categories above are an instance of a [false taxonomy](../../../modules/knowledge/modeling/modeling.md#false-taxonomies-hide-shared-structure): a classification useful for a local purpose that is mistaken for the structure of what it divides. Frontend and Backend may be useful skill classifications. They become a false taxonomy when they imply that:
+The professional categories above are an instance of a [false taxonomy](../../../modules/mind/modeling/modeling.md#false-taxonomies-hide-shared-structure): a classification useful for a local purpose that is mistaken for the structure of what it divides. Frontend and Backend may be useful skill classifications. They become a false taxonomy when they imply that:
 
 - modeling belongs only to Backend,
 - semantics belongs only to Frontend,
@@ -2009,10 +1986,10 @@ The permitted scope of decisions or actions available to an Agent.
 What a system is able to do.
 
 #### Context
-Information and conditions relevant to the Agent's current action.
+Ordinary-language name for materials relevant to an Agent's current action. In Memar those materials are shaped by Mind and Content owners before Agency; Agency does not own Context as a module concept — see [Context (not an Agency product)](#context-not-an-agency-product).
 
 #### Knowledge
-Understanding available to a System to support interpretation, decision, and action; the concept itself is defined in [Knowledge](../../knowledge/knowledge.md), building on the foundational definition in [System → Knowledge and Science](../../../modules/knowledge/system/system.md#knowledge-and-science).
+Understanding available to a System to support interpretation, decision, and action; the concept itself is defined in [Knowledge](../../knowledge/knowledge.md), building on the foundational definition in [System → Knowledge and Science](../../../modules/mind/system/system.md#knowledge-and-science).
 
 #### Autonomy
 The degree to which an Agent can determine or execute actions without direct specification of each individual action.
@@ -2060,7 +2037,7 @@ The following principles provide a stable working model:
 9. **Do not equate Capability with Authority.**
 10. **Do not equate Authority with Responsibility.**
 11. **Do not equate an AI Model with an AI Agent.**
-12. **Treat knowledge and context as essential parts of effective Agency.**
+12. **Treat knowledge and Mind-shaped materials as essential to effective Agency; do not invent an Agency-owned Context product.**
 13. **Treat documentation as a mechanism for distributing knowledge among Agents.**
 14. **Treat acceptance criteria as part of effective delegation.**
 15. **Do not attribute systemic failures automatically to the Agent.**
