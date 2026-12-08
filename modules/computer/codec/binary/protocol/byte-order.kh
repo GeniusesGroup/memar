@@ -2,12 +2,13 @@
 
 tp Type in "modules/math/type/protocol/type.kh"
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
-tp Unsigned in "modules/math/integer/protocol/unsigned.kh"
-tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+tp Unsigned in "modules/math/number/protocol/unsigned.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
 
 tp Binary_ByteOrder ab {
     Type
 }
-tp ReadUnsigned mt (self Binary_ByteOrder) (source Computer_Buffer, octetCount NumberOfElement) (value Unsigned, err Error)
-tp WriteUnsigned mt (self Binary_ByteOrder) (destination Computer_Buffer, value Unsigned, octetCount NumberOfElement) (err Error)
+tp ReadUnsigned mt (Binary_ByteOrder) (source Computer_Buffer, octetCount NumberOfElement) (value Unsigned, err)
+tp WriteUnsigned mt (Binary_ByteOrder) (destination Computer_Buffer, value Unsigned, octetCount NumberOfElement) (err)

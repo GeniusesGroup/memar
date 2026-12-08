@@ -1,31 +1,4 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
-tp Container_Limit in "modules/computer/adt/container/protocol/pagination.kh"
-tp Container_Offset in "modules/computer/adt/container/protocol/pagination.kh"
-tp Type in "modules/math/type/protocol/type.kh"
-tp Error in "modules/process/error/protocol/error.kh"
-tp Character in "modules/computer/codec/character/protocol/character.kh"
-
-// ElementIndex is related to `NumberOfElement`
-// ElementIndex can refer to any location of memory blocks in byte or 8bit number.
-tp Container_ElementIndex ab
-tp Increment mt (self Container_ElementIndex) () ()
-
-tp Decrement mt (self Container_ElementIndex) () ()
-
-tp Container_Index ab
-// Index return the location of given element in the container.
-tp Index mt (self Container_Index) (el Container_Element, offset Container_Offset, limit Container_Limit) (ei Container_ElementIndex, err Error)
-
-tp Index_Type ab
-// Index return the location of given element in the container.
-tp Container_Index_Type_Index mt (self Index_Type) (el Type, offset Container_Offset, limit Container_Limit) (ei Container_ElementIndex, err Error)
-
-tp Index_String_Character ab
-// Index return the location of given element in the container.
-tp Container_Index_String_Character_Index mt (self Index_String_Character) (el Character, offset Container_Offset, limit Container_Limit) (ei Container_ElementIndex, err Error)
-
-tp Container_LastIndex in "modules/computer/adt/container/protocol/last-index.kh"
-// LastIndex return the location of given element in the container from end of container.
-tp LastIndex mt (self Container_LastIndex) (el Container_Element) (ei Container_ElementIndex, err Error)
+tp Sequence_IndexOf in "modules/math/sequence/protocol/sequence-index-of.kh"
+tp Sequence_LastIndexOf in "modules/math/sequence/protocol/sequence-last-index-of.kh"

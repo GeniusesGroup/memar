@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Computer_Sequence_Add in "modules/computer/adt/container/protocol/add.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Computer_Sequence_Add) () (str) {
+    CharacterRun_From.FromCharacterRun("Container")(str, VoidError)
+}
+
+tp Summary mt (Computer_Sequence_Add) () (str) {
+    CharacterRun_From.FromCharacterRun("Add an element where the container chooses")(str, VoidError)
+}
+
+tp Overview mt (Computer_Sequence_Add) () (str) {
+    CharacterRun_From.FromCharacterRun("Computer_Sequence_Add takes one element and reports how many were added. The place is the container's. Insert names an index. Append places at the end. Prepend places at the beginning.")(str, VoidError)
+}
+
+tp UserActionNote mt (Computer_Sequence_Add) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Computer_Sequence_Add) () (str) {
+    CharacterRun_From.FromCharacterRun("The character form lives under the string domain.")(str, VoidError)
+}

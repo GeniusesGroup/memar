@@ -1,10 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp W32 in "modules/math/integer/unsigned-32.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp W32 in "modules/math/number/primitive/w32.kh"
 tp Conformance_Group in "modules/computer/memory/conformance/conformance-group.kh"
 
 tp Conformance_Groups ab
 
-tp GetGroup mt (self Conformance_Groups) (position W32) (group Conformance_Group)
+tp GetGroup mt (Conformance_Groups) (position ElementIndex) (group Conformance_Group)
 
-tp GetCount mt (self Conformance_Groups) () (count W32)
+tp GetCount mt (Conformance_Groups) () (count NumberOfElement)

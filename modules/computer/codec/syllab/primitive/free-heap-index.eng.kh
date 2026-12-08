@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp freeHeapIndex in "modules/computer/codec/syllab/primitive/free-heap-index.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (freeHeapIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (freeHeapIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("The next free dynamic-byte index")(str, VoidError)
+}
+tp Overview mt (freeHeapIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("freeHeapIndex identifies the first byte after the dynamic bytes emitted by EncodeSyllab.")(str, VoidError)
+}
+tp DevActionNote mt (freeHeapIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("It refines Syllab_Index and uses the same absolute byte-position space.")(str, VoidError)
+}

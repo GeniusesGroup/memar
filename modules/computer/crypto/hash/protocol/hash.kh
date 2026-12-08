@@ -2,11 +2,11 @@
 
 tp Capsule_LifeCycle in "modules/math/type-capsule/protocol/life_cycle.kh"
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
-tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp W16 in "modules/math/integer/unsigned-16.kh"
-tp W32 in "modules/math/integer/unsigned-32.kh"
-tp W64 in "modules/math/integer/unsigned-64.kh"
+tp W16 in "modules/math/number/primitive/w16.kh"
+tp W32 in "modules/math/number/primitive/w32.kh"
+tp W64 in "modules/math/number/primitive/w64.kh"
 
 // Hash is the common interface implemented by all hash functions.
 //
@@ -25,31 +25,31 @@ tp Crypto_Hash ab {
 }
 // Init(source Buffer) Error
 // Reinit resets the Hash to its initial state.
-tp Reinit mt (self Crypto_Hash) (source Computer_Buffer) (e Error)
+tp Reinit mt (Crypto_Hash) (source Computer_Buffer) (e Error)
 
 // HashLength returns the number of bytes Sum will return.
-tp HashLength mt (self Crypto_Hash) () (n NumberOfElement)
+tp HashLength mt (Crypto_Hash) () (n NumberOfElement)
 
 // BlockLength returns the hash's underlying block size.
 // The Write method must be able to accept any amount
 // of data, but it may operate more efficiently if all writes
 // are a multiple of the block size.
-tp BlockLength mt (self Crypto_Hash) () (n NumberOfElement)
+tp BlockLength mt (Crypto_Hash) () (n NumberOfElement)
 
 // Hash16 is the common interface implemented by all 16-bit hash functions.
 tp Hash16 ab
 // Hash
-tp Sum16 mt (self Hash16) () (w W16)
+tp Sum16 mt (Hash16) () (w W16)
 
 // Hash32 is the common interface implemented by all 32-bit hash functions.
 tp Hash32 ab
 // Hash
-tp Sum32 mt (self Hash32) () (w W32)
+tp Sum32 mt (Hash32) () (w W32)
 
 // Hash64 is the common interface implemented by all 64-bit hash functions.
 tp Hash64 ab
 // Hash
-tp Sum64 mt (self Hash64) () (w W64)
+tp Sum64 mt (Hash64) () (w W64)
 
 // Hash128 is the common interface implemented by all 128-bit hash functions.
 tp Hash128 ab

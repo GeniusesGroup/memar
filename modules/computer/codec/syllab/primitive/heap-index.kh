@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Syllab_Index in "modules/computer/codec/syllab/protocol/index.kh"
+
+tp heapIndex vr { Syllab_Index }

@@ -1,0 +1,47 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Syllab in "modules/computer/codec/syllab/protocol/syllab.kh"
+tp Get__Stack in "modules/computer/codec/syllab/protocol/syllab.kh"
+tp Get__Heap in "modules/computer/codec/syllab/protocol/syllab.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Syllab) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (Syllab) () (str) {
+    CharacterRun_From.FromCharacterRun("A Syllab value with access to its Stack and Heap views")(str, VoidError)
+}
+tp Overview mt (Syllab) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab composes the generated codec contract and exposes Stack and Heap views over regions of the same bounded buffer. The regions are layout roles, not independent address spaces.")(str, VoidError)
+}
+tp DevActionNote mt (Syllab) () (str) {
+    CharacterRun_From.FromCharacterRun("Use the Syllab_Codec methods for normal encoding and decoding. Get__Stack and Get__Heap expose lower-level buffer views and may require runtime work.")(str, VoidError)
+}
+
+tp Domain mt (Get__Stack) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (Get__Stack) () (str) {
+    CharacterRun_From.FromCharacterRun("Returns a view of the fixed Stack region")(str, VoidError)
+}
+tp Overview mt (Get__Stack) () (str) {
+    CharacterRun_From.FromCharacterRun("The returned syllabStack view covers the fixed-layout region of the encoded value.")(str, VoidError)
+}
+tp DevActionNote mt (Get__Stack) () (str) {
+    CharacterRun_From.FromCharacterRun("The view shares the backing buffer.")(str, VoidError)
+}
+
+tp Domain mt (Get__Heap) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (Get__Heap) () (str) {
+    CharacterRun_From.FromCharacterRun("Returns a view of the dynamic Heap region")(str, VoidError)
+}
+tp Overview mt (Get__Heap) () (str) {
+    CharacterRun_From.FromCharacterRun("The returned syllabHeap view covers dynamic payload bytes in the encoded value.")(str, VoidError)
+}
+tp DevActionNote mt (Get__Heap) () (str) {
+    CharacterRun_From.FromCharacterRun("The view shares the backing buffer.")(str, VoidError)
+}

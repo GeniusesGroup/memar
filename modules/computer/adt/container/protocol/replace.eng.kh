@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Computer_Container_Replace in "modules/computer/adt/container/protocol/replace.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Computer_Container_Replace) () (str) {
+    CharacterRun_From.FromCharacterRun("Container")(str, VoidError)
+}
+
+tp Summary mt (Computer_Container_Replace) () (str) {
+    CharacterRun_From.FromCharacterRun("Substitute occurrences of one element value for another")(str, VoidError)
+}
+
+tp Overview mt (Computer_Container_Replace) () (str) {
+    CharacterRun_From.FromCharacterRun("Computer_Container_Replace substitutes occurrences of one element value for another for a count. It names no index. Computer_Container_SetElements writes at an index. Computer_Container_ReplaceElements substitutes one container for another.")(str, VoidError)
+}
+
+tp UserActionNote mt (Computer_Container_Replace) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Computer_Container_Replace) () (str) {
+    CharacterRun_From.FromCharacterRun("The character form lives under the string domain.")(str, VoidError)
+}

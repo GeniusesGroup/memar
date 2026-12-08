@@ -1,20 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Container_Element in "modules/computer/adt/container/protocol/element.kh"
-tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
-tp Type in "modules/math/type/protocol/type.kh"
-tp Error in "modules/process/error/protocol/error.kh"
-tp Character in "modules/computer/codec/character/protocol/character.kh"
+tp Container_Element in "modules/math/container/protocol/element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
 
-tp Container_Iterate ab
-// Iterate or traverse
-// In each iteration if err != nil, iteration will be stopped
-tp Iterate mt (self Container_Iterate) (index Container_ElementIndex, el Container_Element) (err Error)
+tp err in "modules/process/error/primitive/err.kh"
 
-tp Iterate_Type ab
-// Iterate or traverse
-tp Container_Iterate_Type_Iterate mt (self Iterate_Type) (index Container_ElementIndex, el Type) (err Error)
+tp Computer_LinearContainer_Iterate ab
 
-tp Iterate_String_Character ab
-// Iterate or traverse
-tp Container_Iterate_String_Character_Iterate mt (self Iterate_String_Character) (index Container_ElementIndex, el Character) (err Error)
+tp Iterate mt (Computer_LinearContainer_Iterate) (index ElementIndex, el Container_Element) (err)

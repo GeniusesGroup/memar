@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Computer_Container in "../protocol/computer-container.kh"
+
+tp container vr { Computer_Container }

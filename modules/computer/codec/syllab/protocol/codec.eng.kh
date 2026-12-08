@@ -1,0 +1,90 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Syllab_Codec in "modules/computer/codec/syllab/protocol/codec.kh"
+tp Syllab_Decoder in "modules/computer/codec/syllab/protocol/codec.kh"
+tp Syllab_Encoder in "modules/computer/codec/syllab/protocol/codec.kh"
+tp CheckSyllab in "modules/computer/codec/syllab/protocol/codec.kh"
+tp DecodeSyllab in "modules/computer/codec/syllab/protocol/codec.kh"
+tp EncodeSyllab in "modules/computer/codec/syllab/protocol/codec.kh"
+tp Syllab_Lengths in "modules/computer/codec/syllab/protocol/lengths.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Syllab_Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (Syllab_Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Generated per-Type Syllab reader and writer")(str, VoidError)
+}
+tp Overview mt (Syllab_Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Each eligible Type composes a generated Syllab_Codec in its sibling <base>.codec.syllab.kh file. Syllab defines byte-index and byte-count meanings as Unsigned values; that Type's codec chooses their numeric realization, wire width and byte order. Nested Type codecs may choose independently.")(str, VoidError)
+}
+tp DevActionNote mt (Syllab_Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("The format generator derives this adjunct; developers do not hand-write one codec body per Type.")(str, VoidError)
+}
+
+tp Domain mt (Syllab_Decoder) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (Syllab_Decoder) () (str) {
+    CharacterRun_From.FromCharacterRun("Reads a known Type from a flat encoded buffer")(str, VoidError)
+}
+tp Overview mt (Syllab_Decoder) () (str) {
+    CharacterRun_From.FromCharacterRun("DecodeSyllab binds the known Type to the supplied source buffer and Stack position. Generated accessors use that call's position to read known fields directly.")(str, VoidError)
+}
+tp DevActionNote mt (Syllab_Decoder) () (str) {
+    CharacterRun_From.FromCharacterRun("Before exposing bytes, validate every field range with checked arithmetic and against the source buffer length.")(str, VoidError)
+}
+
+tp Domain mt (Syllab_Encoder) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (Syllab_Encoder) () (str) {
+    CharacterRun_From.FromCharacterRun("Writes a known Type into a flat encoded buffer")(str, VoidError)
+}
+tp Overview mt (Syllab_Encoder) () (str) {
+    CharacterRun_From.FromCharacterRun("The generated Type codec writes fixed fields at the supplied stackIndex and dynamic payload into the same buffer from heapIndex. Nested codecs receive their own call-scoped positions.")(str, VoidError)
+}
+tp DevActionNote mt (Syllab_Encoder) () (str) {
+    CharacterRun_From.FromCharacterRun("The source view Stack index and destination write indexes are distinct logical positions passed between codec layers. Each Type codec chooses representations for its own stored index and length fields and defines its value byte order.")(str, VoidError)
+}
+
+tp Domain mt (CheckSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (CheckSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("Checks a Type's reachable byte ranges")(str, VoidError)
+}
+tp Overview mt (CheckSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("CheckSyllab validates the known Type's layout and dynamic spans by following each generated Type codec's own Unsigned representation in the supplied flat buffer.")(str, VoidError)
+}
+tp DevActionNote mt (CheckSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("A root stack length check alone is insufficient when the Type follows dynamic indexes.")(str, VoidError)
+}
+
+tp Domain mt (DecodeSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (DecodeSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("Binds a known Type to its encoded source buffer")(str, VoidError)
+}
+tp Overview mt (DecodeSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("DecodeSyllab prepares a Type for generated accessors at a byte offset in the flat encoded buffer.")(str, VoidError)
+}
+tp DevActionNote mt (DecodeSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("A retained zero-copy view follows the source buffer lifetime and mutation rules.")(str, VoidError)
+}
+
+tp Domain mt (EncodeSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (EncodeSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("Encodes a Type into one flat buffer")(str, VoidError)
+}
+tp Overview mt (EncodeSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("EncodeSyllab writes fixed fields at stackIndex and appends dynamic bytes from heapIndex in the same buffer.")(str, VoidError)
+}
+tp DevActionNote mt (EncodeSyllab) () (str) {
+    CharacterRun_From.FromCharacterRun("The next free dynamic-byte index is returned. The Type-specific codec chooses Unsigned field representations and must return err when a position, length or arithmetic result exceeds that representation; it must never wrap the value. Buffer growth remains the destination owner's responsibility.")(str, VoidError)
+}

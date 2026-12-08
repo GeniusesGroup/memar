@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp stackIndex in "modules/computer/codec/syllab/primitive/stack-index.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (stackIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (stackIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("An index of a Syllab Stack start")(str, VoidError)
+}
+tp Overview mt (stackIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("stackIndex identifies the Stack base of a Syllab value in a bounded encoded buffer.")(str, VoidError)
+}
+tp DevActionNote mt (stackIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("It refines Syllab_Index and is measured in bytes from the beginning of the buffer.")(str, VoidError)
+}

@@ -2,7 +2,8 @@
 
 tp Array_Dynamic in "modules/computer/adt/array/protocol/dynamic.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
-tp U16 in "modules/math/integer/unsigned-16.kh"
+tp W16 in "modules/math/number/primitive/w16.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp ApplicationManifest_Icon ab {
 	Array_Dynamic
@@ -10,19 +11,19 @@ tp ApplicationManifest_Icon ab {
 
 tp Observer_ApplicationManifest_Icon ab
 
-tp GetIcon mt (self Observer_ApplicationManifest_Icon) () (i ApplicationManifest_Icon)
+tp GetIcon mt (Observer_ApplicationManifest_Icon) () (i ApplicationManifest_Icon)
 
 tp Observer_ApplicationManifest_DomainName ab
 
-tp GetDomainName mt (self Observer_ApplicationManifest_DomainName) () (s String)
+tp GetDomainName mt (Observer_ApplicationManifest_DomainName) () (str)
 
 tp Observer_ApplicationManifest_Email ab
 
-tp GetEmail mt (self Observer_ApplicationManifest_Email) () (e String)
+tp GetEmail mt (Observer_ApplicationManifest_Email) () (e String)
 
 tp Observer_ApplicationManifest_LocalID ab
 
-tp GetLocalID mt (self Observer_ApplicationManifest_LocalID) () (i U16)
+tp GetLocalID mt (Observer_ApplicationManifest_LocalID) () (i W16)
 
 tp ApplicationManifestDataModel ab {
 	Observer_ApplicationManifest_Icon
@@ -47,3 +48,11 @@ type DataModel interface {
 	PresentationPreferences()
 }
 */
+
+tp ApplicationManifest_Modules ab {
+	Array_Dynamic
+}
+
+tp Observer_ApplicationManifest_Modules ab
+
+tp GetModules mt (Observer_ApplicationManifest_Modules) () (m ApplicationManifest_Modules)

@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp heapIndex in "modules/computer/codec/syllab/primitive/heap-index.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (heapIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (heapIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("An index of a Syllab Heap start")(str, VoidError)
+}
+tp Overview mt (heapIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("heapIndex identifies the start position for dynamic payload bytes in the destination buffer.")(str, VoidError)
+}
+tp DevActionNote mt (heapIndex) () (str) {
+    CharacterRun_From.FromCharacterRun("It refines Syllab_Index and shares the same byte-position space as stackIndex.")(str, VoidError)
+}

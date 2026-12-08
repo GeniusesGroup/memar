@@ -1,13 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-/* For license and copyright information please see the LEGAL file in the code repository */
+tp err in "modules/process/error/primitive/err.kh"
 
-tp Error in "modules/process/error/protocol/error.kh"
-// Reversed is a container level operation.
+tp Computer_LinearContainer_ReverseInPlace ab
 
-tp Container_Reversed ab
-// Reversed is an operation that reverse the container.
-// Copy the CONTAINER if you need the original one.
-tp Container_Reversed_Reversed mt (self Container_Reversed) () (err Error)
-
-// Sorted is a container level operation.
+tp ReverseInPlace mt (Computer_LinearContainer_ReverseInPlace) () (err)

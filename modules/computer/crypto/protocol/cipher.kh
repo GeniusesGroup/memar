@@ -3,14 +3,15 @@
 tp Codec in "modules/computer/codec/protocol/codec.kh"
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
 tp Crypto_CipherSuite in "modules/computer/crypto/protocol/cipher-suite.kh"
-tp Error in "modules/process/error/protocol/error.kh"
-tp Signed in "modules/math/integer/protocol/signed.kh"
+
+tp Signed in "modules/math/number/protocol/signed.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 // Cipher represents an implementation for a cipher
 tp Cipher ab
-tp Crypto_Cipher_CipherSuite mt (self Cipher) () (c Crypto_CipherSuite)
+tp Crypto_Cipher_CipherSuite mt (Cipher) () (c Crypto_CipherSuite)
 
-tp PublicKey mt (self Cipher) () (c Codec)
+tp PublicKey mt (Cipher) () (c Codec)
 
 // A BlockCipher represents an implementation of block cipher
 // using a given key. It provides the capability to encrypt
@@ -18,15 +19,15 @@ tp PublicKey mt (self Cipher) () (c Codec)
 // extend that capability to streams of blocks.
 tp BlockCipher ab
 // BlockSize returns the cipher's block size.
-tp BlockSize mt (self BlockCipher) () (s Signed)
+tp BlockSize mt (BlockCipher) () (s Signed)
 
 // Encrypt encrypts the first block in src into dst.
 // Dst and src must overlap entirely or not at all.
-tp Encrypt mt (self BlockCipher) (dst Computer_Buffer, src Computer_Buffer) (err Error)
+tp Encrypt mt (BlockCipher) (dst Computer_Buffer, src Computer_Buffer) (err)
 
 // Decrypt decrypts the first block in src into dst.
 // Dst and src must overlap entirely or not at all.
-tp Decrypt mt (self BlockCipher) (dst Computer_Buffer, src Computer_Buffer) (err Error)
+tp Decrypt mt (BlockCipher) (dst Computer_Buffer, src Computer_Buffer) (err)
 
 // A Stream represents a stream cipher.
 tp StreamCipher ab
@@ -40,5 +41,5 @@ tp StreamCipher ab
 // Multiple calls to XORKeyStream behave as if the concatenation of
 // the src buffers was passed in a single run. That is, Stream
 // maintains state and does not reset at each XORKeyStream call.
-tp XORKeyStream mt (self StreamCipher) (dst Computer_Buffer, src Computer_Buffer) (err Error)
+tp XORKeyStream mt (StreamCipher) (dst Computer_Buffer, src Computer_Buffer) (err)
 

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Containers in "modules/computer/adt/container/protocol/containers.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Containers) () (str) {
+    CharacterRun_From.FromCharacterRun("Container")(str, VoidError)
+}
+
+tp Summary mt (Containers) () (str) {
+    CharacterRun_From.FromCharacterRun("An ordered collection whose elements are Container values")(str, VoidError)
+}
+
+tp Overview mt (Containers) () (str) {
+    CharacterRun_From.FromCharacterRun("Containers is the collection of Container. It composes Container_GetElement and Container_Count. It is not Container, and a variable constrained to Containers is not a variable constrained to Container.")(str, VoidError)
+}
+
+tp UserActionNote mt (Containers) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Containers) () (str) {
+    CharacterRun_From.FromCharacterRun("Concat takes containers as this collection. A domain that holds many containers composes Containers rather than inventing another Count and GetElement.")(str, VoidError)
+}

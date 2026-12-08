@@ -1,155 +1,83 @@
 ---
-Title: "Syllab - Encoder"
+Title: "Syllab"
 Labels: Draft
 Start Date: 2020-05-10
 ID: 441409
 ---
-# Syllab - Encoder
-Syllab as most efficient data codec is a cross platform codec (data serialization/de-serialization system) library architected for maximum memory efficiency to carry data-types over networks. It allows you to directly access serialized data without parsing/unpacking it first!
-This codec architecture is very similar to memory management by programming languages that respect and influence by computer architecture that work in simplest way that can work just by bits (0&1)!
+# Syllab
 
-## Goals
-- Simple but powerful structure
-- Access serialized data without parsing/unpacking it first
-- Small encode data size
-- No memory(heap) allocation (or minimum in some programming language)
-- Maximum coding (encode/decode) performance(time, resource and energy)
-- Use in network and storage systems
+## Abstract
 
-## Not Goals
-- Easy to coding (encode/decode) by humans
-- Transfer data structure with data each time!
-- Read data instantly by any program without related SDK
-- Respect data model changed over times without any code changed! e.g. optional fields, serializing with missing fields for which defaults exist, ...
-- Deprecating fields! Otherwise can achieve easily by not read from that field!!
+Syllab is a binary layout and codec contract for known Khayyam Types. It stores each value in one bounded byte buffer with a fixed Stack region and a dynamic Heap region. Generated Type-specific codecs let callers read or write known fields directly from that buffer without first materializing a generic object graph.
 
-## Architecture
-Syllab encoder can almost encode/decode all data models (data types) in all programming language! It encode/decode data to two categories! Fixed and dynamically sized data! Fixed sized means peer know data always have same size like int8, int64, [16]byte, ...! These types of data encode by serialize in order from first byte of buffer in order they appear! In other side when peer don't know about size of data Syllab use heap like location in buffer in the end of fixed size data and point to address of it in simple but powerful manner! More complex dynamic size data types like maps split to some simple to encode||decode in these manners!
+## Introduction
 
-### Endian
-Syllab use little-endian to encode and decode data, but it must work on both little and big endian CPU architectures.
+### Motivation
 
-### Memory Blocks
-A Syllab layout consists of the following types of memory blocks:
-- Stack
-- Heap
+A parse-first codec turns bytes into a second, general-purpose object graph before a caller can inspect a field. That work can add allocation, copying, and latency, especially when a caller needs only a few fields. Syllab makes a Type's known layout available to generated accessors so they can reach those fields in place.
 
-### Structures
-You can see each language implementation that how complex type like slice, map, matrix ... encode/decode structure work! Any [hierarchical tree structure](https://en.wikipedia.org/wiki/Tree_(data_structure)) will inline in encode phase as flat structure!
+This direct access matters when the encoded value is part of a large NVM buffer. The storage owner resolves a key to the record's starting position; Syllab does not define key lookup. From that position, reading one field should not require walking unrelated earlier fields or preparing every nested Type in the record. Syllab keeps fixed field locations discoverable from the known Type layout, so the caller can reach the requested value without constructing an object graph for data it will not use.
 
-#### Array (Fixed Size)
-- **[01]byte** use to encode/decode any data up-to 008-bit size e.g. byte, boolean, int8, uint8, ...
-- **[02]byte** use to encode/decode any data up-to 016-bit size e.g. int16, uint16, ...
-- **[03]byte** use to encode/decode any data up-to 024-bit size e.g. int24, uint24, ...
-- **[04]byte** use to encode/decode any data up-to 032-bit size e.g. int32, uint32, float32, rune, ...
-- **[05]byte** use to encode/decode any data up-to 040-bit size e.g. int40, uint40, ...
-- **[06]byte** use to encode/decode any data up-to 048-bit size e.g. int48, uint48, ...
-- **[07]byte** use to encode/decode any data up-to 056-bit size e.g. int56, uint56, ...
-- **[08]byte** use to encode/decode any data up-to 064-bit size e.g. int64, uint64, float64, int, uint, complex64, ...
-- **[16]byte** use to encode/decode any data up-to 128-bit size e.g. int128, uint128, complex128, UUID, ...
-- **[nn]byte** use to encode/decode any data up-to nn--bit size e.g. 32-byte keys, ...
+### Methodology
 
-#### Dynamically Size Array
-Syllab convert dynamically size data to this simple structure of fixed size data! By this way our goals will be achieve specially access to any data in buffer without need to parse them! This type use for any types that don't have fix size like strings, files, ...
-- 64-bit length in stack:
-    - **first 32-bit of stack data** is address with uint32 type and size that point to location of data in whole buffer bytes! Due to improve performance and omit unnecessary plus calculation It count from start of buffer not start of heap part of buffer!
-    - **last 32-bit of stack data** is length with uint32 type and size that indicate dynamically data size in bytes!
-- n-bit in heap equal to array size carry array data
-```go
-// dynamicallyArray use for dynamically sized array data type
-// that peer don't know about length of array before get data like []string, []uint8, ...
-// It is just to show encoder||decoder structure in better way, we never use this type in any process!
-type dynamicallyArray struct {
-	arrayPointer uint32
-	length       uint32
-}
-```
+A Syllab value is meaningful together with its known Khayyam Type and the generated codec for that Type. The codec defines how that Type's fields occupy bytes; Syllab defines the common buffer, position, length, and validation contracts that let generated code work over those bytes.
 
-#### Hash Table - Map
-We suggest below structure to decode/encode a hash table!
-```go
-// maps can encode and decode HashTable by two way
-// - By two Array one for keys and one for values [key0, key1, ...] & [value0, value1, ...]
-// - By continuous key and value that need dedicated encoder and decoder for each need!
-// By now we just support first way in this package!
-// It is just to show encoder structure in better way, we never use this type!
-// https://github.com/golang/go/blob/master/src/runtime/map.go
-type maps struct {
-	keys   dynamicallyArray
-	values dynamicallyArray
-}
-```
+## Explanation
 
-#### Tuple
-Use an array(fixed or dynamically size) with desire length as number of the structure fields to encode/decode that carried values by below structure. Due to nature of some languages like Golang maybe peer don't accept some data types like tuple so we strongly don't suggest this tuple type! If you importunity ask this bad idea as software requirements like dynamic-typed languages (e.g. [JS with anything as object and properties](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)), Easily store and send any data by this trick but you must face truth and know that you get some performance penalty but still access data without need to parse them first!
-```go
-type tuple struct {
-	arrayPointer uint32
-	length       uint32
-	dataType     uint8 // type of tuple field
-}
-```
+### The value layout
 
-### Size Limits
-A Syllab buffer can't be larger than 2^128 and Non dynamically size array fields can be larger than 2^32
+One encoded value occupies a contiguous span of a bounded byte buffer. The Stack is its fixed-layout region: it holds fixed-size fields and descriptors such as indexes, lengths, counts, or other values needed to locate dynamic data. The Heap holds runtime-sized payload bytes when the Type's codec chooses a dynamic representation. These are layout roles inside the same buffer, not separate address spaces.
 
-### Encoding example
-Schema (Golang) :
-```go
-type test struct {
-    meal   string
-    say    string
-    width  int32
-    height int32
-}
-```
-JSON :
-```json
-{ "meal": "Orange", "say": "hello", "width": 8000, "height": 7000 }
-```
-Syllab :
-```syllab
-stack:
-  0000  00 00 00 20 00 00 00 06  00 00 00 26 00 00 00 05
-  0010  00 00 00 00 00 00 1F 40  00 00 00 00 00 00 1B 58
-heap:
-  0020  4f 72 61 6e 67 65  68 65 6c 6c 6f
-```
+A Type's codec determines field order, Stack offsets, element stride or count rules, value representation, and byte order. It also determines how an empty value is represented and whether alignment is needed. Syllab does not infer these choices from host-language types.
 
-## Data Fields
+### Why Stack and Heap are separate
 
-### TypeID
-- It is optional field
-- It MUST be first field if decide to add this field.
-- It is useful, If developers want to indicate dynamically types in runtime, they can use below structure.
-```go
-type Capsule struct {
-	typeID uint64
-	dynamicallyArray
-}
-```
+The split keeps the location of each fixed field and descriptor independent of the runtime size of dynamic payloads. The Type definition gives the generator the layout before a value is written. During code generation, it can assign the fixed Stack offsets for the Type and its known nested structure. Runtime payload lengths then affect where payload bytes occupy the Heap, but do not move those Stack offsets.
 
-### Pointer
-- Use to point an address in the heap of packet.
+A generated accessor can therefore seek to a known Stack offset to inspect one field or descriptor in a large buffer. If that descriptor points to dynamic bytes, the accessor reads that descriptor, checks the referenced span, and accesses only the requested payload. It need not read preceding dynamic values to discover where the requested fixed field begins, nor prepare every nested value in sequence. This is the reason for maintaining Stack and Heap as separate layout regions: code generation resolves stable locations once, while runtime-sized data does not change the fixed layout.
 
-### Length
-- Use to indicate length of data in the heap of packet.
+The split does not eliminate all interpretation. A reader still interprets the selected field and any descriptor according to that Type's codec, and validation still checks the relevant bounds. Direct access also depends on the Type exposing a known offset: a lookup in an unsorted map can scan its entries, and a variable-length representation may require work defined by its codec.
 
-## Code Generations
-It is a simple encoder based on code generation for encode/decode processes, while runtime marshalling and unmarshalling are available as implementation choices.
-Syllab's architecture favors compile-time logic and code generation to improve performance and efficiency.
+### Read and write without materializing an object graph
 
-## Realization
-It is a language-independent encoding and code-generation protocol. A realization can target the language and runtime chosen by the system that hosts it.
+The caller provides the known Type, its generated codec, a bounded source or destination buffer, and the relevant byte positions. A generated accessor uses the Type's layout to read or write the requested field at its known position. For a dynamic field, it reads the Type-defined index and extent, then checks that the referenced bytes lie within the buffer.
 
-## Inspired of
-- https://github.com/alecthomas/go_serialization_benchmarks
-- https://github.com/andyleap/gencode
-- https://tools.ietf.org/html/rfc4506
-- https://github.com/google/flatbuffers
-- https://capnproto.org/
-- https://en.wikipedia.org/wiki/Stack_(abstract_data_type)
-- https://en.wikipedia.org/wiki/Memory_management#HEAP
+This still interprets bytes according to the Type's codec. Syllab avoids a generic parse pass that constructs every field in a new object graph; it does not make field interpretation or validation disappear. A zero-copy view can avoid copying payload bytes, while still sharing the underlying buffer's lifetime and mutation behavior.
 
-## Syllab word meaning
-Syllab is persian word that it seems came from syllable in Anglo-Norman variation of Old French sillabe, from Latin syllaba, from Koine Greek συλλαβή syllabḗ (Greek pronunciation: [sylːabɛ̌ː]). συλλαβή means "what is taken together", referring to letters that are taken together to make a single sound.
+### Positions and lengths
+
+Stack and Heap positions use one absolute byte-index space measured from the start of the buffer. A position may also be the exclusive write cursor one byte past the last written byte. These are logical indexes into a bounded buffer, not machine addresses.
+
+A length counts bytes, while a position identifies a byte boundary. The source Stack position is an explicit argument to CheckSyllab and DecodeSyllab. Destination Stack and Heap positions are explicit arguments to EncodeSyllab. These positions belong to each call, so one generated Type codec can be reused at different locations in a buffer.
+
+The caller can ask for Stack length, Heap length, or the total byte length. Stack length includes fixed fields and descriptors. Heap length counts dynamic payload bytes. These lengths let a caller size an output buffer and locate dynamic data.
+
+### A small example
+
+Suppose a Type stores a fixed-width kind and count in Stack, followed by a Heap string referenced by an index and a byte length.
+
+The generated reader can inspect the kind or count at its known Stack position without decoding the string. To read the string, it reads the Type-defined index and length, verifies the range, and views those bytes in the same buffer. It does not need to construct unrelated fields first.
+
+The field encodings remain choices of that Type. For example, a Type that stores the integer 0x01020304 as a four-byte little-endian value writes the byte sequence `04 03 02 01`. Another Type can choose another supported representation or byte order. Syllab neither requires little-endian nor selects a byte order for a Type.
+
+### Generated codec companion
+
+A Type selects Syllab by composing the codec contract. Its sibling `<base>.codec.syllab.kh` companion supplies the Type-specific codec declaration; the format generator produces the codec implementation. A developer does not hand-write a separate encoder and decoder body for every Type.
+
+The generated code follows the Type's choices for its own index and length fields. Different Types may choose different unsigned widths and byte orders. Syllab places no global width limit or uniform-width requirement on those fields. A Type codec must either represent the positions and lengths it accepts or return an error when a value exceeds its chosen representation; it must not wrap the value. An exclusive terminal cursor may be one greater than the last byte index.
+
+### Validation and direct-access costs
+
+Dynamic references introduce an extra lookup and a range check. Before following them, validation must use checked arithmetic and ensure that every referenced span fits the supplied buffer. A root Stack-length check alone cannot validate dynamic payload ranges.
+
+Direct access does not make every operation constant-time. An array with a known stride can be indexed directly; lookup in an unsorted map may scan. A variable-length representation may also require work defined by its Type codec.
+
+### Scope ownership
+
+Syllab owns the shared contract for representing and accessing a known Type's bytes in one bounded buffer. It deliberately does not define schema identity or evolution, schema-version policy, unknown-field preservation, tags or vtables, reflection, compatibility guarantees, or data migration.
+
+A consumer that stores records may put a version field in its own Type and select a codec or migration behavior in its store domain. Syllab only reads and writes the fields that the known Type's codec defines. Those external policy choices do not change the byte-layout contract.
+
+## Changelog
+
+- 2026-12-07: Restored the fixed-offset/code-generation rationale for separating Stack and Heap, including the NVM direct-access use case and its limits. Renamed the main protocol abstraction to Syllab and clarified that Stack positions are call-scoped arguments rather than state of a reusable Type codec. Fresh review confirmed this choice and the Buffer role names; it identified an open naming-policy exception for Syllab_Lengths and missing Unsigned addition semantics for implementation. Parser behavior and type safety are not certified.

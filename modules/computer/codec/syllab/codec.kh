@@ -38,5 +38,5 @@ func (c *Codec) Encode(destination buffer_p.Buffer) (err error_p.Error) {
 }
 
 //memar:impl memar/codec/protocol.Field_Length
-func (c *Codec) SerializationLength() container_p.NumberOfElement { return c.syllab.Syllab_Length() }
+func (c *Codec) SerializationLength() container_p.NumberOfElement { return c.syllab.Get__Syllab_Serialization_Length() }
 */

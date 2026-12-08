@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Computer_Sequence_Add in "./add.kh"
+tp Computer_Sequence_Append in "./append.kh"
+tp Computer_Sequence_Insert in "./insert.kh"
+tp Computer_Sequence_Pop in "./pop.kh"
+tp Computer_Sequence_Prepend in "./prepend.kh"
+tp Computer_Sequence_Push in "./push.kh"
+
+tp Computer_Sequence_Assignment ab {
+    Computer_Sequence_Push
+    Computer_Sequence_Pop
+    Computer_Sequence_Insert
+    Computer_Sequence_Add
+    Computer_Sequence_Append
+    Computer_Sequence_Prepend
+}

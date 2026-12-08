@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp syllabHeapLength in "modules/computer/codec/syllab/primitive/heap-length.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (syllabHeapLength) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (syllabHeapLength) () (str) {
+    CharacterRun_From.FromCharacterRun("A Syllab Heap byte count")(str, VoidError)
+}
+tp Overview mt (syllabHeapLength) () (str) {
+    CharacterRun_From.FromCharacterRun("syllabHeapLength measures dynamic payload bytes after the fixed Stack prefix.")(str, VoidError)
+}
+tp DevActionNote mt (syllabHeapLength) () (str) {
+    CharacterRun_From.FromCharacterRun("It excludes fixed fields and their dynamic descriptors stored in the Stack.")(str, VoidError)
+}

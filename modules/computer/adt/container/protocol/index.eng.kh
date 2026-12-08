@@ -1,0 +1,4 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sequence_IndexOf in "modules/math/sequence/protocol/sequence-index-of.kh"
+tp Sequence_LastIndexOf in "modules/math/sequence/protocol/sequence-last-index-of.kh"

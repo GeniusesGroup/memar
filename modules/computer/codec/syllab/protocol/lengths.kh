@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp syllabLength in "modules/computer/codec/syllab/primitive/syllab-length.kh"
+tp syllabStackLength in "modules/computer/codec/syllab/primitive/stack-length.kh"
+tp syllabHeapLength in "modules/computer/codec/syllab/primitive/heap-length.kh"
+
+tp Syllab_Lengths ab
+
+tp Get__Syllab_Serialization_Length mt (Syllab_Lengths) () (syllabLength)
+tp Get__Syllab_Stack_Length mt (Syllab_Lengths) () (syllabStackLength)
+tp Get__Syllab_Heap_Length mt (Syllab_Lengths) () (syllabHeapLength)

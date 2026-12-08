@@ -1,10 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp W32 in "modules/math/integer/unsigned-32.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp W32 in "modules/math/number/primitive/w32.kh"
 tp Conformance_Case in "modules/computer/memory/conformance/conformance-case.kh"
 
 tp Conformance_Cases ab
 
-tp GetCase mt (self Conformance_Cases) (position W32) (c Conformance_Case)
+tp GetCase mt (Conformance_Cases) (position ElementIndex) (c Conformance_Case)
 
-tp GetCount mt (self Conformance_Cases) () (count W32)
+tp GetCount mt (Conformance_Cases) () (count NumberOfElement)

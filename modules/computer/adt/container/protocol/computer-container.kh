@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Container in "modules/math/container/protocol/container.kh"
+tp Computer_Container_Assignment in "./assignment.kh"
+tp Computer_Container_Resize in "./resize.kh"
+tp Observer_Container_Capacity in "./length.observers.kh"
+tp Observer_Container_OccupiedLength in "./length.observers.kh"
+tp Observer_Container_AvailableLength in "./length.observers.kh"
+
+tp Computer_Container ab {
+    Container
+    Computer_Container_Assignment
+    Computer_Container_Resize
+    Observer_Container_Capacity
+    Observer_Container_OccupiedLength
+    Observer_Container_AvailableLength
+}

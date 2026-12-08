@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Computer_Container_Assignment in "modules/computer/adt/container/protocol/assignment.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Computer_Container_Assignment) () (str) {
+    CharacterRun_From.FromCharacterRun("Computer Container assignment at a shape-relative position or by replacing values.")(str, VoidError)
+}
+
+tp Summary mt (Computer_Container_Assignment) () (str) {
+    CharacterRun_From.FromCharacterRun("Computer_Container_Assignment groups SetElements, Replace, and ReplaceElements on the Computer Container realization.")(str, VoidError)
+}
+
+tp Overview mt (Computer_Container_Assignment) () (str) {
+    CharacterRun_From.FromCharacterRun("SetElements writes at a shape-relative ElementIndex. Replace substitutes matching element values. Ordered operations such as append, prepend, insert, push, and pop are composed by Computer_Sequence_Assignment.")(str, VoidError)
+}

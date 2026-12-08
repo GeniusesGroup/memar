@@ -1,14 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-// Reversed is a container level operation.
+tp ComparisonOperator in "modules/math/boolean/protocol/comparison-operator.kh"
+tp Ordering in "modules/math/boolean/protocol/ordering.kh"
 
-tp Compare ab
+tp container in "modules/computer/adt/container/primitive/container.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
-// TODO(go-migrate):
-/*
-// Compare is a container level operation.
-type Compare[CONTAINER any] interface {
-	// Compare returns a NumberOfElement comparing two CONTAINER lexicographically.
-	Compare(with CONTAINER) NumberOfElement
-}
-*/
+tp Computer_Sequence_Compare ab
+
+tp Compare mt (Computer_Sequence_Compare) (with container, by ComparisonOperator) (order Ordering, err)

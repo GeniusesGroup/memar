@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Computer_Container_Resize in "modules/computer/adt/container/protocol/resize.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Computer_Container_Resize) () (str) {
+    CharacterRun_From.FromCharacterRun("Container")(str, VoidError)
+}
+
+tp Summary mt (Computer_Container_Resize) () (str) {
+    CharacterRun_From.FromCharacterRun("The declared capability to change how many elements a container holds")(str, VoidError)
+}
+
+tp Overview mt (Computer_Container_Resize) () (str) {
+    CharacterRun_From.FromCharacterRun("Computer_Container_Resize is a capability a container declares. The argument is how many elements the container holds after the change. Resized reports that the change happened. Resizable reports whether the container declares that it can change.")(str, VoidError)
+}
+
+tp UserActionNote mt (Computer_Container_Resize) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Computer_Container_Resize) () (str) {
+    CharacterRun_From.FromCharacterRun("The argument is a NumberOfElement supplied to the capability.")(str, VoidError)
+}
