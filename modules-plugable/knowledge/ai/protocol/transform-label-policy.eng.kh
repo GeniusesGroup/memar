@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp AI_Transform_Label_Policy in "modules-plugable/knowledge/ai/protocol/transform-label-policy.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (AI_Transform_Label_Policy) () (str) {
+	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
+}
+
+tp Summary mt (AI_Transform_Label_Policy) () (str) {
+	CharacterRun_From.FromCharacterRun("Label identities selected by an AI_System for role classification and retrieval continuation")(str, VoidError)
+}
+
+tp Overview mt (AI_Transform_Label_Policy) () (str) {
+	CharacterRun_From.FromCharacterRun("An AI_System's transform policy identifies the Label that marks input-role Labels, the output Label that requests additional context, and the retrieval query Label to attach to such output Content. These are Label identities, not text names or Agency-wide enums. The selected AI_System owns which role Labels it accepts and whether any are required, optional, singular, or multiple. The retrieval query Label must be accepted by the Label owner for the generated Content. Agency obtains this policy for the selected system and does not accept caller-supplied substitute identities.")(str, VoidError)
+}

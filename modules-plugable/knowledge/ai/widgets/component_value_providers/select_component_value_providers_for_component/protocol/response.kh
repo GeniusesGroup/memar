@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp Service_Identifiers in "modules/process/service/protocol/identifiers.kh"
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp Select_Component_Value_Providers_For_Component_Response ab {
+	Process_Response
+	Service_Identifiers
+}
+
+tp GetModuleMembersExamined mt (Select_Component_Value_Providers_For_Component_Response) () (count NumberOfElement)
+tp GetIsComplete mt (Select_Component_Value_Providers_For_Component_Response) () (bool)
+

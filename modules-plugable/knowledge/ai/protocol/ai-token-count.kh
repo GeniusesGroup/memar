@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Unsigned in "modules/math/number/protocol/unsigned.kh"
+// A count of tokens as estimated by the selected AI adapter's own input projection.
+tp AI_Token_Count ab {
+	Unsigned
+}

@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Label_Identifier in "modules/knowledge/label/protocol/identifier.kh"
+
+tp AI_Transform_Input_Role_Category ab
+tp GetInputRoleCategoryLabel mt (AI_Transform_Input_Role_Category) () (label Label_Identifier)
+
+tp AI_Transform_Additional_Context_Request ab
+tp GetAdditionalContextRequestLabel mt (AI_Transform_Additional_Context_Request) () (label Label_Identifier)
+
+tp AI_Transform_Retrieval_Query ab
+tp GetRetrievalQueryLabel mt (AI_Transform_Retrieval_Query) () (label Label_Identifier)
+
+tp AI_Transform_Label_Policy ab {
+	AI_Transform_Input_Role_Category
+	AI_Transform_Additional_Context_Request
+	AI_Transform_Retrieval_Query
+}
