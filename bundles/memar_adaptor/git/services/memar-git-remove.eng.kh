@@ -22,5 +22,5 @@ tp UserActionNote mt (self Memar_Git_Remove) () (s String) {
 }
 
 tp DevActionNote mt (self Memar_Git_Remove) () (s String) {
-    CharacterRun_From.FromCharacterRun("The paths are taken one by one, so those before a refused one are already done. A path that exists goes to the recycle bin, so it is still there if it turns out to be needed, and then its disappearance is staged for tracked content; it is never a deletion by git. Refused when a path is outside the repository, or when it neither exists nor is tracked (PathAbsent); a failure of the recycle step or of git is GitFailed.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The paths are taken one by one, so those before a refused one are already done. A path that exists goes to the recycle bin, so it is still there if it turns out to be needed, and then its disappearance is staged for tracked content; it is never a deletion by git. This is the retirement verb for tracked paths: do not call fs_trash on them first, and close the staged disappearance with the task's commit so the path does not remain as a deleted working-tree entry. Refused when a path is outside the repository, or when it neither exists nor is tracked (PathAbsent); a failure of the recycle step or of git is GitFailed.")(s, VoidError)
 }

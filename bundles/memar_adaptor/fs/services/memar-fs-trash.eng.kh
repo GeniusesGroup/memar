@@ -22,5 +22,5 @@ tp UserActionNote mt (self Memar_Fs_Trash) () (s String) {
 }
 
 tp DevActionNote mt (self Memar_Fs_Trash) () (s String) {
-    CharacterRun_From.FromCharacterRun("It is never a permanent delete: what is moved can be recovered. The paths are taken one by one, so those before a refused one are already moved. The platform step is the shell recycle operation on Windows, the Finder on macOS, and elsewhere gio, trash-put, or the user trash folder with its info record. A symbolic link counts as present even when its target is gone. The list of paths must not be empty. Refused with PathAbsent; TrashFailed is a failure.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("It is never a permanent delete: what is moved can be recovered. The paths are taken one by one, so those before a refused one are already moved. The platform step is the shell recycle operation on Windows, the Finder on macOS, and elsewhere gio, trash-put, or the user trash folder with its info record. A symbolic link counts as present even when its target is gone. The list of paths must not be empty. For a path a git repository tracks, the retirement verb is git_remove: it trashes and stages the disappearance together; calling this verb alone leaves the index claiming the path. Refused with PathAbsent; TrashFailed is a failure.")(s, VoidError)
 }

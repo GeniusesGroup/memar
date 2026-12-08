@@ -22,5 +22,5 @@ tp UserActionNote mt (self Memar_Git_Rename) () (s String) {
 }
 
 tp DevActionNote mt (self Memar_Git_Rename) () (s String) {
-    CharacterRun_From.FromCharacterRun("The move is staged and rides with the commit of the task while git still sees it as a rename; an edit that breaks the detection needs the move committed first. The verb itself refuses only a source that does not exist (PathAbsent) or a path outside the repository; an untracked source or an existing destination is refused by the git move it runs, whose failure is GitFailed.")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("The move is staged and rides with the commit of the task while git still sees it as a rename; an edit that breaks the detection needs the move committed first. Do not move or trash the source with a filesystem verb first: this verb is the move, and a separate trash leaves history and the index wrong. The verb itself refuses only a source that does not exist (PathAbsent) or a path outside the repository; an untracked source or an existing destination is refused by the git move it runs, whose failure is GitFailed.")(s, VoidError)
 }
