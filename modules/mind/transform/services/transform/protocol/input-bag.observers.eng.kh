@@ -2,29 +2,29 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Observer_AI_Transform_Input_Bag in "./input-bag.observers.kh"
+tp Observer_Transform_Input_Bag in "./input-bag.observers.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (Observer_AI_Transform_Input_Bag) () (str) {
+tp Domain mt (Observer_Transform_Input_Bag) () (str) {
 	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
 }
 
-tp Name mt (Observer_AI_Transform_Input_Bag) () (str) {
+tp Name mt (Observer_Transform_Input_Bag) () (str) {
 	CharacterRun_From.FromCharacterRun("transform input bag observer")(str, VoidError)
 }
 
-tp Summary mt (Observer_AI_Transform_Input_Bag) () (str) {
+tp Summary mt (Observer_Transform_Input_Bag) () (str) {
 	CharacterRun_From.FromCharacterRun("reads the invocation bag from an AI transform request")(str, VoidError)
 }
 
-tp Overview mt (Observer_AI_Transform_Input_Bag) () (str) {
+tp Overview mt (Observer_Transform_Input_Bag) () (str) {
 	CharacterRun_From.FromCharacterRun("Exposes the complete ordered AI input bag carried by one request.")(str, VoidError)
 }
 
-tp UserActionNote mt (Observer_AI_Transform_Input_Bag) () (str) {
+tp UserActionNote mt (Observer_Transform_Input_Bag) () (str) {
 	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (Observer_AI_Transform_Input_Bag) () (str) {
+tp DevActionNote mt (Observer_Transform_Input_Bag) () (str) {
 	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

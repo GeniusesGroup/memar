@@ -1,11 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Service in "modules/process/service/protocol/service.kh"
-tp Observer_Request_AI_Extend_Transform_Input in "modules/mind/transform/services/extend-transform-input/protocol/request.observers.kh"
-tp Observer_Response_AI_Extend_Transform_Input in "modules/mind/transform/services/extend-transform-input/protocol/response.observers.kh"
+tp Observer_Request_Extend_Transform_Input in "modules/mind/transform/services/extend-transform-input/protocol/request.observers.kh"
+tp Observer_Response_Extend_Transform_Input in "modules/mind/transform/services/extend-transform-input/protocol/response.observers.kh"
 
-tp AI_Extend_Transform_Input ab {
+tp Extend_Transform_Input ab {
 	Service
-	Observer_Request_AI_Extend_Transform_Input
-	Observer_Response_AI_Extend_Transform_Input
+	Observer_Request_Extend_Transform_Input
+	Observer_Response_Extend_Transform_Input
 }

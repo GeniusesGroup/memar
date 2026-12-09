@@ -2,17 +2,17 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Resolved_Transform_Input_Bag in "./resolved-input-bag.kh"
+tp Resolved_Transform_Input_Bag in "./resolved-input-bag.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Resolved_Transform_Input_Bag) () (str) {
+tp Domain mt (Resolved_Transform_Input_Bag) () (str) {
 	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
 }
 
-tp Summary mt (AI_Resolved_Transform_Input_Bag) () (str) {
+tp Summary mt (Resolved_Transform_Input_Bag) () (str) {
 	CharacterRun_From.FromCharacterRun("bounded, ordered candidate Content identities and their owner-provided modality values for one preparation request")(str, VoidError)
 }
 
-tp Overview mt (AI_Resolved_Transform_Input_Bag) () (str) {
+tp Overview mt (Resolved_Transform_Input_Bag) () (str) {
 	CharacterRun_From.FromCharacterRun("Carries ordered Content identifiers and every Label identifier together with the owner-provided values for each ordered Content component. The role-category Label identity is shared once across the bag. It is a transient preparation request only. Agency returns the identity-only accepted bag to its caller and gives Transform an opaque prepared-input Identifier instead of returning these values as conversation context.")(str, VoidError)
 }

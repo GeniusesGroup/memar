@@ -2,9 +2,9 @@
 
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 tp ElementIndex in "modules/math/container/protocol/element-index.kh"
-tp AI_Transform_Relation in "./relation.kh"
+tp Transform_Relation in "./relation.kh"
 
-tp AI_Transform_Relations ab
+tp Transform_Relations ab
 
-tp GetRelationCount mt (AI_Transform_Relations) () (count NumberOfElement)
-tp GetRelationAt mt (AI_Transform_Relations) (position ElementIndex) (relation AI_Transform_Relation)
+tp GetRelationCount mt (Transform_Relations) () (count NumberOfElement)
+tp GetRelationAt mt (Transform_Relations) (position ElementIndex) (relation Transform_Relation)

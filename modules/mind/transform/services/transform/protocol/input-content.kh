@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Observer_Content_Identifier in "modules/knowledge/content/protocol/identifier.observers.kh"
-tp AI_Transform_Input_Labels in "./input-labels.kh"
+tp Transform_Input_Labels in "./input-labels.kh"
 
-tp AI_Transform_Input_Content ab {
+tp Transform_Input_Content ab {
 	Observer_Content_Identifier
-	AI_Transform_Input_Labels
+	Transform_Input_Labels
 }

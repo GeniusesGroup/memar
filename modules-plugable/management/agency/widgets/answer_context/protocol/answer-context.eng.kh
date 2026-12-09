@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Answer_Context in "modules-plugable/management/agency/widgets/answer_context/protocol/answer-context.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Answer_Context) () (str) {
+	CharacterRun_From.FromCharacterRun("Agency")(str, VoidError)
+}
+
+tp Summary mt (Answer_Context) () (str) {
+	CharacterRun_From.FromCharacterRun("joins task questions with shared startup references and bounded Rule identities")(str, VoidError)
+}
+
+tp Overview mt (Answer_Context) () (str) {
+	CharacterRun_From.FromCharacterRun("Takes a Task_Identifier and the choice to include the Memar skill Content. It joins Context_Compose references with ordered Rule_Context_For_Subject references for each open question and returns the complete Content Identifier set without Agency-supplied required/optional status. It returns no Text, Label titles, or Content bodies; Transform_Input.Prepare_Transform_Context later resolves modalities through their owning domains and the selected system's fit policy. This optional Agency widget is a thin join for the task-answer workflow; Mind owns material selection (Decision 180).")(str, VoidError)
+}
+
+tp UserActionNote mt (Answer_Context) () (str) {
+	CharacterRun_From.FromCharacterRun("Call Compose_Answer_Context with the Task address and pass the returned Content references to Transform_Input.Prepare_Transform_Context; do not treat the returned identifiers as readable Text.")(str, VoidError)
+}
+
+tp DevActionNote mt (Answer_Context) () (str) {
+	CharacterRun_From.FromCharacterRun("Context_Compose joins shared task startup references. Rule_Context_For_Subject pages question-specific Rule identities from Rule/Graph. This widget adds only answer-task instructions and joins those two outputs; it does not judge material inclusion.")(str, VoidError)
+}

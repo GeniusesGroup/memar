@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Produce_Model_State in "modules/mind/learning/services/produce-model-state/protocol/produce-model-state.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Produce_Model_State) () (str) {
+	CharacterRun_From.FromCharacterRun("learning")(str, VoidError)
+}
+
+tp Name mt (Produce_Model_State) () (str) {
+	CharacterRun_From.FromCharacterRun("produce_model_state")(str, VoidError)
+}
+
+tp Summary mt (Produce_Model_State) () (str) {
+	CharacterRun_From.FromCharacterRun("produce one model state from one model artifact")(str, VoidError)
+}
+
+tp Overview mt (Produce_Model_State) () (str) {
+	CharacterRun_From.FromCharacterRun("Takes one model artifact and returns its produced model state. It does not train a corpus model, generate corpus preparation, or apply Transform.")(str, VoidError)
+}

@@ -2,6 +2,6 @@
 
 tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
 
-tp AI_Prepared_Input_Identifier ab {
+tp Prepared_Input_Identifier ab {
 	Identifier
 }

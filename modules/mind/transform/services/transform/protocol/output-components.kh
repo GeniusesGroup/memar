@@ -2,9 +2,9 @@
 
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 tp ElementIndex in "modules/math/container/protocol/element-index.kh"
-tp AI_Transform_Output_Component in "./output-component.kh"
+tp Transform_Output_Component in "./output-component.kh"
 
-tp AI_Transform_Output_Components ab
+tp Transform_Output_Components ab
 
-tp GetComponentCount mt (AI_Transform_Output_Components) () (count NumberOfElement)
-tp GetComponentAt mt (AI_Transform_Output_Components) (position ElementIndex) (component AI_Transform_Output_Component)
+tp GetComponentCount mt (Transform_Output_Components) () (count NumberOfElement)
+tp GetComponentAt mt (Transform_Output_Components) (position ElementIndex) (component Transform_Output_Component)

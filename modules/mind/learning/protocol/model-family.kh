@@ -2,6 +2,6 @@
 
 tp Observer_User_Identifier in "modules/identity/user/protocol/identifier.observers.kh"
 
-tp AI_Model_Family ab {
+tp Learning_Model_Family ab {
     Observer_User_Identifier
 }

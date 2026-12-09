@@ -2,17 +2,17 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Transform_Input_Fit in "./transform-input-fit.kh"
+tp Transform_Input_Fit in "./transform-input-fit.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Transform_Input_Fit) () (str) {
+tp Domain mt (Transform_Input_Fit) () (str) {
 	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
 }
 
-tp Summary mt (AI_Transform_Input_Fit) () (str) {
+tp Summary mt (Transform_Input_Fit) () (str) {
 	CharacterRun_From.FromCharacterRun("fit measurement for one exact prepared identity bag")(str, VoidError)
 }
 
-tp Overview mt (AI_Transform_Input_Fit) () (str) {
+tp Overview mt (Transform_Input_Fit) () (str) {
 	CharacterRun_From.FromCharacterRun("Reports fit for one exact prepared bag. InputCapacityTokens is the selected adapter's total input-token capacity for this request; OutputHeadroomTokens is the response reserve; UsableInputTokens equals max(0, InputCapacityTokens - OutputHeadroomTokens); Fits is true only when InputCapacityTokens is at least OutputHeadroomTokens and EstimatedInputTokens is no greater than InputCapacityTokens - OutputHeadroomTokens. EstimatedInputTokens covers the complete serialized multimodal request, including adapter framing and role serialization, and is supplied by the selected adapter. The value contains no Content bodies, Label text, or prepared-input cache identifier.")(str, VoidError)
 }

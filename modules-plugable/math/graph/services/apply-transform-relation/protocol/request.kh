@@ -6,11 +6,11 @@ tp Content_Identifier in "modules/knowledge/content/protocol/identifier.kh"
 tp Observer_Edge_Identifier in "modules/knowledge/edge/protocol/identifier.observers.kh"
 tp Observer_Content_Identifier in "modules/knowledge/content/protocol/identifier.observers.kh"
 
-tp AI_Apply_Transform_Relation_Request ab {
+tp Apply_Transform_Relation_Request ab {
 	Process_Request
 	Observer_Edge_Identifier
 	Observer_Content_Identifier
 }
 
-tp GetSource mt (AI_Apply_Transform_Relation_Request) () (identifier Content_Identifier)
-tp GetTarget mt (AI_Apply_Transform_Relation_Request) () (identifier Content_Identifier)
+tp GetSource mt (Apply_Transform_Relation_Request) () (identifier Content_Identifier)
+tp GetTarget mt (Apply_Transform_Relation_Request) () (identifier Content_Identifier)

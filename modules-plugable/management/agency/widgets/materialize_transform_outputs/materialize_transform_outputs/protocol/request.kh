@@ -2,12 +2,12 @@
 
 tp Process_Request in "modules/process/request/protocol/request.kh"
 tp Observer_User_Identifier in "modules/identity/user/protocol/identifier.observers.kh"
-tp AI_Transform_Output_Contents in "modules/mind/model/services/transform/protocol/output-contents.kh"
+tp Transform_Output_Contents in "modules/mind/transform/services/transform/protocol/output-contents.kh"
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
 
 tp Materialize_Transform_Outputs_Request ab {
     Process_Request
-    AI_Transform_Output_Contents
+    Transform_Output_Contents
     Content_Identifiers
     Observer_User_Identifier
 }

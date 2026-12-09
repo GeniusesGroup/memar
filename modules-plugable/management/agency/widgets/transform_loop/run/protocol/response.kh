@@ -2,8 +2,8 @@
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
-tp AI_Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.kh"
-tp Observer_AI_Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.observers.kh"
+tp Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.kh"
+tp Observer_Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.observers.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
@@ -11,12 +11,12 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 tp Run_Agency_Transform_Loop_Response ab {
     Process_Response
     Content_Identifiers
-    Observer_AI_Transform_Input_Bag
+    Observer_Transform_Input_Bag
     Boolean
     NumberOfElement
 }
 
 tp GetGeneratedContentIdentifiers mt (Run_Agency_Transform_Loop_Response) () (identifiers Content_Identifiers)
-tp GetFinalInputBag mt (Run_Agency_Transform_Loop_Response) () (bag AI_Transform_Input_Bag)
+tp GetFinalInputBag mt (Run_Agency_Transform_Loop_Response) () (bag Transform_Input_Bag)
 tp GetContinuationPending mt (Run_Agency_Transform_Loop_Response) () (bool)
 tp GetPassCount mt (Run_Agency_Transform_Loop_Response) () (count NumberOfElement)

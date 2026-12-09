@@ -2,19 +2,19 @@
 
 tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
 
-tp AI_System_Identifier in "modules/mind/system/protocol/system-identifier.kh"
-tp AI_Token_Count in "modules/knowledge/text/protocol/ai-token-count.kh"
-tp AI_Transform_Label_Policy in "modules/mind/terminology/protocol/transform-label-policy.kh"
+tp Runtime_System_Identifier in "modules/mind/system/protocol/system-identifier.kh"
+tp Token_Count in "modules/knowledge/text/protocol/token-count.kh"
+tp Transform_Label_Policy in "modules/mind/terminology/protocol/transform-label-policy.kh"
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
 tp User_Identifier in "modules/identity/user/protocol/identifier.kh"
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
-tp AI_Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.kh"
-tp AI_Transform in "modules/mind/transform/services/transform/protocol/transform.kh"
-tp AI_Transform_Request in "modules/mind/transform/services/transform/protocol/request.kh"
-tp AI_Transform_Response in "modules/mind/transform/services/transform/protocol/response.kh"
-tp AI_Transform_Output_Contents in "modules/mind/transform/services/transform/protocol/output-contents.kh"
-tp AI_Transform_Output_Content in "modules/mind/transform/services/transform/protocol/output-content.kh"
-tp AI_Transform_Input in "modules/mind/transform/widgets/transform_input/protocol/transform-input.kh"
+tp Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.kh"
+tp Transform in "modules/mind/transform/services/transform/protocol/transform.kh"
+tp Transform_Request in "modules/mind/transform/services/transform/protocol/request.kh"
+tp Transform_Response in "modules/mind/transform/services/transform/protocol/response.kh"
+tp Transform_Output_Contents in "modules/mind/transform/services/transform/protocol/output-contents.kh"
+tp Transform_Output_Content in "modules/mind/transform/services/transform/protocol/output-content.kh"
+tp Transform_Input in "modules/mind/transform/widgets/transform_input/protocol/transform-input.kh"
 tp Prepare_Transform_Context in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/prepare-transform-context.kh"
 tp Prepare_Transform_Context_Request in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/request.kh"
 tp Prepare_Transform_Context_Response in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/response.kh"
@@ -39,18 +39,18 @@ tp err in "modules/process/error/primitive/err.kh"
 
 tp Agency_Transform_Loop ab {
 	Widget
-    AI_Transform_Input
+    Transform_Input
     Prepare_Transform_Context
     Prepare_Transform_Context_Request
     Prepare_Transform_Context_Response
 	Select_Related_Content
 	Select_Related_Content_Request
 	Select_Related_Content_Response
-	AI_Transform
-	AI_Transform_Request
-	AI_Transform_Response
-	AI_Transform_Output_Contents
-	AI_Transform_Output_Content
+	Transform
+	Transform_Request
+	Transform_Response
+	Transform_Output_Contents
+	Transform_Output_Content
 	Agency_Materialize_Transform_Outputs
 	Agency_Apply_Transform_Relations
 	Label_Attach

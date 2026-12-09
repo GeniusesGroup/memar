@@ -7,12 +7,12 @@ tp Observer_Request_Apply_Transform_Relations in "modules-plugable/management/ag
 tp Observer_Response_Apply_Transform_Relations in "modules-plugable/management/agency/widgets/apply_transform_relations/apply_transform_relations/protocol/response.observers.kh"
 
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
-tp AI_Transform_Input_Bag in "modules/mind/model/services/transform/protocol/input-bag.kh"
-tp AI_Transform_Relations in "modules/mind/model/services/transform/protocol/relations.kh"
+tp Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.kh"
+tp Transform_Relations in "modules/mind/transform/services/transform/protocol/relations.kh"
 tp Transform_Relation_Providers in "modules-plugable/management/agency/widgets/transform_relation_providers/protocol/transform-relation-providers.kh"
-tp AI_Apply_Transform_Relation in "modules-plugable/math/graph/services/apply-transform-relation/protocol/apply-transform-relation.kh"
-tp AI_Apply_Transform_Relation_Request in "modules-plugable/math/graph/services/apply-transform-relation/protocol/request.kh"
-tp AI_Apply_Transform_Relation_Response in "modules-plugable/math/graph/services/apply-transform-relation/protocol/response.kh"
+tp Apply_Transform_Relation in "modules-plugable/math/graph/services/apply-transform-relation/protocol/apply-transform-relation.kh"
+tp Apply_Transform_Relation_Request in "modules-plugable/math/graph/services/apply-transform-relation/protocol/request.kh"
+tp Apply_Transform_Relation_Response in "modules-plugable/math/graph/services/apply-transform-relation/protocol/response.kh"
 tp Get_Service in "modules/process/service/services/get-service/protocol/get-service.kh"
 tp Get_Service_Request in "modules/process/service/services/get-service/protocol/request.kh"
 tp Get_Service_Response in "modules/process/service/services/get-service/protocol/response.kh"
@@ -25,9 +25,9 @@ tp Agency_Apply_Transform_Relations ab {
 	Observer_Request_Apply_Transform_Relations
 	Observer_Response_Apply_Transform_Relations
 	Transform_Relation_Providers
-	AI_Apply_Transform_Relation
-	AI_Apply_Transform_Relation_Request
-	AI_Apply_Transform_Relation_Response
+	Apply_Transform_Relation
+	Apply_Transform_Relation_Request
+	Apply_Transform_Relation_Response
 	Get_Service
 	Get_Service_Request
 	Get_Service_Response

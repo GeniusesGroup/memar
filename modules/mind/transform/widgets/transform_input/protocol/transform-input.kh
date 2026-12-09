@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
-tp AI_Component_Value_Providers in "modules/knowledge/modularity/widgets/component_value_providers/protocol/component-value-providers.kh"
+tp Component_Value_Providers in "modules/knowledge/modularity/widgets/component_value_providers/protocol/component-value-providers.kh"
 tp Select_Component_Value_Providers_For_Component in "modules/knowledge/modularity/widgets/component_value_providers/select_component_value_providers_for_component/protocol/select_component_value_providers_for_component.kh"
 tp Select_Component_Value_Providers_For_Component_Request in "modules/knowledge/modularity/widgets/component_value_providers/select_component_value_providers_for_component/protocol/request.kh"
 tp Select_Component_Value_Providers_For_Component_Response in "modules/knowledge/modularity/widgets/component_value_providers/select_component_value_providers_for_component/protocol/response.kh"
@@ -9,9 +9,9 @@ tp Prepare_Transform_Context in "modules/mind/transform/widgets/transform_input/
 tp Prepare_Transform_Context_Request in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/request.kh"
 tp Prepare_Transform_Context_Response in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/response.kh"
 
-tp AI_Transform_Input ab {
+tp Transform_Input ab {
     Widget
-    AI_Component_Value_Providers
+    Component_Value_Providers
     Select_Component_Value_Providers_For_Component
     Select_Component_Value_Providers_For_Component_Request
     Select_Component_Value_Providers_For_Component_Response

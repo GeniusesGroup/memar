@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Observer_AI_System in "modules/mind/system/protocol/system.observers.kh"
-tp Observer_AI_Model_Artifact in "modules/mind/learning/protocol/model-artifact.observers.kh"
+tp Observer_Runtime_System in "modules/mind/system/protocol/system.observers.kh"
+tp Observer_Learning_Model_Artifact in "modules/mind/learning/protocol/model-artifact.observers.kh"
 
-tp AI_System_Model ab {
-    Observer_AI_System
-    Observer_AI_Model_Artifact
+tp Runtime_System_Model ab {
+    Observer_Runtime_System
+    Observer_Learning_Model_Artifact
 }

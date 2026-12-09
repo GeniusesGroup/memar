@@ -10,17 +10,17 @@ tp Domain mt (Context_Compose) () (str) {
 }
 
 tp Summary mt (Context_Compose) () (str) {
-	CharacterRun_From.FromCharacterRun("selects bounded Content references for an agent taking up a Task")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("joins owner answers into bounded Content references for an agent taking up a Task")(str, VoidError)
 }
 
 tp Overview mt (Context_Compose) () (str) {
-	CharacterRun_From.FromCharacterRun("This is the Task-startup reference selector, not the per-invocation context composer. Its current request takes a Task_Identifier and whether to include the Memar skill Content; it returns the plan Content identity and bounded additional references through Timeline, Content, Label, and Agency.Select_Related_Content. It reads no component values or Label text and returns no Content bodies. Startup references are seeds for choosing the first Work Content; they are not automatically appended to every stateless model request. Each model invocation must pass through Step_Compose/Agency transform orchestration with one explicit Work Content and its applicable Rules and required inputs. This contract still needs review: the current startup API is Task/Plan-centered and has no Work Content identifier, so it can deliver a broad plan before a sharply scoped work item exists. Do not treat its current output as the complete bag for a model turn.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("This is the Task-startup reference join, not the per-invocation context composer and not Mind's material-selection owner. Its current request takes a Task_Identifier and whether to include the Memar skill Content; it returns the plan Content identity and bounded additional references by joining Timeline, Content, Label, and Cognition's Select_Related_Content. It reads no component values or Label text and returns no Content bodies. Startup references are seeds for choosing the first Work Content; they are not automatically appended to every stateless model request. Each model invocation must pass through Step_Compose/Agency transform orchestration with one explicit Work Content and its applicable Rules and required inputs. This transitional Agency face must not grow new context meaning; relocation of cognitive insides follows Decision 180. Do not treat its current output as the complete bag for a model turn.")(str, VoidError)
 }
 
 tp UserActionNote mt (Context_Compose) () (str) {
-	CharacterRun_From.FromCharacterRun("Call Compose_Task_Startup_Context for startup reading. It returns ordered Content references only; Step_Compose selects each later invocation's context.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Call Compose_Task_Startup_Context for startup reading. It returns ordered Content references only; Step_Compose joins each later invocation's bag from owner services.")(str, VoidError)
 }
 
 tp DevActionNote mt (Context_Compose) () (str) {
-	CharacterRun_From.FromCharacterRun("This optional Agency Widget selects identities and composes owner responses; it is not a Text reader. Content labels are retrieved only from Label and remain attached to their Content identities.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("This optional Agency Widget joins identities from owner responses; it is not a Text reader and does not own cognitive Yes/No or required-Module settlement. Content labels are retrieved only from Label and remain attached to their Content identities.")(str, VoidError)
 }

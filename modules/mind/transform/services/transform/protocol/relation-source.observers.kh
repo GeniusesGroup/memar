@@ -2,5 +2,5 @@
 
 tp ElementIndex in "modules/math/container/protocol/element-index.kh"
 
-tp Observer_AI_Transform_Relation_Source ab
-tp GetSourceIndex mt (Observer_AI_Transform_Relation_Source) () (value ElementIndex)
+tp Observer_Transform_Relation_Source ab
+tp GetSourceIndex mt (Observer_Transform_Relation_Source) () (value ElementIndex)

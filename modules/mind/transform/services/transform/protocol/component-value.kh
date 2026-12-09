@@ -2,7 +2,7 @@
 
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
 tp Type in "modules/math/type/protocol/type.kh"
-tp AI_Transform_Component_Value ab
+tp Transform_Component_Value ab
 
-tp GetData mt (AI_Transform_Component_Value) () (data Computer_Buffer)
-tp GetType mt (AI_Transform_Component_Value) () (data_type Type)
+tp GetData mt (Transform_Component_Value) () (data Computer_Buffer)
+tp GetType mt (Transform_Component_Value) () (data_type Type)

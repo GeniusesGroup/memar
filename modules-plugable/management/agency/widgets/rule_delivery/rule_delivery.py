@@ -4,12 +4,12 @@ from __future__ import annotations
 from importlib import import_module
 import re
 from typing import Callable
-MOST = 8
+INTERIM_RULE_LIMIT = 24
 WORD = re.compile(r'[a-z0-9][a-z0-9_-]*')
 COMMAND = 'get-rules-for-subject'
-NONE = 'no rule has a word of the subject; search the documents with `memar text_find` and `memar text_search`'
+NONE = 'no Rule candidate matched this lexical query; this does not establish that none governs the subject; broaden the query or search with `memar text_find` and `memar text_search`'
 WHY_LIMIT = 160
-HEADER = 'Rules that bear on the subject, best first; open and follow the ones that govern your step:'
+HEADER = 'Heuristic Rule candidates, best first (up to 24; not an exhaustive applicability result):'
 
 
 class RuleDelivery:
@@ -26,7 +26,7 @@ class RuleDelivery:
         for word in WORD.findall(subject.lower()):
             if word in declared and word not in topics:
                 topics.append(word)
-        return self._find.do(subject, topics, MOST)
+        return self._find.do(subject, topics, INTERIM_RULE_LIMIT)
 
 
 def text_of(hits) -> str:
@@ -47,8 +47,8 @@ DECLARATIONS = (
     declare(
         rules_for_subject,
         name=COMMAND,
-        summary='print the rules that bear on the subject of the step about to be taken',
-        description="Print the rules that bear on a subject, best first, one line each: the rule's link, its section and its Why. Call it with the subject of a step before taking the step, and open and follow the rules that govern it. It prints no rule's text, so what enters your context is what you open. A rule is a content that carries the label rule, here every rule document in a `rules` folder; ranking is by word similarity and a declared label named in the subject puts its rules first. Writes nothing.",
+        summary='print heuristic Rule candidates found for the subject of the step',
+        description="Print up to 24 candidate rules that bear on a subject, best first, one line each: the rule's link, its section and its Why. Call it with the subject of a step before taking the step, and open and follow the rules that govern it. It prints no rule's text, so what enters your context is what you open. A rule is a content that carries the label rule, here every rule document in a `rules` folder; ranking is heuristic word similarity and a declared label named in the subject puts its rules first. This interim lexical face (cap 24) is not Rule_Governs_Subject coverage; cutover waits on bound Rule/Graph Type values and Graph capability for Add_Governs_Subject / Rules_Governing_Subject. Writes nothing.",
         help={'subject': 'the subject of the step, in words'},
     ),
 )

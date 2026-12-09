@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp AI_Transform_Response in "modules/mind/transform/services/transform/protocol/response.kh"
+tp Transform_Response in "modules/mind/transform/services/transform/protocol/response.kh"
 
-tp Observer_Response_AI_Transform ab
-tp GetResponse mt (Observer_Response_AI_Transform) () (value AI_Transform_Response)
+tp Observer_Response_Transform ab
+tp GetResponse mt (Observer_Response_Transform) () (value Transform_Response)

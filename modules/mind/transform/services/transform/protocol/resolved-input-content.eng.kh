@@ -2,17 +2,17 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Resolved_Transform_Input_Content in "./resolved-input-content.kh"
+tp Resolved_Transform_Input_Content in "./resolved-input-content.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Resolved_Transform_Input_Content) () (str) {
+tp Domain mt (Resolved_Transform_Input_Content) () (str) {
 	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
 }
 
-tp Summary mt (AI_Resolved_Transform_Input_Content) () (str) {
+tp Summary mt (Resolved_Transform_Input_Content) () (str) {
 	CharacterRun_From.FromCharacterRun("one required or optional Content reference with its ordered owner-provided modalities")(str, VoidError)
 }
 
-tp Overview mt (AI_Resolved_Transform_Input_Content) () (str) {
+tp Overview mt (Resolved_Transform_Input_Content) () (str) {
 	CharacterRun_From.FromCharacterRun("Composes the identity/Labels/required metadata for one input Content with the Content's ordered component identities and their owner-provided transient values. Component order remains the Content domain's order. The required marker is fit-selection metadata and is not serialized as a model token.")(str, VoidError)
 }

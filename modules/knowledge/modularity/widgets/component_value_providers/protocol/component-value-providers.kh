@@ -12,7 +12,7 @@ tp Has_Type_Is in "modules/math/type/services/has-type-is/protocol/has-type-is.k
 tp Has_Type_Is_Request in "modules/math/type/services/has-type-is/protocol/request.kh"
 tp Has_Type_Is_Response in "modules/math/type/services/has-type-is/protocol/response.kh"
 
-tp AI_Component_Value_Providers ab {
+tp Component_Value_Providers ab {
     Widget
     Select_Component_Value_Providers_For_Component
     Resolve_Module_Identifier

@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_Corpus_Generator_Model in "modules/mind/learning/protocol/corpus-generator-model.observers.kh"
+
+tp Generate_Corpus_Preparation_Request ab {
+	Process_Request
+	Observer_Corpus_Generator_Model
+}

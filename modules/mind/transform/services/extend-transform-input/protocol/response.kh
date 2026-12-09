@@ -1,13 +1,13 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
-tp Observer_AI_Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.observers.kh"
-tp Observer_AI_Prepared_Input_Identifier in "modules/mind/transform/protocol/prepared-input-identifier.observers.kh"
-tp AI_Transform_Input_Fit in "modules/mind/transform/protocol/transform-input-fit.kh"
+tp Observer_Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.observers.kh"
+tp Observer_Prepared_Input_Identifier in "modules/mind/transform/protocol/prepared-input-identifier.observers.kh"
+tp Transform_Input_Fit in "modules/mind/transform/protocol/transform-input-fit.kh"
 
-tp AI_Extend_Transform_Input_Response ab {
+tp Extend_Transform_Input_Response ab {
 	Process_Response
-	Observer_AI_Transform_Input_Bag
-	Observer_AI_Prepared_Input_Identifier
-	AI_Transform_Input_Fit
+	Observer_Transform_Input_Bag
+	Observer_Prepared_Input_Identifier
+	Transform_Input_Fit
 }

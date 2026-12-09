@@ -1,16 +1,16 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Process_Request in "modules/process/request/protocol/request.kh"
-tp AI_Transform_Relations in "modules/mind/model/services/transform/protocol/relations.kh"
-tp AI_Transform_Input_Bag in "modules/mind/model/services/transform/protocol/input-bag.kh"
+tp Transform_Relations in "modules/mind/transform/services/transform/protocol/relations.kh"
+tp Transform_Input_Bag in "modules/mind/transform/services/transform/protocol/input-bag.kh"
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
 
 tp Apply_Transform_Relations_Request ab {
     Process_Request
-    AI_Transform_Relations
-    AI_Transform_Input_Bag
+    Transform_Relations
+    Transform_Input_Bag
     Content_Identifiers
 }
 
-tp GetInputBag mt (Apply_Transform_Relations_Request) () (inputs AI_Transform_Input_Bag)
+tp GetInputBag mt (Apply_Transform_Relations_Request) () (inputs Transform_Input_Bag)
 tp GetGeneratedContentIdentifiers mt (Apply_Transform_Relations_Request) () (outputs Content_Identifiers)

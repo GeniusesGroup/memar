@@ -7,12 +7,12 @@ tp Observer_Request_Materialize_Transform_Outputs in "modules-plugable/managemen
 tp Observer_Response_Materialize_Transform_Outputs in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/response.observers.kh"
 
 tp User_Identifier in "modules/identity/user/protocol/identifier.kh"
-tp AI_Transform_Output_Contents in "modules/mind/model/services/transform/protocol/output-contents.kh"
+tp Transform_Output_Contents in "modules/mind/transform/services/transform/protocol/output-contents.kh"
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
 tp Component_Value_Writers in "modules-plugable/management/agency/widgets/component_value_writers/protocol/component-value-writers.kh"
-tp AI_Materialize_Component_Value in "modules/knowledge/modularity/services/materialize-component-value/protocol/materialize-component-value.kh"
-tp AI_Materialize_Component_Value_Request in "modules/knowledge/modularity/services/materialize-component-value/protocol/request.kh"
-tp AI_Materialize_Component_Value_Response in "modules/knowledge/modularity/services/materialize-component-value/protocol/response.kh"
+tp Materialize_Component_Value in "modules/knowledge/modularity/services/materialize-component-value/protocol/materialize-component-value.kh"
+tp Materialize_Component_Value_Request in "modules/knowledge/modularity/services/materialize-component-value/protocol/request.kh"
+tp Materialize_Component_Value_Response in "modules/knowledge/modularity/services/materialize-component-value/protocol/response.kh"
 tp Content_Component_Seeds in "modules/knowledge/content/widgets/create_content/protocol/component-seeds.kh"
 tp Create_Content in "modules/knowledge/content/widgets/create_content/create/protocol/create-content.kh"
 tp Create_Content_Request in "modules/knowledge/content/widgets/create_content/create/protocol/request.kh"
@@ -35,9 +35,9 @@ tp Agency_Materialize_Transform_Outputs ab {
 	Observer_Request_Materialize_Transform_Outputs
 	Observer_Response_Materialize_Transform_Outputs
 	Component_Value_Writers
-	AI_Materialize_Component_Value
-	AI_Materialize_Component_Value_Request
-	AI_Materialize_Component_Value_Response
+	Materialize_Component_Value
+	Materialize_Component_Value_Request
+	Materialize_Component_Value_Response
 	Create_Content
 	Create_Content_Request
 	Create_Content_Response

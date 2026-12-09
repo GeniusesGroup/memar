@@ -18,5 +18,5 @@ tp Summary mt (Compose_Task_Startup_Context) () (str) {
 }
 
 tp Overview mt (Compose_Task_Startup_Context) () (str) {
-    CharacterRun_From.FromCharacterRun("The Task must already exist. This Widget operation reads Task Timeline Content identifiers, keeps the plan anchor and reads its Labels through the Label owner service, and adds bounded related Content identities through Select_Related_Content. If requested, it includes the Memar skill Content identity. It returns ordered Content references only; it reads no Content bodies and does not infer a Task from prompt text. This Widget operation is for task startup; per-invocation context is selected by the Step_Compose Widget.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The Task must already exist. This Widget operation reads Task Timeline Content identifiers, keeps the plan anchor and reads its Labels through the Label owner service, and joins bounded related Content identities from Cognition's Select_Related_Content. If requested, it includes the Memar skill Content identity. It returns ordered Content references only; it reads no Content bodies and does not infer a Task from prompt text. This Widget operation is for task startup; per-invocation bags are joined by the Step_Compose Widget.")(str, VoidError)
 }

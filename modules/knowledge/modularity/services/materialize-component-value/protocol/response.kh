@@ -3,7 +3,7 @@
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp Observer_Identifier in "modules/identity/identifier/protocol/identifier.observers.kh"
 
-tp AI_Materialize_Component_Value_Response ab {
+tp Materialize_Component_Value_Response ab {
 	Process_Response
 	Observer_Identifier
 }

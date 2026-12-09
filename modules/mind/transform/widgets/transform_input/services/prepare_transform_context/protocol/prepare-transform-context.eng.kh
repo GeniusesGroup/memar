@@ -18,5 +18,5 @@ tp Summary mt (Prepare_Transform_Context) () (str) {
 }
 
 tp Overview mt (Prepare_Transform_Context) () (str) {
-    CharacterRun_From.FromCharacterRun("The caller supplies the complete ordered Content Identifier set and one AI_System identity. This service resolves each Content component only through its owner services, obtains Text tokenization from Text's tokens_by result for the selected tokenizer, applies the system's Label policy, and asks the provider adapter to serialize and report fit. It does not rank, omit, or cap Content identifiers. If the complete supplied projection does not fit, it reports failure so the work can be decomposed. It retains no conversation history or cross-turn cache.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The caller supplies the complete ordered Content Identifier set and one Runtime_System identity. This service resolves each Content component only through its owner services, obtains Text tokenization from Text's tokens_by result for the selected tokenizer, applies the system's Label policy, and asks the provider adapter to serialize and report fit. It does not rank, omit, or cap Content identifiers. If the complete supplied projection does not fit, it reports failure so the work can be decomposed. It retains no conversation history or cross-turn cache.")(str, VoidError)
 }

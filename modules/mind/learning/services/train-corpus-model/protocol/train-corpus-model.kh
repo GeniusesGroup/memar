@@ -1,9 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Observer_AI_Corpus_Model in "modules/mind/learning/protocol/corpus-model.observers.kh"
-tp Observer_AI_Corpus_Preparation in "modules/mind/learning/protocol/corpus-preparation.observers.kh"
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Train_Corpus_Model in "modules/mind/learning/services/train-corpus-model/protocol/request.observers.kh"
+tp Observer_Response_Train_Corpus_Model in "modules/mind/learning/services/train-corpus-model/protocol/response.observers.kh"
 
-tp AI_Corpus_Model_Training ab {
-    Observer_AI_Corpus_Model
-    Observer_AI_Corpus_Preparation
+tp Train_Corpus_Model ab {
+	Service
+	Observer_Request_Train_Corpus_Model
+	Observer_Response_Train_Corpus_Model
 }

@@ -4,10 +4,10 @@ tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Edge_Identifier in "modules/knowledge/edge/protocol/identifier.observers.kh"
 tp Observer_Content_Identifier in "modules/knowledge/content/protocol/identifier.observers.kh"
-tp Observer_Request_AI_Apply_Transform_Relation in "./request.observers.kh"
+tp Observer_Request_Apply_Transform_Relation in "./request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_AI_Apply_Transform_Relation) () (abstractions Abstractions) {
+tp DeclaredAbstractions mt (Observer_Request_Apply_Transform_Relation) () (abstractions Abstractions) {
 	abstractions.Push(Observer_Request)(VoidError)
 	abstractions.Push(Observer_Edge_Identifier)(VoidError)
 	abstractions.Push(Observer_Content_Identifier)(VoidError)

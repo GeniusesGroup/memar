@@ -2,9 +2,9 @@
 
 tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
-tp Observer_Response_AI_Apply_Transform_Relation in "./response.observers.kh"
+tp Observer_Response_Apply_Transform_Relation in "./response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Response_AI_Apply_Transform_Relation) () (abstractions Abstractions) {
+tp DeclaredAbstractions mt (Observer_Response_Apply_Transform_Relation) () (abstractions Abstractions) {
 	abstractions.Push(Observer_Response)(VoidError)
 }

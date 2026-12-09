@@ -1,11 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Observer_AI_Transform_Relation_Source in "./relation-source.observers.kh"
-tp Observer_AI_Transform_Relation_Target in "./relation-target.observers.kh"
-tp Observer_AI_Transform_Relation_Edge in "./relation-edge.observers.kh"
+tp Observer_Transform_Relation_Source in "./relation-source.observers.kh"
+tp Observer_Transform_Relation_Target in "./relation-target.observers.kh"
+tp Observer_Transform_Relation_Edge in "./relation-edge.observers.kh"
 
-tp AI_Transform_Relation ab {
-	Observer_AI_Transform_Relation_Source
-	Observer_AI_Transform_Relation_Target
-	Observer_AI_Transform_Relation_Edge
+tp Transform_Relation ab {
+	Observer_Transform_Relation_Source
+	Observer_Transform_Relation_Target
+	Observer_Transform_Relation_Edge
 }

@@ -2,11 +2,11 @@
 
 tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
-tp AI_Transform_Output_Component in "modules/mind/model/services/transform/protocol/output-component.kh"
-tp Observer_Request_AI_Materialize_Component_Value in "./request.observers.kh"
+tp Transform_Output_Component in "modules/mind/transform/services/transform/protocol/output-component.kh"
+tp Observer_Request_Materialize_Component_Value in "./request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_AI_Materialize_Component_Value) () (abstractions Abstractions) {
+tp DeclaredAbstractions mt (Observer_Request_Materialize_Component_Value) () (abstractions Abstractions) {
 	abstractions.Push(Observer_Request)(VoidError)
-	abstractions.Push(AI_Transform_Output_Component)(VoidError)
+	abstractions.Push(Transform_Output_Component)(VoidError)
 }

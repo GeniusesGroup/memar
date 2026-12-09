@@ -2,17 +2,17 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Resolved_Transform_Input_Components in "./resolved-input-components.kh"
+tp Resolved_Transform_Input_Components in "./resolved-input-components.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Resolved_Transform_Input_Components) () (str) {
+tp Domain mt (Resolved_Transform_Input_Components) () (str) {
 	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
 }
 
-tp Summary mt (AI_Resolved_Transform_Input_Components) () (str) {
+tp Summary mt (Resolved_Transform_Input_Components) () (str) {
 	CharacterRun_From.FromCharacterRun("one Content's ordered owner-resolved component values")(str, VoidError)
 }
 
-tp Overview mt (AI_Resolved_Transform_Input_Components) () (str) {
+tp Overview mt (Resolved_Transform_Input_Components) () (str) {
 	CharacterRun_From.FromCharacterRun("A positional collection in the same order as Content.List_Components. Each entry retains its component identity and the value obtained from that component's owner.")(str, VoidError)
 }

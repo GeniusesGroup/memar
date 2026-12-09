@@ -2,17 +2,17 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Component_Value_Providers in "modules/knowledge/modularity/widgets/component_value_providers/protocol/component-value-providers.kh"
+tp Component_Value_Providers in "modules/knowledge/modularity/widgets/component_value_providers/protocol/component-value-providers.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Component_Value_Providers) () (str) {
+tp Domain mt (Component_Value_Providers) () (str) {
 	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
 }
 
-tp Summary mt (AI_Component_Value_Providers) () (str) {
+tp Summary mt (Component_Value_Providers) () (str) {
 	CharacterRun_From.FromCharacterRun("locates the owner Service for one AI component-value capability")(str, VoidError)
 }
 
-tp Overview mt (AI_Component_Value_Providers) () (str) {
+tp Overview mt (Component_Value_Providers) () (str) {
 	CharacterRun_From.FromCharacterRun("Uses Modularity membership and Type_Is to select owner Services for one Content_Component. It returns service identities and scan-completeness metadata only. It does not read component values, select modality serialization, or perform fit; the selected component owner reads its own value, while Text owns tokenization and its cache; the selected AI adapter owns provider fit.")(str, VoidError)
 }

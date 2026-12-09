@@ -14,9 +14,9 @@ tp Name mt (Get_Transform_Label_Policy) () (str) {
 }
 
 tp Summary mt (Get_Transform_Label_Policy) () (str) {
-	CharacterRun_From.FromCharacterRun("gets the transform Label identities declared by one AI_System")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("gets the transform Label identities declared by one Runtime_System")(str, VoidError)
 }
 
 tp Overview mt (Get_Transform_Label_Policy) () (str) {
-	CharacterRun_From.FromCharacterRun("Reads the selected AI_System's Label identity policy: input-role category, additional-context request, and retrieval-query Labels. It returns identifiers only. It does not read or mutate Label records, Content, Text, or model input. The policy is system-owned configuration; the caller cannot replace its identifiers with arbitrary Labels.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Reads the selected Runtime_System's Label identity policy: input-role category, additional-context request, and retrieval-query Labels. It returns identifiers only. It does not read or mutate Label records, Content, Text, or model input. The policy is system-owned configuration; the caller cannot replace its identifiers with arbitrary Labels.")(str, VoidError)
 }

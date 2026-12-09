@@ -2,17 +2,17 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Resolved_Transform_Input_Component in "./resolved-input-component.kh"
+tp Resolved_Transform_Input_Component in "./resolved-input-component.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Resolved_Transform_Input_Component) () (str) {
+tp Domain mt (Resolved_Transform_Input_Component) () (str) {
 	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
 }
 
-tp Summary mt (AI_Resolved_Transform_Input_Component) () (str) {
+tp Summary mt (Resolved_Transform_Input_Component) () (str) {
 	CharacterRun_From.FromCharacterRun("one Content component identity paired with its owner-provided transient AI value")(str, VoidError)
 }
 
-tp Overview mt (AI_Resolved_Transform_Input_Component) () (str) {
+tp Overview mt (Resolved_Transform_Input_Component) () (str) {
 	CharacterRun_From.FromCharacterRun("This internal AI preparation input joins one Content_Component identity with the typed value returned by that component's owning domain. It does not write or replace the Content value. Agency uses it only to prepare the invocation-scoped model projection; it is not returned in the caller-visible identity bag.")(str, VoidError)
 }

@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Observer_Request_AI_Transform in "./request.observers.kh"
+tp Observer_Request_Transform in "./request.observers.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Abstractions in "modules/math/type-implements/protocol/abstractions.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_AI_Transform) () (abstractions Abstractions) {
+tp DeclaredAbstractions mt (Observer_Request_Transform) () (abstractions Abstractions) {
 	Observer_Request
 }

@@ -2,6 +2,6 @@
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
 
-tp AI_Apply_Transform_Relation_Response ab {
+tp Apply_Transform_Relation_Response ab {
 	Process_Response
 }

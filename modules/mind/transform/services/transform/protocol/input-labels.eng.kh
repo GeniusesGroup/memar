@@ -2,17 +2,17 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Transform_Input_Labels in "./input-labels.kh"
+tp Transform_Input_Labels in "./input-labels.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Transform_Input_Labels) () (str) {
+tp Domain mt (Transform_Input_Labels) () (str) {
 	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
 }
 
-tp Summary mt (AI_Transform_Input_Labels) () (str) {
+tp Summary mt (Transform_Input_Labels) () (str) {
 	CharacterRun_From.FromCharacterRun("all Label identities attached to one Content, each represented once")(str, VoidError)
 }
 
-tp Overview mt (AI_Transform_Input_Labels) () (str) {
+tp Overview mt (Transform_Input_Labels) () (str) {
 	CharacterRun_From.FromCharacterRun("Preserves every Label Identifier attached to one Content once, in Label's returned order, with a Boolean indicating relation to the AI input-role category. No Label text is included.")(str, VoidError)
 }

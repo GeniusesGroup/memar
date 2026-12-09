@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Generate_Corpus_Preparation in "modules/mind/learning/services/generate-corpus-preparation/protocol/generate-corpus-preparation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Generate_Corpus_Preparation) () (str) {
+	CharacterRun_From.FromCharacterRun("learning")(str, VoidError)
+}
+
+tp Name mt (Generate_Corpus_Preparation) () (str) {
+	CharacterRun_From.FromCharacterRun("generate_corpus_preparation")(str, VoidError)
+}
+
+tp Summary mt (Generate_Corpus_Preparation) () (str) {
+	CharacterRun_From.FromCharacterRun("generate one corpus preparation from one corpus-generator model")(str, VoidError)
+}
+
+tp Overview mt (Generate_Corpus_Preparation) () (str) {
+	CharacterRun_From.FromCharacterRun("Takes one corpus-generator model and returns a corpus preparation. It does not train a corpus model, produce model state, or apply Transform.")(str, VoidError)
+}

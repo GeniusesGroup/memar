@@ -4,8 +4,8 @@ tp Observer_Label_Identifier in "modules/knowledge/label/protocol/identifier.obs
 
 tp bool in "modules/math/boolean/primitive/bool.kh"
 
-tp AI_Transform_Input_Label ab {
+tp Transform_Input_Label ab {
 	Observer_Label_Identifier
 }
 
-tp IsRoleLabel mt (AI_Transform_Input_Label) () (bool)
+tp IsRoleLabel mt (Transform_Input_Label) () (bool)

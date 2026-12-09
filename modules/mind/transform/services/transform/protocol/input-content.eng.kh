@@ -2,29 +2,29 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Transform_Input_Content in "./input-content.kh"
+tp Transform_Input_Content in "./input-content.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Transform_Input_Content) () (str) {
+tp Domain mt (Transform_Input_Content) () (str) {
 	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
 }
 
-tp Name mt (AI_Transform_Input_Content) () (str) {
+tp Name mt (Transform_Input_Content) () (str) {
 	CharacterRun_From.FromCharacterRun("transform input Content")(str, VoidError)
 }
 
-tp Summary mt (AI_Transform_Input_Content) () (str) {
+tp Summary mt (Transform_Input_Content) () (str) {
 	CharacterRun_From.FromCharacterRun("one Content identity and all its Label identities for one stateless AI invocation")(str, VoidError)
 }
 
-tp Overview mt (AI_Transform_Input_Content) () (str) {
-	CharacterRun_From.FromCharacterRun("Carries the canonical Content Identifier and every Label Identifier carried by that Content exactly once, including the Label's membership in the selected system's input-role Label category. It carries no Agency-supplied required/optional flag. The selected AI_System interprets its own Label policy; role is never inferred from Timeline placement or creator identity. Text produces and caches token Text identities; a provider adapter maps them into native input. Content and Label identities remain visible in the input projection.")(str, VoidError)
+tp Overview mt (Transform_Input_Content) () (str) {
+	CharacterRun_From.FromCharacterRun("Carries the canonical Content Identifier and every Label Identifier carried by that Content exactly once, including the Label's membership in the selected system's input-role Label category. It carries no Agency-supplied required/optional flag. The selected Runtime_System interprets its own Label policy; role is never inferred from Timeline placement or creator identity. Text produces and caches token Text identities; a provider adapter maps them into native input. Content and Label identities remain visible in the input projection.")(str, VoidError)
 }
 
-tp UserActionNote mt (AI_Transform_Input_Content) () (str) {
+tp UserActionNote mt (Transform_Input_Content) () (str) {
 	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (AI_Transform_Input_Content) () (str) {
+tp DevActionNote mt (Transform_Input_Content) () (str) {
 	CharacterRun_From.FromCharacterRun("All Labels, including any role Label, remain in this Content's Labels collection as identifiers. The bag's single role-category marker identifies which Label class marks an input role.")(str, VoidError)
 }

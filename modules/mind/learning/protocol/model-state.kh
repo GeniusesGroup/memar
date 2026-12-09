@@ -1,11 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Content_Model in "modules/knowledge/content/protocol/model.kh"
-tp AI_Model_Family in "modules/mind/learning/protocol/model-family.kh"
+tp Learning_Model_Family in "modules/mind/learning/protocol/model-family.kh"
 tp Content_Provenance_Attachment in "modules/knowledge/content/services/provenance/protocol/attachment.kh"
 
-tp AI_Model_State ab {
+tp Learning_Model_State ab {
     Content_Model
-    AI_Model_Family
+    Learning_Model_Family
     Content_Provenance_Attachment
 }

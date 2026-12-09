@@ -2,9 +2,9 @@
 
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 tp ElementIndex in "modules/math/container/protocol/element-index.kh"
-tp AI_Resolved_Transform_Input_Component in "./resolved-input-component.kh"
+tp Resolved_Transform_Input_Component in "./resolved-input-component.kh"
 
-tp AI_Resolved_Transform_Input_Components ab
+tp Resolved_Transform_Input_Components ab
 
-tp GetComponentCount mt (AI_Resolved_Transform_Input_Components) () (count NumberOfElement)
-tp GetComponentAt mt (AI_Resolved_Transform_Input_Components) (position ElementIndex) (component AI_Resolved_Transform_Input_Component)
+tp GetComponentCount mt (Resolved_Transform_Input_Components) () (count NumberOfElement)
+tp GetComponentAt mt (Resolved_Transform_Input_Components) (position ElementIndex) (component Resolved_Transform_Input_Component)

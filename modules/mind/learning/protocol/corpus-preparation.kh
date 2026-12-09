@@ -3,7 +3,7 @@
 tp Content_Model in "modules/knowledge/content/protocol/model.kh"
 tp Content_Provenance_Attachment in "modules/knowledge/content/services/provenance/protocol/attachment.kh"
 
-tp AI_Corpus_Preparation ab {
+tp Corpus_Preparation ab {
     Content_Model
     Content_Provenance_Attachment
 }

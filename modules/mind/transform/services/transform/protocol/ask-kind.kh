@@ -1,4 +1,4 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 // An AI ask kind is a Label identity. The AI/System owner declares the Labels it supports; this protocol keeps no closed action roster.
-tp AI_Transform_Ask_Kind in "modules/knowledge/label/protocol/identifier.kh"
+tp Transform_Ask_Kind in "modules/knowledge/label/protocol/identifier.kh"

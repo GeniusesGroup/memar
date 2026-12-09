@@ -2,6 +2,6 @@
 
 tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
 
-tp AI_System_Identifier ab {
+tp Runtime_System_Identifier ab {
     Identifier
 }

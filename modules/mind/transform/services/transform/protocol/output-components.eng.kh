@@ -2,29 +2,29 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Transform_Output_Components in "./output-components.kh"
+tp Transform_Output_Components in "./output-components.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Transform_Output_Components) () (str) {
+tp Domain mt (Transform_Output_Components) () (str) {
 	CharacterRun_From.FromCharacterRun("ai")(str, VoidError)
 }
 
-tp Name mt (AI_Transform_Output_Components) () (str) {
+tp Name mt (Transform_Output_Components) () (str) {
 	CharacterRun_From.FromCharacterRun("transform output components")(str, VoidError)
 }
 
-tp Summary mt (AI_Transform_Output_Components) () (str) {
+tp Summary mt (Transform_Output_Components) () (str) {
 	CharacterRun_From.FromCharacterRun("ordered returned component values for one output Content")(str, VoidError)
 }
 
-tp Overview mt (AI_Transform_Output_Components) () (str) {
+tp Overview mt (Transform_Output_Components) () (str) {
 	CharacterRun_From.FromCharacterRun("Output component order is stable within the response and preserved when the Agency materializes the output Content.")(str, VoidError)
 }
 
-tp UserActionNote mt (AI_Transform_Output_Components) () (str) {
+tp UserActionNote mt (Transform_Output_Components) () (str) {
 	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (AI_Transform_Output_Components) () (str) {
+tp DevActionNote mt (Transform_Output_Components) () (str) {
 	CharacterRun_From.FromCharacterRun("This collection carries values only; persistent component relations remain owned by Content and component domains.")(str, VoidError)
 }

@@ -3,7 +3,7 @@
 tp Process_Request in "modules/process/request/protocol/request.kh"
 tp Content_Component in "modules/knowledge/content/edges/components/protocol/content-component.kh"
 
-tp AI_Provide_Component_Value_Request ab {
+tp Provide_Component_Value_Request ab {
 	Process_Request
 	Content_Component
 }

@@ -10,5 +10,5 @@ tp Domain mt (Get_Transform_Label_Policy_Response) () (str) {
 }
 
 tp Summary mt (Get_Transform_Label_Policy_Response) () (str) {
-	CharacterRun_From.FromCharacterRun("the selected AI_System's transform Label identities")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("the selected Runtime_System's transform Label identities")(str, VoidError)
 }

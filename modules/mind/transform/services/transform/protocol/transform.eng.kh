@@ -2,21 +2,21 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Transform in "./transform.kh"
+tp Transform in "./transform.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Transform) () (str) {
+tp Domain mt (Transform) () (str) {
 	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
 }
 
-tp Name mt (AI_Transform) () (str) {
+tp Name mt (Transform) () (str) {
 	CharacterRun_From.FromCharacterRun("transform")(str, VoidError)
 }
 
-tp Summary mt (AI_Transform) () (str) {
+tp Summary mt (Transform) () (str) {
 	CharacterRun_From.FromCharacterRun("stateless transformation of an ordered Content-identity bag into output component values and relation proposals")(str, VoidError)
 }
 
-tp Overview mt (AI_Transform) () (str) {
-    CharacterRun_From.FromCharacterRun("Each invocation names its AI_System_Identifier and supplies the exact ordered AI_Transform_Input_Bag returned by Prepare_Transform_Context, along with that preparation's opaque AI_Prepared_Input_Identifier. The bag contains Content identifiers, every Label identifier on each Content exactly once with a role-category membership flag, and no Agency-supplied required-anchor metadata. No Label meaning or Content body is copied as text into the AI Transform contract. The selected AI_System owns policy for which Label identities are required, optional, singular, or multiple; there is no global role enum or global role-cardinality rule. The Transform Input Widget resolves modalities through their owner services and passes their typed values to provider preparation. AI preparation obtains token Text identities from Text's tokens_by result for the selected tokenizer; the provider adapter maps those identities to its native input. Transform verifies that the opaque preparation identifier is still valid for exactly this system and bag, then performs one stateless model call. It keeps no conversation, session, or prior-output state. It returns ordered component values, Label identities and relation proposals without persistent Content or component identifiers. If the selected AI_System's declared output-control Label for additional retrieval is present on an output, Agency materializes that output as Content, attaches the declared retrieval-query Label, and passes its Content Identifier to adaptive retrieval. Agency deduplicates current Content identities, then prepares an expanded identity bag for a separate model call. Relation endpoints index request inputs first, then response outputs. The AI service does not select semantic context or persist Content. The prepared projection is invocation-scoped transport cache, not model conversation history.")(str, VoidError)
+tp Overview mt (Transform) () (str) {
+    CharacterRun_From.FromCharacterRun("Each invocation names its Runtime_System_Identifier and supplies the exact ordered Transform_Input_Bag returned by Prepare_Transform_Context, along with that preparation's opaque Prepared_Input_Identifier. The bag contains Content identifiers, every Label identifier on each Content exactly once with a role-category membership flag, and no Agency-supplied required-anchor metadata. No Label meaning or Content body is copied as text into the AI Transform contract. The selected Runtime_System owns policy for which Label identities are required, optional, singular, or multiple; there is no global role enum or global role-cardinality rule. The Transform Input Widget resolves modalities through their owner services and passes their typed values to provider preparation. AI preparation obtains token Text identities from Text's tokens_by result for the selected tokenizer; the provider adapter maps those identities to its native input. Transform verifies that the opaque preparation identifier is still valid for exactly this system and bag, then performs one stateless model call. It keeps no conversation, session, or prior-output state. It returns ordered component values, Label identities and relation proposals without persistent Content or component identifiers. If the selected Runtime_System's declared output-control Label for additional retrieval is present on an output, Agency materializes that output as Content, attaches the declared retrieval-query Label, and passes its Content Identifier to adaptive retrieval. Agency deduplicates current Content identities, then prepares an expanded identity bag for a separate model call. Relation endpoints index request inputs first, then response outputs. The AI service does not select semantic context or persist Content. The prepared projection is invocation-scoped transport cache, not model conversation history.")(str, VoidError)
 }

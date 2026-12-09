@@ -2,21 +2,21 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp AI_Provide_Component_Value in "./provide-component-value.kh"
+tp Provide_Component_Value in "./provide-component-value.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (AI_Provide_Component_Value) () (str) {
+tp Domain mt (Provide_Component_Value) () (str) {
 	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
 }
 
-tp Name mt (AI_Provide_Component_Value) () (str) {
+tp Name mt (Provide_Component_Value) () (str) {
 	CharacterRun_From.FromCharacterRun("provide_component_value")(str, VoidError)
 }
 
-tp Summary mt (AI_Provide_Component_Value) () (str) {
+tp Summary mt (Provide_Component_Value) () (str) {
 	CharacterRun_From.FromCharacterRun("returns one owner-held Content component in the AI input representation")(str, VoidError)
 }
 
-tp Overview mt (AI_Provide_Component_Value) () (str) {
-	CharacterRun_From.FromCharacterRun("The request names one Content_Component, including its Content, component, and Type identities. An owner that offers this capability validates the component against its own Type and reads its value through its own domain services. It may use its existing Codec to encode the value into AI_Transform_Component_Value; this contract does not define another codec or storage path. It returns one resolved value and performs no context selection, cross-domain aggregation, or AI output persistence. An implementation is an optional Service of the component owner; its Service Identifier is also a Content Identifier explicitly included in that Module's Content membership, and Type_Is marks that Identifier as AI_Provide_Component_Value. AI_Component_Value_Providers discovers it from those owner facts. The component Type has no static edge to this Operation. The owner module and service are identified independently; the request's Content_Component selects the component instance.")(str, VoidError)
+tp Overview mt (Provide_Component_Value) () (str) {
+	CharacterRun_From.FromCharacterRun("The request names one Content_Component, including its Content, component, and Type identities. An owner that offers this capability validates the component against its own Type and reads its value through its own domain services. It may use its existing Codec to encode the value into Transform_Component_Value; this contract does not define another codec or storage path. It returns one resolved value and performs no context selection, cross-domain aggregation, or AI output persistence. An implementation is an optional Service of the component owner; its Service Identifier is also a Content Identifier explicitly included in that Module's Content membership, and Type_Is marks that Identifier as Provide_Component_Value. Component_Value_Providers discovers it from those owner facts. The component Type has no static edge to this Operation. The owner module and service are identified independently; the request's Content_Component selects the component instance.")(str, VoidError)
 }
