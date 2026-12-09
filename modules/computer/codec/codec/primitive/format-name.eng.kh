@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp formatName in "modules/computer/codec/codec/primitive/format-name.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (formatName) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (formatName) () (str) {
+    CharacterRun_From.FromCharacterRun("A String variable carrying a codec format's short name")(str, VoidError)
+}
+tp Overview mt (formatName) () (str) {
+    CharacterRun_From.FromCharacterRun("formatName carries a short encoding identity such as json, syllab, or argv in codec configuration and generator contracts. A codec's own name and abbreviation belong to Details inherited through Type, so no separate Format_Name abstraction is declared.")(str, VoidError)
+}
+tp DevActionNote mt (formatName) () (str) {
+    CharacterRun_From.FromCharacterRun("Names a wire or storage encoding, never a UI face.")(str, VoidError)
+}

@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Codec_Marshalling in "modules/computer/codec/codec/protocol/marshalling.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Codec_Marshalling) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (Codec_Marshalling) () (str) {
+    CharacterRun_From.FromCharacterRun("Incremental buffer marshaling and unmarshaling contract returning byte counts")(str, VoidError)
+}
+tp Overview mt (Codec_Marshalling) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec_Marshalling composes Codec_Marshaler, Codec_Unmarshaler, and Type. Unmarshal reads and decodes needed data from source_Buffer returning bytes read; Marshal writes encoded data to destination_Buffer up to capacity and saves marshal state for subsequent calls.")(str, VoidError)
+}

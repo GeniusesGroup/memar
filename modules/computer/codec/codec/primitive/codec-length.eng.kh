@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp codecLength in "modules/computer/codec/codec/primitive/codec-length.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (codecLength) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (codecLength) () (str) {
+    CharacterRun_From.FromCharacterRun("A Codec_Length variable naming an encoded or marshaled byte count")(str, VoidError)
+}
+tp Overview mt (codecLength) () (str) {
+    CharacterRun_From.FromCharacterRun("codecLength carries a Codec_Length count in codec and marshaling method contracts.")(str, VoidError)
+}
+tp DevActionNote mt (codecLength) () (str) {
+    CharacterRun_From.FromCharacterRun("Its value remains a Codec_Length; using the primitive variable avoids repeating local parameter bindings across codec abstractions.")(str, VoidError)
+}

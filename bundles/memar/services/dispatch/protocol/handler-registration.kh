@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Codec in "modules/computer/codec/protocol/codec.kh"
+tp Codec in "modules/computer/codec/codec/protocol/codec.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Service_Call_Name in "modules/process/service/services/call-name/protocol/call-name.kh"
 tp Service_Identifier in "modules/process/service/protocol/identifier.kh"

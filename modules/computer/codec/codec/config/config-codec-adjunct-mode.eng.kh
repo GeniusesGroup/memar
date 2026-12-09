@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Config_Codec_Adjunct_Mode in "modules/computer/codec/codec/config/config-codec-adjunct-mode.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Config_Codec_Adjunct_Mode) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (Config_Codec_Adjunct_Mode) () (str) {
+    CharacterRun_From.FromCharacterRun("Compile-time configuration mode governing whether a format requires a per-type codec adjunct")(str, VoidError)
+}
+tp Overview mt (Config_Codec_Adjunct_Mode) () (str) {
+    CharacterRun_From.FromCharacterRun("Config_Codec_Adjunct_Mode defines how a built artifact treats a format when a type has no format companion: Config_Codec_Adjunct_Mode_Runtime_Generic or Config_Codec_Adjunct_Mode_Adjunct_Required.")(str, VoidError)
+}

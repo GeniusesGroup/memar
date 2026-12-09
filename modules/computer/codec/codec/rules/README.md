@@ -1,5 +1,5 @@
-# Codec Rules (`modules/computer/codec/rules/`)
-Rules for codecs in this module — conditions work on format encode/decode is held to. The general Memar concept of Rule is defined in [`modules/process/rule/rule.md`](../../../process/rule/rule.md).
+# Codec Rules (`modules/computer/codec/codec/rules/`)
+Rules for codecs in this module — conditions work on format encode/decode is held to. The general Memar concept of Rule is defined in [`modules/process/rule/rule.md`](../../../../process/rule/rule.md).
 
 | Rule | Subject | What it is |
 | --- | --- | --- |

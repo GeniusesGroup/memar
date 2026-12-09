@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Generate_Format_Adjunct_Response in "modules/computer/codec/codec/services/generate-format-adjunct/protocol/response.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Generate_Format_Adjunct_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (Generate_Format_Adjunct_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Identifies the produced or updated format companion content unit")(str, VoidError)
+}
+tp Overview mt (Generate_Format_Adjunct_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Composes Observer_Content_Identifier for the generated or completed format adjunct content unit.")(str, VoidError)
+}

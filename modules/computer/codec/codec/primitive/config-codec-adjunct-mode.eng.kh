@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp configCodecAdjunctMode in "modules/computer/codec/codec/primitive/config-codec-adjunct-mode.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (configCodecAdjunctMode) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (configCodecAdjunctMode) () (str) {
+    CharacterRun_From.FromCharacterRun("A Config_Codec_Adjunct_Mode variable naming how a composition treats a format without an adjunct")(str, VoidError)
+}
+tp Overview mt (configCodecAdjunctMode) () (str) {
+    CharacterRun_From.FromCharacterRun("configCodecAdjunctMode carries a compile-time Config_Codec_Adjunct_Mode value in codec format policy contracts.")(str, VoidError)
+}
+tp DevActionNote mt (configCodecAdjunctMode) () (str) {
+    CharacterRun_From.FromCharacterRun("Its value is one of the Config_Codec_Adjunct_Mode abstractions, such as Config_Codec_Adjunct_Mode_Runtime_Generic or Config_Codec_Adjunct_Mode_Adjunct_Required.")(str, VoidError)
+}

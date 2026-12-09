@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Config_Codec_Adjunct_Mode in "modules/computer/codec/codec/config/config-codec-adjunct-mode.kh"
+
+tp configCodecAdjunctMode vr { Config_Codec_Adjunct_Mode }

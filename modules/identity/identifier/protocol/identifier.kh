@@ -4,7 +4,7 @@ tp Type in "modules/math/type/protocol/type.kh"
 
 tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
 tp Unsigned in "modules/math/number/protocol/unsigned.kh"
-tp Codec in "modules/computer/codec/protocol/codec.kh"
+tp Codec in "modules/computer/codec/codec/protocol/codec.kh"
 tp Stringer in "modules/computer/codec/string/protocol/stringer.kh"
 tp err in "modules/process/error/primitive/err.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"

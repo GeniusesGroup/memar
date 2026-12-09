@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Codec_Length in "modules/computer/codec/codec/protocol/length.observers.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Observer_Codec_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (Observer_Codec_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("Observes the serialization byte length bound of an encodable value")(str, VoidError)
+}
+tp Overview mt (Observer_Codec_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("Get__SerializationLength returns codecLength as the maximum byte count written by Encode or Marshal (0 means no data), or returns err when length cannot be determined ahead of writing.")(str, VoidError)
+}
+tp DevActionNote mt (Observer_Codec_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("To avoid a performance penalty, implementors may return a tight upper bound rather than computing the exact encoded length.")(str, VoidError)
+}

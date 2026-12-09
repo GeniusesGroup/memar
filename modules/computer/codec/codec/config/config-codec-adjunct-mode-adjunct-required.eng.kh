@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Config_Codec_Adjunct_Mode_Adjunct_Required in "modules/computer/codec/codec/config/config-codec-adjunct-mode-adjunct-required.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Config_Codec_Adjunct_Mode_Adjunct_Required) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (Config_Codec_Adjunct_Mode_Adjunct_Required) () (str) {
+    CharacterRun_From.FromCharacterRun("Requires a per-type format companion adjunct at compile time")(str, VoidError)
+}
+tp Overview mt (Config_Codec_Adjunct_Mode_Adjunct_Required) () (str) {
+    CharacterRun_From.FromCharacterRun("Default compile-time mode under Config_Codec_Format_Policy: absence of a format companion when a consumer needs that format is a compile error.")(str, VoidError)
+}

@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Codec in "modules/computer/codec/codec/protocol/codec.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Bidirectional contract for encoding a value to a form and decoding it back")(str, VoidError)
+}
+tp Overview mt (Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec composes Codec_Encoder, Codec_Decoder, and Type for values whose form is part of the type (e.g. HTTP, MP3, AVI, or format codecs such as Syllab and JSON). Decode reads only the needed data from source_Buffer rather than reading until EOF; Encode writes serialized data to destination_Buffer and returns any buffer error.")(str, VoidError)
+}
+tp DevActionNote mt (Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Decoding an undecodable form refuses with Error_Codec_NotDecodable and never guesses a value. A codec's short format identity is carried by Details inherited from Type.")(str, VoidError)
+}

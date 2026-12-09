@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Generate_Format_Adjunct in "modules/computer/codec/codec/services/generate-format-adjunct/protocol/generate-format-adjunct.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Generate_Format_Adjunct) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (Generate_Format_Adjunct) () (str) {
+    CharacterRun_From.FromCharacterRun("Produces or completes a Type's encode/decode companion content unit for a named format")(str, VoidError)
+}
+tp Overview mt (Generate_Format_Adjunct) () (str) {
+    CharacterRun_From.FromCharacterRun("Every Memar format-codec module offers a realization of Generate_Format_Adjunct for the languages it supports; Syllab's generator is one realization precedent.")(str, VoidError)
+}

@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Generate_Format_Adjunct_Request in "modules/computer/codec/codec/services/generate-format-adjunct/protocol/request.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Generate_Format_Adjunct_Request) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (Generate_Format_Adjunct_Request) () (str) {
+    CharacterRun_From.FromCharacterRun("Identifies the target Type and formatName for Generate_Format_Adjunct")(str, VoidError)
+}
+tp Overview mt (Generate_Format_Adjunct_Request) () (str) {
+    CharacterRun_From.FromCharacterRun("Composes Observer_Type_Identifier for the target Type and exposes Get__FormatName for the target encoding format.")(str, VoidError)
+}

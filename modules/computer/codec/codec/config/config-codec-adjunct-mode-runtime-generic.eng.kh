@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Config_Codec_Adjunct_Mode_Runtime_Generic in "modules/computer/codec/codec/config/config-codec-adjunct-mode-runtime-generic.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Config_Codec_Adjunct_Mode_Runtime_Generic) () (str) {
+    CharacterRun_From.FromCharacterRun("Codec")(str, VoidError)
+}
+tp Summary mt (Config_Codec_Adjunct_Mode_Runtime_Generic) () (str) {
+    CharacterRun_From.FromCharacterRun("Allows a format to encode or decode without a per-type companion adjunct")(str, VoidError)
+}
+tp Overview mt (Config_Codec_Adjunct_Mode_Runtime_Generic) () (str) {
+    CharacterRun_From.FromCharacterRun("Selected at compile time when a format's runtime-generic encode/decode path is permitted for types lacking a format companion.")(str, VoidError)
+}
