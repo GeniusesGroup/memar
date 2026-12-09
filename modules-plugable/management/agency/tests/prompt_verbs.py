@@ -36,7 +36,7 @@ sys.path.insert(0, str(SCRIPTS / 'services'))
 sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
-answering = import_module('modules-plugable.management.agency.widgets.answer_context.answer_context')
+answering = import_module('modules-plugable.mind.attention.widgets.answer_context.answer_context')
 new_chats = import_module('modules-plugable.management.agency.widgets.new_chats_ask.new_chats_ask')
 plan_brief = import_module('modules-plugable.management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief')
 questions_brief = import_module('modules-plugable.management.agency.widgets.questions_answer_brief.questions_answer_brief')

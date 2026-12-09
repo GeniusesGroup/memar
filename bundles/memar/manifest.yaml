@@ -106,9 +106,9 @@ modules:
   - machine.plugable_import
   - machine.resident
   - machine.windows_file_icon
-  - modules-plugable.management.agency.widgets.context_index.context_index
+  - modules-plugable.mind.attention.widgets.context_index.context_index
   - modules-plugable.management.agency.services.agent_task_storage.agent_task_storage
-  - modules-plugable.management.agency.widgets.context_index_audit.audit_context_index
+  - modules-plugable.mind.attention.widgets.context_index_audit.audit_context_index
   - modules-plugable.management.task.services.task_get_decisions_digest.task_get_decisions_digest
   - modules-plugable.computer.codec.markdown.services.content_backlinks
   - modules-plugable.computer.codec.markdown.services.content_get_meta
@@ -231,16 +231,16 @@ modules:
   - modules-plugable.knowledge.text.likeness.widgets.likeness-renewer.likeness-renewer
   - modules-plugable.knowledge.text.retrieval.widgets.text-find-holders.text-find-holders
   - modules-plugable.knowledge.text.retrieval.widgets.text-index-keeper.text-index-keeper
-  - modules-plugable.management.agency.protocol.composition
+  - modules-plugable.mind.attention.protocol.composition
   - modules-plugable.management.agency.services.bind_takeup
-  - modules-plugable.management.agency.services.resolve_composition
-  - modules-plugable.management.agency.widgets.answer_context.answer_context
-  - modules-plugable.management.agency.widgets.context_compose.context_compose
+  - modules-plugable.mind.attention.services.resolve_composition
+  - modules-plugable.mind.attention.widgets.answer_context.answer_context
+  - modules-plugable.mind.attention.widgets.context_compose.context_compose
   - modules-plugable.management.agency.widgets.new_chats_ask.new_chats_ask
   - modules-plugable.management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief
   - modules-plugable.management.agency.widgets.questions_answer_brief.questions_answer_brief
-  - modules-plugable.management.agency.widgets.rule_delivery.rule_delivery
-  - modules-plugable.management.agency.widgets.serialize_for_intelligence.serialize_for_intelligence
+  - modules-plugable.mind.attention.widgets.rule_delivery.rule_delivery
+  - modules-plugable.mind.transform.widgets.serialize_for_intelligence.serialize_for_intelligence
   - modules-plugable.management.task.errors.errors
   - modules-plugable.management.task.primitive.claim
   - modules-plugable.management.task.primitive.task_id
@@ -373,7 +373,7 @@ modules:
   - modules-plugable.knowledge.ai.services.transform.transform
   - modules-plugable.knowledge.label.services.accepted-labels.accepted-labels
   - modules-plugable.mind.transform.services.bag_discipline_eval.bag_discipline_eval
-  - modules-plugable.management.agency.widgets.step_compose.step_compose
+  - modules-plugable.mind.attention.widgets.step_compose.step_compose
   - modules-plugable.management.task.services.task_identifier
   - modules-plugable.management.timeline.widgets.conversation.get-latest.timeline_latest
   - modules-plugable.math.graph.identifier_migration

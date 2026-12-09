@@ -1,0 +1,39 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Compose_Task_Context_Request in "modules-plugable/mind/attention/widgets/step_compose/services/compose_task_context/protocol/request.kh"
+tp Compose_Task_Context_Response in "modules-plugable/mind/attention/widgets/step_compose/services/compose_task_context/protocol/response.kh"
+tp Get_After in "modules/management/timeline/services/timeline-read/protocol/timeline-read.kh"
+tp Get_After_Request in "modules/management/timeline/services/timeline-read/protocol/request.kh"
+tp Get_After_Response in "modules/management/timeline/services/timeline-read/protocol/response.kh"
+tp Timeline_Placement in "modules/management/timeline/edges/event/protocol/timeline-placement.kh"
+tp Observer_After_Number in "modules/management/timeline/edges/event/protocol/after-number.observers.kh"
+tp List_Reply_To in "modules/knowledge/content/services/list-reply-to/protocol/list-reply-to.kh"
+tp List_Reply_To_Request in "modules/knowledge/content/services/list-reply-to/protocol/request.kh"
+tp List_Reply_To_Response in "modules/knowledge/content/services/list-reply-to/protocol/response.kh"
+tp Rule_Context_For_Subject in "modules-plugable/mind/attention/widgets/rule_context_for_subject/protocol/rule-context-for-subject.kh"
+tp Compose_Rule_Context_For_Subject in "modules-plugable/mind/attention/widgets/rule_context_for_subject/services/compose_rule_context_for_subject/protocol/compose-rule-context-for-subject.kh"
+tp Compose_Rule_Context_For_Subject_Request in "modules-plugable/mind/attention/widgets/rule_context_for_subject/services/compose_rule_context_for_subject/protocol/request.kh"
+tp Compose_Rule_Context_For_Subject_Response in "modules-plugable/mind/attention/widgets/rule_context_for_subject/services/compose_rule_context_for_subject/protocol/response.kh"
+tp Observer_Request_Compose_Task_Context in "modules-plugable/mind/attention/widgets/step_compose/services/compose_task_context/protocol/request.observers.kh"
+tp Observer_Response_Compose_Task_Context in "modules-plugable/mind/attention/widgets/step_compose/services/compose_task_context/protocol/response.observers.kh"
+
+tp Compose_Task_Context ab {
+    Service
+    Observer_Request_Compose_Task_Context
+    Observer_Response_Compose_Task_Context
+    Get_After
+    Get_After_Request
+    Get_After_Response
+    Timeline_Placement
+    Observer_After_Number
+    List_Reply_To
+    List_Reply_To_Request
+    List_Reply_To_Response
+    Rule_Context_For_Subject
+    Compose_Rule_Context_For_Subject
+    Compose_Rule_Context_For_Subject_Request
+    Compose_Rule_Context_For_Subject_Response
+}
+
+

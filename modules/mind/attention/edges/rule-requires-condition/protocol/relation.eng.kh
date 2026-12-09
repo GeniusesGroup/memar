@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Rule_Requires_Condition_Relation in "modules/mind/attention/edges/rule-requires-condition/protocol/relation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Rule_Requires_Condition_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Rule_Requires_Condition_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("rule_requires_condition")(str, VoidError)
+}
+
+tp Summary mt (Rule_Requires_Condition_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("relates a candidate-proposal rule to a Condition_Clause that must hold for the rule to fire")(str, VoidError)
+}
+
+tp Overview mt (Rule_Requires_Condition_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Links one Candidate_Proposal_Rule_Identifier to a root Condition_Clause_Identifier. A rule fires mechanically when every attached root Condition_Clause evaluates to true against the Label_Identifiers present on the incoming Contents. Both human authors and running system processes may attach or update condition edges as workflows evolve.")(str, VoidError)
+}

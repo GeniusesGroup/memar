@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Rule_Delivery in "modules/management/agency/widgets/rule-delivery/protocol/rule-delivery.kh"
+tp Rule_Delivery in "modules/mind/attention/widgets/rule-delivery/protocol/rule-delivery.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Rule_Delivery) () (str) {

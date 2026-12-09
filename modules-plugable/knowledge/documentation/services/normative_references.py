@@ -8,7 +8,7 @@ the lists index potentially governing sections; Agency selects applicable contex
 step's subject, while an explicit audit may print every indexed section. This file reads
 those lists and nothing else;
 which kinds exist is `modules/management/agency/labels/acts.py`'s, how the sections print is
-`modules-plugable/management/agency/widgets/context_index/context_index.py`'s, and what `memar content_check` reports of a list
+`modules-plugable/mind/attention/widgets/context_index/context_index.py`'s, and what `memar content_check` reports of a list
 is `modules-plugable/knowledge/documentation/services/normative_references_check.py`'s.
 
 **Declared places.** A list is read only in a place declared to hold lists, so a

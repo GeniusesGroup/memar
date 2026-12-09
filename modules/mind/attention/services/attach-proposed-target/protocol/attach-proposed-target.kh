@@ -1,0 +1,21 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Request in "modules/process/request/protocol/request.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp Attach_Proposed_Target_Request in "modules/mind/attention/services/attach-proposed-target/protocol/request.kh"
+tp Attach_Proposed_Target_Response in "modules/mind/attention/services/attach-proposed-target/protocol/response.kh"
+tp Observer_Request_Attach_Proposed_Target in "modules/mind/attention/services/attach-proposed-target/protocol/request.observers.kh"
+tp Observer_Response_Attach_Proposed_Target in "modules/mind/attention/services/attach-proposed-target/protocol/response.observers.kh"
+
+tp Attach_Proposed_Target ab {
+	Service
+}
+
+tp Serve mt (Attach_Proposed_Target) (
+	st Request
+	req Attach_Proposed_Target_Request
+) (
+	res Attach_Proposed_Target_Response
+	err Error
+)

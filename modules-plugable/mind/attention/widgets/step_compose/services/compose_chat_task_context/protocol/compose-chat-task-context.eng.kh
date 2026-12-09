@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Compose_Chat_Task_Context in "modules-plugable/mind/attention/widgets/step_compose/services/compose_chat_task_context/protocol/compose-chat-task-context.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Compose_Chat_Task_Context) () (str) {
+    CharacterRun_From.FromCharacterRun("agency")(str, VoidError)
+}
+
+tp Name mt (Compose_Chat_Task_Context) () (str) {
+    CharacterRun_From.FromCharacterRun("compose_chat_task_context")(str, VoidError)
+}
+
+tp Summary mt (Compose_Chat_Task_Context) () (str) {
+    CharacterRun_From.FromCharacterRun("composes one bounded Content work thread for one Task routed from Chat")(str, VoidError)
+}
+
+tp Overview mt (Compose_Chat_Task_Context) () (str) {
+    CharacterRun_From.FromCharacterRun("The Request identifies one Task, one Chat Group, and one Work Content for a stateless model request. The Widget verifies the Work Content is placed on the requested Task Timeline; it need not be duplicated on the Group Timeline. When the work needs a Chat-originated Content, the Work Content relates to that source through Content.reply_to, and the Widget verifies the source is placed on the requested Group Timeline. It reads every page of the Work Content's direct reply_to parents through Content.List_Reply_To as explicit prior inputs; failure to exhaust that relation query is an error. It calls Rule_Context_For_Subject with the Work Content ID to obtain all applicable Rule Content identities. All applicable Rule and direct reply-parent Content identifiers are returned without required/optional flags. It does not replay unrelated Chat or Task history, sibling work threads, or whole Timelines. It returns unique Content identifiers only and accepts no caller candidate cap. If Rule discovery is incomplete or uncertain, return Error instead of a successful partial bag. Agency owns any Need-more loop: resolve requested inputs through owner services, expand and deduplicate the bag, then invoke the stateless transform again. If the complete selected Content set cannot fit, return fit failure so the caller decomposes the work; never silently truncate, drop, or compress inputs.")(str, VoidError)
+}

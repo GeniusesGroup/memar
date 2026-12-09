@@ -2,9 +2,9 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
 """Tests for agency Answer_Context (task-answer context), realized in
-`modules-plugable/management/agency/widgets/answer_context/answer_context.py`.
+`modules-plugable/mind/attention/widgets/answer_context/answer_context.py`.
 
-    python modules-plugable/management/agency/widgets/answer_context/tests/answer_context.py
+    python modules-plugable/mind/attention/widgets/answer_context/tests/answer_context.py
 
 The subject is the one multi-part text an agent handed a task's questions
 reads first, named for the file that holds it per
@@ -75,7 +75,7 @@ sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
 from machine.console_parts import CLOSING_MARK
-answering = import_module('modules-plugable.management.agency.widgets.answer_context.answer_context')
+answering = import_module('modules-plugable.mind.attention.widgets.answer_context.answer_context')
 import shape
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 plan_skeleton = _m_plan_text.plan_skeleton
@@ -83,9 +83,9 @@ _m_normative_references = import_module('modules-plugable.knowledge.documentatio
 EVERY_ACT = _m_normative_references.EVERY_ACT
 lists = _m_normative_references.lists
 memar_place = _m_normative_references.memar_place
-_m_act_context = import_module('modules-plugable.management.agency.widgets.context_index.context_index')
+_m_act_context = import_module('modules-plugable.mind.attention.widgets.context_index.context_index')
 context_text = _m_act_context.context_text
-task_start = import_module('modules-plugable.management.agency.widgets.context_compose.context_compose')
+task_start = import_module('modules-plugable.mind.attention.widgets.context_compose.context_compose')
 from modules.knowledge.label.primitive.label import Label, Labels
 _m_acts = import_module('modules.management.agency.labels.acts')
 Acts = _m_acts.Acts

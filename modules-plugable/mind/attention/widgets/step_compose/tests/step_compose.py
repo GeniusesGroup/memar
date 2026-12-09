@@ -12,7 +12,7 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 5
-_m = import_module('modules-plugable.management.agency.widgets.step_compose.step_compose')
+_m = import_module('modules-plugable.mind.attention.widgets.step_compose.step_compose')
 BagMember = _m.BagMember
 compose_step = _m.compose_step
 need_more_from = _m.need_more_from

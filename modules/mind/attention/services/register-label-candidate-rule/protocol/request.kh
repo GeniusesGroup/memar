@@ -1,9 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Process_Request in "modules/process/request/protocol/request.kh"
-tp Observer_Label_Candidate_Rule in "modules/mind/attention/protocol/label-candidate-rule.observers.kh"
-
-tp Register_Label_Candidate_Rule_Request ab {
-	Process_Request
-	Observer_Label_Candidate_Rule
-}

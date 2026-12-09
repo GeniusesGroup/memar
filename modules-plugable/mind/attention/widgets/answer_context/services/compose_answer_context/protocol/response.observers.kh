@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Compose_Answer_Context_Response in "modules-plugable/mind/attention/widgets/answer_context/services/compose_answer_context/protocol/response.kh"
+
+tp Observer_Response_Compose_Answer_Context ab
+
+tp GetResponse mt (Observer_Response_Compose_Answer_Context) () (response Compose_Answer_Context_Response)

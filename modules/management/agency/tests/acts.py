@@ -103,7 +103,7 @@ class WrittenOnce(unittest.TestCase):
     def test_the_scan_reads_the_shelves(self) -> None:
         names = {path.relative_to(TOP).as_posix() for path in sources()}
         self.assertIn('modules-plugable/management/task/services/ensure.py', names)
-        self.assertIn('modules-plugable/management/agency/widgets/context_index/context_index.py', names)
+        self.assertIn('modules-plugable/mind/attention/widgets/context_index/context_index.py', names)
         self.assertNotIn('modules/management/agency/labels/acts.py', names)
 
 class Homes(unittest.TestCase):

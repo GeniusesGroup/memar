@@ -7,12 +7,12 @@ _m_storage = import_module('modules-plugable.management.agency.services.agent_ta
 _m_folder = import_module('modules-plugable.management.task.services.folder')
 from modules.computer.software.primitive.project_name import ProjectName
 from modules.computer.software.primitive.project_path import ProjectPath
-_m_compose = import_module('modules-plugable.management.agency.widgets.context_compose.context_compose')
+_m_compose = import_module('modules-plugable.mind.attention.widgets.context_compose.context_compose')
 START_COMMAND = _m_compose.START_COMMAND
 from bundles.memar_adaptor.cli.call_names import call_of_module
 PLAN_BRIEF_COMMAND = 'get-task-plan-carry-out-brief'
 INIT_CALL = call_of_module(
-    'modules-plugable.management.agency.widgets.context_compose.context_compose',
+    'modules-plugable.mind.attention.widgets.context_compose.context_compose',
     START_COMMAND,
 )
 _m_status_face = import_module('modules-plugable.knowledge.label.status.services.status_of_thing')

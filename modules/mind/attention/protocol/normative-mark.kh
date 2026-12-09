@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Crypto_Hash256 in "modules/computer/crypto/hash.kh"
+tp Equal in "modules/math/boolean/protocol/equal.kh"
+
+tp Normative_Mark ab {
+	Crypto_Hash256
+	Equal
+}

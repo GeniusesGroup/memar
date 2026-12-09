@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Rule_Proposes_Identifier_Relation in "modules/mind/attention/edges/rule-proposes-identifier/protocol/relation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Rule_Proposes_Identifier_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Rule_Proposes_Identifier_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("rule_proposes_identifier")(str, VoidError)
+}
+
+tp Summary mt (Rule_Proposes_Identifier_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("directly links a candidate-proposal rule to a specific addressable Identifier proposed when the rule fires")(str, VoidError)
+}
+
+tp Overview mt (Rule_Proposes_Identifier_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Links a Candidate_Proposal_Rule_Identifier directly to one addressable Identifier (such as a specific Rule, Module, or Content). Useful when a human author or a running system process wants a specific Identifier proposed whenever a compound Label condition (e.g. x AND y, or x AND y AND z) holds.")(str, VoidError)
+}

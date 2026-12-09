@@ -8,7 +8,7 @@ _m_folder = import_module('modules-plugable.management.task.services.folder')
 from bundles.memar_adaptor.cli.call_names import call_of_module
 ANSWERING_COMMAND = 'get-task-answer-context'
 ANSWER_CALL = call_of_module(
-    'modules-plugable.management.agency.widgets.answer_context.answer_context',
+    'modules-plugable.mind.attention.widgets.answer_context.answer_context',
     ANSWERING_COMMAND,
 )
 _m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')

@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Context_Compose in "modules-plugable/management/agency/widgets/context_compose/protocol/context_compose.kh"
+tp Context_Compose in "modules-plugable/mind/attention/widgets/context_compose/protocol/context_compose.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Context_Compose) () (str) {

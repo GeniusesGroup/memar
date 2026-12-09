@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Rule_Proposes_Label_Relation in "modules/mind/attention/edges/rule-proposes-label/protocol/relation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Rule_Proposes_Label_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Rule_Proposes_Label_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("rule_proposes_label")(str, VoidError)
+}
+
+tp Summary mt (Rule_Proposes_Label_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("relates a candidate-proposal rule to a target Label whose tagged Identifiers are proposed when the rule fires")(str, VoidError)
+}
+
+tp Overview mt (Rule_Proposes_Label_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Links a Candidate_Proposal_Rule_Identifier to a target Label_Identifier. When the rule's Condition_Clauses match, Attention mechanically gathers addressable Identifiers carrying this Label (optionally filtered by Rule_Scopes_Type edges) and proposes them to Decision_Making for Yes/No judgment before stateless Reasoning. Because this is a Graph edge, both human authors and running system processes can attach or update Labels on Rules, Contents, or Modules dynamically during operation.")(str, VoidError)
+}

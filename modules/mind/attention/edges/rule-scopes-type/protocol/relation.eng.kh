@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Rule_Scopes_Type_Relation in "modules/mind/attention/edges/rule-scopes-type/protocol/relation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Rule_Scopes_Type_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Rule_Scopes_Type_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("rule_scopes_type")(str, VoidError)
+}
+
+tp Summary mt (Rule_Scopes_Type_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("optionally restricts a candidate-proposal rule's label-based proposals to Identifiers of one Type")(str, VoidError)
+}
+
+tp Overview mt (Rule_Scopes_Type_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Links a Candidate_Proposal_Rule_Identifier to a Type_Identifier (such as Content, Module, or Rule). When one or more Rule_Scopes_Type edges exist on a rule, label-driven proposals are restricted to Identifiers of those Types; when absent, any addressable Identifier carrying a proposed Label is eligible.")(str, VoidError)
+}

@@ -5,7 +5,7 @@
 
     python modules-plugable/management/agency/tests/start.py
 
-Composition is `modules-plugable/management/agency/widgets/context_compose/`;
+Composition is `modules-plugable/mind/attention/widgets/context_compose/`;
 this file loads that suite so the stable verb still runs the same checks.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
-_suite = import_module('modules-plugable.management.agency.widgets.context_compose.tests.context_compose')
+_suite = import_module('modules-plugable.mind.attention.widgets.context_compose.tests.context_compose')
 
 def load_tests(loader, tests, pattern):
     return loader.loadTestsFromModule(_suite)

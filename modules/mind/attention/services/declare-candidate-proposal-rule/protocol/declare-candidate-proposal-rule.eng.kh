@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Declare_Candidate_Proposal_Rule in "modules/mind/attention/services/declare-candidate-proposal-rule/protocol/declare-candidate-proposal-rule.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Declare_Candidate_Proposal_Rule) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Declare_Candidate_Proposal_Rule) () (str) {
+	CharacterRun_From.FromCharacterRun("declare candidate proposal rule")(str, VoidError)
+}
+
+tp Summary mt (Declare_Candidate_Proposal_Rule) () (str) {
+	CharacterRun_From.FromCharacterRun("declares a Graph-backed candidate-proposal rule identity to which conditions and target edges can be attached")(str, VoidError)
+}
+
+tp Overview mt (Declare_Candidate_Proposal_Rule) () (str) {
+	CharacterRun_From.FromCharacterRun("Creates or registers one Candidate_Proposal_Rule_Identifier in Attention. Both human authors (when introducing a Label or Rule) and running system processes (during operational workflows) may call this service and then attach compound Condition_Clauses and proposed targets via Attach_Condition_Clause and Attach_Proposed_Target.")(str, VoidError)
+}

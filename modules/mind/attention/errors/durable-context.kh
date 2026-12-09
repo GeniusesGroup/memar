@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Agency_Error_PathLocator cp {
+}
+
+tp Agency_Error_UnknownVersion cp {
+}
+
+tp Agency_Error_InvalidatedVersion cp {
+}

@@ -4,7 +4,7 @@ tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
 tp Rules_Governing_Subject in "modules-plugable/process/rule/widgets/rules_governing_subject/protocol/rules-governing-subject.kh"
 tp List_Rule_Identifiers_Governing_Subject in "modules-plugable/process/rule/widgets/rules_governing_subject/services/list_rule_identifiers_governing_subject/protocol/list-rule-identifiers-governing-subject.kh"
 tp Select_Related_Content in "modules-plugable/mind/cognition/widgets/context_for_content/services/select_related_content/protocol/select-related-content.kh"
-tp Compose_Rule_Context_For_Subject in "modules-plugable/management/agency/widgets/rule_context_for_subject/services/compose_rule_context_for_subject/protocol/compose-rule-context-for-subject.kh"
+tp Compose_Rule_Context_For_Subject in "modules-plugable/mind/attention/widgets/rule_context_for_subject/services/compose_rule_context_for_subject/protocol/compose-rule-context-for-subject.kh"
 
 // Transitional Agency join: pages Rule identities and optional related Content by calling owner services. Does not own cognitive selection or Rule applicability meaning.
 tp Rule_Context_For_Subject ab {

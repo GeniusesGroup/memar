@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Compose_Answer_Context in "modules-plugable/mind/attention/widgets/answer_context/services/compose_answer_context/protocol/compose-answer-context.kh"
+tp Compose_Answer_Context_Request in "modules-plugable/mind/attention/widgets/answer_context/services/compose_answer_context/protocol/request.kh"
+tp Compose_Answer_Context_Response in "modules-plugable/mind/attention/widgets/answer_context/services/compose_answer_context/protocol/response.kh"
+tp Context_Compose in "modules-plugable/mind/attention/widgets/context_compose/protocol/context_compose.kh"
+tp Rule_Context_For_Subject in "modules-plugable/mind/attention/widgets/rule_context_for_subject/protocol/rule-context-for-subject.kh"
+tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
+
+tp Answer_Context ab {
+    Widget
+	Compose_Answer_Context
+	Compose_Answer_Context_Request
+	Compose_Answer_Context_Response
+	Context_Compose
+	Rule_Context_For_Subject
+}

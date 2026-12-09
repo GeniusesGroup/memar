@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from importlib import import_module
 from typing import Callable, Sequence
 import itertools
-_step = import_module('modules-plugable.management.agency.widgets.step_compose.step_compose')
+_step = import_module('modules-plugable.mind.attention.widgets.step_compose.step_compose')
 NEED_MORE_KIND = _step.NEED_MORE_KIND
 _prov = import_module('modules.knowledge.content.services.provenance.provenance')
 for_model_produced = _prov.for_model_produced

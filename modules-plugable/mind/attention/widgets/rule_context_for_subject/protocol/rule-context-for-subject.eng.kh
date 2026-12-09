@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Rule_Context_For_Subject in "modules-plugable/management/agency/widgets/rule_context_for_subject/protocol/rule-context-for-subject.kh"
+tp Rule_Context_For_Subject in "modules-plugable/mind/attention/widgets/rule_context_for_subject/protocol/rule-context-for-subject.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Rule_Context_For_Subject) () (str) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (Rule_Context_For_Subject) () (str) {
 }
 
 tp DevActionNote mt (Rule_Context_For_Subject) () (str) {
-	CharacterRun_From.FromCharacterRun("Rule discovery is identity-only through Rules_Governing_Subject. Type values arrive by composition binding. Text reading, modality conversion, and AI fit remain outside this Widget.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Rule discovery is identity-only through Rules_Governing_Subject. Type values arrive by composition binding. Text reading, modality conversion, and Transform input fit remain outside this Widget.")(str, VoidError)
 }

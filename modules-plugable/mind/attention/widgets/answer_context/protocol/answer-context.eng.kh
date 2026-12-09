@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Answer_Context in "modules-plugable/management/agency/widgets/answer_context/protocol/answer-context.kh"
+tp Answer_Context in "modules-plugable/mind/attention/widgets/answer_context/protocol/answer-context.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Answer_Context) () (str) {

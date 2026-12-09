@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
+tp Observer_Response_Compose_Chat_Context in "modules-plugable/mind/attention/widgets/step_compose/services/compose_chat_context/protocol/response.observers.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp DeclaredAbstractions mt (Observer_Response_Compose_Chat_Context) () (abstractions Abstractions) {
+    abstractions.Push(Observer_Response)(VoidError)
+}

@@ -29,7 +29,7 @@ SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
-set_status_service = import_module('modules-plugable.knowledge.label.status.services.set_status')
+set_status_service = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status')
 from bundles.memar_adaptor.cli.call_names import call_of_module
 _m_status_face = import_module('modules-plugable.knowledge.label.status.services.status_of_thing')
 SET_STATUS_LINE = f"memar {call_of_module(_m_status_face.__name__, 'set')} ID WORD --project NAME"
@@ -46,10 +46,10 @@ task_gc = import_module('bundles.memar_adaptor.git.services.sweep_idle_task_fold
 task_id = import_module('modules-plugable.management.task.primitive.task_id')
 task_location = import_module('modules-plugable.management.task.services.task_location')
 task_log = import_module('bundles.memar_adaptor.git.services.log')
-task_ensure = import_module('modules-plugable.management.task.services.ensure')
+task_ensure = import_module('modules-plugable.management.task.widgets.ensure.ensure')
 task_new = import_module('modules-plugable.management.task.services.new')
 task_plan = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
-task_start = import_module('modules-plugable.management.agency.widgets.context_compose.context_compose')
+task_start = import_module('modules-plugable.mind.attention.widgets.context_compose.context_compose')
 task_report = import_module('modules-plugable.knowledge.documentation.report.services.report_text')
 task_show = import_module('bundles.memar_adaptor.git.services.show_task_records')
 LAUNCHER = SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar'
@@ -73,14 +73,20 @@ def command(*arguments: str) -> int:
         return launcher.main([call, *arguments[1:]])
 
 def run_help(*arguments: str) -> str:
-    environment = dict(os.environ, COLUMNS='80', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1', MEMAR_SERVER='0', MEMAR_NO_AUTO_UPDATE='1')
     if not arguments:
         call, rest = 'task_ensure', ()
     else:
-        call, rest = FLAT[arguments[0]], arguments[1:]
-    completed = subprocess.run([sys.executable, str(LAUNCHER), call, *rest, '--help'], capture_output=True, env=environment)
-    assert completed.returncode == 0, completed.stderr
-    return completed.stdout.decode('utf-8').replace('\r\n', '\n')
+        call, rest = FLAT.get(arguments[0], arguments[0]), arguments[1:]
+    parser, _ = launcher.assemble(TASK_SERVICES)
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        try:
+            parser.parse_args([call, *rest, '--help'])
+        except SystemExit as stopped:
+            assert stopped.code == 0, stopped.code
+        else:
+            raise AssertionError('argparse help did not exit')
+    return output.getvalue().replace('\r\n', '\n')
 
 def flat(text: str) -> str:
     return ' '.join(text.split())
@@ -91,7 +97,7 @@ class Fixture(unittest.TestCase):
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
         self.fake_root = Path(self.scratch.name)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.fake_root)
         patched.start()
         self.addCleanup(patched.stop)
         project = unittest.mock.patch.object(task_ensure, 'project_root', return_value=self.fake_root)
@@ -109,10 +115,12 @@ class HelpSaysWhatToRun(unittest.TestCase):
     MECHANISM = ('shared-tree collisions', 'advisory locks', 'intent notes', 'OS-temp', 'fails closed', 'scripts/services/')
 
     def test_grouped_task_is_refused(self) -> None:
-        environment = dict(os.environ, COLUMNS='80', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1', MEMAR_SERVER='0', MEMAR_NO_AUTO_UPDATE='1')
-        completed = subprocess.run([sys.executable, str(LAUNCHER), 'task', '--help'], capture_output=True, env=environment)
-        self.assertNotEqual(completed.returncode, 0)
-        self.assertIn('invalid choice', completed.stderr.decode('utf-8', 'replace'))
+        parser, _ = launcher.assemble(TASK_SERVICES)
+        error = io.StringIO()
+        with contextlib.redirect_stderr(error), self.assertRaises(SystemExit) as stopped:
+            parser.parse_args(['task', '--help'])
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn('invalid choice', error.getvalue())
 
     def test_each_flat_task_call_has_help(self) -> None:
         for verb in FLAT:
@@ -137,10 +145,14 @@ class HelpSaysWhatToRun(unittest.TestCase):
 
     def test_new_says_how_a_task_is_handed_over_queued_and_continued(self) -> None:
         text = flat(run_help('ensure'))
-        for phrase in ('open its task with --parent', 'post the whole task as its plan content — Request, the check that says it is done, the shape of its report, and Why', 'hand the sub-agent only the brief `ensure` prints, which `memar agency_get_task_plan_carry_out_brief ID` prints again', '--label ACT', 'To only add work', '--queued', "never do a queued task's work in your own context", 'To continue a task another task left', '`memar task_ids`', 'start from its Next'):
+        for phrase in ('open its task with --parent', 'post the whole task as its plan content — Request, the check that says it is done, the shape of its report, and Why', 'attach the Act Label to that plan Content with `conversation_post --label implement`', 'hand the sub-agent only the brief `ensure` prints, which `memar agency_get_task_plan_carry_out_brief ID` prints again', 'To only add work', '--queued', "never do a queued task's work in your own context", 'To continue a task another task left', '`memar task_ids`', 'start from its Next'):
             self.assertIn(phrase, text)
         for name in ('task.yaml',):
             self.assertNotIn(name, text)
+        self.assertIn('--label KIND=WORD', text)
+        self.assertIn('kinds Topic', text)
+        self.assertIn('Act Labels such as implement belong on plan Content via `conversation_post --label implement`', text)
+        self.assertNotIn('--label ACT', text)
 
     def test_new_sends_later_work_on_a_result_back_to_its_task(self) -> None:
         text = flat(run_help('ensure'))

@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Context_Layer in "modules/mind/attention/protocol/context-layer.kh"
+
+tp Context_Layer_Stable ab {
+	Context_Layer
+}
+
+tp Context_Layer_Session ab {
+	Context_Layer
+}
+
+tp Context_Layer_Event ab {
+	Context_Layer
+}

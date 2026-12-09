@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Condition_Operator in "modules/mind/attention/protocol/condition-operator.kh"
+
+tp Observer_Condition_Operator ab {}
+
+tp GetConditionOperator mt (Observer_Condition_Operator) () (op Condition_Operator)

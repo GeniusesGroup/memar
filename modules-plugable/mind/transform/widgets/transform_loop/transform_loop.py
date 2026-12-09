@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from importlib import import_module
 from typing import Callable, Sequence
-_step = import_module('modules-plugable.management.agency.widgets.step_compose.step_compose')
+_step = import_module('modules-plugable.mind.attention.widgets.step_compose.step_compose')
 BagMember = _step.BagMember
 NeedMore = _step.NeedMore
 StepBag = _step.StepBag

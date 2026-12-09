@@ -18,7 +18,7 @@ from modules.knowledge.label.primitive.label import Label
 from modules.knowledge.label.primitive.declared_label import DeclaredLabel
 _m_entity = import_module('modules.knowledge.content.primitive.addressable_entity')
 AddressableEntity = _m_entity.AddressableEntity
-_m_comp = import_module('modules-plugable.management.agency.protocol.composition')
+_m_comp = import_module('modules-plugable.mind.attention.protocol.composition')
 CompositionEntry = _m_comp.CompositionEntry
 OrderedComposition = _m_comp.OrderedComposition
 CompositionStore = _m_comp.CompositionStore
@@ -26,11 +26,11 @@ CompositionVersion = _m_comp.CompositionVersion
 TakeupBinding = _m_comp.TakeupBinding
 LAYER_STABLE = _m_comp.LAYER_STABLE
 DEFAULT_STORE = _m_comp.DEFAULT_STORE
-_m_resolve = import_module('modules-plugable.management.agency.services.resolve_composition')
+_m_resolve = import_module('modules-plugable.mind.attention.services.resolve_composition')
 ResolveComposition = _m_resolve.ResolveComposition
 _m_bind = import_module('modules-plugable.management.agency.services.bind_takeup')
 BindTakeup = _m_bind.BindTakeup
-_m_serialize = import_module('modules-plugable.management.agency.widgets.serialize_for_intelligence.serialize_for_intelligence')
+_m_serialize = import_module('modules-plugable.mind.transform.widgets.serialize_for_intelligence.serialize_for_intelligence')
 SerializeForIntelligence = _m_serialize.SerializeForIntelligence
 _m_depends = import_module('modules-plugable.management.task.services.depends')
 dependency_refusal = _m_depends.refusal
@@ -41,7 +41,7 @@ _m_ensure = import_module('modules-plugable.management.task.services.ensure')
 ensure_task = _m_ensure.ensure_task
 from modules.computer.software.edges.manifest.services.preferences import MOST_CHARACTERS_KEY, PREFERENCES_RELATIVE, most_characters_preference
 MODEL_RULE = '/modules-plugable/management/agency/rules/model-follows-need/model-follows-need.md'
-_m_act_context = import_module('modules-plugable.management.agency.widgets.context_index.context_index')
+_m_act_context = import_module('modules-plugable.mind.attention.widgets.context_index.context_index')
 Composed = _m_act_context.Composed
 Ref = _m_act_context.Ref
 context = _m_act_context.context

@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Candidate_Proposal_Rule_Identifier in "modules/mind/attention/protocol/candidate-proposal-rule-identifier.kh"
+tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
+tp Type in "modules/math/type/protocol/type.kh"
+
+tp Rule_Proposes_Identifier_Relation ab {
+	Type
+}
+
+tp GetRuleIdentifier mt (Rule_Proposes_Identifier_Relation) () (identifier Candidate_Proposal_Rule_Identifier)
+tp GetCandidateIdentifier mt (Rule_Proposes_Identifier_Relation) () (identifier Identifier)

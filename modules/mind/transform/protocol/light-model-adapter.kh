@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Light_Model_Adapter ab
+
+tp Complete mt (Light_Model_Adapter) (prefix Computer_Buffer, suffix Computer_Buffer) (completion Computer_Buffer, err)

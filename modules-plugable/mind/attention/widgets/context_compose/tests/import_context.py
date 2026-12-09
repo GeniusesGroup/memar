@@ -14,7 +14,7 @@ class ImportContext(unittest.TestCase):
     def test_context_and_task_ensure_can_be_imported(self):
         paths = (TOP, TOP / 'bundles' / 'memar' / 'services', TOP / 'bundles' / 'memar')
         environment = dict(os.environ, PYTHONPATH=os.pathsep.join(str(p) for p in paths))
-        code = "from importlib import import_module; m = import_module('modules-plugable.management.agency.widgets.context_compose.context_compose'); import_module('modules-plugable.management.task.services.new'); print(m.SKILL_FILE)"
+        code = "from importlib import import_module; m = import_module('modules-plugable.mind.attention.widgets.context_compose.context_compose'); import_module('modules-plugable.management.task.services.new'); print(m.SKILL_FILE)"
         result = subprocess.run([sys.executable, '-c', code], cwd=TOP, env=environment, capture_output=True, text=True, timeout=BUDGET_SECONDS)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.strip(), '.agents/skills/memar/SKILL.md')

@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Condition_Clause_Identifier in "modules/mind/attention/protocol/condition-clause-identifier.kh"
+tp Label_Identifier in "modules/knowledge/label/protocol/identifier.kh"
+tp Type in "modules/math/type/protocol/type.kh"
+
+tp Condition_Requires_Label_Relation ab {
+	Type
+}
+
+tp GetConditionClauseIdentifier mt (Condition_Requires_Label_Relation) () (identifier Condition_Clause_Identifier)
+tp GetLabelIdentifier mt (Condition_Requires_Label_Relation) () (identifier Label_Identifier)

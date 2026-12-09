@@ -27,7 +27,7 @@ from machine.console_parts import CLOSING_MARK, MOST_CHARACTERS
 set_status_service = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status')
 SET_STATUS_LINE = 'memar status_set ID WORD --project NAME'
 task_temp = import_module('modules-plugable.management.task.services.temp')
-task_start = import_module('modules-plugable.management.agency.widgets.context_compose.context_compose')
+task_start = import_module('modules-plugable.mind.attention.widgets.context_compose.context_compose')
 project_find = import_module('modules.computer.software.services.project_find')
 task_ensure = import_module('modules-plugable.management.task.services.ensure')
 task_files = import_module('modules-plugable.management.task.services.task_files')
@@ -47,7 +47,7 @@ PREFERENCE = _m_normative_references.PREFERENCE
 lists = _m_normative_references.lists
 memar_place = _m_normative_references.memar_place
 from modules.computer.software.edges.manifest.services.preferences import preferences_path, preferences_text
-_m_act_context = import_module('modules-plugable.management.agency.widgets.context_index.context_index')
+_m_act_context = import_module('modules-plugable.mind.attention.widgets.context_index.context_index')
 read_record = _m_act_context.read_record
 Acts = _m_acts.Acts
 Act_Design = import_module('modules.management.agency.labels.Design').Label_Design
@@ -285,7 +285,7 @@ class Documents(Fixture):
                 self.assertNotIn('Test Development Cycle', found)
 
     def compose_heads(self, kind) -> list[str]:
-        _m_act_context = import_module('modules-plugable.management.agency.widgets.context_index.context_index')
+        _m_act_context = import_module('modules-plugable.mind.attention.widgets.context_index.context_index')
         context_text = _m_act_context.context_text
         return [line for line in headers(context_text([memar_place(self.fake_root)], [kind])) if '(description)' not in line]
 

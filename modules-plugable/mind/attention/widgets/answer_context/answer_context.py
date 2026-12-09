@@ -13,7 +13,7 @@ _m_report_text = import_module('modules-plugable.knowledge.documentation.report.
 _decisions_needed = _m_report_text.decisions_needed
 _m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
 REPORT = _m_record.REPORT
-_m_compose = import_module('modules-plugable.management.agency.widgets.context_compose.context_compose')
+_m_compose = import_module('modules-plugable.mind.attention.widgets.context_compose.context_compose')
 marked_part = _m_compose.marked_part
 marked_passages = _m_compose.marked_passages
 model_part = _m_compose.model_part
@@ -28,11 +28,11 @@ _m_task_id = import_module('modules-plugable.management.task.primitive.task_id')
 TaskId = _m_task_id.TaskId
 from bundles.memar_adaptor.cli.call_names import call_of_module
 _INIT_CALL = call_of_module(
-    'modules-plugable.management.agency.widgets.context_compose.context_compose',
+    'modules-plugable.mind.attention.widgets.context_compose.context_compose',
     'get-task-init-context',
 )
 _ANSWER_CALL = call_of_module(
-    'modules-plugable.management.agency.widgets.answer_context.answer_context',
+    'modules-plugable.mind.attention.widgets.answer_context.answer_context',
     ANSWERING_COMMAND,
 )
 _QUESTIONS_BRIEF_CALL = call_of_module(

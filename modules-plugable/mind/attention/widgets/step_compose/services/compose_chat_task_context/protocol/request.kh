@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Content_Identifier in "modules/knowledge/content/protocol/identifier.kh"
+tp Observer_Task_Identifier in "modules/management/task/protocol/identifier.observers.kh"
+tp Observer_Group_Identifier in "modules/management/group/protocol/identifier.observers.kh"
+tp Observer_Content_Identifier in "modules/knowledge/content/protocol/identifier.observers.kh"
+
+tp Compose_Chat_Task_Context_Request ab {
+    Process_Request
+    Observer_Task_Identifier
+    Observer_Group_Identifier
+    Observer_Content_Identifier
+}
+
+tp GetWorkContentIdentifier mt (Compose_Chat_Task_Context_Request) () (work Content_Identifier)
