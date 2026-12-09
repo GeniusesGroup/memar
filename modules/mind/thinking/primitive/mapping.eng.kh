@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Mapping in "modules/mind/thinking/primitive/mapping.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Mapping) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/thinking")(str, VoidError)
+}
+
+tp Name mt (Mapping) () (str) {
+	CharacterRun_From.FromCharacterRun("mapping")(str, VoidError)
+}
+
+tp Summary mt (Mapping) () (str) {
+	CharacterRun_From.FromCharacterRun("elementary Thinking operation: establishing structural correspondence between representations across domains")(str, VoidError)
+}
+
+tp Overview mt (Mapping) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Thinking_Operation for Mapping (establishing structural correspondence between representations across domains), enabling compact cognitive foundations to route, specialize, and audit elementary operations.")(str, VoidError)
+}
+
+tp UserActionNote mt (Mapping) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Mapping) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

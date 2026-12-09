@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Add_Condition_Includes_Condition in "modules/mind/attention/services/add-condition-includes-condition/protocol/add-condition-includes-condition.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Add_Condition_Includes_Condition) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Add_Condition_Includes_Condition) () (str) {
+	CharacterRun_From.FromCharacterRun("add_condition_includes_condition")(str, VoidError)
+}
+
+tp Summary mt (Add_Condition_Includes_Condition) () (str) {
+	CharacterRun_From.FromCharacterRun("adds one Condition_Includes_Condition edge nesting a child Condition_Clause inside a parent clause")(str, VoidError)
+}
+
+tp Overview mt (Add_Condition_Includes_Condition) () (str) {
+	CharacterRun_From.FromCharacterRun("Records one directed Condition_Includes_Condition_Relation edge in the Graph to compose arbitrarily nested Boolean trigger conditions. Refuses cycles.")(str, VoidError)
+}
+
+tp UserActionNote mt (Add_Condition_Includes_Condition) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Add_Condition_Includes_Condition) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

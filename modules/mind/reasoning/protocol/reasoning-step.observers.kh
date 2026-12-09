@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Reasoning_Step in "modules/mind/reasoning/protocol/reasoning-step.kh"
+
+tp Observer_Reasoning_Step ab
+
+tp Get__Reasoning_Step mt (Observer_Reasoning_Step) () (Reasoning_Step)

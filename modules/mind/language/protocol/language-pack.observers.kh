@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Language_Pack in "modules/mind/language/protocol/language-pack.kh"
+
+tp Observer_Language_Pack ab
+
+tp Get__Language_Pack mt (Observer_Language_Pack) () (Language_Pack)

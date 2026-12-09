@@ -4,4 +4,4 @@ tp Propose_Candidates_For_Labels_Response in "modules/mind/attention/services/pr
 
 tp Observer_Response_Propose_Candidates_For_Labels ab
 
-tp GetResponse mt (Observer_Response_Propose_Candidates_For_Labels) () (value Propose_Candidates_For_Labels_Response)
+tp GetResponse mt (Observer_Response_Propose_Candidates_For_Labels) () (Propose_Candidates_For_Labels_Response)

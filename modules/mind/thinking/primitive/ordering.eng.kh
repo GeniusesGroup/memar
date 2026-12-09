@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Ordering in "modules/mind/thinking/primitive/ordering.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Ordering) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/thinking")(str, VoidError)
+}
+
+tp Name mt (Ordering) () (str) {
+	CharacterRun_From.FromCharacterRun("ordering")(str, VoidError)
+}
+
+tp Summary mt (Ordering) () (str) {
+	CharacterRun_From.FromCharacterRun("elementary Thinking operation: placing representations into a sequence, priority, or dependency relation")(str, VoidError)
+}
+
+tp Overview mt (Ordering) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Thinking_Operation for Ordering (placing representations into a sequence, priority, or dependency relation), enabling compact cognitive foundations to route, specialize, and audit elementary operations.")(str, VoidError)
+}
+
+tp UserActionNote mt (Ordering) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Ordering) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

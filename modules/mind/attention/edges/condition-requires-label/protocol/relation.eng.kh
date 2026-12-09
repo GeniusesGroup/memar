@@ -14,9 +14,17 @@ tp Name mt (Condition_Requires_Label_Relation) () (str) {
 }
 
 tp Summary mt (Condition_Requires_Label_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("relates a Condition_Clause to a Label_Identifier checked under the clause's Condition_Operator")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("relates a Condition_Clause to one Label_Identifier checked under its Boolean_Combinator")(str, VoidError)
 }
 
 tp Overview mt (Condition_Requires_Label_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("Links one Condition_Clause_Identifier to one Label_Identifier. Under Condition_Operator_All, all linked Labels must be present (e.g. x AND y). Under Condition_Operator_Any, at least one linked Label must be present. Under Condition_Operator_None, none of the linked Labels may be present. Multiple edges on the same clause form multi-label conditions without fixing them at Label creation time.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Links one Condition_Clause_Identifier to one Label_Identifier checked under the clause Boolean_Combinator primitive (All, Any, or None from modules/math/boolean/primitive/).")(str, VoidError)
+}
+
+tp UserActionNote mt (Condition_Requires_Label_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Condition_Requires_Label_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

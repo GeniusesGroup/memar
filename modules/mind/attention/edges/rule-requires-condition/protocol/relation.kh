@@ -1,12 +1,13 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Candidate_Proposal_Rule_Identifier in "modules/mind/attention/protocol/candidate-proposal-rule-identifier.kh"
-tp Condition_Clause_Identifier in "modules/mind/attention/protocol/condition-clause-identifier.kh"
+tp Container_Element in "modules/math/container/protocol/element.kh"
 tp Type in "modules/math/type/protocol/type.kh"
+tp Observer_Rule_Identifier in "modules/process/rule/protocol/identifier.observers.kh"
+tp Observer_Condition_Clause_Identifier in "modules/mind/attention/protocol/condition-clause-identifier.observers.kh"
 
 tp Rule_Requires_Condition_Relation ab {
 	Type
+	Container_Element
+	Observer_Rule_Identifier
+	Observer_Condition_Clause_Identifier
 }
-
-tp GetRuleIdentifier mt (Rule_Requires_Condition_Relation) () (identifier Candidate_Proposal_Rule_Identifier)
-tp GetConditionClauseIdentifier mt (Rule_Requires_Condition_Relation) () (identifier Condition_Clause_Identifier)

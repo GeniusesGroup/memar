@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Add_Rule_Scopes_Type_Response in "modules/mind/attention/services/add-rule-scopes-type/protocol/response.kh"
+
+tp Observer_Response_Add_Rule_Scopes_Type ab
+
+tp GetResponse mt (Observer_Response_Add_Rule_Scopes_Type) () (Add_Rule_Scopes_Type_Response)

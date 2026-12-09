@@ -4,4 +4,4 @@ tp Corpus_Preparation in "modules/mind/learning/protocol/corpus-preparation.kh"
 
 tp Observer_Corpus_Preparation ab
 
-tp GetCorpusPreparation mt (Observer_Corpus_Preparation) () (value Corpus_Preparation)
+tp Get__Corpus_Preparation mt (Observer_Corpus_Preparation) () (Corpus_Preparation)

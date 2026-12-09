@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Compile_Attention_Rule_From_Miss in "modules/mind/learning/services/compile-attention-rule-from-miss/protocol/request.observers.kh"
+tp Observer_Response_Compile_Attention_Rule_From_Miss in "modules/mind/learning/services/compile-attention-rule-from-miss/protocol/response.observers.kh"
+
+tp Compile_Attention_Rule_From_Miss ab {
+	Service
+	Observer_Request_Compile_Attention_Rule_From_Miss
+	Observer_Response_Compile_Attention_Rule_From_Miss
+}

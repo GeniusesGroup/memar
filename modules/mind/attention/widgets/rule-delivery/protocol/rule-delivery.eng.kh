@@ -6,21 +6,25 @@ tp Rule_Delivery in "modules/mind/attention/widgets/rule-delivery/protocol/rule-
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Rule_Delivery) () (str) {
-    CharacterRun_From.FromCharacterRun("Agency")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Rule_Delivery) () (str) {
+	CharacterRun_From.FromCharacterRun("rule_delivery")(str, VoidError)
 }
 
 tp Summary mt (Rule_Delivery) () (str) {
-    CharacterRun_From.FromCharacterRun("Delivers the rules that bear on the subject of a step")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("legacy Rule_Delivery abstraction superseded by Graph-backed Rule_Governs_Subject and Propose_Candidates_For_Labels")(str, VoidError)
 }
 
 tp Overview mt (Rule_Delivery) () (str) {
-    CharacterRun_From.FromCharacterRun("Legacy Rule_Delivery abstraction. Its current implementation matches subject words against every declared Label title and passes those words to Process.Rule.Find_Rules, which rebuilds Text's private index and returns path-derived hits. The replacement is the optional Agency List_Rule_Modules_For_Subject service at modules-plugable/mind/cognition/widgets/rule_module_search/protocol/list-rule-modules-for-subject.kh. It returns Module identities only and retires this duplicate protocol after migration and acceptance.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Kept temporarily during runtime cutover from legacy rule delivery to Graph-backed Rule_Governs_Subject and Attention Propose_Candidates_For_Labels.")(str, VoidError)
 }
 
 tp UserActionNote mt (Rule_Delivery) () (str) {
-    CharacterRun_From.FromCharacterRun("Call ForSubject with the subject before an act; open and follow the rules it returns.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
 tp DevActionNote mt (Rule_Delivery) () (str) {
-    CharacterRun_From.FromCharacterRun("Legacy only; do not extend the declared-Label catalogue matching or Process.Rule.Find_Rules dependency. See the optional replacement Service contract.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

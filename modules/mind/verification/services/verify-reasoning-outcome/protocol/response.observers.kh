@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Verify_Reasoning_Outcome_Response in "modules/mind/verification/services/verify-reasoning-outcome/protocol/response.kh"
+
+tp Observer_Response_Verify_Reasoning_Outcome ab
+
+tp GetResponse mt (Observer_Response_Verify_Reasoning_Outcome) () (Verify_Reasoning_Outcome_Response)

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Boolean_Combinator in "modules/math/boolean/protocol/combinator.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Boolean_Combinator) () (str) {
+	CharacterRun_From.FromCharacterRun("boolean")(str, VoidError)
+}
+
+tp Name mt (Boolean_Combinator) () (str) {
+	CharacterRun_From.FromCharacterRun("boolean_combinator")(str, VoidError)
+}
+
+tp Summary mt (Boolean_Combinator) () (str) {
+	CharacterRun_From.FromCharacterRun("n-ary Boolean reduction combinator over a set of Boolean propositions")(str, VoidError)
+}
+
+tp Overview mt (Boolean_Combinator) () (str) {
+	CharacterRun_From.FromCharacterRun("Boolean_Combinator names the contract satisfied by classical n-ary Boolean reduction primitives: All (conjunction over all members), Any (disjunction over all members), and None (negated disjunction over all members). Concrete combinators are declared as capsules under modules/math/boolean/primitive/.")(str, VoidError)
+}
+
+tp UserActionNote mt (Boolean_Combinator) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Boolean_Combinator) () (str) {
+	CharacterRun_From.FromCharacterRun("Use the concrete primitives All, Any, or None from modules/math/boolean/primitive/ instead of inventing domain-specific operator abstractions.")(str, VoidError)
+}

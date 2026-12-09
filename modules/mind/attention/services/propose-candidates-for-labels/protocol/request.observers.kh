@@ -4,4 +4,4 @@ tp Propose_Candidates_For_Labels_Request in "modules/mind/attention/services/pro
 
 tp Observer_Request_Propose_Candidates_For_Labels ab
 
-tp GetRequest mt (Observer_Request_Propose_Candidates_For_Labels) () (value Propose_Candidates_For_Labels_Request)
+tp GetRequest mt (Observer_Request_Propose_Candidates_For_Labels) () (Propose_Candidates_For_Labels_Request)

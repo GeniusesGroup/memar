@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Proposed_Candidates in "modules/mind/attention/services/propose-candidates-for-labels/protocol/proposed-candidates.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Proposed_Candidates) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Proposed_Candidates) () (str) {
+	CharacterRun_From.FromCharacterRun("proposed_candidates")(str, VoidError)
+}
+
+tp Summary mt (Proposed_Candidates) () (str) {
+	CharacterRun_From.FromCharacterRun("ordered page of Proposed_Candidate items returned by Propose_Candidates_For_Labels")(str, VoidError)
+}
+
+tp Overview mt (Proposed_Candidates) () (str) {
+	CharacterRun_From.FromCharacterRun("Finite container of Proposed_Candidate elements delivered to Decision_Making for Yes/No inclusion judgment before stateless Reasoning.")(str, VoidError)
+}
+
+tp UserActionNote mt (Proposed_Candidates) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Proposed_Candidates) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

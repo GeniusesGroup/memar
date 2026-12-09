@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Criterion_Application in "modules/mind/thinking/primitive/criterion-application.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Criterion_Application) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/thinking")(str, VoidError)
+}
+
+tp Name mt (Criterion_Application) () (str) {
+	CharacterRun_From.FromCharacterRun("criterion_application")(str, VoidError)
+}
+
+tp Summary mt (Criterion_Application) () (str) {
+	CharacterRun_From.FromCharacterRun("elementary Thinking operation: testing a representation against an explicit standard, rule, or constraint")(str, VoidError)
+}
+
+tp Overview mt (Criterion_Application) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Thinking_Operation for Criterion_Application (testing a representation against an explicit standard, rule, or constraint), enabling compact cognitive foundations to route, specialize, and audit elementary operations.")(str, VoidError)
+}
+
+tp UserActionNote mt (Criterion_Application) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Criterion_Application) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

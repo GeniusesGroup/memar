@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Recall_By_Cue in "modules/mind/memory/services/recall-by-cue/protocol/request.observers.kh"
+tp Observer_Response_Recall_By_Cue in "modules/mind/memory/services/recall-by-cue/protocol/response.observers.kh"
+
+tp Recall_By_Cue ab {
+	Service
+	Observer_Request_Recall_By_Cue
+	Observer_Response_Recall_By_Cue
+}

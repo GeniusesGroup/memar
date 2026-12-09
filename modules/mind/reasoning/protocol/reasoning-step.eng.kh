@@ -6,7 +6,7 @@ tp Reasoning_Step in "modules/mind/reasoning/protocol/reasoning-step.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Reasoning_Step) () (str) {
-	CharacterRun_From.FromCharacterRun("reasoning")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/reasoning")(str, VoidError)
 }
 
 tp Name mt (Reasoning_Step) () (str) {
@@ -14,9 +14,17 @@ tp Name mt (Reasoning_Step) () (str) {
 }
 
 tp Summary mt (Reasoning_Step) () (str) {
-	CharacterRun_From.FromCharacterRun("one stateless reasoning pass naming its focal work Content and explicit judged premise Content identities")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("one stateless derivation input carrying focal objective, committed premises, and governing rules")(str, VoidError)
 }
 
 tp Overview mt (Reasoning_Step) () (str) {
-	CharacterRun_From.FromCharacterRun("Identifies one focal work Content and the complete, explicit set of premise Content identities supplied to a single stateless reasoning pass. Carries no hidden session state, no prior-turn memory, and no Content bodies; every premise enters through explicit judgment and owner reads.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Stateless input envelope for one Reasoning pass: focal Content_Identifier, Decision_Making-committed premise Content_Identifiers (including additively attached Language_Packs and Terminology overrides), and governing Rule_Identifiers. Carries no hidden conversational state.")(str, VoidError)
+}
+
+tp UserActionNote mt (Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

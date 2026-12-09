@@ -14,9 +14,17 @@ tp Name mt (Rule_Proposes_Identifier_Relation) () (str) {
 }
 
 tp Summary mt (Rule_Proposes_Identifier_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("directly links a candidate-proposal rule to a specific addressable Identifier proposed when the rule fires")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("directly links a Rule identity to a specific addressable Identifier proposed when its condition fires")(str, VoidError)
 }
 
 tp Overview mt (Rule_Proposes_Identifier_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("Links a Candidate_Proposal_Rule_Identifier directly to one addressable Identifier (such as a specific Rule, Module, or Content). Useful when a human author or a running system process wants a specific Identifier proposed whenever a compound Label condition (e.g. x AND y, or x AND y AND z) holds.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Links a Rule_Identifier directly to one addressable Identifier (such as a specific Rule, Module, or Content) proposed whenever the rule Boolean condition holds.")(str, VoidError)
+}
+
+tp UserActionNote mt (Rule_Proposes_Identifier_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Rule_Proposes_Identifier_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

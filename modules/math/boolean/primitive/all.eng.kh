@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp All in "modules/math/boolean/primitive/all.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (All) () (str) {
+	CharacterRun_From.FromCharacterRun("boolean")(str, VoidError)
+}
+
+tp Name mt (All) () (str) {
+	CharacterRun_From.FromCharacterRun("all")(str, VoidError)
+}
+
+tp Summary mt (All) () (str) {
+	CharacterRun_From.FromCharacterRun("n-ary Boolean conjunction primitive: true if and only if every member holds")(str, VoidError)
+}
+
+tp Overview mt (All) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Boolean_Combinator for universal conjunction (n-ary AND).")(str, VoidError)
+}
+
+tp UserActionNote mt (All) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (All) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -4,4 +4,4 @@ tp Learning_Model_Artifact in "modules/mind/learning/protocol/model-artifact.kh"
 
 tp Observer_Learning_Model_Artifact ab
 
-tp GetLearningModelArtifact mt (Observer_Learning_Model_Artifact) () (value Learning_Model_Artifact)
+tp Get__Learning_Model_Artifact mt (Observer_Learning_Model_Artifact) () (Learning_Model_Artifact)

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Language_Pack in "modules/mind/language/protocol/language-pack.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Language_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/language")(str, VoidError)
+}
+
+tp Name mt (Language_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("language_pack")(str, VoidError)
+}
+
+tp Summary mt (Language_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("additive package of a formal Language identity, specification Contents, and formal validator Service")(str, VoidError)
+}
+
+tp Overview mt (Language_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("Allows a formal language (such as Khayyam or Python) to be attached additively to a stateless Reasoning_Step and verified mechanically through its declared validator Service without memorizing syntax inside static parametric weights.")(str, VoidError)
+}
+
+tp UserActionNote mt (Language_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Language_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

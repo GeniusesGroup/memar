@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Add_Condition_Requires_Label in "modules/mind/attention/services/add-condition-requires-label/protocol/add-condition-requires-label.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Add_Condition_Requires_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Add_Condition_Requires_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("add_condition_requires_label")(str, VoidError)
+}
+
+tp Summary mt (Add_Condition_Requires_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("adds one Condition_Requires_Label edge linking a Condition_Clause to a Label_Identifier")(str, VoidError)
+}
+
+tp Overview mt (Add_Condition_Requires_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("Records one directed Condition_Requires_Label_Relation edge in the Graph. Does not create Labels or evaluate clauses.")(str, VoidError)
+}
+
+tp UserActionNote mt (Add_Condition_Requires_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Add_Condition_Requires_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

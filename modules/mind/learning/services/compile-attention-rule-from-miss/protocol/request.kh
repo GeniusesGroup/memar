@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_Label_Identifiers in "modules/knowledge/label/protocol/identifiers.observers.kh"
+tp Observer_Need_More_Material in "modules/mind/reasoning/protocol/need-more-material.observers.kh"
+tp Observer_Content_Identifiers in "modules/knowledge/content/protocol/identifiers.observers.kh"
+
+tp Compile_Attention_Rule_From_Miss_Request ab {
+	Process_Request
+	Observer_Label_Identifiers
+	Observer_Need_More_Material
+	Observer_Content_Identifiers
+}

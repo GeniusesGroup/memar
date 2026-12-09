@@ -4,4 +4,4 @@ tp Train_Corpus_Model_Response in "modules/mind/learning/services/train-corpus-m
 
 tp Observer_Response_Train_Corpus_Model ab
 
-tp GetResponse mt (Observer_Response_Train_Corpus_Model) () (value Train_Corpus_Model_Response)
+tp GetResponse mt (Observer_Response_Train_Corpus_Model) () (Train_Corpus_Model_Response)

@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Verification_Verdict in "modules/mind/verification/protocol/verification-verdict.kh"
+
+tp Observer_Verification_Verdict ab
+
+tp Get__Verification_Verdict mt (Observer_Verification_Verdict) () (Verification_Verdict)

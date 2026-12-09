@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_Reasoning_Step in "modules/mind/reasoning/protocol/reasoning-step.observers.kh"
+
+tp Run_Reasoning_Step_Request ab {
+	Process_Request
+	Observer_Reasoning_Step
+}

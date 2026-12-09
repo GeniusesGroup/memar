@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Consolidate_Episode_Response in "modules/mind/memory/services/consolidate-episode/protocol/response.kh"
+
+tp Observer_Response_Consolidate_Episode ab
+
+tp GetResponse mt (Observer_Response_Consolidate_Episode) () (Consolidate_Episode_Response)

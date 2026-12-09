@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Candidate_Proposal_Rule_Identifier in "modules/mind/attention/protocol/candidate-proposal-rule-identifier.kh"
-
-tp Observer_Candidate_Proposal_Rule_Identifier ab {}
-
-tp GetCandidateProposalRuleIdentifier mt (Observer_Candidate_Proposal_Rule_Identifier) () (id Candidate_Proposal_Rule_Identifier)

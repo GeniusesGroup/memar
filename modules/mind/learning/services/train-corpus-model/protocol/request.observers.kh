@@ -4,4 +4,4 @@ tp Train_Corpus_Model_Request in "modules/mind/learning/services/train-corpus-mo
 
 tp Observer_Request_Train_Corpus_Model ab
 
-tp GetRequest mt (Observer_Request_Train_Corpus_Model) () (value Train_Corpus_Model_Request)
+tp GetRequest mt (Observer_Request_Train_Corpus_Model) () (Train_Corpus_Model_Request)

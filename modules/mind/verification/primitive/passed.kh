@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp Verification_Verdict in "modules/mind/verification/protocol/verification-verdict.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Passed cp {}
+
+tp DeclaredAbstractions mt (Passed) () (Abstractions) {
+	Abstractions.Push(Verification_Verdict)(VoidError)
+}

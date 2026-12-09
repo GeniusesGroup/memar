@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Episode_Identifier in "modules/mind/memory/protocol/episode-identifier.kh"
+
+tp Observer_Episode_Identifier ab
+
+tp Get__Episode_Identifier mt (Observer_Episode_Identifier) () (Episode_Identifier)

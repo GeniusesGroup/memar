@@ -4,4 +4,4 @@ tp Produce_Model_State_Response in "modules/mind/learning/services/produce-model
 
 tp Observer_Response_Produce_Model_State ab
 
-tp GetResponse mt (Observer_Response_Produce_Model_State) () (value Produce_Model_State_Response)
+tp GetResponse mt (Observer_Response_Produce_Model_State) () (Produce_Model_State_Response)

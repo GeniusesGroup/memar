@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Observer_Request_Declare_Candidate_Proposal_Rule in "modules/mind/attention/services/declare-candidate-proposal-rule/protocol/request.observers.kh"
-
-tp Implements_Observer_Request_Declare_Candidate_Proposal_Rule ab {
-	Observer_Request_Declare_Candidate_Proposal_Rule
-}

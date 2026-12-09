@@ -4,7 +4,6 @@ tp Type in "modules/math/type/protocol/type.kh"
 tp Observer_Content_Identifiers in "modules/knowledge/content/protocol/identifiers.observers.kh"
 tp Observer_Label_Identifiers in "modules/knowledge/label/protocol/identifiers.observers.kh"
 
-// Explicit request from a stateless reasoning pass naming missing Content identities or Label-guided retrieval queries needed for a fresh pass.
 tp Need_More_Material ab {
 	Type
 	Observer_Content_Identifiers

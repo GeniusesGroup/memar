@@ -6,7 +6,7 @@ tp Reasoning_Outcome in "modules/mind/reasoning/protocol/reasoning-outcome.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Reasoning_Outcome) () (str) {
-	CharacterRun_From.FromCharacterRun("reasoning")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/reasoning")(str, VoidError)
 }
 
 tp Name mt (Reasoning_Outcome) () (str) {
@@ -14,9 +14,17 @@ tp Name mt (Reasoning_Outcome) () (str) {
 }
 
 tp Summary mt (Reasoning_Outcome) () (str) {
-	CharacterRun_From.FromCharacterRun("produced Content identities and optional Need_More_Material signal of one stateless reasoning pass")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("stateless derivation result exposing produced conclusion claims separately from any Need_More_Material impasse")(str, VoidError)
 }
 
 tp Overview mt (Reasoning_Outcome) () (str) {
-	CharacterRun_From.FromCharacterRun("Carries the output Content identities produced by one stateless reasoning pass and whether additional premises are required via Need_More_Material. It carries no hidden session handle and does not commit authorization or external actions.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Exposes produced conclusion/justification Content_Identifiers through Observer_Produced_Content_Identifiers and any missing-material impasse separately through Observer_Need_More_Material, avoiding method collision. Produced outcomes remain unverified candidates until Verification and Decision_Making commit them.")(str, VoidError)
+}
+
+tp UserActionNote mt (Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

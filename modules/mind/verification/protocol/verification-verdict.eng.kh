@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Verification_Verdict in "modules/mind/verification/protocol/verification-verdict.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Verification_Verdict) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/verification")(str, VoidError)
+}
+
+tp Name mt (Verification_Verdict) () (str) {
+	CharacterRun_From.FromCharacterRun("verification_verdict")(str, VoidError)
+}
+
+tp Summary mt (Verification_Verdict) () (str) {
+	CharacterRun_From.FromCharacterRun("contract satisfied by concrete Verification verdict primitives (Passed, Failed, Unverifiable)")(str, VoidError)
+}
+
+tp Overview mt (Verification_Verdict) () (str) {
+	CharacterRun_From.FromCharacterRun("Realized by concrete capsule primitives under modules/mind/verification/primitive/ indicating whether a Reasoning_Outcome satisfied formal validators, premise entailment, rules, and standards.")(str, VoidError)
+}
+
+tp UserActionNote mt (Verification_Verdict) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Verification_Verdict) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

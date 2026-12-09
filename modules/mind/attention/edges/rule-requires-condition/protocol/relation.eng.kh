@@ -14,9 +14,17 @@ tp Name mt (Rule_Requires_Condition_Relation) () (str) {
 }
 
 tp Summary mt (Rule_Requires_Condition_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("relates a candidate-proposal rule to a Condition_Clause that must hold for the rule to fire")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("relates a Rule identity to a root Condition_Clause that must hold for candidate proposal")(str, VoidError)
 }
 
 tp Overview mt (Rule_Requires_Condition_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("Links one Candidate_Proposal_Rule_Identifier to a root Condition_Clause_Identifier. A rule fires mechanically when every attached root Condition_Clause evaluates to true against the Label_Identifiers present on the incoming Contents. Both human authors and running system processes may attach or update condition edges as workflows evolve.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Links a Rule_Identifier (modules/process/rule/) to a Condition_Clause_Identifier whose Boolean_Combinator (All, Any, or None) is evaluated against incoming Labels. Both human authors and running system processes may add or end edges dynamically.")(str, VoidError)
+}
+
+tp UserActionNote mt (Rule_Requires_Condition_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Rule_Requires_Condition_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

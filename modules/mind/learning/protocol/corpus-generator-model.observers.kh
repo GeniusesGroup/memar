@@ -4,4 +4,4 @@ tp Corpus_Generator_Model in "modules/mind/learning/protocol/corpus-generator-mo
 
 tp Observer_Corpus_Generator_Model ab
 
-tp GetCorpusGeneratorModel mt (Observer_Corpus_Generator_Model) () (value Corpus_Generator_Model)
+tp Get__Corpus_Generator_Model mt (Observer_Corpus_Generator_Model) () (Corpus_Generator_Model)

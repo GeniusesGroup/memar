@@ -6,7 +6,7 @@ tp Propose_Candidates_For_Labels in "modules/mind/attention/services/propose-can
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Propose_Candidates_For_Labels) () (str) {
-	CharacterRun_From.FromCharacterRun("attention")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
 }
 
 tp Name mt (Propose_Candidates_For_Labels) () (str) {
@@ -14,9 +14,17 @@ tp Name mt (Propose_Candidates_For_Labels) () (str) {
 }
 
 tp Summary mt (Propose_Candidates_For_Labels) () (str) {
-	CharacterRun_From.FromCharacterRun("mechanically propose candidate Identifiers by evaluating Graph-backed compound Label condition rules")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mechanically propose candidate Identifiers by evaluating Graph-backed compound Boolean Label rules")(str, VoidError)
 }
 
 tp Overview mt (Propose_Candidates_For_Labels) () (str) {
-	CharacterRun_From.FromCharacterRun("Takes the full set of Label_Identifiers present on input material entering Mind and mechanically evaluates all Graph-backed Candidate_Proposal_Rule_Identifiers via their Rule_Requires_Condition, Condition_Requires_Label, Condition_Includes_Condition (All/Any/None), Rule_Proposes_Label, Rule_Scopes_Type, and Rule_Proposes_Identifier edges. Returns one paginated page of Proposed_Candidates (any addressable Identifier: Content, Module, Rule, or other typed thing). This service is mechanical and stateless: it reads no bodies, does not decide inclusion into Reasoning, and does not grant authorization. Decision_Making commits Yes/No over the proposed candidates before Reasoning runs.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Takes the full set of Label_Identifiers present on incoming material and mechanically evaluates Graph-backed Rule_Requires_Condition, Condition_Requires_Label, Condition_Includes_Condition (using modules/math/boolean/primitive/ All, Any, None), Rule_Proposes_Label, Rule_Scopes_Type, and Rule_Proposes_Identifier edges. Returns one paginated page of Proposed_Candidates for Decision_Making Yes/No judgment before stateless Reasoning. Reads no bodies and does not commit inclusion.")(str, VoidError)
+}
+
+tp UserActionNote mt (Propose_Candidates_For_Labels) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Propose_Candidates_For_Labels) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

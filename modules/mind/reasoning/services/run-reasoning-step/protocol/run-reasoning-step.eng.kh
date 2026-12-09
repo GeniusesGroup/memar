@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Run_Reasoning_Step in "modules/mind/reasoning/services/run-reasoning-step/protocol/run-reasoning-step.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Run_Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/reasoning")(str, VoidError)
+}
+
+tp Name mt (Run_Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("run_reasoning_step")(str, VoidError)
+}
+
+tp Summary mt (Run_Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("execute one stateless Reasoning_Step and return a Reasoning_Outcome")(str, VoidError)
+}
+
+tp Overview mt (Run_Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("Accepts a single stateless Reasoning_Step (focal objective, committed premises, additive formal language packs, and governing rules) and derives either grounded conclusion claims or an explicit Need_More_Material impasse. Holds no state across invocations and performs no retrieval or commitment.")(str, VoidError)
+}
+
+tp UserActionNote mt (Run_Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Run_Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -4,4 +4,4 @@ tp Generate_Corpus_Preparation_Response in "modules/mind/learning/services/gener
 
 tp Observer_Response_Generate_Corpus_Preparation ab
 
-tp GetResponse mt (Observer_Response_Generate_Corpus_Preparation) () (value Generate_Corpus_Preparation_Response)
+tp GetResponse mt (Observer_Response_Generate_Corpus_Preparation) () (Generate_Corpus_Preparation_Response)

@@ -22,6 +22,8 @@ Boolean algebra here is the classical two-valued case. Primary connective names 
 
 Material IF THEN is `IMPLIES`. Propositional ↔ is `Equivalence` (no `Logic_` prefix). Value sameness is `Equal` — not Equivalence. `ComparisonOperator` (Equal, Greater_Than, Less_Than, Three_Way_Comparison → `Ordering`) is declared here beside Equal; [Ordered](../ordered/ordered.md) composes it. Boolean truth composes Equal alone, not ComparisonOperator.
 
+N-ary reduction combinators over sets of Boolean propositions satisfy [`Boolean_Combinator`](protocol/combinator.kh) and are declared as concrete primitive capsules under `primitive/`: [`All`](primitive/all.kh) (universal conjunction / n-ary AND), [`Any`](primitive/any.kh) (existential disjunction / n-ary OR), and [`None`](primitive/none.kh) (negated disjunction / n-ary NOR).
+
 Process progression and preferred-form branches (`True.OnTrue`, `False.OnFalse`) belong to [control flow](../../process/control-flow/control-flow.md).
 
 Other propositional algebras — quantum, fuzzy, and any later sibling — state their own laws in their own modules.

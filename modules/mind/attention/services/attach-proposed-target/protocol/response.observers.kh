@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Attach_Proposed_Target_Response in "modules/mind/attention/services/attach-proposed-target/protocol/response.kh"
-
-tp Observer_Response_Attach_Proposed_Target ab {}
-
-tp GetResponse mt (Observer_Response_Attach_Proposed_Target) () (res Attach_Proposed_Target_Response)

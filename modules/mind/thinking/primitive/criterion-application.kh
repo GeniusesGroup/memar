@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp Thinking_Operation in "modules/mind/thinking/protocol/thinking-operation.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Criterion_Application cp {}
+
+tp DeclaredAbstractions mt (Criterion_Application) () (Abstractions) {
+	Abstractions.Push(Thinking_Operation)(VoidError)
+}

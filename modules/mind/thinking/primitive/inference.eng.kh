@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Inference in "modules/mind/thinking/primitive/inference.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Inference) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/thinking")(str, VoidError)
+}
+
+tp Name mt (Inference) () (str) {
+	CharacterRun_From.FromCharacterRun("inference")(str, VoidError)
+}
+
+tp Summary mt (Inference) () (str) {
+	CharacterRun_From.FromCharacterRun("elementary Thinking operation: deriving candidate consequences or explanations from held representations")(str, VoidError)
+}
+
+tp Overview mt (Inference) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Thinking_Operation for Inference (deriving candidate consequences or explanations from held representations), enabling compact cognitive foundations to route, specialize, and audit elementary operations.")(str, VoidError)
+}
+
+tp UserActionNote mt (Inference) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Inference) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

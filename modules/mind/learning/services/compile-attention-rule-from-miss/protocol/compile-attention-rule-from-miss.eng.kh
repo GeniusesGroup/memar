@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Compile_Attention_Rule_From_Miss in "modules/mind/learning/services/compile-attention-rule-from-miss/protocol/compile-attention-rule-from-miss.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Compile_Attention_Rule_From_Miss) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Compile_Attention_Rule_From_Miss) () (str) {
+	CharacterRun_From.FromCharacterRun("compile_attention_rule_from_miss")(str, VoidError)
+}
+
+tp Summary mt (Compile_Attention_Rule_From_Miss) () (str) {
+	CharacterRun_From.FromCharacterRun("compile a resolved Need_More_Material impasse into a candidate Attention Graph rule without updating weights")(str, VoidError)
+}
+
+tp Overview mt (Compile_Attention_Rule_From_Miss) () (str) {
+	CharacterRun_From.FromCharacterRun("Realizes non-parametric structural learning (chunking) in Memar Graph: given the input Label_Identifiers that encountered a Need_More_Material impasse and the resolved Content_Identifiers that closed it, proposes/records a Rule_Identifier and Condition_Clause_Identifier under Attention so future passes surface the needed material mechanically without retraining parametric weights.")(str, VoidError)
+}
+
+tp UserActionNote mt (Compile_Attention_Rule_From_Miss) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Compile_Attention_Rule_From_Miss) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

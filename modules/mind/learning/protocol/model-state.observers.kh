@@ -4,4 +4,4 @@ tp Learning_Model_State in "modules/mind/learning/protocol/model-state.kh"
 
 tp Observer_Learning_Model_State ab
 
-tp GetLearningModelState mt (Observer_Learning_Model_State) () (value Learning_Model_State)
+tp Get__Learning_Model_State mt (Observer_Learning_Model_State) () (Learning_Model_State)

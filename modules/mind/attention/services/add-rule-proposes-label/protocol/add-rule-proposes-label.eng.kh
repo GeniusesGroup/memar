@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Add_Rule_Proposes_Label in "modules/mind/attention/services/add-rule-proposes-label/protocol/add-rule-proposes-label.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Add_Rule_Proposes_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Add_Rule_Proposes_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("add_rule_proposes_label")(str, VoidError)
+}
+
+tp Summary mt (Add_Rule_Proposes_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("adds one Rule_Proposes_Label edge linking a Rule to a target Label_Identifier")(str, VoidError)
+}
+
+tp Overview mt (Add_Rule_Proposes_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("Records one directed Rule_Proposes_Label_Relation edge in the Graph. Callable by humans or running workflows during operation.")(str, VoidError)
+}
+
+tp UserActionNote mt (Add_Rule_Proposes_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Add_Rule_Proposes_Label) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Episode_Identifier in "modules/mind/memory/protocol/episode-identifier.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Episode_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/memory")(str, VoidError)
+}
+
+tp Name mt (Episode_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("episode_identifier")(str, VoidError)
+}
+
+tp Summary mt (Episode_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("stable Identifier of one consolidated cognitive episode record")(str, VoidError)
+}
+
+tp Overview mt (Episode_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("Identifies a recorded cognitive run (objective, cues, reasoning outcome, verification verdict, and resolution) stored in the Graph for future episodic recall and non-parametric learning.")(str, VoidError)
+}
+
+tp UserActionNote mt (Episode_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Episode_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Commitment in "modules/mind/thinking/primitive/commitment.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Commitment) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/thinking")(str, VoidError)
+}
+
+tp Name mt (Commitment) () (str) {
+	CharacterRun_From.FromCharacterRun("commitment")(str, VoidError)
+}
+
+tp Summary mt (Commitment) () (str) {
+	CharacterRun_From.FromCharacterRun("elementary Thinking operation: marking a representation as provisionally adopted for downstream action or reasoning")(str, VoidError)
+}
+
+tp Overview mt (Commitment) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Thinking_Operation for Commitment (marking a representation as provisionally adopted for downstream action or reasoning), enabling compact cognitive foundations to route, specialize, and audit elementary operations.")(str, VoidError)
+}
+
+tp UserActionNote mt (Commitment) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Commitment) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

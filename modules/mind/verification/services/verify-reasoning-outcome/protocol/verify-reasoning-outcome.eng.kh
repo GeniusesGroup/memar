@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Verify_Reasoning_Outcome in "modules/mind/verification/services/verify-reasoning-outcome/protocol/verify-reasoning-outcome.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Verify_Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/verification")(str, VoidError)
+}
+
+tp Name mt (Verify_Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("verify_reasoning_outcome")(str, VoidError)
+}
+
+tp Summary mt (Verify_Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("independently verify a Reasoning_Outcome against its Reasoning_Step premises, attached Language_Pack validator, and rules")(str, VoidError)
+}
+
+tp Overview mt (Verify_Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("Runs decoupled formal-language validation, premise support audit, rule compliance, and cognitive-standards verification on a Reasoning_Outcome without mutating or regenerating it. Returns a Verification_Verdict primitive (Passed, Failed, or Unverifiable) plus violation Content_Identifiers for Decision_Making or a fresh stateless Reasoning_Step.")(str, VoidError)
+}
+
+tp UserActionNote mt (Verify_Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Verify_Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

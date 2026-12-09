@@ -2,6 +2,6 @@
 
 tp Condition_Clause_Identifier in "modules/mind/attention/protocol/condition-clause-identifier.kh"
 
-tp Observer_Condition_Clause_Identifier ab {}
+tp Observer_Condition_Clause_Identifier ab
 
-tp GetConditionClauseIdentifier mt (Observer_Condition_Clause_Identifier) () (id Condition_Clause_Identifier)
+tp Get__Condition_Clause_Identifier mt (Observer_Condition_Clause_Identifier) () (Condition_Clause_Identifier)

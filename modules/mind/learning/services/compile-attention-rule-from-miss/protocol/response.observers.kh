@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Compile_Attention_Rule_From_Miss_Response in "modules/mind/learning/services/compile-attention-rule-from-miss/protocol/response.kh"
+
+tp Observer_Response_Compile_Attention_Rule_From_Miss ab
+
+tp GetResponse mt (Observer_Response_Compile_Attention_Rule_From_Miss) () (Compile_Attention_Rule_From_Miss_Response)

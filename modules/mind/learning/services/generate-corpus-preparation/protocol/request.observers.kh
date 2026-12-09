@@ -4,4 +4,4 @@ tp Generate_Corpus_Preparation_Request in "modules/mind/learning/services/genera
 
 tp Observer_Request_Generate_Corpus_Preparation ab
 
-tp GetRequest mt (Observer_Request_Generate_Corpus_Preparation) () (value Generate_Corpus_Preparation_Request)
+tp GetRequest mt (Observer_Request_Generate_Corpus_Preparation) () (Generate_Corpus_Preparation_Request)

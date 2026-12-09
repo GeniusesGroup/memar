@@ -14,9 +14,17 @@ tp Name mt (Rule_Scopes_Type_Relation) () (str) {
 }
 
 tp Summary mt (Rule_Scopes_Type_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("optionally restricts a candidate-proposal rule's label-based proposals to Identifiers of one Type")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("optionally restricts a candidate-proposal rule to Identifiers of one Type_Identifier")(str, VoidError)
 }
 
 tp Overview mt (Rule_Scopes_Type_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("Links a Candidate_Proposal_Rule_Identifier to a Type_Identifier (such as Content, Module, or Rule). When one or more Rule_Scopes_Type edges exist on a rule, label-driven proposals are restricted to Identifiers of those Types; when absent, any addressable Identifier carrying a proposed Label is eligible.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Links a Rule_Identifier to one Type_Identifier (such as Content, Module, or Rule) scoping which addressable Identifiers are surfaced by Rule_Proposes_Label edges.")(str, VoidError)
+}
+
+tp UserActionNote mt (Rule_Scopes_Type_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Rule_Scopes_Type_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Decomposition in "modules/mind/thinking/primitive/decomposition.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Decomposition) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/thinking")(str, VoidError)
+}
+
+tp Name mt (Decomposition) () (str) {
+	CharacterRun_From.FromCharacterRun("decomposition")(str, VoidError)
+}
+
+tp Summary mt (Decomposition) () (str) {
+	CharacterRun_From.FromCharacterRun("elementary Thinking operation: separating a representation into constituent parts and their relations")(str, VoidError)
+}
+
+tp Overview mt (Decomposition) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Thinking_Operation for Decomposition (separating a representation into constituent parts and their relations), enabling compact cognitive foundations to route, specialize, and audit elementary operations.")(str, VoidError)
+}
+
+tp UserActionNote mt (Decomposition) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Decomposition) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

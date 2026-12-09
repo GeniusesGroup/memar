@@ -14,9 +14,17 @@ tp Name mt (Condition_Includes_Condition_Relation) () (str) {
 }
 
 tp Summary mt (Condition_Includes_Condition_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("nests a child Condition_Clause inside a parent Condition_Clause for compound boolean trigger conditions")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("nests a child Condition_Clause inside a parent Condition_Clause for compound Boolean conditions")(str, VoidError)
 }
 
 tp Overview mt (Condition_Includes_Condition_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("Links a parent Condition_Clause_Identifier to a child Condition_Clause_Identifier so compound conditions such as (x AND y) AND (z OR NOT w) can be represented directly in the Graph and evaluated mechanically without custom code per combination.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Links a parent Condition_Clause_Identifier to a child Condition_Clause_Identifier so nested compound conditions such as All(x, y) AND Any(z, None(w)) live directly in the Graph.")(str, VoidError)
+}
+
+tp UserActionNote mt (Condition_Includes_Condition_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Condition_Includes_Condition_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

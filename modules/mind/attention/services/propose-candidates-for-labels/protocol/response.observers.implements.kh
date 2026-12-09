@@ -5,6 +5,6 @@ tp Observer_Response in "modules/process/response/protocol/response.observers.kh
 tp Observer_Response_Propose_Candidates_For_Labels in "modules/mind/attention/services/propose-candidates-for-labels/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Response_Propose_Candidates_For_Labels) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Response)(VoidError)
+tp DeclaredAbstractions mt (Observer_Response_Propose_Candidates_For_Labels) () (Abstractions) {
+	Abstractions.Push(Observer_Response)(VoidError)
 }

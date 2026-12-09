@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Perceive in "modules/mind/perception/services/perceive/protocol/perceive.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Perceive) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/perception")(str, VoidError)
+}
+
+tp Name mt (Perceive) () (str) {
+	CharacterRun_From.FromCharacterRun("perceive")(str, VoidError)
+}
+
+tp Summary mt (Perceive) () (str) {
+	CharacterRun_From.FromCharacterRun("project one source artifact Content into a structured Percept for downstream Attention and Reasoning")(str, VoidError)
+}
+
+tp Overview mt (Perceive) () (str) {
+	CharacterRun_From.FromCharacterRun("Transduces a source Content_Identifier of a given Type_Identifier into structured cognitive material (Percept) with observed Labels, keeping modality parsing outside stateless Reasoning.")(str, VoidError)
+}
+
+tp UserActionNote mt (Perceive) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Perceive) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

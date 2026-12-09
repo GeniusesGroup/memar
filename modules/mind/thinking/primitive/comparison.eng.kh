@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Comparison in "modules/mind/thinking/primitive/comparison.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Comparison) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/thinking")(str, VoidError)
+}
+
+tp Name mt (Comparison) () (str) {
+	CharacterRun_From.FromCharacterRun("comparison")(str, VoidError)
+}
+
+tp Summary mt (Comparison) () (str) {
+	CharacterRun_From.FromCharacterRun("elementary Thinking operation: relating two or more representations by likeness and difference")(str, VoidError)
+}
+
+tp Overview mt (Comparison) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Thinking_Operation for Comparison (relating two or more representations by likeness and difference), enabling compact cognitive foundations to route, specialize, and audit elementary operations.")(str, VoidError)
+}
+
+tp UserActionNote mt (Comparison) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Comparison) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

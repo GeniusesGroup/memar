@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Add_Rule_Scopes_Type in "modules/mind/attention/services/add-rule-scopes-type/protocol/add-rule-scopes-type.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Add_Rule_Scopes_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Add_Rule_Scopes_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("add_rule_scopes_type")(str, VoidError)
+}
+
+tp Summary mt (Add_Rule_Scopes_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("adds one Rule_Scopes_Type edge restricting a Rule candidate proposals to one Type_Identifier")(str, VoidError)
+}
+
+tp Overview mt (Add_Rule_Scopes_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("Records one directed Rule_Scopes_Type_Relation edge in the Graph.")(str, VoidError)
+}
+
+tp UserActionNote mt (Add_Rule_Scopes_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Add_Rule_Scopes_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

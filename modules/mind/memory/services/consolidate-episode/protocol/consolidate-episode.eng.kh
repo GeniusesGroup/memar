@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Consolidate_Episode in "modules/mind/memory/services/consolidate-episode/protocol/consolidate-episode.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Consolidate_Episode) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/memory")(str, VoidError)
+}
+
+tp Name mt (Consolidate_Episode) () (str) {
+	CharacterRun_From.FromCharacterRun("consolidate_episode")(str, VoidError)
+}
+
+tp Summary mt (Consolidate_Episode) () (str) {
+	CharacterRun_From.FromCharacterRun("consolidate a verified Reasoning_Outcome and its cue Labels into a durable Episode_Identifier")(str, VoidError)
+}
+
+tp Overview mt (Consolidate_Episode) () (str) {
+	CharacterRun_From.FromCharacterRun("Explicitly retains a verified cognitive episode in Graph memory, separating durable retention from ephemeral note writing. Returns the consolidated Episode_Identifier.")(str, VoidError)
+}
+
+tp UserActionNote mt (Consolidate_Episode) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Consolidate_Episode) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

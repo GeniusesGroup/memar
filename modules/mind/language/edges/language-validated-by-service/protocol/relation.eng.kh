@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Language_Validated_By_Service_Relation in "modules/mind/language/edges/language-validated-by-service/protocol/relation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Language_Validated_By_Service_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/language")(str, VoidError)
+}
+
+tp Name mt (Language_Validated_By_Service_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("language_validated_by_service")(str, VoidError)
+}
+
+tp Summary mt (Language_Validated_By_Service_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("relates a formal Language identity to a deterministic validator Service")(str, VoidError)
+}
+
+tp Overview mt (Language_Validated_By_Service_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Allows Verification to delegate formal syntax and structural validation of outputs expressed in a Language (such as Khayyam) directly to a deterministic validator Service instead of probabilistic self-checking.")(str, VoidError)
+}
+
+tp UserActionNote mt (Language_Validated_By_Service_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Language_Validated_By_Service_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

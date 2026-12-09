@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Passed in "modules/mind/verification/primitive/passed.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Passed) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/verification")(str, VoidError)
+}
+
+tp Name mt (Passed) () (str) {
+	CharacterRun_From.FromCharacterRun("passed")(str, VoidError)
+}
+
+tp Summary mt (Passed) () (str) {
+	CharacterRun_From.FromCharacterRun("verification verdict primitive: all attached formal, entailment, and rule checks succeeded")(str, VoidError)
+}
+
+tp Overview mt (Passed) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Verification_Verdict for Passed.")(str, VoidError)
+}
+
+tp UserActionNote mt (Passed) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Passed) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp None in "modules/math/boolean/primitive/none.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (None) () (str) {
+	CharacterRun_From.FromCharacterRun("boolean")(str, VoidError)
+}
+
+tp Name mt (None) () (str) {
+	CharacterRun_From.FromCharacterRun("none")(str, VoidError)
+}
+
+tp Summary mt (None) () (str) {
+	CharacterRun_From.FromCharacterRun("n-ary Boolean negated disjunction primitive: true if and only if no member holds")(str, VoidError)
+}
+
+tp Overview mt (None) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Boolean_Combinator for n-ary NOR (universal exclusion).")(str, VoidError)
+}
+
+tp UserActionNote mt (None) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (None) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

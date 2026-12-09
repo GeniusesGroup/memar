@@ -6,7 +6,7 @@ tp Need_More_Material in "modules/mind/reasoning/protocol/need-more-material.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Need_More_Material) () (str) {
-	CharacterRun_From.FromCharacterRun("reasoning")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/reasoning")(str, VoidError)
 }
 
 tp Name mt (Need_More_Material) () (str) {
@@ -14,9 +14,17 @@ tp Name mt (Need_More_Material) () (str) {
 }
 
 tp Summary mt (Need_More_Material) () (str) {
-	CharacterRun_From.FromCharacterRun("explicit declaration of missing material needed before a conclusion can be supported")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("explicit declaration that committed premises are insufficient for a valid derivation")(str, VoidError)
 }
 
 tp Overview mt (Need_More_Material) () (str) {
-	CharacterRun_From.FromCharacterRun("Emitted by a stateless reasoning pass when the supplied premises are insufficient. Names explicit requested Content identities and optional Label identities so Attention can propose candidates and Decision_Making can judge inclusion for a fresh stateless pass. It does not mutate state or fetch bodies.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Returned by stateless Reasoning when the supplied premises, attached formal languages, or rules do not support a conclusion. Names missing Content_Identifiers or Label_Identifiers so Attention and Decision_Making can gather additional material without mutating Reasoning state or guessing from ungrounded priors.")(str, VoidError)
+}
+
+tp UserActionNote mt (Need_More_Material) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Need_More_Material) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

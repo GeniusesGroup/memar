@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Consolidate_Episode_Request in "modules/mind/memory/services/consolidate-episode/protocol/request.kh"
+
+tp Observer_Request_Consolidate_Episode ab
+
+tp GetRequest mt (Observer_Request_Consolidate_Episode) () (Consolidate_Episode_Request)

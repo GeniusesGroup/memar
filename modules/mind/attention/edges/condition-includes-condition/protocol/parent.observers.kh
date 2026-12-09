@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Condition_Clause_Identifier in "modules/mind/attention/protocol/condition-clause-identifier.kh"
+
+tp Observer_Parent_Condition_Clause_Identifier ab
+
+tp Get__Parent_Condition_Clause_Identifier mt (Observer_Parent_Condition_Clause_Identifier) () (Condition_Clause_Identifier)

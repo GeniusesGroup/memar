@@ -14,9 +14,17 @@ tp Name mt (Rule_Proposes_Label_Relation) () (str) {
 }
 
 tp Summary mt (Rule_Proposes_Label_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("relates a candidate-proposal rule to a target Label whose tagged Identifiers are proposed when the rule fires")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("relates a Rule identity to a target Label whose tagged Identifiers are proposed when the rule fires")(str, VoidError)
 }
 
 tp Overview mt (Rule_Proposes_Label_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("Links a Candidate_Proposal_Rule_Identifier to a target Label_Identifier. When the rule's Condition_Clauses match, Attention mechanically gathers addressable Identifiers carrying this Label (optionally filtered by Rule_Scopes_Type edges) and proposes them to Decision_Making for Yes/No judgment before stateless Reasoning. Because this is a Graph edge, both human authors and running system processes can attach or update Labels on Rules, Contents, or Modules dynamically during operation.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Links a Rule_Identifier to a target Label_Identifier. When the rule conditions hold, Attention proposes addressable Identifiers carrying this Label to Decision_Making before stateless Reasoning.")(str, VoidError)
+}
+
+tp UserActionNote mt (Rule_Proposes_Label_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Rule_Proposes_Label_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

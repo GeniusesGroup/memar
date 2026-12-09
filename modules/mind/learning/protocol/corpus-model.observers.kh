@@ -4,4 +4,4 @@ tp Corpus_Model in "modules/mind/learning/protocol/corpus-model.kh"
 
 tp Observer_Corpus_Model ab
 
-tp GetCorpusModel mt (Observer_Corpus_Model) () (value Corpus_Model)
+tp Get__Corpus_Model mt (Observer_Corpus_Model) () (Corpus_Model)

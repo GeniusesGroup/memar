@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Content_Expressed_In_Language_Relation in "modules/mind/language/edges/content-expressed-in-language/protocol/relation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Content_Expressed_In_Language_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/language")(str, VoidError)
+}
+
+tp Name mt (Content_Expressed_In_Language_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("content_expressed_in_language")(str, VoidError)
+}
+
+tp Summary mt (Content_Expressed_In_Language_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("relates one Content identity to the Language in which it is expressed")(str, VoidError)
+}
+
+tp Overview mt (Content_Expressed_In_Language_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Allows Attention to surface the governing Language_Pack (grammar, conventions, and formal validator) additively whenever a Content expressed in that Language enters Mind.")(str, VoidError)
+}
+
+tp UserActionNote mt (Content_Expressed_In_Language_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Content_Expressed_In_Language_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

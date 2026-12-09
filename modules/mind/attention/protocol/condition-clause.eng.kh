@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Condition_Clause in "modules/mind/attention/protocol/condition-clause.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Condition_Clause) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Condition_Clause) () (str) {
+	CharacterRun_From.FromCharacterRun("condition_clause")(str, VoidError)
+}
+
+tp Summary mt (Condition_Clause) () (str) {
+	CharacterRun_From.FromCharacterRun("Graph-addressed condition node pairing a Condition_Clause_Identifier with a Boolean_Combinator primitive")(str, VoidError)
+}
+
+tp Overview mt (Condition_Clause) () (str) {
+	CharacterRun_From.FromCharacterRun("Condition_Clause binds one addressable Condition_Clause_Identifier to a classical n-ary Boolean_Combinator primitive (All, Any, or None from modules/math/boolean/primitive/) evaluated over the Label and nested child-clause edges linked to it.")(str, VoidError)
+}
+
+tp UserActionNote mt (Condition_Clause) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Condition_Clause) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

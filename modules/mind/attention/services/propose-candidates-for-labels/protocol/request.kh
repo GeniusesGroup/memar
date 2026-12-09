@@ -2,10 +2,12 @@
 
 tp Process_Request in "modules/process/request/protocol/request.kh"
 tp Observer_Label_Identifiers in "modules/knowledge/label/protocol/identifiers.observers.kh"
-tp Pagination_Cursor_Request in "modules/math/pagination/protocol/pagination-cursor-request.kh"
+tp Observer_Cursor in "modules/math/pagination/protocol/cursor.observers.kh"
+tp Observer_Limit in "modules/math/pagination/protocol/limit.observers.kh"
 
 tp Propose_Candidates_For_Labels_Request ab {
 	Process_Request
 	Observer_Label_Identifiers
-	Pagination_Cursor_Request
+	Observer_Cursor
+	Observer_Limit
 }

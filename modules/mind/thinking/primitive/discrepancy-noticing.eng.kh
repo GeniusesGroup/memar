@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Discrepancy_Noticing in "modules/mind/thinking/primitive/discrepancy-noticing.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Discrepancy_Noticing) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/thinking")(str, VoidError)
+}
+
+tp Name mt (Discrepancy_Noticing) () (str) {
+	CharacterRun_From.FromCharacterRun("discrepancy_noticing")(str, VoidError)
+}
+
+tp Summary mt (Discrepancy_Noticing) () (str) {
+	CharacterRun_From.FromCharacterRun("elementary Thinking operation: detecting contradiction, omission, or mismatch between representations")(str, VoidError)
+}
+
+tp Overview mt (Discrepancy_Noticing) () (str) {
+	CharacterRun_From.FromCharacterRun("Concrete primitive capsule realizing Thinking_Operation for Discrepancy_Noticing (detecting contradiction, omission, or mismatch between representations), enabling compact cognitive foundations to route, specialize, and audit elementary operations.")(str, VoidError)
+}
+
+tp UserActionNote mt (Discrepancy_Noticing) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Discrepancy_Noticing) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

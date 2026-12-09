@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Recall_By_Cue in "modules/mind/memory/services/recall-by-cue/protocol/recall-by-cue.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Recall_By_Cue) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/memory")(str, VoidError)
+}
+
+tp Name mt (Recall_By_Cue) () (str) {
+	CharacterRun_From.FromCharacterRun("recall_by_cue")(str, VoidError)
+}
+
+tp Summary mt (Recall_By_Cue) () (str) {
+	CharacterRun_From.FromCharacterRun("recall candidate retained Content_Identifiers matching cue Labels from Cognitive Memory")(str, VoidError)
+}
+
+tp Overview mt (Recall_By_Cue) () (str) {
+	CharacterRun_From.FromCharacterRun("Performs bounded, paginated cue-driven recall over retained episodic, semantic, and procedural Graph links. Returns candidate Content_Identifiers to Attention and Decision_Making; never bypasses inclusion gating or injects bodies directly into Reasoning.")(str, VoidError)
+}
+
+tp UserActionNote mt (Recall_By_Cue) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Recall_By_Cue) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

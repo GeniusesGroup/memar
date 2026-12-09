@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp Observer_Percept in "modules/mind/perception/protocol/percept.observers.kh"
+
+tp Perceive_Response ab {
+	Process_Response
+	Observer_Percept
+}

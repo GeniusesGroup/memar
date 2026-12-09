@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Need_More_Material in "modules/mind/reasoning/protocol/need-more-material.kh"
+
+tp Observer_Need_More_Material ab
+
+tp Get__Need_More_Material mt (Observer_Need_More_Material) () (Need_More_Material)
