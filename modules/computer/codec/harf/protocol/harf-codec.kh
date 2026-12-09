@@ -5,12 +5,12 @@ tp destination_Buffer in "modules/computer/buffer/primitive/destination-buffer.k
 tp err in "modules/process/error/primitive/err.kh"
 
 // Harf_Codec transforms Harf octet sequences between fixed-width (4-octet padded with 0x80)
-// and compressed (variable-width, 0x80 omitted) forms, validates octet framing, and
-// transcodes at external UTF-8 boundaries.
+// and compressed (variable-width, 0x80 omitted) forms and validates each form explicitly.
+// External encoding conversion (e.g., UTF-8) belongs to boundary transcoders rather than
+// coupling Harf's core framing contract to a single external encoding.
 tp Harf_Codec ab
 
 tp Compress mt (Harf_Codec) (in source_Buffer, out destination_Buffer) (err)
 tp Uncompress mt (Harf_Codec) (in source_Buffer, out destination_Buffer) (err)
-tp Validate mt (Harf_Codec) (in source_Buffer) (err)
-tp EncodeToUTF8 mt (Harf_Codec) (in source_Buffer, out destination_Buffer) (err)
-tp DecodeFromUTF8 mt (Harf_Codec) (in source_Buffer, out destination_Buffer) (err)
+tp ValidateCompressed mt (Harf_Codec) (in source_Buffer) (err)
+tp ValidateUncompressed mt (Harf_Codec) (in source_Buffer) (err)
