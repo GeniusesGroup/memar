@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp List_Agent_For in "modules/rights/agency/services/list-agent-for/protocol/list-agent-for.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (List_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("rights/agency")(str, VoidError)
+}
+
+tp Name mt (List_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("list_agent_for")(str, VoidError)
+}
+
+tp Summary mt (List_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("lists outgoing agent_for relations for a user acting as agent")(str, VoidError)
+}
+
+tp Overview mt (List_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("Returns a cursor-paged list of outgoing agent_for relations for the supplied Agent User Identifier. Refuses invalid or stale cursors (Agency_Error_Relation_Cursor_Invalid) and out-of-bounds limits (Agency_Error_Relation_Page_Limit_Invalid). Does not hydrate endpoint User nodes or walk transitive chains.")(str, VoidError)
+}

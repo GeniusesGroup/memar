@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp List_Has_Agent in "modules/rights/agency/services/list-has-agent/protocol/list-has-agent.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (List_Has_Agent) () (str) {
+	CharacterRun_From.FromCharacterRun("rights/agency")(str, VoidError)
+}
+
+tp Name mt (List_Has_Agent) () (str) {
+	CharacterRun_From.FromCharacterRun("list_has_agent")(str, VoidError)
+}
+
+tp Summary mt (List_Has_Agent) () (str) {
+	CharacterRun_From.FromCharacterRun("lists reverse has_agent relations for a principal user")(str, VoidError)
+}
+
+tp Overview mt (List_Has_Agent) () (str) {
+	CharacterRun_From.FromCharacterRun("Returns a cursor-paged list of reverse has_agent relations (agents acting on behalf of the supplied Principal User Identifier). Refuses invalid or stale cursors (Agency_Error_Relation_Cursor_Invalid) and out-of-bounds limits (Agency_Error_Relation_Page_Limit_Invalid). Does not hydrate endpoint User nodes or walk transitive chains.")(str, VoidError)
+}

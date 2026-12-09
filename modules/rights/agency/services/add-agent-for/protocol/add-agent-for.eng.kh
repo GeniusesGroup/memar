@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Add_Agent_For in "modules/rights/agency/services/add-agent-for/protocol/add-agent-for.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Add_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("rights/agency")(str, VoidError)
+}
+
+tp Name mt (Add_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("add_agent_for")(str, VoidError)
+}
+
+tp Summary mt (Add_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("adds one agent_for delegation relation between a principal and an agent")(str, VoidError)
+}
+
+tp Overview mt (Add_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("Adds the directed agent_for relation from Agent User to Principal User bounded by an authorizing Rule Identifier and writes its reverse has_agent edge atomically. Refuses self-delegation (Agency_Error_Relation_Self) and duplicate active relations (Agency_Error_Relation_Already_Exists). Does not evaluate policy rules, grant sub-delegation implicitly, or attach Task or Group membership.")(str, VoidError)
+}

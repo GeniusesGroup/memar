@@ -13,6 +13,6 @@ tp Agency_Relations ab {
 	Container_Count
 }
 
-tp GetAgencyRelation mt (Agency_Relations) (offset ElementIndex) (relation Agency_Relation, err)
+tp Get__Agency_Relation mt (Agency_Relations) (ElementIndex) (Agency_Relation, err)
 
-tp GetNumberOfRelations mt (Agency_Relations) () (count NumberOfElement)
+tp Get__Number_Of_Relations mt (Agency_Relations) () (NumberOfElement)

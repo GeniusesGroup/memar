@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Agency_Error_Relation_Self in "modules/rights/agency/errors/relation-self.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Agency_Error_Relation_Self) () (str) {
+	CharacterRun_From.FromCharacterRun("rights/agency")(str, VoidError)
+}
+
+tp Summary mt (Agency_Error_Relation_Self) () (str) {
+	CharacterRun_From.FromCharacterRun("An agency relation cannot link a user to itself")(str, VoidError)
+}
+
+tp Overview mt (Agency_Error_Relation_Self) () (str) {
+	CharacterRun_From.FromCharacterRun("A Principal User cannot declare an agent_for relation with itself as Agent.")(str, VoidError)
+}

@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp End_Agent_For in "modules/rights/agency/services/end-agent-for/protocol/end-agent-for.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (End_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("rights/agency")(str, VoidError)
+}
+
+tp Name mt (End_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("end_agent_for")(str, VoidError)
+}
+
+tp Summary mt (End_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("ends an active agent_for delegation between a principal and an agent")(str, VoidError)
+}
+
+tp Overview mt (End_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("Ends the active agent_for relation between Agent User and Principal User for the supplied authorizing Rule Identifier, removing both agent_for and has_agent edges atomically. Refuses when no matching active relation exists (Agency_Error_Relation_Not_Found). Does not erase historical Request records or cascade-revoke sub-delegations.")(str, VoidError)
+}

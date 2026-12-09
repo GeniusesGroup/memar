@@ -1,6 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp List_Agents_Response in "modules/rights/agency/services/list-agents/protocol/response.kh"
-
-tp Observer_Response_List_Agents ab
-tp GetResponse mt (Observer_Response_List_Agents) () (response List_Agents_Response)

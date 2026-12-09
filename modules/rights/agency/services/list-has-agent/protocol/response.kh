@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp Agency_Relations in "modules/rights/agency/edges/agent-for/protocol/relations.kh"
+tp Agency_Relation_Page_Cursor in "modules/rights/agency/edges/agent-for/protocol/page-cursor.kh"
+
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp List_Has_Agent_Response ab {
+	Process_Response
+}
+
+tp Get__Agency_Relations mt (List_Has_Agent_Response) () (Agency_Relations)
+
+tp Get__Next_Cursor mt (List_Has_Agent_Response) () (Agency_Relation_Page_Cursor)
+
+tp Has__More mt (List_Has_Agent_Response) () (bool)

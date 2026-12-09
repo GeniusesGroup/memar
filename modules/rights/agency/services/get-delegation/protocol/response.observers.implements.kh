@@ -1,9 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Observer_Response_Get_Delegation in "modules/rights/agency/services/get-delegation/protocol/response.observers.kh"
-tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
-tp Abstractions in "modules/math/type-implements/protocol/abstractions.kh"
-
-tp DeclaredAbstractions mt (Observer_Response_Get_Delegation) () (abstractions Abstractions) {
-	Observer_Response
-}

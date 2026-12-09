@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp User_Identifier in "modules/identity/user/protocol/identifier.kh"
-
-tp Observer_Principal ab
-
-tp GetPrincipal mt (Observer_Principal) () (principal User_Identifier)

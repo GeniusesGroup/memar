@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Accept_Agent_For in "modules/rights/agency/services/accept-agent-for/protocol/accept-agent-for.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Accept_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("rights/agency")(str, VoidError)
+}
+
+tp Name mt (Accept_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("accept_agent_for")(str, VoidError)
+}
+
+tp Summary mt (Accept_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("records an agent's acceptance of an agent_for delegation")(str, VoidError)
+}
+
+tp Overview mt (Accept_Agent_For) () (str) {
+	CharacterRun_From.FromCharacterRun("Records the Agent User's acceptance of a proposed agent_for relation with a Principal User under an authorizing Rule Identifier. Refuses when no matching relation exists (Agency_Error_Relation_Not_Found). Does not create a new delegation or modify the authorizing rule.")(str, VoidError)
+}

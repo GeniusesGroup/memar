@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Agency_Error_Relation_Not_Found in "modules/rights/agency/errors/relation-not-found.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Agency_Error_Relation_Not_Found) () (str) {
+	CharacterRun_From.FromCharacterRun("rights/agency")(str, VoidError)
+}
+
+tp Summary mt (Agency_Error_Relation_Not_Found) () (str) {
+	CharacterRun_From.FromCharacterRun("The agency relation was not found")(str, VoidError)
+}
+
+tp Overview mt (Agency_Error_Relation_Not_Found) () (str) {
+	CharacterRun_From.FromCharacterRun("No matching agent_for relation exists for the supplied Principal, Agent, and authorizing Rule Identifier.")(str, VoidError)
+}

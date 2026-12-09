@@ -1,6 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Grant_Delegation_Response in "modules/rights/agency/services/grant-delegation/protocol/response.kh"
-
-tp Observer_Response_Grant_Delegation ab
-tp GetResponse mt (Observer_Response_Grant_Delegation) () (response Grant_Delegation_Response)

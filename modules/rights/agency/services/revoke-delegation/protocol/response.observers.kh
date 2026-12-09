@@ -1,6 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Revoke_Delegation_Response in "modules/rights/agency/services/revoke-delegation/protocol/response.kh"
-
-tp Observer_Response_Revoke_Delegation ab
-tp GetResponse mt (Observer_Response_Revoke_Delegation) () (response Revoke_Delegation_Response)
