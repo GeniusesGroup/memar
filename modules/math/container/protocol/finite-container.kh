@@ -1,8 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Container in "./container.kh"
-tp FiniteContainer_NumberOfElement in "./cardinality.kh"
-tp Container_Count in "./count.kh"
+tp Container in "modules/math/container/protocol/container.kh"
+tp FiniteContainer_NumberOfElement in "modules/math/container/protocol/cardinality.kh"
+tp Container_Count in "modules/math/container/protocol/count.kh"
 
 tp FiniteContainer ab {
     Container

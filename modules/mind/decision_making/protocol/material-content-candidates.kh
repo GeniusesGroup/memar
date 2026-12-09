@@ -2,10 +2,10 @@
 
 tp Type in "modules/math/type/protocol/type.kh"
 tp Container_GetElement in "modules/math/container/protocol/get-element.kh"
-tp Observer_Container_OccupiedLength in "modules/computer/adt/container/protocol/length.observers.kh"
+tp FiniteContainer_NumberOfElement in "modules/math/container/protocol/cardinality.kh"
 
 tp Material_Content_Candidates ab {
 	Type
 	Container_GetElement
-	Observer_Container_OccupiedLength
+	FiniteContainer_NumberOfElement
 }

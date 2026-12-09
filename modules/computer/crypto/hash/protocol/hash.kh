@@ -68,7 +68,7 @@ tp Hash512 ab
 package hash_p
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	buffer_p "memar/computer/buffer/protocol"
 	capsule_p "memar/computer/type-capsule/protocol"
 	error_p "memar/process/error/protocol"

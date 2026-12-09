@@ -1,10 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Sequence in "./sequence.kh"
-tp Container_Element in "modules/math/container/protocol/element.kh"
+tp sequence in "modules/math/sequence/primitive/sequence.kh"
+tp element in "modules/math/container/primitive/element.kh"
 
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Sequence_SplitByElement ab
 
-tp SplitByElement mt (Sequence_SplitByElement) (el Container_Element) (prefix Sequence, suffix Sequence, err)
+tp SplitByElement mt (Sequence_SplitByElement) (element) (sequence, sequence, err)

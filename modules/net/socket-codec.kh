@@ -5,7 +5,7 @@
 package net
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	buffer_p "memar/computer/buffer/protocol"
 	mediatype_p "memar/identifier/mediatype/protocol"
 	net_p "memar/net/protocol"

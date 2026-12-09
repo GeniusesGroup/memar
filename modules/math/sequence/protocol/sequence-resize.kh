@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Sequence in "./sequence.kh"
-tp Container_Element in "modules/math/container/protocol/element.kh"
-tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp sequence in "modules/math/sequence/primitive/sequence.kh"
+tp element in "modules/math/container/primitive/element.kh"
+tp number_of_element in "modules/math/container/primitive/number-of-element.kh"
 
 tp Sequence_Resize ab
 
-tp Resize mt (Sequence_Resize) (to NumberOfElement, fill Container_Element) (resized Sequence)
+tp Resize mt (Sequence_Resize) (number_of_element, element) (sequence)

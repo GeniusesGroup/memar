@@ -1,9 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Container_Element in "modules/math/container/protocol/element.kh"
-tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
-
-tp err in "modules/process/error/primitive/err.kh"
-
-tp Computer_Container_Replace ab
-tp ReplaceInPlace mt (Computer_Container_Replace) (old Container_Element, new Container_Element, nl NumberOfElement) (err)

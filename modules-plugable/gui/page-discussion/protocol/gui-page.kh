@@ -5,7 +5,7 @@
 package crp
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 
 	comment_p "org/modules/knowledge/content/edges-loop/comment/protocol"
 )

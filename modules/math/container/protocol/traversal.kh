@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp element_index in "modules/math/container/primitive/element-index.kh"
+tp Container_Iterate in "modules/math/container/protocol/iterate.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Container_Traversal ab
+
+tp Iteration mt (Container_Traversal) (element_index, Container_Iterate) (err)

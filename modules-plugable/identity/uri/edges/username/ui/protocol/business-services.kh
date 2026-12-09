@@ -8,8 +8,8 @@ tp User_Identifiers in "modules/identity/user/protocol/identifiers.kh"
 tp Observer_Organization_Identifier in "modules/identity/organization/protocol/identifier.observers.kh"
 tp Observer_User_Identifier in "modules/identity/user/protocol/identifier.observers.kh"
 tp Observer_Username in "modules-plugable/identity/uri/edges/username/ui/protocol/username.observers.kh"
-tp Pagination_Offset_Request in "modules/computer/adt/container/protocol/pagination.kh"
-tp Pagination_Response in "modules/computer/adt/container/protocol/pagination.kh"
+tp Pagination_Offset_Request in "modules/math/pagination/protocol/pagination-offset-request.kh"
+tp Pagination_Offset_Response in "modules/math/pagination/protocol/pagination-offset-response.kh"
 
 tp BS_Register_Request ab {
 	Observer_User_Identifier
@@ -30,10 +30,10 @@ tp BS_FindByUsername_Request ab {
 }
 
 tp BS_FindByUsername_Response ab {
-	Pagination_Response
+	Pagination_Offset_Response
 }
 
-tp UserIDs mt (self BS_FindByUsername_Response) () (identifiers User_Identifiers)
+tp UserIDs mt (BS_FindByUsername_Response) () (identifiers User_Identifiers)
 
 
 tp BS_SendManualVerification_Request ab {

@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Empty in "modules/math/container/protocol/empty.kh"
+tp Container_Accessor in "modules/math/container/protocol/accessor.kh"
+tp Container_Bounds in "modules/math/container/protocol/bounds.kh"
+
+tp READONLY ab {
+    Empty
+    Container_Accessor
+    Container_Bounds
+}

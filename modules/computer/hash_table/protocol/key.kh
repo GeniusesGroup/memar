@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp Equal in "modules/math/boolean/protocol/equal.kh"
+tp Hash64 in "modules/computer/crypto/hash/protocol/hash.kh"
+
+tp HashTable_Key ab {
+    ElementIndex
+    Equal
+    Hash64
+}

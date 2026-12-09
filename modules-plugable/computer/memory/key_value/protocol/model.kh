@@ -5,7 +5,7 @@
 package kv_p
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	error_p "memar/process/error/protocol"
 )
 

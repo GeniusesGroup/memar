@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp queue in "modules/math/queue/primitive/queue.kh"
+tp element in "modules/math/container/primitive/element.kh"
+
+tp Queue_Enqueue ab
+
+tp Enqueue mt (Queue_Enqueue) (element) (queue)

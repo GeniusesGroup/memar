@@ -3,15 +3,15 @@
 tp Process_Request in "modules/process/request/protocol/request.kh"
 tp Observer_Text_Scope in "modules/knowledge/text/protocol/scope.observers.kh"
 tp Observer_Likeness_Signature in "modules-plugable/knowledge/text/likeness/protocol/signature.observers.kh"
-tp Observer_Excluded_Holders in "modules/knowledge/text/protocol/excluded-holders.observers.kh"
-tp Observer_Limit in "modules/computer/adt/container/protocol/pagination.observers.kh"
+tp Observer_Content_Identifiers in "modules/knowledge/content/protocol/identifiers.observers.kh"
+tp Observer_Limit in "modules/math/pagination/protocol/limit.observers.kh"
 tp Observer_Min_Likeness in "modules-plugable/knowledge/text/likeness/protocol/min-likeness.observers.kh"
 
 tp Likeness_Rank_Request ab {
 	Process_Request
 	Observer_Text_Scope
 	Observer_Likeness_Signature
-	Observer_Excluded_Holders
+	Observer_Content_Identifiers
 	Observer_Limit
 	Observer_Min_Likeness
 }

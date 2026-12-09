@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Array in "modules/math/array/protocol/array.kh"
+tp BoundedFiniteContainer in "modules/math/container/protocol/bounded-finite-container.kh"
+
+tp Array_Dynamic ab {
+    Array
+    BoundedFiniteContainer
+}

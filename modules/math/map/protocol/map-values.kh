@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp array_dynamic in "modules/math/array/primitive/array-dynamic.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Map_Values ab
+
+tp Values mt (Map_Values) () (array_dynamic, err)

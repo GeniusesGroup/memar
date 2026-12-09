@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp number_of_element in "modules/math/container/primitive/number-of-element.kh"
+
+tp Container_Bounds ab
+
+tp GetMinimumNumberOfElement mt (Container_Bounds) () (number_of_element)
+tp GetMaximumNumberOfElement mt (Container_Bounds) () (number_of_element)

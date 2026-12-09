@@ -5,7 +5,7 @@
 package http
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	buffer_p "memar/computer/buffer/protocol"
 	http_p "memar/libgo/net/http/protocol"
 	error_p "memar/process/error/protocol"
@@ -19,7 +19,7 @@ type body struct {
 	body http_p.Body
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (b *body) Init() (err error_p.Error)   { return }
 func (b *body) Reinit() (err error_p.Error) { b.body = nil; return }
 func (b *body) Deinit() (err error_p.Error) { return }

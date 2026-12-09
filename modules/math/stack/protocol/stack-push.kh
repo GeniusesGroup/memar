@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp stack in "modules/math/stack/primitive/stack.kh"
+tp element in "modules/math/container/primitive/element.kh"
+
+tp Stack_Push ab
+
+tp Push mt (Stack_Push) (element) (stack)

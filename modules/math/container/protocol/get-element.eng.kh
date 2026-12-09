@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Container_GetElement in "./get-element.kh"
+tp Container_GetElement in "modules/math/container/protocol/get-element.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Container_GetElement) () (str) {

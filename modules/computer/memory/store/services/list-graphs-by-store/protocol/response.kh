@@ -3,11 +3,11 @@
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp Observer_Store_Graph_Identifiers in "./identifiers.observers.kh"
 tp Observer_Store_Graph_Catalog_Revision in "./revision.observers.kh"
-tp Observer_Next_Store_Graph_Catalog_Cursor in "./next-cursor.observers.kh"
+tp Pagination_Cursor_Response in "modules/math/pagination/protocol/pagination-cursor-response.kh"
 
 tp List_Graphs_By_Store_Response ab {
 	Process_Response
 	Observer_Store_Graph_Identifiers
 	Observer_Store_Graph_Catalog_Revision
-	Observer_Next_Store_Graph_Catalog_Cursor
+	Pagination_Cursor_Response
 }

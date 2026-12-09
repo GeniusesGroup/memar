@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Sequence_Sort in "./sequence-sort.kh"
+tp Sequence_Sort in "modules/math/sequence/protocol/sequence-sort.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Sequence_Sort) () (str) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (Sequence_Sort) () (str) {
 }
 
 tp DevActionNote mt (Sequence_Sort) () (str) {
-    CharacterRun_From.FromCharacterRun("An in-place computer sort is a realization effect, not this pure transformation.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

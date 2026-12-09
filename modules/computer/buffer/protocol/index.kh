@@ -7,7 +7,7 @@ tp Buffer_Index ab
 package buffer_p
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 )
 
 type Index = container_p.ElementIndex

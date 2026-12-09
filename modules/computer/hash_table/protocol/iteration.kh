@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Iterator in "modules/computer/hash_table/protocol/iterator.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp HashTable_Iteration ab
+tp Iteration mt (HashTable_Iteration) (Iterator) (err)

@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Container_Add in "modules/math/container/protocol/add.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Container_Add) () (str) {
+    CharacterRun_From.FromCharacterRun("Container-chosen element insertion.")(str, VoidError)
+}
+
+tp Summary mt (Container_Add) () (str) {
+    CharacterRun_From.FromCharacterRun("Add places an element into the Container at a position chosen by the Container's own structure, distinct from Sequence Append.")(str, VoidError)
+}

@@ -1,23 +1,23 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Error in "modules/process/error/protocol/error.kh"
 tp Timer in "modules/time/timer/protocol/timer.kh"
 tp Timing in "modules/time/timer/protocol/timing.kh"
 tp Type in "modules/math/type/protocol/type.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 tp Timing_Heap cp {
     Type
 }
 
 //memar:impl memar/time/timer/protocol.Timing
-tp AddTimer mt (self Timing_Heap) (t Timer) (err Error)
+tp AddTimer mt (Timing_Heap) (t Timer) (err)
 
 // TODO(go-migrate):
 /*
 package timer
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	error_p "memar/process/error/protocol"
 )
 
@@ -50,12 +50,12 @@ func (self *timingHeap) Deinit() (err error_p.Error) {
 	return
 }
 
-//memar:impl memar/computer/adt/container/protocol.Field_LastElementIndex
+//memar:impl memar/math/container/protocol.Field_LastElementIndex
 func (self *timingHeap) LastElementIndex() container_p.ElementIndex {
 	return container_p.ElementIndex(self.OccupiedLength() - 1)
 }
 
-//memar:impl memar/computer/adt/protocol.OccupiedLength
+//memar:impl memar/math/container/protocol.OccupiedLength
 func (self *timingHeap) OccupiedLength() int /* container_p.NumberOfElement * / { return len(self.timers) }
 
 func (self *timingHeap) Append(b timerBucketHeap) { self.timers = append(self.timers, b) }

@@ -13,5 +13,6 @@ Rules for the conditions a type and the code that declares it are held to. The g
 | [Structure Is Fixed by Definition](./structure-is-fixed-by-definition/structure-is-fixed-by-definition.md) | When structure may come into being | Governance | Running system executes definition; no runtime structure minting |
 | [Identity at Definition Time](./identity-at-definition-time/identity-at-definition-time.md) | Where concept identity lives | Governance | Identity from the Type alone at definition time; not as runtime data |
 | [Categories Are Roles, Not a Hierarchy](./categories-are-roles-not-a-hierarchy/categories-are-roles-not-a-hierarchy.md) | Type roles, inheritance, and conformance | Governance | Roles remain distinct; explicit inheritance preserves identity; Abstraction conformance is separate |
+| [Observer and Mutator](./observer-mutator/observer-mutator.md) | Observer_X / Mutator_X protocol families | Governance | Command–query separation; Get__/Set__ naming; companion observer/mutator units |
 
 The Rule is governance-tier and is enforced by no check this repository runs today; an organization adopting this repository's Rules may keep, relax, or replace it without forking anything.

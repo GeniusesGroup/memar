@@ -5,7 +5,7 @@
 package device_p
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	request_p "memar/process/request/protocol"
 )
 
@@ -16,6 +16,6 @@ type Service_Signal_Find_Request interface {
 
 type Service_Signal_Find_Response interface {
 	request_p.Field_RequestIDs
-	container_p.Pagination_Response
+	container_p.Pagination_Offset_Response
 }
 */

@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Container_Bounds in "modules/math/container/protocol/bounds.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Container_Bounds) () (str) {
+    CharacterRun_From.FromCharacterRun("Minimum and maximum cardinality bounds of a Container.")(str, VoidError)
+}
+
+tp Summary mt (Container_Bounds) () (str) {
+    CharacterRun_From.FromCharacterRun("Reports the declared lower and upper NumberOfElement bounds for a bounded Container.")(str, VoidError)
+}

@@ -7,7 +7,7 @@ package http_headers
 import (
 	"strconv"
 
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 )
 
 // ContentLength read all value about content in header

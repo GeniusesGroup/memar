@@ -10,7 +10,7 @@ import (
 	cts "memar/codec/compress-types"
 	compress_p "memar/codec/compress/protocol"
 	codec_p "memar/codec/protocol"
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	"memar/computer/buffer"
 	buffer_p "memar/computer/buffer/protocol"
 	"memar/libgo/net/http"
@@ -28,7 +28,7 @@ type incomeBody struct {
 	transferEncoding http_headers.TransferEncodings
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (b *incomeBody) Init(buf buffer_p.Buffer, h *http.Header) (err error_p.Error) {
 	b.buf = buf
 	b.contentLength = h.ContentLength()

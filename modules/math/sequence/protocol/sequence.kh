@@ -1,24 +1,25 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp FiniteContainer in "modules/math/container/protocol/finite-container.kh"
-tp Sequence_Head in "./sequence-head.kh"
-tp Sequence_Tail in "./sequence-tail.kh"
-tp Sequence_Reverse in "./sequence-reverse.kh"
-tp Sequence_Concat in "./sequence-concat.kh"
-tp Sequence_SplitAt in "./sequence-split-at.kh"
-tp Sequence_LastIndex in "./sequence-last-index.kh"
-tp Sequence_IndexOf in "./sequence-index-of.kh"
-tp Sequence_LastIndexOf in "./sequence-last-index-of.kh"
-tp Sequence_Sort in "./sequence-sort.kh"
-tp Sequence_Compare in "./sequence-compare.kh"
-tp Sequence_SplitByElement in "./sequence-split-by-element.kh"
-tp Sequence_Append in "./sequence-append.kh"
-tp Sequence_Prepend in "./sequence-prepend.kh"
-tp Sequence_Insert in "./sequence-insert.kh"
-tp Sequence_Delete in "./sequence-delete.kh"
-tp Sequence_Replace in "./sequence-replace.kh"
-tp Sequence_Shift in "./sequence-shift.kh"
-tp Sequence_Resize in "./sequence-resize.kh"
+tp Sequence_Head in "modules/math/sequence/protocol/sequence-head.kh"
+tp Sequence_Tail in "modules/math/sequence/protocol/sequence-tail.kh"
+tp Sequence_Reverse in "modules/math/sequence/protocol/sequence-reverse.kh"
+tp Sequence_Concat in "modules/math/sequence/protocol/sequence-concat.kh"
+tp Sequence_SplitAt in "modules/math/sequence/protocol/sequence-split-at.kh"
+tp Sequence_LastIndex in "modules/math/sequence/protocol/sequence-last-index.kh"
+tp Sequence_IndexOf in "modules/math/sequence/protocol/sequence-index-of.kh"
+tp Sequence_LastIndexOf in "modules/math/sequence/protocol/sequence-last-index-of.kh"
+tp Sequence_Sort in "modules/math/sequence/protocol/sequence-sort.kh"
+tp Sequence_Compare in "modules/math/sequence/protocol/sequence-compare.kh"
+tp Sequence_SplitByElement in "modules/math/sequence/protocol/sequence-split-by-element.kh"
+tp Sequence_Append in "modules/math/sequence/protocol/sequence-append.kh"
+tp Sequence_Prepend in "modules/math/sequence/protocol/sequence-prepend.kh"
+tp Sequence_Insert in "modules/math/sequence/protocol/sequence-insert.kh"
+tp Sequence_Delete in "modules/math/sequence/protocol/sequence-delete.kh"
+tp Sequence_Replace in "modules/math/sequence/protocol/sequence-replace.kh"
+tp Sequence_Shift in "modules/math/sequence/protocol/sequence-shift.kh"
+tp Sequence_Resize in "modules/math/sequence/protocol/sequence-resize.kh"
+tp Sequence_RemoveLast in "modules/math/sequence/protocol/sequence-remove-last.kh"
 
 tp Sequence ab {
     FiniteContainer
@@ -40,4 +41,5 @@ tp Sequence ab {
     Sequence_Replace
     Sequence_Shift
     Sequence_Resize
+    Sequence_RemoveLast
 }

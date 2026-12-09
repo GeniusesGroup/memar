@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp NumberOfElement in "./number-of-element.kh"
+tp number_of_element in "modules/math/container/primitive/number-of-element.kh"
 
 tp FiniteContainer_NumberOfElement ab
 
-tp GetNumberOfElement mt (FiniteContainer_NumberOfElement) () (ne NumberOfElement)
+tp GetNumberOfElement mt (FiniteContainer_NumberOfElement) () (number_of_element)

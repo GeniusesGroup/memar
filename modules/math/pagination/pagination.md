@@ -19,7 +19,7 @@ Pagination is a mathematical relation over an ordered enumeration. It does not s
 ## Explanation
 
 ### Ordinal path
-Offset is the number of enumeration elements preceding the start of a portion. It is a boundary, not an ElementIndex: it may equal or exceed the enumeration's cardinality. Limit is the maximum number of elements returned in one portion. Both compose the shared finite NumberOfElement measure from Math/Container, but they have distinct roles. Zero Limit denotes an empty portion.
+Offset is the number of enumeration elements preceding the start of a portion. It is a boundary, not an ElementIndex: it may equal or exceed the enumeration's cardinality. Limit is the maximum number of elements returned in one portion. Both compose the shared finite NumberOfElement measure from Math/Container, but they have distinct roles. Zero Limit denotes an empty portion. The abstractions live under `protocol/`; the value roles that realize them are `offset` and `limit` under `primitive/`, so callers can name a concrete Offset or Limit value without inventing a second measure.
 
 Pagination_Offset_Request observes Offset and Limit. If Offset is at or beyond the enumeration's cardinality, the requested portion is empty. Offset equal to the cardinality denotes the terminal boundary.
 

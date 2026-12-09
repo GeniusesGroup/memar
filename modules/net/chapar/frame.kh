@@ -5,7 +5,7 @@
 package chapar
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	net_p "memar/net/protocol"
 	error_p "memar/process/error/protocol"
 )
@@ -14,7 +14,7 @@ type Frame []byte
 
 // Init initialize new unicast||broadcast frame.
 //
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (f *Frame) Init(path []byte) (err error_p.Error) {
 	var pathLen byte = byte(len(path))
 	if pathLen == 0 {

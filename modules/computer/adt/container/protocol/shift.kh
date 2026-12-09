@@ -1,8 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Container_Element in "modules/math/container/protocol/element.kh"
-
-tp err in "modules/process/error/primitive/err.kh"
-
-tp Computer_LinearContainer_Shift ab
-tp ShiftInPlace mt (Computer_LinearContainer_Shift) () (el Container_Element, err)

@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+
+tp element_index vr { ElementIndex }

@@ -1,11 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Sequence in "./sequence.kh"
-tp ElementIndex in "modules/math/container/protocol/element-index.kh"
-tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp sequence in "modules/math/sequence/primitive/sequence.kh"
+tp element_index in "modules/math/container/primitive/element-index.kh"
+tp number_of_element in "modules/math/container/primitive/number-of-element.kh"
 
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Sequence_Delete ab
 
-tp Delete mt (Sequence_Delete) (index ElementIndex, count NumberOfElement) (reduced Sequence, err)
+tp Delete mt (Sequence_Delete) (element_index, number_of_element) (sequence, err)

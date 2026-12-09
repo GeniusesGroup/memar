@@ -7,7 +7,7 @@ tp Buffer_Length ab
 package buffer_p
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 )
 
 type Length = container_p.NumberOfElement

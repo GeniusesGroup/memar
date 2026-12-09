@@ -4,13 +4,18 @@ tp Observer_Buffer_Indexes in "modules/computer/buffer/protocol/index.observers.
 tp Observer_Buffer_Lengths in "modules/computer/buffer/protocol/length.observers.kh"
 tp Mutator_Indexes in "modules/computer/buffer/protocol/index.mutators.kh"
 tp Capsule_LifeCycle in "modules/math/type-capsule/protocol/life_cycle.kh"
-tp Compare in "modules/computer/adt/container/protocol/compare.kh"
-tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
-tp Concat_Computer_Buffer in "modules/computer/adt/container/protocol/concat.kh"
-tp Replace_Elements_Computer_Buffer in "modules/computer/adt/container/protocol/replace-elements.kh"
+tp Computer_Buffer_Compare in "./compare.kh"
+tp ComparisonOperator in "modules/math/boolean/protocol/comparison-operator.kh"
+tp Ordering in "modules/math/boolean/protocol/ordering.kh"
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp Concat_Computer_Buffer in "modules/computer/buffer/protocol/concat-computer-buffer.kh"
+tp Replace_Elements_Computer_Buffer in "modules/computer/buffer/protocol/replace-elements-computer-buffer.kh"
 tp Type in "modules/math/type/protocol/type.kh"
-tp Clone_Computer_Buffer in "modules/computer/adt/marker/protocol/clone.kh"
-tp Copy_Computer_Buffer in "modules/computer/adt/marker/protocol/copy.kh"
+tp Clone_Computer_Buffer in "modules/computer/memory/lifecycle/protocol/clone.kh"
+tp Copy_Computer_Buffer in "modules/computer/memory/lifecycle/protocol/copy.kh"
+tp order in "modules/math/boolean/primitive/order.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 // In computer science, a data buffer (or just buffer) is a region of a memory used to store data temporarily
 // while it is being moved from one place to another.
@@ -19,7 +24,7 @@ tp Copy_Computer_Buffer in "modules/computer/adt/marker/protocol/copy.kh"
 //
 // Other frameworks:
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
-tp Compare mt (self Computer_Buffer) (with Computer_Buffer) (n NumberOfElement)
+tp Compare mt (Computer_Buffer) (Computer_Buffer, ComparisonOperator) (order, err)
 
 tp Computer_Buffer ab {
     Type
@@ -27,7 +32,7 @@ tp Computer_Buffer ab {
     Observer_Buffer_Indexes
     Mutator_Indexes
     Observer_Buffer_Lengths
-    Compare
+    Computer_Buffer_Compare
     Concat_Computer_Buffer
     Replace_Elements_Computer_Buffer
 // If source is a `Split` result, no copy action need and just increase buffer write index.
@@ -40,8 +45,8 @@ tp Computer_Buffer ab {
 package buffer_p
 
 import (
-	container_p "memar/computer/adt/container/protocol"
-	marker_p "memar/computer/adt/marker/protocol"
+	container_p "memar/math/container/protocol"
+	marker_p "memar/computer/memory/lifecycle/protocol"
 	capsule_p "memar/computer/type-capsule/protocol"
 	datatype_p "memar/computer/datatype/protocol"
 )

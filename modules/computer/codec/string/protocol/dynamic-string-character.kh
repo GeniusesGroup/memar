@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String_Character in "./string-character.kh"
+
+tp Dynamic_String_Character ab {
+    String_Character
+}

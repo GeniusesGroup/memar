@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Offset in "modules/math/pagination/protocol/offset.kh"
-tp Sequence in "./sequence.kh"
+tp offset in "modules/math/pagination/primitive/offset.kh"
+tp sequence in "modules/math/sequence/primitive/sequence.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Sequence_SplitAt ab
 
-tp SplitAt mt (Sequence_SplitAt) (offset Offset) (prefix Sequence, suffix Sequence, err)
+tp SplitAt mt (Sequence_SplitAt) (offset) (sequence, sequence, err)

@@ -1,12 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Container_Element in "modules/math/container/protocol/element.kh"
-tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp element in "modules/math/container/primitive/element.kh"
+tp element_index in "modules/math/container/primitive/element-index.kh"
 
-tp Limit in "modules/math/pagination/protocol/limit.kh"
-tp Offset in "modules/math/pagination/protocol/offset.kh"
+tp limit in "modules/math/pagination/primitive/limit.kh"
+tp offset in "modules/math/pagination/primitive/offset.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Sequence_IndexOf ab
 
-tp Index mt (Sequence_IndexOf) (el Container_Element, offset Offset, limit Limit) (index ElementIndex, err)
+tp Index mt (Sequence_IndexOf) (element, offset, limit) (element_index, err)

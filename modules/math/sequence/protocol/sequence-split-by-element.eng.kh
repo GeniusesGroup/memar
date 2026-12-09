@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Sequence_SplitByElement in "./sequence-split-by-element.kh"
+tp Sequence_SplitByElement in "modules/math/sequence/protocol/sequence-split-by-element.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Sequence_SplitByElement) () (str) {

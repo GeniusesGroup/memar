@@ -3,11 +3,11 @@
 tp SRPC_Frame in "modules/net/srpc/protocol/frame.kh"
 tp Observer_Stream_Identifier in "modules/net/srpc/protocol/stream.observers.kh"
 tp SRPC_Payload in "modules/net/srpc/protocol/payload.kh"
-tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 
 tp SRPC_Frame_Data ab {
     SRPC_Frame
     Observer_Stream_Identifier
     SRPC_Payload
 }
-tp Offset mt (self SRPC_Frame_Data) () (offset NumberOfElement)
+tp Offset mt (SRPC_Frame_Data) () (offset NumberOfElement)

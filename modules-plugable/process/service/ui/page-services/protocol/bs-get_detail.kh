@@ -5,7 +5,7 @@
 package service_p
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 
 	org_p "org/modules/identity/organization/protocol"
 )

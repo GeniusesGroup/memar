@@ -7,7 +7,7 @@ package buffer
 import (
 	"io"
 
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	buffer_p "memar/computer/buffer/protocol"
 
 	// compress_errs "memar/codec/compress/errors"
@@ -24,7 +24,7 @@ type ComDecom struct {
 	readLen int
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (r *ComDecom) Init(mt mediatype_p.MediaType, ct compress_p.CompressType) (err error_p.Error) {
 	r.mt = mt
 	r.ct = ct

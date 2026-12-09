@@ -7,7 +7,7 @@ package http_v1
 import (
 	"strings"
 
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	"memar/computer/buffer/byteslice/convert"
 	buffer_p "memar/computer/buffer/protocol"
 	"memar/libgo/net/http"
@@ -20,7 +20,7 @@ type Header struct {
 	*http.Header
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (h *Header) Init(header *http.Header) (err error_p.Error) {
 	h.Header = header
 	return

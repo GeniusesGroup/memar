@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Array_Dynamic in "modules/math/array/protocol/dynamic.kh"
+
+tp array_dynamic vr { Array_Dynamic }

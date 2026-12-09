@@ -9,7 +9,7 @@ import (
 	egzip "compress/gzip"
 	"io"
 
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	buffer_p "memar/computer/buffer/protocol"
 	"memar/codec/compress"
 	compress_errs "memar/codec/compress/errors"
@@ -25,7 +25,7 @@ type Compressor struct {
 	compressedData []byte
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (c *Compressor) Init(raw codec_p.Codec, options compress.Options) (err error_p.Error) {
 	c.source = raw
 	c.options = options

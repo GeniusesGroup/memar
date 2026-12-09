@@ -1,38 +1,43 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Dynamic_String_Character in "modules/computer/adt/array/protocol/dynamic.kh"
-tp Compare in "modules/computer/adt/container/protocol/compare.kh"
-tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
-tp Concat_String in "modules/computer/adt/container/protocol/concat.kh"
-tp Split_Element_String_String_Character in "modules/computer/adt/container/protocol/split-element.kh"
-tp Split_Offset_String_String_Character in "modules/computer/adt/container/protocol/split-offset.kh"
-tp Logic_Equivalence in "modules/math/logic/protocol/equivalence.kh"
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Clone_String in "modules/computer/adt/marker/protocol/clone.kh"
-tp Copy_String in "modules/computer/adt/marker/protocol/copy.kh"
+tp Dynamic_String_Character in "./dynamic-string-character.kh"
+tp ComparisonOperator in "modules/math/boolean/protocol/comparison-operator.kh"
+tp Ordering in "modules/math/boolean/protocol/ordering.kh"
+
+tp Concat_String in "modules/computer/codec/string/protocol/concat-string.kh"
+tp Split_Element_String_String_Character in "modules/computer/codec/string/protocol/split-element-string-character.kh"
+tp Split_Offset_String_String_Character in "modules/computer/codec/string/protocol/split-offset-string-character.kh"
+tp Equal in "modules/math/boolean/protocol/equal.kh"
+
+tp Clone_String in "modules/computer/memory/lifecycle/protocol/clone.kh"
+tp Copy_String in "modules/computer/memory/lifecycle/protocol/copy.kh"
 tp String_CharacterEncoding in "modules/computer/codec/string/protocol/character-encoding.kh"
 tp Join in "modules/computer/codec/string/protocol/join.kh"
 
-tp Compare mt (String) (str) (NumberOfElement)
-
-tp Equivalence mt (String) (str) (Boolean)
-
-tp str in "../primitive/str.kh"
+tp order in "modules/math/boolean/primitive/order.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp String ab {
     Dynamic_String_Character
     Clone_String
     Copy_String
-    Compare
     Concat_String
     Join
+	// Join[String]
     Split_Element_String_String_Character
     Split_Offset_String_String_Character
-    Logic_Equivalence
+    Equal
 }
+
 tp String_CharacterEncoding_String mt (String) () (String_CharacterEncoding)
 
 tp CharacterEncoding mt (String) () (String_CharacterEncoding)
+
+tp Compare mt (String) (str, ComparisonOperator) (order, err)
+
+tp Equivalence mt (String) (str) (bool)
 
 // TODO(go-migrate):
 /*
@@ -44,7 +49,5 @@ import (
 
 type String interface {
 	// Buffer() buffer_p.Buffer
-
-	// Join[String]
 }
 */

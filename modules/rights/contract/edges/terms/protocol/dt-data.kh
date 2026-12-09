@@ -1,13 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-
 tp Observer_Contract_Terms_Module in "modules/rights/contract/edges/terms/protocol/contract-terms-module.observers.kh"
 
 tp Observer_Contract_Terms_Value in "modules/rights/contract/edges/terms/protocol/contract-terms-value.observers.kh"
 
 tp Observer_Contract_Terms_Label in "modules/rights/contract/edges/terms/protocol/contract-terms-label.observers.kh"
 
-tp Array_Dynamic in "modules/computer/adt/array/protocol/dynamic.kh"
+tp Array_Dynamic in "modules/math/array/protocol/dynamic.kh"
 
 tp ContractTermsData ab {
 	Observer_Contract_Terms_Label

@@ -7,7 +7,7 @@ package buffer
 import (
 	"fmt"
 
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 )
 
 // smallBufferSize is an initial allocation minimal capacity.

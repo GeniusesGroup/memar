@@ -5,7 +5,7 @@ Start Date: 2026-09-29
 ID: "497400"
 ---
 # Method Verb Phrases
-This is the rule for the shape a method name takes when the name must state what the method does without reading the comment or body. It is a governance rule of this repository, companion to the [receiver method names rule](../receiver-method-names/receiver-method-names.md) (which governs whether a method keeps a bare name) and the [observer and mutator rule](../../../../modules/computer/adt/rules/observer-mutator/observer-mutator.md) (which governs `Observer_X` / `Mutator_X` accessor and mutator naming; the Get/Set question here applies outside those families).
+This is the rule for the shape a method name takes when the name must state what the method does without reading the comment or body. It is a governance rule of this repository, companion to the [receiver method names rule](../receiver-method-names/receiver-method-names.md) (which governs whether a method keeps a bare name) and the [observer and mutator rule](../../../../modules/math/type/rules/observer-mutator/observer-mutator.md) (which governs `Observer_X` / `Mutator_X` accessor and mutator naming; the Get/Set question here applies outside those families).
 
 ## The rule
 A method name is a verb phrase: it names an action — a verb or verbal head — applied to the concepts named in the rest of the phrase. A bare noun or noun phrase alone is not a method name; the reader should know what the method does from the name alone.
@@ -20,7 +20,7 @@ A generic `Read` on a `Field_X` accessor is not recommended: when one abstractio
 
 ### Examples — good
 ```khayyam
-tp Elapsed mt (Time) () (Duration)
+tp Elapsed mt (Time_Point) () (Duration)
 tp ApplyTimeout mt (AppConfig) (Duration) (Error)
 tp IsEmpty mt (Container) () (Boolean)
 ```
@@ -28,7 +28,7 @@ tp IsEmpty mt (Container) () (Boolean)
 ### Examples — bad
 ```khayyam
 tp Scheme mt (Field_Scheme) () (URI_Scheme)      // noun only — action unclear
-tp Time mt (Field_Time) () (Time)                // noun only
+tp Time mt (Field_Time) () (Time_Point)                // noun only
 ```
 
 ## Research

@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Container_Assignment in "modules/math/container/protocol/assignment.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Container_Assignment) () (str) {
+    CharacterRun_From.FromCharacterRun("Value-assignment surface of a Container.")(str, VoidError)
+}
+
+tp Summary mt (Container_Assignment) () (str) {
+    CharacterRun_From.FromCharacterRun("Composes SetElement, SetElements, Replace, and ReplaceElements for producing updated Container assignments.")(str, VoidError)
+}

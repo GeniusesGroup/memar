@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Container_Count in "./count.kh"
+tp Container_Count in "modules/math/container/protocol/count.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Container_Count) () (str) {

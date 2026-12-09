@@ -1,10 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Container_Element in "./element.kh"
-tp NumberOfElement in "./number-of-element.kh"
+tp element in "modules/math/container/primitive/element.kh"
+tp number_of_element in "modules/math/container/primitive/number-of-element.kh"
 
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Container_Count ab
 
-tp Count mt (Container_Count) (el Container_Element) (ne NumberOfElement, err)
+tp Count mt (Container_Count) (element) (number_of_element, err)

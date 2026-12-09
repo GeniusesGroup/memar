@@ -14,7 +14,7 @@ tp Summary mt (Text_Tokens) () (str) {
 }
 
 tp Overview mt (Text_Tokens) () (str) {
-    CharacterRun_From.FromCharacterRun("Element access comes from Container_GetElement. Sequence length comes from Observer_Container_OccupiedLength. Container_Count is not a replacement for sequence length because it counts the occurrences of a supplied element.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Element access comes from Container_GetElement. Sequence length comes from FiniteContainer_NumberOfElement. Container_Count is not a replacement for sequence length because it counts the occurrences of a supplied element.")(str, VoidError)
 }
 
 tp UserActionNote mt (Text_Tokens) () (str) {

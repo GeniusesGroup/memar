@@ -7,7 +7,7 @@ package http_headers
 import (
 	"strings"
 
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	"memar/computer/buffer/byteslice/convert"
 	http_p "memar/libgo/net/http/protocol"
 	error_p "memar/process/error/protocol"

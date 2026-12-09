@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp element_index in "modules/math/container/primitive/element-index.kh"
+tp map_key in "modules/math/map/primitive/key.kh"
+tp element in "modules/math/container/primitive/element.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Map_Iterator ab
+
+tp Iterate mt (Map_Iterator) (element_index, map_key, element) (err)

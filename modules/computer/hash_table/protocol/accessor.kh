@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp element in "modules/math/container/primitive/element.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp HashTable_Key in "modules/computer/hash_table/protocol/key.kh"
+
+tp HashTable_Accessor ab
+
+tp Get mt (HashTable_Accessor) (HashTable_Key) (element, err)
+tp Put mt (HashTable_Accessor) (HashTable_Key, element) (err)
+tp Remove mt (HashTable_Accessor) (HashTable_Key) (err)

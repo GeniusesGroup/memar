@@ -39,7 +39,7 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
   ["modules/time/duration/nano-in-second.kh", "accept"],
   ["modules/math/type/protocol/identifiers.kh", "accept"],
   ["modules/math/type/protocol/types.kh", "accept"],
-  ["modules/computer/adt/hash_table/protocol/accessor.kh", "accept"],
+  ["modules/computer/hash_table/protocol/accessor.kh", "accept"],
   ["modules/net/srpc/protocol/srpc.kh", "accept"],
   ["modules/math/number/primitive/r32.kh", "accept"],
 ];

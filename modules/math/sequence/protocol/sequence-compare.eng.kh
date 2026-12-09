@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Sequence_Compare in "./sequence-compare.kh"
+tp Sequence_Compare in "modules/math/sequence/protocol/sequence-compare.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Sequence_Compare) () (str) {

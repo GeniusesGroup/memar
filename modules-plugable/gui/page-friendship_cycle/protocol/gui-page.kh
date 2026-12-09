@@ -5,7 +5,7 @@
 package fcpp
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 
 	user_p "org/modules/identity/user/protocol"
 	label_p "org/modules/knowledge/label/protocol"

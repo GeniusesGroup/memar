@@ -5,7 +5,7 @@
 package tcp
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	error_p "memar/process/error/protocol"
 )
 
@@ -20,7 +20,7 @@ type recv struct {
 	// TODO::: not in order segments
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (r *recv) Init() (err error_p.Error) {
 	// TODO:::
 	return

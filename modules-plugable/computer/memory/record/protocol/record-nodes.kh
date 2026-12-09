@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
-tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
 tp Record_ID in "modules-plugable/computer/memory/record/protocol/record-id.kh"
 tp Record_NodesAnswer in "modules-plugable/computer/memory/record/protocol/record-nodes-answer.kh"
 
@@ -9,6 +9,6 @@ tp Record_Nodes ab {
     Record_NodesAnswer
 }
 
-tp GetID mt (self Record_Nodes) (position Container_ElementIndex) (id Record_ID)
+tp GetID mt (Record_Nodes) (position ElementIndex) (id Record_ID)
 
-tp GetCount mt (self Record_Nodes) () (count NumberOfElement)
+tp GetCount mt (Record_Nodes) () (count NumberOfElement)

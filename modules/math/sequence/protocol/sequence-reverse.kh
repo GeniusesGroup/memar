@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Sequence in "./sequence.kh"
+tp sequence in "modules/math/sequence/primitive/sequence.kh"
 
 tp Sequence_Reverse ab
 
-tp Reverse mt (Sequence_Reverse) () (reversed Sequence)
+tp Reverse mt (Sequence_Reverse) () (sequence)

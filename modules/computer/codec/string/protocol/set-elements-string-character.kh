@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Character in "modules/computer/codec/character/protocol/character.kh"
+tp element_index in "modules/math/container/primitive/element-index.kh"
+tp number_of_element in "modules/math/container/primitive/number-of-element.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp SetElements_String_Character ab
+tp Container_SetElements_String_Character_SetElements mt (SetElements_String_Character) (element_index, Character) (number_of_element, err)

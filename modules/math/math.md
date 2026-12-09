@@ -37,7 +37,7 @@ A concept belongs under `modules/math/` when its subject is a mathematical objec
 
 The shared [Container](container/container.md) position model is mathematical. A shape selects a position domain, and each ElementIndex is a position in that domain. A memory address can itself be an ElementIndex in the whole-memory shape; a bounded region may instead use local positions and define their mapping to addresses. The fact that a computer uses a position for memory access does not change the mathematical role of that position.
 
-A [Sequence](sequence/sequence.md) is a finite ordinal-indexed structure. An [Array](array/array.md) is a finite family over a Cartesian product of position domains. A [Map](map/map.md) is a key-to-value function. Their mathematical contracts are independent of whether a computer realizes them with a contiguous array, linked storage, hashing, a ring buffer, or another representation. Physical layout, allocation, capacity, and computer effects belong to the realizing modules.
+A [Sequence](sequence/sequence.md) is a finite ordinal-indexed structure. An [Array](array/array.md) is a finite family over a Cartesian product of position domains. A [Map](map/map.md) is a key-to-value function. Their mathematical contracts are independent of whether a computer realizes them with a contiguous array, linked storage, hashing, a ring buffer, or another representation. Bounded finite cardinality (capacity and available count) is part of Math Container. Physical layout, allocation, atomic access, memory-window effects, and Copy/Clone/Move belong to the realizing Computer modules.
 
 A concept does not move to Math merely because numbers encode or measure it:
 - a span or an instant of time belongs to `modules/time/` (`modules/time/README.md`);

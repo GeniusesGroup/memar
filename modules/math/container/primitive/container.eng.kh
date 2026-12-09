@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp container in "modules/math/container/primitive/container.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (container) () (str) {
+    CharacterRun_From.FromCharacterRun("Variable role for a Container value.")(str, VoidError)
+}
+
+tp Summary mt (container) () (str) {
+    CharacterRun_From.FromCharacterRun("The variable role carrying a Container abstraction in signatures and fields.")(str, VoidError)
+}

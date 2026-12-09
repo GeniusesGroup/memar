@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp map in "modules/math/map/primitive/map.kh"
+tp map_key in "modules/math/map/primitive/key.kh"
+tp element in "modules/math/container/primitive/element.kh"
+
+tp Map_Put ab
+
+tp Put mt (Map_Put) (map_key, element) (map)

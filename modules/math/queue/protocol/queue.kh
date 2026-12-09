@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Queue_Enqueue in "modules/math/queue/protocol/queue-enqueue.kh"
+tp Queue_Dequeue in "modules/math/queue/protocol/queue-dequeue.kh"
+tp Queue_Peek in "modules/math/queue/protocol/queue-peek.kh"
+
+tp Queue ab {
+    Queue_Enqueue
+    Queue_Dequeue
+    Queue_Peek
+}

@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	error_p "memar/process/error/protocol"
 	"memar/time/duration"
 )
@@ -39,7 +39,7 @@ type LIFO struct {
 	state int32
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (p *LIFO) Init() (err error_p.Error) {
 	var preStatus = p.SetState(PoolStatus_Running)
 	if preStatus != PoolStatus_Unset {

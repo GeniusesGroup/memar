@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memory_Window_Clear in "modules/computer/memory/window/protocol/clear.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Memory_Window_Clear) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory-window operation that clears a selected range.")(str, VoidError)
+}
+
+tp Summary mt (Memory_Window_Clear) () (str) {
+    CharacterRun_From.FromCharacterRun("Clear writes the realization's clearing value at each selected position.")(str, VoidError)
+}
+
+tp Overview mt (Memory_Window_Clear) () (str) {
+    CharacterRun_From.FromCharacterRun("The range starts at an ElementIndex and spans a NumberOfElement count. This is a computer memory effect over a selected window, not a mathematical empty-container construction.")(str, VoidError)
+}

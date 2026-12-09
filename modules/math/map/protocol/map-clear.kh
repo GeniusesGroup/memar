@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp map in "modules/math/map/primitive/map.kh"
+
+tp Map_Clear ab
+
+tp Clear mt (Map_Clear) () (map)

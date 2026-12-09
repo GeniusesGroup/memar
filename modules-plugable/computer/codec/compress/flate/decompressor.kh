@@ -9,7 +9,7 @@ import (
 	"compress/flate"
 	"io"
 
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	buffer_p "memar/computer/buffer/protocol"
 	errs "memar/codec/compress/errors"
 	codec_p "memar/codec/protocol"
@@ -22,7 +22,7 @@ type Decompressor struct {
 	decompressedData []byte
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (d *Decompressor) Init(source codec_p.Codec) (err error_p.Error) {
 	d.source = source
 	d.sourceMT = source.MediaType()

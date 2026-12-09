@@ -10,7 +10,7 @@ import (
 
 	"memar/codec"
 	"memar/codec/string/ascii"
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	"memar/computer/buffer/byteslice/convert"
 	buffer_p "memar/computer/buffer/protocol"
 	"memar/libgo/net/http"
@@ -25,7 +25,7 @@ type Request struct {
 	v1_body   incomeBody
 }
 
-//memar:impl memar/computer/capsule/protocol.LifeCycle
+//memar:impl memar/computer/type-capsule/protocol.LifeCycle
 func (r *Request) Init() (err error_p.Error) {
 	err = r.Request.Init()
 	if err != nil {

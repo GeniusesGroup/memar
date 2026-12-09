@@ -5,7 +5,7 @@
 package gp
 
 import (
-	container_p "memar/computer/adt/container/protocol"
+	container_p "memar/math/container/protocol"
 	net_p "memar/net/protocol"
 	error_p "memar/process/error/protocol"
 )
