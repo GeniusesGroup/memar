@@ -91,16 +91,16 @@ Knowledge is one link in the chain Memar exists to serve:
 
 ```text
 Knowledge ──material──► Thinking ──quality──► Intelligence ──exercised──► Agency ──directed──► Goals
-(this document)         (../mind/cognition/cognition.md)  (framework.md)             (../management/agency/agency.md)
+(this document)         (../mind/cognition/cognition.md)  (framework.md)             (../rights/agency/agency.md)
 ```
 
 - **Knowledge** is what understanding is made of and how it survives — the subject of this document.
 - **Thinking** is the process of a cognitive system manipulating representations toward some end ([Cognition](../../modules/mind/cognition/cognition.md)); knowledge is both its material and its product.
 - **Intelligence** is the quality of that activity: building a reliable model of reality from partial and ambiguous evidence, and revising it with new evidence. Memar states it as a goal in [Framework → Memar's Purpose Space](../../modules/knowledge/framework/framework.md#memars-purpose-space-from-knowledge-to-agency), not as an independent concept with its own document, because it is an output relation of knowledge, thinking, and agency — defining it separately would restate them.
-- **Agency** is acting on the model toward objectives ([Agency](../management/agency/agency.md)); an Agent's effective agency depends on the knowledge available to it, and knowledge that exists only inside individual Agents is a failure of collective agency, not merely of filing.
+- **Agency** is acting on the model toward objectives ([Agency](../rights/agency/agency.md)); an Agent's effective agency depends on the knowledge available to it, and knowledge that exists only inside individual Agents is a failure of collective agency, not merely of filing.
 - **Goals** — ultimately the quality of life of the systems and people involved — are what the whole chain serves.
 
-**Scope boundary.** This document owns the concept of knowledge and the modeling principles below. It does not own: the process of thinking ([Cognition](../../modules/mind/cognition/cognition.md)); the structure of acting systems ([Agency](../management/agency/agency.md)); the domain model of Content and Relation ([Content](content/content.md), [Modeling](../../modules/mind/modeling/modeling.md)); or knowledge management as an organizational discipline — creation workflows, tacit-to-explicit conversion practice, sector adoption patterns, and change management — which belongs to whichever project is developing it; the Organization project is where that development is happening, not where the concept is owned.
+**Scope boundary.** This document owns the concept of knowledge and the modeling principles below. It does not own: the process of thinking ([Cognition](../../modules/mind/cognition/cognition.md)); the structure of acting systems ([Agency](../rights/agency/agency.md)); the domain model of Content and Relation ([Content](content/content.md), [Modeling](../../modules/mind/modeling/modeling.md)); or knowledge management as an organizational discipline — creation workflows, tacit-to-explicit conversion practice, sector adoption patterns, and change management — which belongs to whichever project is developing it; the Organization project is where that development is happening, not where the concept is owned.
 
 ### Principles for Modeling Knowledge
 The principles below describe what a system must do if it is to treat knowledge as what it is. They are principle-level and domain-independent: they prescribe no storage technology, no schema, and no workflow, all of which belong to implementing projects.

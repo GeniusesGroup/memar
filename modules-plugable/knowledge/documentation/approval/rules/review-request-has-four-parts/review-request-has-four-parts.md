@@ -15,7 +15,7 @@ A request for a verdict carries four things and no more:
 The same four parts serve a second opinion asked for inside a task when no approval is sought. The verdict is then recorded in the reasons of a `decision` content, or as a `question` or `assumption` content, and not in an approval.
 
 ## Why it exists
-A request that names neither a command nor the passages to read produces an opinion, and an approval resting on an opinion establishes nothing. The review of a bounded claim with named evidence is a comparison against a stated expectation and not a design judgment, so independence matters more there than depth, and [the model follows the need](/modules-plugable/management/agency/rules/model-follows-need/model-follows-need.md): a lower level is usually enough.
+A request that names neither a command nor the passages to read produces an opinion, and an approval resting on an opinion establishes nothing. The review of a bounded claim with named evidence is a comparison against a stated expectation and not a design judgment, so independence matters more there than depth, and [the model follows the need](/modules-plugable/rights/agency/rules/model-follows-need/model-follows-need.md): a lower level is usually enough.
 
 ## Keep it or drop it
 An organization may let a request say "please review this". It then gets what each reviewer chooses to examine, and cannot tell a verdict on the claim from a verdict on something nearby.

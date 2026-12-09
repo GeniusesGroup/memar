@@ -2,7 +2,7 @@
 Status: Draft
 
 ## The rule
-A runtime's to-do list or plan mode is not the task's plan: it ends with the context; the plan outlives it. Intake binds before work ([Cognition Rule → Critique Intake](/modules/mind/cognition/rules/critique-intake/critique-intake.md)) and ends in the written plan, made before reading the material the work is about. Each step in it is decided local or delegated by [the size test](/modules-plugable/management/agency/rules/delegate-by-size-of-reading/delegate-by-size-of-reading.md); a step the plan did not foresee takes the same test before it starts.
+A runtime's to-do list or plan mode is not the task's plan: it ends with the context; the plan outlives it. Intake binds before work ([Cognition Rule → Critique Intake](/modules/mind/cognition/rules/critique-intake/critique-intake.md)) and ends in the written plan, made before reading the material the work is about. Each step in it is decided local or delegated by [the size test](/modules-plugable/rights/agency/rules/delegate-by-size-of-reading/delegate-by-size-of-reading.md); a step the plan did not foresee takes the same test before it starts.
 
 ## Why it exists
 Only what is written in the plan reaches the agent that continues the work.

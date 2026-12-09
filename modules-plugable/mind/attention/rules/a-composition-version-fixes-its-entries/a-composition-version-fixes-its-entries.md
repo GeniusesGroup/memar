@@ -8,7 +8,7 @@ Status: Draft
 - **Invalidation is by the normative mark content reports changed.** Every version whose entries include that mark is invalid for new binds, and resolving it refuses with a stated error; the service returns the count of versions it invalidated and lists none.
 
 ## Why it exists
-Continuity of context across chats rests on a version meaning one sequence of materials. The types and signatures are declared in [the protocol](/modules/management/agency/protocol/composition-version.kh) and its services; this rule holds the behaviour no signature carries.
+Continuity of context across chats rests on a version meaning one sequence of materials. The types and signatures are declared in [the protocol](/modules/mind/attention/protocol/composition-version.kh) and its services; this rule holds the behaviour no signature carries.
 
 ## How a check would run
-The realization's tests in `modules-plugable/management/agency/tests/durable_context.py` decide each sentence against a stated input.
+The realization's tests in `modules-plugable/mind/attention/tests/durable_context.py` decide each sentence against a stated input.

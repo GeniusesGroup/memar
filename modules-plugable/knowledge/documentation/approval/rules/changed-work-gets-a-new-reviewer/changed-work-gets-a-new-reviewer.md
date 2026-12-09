@@ -17,4 +17,4 @@ An organization may send changed work back to the reviewer that withheld the ver
 
 ## What this rule does not claim
 - It does not define material; the task that asks judges it, and a doubt is settled toward a new reviewer.
-- It does not say how a reviewer is started; [A reviewer has not seen the work](/modules-plugable/management/agency/rules/reviewer-is-a-fresh-sub-agent/reviewer-is-a-fresh-sub-agent.md) does.
+- It does not say how a reviewer is started; [A reviewer has not seen the work](/modules-plugable/rights/agency/rules/reviewer-is-a-fresh-sub-agent/reviewer-is-a-fresh-sub-agent.md) does.

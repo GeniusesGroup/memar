@@ -44,7 +44,7 @@ Each project states its own standing principles and cites the documents that own
 - One continuous mental model as internal knowledge — a project carries one, and adapters may multiply but the model must not ([Knowledge → A project carries one continuous mental model](../../../../modules/knowledge/knowledge.md#a-project-carries-one-continuous-mental-model)).
 - Executable projections where generation belongs in code services — not endless prose recipes for each concrete artifact ([Knowledge → Knowledge and Code](../../../../modules/knowledge/knowledge.md#knowledge-and-code)).
 - Memar is not distributed as host-tool plugins or marketplace cards; a consuming project installs a pointer ([Using Memar in another project](../../../../README.md#using-memar-in-another-project)).
-- Prompt / harness technique sits under Communication, not under Agency's foundation ([Agency → Prompt Engineering and Harness Engineering](../../../../modules/management/agency/agency.md#prompt-engineering-and-harness-engineering)).
+- Prompt / harness technique sits under Communication, not under Agency's foundation ([Agency → Prompt Engineering and Harness Engineering](../../../../modules/rights/agency/agency.md#prompt-engineering-and-harness-engineering)).
 
 ### The essay's required shape
 An essay carries the header block that makes its evidence checkable: the compared project with a link to it, the commit or revision inspected, and the method — including what was not executed ([Content Rule → No fabricated information](../documentation/documentation.md#content-rule-no-fabricated-or-redundant-provenance)). It then follows the stages of the type `EssayStage`, in that order, as numbered sections; the last, Open for critique, carries the disclosure quota below.

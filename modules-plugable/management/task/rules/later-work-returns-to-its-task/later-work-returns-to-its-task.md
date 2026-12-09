@@ -19,6 +19,6 @@ A work opened as several tasks is scattered over their timelines, each paying a 
 An organization may open a task per hand-over, and then keeps one work in many records, none of which says whether the work is done.
 
 ## What this rule does not claim
-- It does not forbid a child task for a thing new in itself, nor a sub-agent: [where a task runs follows two questions](/modules-plugable/management/agency/rules/where-a-task-runs-follows-two-questions/where-a-task-runs-follows-two-questions.md).
+- It does not forbid a child task for a thing new in itself, nor a sub-agent: [where a task runs follows two questions](/modules-plugable/rights/agency/rules/where-a-task-runs-follows-two-questions/where-a-task-runs-follows-two-questions.md).
 - It does not let a task be re-opened to change a text that records what was done: the report of a finished work is added to, never replaced.
 - It is not decidable by code as a refusal: `task ensure` that sees `--parent` of a Complete task, or a title naming that task's result, cannot tell a continuation from a new thing, since that is the judgment of the check above, and a refusal would block the legitimate child. This repository runs no check of it today; the `task ensure` help and the printed lists carry the rule.

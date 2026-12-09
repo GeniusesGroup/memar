@@ -18,4 +18,4 @@ An organization may let the maker approve small work. It then has two kinds of a
 
 ## What this rule does not claim
 - It does not say that a person is not a second system; a person's approval is a content placed by that person ([Approval](../../approval.md#template)).
-- It does not rank second systems by strength; [the model follows the need](/modules-plugable/management/agency/rules/model-follows-need/model-follows-need.md).
+- It does not rank second systems by strength; [the model follows the need](/modules-plugable/rights/agency/rules/model-follows-need/model-follows-need.md).

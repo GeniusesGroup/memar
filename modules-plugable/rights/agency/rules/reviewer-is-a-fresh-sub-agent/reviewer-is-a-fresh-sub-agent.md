@@ -2,7 +2,7 @@
 Status: Draft
 
 ## The rule
-A reviewer is a newly started sub-agent that has not seen the work — never the agent that made it, nor a sub-agent resumed from the work. Its model follows [the model rule](/modules-plugable/management/agency/rules/model-follows-need/model-follows-need.md).
+A reviewer is a newly started sub-agent that has not seen the work — never the agent that made it, nor a sub-agent resumed from the work. Its model follows [the model rule](/modules-plugable/rights/agency/rules/model-follows-need/model-follows-need.md).
 
 ## Why it exists
 A reviewer that shares the maker's context shares its blind spots.
