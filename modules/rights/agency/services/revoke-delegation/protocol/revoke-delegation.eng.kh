@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Revoke_Delegation in "modules/rights/agency/services/revoke-delegation/protocol/revoke-delegation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Revoke_Delegation) () (str) {
+	CharacterRun_From.FromCharacterRun("rights/agency")(str, VoidError)
+}
+
+tp Name mt (Revoke_Delegation) () (str) {
+	CharacterRun_From.FromCharacterRun("revoke_delegation")(str, VoidError)
+}
+
+tp Summary mt (Revoke_Delegation) () (str) {
+	CharacterRun_From.FromCharacterRun("revokes an active delegated authority between a principal and an agent")(str, VoidError)
+}
+
+tp Overview mt (Revoke_Delegation) () (str) {
+	CharacterRun_From.FromCharacterRun("Ends the active agent_for delegation between a Principal User and an Agent User for the specified authorizing Rule Identifier, removing both directed edges atomically while preserving historical Request records.")(str, VoidError)
+}

@@ -84,7 +84,7 @@ list_drops = _m_normative_references_check.list_drops
 list_problems = _m_normative_references_check.list_problems
 list_warnings = _m_normative_references_check.list_warnings
 from modules.computer.software.edges.manifest.services.preferences import preferences_path, preferences_text
-_m_acts = import_module('modules.management.agency.labels.acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 Acts = _m_acts.Acts
 ROOT = SCRIPTS.parent.parent
 DOC = '# Doc\n\n## Abstract\nDOC-ABSTRACT\n\n## One\nONE-TEXT\n\n## Two\nTWO-TEXT\n'

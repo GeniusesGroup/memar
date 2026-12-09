@@ -15,11 +15,11 @@ sys.path.insert(0, str(SCRIPTS / 'services'))
 sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
-_m_acts = import_module('modules.management.agency.labels.acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 Acts = _m_acts.Acts
-Label_Act = import_module('modules.management.agency.labels.Act').Label_Act
+Label_Act = import_module('modules-plugable.management.task.labels.acts.Act').Label_Act
 DeclaredLabel = import_module('modules.knowledge.label.primitive.declared_label').DeclaredLabel
-LABELS = TOP / 'modules/management/agency/labels'
+LABELS = TOP / 'modules-plugable/management/task/labels/acts'
 DECLARATION = LABELS / 'acts.py'
 RETIRED = ('ideation', 'modeling')
 WHO_RUNS = re.compile(r'\b(models?|tiers?|strong|stronger|strongest|cheap|cheaper|small|smaller|claude|opus|sonnet|haiku|fable|gpt)\b', re.IGNORECASE)
@@ -104,7 +104,7 @@ class WrittenOnce(unittest.TestCase):
         names = {path.relative_to(TOP).as_posix() for path in sources()}
         self.assertIn('modules-plugable/management/task/services/ensure.py', names)
         self.assertIn('modules-plugable/mind/attention/widgets/context_index/context_index.py', names)
-        self.assertNotIn('modules/management/agency/labels/acts.py', names)
+        self.assertNotIn('modules-plugable/management/task/labels/acts/acts.py', names)
 
 class Homes(unittest.TestCase):
 

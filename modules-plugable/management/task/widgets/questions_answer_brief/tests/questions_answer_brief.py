@@ -2,9 +2,9 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
 """Tests for agency Questions_Answer_Brief, realized in
-`modules-plugable/management/agency/widgets/questions_answer_brief/questions_answer_brief.py`.
+`modules-plugable/management/task/widgets/questions_answer_brief/questions_answer_brief.py`.
 
-    python modules-plugable/management/agency/widgets/questions_answer_brief/tests/questions_answer_brief.py
+    python modules-plugable/management/task/widgets/questions_answer_brief/tests/questions_answer_brief.py
 
 The stable command face remains `memar agency_get_task_questions_answer_brief`.
 
@@ -45,8 +45,8 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
-plan_brief = import_module('modules-plugable.management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief')
-questions_brief = import_module('modules-plugable.management.agency.widgets.questions_answer_brief.questions_answer_brief')
+plan_brief = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief')
+questions_brief = import_module('modules-plugable.management.task.widgets.questions_answer_brief.questions_answer_brief')
 import shape
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 plan_skeleton = _m_plan_text.plan_skeleton
@@ -61,7 +61,7 @@ class Fixture(unittest.TestCase):
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
         self.fake_root = Path(self.scratch.name)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.fake_root)
         patched.start()
         self.addCleanup(patched.stop)
 

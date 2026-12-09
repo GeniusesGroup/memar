@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Plan_Brief_Compose in "modules-plugable/management/agency/widgets/plan_carry_out_brief/protocol/compose-plan-brief.kh"
+tp Plan_Brief_Compose in "modules-plugable/management/task/widgets/plan_carry_out_brief/protocol/compose-plan-brief.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Plan_Brief_Compose) () (s String) {
-    CharacterRun_From.FromCharacterRun("Ai")(s, VoidError)
+tp Domain mt (Plan_Brief_Compose) () (str) {
+    CharacterRun_From.FromCharacterRun("Ai")(str, VoidError)
 }
 
-tp Summary mt (self Plan_Brief_Compose) () (s String) {
-    CharacterRun_From.FromCharacterRun("Composes the text that hands the plan of a task to a sub-agent")(s, VoidError)
+tp Summary mt (Plan_Brief_Compose) () (str) {
+    CharacterRun_From.FromCharacterRun("Composes the text that hands the plan of a task to a sub-agent")(str, VoidError)
 }
 
-tp Overview mt (self Plan_Brief_Compose) () (s String) {
-    CharacterRun_From.FromCharacterRun("Compose_Plan_Carry_Out_Brief returns the handoff text for an existing Task to the explicit task-intake flow. It does not create or claim a Task. The dedicated Service request and response define its Task input and Text output; this Widget protocol composes that Service with the Widget role.")(s, VoidError)
+tp Overview mt (Plan_Brief_Compose) () (str) {
+    CharacterRun_From.FromCharacterRun("Compose_Plan_Carry_Out_Brief returns the handoff text for an existing Task to the explicit task-intake flow. It does not create or claim a Task. The dedicated Service request and response define its Task input and Text output; this Widget protocol composes that Service with the Widget role.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Plan_Brief_Compose) () (s String) {
-    CharacterRun_From.FromCharacterRun("Nothing to do; paste the text to the sub-agent.")(s, VoidError)
+tp UserActionNote mt (Plan_Brief_Compose) () (str) {
+    CharacterRun_From.FromCharacterRun("Nothing to do; paste the text to the sub-agent.")(str, VoidError)
 }
 
-tp DevActionNote mt (self Plan_Brief_Compose) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp DevActionNote mt (Plan_Brief_Compose) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

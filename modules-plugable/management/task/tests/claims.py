@@ -64,16 +64,15 @@ sys.dont_write_bytecode = True
 import shape
 task_files = import_module('modules-plugable.management.task.services.task_memory')
 import modules.computer.software.services.project_registry as registry
-plan_brief = import_module('modules-plugable.management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief')
+plan_brief = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief')
 task_claim = import_module('modules-plugable.management.task.services.claim')
 _m_claim = import_module('modules-plugable.management.task.primitive.claim')
 Claim = _m_claim.Claim
 task_claims = import_module('modules-plugable.management.task.services.claims')
 task_temp = import_module('modules-plugable.management.task.services.temp')
-task_ensure = import_module('modules-plugable.management.task.services.ensure')
+task_ensure = import_module('modules-plugable.management.task.widgets.ensure.ensure')
 task_plan = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
-plan_registry = import_module('modules-plugable.knowledge.documentation.plan.services.plan_registry')
-plan_label = import_module('modules-plugable.knowledge.documentation.plan.widgets.plan-label.plan-label')
+plan_registry = import_module('modules-plugable.knowledge.documentation.plan.services.plan-registry.plan_registry')
 set_on = import_module('modules-plugable.management.task.services.task_thing_services').set_priority
 
 def declare_topic(project: Path, fresh) -> None:
@@ -114,7 +113,7 @@ class Fixture(unittest.TestCase):
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
         self.fake_root = Path(self.scratch.name)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.fake_root)
         patched.start()
         self.addCleanup(patched.stop)
         project = unittest.mock.patch.object(task_ensure, 'project_root', return_value=self.fake_root)
@@ -128,7 +127,7 @@ class Fixture(unittest.TestCase):
         project = plan.get('project', 'P')
         shape.from_plan_text(folder, plan_text(status, **plan))
         if priority is not None:
-            set_on(sid, int(priority), memar_fs.memar_root())
+            set_on(sid, int(priority), memar_fs.memar_repository())
         return folder
 
     def status_of(self, folder: Path) -> str:
@@ -272,7 +271,7 @@ class ClaimsTakesN(Fixture):
             "sys.dont_write_bytecode = True\nfrom pathlib import Path\n"
             "from importlib import import_module\n"
             "m = import_module('bundles.memar.services.location.memar_location')\n"
-            "m.memar_root = lambda: Path(sys.argv[2])\n"
+            "m.memar_repository = lambda: Path(sys.argv[2])\n"
             "import importlib; c = importlib.import_module('modules-plugable.management.task.services.claims')\n"
             "while time.time() < float(sys.argv[3]): pass\n"
             "with contextlib.redirect_stdout(io.StringIO()): taken = c.claims(4, sys.argv[4])\n"

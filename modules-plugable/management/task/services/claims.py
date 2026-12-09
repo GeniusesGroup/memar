@@ -4,14 +4,14 @@ from __future__ import annotations
 from importlib import import_module
 Label_Queued = import_module('modules-plugable.knowledge.label.status.labels.Queued').Label_Queued
 Label_Blocked = import_module('modules-plugable.knowledge.label.status.labels.Blocked').Label_Blocked
-_m_set_status = import_module('modules-plugable.knowledge.label.status.services.set_status')
+_m_set_status = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status')
 SET_STATUS_LINE = 'memar status_set ID WORD --project NAME'
 from machine.plugable_import import load as plugable_load
 import argparse
 Request = import_module('modules-plugable.knowledge.documentation.plan.primitive.request').Request
 from typing import Callable
 from machine.console import fail, note
-_m_plan_brief = plugable_load('management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief')
+_m_plan_brief = plugable_load('management.task.widgets.plan_carry_out_brief.plan_carry_out_brief')
 brief_text = _m_plan_brief.brief_text
 _m_claim = import_module('modules-plugable.management.task.services.claim')
 CLAIM_COMMAND = _m_claim.CLAIM_COMMAND
@@ -36,9 +36,10 @@ TEMP_SENTENCE = _m_temp.TEMP_SENTENCE
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 part_text = _m_plan_text.part_text
 from modules.knowledge.content.primitive.topic import Topic
-_m_plan_front = import_module('modules-plugable.knowledge.documentation.plan.services.plan_front')
-_m_plan_registry = import_module('modules-plugable.knowledge.documentation.plan.services.plan_registry')
+_m_plan_front = import_module('modules-plugable.knowledge.documentation.plan.services.plan-front.plan_front')
+_m_plan_registry = import_module('modules-plugable.knowledge.documentation.plan.services.plan-registry.plan_registry')
 TOPIC = _m_plan_front.TOPIC
+_m_task_things = import_module('modules-plugable.management.task.services.task_thing_services')
 _m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
 REPORT = _m_record.REPORT
 _m_task_files = import_module('modules-plugable.management.task.services.task_memory')
@@ -64,7 +65,7 @@ def held_back(project: str) -> None:
             print(f"{task.id}  waiting: {', '.join(unmet)}")
 
 def topics_of(task: Task, registry) -> tuple[str, ...]:
-    return _m_plan_front.topics_of(task.front, registry)
+    return registry.titles(_m_task_things.read_labels(task.id, _m_task_things.project_for(task)), TOPIC)
 
 def first_topic(task: Task, registry) -> str:
     return next(iter(topics_of(task, registry)), '')

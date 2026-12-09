@@ -3,9 +3,9 @@
 
 """Stable-verb face for get-task-questions-answer-brief; contract tests live on the agency widget.
 
-    python modules-plugable/management/agency/tests/questions_brief.py
+    python modules-plugable/management/task/tests/questions_brief.py
 
-Composition is `modules-plugable/management/agency/widgets/questions_answer_brief/`;
+Composition is `modules-plugable/management/task/widgets/questions_answer_brief/`;
 this file loads that suite so the prior path still runs the same checks.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
-_suite = import_module('modules-plugable.management.agency.widgets.questions_answer_brief.tests.questions_answer_brief')
+_suite = import_module('modules-plugable.management.task.widgets.questions_answer_brief.tests.questions_answer_brief')
 
 def load_tests(loader, tests, pattern):
     return loader.loadTestsFromModule(_suite)

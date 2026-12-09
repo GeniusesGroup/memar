@@ -2,9 +2,9 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
 """Tests for agency New_Chats_Ask, realized in
-`modules-plugable/management/agency/widgets/new_chats_ask/new_chats_ask.py`.
+`modules-plugable/management/timeline/widgets/conversation/widgets/new_chats_ask/new_chats_ask.py`.
 
-    python modules-plugable/management/agency/widgets/new_chats_ask/tests/new_chats_ask.py
+    python modules-plugable/management/timeline/widgets/conversation/widgets/new_chats_ask/tests/new_chats_ask.py
 
 The stable command face remains `memar agency_get_new_chats_ask`.
 
@@ -43,8 +43,8 @@ sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
 import shape
-new_chats = import_module('modules-plugable.management.agency.widgets.new_chats_ask.new_chats_ask')
-brief_text = import_module('modules-plugable.management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief').brief_text
+new_chats = import_module('modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.new_chats_ask')
+brief_text = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief').brief_text
 FIRST, SECOND = ('20261016-T000000Z-1', '20261016-T000000Z-2')
 
 class Fixture(unittest.TestCase):
@@ -52,7 +52,7 @@ class Fixture(unittest.TestCase):
     def setUp(self) -> None:
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=Path(self.scratch.name))
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=Path(self.scratch.name))
         patched.start()
         self.addCleanup(patched.stop)
 

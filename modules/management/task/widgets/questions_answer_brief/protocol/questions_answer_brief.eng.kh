@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Questions_Answer_Brief in "modules/management/task/widgets/questions_answer_brief/protocol/questions_answer_brief.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Questions_Answer_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Agency")(str, VoidError)
+}
+
+tp Summary mt (Questions_Answer_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Composes the brief that hands a task's open questions to an agent to answer")(str, VoidError)
+}
+
+tp Overview mt (Questions_Answer_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Takes the address of a task and returns the fixed brief that tells an answering agent to run get-task-answer-context first, without taking the task up. Refuses when the report has no line under Decisions needed. Agency owns this composition; the AI verb is the stable command face. Durable state is reached only through a memory/record adapter, or one isolated storage method until that adapter is bound.")(str, VoidError)
+}
+
+tp UserActionNote mt (Questions_Answer_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Call TextOf or Print with the task address; paste the brief into a new answering agent.")(str, VoidError)
+}
+
+tp DevActionNote mt (Questions_Answer_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Cited by agency.md redesign: address in, questions brief out. Realization under modules-plugable/management/task/widgets/questions_answer_brief/.")(str, VoidError)
+}

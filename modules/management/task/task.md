@@ -1,7 +1,7 @@
 # Task
 A Task is the declared intent of a unit of work, together with the one thing that says when it is done. Work undertaken and work required of someone are not the Task itself: they are relations and events around it. The dictionary sense — "any piece of work that is undertaken or attempted", "a specific piece of work required to be done as a duty or for a specific fee" — holds two clauses that come apart (a todo never started is required and not undertaken; work recorded after the fact is undertaken and was never required), so the definition rests on what both share, the intent.
 
-A project, a production run, an issue, a support ticket, a leave request, a reminder, a retroactive record of work done, a user's complaint against the organization and the building of an inner partition wall on the second floor are each a Task. Size is not part of the concept, and neither is the kind of worker or of work: the concept holds with no AI model, with no code and with no text anywhere. Memar leaves Task undefined on purpose ([Terminology → A Term Deliberately Left Open](../../../modules/knowledge/terminology/terminology.md#a-term-deliberately-left-open)), so this document is its definition. Organization's own concepts are Task, User, AI model and how agents run; Memar defines none of them.
+A project, a production run, an issue, a support ticket, a leave request, a reminder, a retroactive record of work done, a user's complaint against the organization and the building of an inner partition wall on the second floor are each a Task. Size is not part of the concept, and neither is the kind of worker or of work: the concept holds with no AI model, with no code and with no text anywhere. Memar leaves Task undefined on purpose ([Terminology → A Term Deliberately Left Open](../../../modules/mind/terminology/terminology.md#a-term-deliberately-left-open)), so this document is its definition. Organization's own concepts are Task, User, AI model and how agents run; Memar defines none of them.
 
 Status of this document: **Tentative** (shape still settling). The reading of the node as intent is **Decided** (sitting 8 / Research 001 question 1, owner batch yes 2026-10-20). That Task knows no content, no change, no claim and no storage, and that its stored shape is edges declared by their domains in both directions, is the owner's ruling of 2026-11-05 (task `20261105-T082056Z-24244`), and the reverse names `has_part` and `blocked_by` are the owner's of the same day (task `20261101-T073218Z-4460`, content 90).
 
@@ -14,12 +14,12 @@ Each domain does its own work. Task answers how a piece of work relates to other
 | Keeping, versioning, translating a text, and finding a word in it | [text](../../knowledge/text/text.md) | nothing |
 | A content proposed to replace another, and its approval | [content](../../knowledge/content/content.md) | nothing |
 | Who is on the work, in which role, and who carries it out now | [group](../group/group.md) | nothing; the group whose identity is the Task's identity holds them |
-| Who may act for whom; accepting or declining a duty | [delegate](../../rights/delegate/delegate.md) | nothing; assignment is a delegation |
+| Who may act for whom; accepting or declining a duty | [agency](../../rights/agency/agency.md) | nothing; assignment is a delegation |
 | Which work goes first | a UI widget of the plural `tasks` domain | nothing |
 | What the Task requires of the worker (skills) | [skill](../../knowledge/skill/skill.md), [requires](edges/requires/requires.md) | the requirement edge only |
 | The check, the cycle guard, any policy | [rule](../../process/rule/rule.md#one-concept-two-lenses), through the generic `condition_is` | the attachment point |
 | The kinds a Task is of, and the words of its position | [label](../../knowledge/label/label.md), through its [`label` edge](../../knowledge/label/edges/label/label.md) | nothing of its own; the word is a label on the Task |
-| Time, calendars, notification, budget | their own domains | nothing |
+| Time_Point, calendars, notification, budget | their own domains | nothing |
 | How an edge or a vertex is written, read or exchanged | the [Graph store](../../../modules-plugable/math/graph/graph.md) and its medium adapters | nothing |
 
 This module imports nothing of documentation, of content and of storage. The Plan and Report facets are [Documentation's](../../../modules-plugable/knowledge/documentation/plan/facet.md), and the services that keep Memar's task records are the pluggable [task module's](../../../modules-plugable/management/task/) (owner, 2026-10-30).
@@ -34,7 +34,7 @@ These elements make the kernel. Each is stated with who may create or remove it 
 ### Edges
 Task declares two edges between Tasks, containment (`part_of`) and dependence (`blocks`), each written with its reverse; they are declared, with their policies, in [edges/task](edges/task/task.md#model). They differ in cycle rules, in what removal means and in what they trigger, which is why they are two. The steps of a plan are the Task's parts, each a Task of its own with its own check. Memar's `Depends_on` is `blocked_by`; its `Depends_for` is `blocks`. The Task's position and its kinds are words on Label's own [`label` edge](../../knowledge/label/edges/label/label.md), which Task uses and does not restate.
 
-A duplicate Task is superseded by the Task it duplicates, through Thing's [supersedes](../../identity/thing/edges/supersedes/supersedes.md), so Task declares no edge for it. Further relations are wanted and their names are open: a Task that does more than the Task it closes, and a Task closed because a new decision conflicts with an earlier one. None of them is declared until the Modeling Workflow has placed it ([Modeling Rule → Modeling Workflow](../../knowledge/modeling/rules/modeling-workflow/modeling-workflow.md)).
+A duplicate Task is superseded by the Task it duplicates, through Thing's [supersedes](../../identity/thing/edges/supersedes/supersedes.md), so Task declares no edge for it. Further relations are wanted and their names are open: a Task that does more than the Task it closes, and a Task closed because a new decision conflicts with an earlier one. None of them is declared until the Modeling Workflow has placed it ([Modeling Rule → Modeling Workflow](../../mind/modeling/rules/modeling-workflow/modeling-workflow.md)).
 
 Not in the kernel: assigner, assignee, holder, reviewer, approver, deadline, priority, claim, recurrence, completion policy, outcome vocabulary, skill matching, place, budget, campaign. Each is a relation of its own domain with rules, or a pluggable capability.
 
@@ -65,7 +65,7 @@ Each point this module used to state about content, change, claim, holder, prior
 | A content related to the content it intends to change before the change exists, so everyone can see who intends to change it and who has; the revisions a piece of work produced | content: a proposal replies to its target and carries `Proposed`, and acceptance is Thing's `supersedes` ([Content → Proposals and replacement](../../knowledge/content/content.md#proposals-and-replacement)) | `20261105-T082103Z-24244` |
 | Taking up work as joining the group with the Task's identity, one `joined` edge per role; the holder is Ownership's `claimer_is`, one holder at a time a Rights rule over it; who sets Active | group ([Group → Membership](../group/group.md#membership)) | `20261105-T082106Z-24244` |
 | Ranking queued work and taking a task | a UI widget of the plural `tasks` domain over base reads of Task and Group | `20261105-T082109Z-24244` |
-| The position as a Status-kind word and the acts (design, implement, ...) as labels of their own | label | none; the `label` edge already serves, and the call that sets a Status is `memar status_set ID WORD --project NAME` |
+| The position as a Status-kind word on a Task, and Act Labels on plan Content | label / Agency | `memar status_set ID WORD --project NAME`; Act Labels attach to the plan Content Identifier through Label services |
 
 ## Dependencies
 `part_of` and `blocks` are the only relations the kernel knows between Tasks. A Task that cannot start until another ends is `blocked_by` it; the status of the blocked Task follows. A Task that is a step of another is `part_of` it. Several Tasks may name one Task as a part: one inspection can serve two phases.
@@ -89,7 +89,7 @@ The work item of Memar's tooling, once called a session, is this module's Task (
 | Status Queued, Active, Blocked, Complete | the same four words, as labels |
 | Depends_on | `blocked_by` |
 | Depends_for | `blocks` |
-| Labels (kind such as design or mechanical) | labels on the Task |
+| Act Labels (design, implement, ...) | Labels on the plan Content Identifier; never labels on a Task or text front matter |
 | Claim, claims, fill | joining the Task's group with a role (group), chosen in a UI widget of the plural `tasks` domain |
 | Claim holder | Ownership's `claimer_is` on the Task (rights) |
 | Sub-agent | a member that is a thing, acting through a delegation |

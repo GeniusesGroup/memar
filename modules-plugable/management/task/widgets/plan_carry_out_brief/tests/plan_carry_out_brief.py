@@ -2,16 +2,15 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
 """Tests for agency Plan_Carry_Out_Brief, realized in
-`modules-plugable/management/agency/widgets/plan_carry_out_brief/plan_carry_out_brief.py`.
+`modules-plugable/management/task/widgets/plan_carry_out_brief/plan_carry_out_brief.py`.
 
-    python modules-plugable/management/agency/widgets/plan_carry_out_brief/tests/plan_carry_out_brief.py
+    python modules-plugable/management/task/widgets/plan_carry_out_brief/tests/plan_carry_out_brief.py
 
 The stable command face remains `memar agency_get_task_plan_carry_out_brief`.
 That `new --parent` prints it is pinned in `task_new`'s suite.
 
-Nothing here writes outside its scratch folder: the Memar root is patched onto
-one, made under the folder `modules/process/test/services/test_scratch.py` names, and removed
-again.
+Filesystem fixtures patch the Memar root onto a scratch folder and remove it
+after each test. The invocation test uses in-memory storage and streams.
 
 What is pinned, and what each pin is for:
 
@@ -31,6 +30,7 @@ _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 memar_fs = _m_memar_location
+import argparse
 import contextlib
 import io
 import sys
@@ -44,11 +44,13 @@ sys.path.insert(0, str(SCRIPTS / 'services'))
 sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
+from bundles.memar.services.dispatch.dispatch import InvocationContext
+from bundles.memar_adaptor.cli.derive import describer
 BUDGET_SECONDS = 10
-plan_brief = import_module('modules-plugable.management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief')
+plan_brief = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief')
 _m_task_location = import_module('modules-plugable.management.task.services.task_location')
 register = _m_task_location.register
-import shape
+shape = import_module('modules-plugable.management.task.tests.shape')
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 plan_skeleton = _m_plan_text.plan_skeleton
 SID = '20261011-T000000Z-1'
@@ -60,7 +62,9 @@ class Fixture(unittest.TestCase):
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
         self.fake_root = Path(self.scratch.name)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(
+            memar_fs, '_workspace_location', side_effect=lambda relative, *args, **kwargs: self.fake_root / relative,
+        )
         patched.start()
         self.addCleanup(patched.stop)
 
@@ -75,6 +79,33 @@ class OneText(Fixture):
     def test_the_brief_is_one_line_naming_the_task_and_nothing_of_its_task(self) -> None:
         self.assertEqual(plan_brief.brief_text(SID), BRIEF)
         self.assertNotIn('\n', plan_brief.brief_text(SID))
+
+class InvocationOutput(unittest.TestCase):
+
+    def test_the_declared_verb_prints_only_to_request_stdout(self) -> None:
+        class Storage:
+            def is_task(self, task_id: str) -> bool:
+                return task_id == SID
+
+            def has_plan(self, task_id: str) -> bool:
+                return task_id == SID
+
+        parser = argparse.ArgumentParser()
+        run = describer(plan_brief.DECLARATIONS[0])(parser.add_subparsers())
+        args = parser.parse_args([plan_brief.PLAN_BRIEF_COMMAND, SID])
+        request_stdout = io.StringIO()
+        process_stdout = io.StringIO()
+        args.context = InvocationContext(
+            cwd=str(SCRIPTS.parent.parent),
+            env={},
+            stdin=io.StringIO(),
+            stdout=request_stdout,
+            stderr=io.StringIO(),
+        )
+        with unittest.mock.patch.object(plan_brief, '_storage', Storage()):
+            with contextlib.redirect_stdout(process_stdout):
+                run(args)
+        self.assertEqual((request_stdout.getvalue(), process_stdout.getvalue()), (BRIEF + '\n', ''))
 
 class Printed(Fixture):
 

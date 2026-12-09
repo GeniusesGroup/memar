@@ -33,7 +33,7 @@ task_ensure = import_module('modules-plugable.management.task.services.ensure')
 task_files = import_module('modules-plugable.management.task.services.task_files')
 timeline_files = import_module('modules.management.timeline.services.timeline_files')
 from modules.knowledge.label.primitive.label import Label, Labels, new_id
-_m_acts = import_module('modules.management.agency.labels.acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 import shape
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 plan_skeleton = _m_plan_text.plan_skeleton
@@ -50,9 +50,9 @@ from modules.computer.software.edges.manifest.services.preferences import prefer
 _m_act_context = import_module('modules-plugable.mind.attention.widgets.context_index.context_index')
 read_record = _m_act_context.read_record
 Acts = _m_acts.Acts
-Act_Design = import_module('modules.management.agency.labels.Design').Label_Design
-Act_Implement = import_module('modules.management.agency.labels.Implement').Label_Implement
-Act_Mechanical = import_module('modules.management.agency.labels.Mechanical').Label_Mechanical
+Act_Design = import_module('modules-plugable.management.task.labels.acts.Design').Label_Design
+Act_Implement = import_module('modules-plugable.management.task.labels.acts.Implement').Label_Implement
+Act_Mechanical = import_module('modules-plugable.management.task.labels.acts.Mechanical').Label_Mechanical
 SID = '20261011-T000000Z-7'
 ROOT = SCRIPTS.parent.parent
 SKILL = '# Skill\n- SKILL-TEXT, printed whole.\n'
@@ -219,7 +219,7 @@ class TaskPart(Fixture):
         self.text(plan_with())
         folder = memar_fs.task_dir(SID)
         self.assertTrue((folder / 'task.yaml').is_file())
-        record = import_module('modules-plugable.management.agency.services.agent_task_storage.agent_task_storage').context_record_path(SID)
+        record = import_module('modules-plugable.management.task.services.agent_task_storage.agent_task_storage').context_record_path(SID)
         self.assertTrue(record.parent.is_dir())
 
 class ModelPart(Fixture):

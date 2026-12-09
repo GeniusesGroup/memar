@@ -9,19 +9,25 @@ ID: 496330
 Agency is modeled here as a fundamental concept for understanding systems that can act, make decisions, assume responsibilities, or act on behalf of another system. AI Agent is treated as one manifestation of Agency, not as its definition — Agent is an older and more general concept than Artificial Intelligence, and reducing it to AI discards accumulated knowledge about delegation, responsibility, authority, representation, decision-making, trust, and contracts. The document's central claim is that most problems attributed to AI Agents — ambiguous delegation, missing context, undocumented knowledge, unclear acceptance criteria — predate AI and are not solved by changing tools; they are solved by modeling Agency correctly. `Agent` and `agent_for` are treated as relational: a System occupies the Agent or Principal position within a relationship rather than becoming a new kind of entity by doing so. Delegation, Responsibility, Authority, Capability, Knowledge, Trust, and Accountability are modeled as distinct, non-substitutable concepts whose conflation is identified as a recurring source of failure. Materials an Agent needs to act (often called "context" in ordinary speech) are shaped by Mind and Content owners before Agency; Agency does not own Context as a product. Agency is both an intrinsic capability of a System and a relational condition, and a System that has both is an Agent — a thing lacking the intrinsic capability does not become an Agent by being instructed to act. The document records its remaining open questions — most centrally, how accountability propagates through delegated Agency — as deliberately left unresolved rather than forced to a premature answer, in the paired Agency Handoff.
 
 ## Module home
-This document is the main document of `modules/management/agency`.
+This document is the main document of `modules/rights/agency` (unified with the former `modules/rights/delegate` and `modules/management/agency`).
 
 ### What this module owns
-- The concepts of Agency, Agent, Principal, Delegation, Responsibility, Authority, and the `agent_for` relation, as this document defines them.
-- Reaction of an agent to events on a [timeline](../timeline/timeline.md) that belongs to a [group](../group/group.md) (a task is one such subject): which brief to produce, which chat or claim to open, and which owner services to invoke — without owning task facts, content bodies, text search, or cognitive selection of material.
-- Thin composition that only joins answers from other domains' services (need-more expansion around a transform call, bag-discipline checks) without judging which Content belongs in a step.
+- The normative and relational concepts of Agency, Agent, Principal, Delegation, Responsibility, Authority, and the core [`agent_for`](edges/agent-for/agent-for.md) relation (with reverse `has_agent`), bounded by an authorizing `Rule_Identifier`.
+- Core delegation lifecycle services under `services/`: `grant-delegation`, `accept-delegation`, `revoke-delegation`, `get-delegation`, `list-agents`, and `list-principals`.
+- General delegation principles (including delegation from organizations to departments, from persons in bounded situations, or to things acting as a `User`).
+- Pluggable legal and organizational agency roles (`attorney`, `representative`, and organizational representation) live under `modules-plugable/rights/agency/`.
+
+### Boundary with Staff (`modules/management/staff`)
+- An employee's legal or organizational authority to act on behalf of an organization is an instance of organizational Agency (`agent_for` bounded by an authorizing rule or employment contract), not a separate rights primitive.
+- Operational HR concerns — attendance, shifts, leave, evaluation, referral, and personnel lifecycle — remain in [Staff](../../management/staff/staff.md) and are outside `modules/rights/agency`.
 
 ### What this module does not own
-- **Context as cognitive material selection** — what to include for a step, Yes/No over candidates, required Modules, and body reads. Those belong to [Mind](../../mind/mind.md) ([Cognition](../../mind/cognition/cognition.md), [Attention](../../mind/attention/attention.md), [Decision Making](../../mind/decision_making/decision_making.md)) composed with Content, Text, Rule, Modularity, and Graph. Agency may invoke those owners; it does not own their meaning (Decision 180 on task `20261128-T071607.137079700Z-E341D5643EB58F75`). Existing `context_*` widgets under Agency are transitional faces pending relocation.
-- **Task** facts, relations, status, priority, claim — [task](../task/task.md) and its pluggable layer.
+- **Context as cognitive material selection** and **Takeup Binding** (`takeup-binding`, `bind-takeup`) — [Mind](../../mind/mind.md) ([Cognition](../../mind/cognition/cognition.md), [Attention](../../mind/attention/attention.md), [Decision Making](../../mind/decision_making/decision_making.md)).
+- **Task** facts, relations, storage, Act labels, plan/questions briefs, and plan rules — [task](../../management/task/task.md) and `modules-plugable/management/task/`.
+- **Conversation / Chat orchestration** (`new_chats_ask`) — [timeline](../../management/timeline/timeline.md) and `modules-plugable/management/timeline/widgets/conversation/`.
 - **Content** placement and kinds — [content](../../knowledge/content/content.md).
 - **Text** values, likeness, and search indexes — [text](../../knowledge/text/text.md).
-- **Transform** (stateless bag→Contents+edges) — [Transform](../../mind/transform/transform.md) and [Learning](../../mind/learning/learning.md). Agency may own need-more expansion and bag-discipline obligations around a call (`support-from-bag`, `need-more-Content`, `corpus-leave-aside`, `compose-loop`) — see [Eval Before Living Faces](../../../modules-plugable/management/agency/rules/eval-before-living-faces/eval-before-living-faces.md) and [Bag Discipline Eval](../../../modules-plugable/management/agency/services/bag_discipline_eval/bag_discipline_eval.md) — without owning the transform.
+- **Transform** (stateless bag→Contents+edges) — [Transform](../../mind/transform/transform.md) and [Learning](../../mind/learning/learning.md).
 - Aggregation of another domain's answers inside a base service — only widgets aggregate ([widget-aggregates](../../computer/ui/rules/widget-aggregates/widget-aggregates.md)).
 
 ### Redesign direction (Tentative)

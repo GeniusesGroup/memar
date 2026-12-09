@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Agency_Relation in "modules/rights/agency/edges/agent-for/protocol/relation.kh"
+tp Container_Count in "modules/math/container/protocol/count.kh"
+tp Container_GetElement in "modules/math/container/protocol/get-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Agency_Relations ab {
+	Container_GetElement
+	Container_Count
+}
+
+tp GetAgencyRelation mt (Agency_Relations) (offset ElementIndex) (relation Agency_Relation, err)
+
+tp GetNumberOfRelations mt (Agency_Relations) () (count NumberOfElement)

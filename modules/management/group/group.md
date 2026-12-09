@@ -12,13 +12,13 @@ A group is a lens on a node: its `joined` edges hang on that node's one identity
 Someone becomes a member of a group by joining it. A group is any node whose identity is given, so the group of a thing has that thing's identity and needs no node of its own: the thing's vertex is also the group's, and `joined` hangs on it. A group takes nothing from the group of any other node.
 
 ### Edges
-Group's edge for membership is [joined](edges/joined/joined.md), with its reverse `joined_to`. What one edge says is [`Group_Joined`](edges/joined/protocol/group-joined.kh). How a membership was offered or asked for is [invite](edges/invite/invite.md) and [request_to_join](edges/request_to_join/request_to_join.md), and a group inside another is [parent](edges/parent/parent.md). Who accepted a membership is recorded by the Request of the join. The reverse is there because without it "the groups of a member" is a scan of every group ([Graph → What it is to the memory contract](../../../modules-plugable/computer/memory/store/graph/graph.md#what-it-is-to-the-memory-contract)). This edge records the membership alone. A role is another subject's edge.
+Group's edge for membership is [joined](edges/joined/joined.md), with its reverse `joined_to`. What one edge says is [`Group_Joined`](edges/joined/protocol/group-joined.kh). How a membership was offered or asked for is [invite](edges/invite/invite.md) and [request_to_join](edges/request_to_join/request_to_join.md), and a group inside another is [parent](edges/parent/parent.md). Who accepted a membership is recorded by the Request of the join. The reverse is there because without it "the groups of a member" is a scan of every group ([Graph → What it is to the memory contract](../../../modules/math/graph/protocol/graph.kh)). This edge records the membership alone. A role is another subject's edge.
 
 ### Membership is not holding
 Membership says that a user is on a group. Holding a thing now is a different fact with its own owner, Ownership ([`claimer_is`](../../rights/ownership/edges/claimer/claimer.md)), and whether a second holder is refused is Rights'. Group answers only membership.
 
 ### The member
-The member is a user, and the kind of user is Identity's ([user type](../../identity/user/protocol/dt-type.kh)): a person, a legal entity, a model, a tool. A group may be a member too, because a group is a user. When a user acts for another, the user that joins is the one that acts. The relation to its principal is Delegate's ([representative](../../rights/delegate/edges/representative/representative.md)); Group records no principal.
+The member is a user, and the kind of user is Identity's ([user type](../../identity/user/protocol/dt-type.kh)): a person, a legal entity, a model, a tool. A group may be a member too, because a group is a user. When a user acts for another, the user that joins is the one that acts. The relation to its principal is Agency's ([representative](../../../modules-plugable/rights/agency/edges/representative/representative.md)); Group records no principal.
 
 ### Services
 Each service does one job on `joined`: [Add_Joined](services/add-joined/protocol/add-joined.kh), [End_Joined](services/end-joined/protocol/end-joined.kh), [Get_Joined](services/get-joined/protocol/get-joined.kh), [List_Joined](services/list-joined/protocol/list-joined.kh), and [List_Joined_To](services/list-joined-to/protocol/list-joined-to.kh). None of them takes a store, and none of them writes a role. An act that joins and also assigns a role is a widget, because it uses more than this edge. Whether the user may join is not decided here. The refusals are in [errors/membership.kh](errors/membership.kh).
@@ -44,7 +44,7 @@ A member leaves by `End_Joined`, and its `joined` edge ends. The fact that it wa
 ### Future possibilities
 
 - A cycle-detection/authority-resolution utility once the membership-edge set is fixed.
-- Reconciling these membership edges with `rights/delegate` so oversight/authority is not re-derived per domain.
+- Reconciling these membership edges with `rights/agency` so oversight/authority is not re-derived per domain.
 
 ## Test cases any resolved criterion must pass
 - A registered NGO

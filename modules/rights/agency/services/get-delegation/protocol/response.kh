@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Agency_Relation in "modules/rights/agency/edges/agent-for/protocol/relation.kh"
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp Get_Delegation_Response ab {
+	Process_Response
+}
+
+tp GetRelation mt (Get_Delegation_Response) () (relation Agency_Relation)
+
+tp GetFound mt (Get_Delegation_Response) () (bool)

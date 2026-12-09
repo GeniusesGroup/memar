@@ -60,7 +60,7 @@ _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
 
 task_plan = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
-DESIGN = import_module('modules.management.agency.labels.Design').Label_Design.as_label
+DESIGN = import_module('modules-plugable.management.task.labels.acts.Design').Label_Design.as_label
 _m_plan_key = import_module('modules-plugable.knowledge.documentation.plan.primitive.plan_key')
 PlanKey = _m_plan_key.PlanKey
 TITLE = 'Parse the header'

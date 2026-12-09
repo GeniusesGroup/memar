@@ -7,7 +7,7 @@ The rule is [Normative References](../../../../modules/knowledge/content/rules/n
 the lists index potentially governing sections; Agency selects applicable context by each
 step's subject, while an explicit audit may print every indexed section. This file reads
 those lists and nothing else;
-which kinds exist is `modules/management/agency/labels/acts.py`'s, how the sections print is
+which kinds exist is `modules-plugable/management/task/labels/acts/acts.py`'s, how the sections print is
 `modules-plugable/mind/attention/widgets/context_index/context_index.py`'s, and what `memar content_check` reports of a list
 is `modules-plugable/knowledge/documentation/services/normative_references_check.py`'s.
 

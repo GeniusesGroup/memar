@@ -20,7 +20,7 @@ from modules.computer.software.services.project_find import add_project_flags
 from modules.computer.software.primitive.project_name import ProjectName
 from modules.computer.software.primitive.project_path import ProjectPath
 from modules.computer.software.edges.manifest.services.preferences import MOST_CHARACTERS_KEY, PREFERENCES_RELATIVE
-_m_acts = import_module('modules.management.agency.labels.acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 Acts = _m_acts.Acts
 _m_task_id = import_module('modules-plugable.management.task.primitive.task_id')
 TaskId = _m_task_id.TaskId

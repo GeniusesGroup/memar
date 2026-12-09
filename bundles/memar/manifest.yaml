@@ -107,7 +107,7 @@ modules:
   - machine.resident
   - machine.windows_file_icon
   - modules-plugable.mind.attention.widgets.context_index.context_index
-  - modules-plugable.management.agency.services.agent_task_storage.agent_task_storage
+  - modules-plugable.management.task.services.agent_task_storage.agent_task_storage
   - modules-plugable.mind.attention.widgets.context_index_audit.audit_context_index
   - modules-plugable.management.task.services.task_get_decisions_digest.task_get_decisions_digest
   - modules-plugable.computer.codec.markdown.services.content_backlinks
@@ -232,13 +232,13 @@ modules:
   - modules-plugable.knowledge.text.retrieval.widgets.text-find-holders.text-find-holders
   - modules-plugable.knowledge.text.retrieval.widgets.text-index-keeper.text-index-keeper
   - modules-plugable.mind.attention.protocol.composition
-  - modules-plugable.management.agency.services.bind_takeup
+  - modules-plugable.mind.attention.services.bind_takeup
   - modules-plugable.mind.attention.services.resolve_composition
   - modules-plugable.mind.attention.widgets.answer_context.answer_context
   - modules-plugable.mind.attention.widgets.context_compose.context_compose
-  - modules-plugable.management.agency.widgets.new_chats_ask.new_chats_ask
-  - modules-plugable.management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief
-  - modules-plugable.management.agency.widgets.questions_answer_brief.questions_answer_brief
+  - modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.new_chats_ask
+  - modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief
+  - modules-plugable.management.task.widgets.questions_answer_brief.questions_answer_brief
   - modules-plugable.mind.attention.widgets.rule_delivery.rule_delivery
   - modules-plugable.mind.transform.widgets.serialize_for_intelligence.serialize_for_intelligence
   - modules-plugable.management.task.errors.errors
@@ -348,14 +348,14 @@ modules:
   - modules.knowledge.text.services.text_line_ending_rule
   - modules-plugable.knowledge.text.likeness.widgets.terms-from-text.terms-from-text
   - modules.management
-  - modules.management.agency.labels.Answer
-  - modules.management.agency.labels.Critique
-  - modules.management.agency.labels.Design
-  - modules.management.agency.labels.Document
-  - modules.management.agency.labels.Implement
-  - modules.management.agency.labels.Mechanical
-  - modules.management.agency.labels.Plan
-  - modules.management.agency.labels.acts
+  - modules-plugable.management.task.labels.acts.Answer
+  - modules-plugable.management.task.labels.acts.Critique
+  - modules-plugable.management.task.labels.acts.Design
+  - modules-plugable.management.task.labels.acts.Document
+  - modules-plugable.management.task.labels.acts.Implement
+  - modules-plugable.management.task.labels.acts.Mechanical
+  - modules-plugable.management.task.labels.acts.Plan
+  - modules-plugable.management.task.labels.acts.acts
   - modules.management.timeline.errors.placement
   - modules.management.timeline.services.timeline_files
   - modules.management.timeline.services.timeline-place.timeline_place
@@ -393,7 +393,7 @@ modules:
   - modules.identity.identifier.spelling
   - modules.knowledge.label.labels.Label
   - modules.knowledge.label.labels.label_of
-  - modules.management.agency.labels.Act
+  - modules-plugable.management.task.labels.acts.Act
   - modules.management.task
   - modules.management.task.edges.task.relation
   - modules.knowledge.content.edges.preparation.graph_types

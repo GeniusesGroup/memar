@@ -127,7 +127,7 @@ read_record = _m_act_context.read_record
 record_path = _m_act_context.record_path
 write_record = _m_act_context.write_record
 from modules.knowledge.label.primitive.label import Label, Labels
-_m_acts = import_module('modules.management.agency.labels.acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 Acts = _m_acts.Acts
 ROOT = SCRIPTS.parent.parent
 LAUNCHER = SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar'

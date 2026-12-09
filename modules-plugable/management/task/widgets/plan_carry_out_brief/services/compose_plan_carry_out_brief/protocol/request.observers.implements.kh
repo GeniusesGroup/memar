@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
+tp Observer_Request_Compose_Plan_Carry_Out_Brief in "modules-plugable/management/task/widgets/plan_carry_out_brief/services/compose_plan_carry_out_brief/protocol/request.observers.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp DeclaredAbstractions mt (Observer_Request_Compose_Plan_Carry_Out_Brief) () (abstractions Abstractions) {
+    abstractions.Push(Observer_Request)(VoidError)
+}

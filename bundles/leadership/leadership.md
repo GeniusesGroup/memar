@@ -11,7 +11,7 @@
 ## Why a bundle and not a module
 "Leadership" is an **umbrella concept**, not an operational management concept. A module must own a complete capability (edges with identifiable semantics + processing, installable/removable as a unit; bare edges forbidden). No such capability exists here to own:
 
-- Delegation of authority → `modules/rights/delegate`
+- Delegation of authority → `modules/rights/agency`
 - Mentorship / sponsorship relationships → `modules/identity/person/edges/social_connections` (mentor, mentee)
 - Oversight membership, small single-purpose membership edges → `modules/management/group/README.md`
 - Concrete positions (C-level manager, judge, shift lead) → `modules/management/role`
@@ -62,7 +62,7 @@ Much of the value currently credited to "leadership research" was actually produ
 ## What this bundle composes (concrete capabilities)
 | Umbrella gesture | Concrete capability | Lives in |
 |---|---|---|
-| "Empower people to act for you" | Delegation | `modules/rights/delegate` |
+| "Empower people to act for you" | Delegation | `modules/rights/agency` |
 | "Develop people" | Mentor/mentee, sponsorship edges | `modules/identity/person/edges/social_connections` |
 | "Guide the group" | Concrete roles + oversight membership | `modules/management/role`, `modules/management/group` |
 | "Align and coordinate" | Coordination structures, task decomposition | `modules/management/task`, `modules/management/department` |

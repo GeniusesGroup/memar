@@ -67,11 +67,9 @@ What is pinned, and what each pin is for:
                      task already there is continued without one; a project
                      with no `tasks` preference is not refused, and Memar is
                      an entry like any other.
-  KindWritten        `--label ACT` writes the plan's act, lower case,
-                     into a new plan and adds it to one that is there; a word outside the
-                     closed list, or a kind no plan carries, is refused and
-                     makes nothing; the help lists the kinds from
-                     `modules/management/agency/labels/acts.py`.
+  ActLabelRejected   `task_ensure --label ACT` is refused during label validation before a Task is
+                     created. A delegated task receives its Act Label on its plan Content through
+                     `conversation_post --label ACT`; its init context reads that Label by Content ID.
   BriefPrinted       A task made with --parent ends with the brief that
                      hands it to a sub-agent, its id filled in; one without
                      a parent prints none.
@@ -118,7 +116,7 @@ sys.dont_write_bytecode = True
 import modules.computer.software.edges.manifest.services.preferences as project_preferences
 task_temp = import_module('modules-plugable.management.task.services.temp')
 import modules.computer.software.services.project_registry as registry
-task_ensure = import_module('modules-plugable.management.task.services.ensure')
+task_ensure = import_module('modules-plugable.management.task.widgets.ensure.ensure')
 ensure_open = import_module('modules-plugable.management.task.widgets.ensure.ensure').open
 task_new = import_module('modules-plugable.management.task.services.new')
 _things = import_module('modules-plugable.management.task.services.task_thing_services')
@@ -136,10 +134,9 @@ _m_folder = import_module('modules-plugable.management.task.services.folder')
 read_task = _m_folder.read_task
 _m_task_id = import_module('modules-plugable.management.task.primitive.task_id')
 TaskId = _m_task_id.TaskId
-_m_plan_brief = import_module('modules-plugable.management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief')
+_m_plan_brief = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief')
 brief_text = _m_plan_brief.brief_text
-_m_acts = import_module('modules.management.agency.labels.acts')
-plan_acts = import_module('modules-plugable.knowledge.documentation.plan.services.plan_acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 Acts = _m_acts.Acts
 task_location = import_module('modules-plugable.management.task.services.task_location')
 import modules.computer.software.services.project_registry as project_registry
@@ -150,7 +147,7 @@ _m_log = import_module('bundles.memar_adaptor.git.services.log')
 TASK_LOG_NAME = _m_log.TASK_LOG_NAME
 log_path = _m_log.log_path
 TITLE = 'Test the task services'
-REPORT = f'---\nID: s-report\nTitle: {TITLE}\nStatus:\n---\n# Report\n\n## What ran\n## Check\n## Result\n## Left open\n'
+REPORT = f'---\nID: 20261117-T124949.123456789Z-000000000000000D\nTitle: {TITLE}\nStatus:\n---\n# Report\n\n## What ran\n## Check\n## Result\n## Left open\n'
 OPENED = '\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z'
 GIT_PROJECT_ROOT = task_location.project_root
 
@@ -177,6 +174,7 @@ _EMPTY_REPOSITORY: list = []
 
 def git_init(folder) -> None:
     """`git init` of FOLDER, made once per run and copied after, so a Test does not start git for it."""
+    (Path(folder) / 'manifest.yaml').write_text('memar:\n  memory: graph=files\n', encoding='utf-8', newline='\n')
     import atexit
     import shutil
     import tempfile
@@ -195,15 +193,42 @@ class Fixture(unittest.TestCase):
         self.addCleanup(skipped.stop)
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
+        memory = import_module('bundles.memar.services.memory.memory')
+        open_graph = memory.open_graph
+        opened_graphs = []
+        def track_graph(*args, **kwargs):
+            graph = open_graph(*args, **kwargs)
+            if callable(getattr(graph, 'close', None)):
+                opened_graphs.append(graph)
+            return graph
+        self.addCleanup(lambda: [graph.close() for graph in opened_graphs])
+        tracked = unittest.mock.patch.object(memory, 'open_graph', side_effect=track_graph)
+        tracked.start()
+        self.addCleanup(tracked.stop)
         self.fake_root = Path(self.scratch.name)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.fake_root)
         patched.start()
         self.addCleanup(patched.stop)
+        task_dir = import_module('modules-plugable.management.task.tests.scratch_task').task_dir_under(self.fake_root)
+        for target in (memar_fs, task_ensure):
+            bound = unittest.mock.patch.object(target, 'task_dir', task_dir)
+            bound.start()
+            self.addCleanup(bound.stop)
         self.project = self.fake_root / 'project'
         self.project.mkdir()
         git_init(self.fake_root)
         git_init(self.project)
         self.in_project(self.fake_root)
+        timeline_tree = timeline_files._tree
+        timeline_read = unittest.mock.patch.object(timeline_files, '_tree', side_effect=lambda folder, project=None: timeline_tree(folder, project if project is not None else self.current))
+        timeline_read.start()
+        self.addCleanup(timeline_read.stop)
+        put_files = task_store.put_files
+        def put_in_project(task_id, updates, project=None, **options):
+            return put_files(task_id, updates, project if project is not None else self.current, **options)
+        timeline_write = unittest.mock.patch.object(task_store, 'put_files', side_effect=put_in_project)
+        timeline_write.start()
+        self.addCleanup(timeline_write.stop)
 
     def ensure(self, *arguments, **options):
         """`ensure_task` told the project this test works in, as `--project` tells it."""
@@ -228,27 +253,35 @@ class Fixture(unittest.TestCase):
 
 class CreatesFolder(Fixture):
 
+    def test_new_identifier_is_used_for_record_and_status(self) -> None:
+        with unittest.mock.patch.object(task_ensure, 'set_status') as status:
+            sid, _ = self.ensure(title=TITLE)
+        readable = import_module('modules.identity.identifier.readable')
+        self.assertEqual(readable.encode_readable(readable.decode_readable(str(sid))), sid)
+        self.assertIn('task.yaml', task_store.tree(sid, self.current))
+        status.assert_called_once_with(sid, 'active', self.current)
+
     def test_creates_the_folder_and_returns_its_id_and_path(self) -> None:
-        sid, path = self.ensure('s-1', TITLE)
-        self.assertEqual(sid, 's-1')
-        self.assertEqual(path, memar_fs.task_dir('s-1'))
-        self.assertIn('task.yaml', task_store.tree(sid))
+        sid, path = self.ensure('20261117-T124949.123456789Z-0000000000000001', TITLE)
+        self.assertEqual(sid, '20261117-T124949.123456789Z-0000000000000001')
+        self.assertEqual(path, memar_fs.task_dir('20261117-T124949.123456789Z-0000000000000001'))
+        self.assertIn('task.yaml', task_store.tree(sid, self.current))
         self.assertFalse((self.fake_root / sid).exists())
 
     def test_open_prints_the_id_path_and_plan(self) -> None:
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            self.call_open('s-2', TITLE, None)
+            self.call_open('20261117-T124949.123456789Z-0000000000000002', TITLE, None)
         text = out.getvalue()
-        self.assertIn('task_id: s-2', text)
-        self.assertIn('memar conversation_post --timeline s-2 --kind plan', text)
-        self.assertIn('task.yaml', task_store.tree('s-2'))
+        self.assertIn('task_id: 20261117-T124949.123456789Z-0000000000000002', text)
+        self.assertIn('memar conversation_post --timeline 20261117-T124949.123456789Z-0000000000000002 --kind plan', text)
+        self.assertIn('task.yaml', task_store.tree('20261117-T124949.123456789Z-0000000000000002', self.current))
 
     def test_mints_an_id_when_none_is_given(self) -> None:
         sid, path = self.ensure(title=TITLE)
         self.assertTrue(TaskId.is_form(sid))
         self.assertEqual(path, memar_fs.task_dir(sid))
-        self.assertIn('task.yaml', task_store.tree(sid))
+        self.assertIn('task.yaml', task_store.tree(sid, self.current))
 
     def test_refuses_a_path_as_a_task_id(self) -> None:
         for bad in ('a/b', 'a\\b', '..', '.', ''):
@@ -259,10 +292,10 @@ class CreatesFolder(Fixture):
 class RerunIsIdempotent(Fixture):
 
     def test_rerun_keeps_the_folder_and_reports_the_same_path(self) -> None:
-        first_id, first_path = self.ensure('s-9', TITLE)
-        before = task_store.tree('s-9')['task.yaml']
-        self.assertEqual(self.ensure('s-9'), (first_id, first_path))
-        self.assertEqual(task_store.tree('s-9')['task.yaml'], before)
+        first_id, first_path = self.ensure('20261117-T124949.123456789Z-0000000000000003', TITLE)
+        before = task_store.tree('20261117-T124949.123456789Z-0000000000000003', self.current)['task.yaml']
+        self.assertEqual(self.ensure('20261117-T124949.123456789Z-0000000000000003'), (first_id, first_path))
+        self.assertEqual(task_store.tree('20261117-T124949.123456789Z-0000000000000003', self.current)['task.yaml'], before)
 
 class TitleRequired(Fixture):
 
@@ -274,26 +307,26 @@ class TitleRequired(Fixture):
         self.assertEqual(self.minted_folders(), [])
 
     def test_a_folder_without_a_plan_needs_a_title(self) -> None:
-        bare = memar_fs.task_dir('s-bare', create=True)
+        bare = memar_fs.task_dir('20261117-T124949.123456789Z-0000000000000004', create=True)
         with self.assertRaises(SystemExit):
-            self.ensure('s-bare')
-        self.assertNotIn('task.yaml', task_store.tree('s-bare'))
-        self.ensure('s-bare', TITLE)
-        self.assertIn('task.yaml', task_store.tree('s-bare'))
+            self.ensure('20261117-T124949.123456789Z-0000000000000004')
+        self.assertNotIn('task.yaml', task_store.tree('20261117-T124949.123456789Z-0000000000000004', self.current))
+        self.ensure('20261117-T124949.123456789Z-0000000000000004', TITLE)
+        self.assertIn('task.yaml', task_store.tree('20261117-T124949.123456789Z-0000000000000004', self.current))
         self.assertFalse((bare / 'task.yaml').exists())
 
     def test_a_folder_with_a_plan_is_continued_without_one(self) -> None:
-        sid, path = self.ensure('s-plan', TITLE)
-        self.assertEqual(self.ensure('s-plan'), (sid, path))
+        sid, path = self.ensure('20261117-T124949.123456789Z-0000000000000005', TITLE)
+        self.assertEqual(self.ensure('20261117-T124949.123456789Z-0000000000000005'), (sid, path))
 
 class PlanWritten(Fixture):
 
     def test_the_facts_are_utf8_lf_no_bom_and_name_the_project_and_no_plan_is_written(self) -> None:
-        _, path = self.ensure('s-plan', TITLE)
-        raw = task_store.tree('s-plan')['task.yaml']
+        _, path = self.ensure('20261117-T124949.123456789Z-0000000000000005', TITLE)
+        raw = task_store.tree('20261117-T124949.123456789Z-0000000000000005', self.current)['task.yaml']
         self.assertFalse(raw.startswith(bytes([0xef, 0xbb, 0xbf])))
         self.assertNotIn(bytes([13]), raw)
-        facts = task_files.read_facts(path)
+        facts = task_files.read_facts(path, self.current)
         self.assertEqual(facts['title'], TITLE)
         self.assertNotIn('status', facts)
         self.assertRegex(facts['start_date'], OPENED)
@@ -301,22 +334,22 @@ class PlanWritten(Fixture):
         self.assertEqual(timeline_files.read_contents(path), [])
 
     def test_a_plan_posted_after_the_task_is_utf8_lf_no_bom(self) -> None:
-        _, path = self.ensure('s-plan', TITLE)
+        _, path = self.ensure('20261117-T124949.123456789Z-0000000000000005', TITLE)
         timeline_files.add_text(path, 'plan', '# Plan' + chr(10) + 'Written.' + chr(10), 'agent')
-        raw = task_store.tree('s-plan')[task_files.plan_path(path).name]
+        raw = task_store.tree('20261117-T124949.123456789Z-0000000000000005', self.current)[task_files.plan_path(path).name]
         self.assertFalse(raw.startswith(bytes([0xef, 0xbb, 0xbf])))
         self.assertNotIn(bytes([13]), raw)
-        self.assertEqual(task_files.plan_text(path), '# Plan' + chr(10) + 'Written.' + chr(10))
+        self.assertEqual(timeline_files.latest_content(path, 'plan', self.current).body, '# Plan' + chr(10) + 'Written.' + chr(10))
 
     def test_continuing_never_overwrites_the_plan(self) -> None:
-        sid, path = self.ensure('s-keep', TITLE)
+        sid, path = self.ensure('20261117-T124949.123456789Z-0000000000000006', TITLE)
         kept = [(content.number, content.header, content.body) for content in timeline_files.read_contents(path)]
         set_on = import_module('modules-plugable.management.task.services.task_thing_services').set_status
         set_on(sid, 'complete', self.current)
         self.ensure(sid)
         self.ensure(sid, 'Another title')
         self.assertEqual([(content.number, content.header, content.body) for content in timeline_files.read_contents(path)], kept)
-        self.assertEqual(task_files.read_facts(path)['title'], TITLE)
+        self.assertEqual(task_files.read_facts(path, self.current)['title'], TITLE)
 
     def test_the_project_is_the_git_top_level_else_the_folder_given_and_never_the_current_one(self) -> None:
         found = subprocess.CompletedProcess([], 0, stdout=f'{self.fake_root}\n', stderr='')
@@ -334,14 +367,13 @@ class PlanWritten(Fixture):
 
 class KindWritten(Fixture):
 
-    def test_a_kind_is_written_into_a_new_plan_and_set_on_one_that_is_there(self) -> None:
-        _, path = self.ensure('s-kind', TITLE, labels=['design'])
-        self.assertRegex(task_files.read_facts(path)['labels'], r'\Adesign\([0-9a-f-]{36}\)\Z')
-        self.ensure('s-kind', labels=['mechanical'])
-        self.assertRegex(task_files.read_facts(path)['labels'], r'\Adesign\([0-9a-f-]{36}\)' + chr(10) + r'mechanical\([0-9a-f-]{36}\)\Z')
+    def test_an_act_label_is_rejected_before_task_creation(self) -> None:
+        with self.assertRaises(SystemExit):
+            self.ensure('20261117-T124949.123456789Z-0000000000000007', TITLE, labels=['implement'])
+        self.assertFalse(task_files.has_task('20261117-T124949.123456789Z-0000000000000007'))
 
     def test_a_plan_made_without_a_kind_has_none(self) -> None:
-        _, path = self.ensure('s-nokind', TITLE)
+        _, path = self.ensure('20261117-T124949.123456789Z-0000000000000008', TITLE)
         self.assertNotIn('Kind', task_files.read_facts(path).get('labels', ''))
 
     def label_help(self) -> str:
@@ -358,11 +390,11 @@ class KindWritten(Fixture):
         self.assertNotIn('--kind', flags)
         self.assertNotIn('--topic', flags)
 
-    def test_the_help_lists_the_kinds_the_declaration_lets_a_plan_carry(self) -> None:
+    def test_the_help_routes_act_labels_to_plan_content(self) -> None:
         help_text = self.label_help()
-        self.assertIn(', '.join(plan_acts.ACTS), help_text)
-        self.assertIn(f'{Acts.ANSWER.title}, {Acts.PLAN.title} are refused', help_text)
         self.assertIn('kinds Topic', help_text)
+        self.assertIn('Act Labels such as implement belong on plan Content via `conversation_post --label implement`', help_text)
+        self.assertIn('Task Type policy', help_text)
 
     def test_the_description_sends_findings_and_questions_to_the_contents_of_a_task(self) -> None:
         text = ' '.join(task_new.DESCRIPTION.split())
@@ -390,36 +422,35 @@ class KindWritten(Fixture):
                 encoding='utf-8',
             )
 
-    def test_a_topic_and_an_act_are_written_as_a_block_and_a_repeated_label_once(self) -> None:
+    def test_topics_are_written_as_a_block_and_a_repeated_label_once(self) -> None:
         self.declare_topics('a', 'b')
-        _, path = self.ensure('s-block', TITLE, labels=['design', 'Topic=a', 'Topic=b', 'Topic=a'])
+        _, path = self.ensure('20261117-T124949.123456789Z-0000000000000009', TITLE, labels=['Topic=a', 'Topic=b', 'Topic=a'])
         written = task_files.read_facts(path)['labels'].split(chr(10))
-        self.assertEqual(len(written), 3)
-        self.assertRegex(written[0], r'\Adesign\([0-9a-f-]{36}\)\Z')
-        self.assertRegex(written[1], r'\Aa\([0-9a-f-]{36}\)\Z')
-        self.assertRegex(written[2], r'\Ab\([0-9a-f-]{36}\)\Z')
+        self.assertEqual(len(written), 2)
+        self.assertRegex(written[0], r'\Aa\([0-9a-f-]{36}\)\Z')
+        self.assertRegex(written[1], r'\Ab\([0-9a-f-]{36}\)\Z')
 
     def test_a_topic_nobody_declares_is_refused_through_ensure_and_nothing_is_made(self) -> None:
         self.declare_topics('khayyam')
         with self.assertRaises(SystemExit) as raised:
-            self.ensure('s-near', TITLE, labels=['Topic=khayam'])
+            self.ensure('20261117-T124949.123456789Z-000000000000000A', TITLE, labels=['Topic=khayam'])
         self.assertIn('near it: khayyam', str(raised.exception.code))
-        self.assertFalse(memar_fs.task_dir('s-near').exists())
+        self.assertFalse(memar_fs.task_dir('20261117-T124949.123456789Z-000000000000000A').exists())
 
     def test_a_kind_no_plan_carries_is_refused_and_makes_nothing(self) -> None:
         with self.assertRaises(SystemExit):
-            self.ensure('s-answer', TITLE, labels=[Acts.ANSWER.title])
-        self.assertFalse(memar_fs.task_dir('s-answer').exists())
+            self.ensure('20261117-T124949.123456789Z-000000000000000B', TITLE, labels=[Acts.ANSWER.title])
+        self.assertFalse(memar_fs.task_dir('20261117-T124949.123456789Z-000000000000000B').exists())
 
     def test_a_word_that_is_no_kind_is_refused_and_makes_nothing(self) -> None:
         with self.assertRaises(SystemExit):
-            self.ensure('s-badkind', TITLE, labels=['modelling'])
-        self.assertFalse(memar_fs.task_dir('s-badkind').exists())
+            self.ensure('20261117-T124949.123456789Z-000000000000000C', TITLE, labels=['modelling'])
+        self.assertFalse(memar_fs.task_dir('20261117-T124949.123456789Z-000000000000000C').exists())
 
 class ReportWritten(Fixture):
 
     def test_no_report_is_written_until_one_is_posted(self) -> None:
-        _, path = self.ensure('s-report', TITLE)
+        _, path = self.ensure('20261117-T124949.123456789Z-000000000000000D', TITLE)
         self.assertEqual(timeline_files.read_contents(path), [])
         timeline_files.add_text(path, 'report', '# Report' + chr(10) + 'Written.' + chr(10), 'agent')
         raw = task_files.report_path(path).read_bytes()
@@ -427,27 +458,27 @@ class ReportWritten(Fixture):
         self.assertEqual(timeline_files.read_contents(path)[0].header['kind'], 'report')
 
     def test_a_report_is_never_overwritten_by_ensuring_again(self) -> None:
-        _, path = self.ensure('s-report', TITLE)
+        _, path = self.ensure('20261117-T124949.123456789Z-000000000000000D', TITLE)
         timeline_files.add_text(path, 'report', '# Report' + chr(10) + 'Written.' + chr(10), 'agent')
         before = [content.body for content in timeline_files.read_contents(path)]
-        self.ensure('s-report')
+        self.ensure('20261117-T124949.123456789Z-000000000000000D')
         self.assertEqual([content.body for content in timeline_files.read_contents(path)], before)
         self.assertEqual(task_files.report_text(path), '# Report' + chr(10) + 'Written.' + chr(10))
 
     def test_new_prints_where_the_report_is(self) -> None:
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            self.call_open('s-said', TITLE, None)
-        self.assertIn('memar conversation_post --timeline s-said --kind report', out.getvalue())
+            self.call_open('20261117-T124949.123456789Z-000000000000000E', TITLE, None)
+        self.assertIn('memar conversation_post --timeline 20261117-T124949.123456789Z-000000000000000E --kind report', out.getvalue())
 
 class RoleFoldersMade(Fixture):
 
     def test_every_run_makes_the_role_folders_that_are_missing(self) -> None:
-        _, path = self.ensure('s-roles', TITLE)
+        _, path = self.ensure('20261117-T124949.123456789Z-000000000000000F', TITLE)
         self.assertEqual(sorted((entry.name for entry in path.iterdir() if entry.is_dir())), sorted(FOLDERS))
         (path / 'services' / 'note.py').write_text('# Note\n', encoding='utf-8', newline='\n')
         (path / 'tests').rmdir()
-        self.ensure('s-roles')
+        self.ensure('20261117-T124949.123456789Z-000000000000000F')
         self.assertTrue((path / 'tests').is_dir())
         self.assertTrue((path / 'services' / 'note.py').is_file())
 
@@ -665,11 +696,11 @@ class ProjectNamed(Fixture):
 
     def test_a_new_task_without_a_project_is_refused_with_the_reason_and_nothing_is_made(self) -> None:
         for options in ({}, {'project': ''}, {'project': '  '}):
-            for sid in (None, 's-fresh'):
+            for sid in (None, '20261117-T124949.123456789Z-0000000000000010'):
                 with self.subTest(options=options, sid=sid):
                     self.assertRegex(self.refused(sid, TITLE, **options), '--project|name the project')
         self.assertEqual(self.minted_folders(), [])
-        self.assertFalse(memar_fs.task_dir('s-fresh').exists())
+        self.assertFalse(memar_fs.task_dir('20261117-T124949.123456789Z-0000000000000010').exists())
         self.assertFalse((self.work / 'temp').exists())
 
     def test_the_folder_the_process_is_in_is_never_read(self) -> None:
@@ -722,22 +753,22 @@ class ProjectNamed(Fixture):
 
     def test_a_task_that_is_there_is_continued_without_a_project(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):
-            sid, path = task_ensure.ensure_task('s-here', TITLE, project=str(self.work))
+            sid, path = task_ensure.ensure_task('20261117-T124949.123456789Z-0000000000000011', TITLE, project=str(self.work))
             self.assertEqual(task_ensure.ensure_task(sid), (sid, path))
         with unittest.mock.patch.object(task_ensure, 'project_root', return_value=self.fake_root):
             with contextlib.redirect_stdout(io.StringIO()):
-                own, own_path = task_ensure.ensure_task('s-memar', TITLE, project=str(self.fake_root))
+                own, own_path = task_ensure.ensure_task('20261117-T124949.123456789Z-0000000000000012', TITLE, project=str(self.fake_root))
             self.assertEqual(own_path, memar_fs.task_dir(own))
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(task_ensure.ensure_task(own), (own, own_path))
 
     def test_open_task_continuing_without_a_project_says_where_it_is(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):
-            task_ensure.ensure_task('s-here', TITLE, project=str(self.work))
+            task_ensure.ensure_task('20261117-T124949.123456789Z-0000000000000011', TITLE, project=str(self.work))
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            task_new.open_task('s-here', None, None)
-        self.assertIn(str(self.work.resolve() / '.agents' / 'tasks' / 's-here'), out.getvalue())
+            task_new.open_task('20261117-T124949.123456789Z-0000000000000011', None, None)
+        self.assertIn(str(self.work.resolve() / '.agents' / 'tasks' / '20261117-T124949.123456789Z-0000000000000011'), out.getvalue())
 
     def test_a_project_with_no_tasks_preference_is_not_refused_and_its_folder_is_made(self) -> None:
         self.assertFalse((self.work / 'temp').exists())
@@ -842,16 +873,16 @@ class LockSharesTheRoot(Fixture):
         intent = text_edit_lock.intent_path(lock)
         self.assertEqual(intent.parent, lock.parent)
         self.assertEqual(intent.name, lock.name + '.intent.json')
-        _, path = self.ensure('s-3', TITLE)
+        _, path = self.ensure('20261117-T124949.123456789Z-0000000000000013', TITLE)
         self.assertNotEqual(lock.parent, path)
         self.assertFalse(lock.parent.is_relative_to(path))
 
 class UnresolvableRoot(unittest.TestCase):
 
     def test_errors_rather_than_guessing(self) -> None:
-        with unittest.mock.patch.object(memar_fs, 'memar_root', side_effect=SystemExit('error: no root')):
+        with unittest.mock.patch.object(memar_fs, 'memar_repository', side_effect=SystemExit('error: no root')):
             with self.assertRaises(SystemExit):
-                task_ensure.ensure_task('s-1', TITLE, project=str(Path(__file__).resolve().parent))
+                task_ensure.ensure_task('20261117-T124949.123456789Z-0000000000000001', TITLE, project=str(Path(__file__).resolve().parent))
 class NewShapeVerbs(Fixture):
 
     def made(self, **options):

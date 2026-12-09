@@ -87,7 +87,7 @@ _m_act_context = import_module('modules-plugable.mind.attention.widgets.context_
 context_text = _m_act_context.context_text
 task_start = import_module('modules-plugable.mind.attention.widgets.context_compose.context_compose')
 from modules.knowledge.label.primitive.label import Label, Labels
-_m_acts = import_module('modules.management.agency.labels.acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 Acts = _m_acts.Acts
 SID = '20261011-T000000Z-9'
 ROOT = SCRIPTS.parent.parent

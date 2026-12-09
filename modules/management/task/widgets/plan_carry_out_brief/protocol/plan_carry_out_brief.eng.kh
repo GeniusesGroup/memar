@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Plan_Carry_Out_Brief in "modules/management/task/widgets/plan_carry_out_brief/protocol/plan_carry_out_brief.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Plan_Carry_Out_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Agency")(str, VoidError)
+}
+
+tp Summary mt (Plan_Carry_Out_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Composes the brief that hands a task's plan to a sub-agent to carry out")(str, VoidError)
+}
+
+tp Overview mt (Plan_Carry_Out_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Takes the address of a task and returns the fixed brief text that tells a sub-agent to run get-task-init-context first. The task itself stays in its latest plan content. Agency owns this composition; the AI verb is the stable command face. Durable state is reached only through a memory/record adapter, or one isolated storage method until that adapter is bound.")(str, VoidError)
+}
+
+tp UserActionNote mt (Plan_Carry_Out_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Call TextOf or Print with the task address; paste the brief into a new sub-agent.")(str, VoidError)
+}
+
+tp DevActionNote mt (Plan_Carry_Out_Brief) () (str) {
+    CharacterRun_From.FromCharacterRun("Cited by agency.md redesign: address in, brief out. Realization under modules-plugable/management/task/widgets/plan_carry_out_brief/.")(str, VoidError)
+}

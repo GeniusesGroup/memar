@@ -67,7 +67,7 @@ sys.dont_write_bytecode = True
 import shape
 depends_on = import_module('modules-plugable.management.task.services.dependency')
 import modules.computer.software.services.project_registry as registry
-new_chats = import_module('modules-plugable.management.agency.widgets.new_chats_ask.new_chats_ask')
+new_chats = import_module('modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.new_chats_ask')
 
 task_claim = import_module('modules-plugable.management.task.services.claim')
 task_claims = import_module('modules-plugable.management.task.services.claims')

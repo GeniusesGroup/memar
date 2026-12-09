@@ -28,28 +28,28 @@ LAYER_STABLE = _m_comp.LAYER_STABLE
 DEFAULT_STORE = _m_comp.DEFAULT_STORE
 _m_resolve = import_module('modules-plugable.mind.attention.services.resolve_composition')
 ResolveComposition = _m_resolve.ResolveComposition
-_m_bind = import_module('modules-plugable.management.agency.services.bind_takeup')
+_m_bind = import_module('modules-plugable.mind.attention.services.bind_takeup')
 BindTakeup = _m_bind.BindTakeup
 _m_serialize = import_module('modules-plugable.mind.transform.widgets.serialize_for_intelligence.serialize_for_intelligence')
 SerializeForIntelligence = _m_serialize.SerializeForIntelligence
 _m_depends = import_module('modules-plugable.management.task.services.depends')
 dependency_refusal = _m_depends.refusal
-_m_storage = import_module('modules-plugable.management.agency.services.agent_task_storage.agent_task_storage')
+_m_storage = import_module('modules-plugable.management.task.services.agent_task_storage.agent_task_storage')
 _m_temp = import_module('modules-plugable.management.task.services.temp')
 TEMP_SENTENCE = _m_temp.TEMP_SENTENCE
 _m_ensure = import_module('modules-plugable.management.task.services.ensure')
 ensure_task = _m_ensure.ensure_task
 from modules.computer.software.edges.manifest.services.preferences import MOST_CHARACTERS_KEY, PREFERENCES_RELATIVE, most_characters_preference
-MODEL_RULE = '/modules-plugable/management/agency/rules/model-follows-need/model-follows-need.md'
+MODEL_RULE = '/modules-plugable/rights/agency/rules/model-follows-need/model-follows-need.md'
 _m_act_context = import_module('modules-plugable.mind.attention.widgets.context_index.context_index')
 Composed = _m_act_context.Composed
 Ref = _m_act_context.Ref
 context = _m_act_context.context
 context_places = _m_act_context.context_places
 write_record = _m_act_context.write_record
-_m_acts = import_module('modules.management.agency.labels.acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 _m_acts.Acts.all()
-_m_act_label = import_module('modules.management.agency.labels.Act')
+_m_act_label = import_module('modules-plugable.management.task.labels.acts.Act')
 from modules.computer.software.primitive.project_name import ProjectName
 from modules.computer.software.primitive.project_path import ProjectPath
 from modules.process.service.primitive.call_name import call_name
@@ -178,7 +178,7 @@ def act_titles() -> tuple[str, ...]:
 
 def act_from_labels(labels) -> str:
     """Return the one Act Label attached to the current plan Content, if any."""
-    act_kind = import_module('modules.management.agency.labels.Act').Label_Act
+    act_kind = import_module('modules-plugable.management.task.labels.acts.Act').Label_Act
     found = []
     for label in labels:
         declared = DeclaredLabel.of(label)

@@ -8,7 +8,7 @@ from machine.console_parts import bound, next_command
 from machine.console_parts import part_text as parted
 from modules.knowledge.content.services.reference import content_root, read_text
 from modules.computer.software.edges.manifest.services.preferences import most_characters_preference
-_m_storage = import_module('modules-plugable.management.agency.services.agent_task_storage.agent_task_storage')
+_m_storage = import_module('modules-plugable.management.task.services.agent_task_storage.agent_task_storage')
 _m_report_text = import_module('modules-plugable.knowledge.documentation.report.services.report_text')
 _decisions_needed = _m_report_text.decisions_needed
 _m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
@@ -19,10 +19,10 @@ marked_passages = _m_compose.marked_passages
 model_part = _m_compose.model_part
 step_documents = _m_compose.step_documents
 documents = _m_compose.documents
-_m_questions_brief = import_module('modules-plugable.management.agency.widgets.questions_answer_brief.questions_answer_brief')
+_m_questions_brief = import_module('modules-plugable.management.task.widgets.questions_answer_brief.questions_answer_brief')
 questions_problem = _m_questions_brief.questions_problem
 ANSWERING_COMMAND = _m_questions_brief.ANSWERING_COMMAND
-_m_acts = import_module('modules.management.agency.labels.acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 Acts = _m_acts.Acts
 _m_task_id = import_module('modules-plugable.management.task.primitive.task_id')
 TaskId = _m_task_id.TaskId
@@ -36,7 +36,7 @@ _ANSWER_CALL = call_of_module(
     ANSWERING_COMMAND,
 )
 _QUESTIONS_BRIEF_CALL = call_of_module(
-    'modules-plugable.management.agency.widgets.questions_answer_brief.questions_answer_brief',
+    'modules-plugable.management.task.widgets.questions_answer_brief.questions_answer_brief',
     'get-task-questions-answer-brief',
 )
 ENDING = f"You answer the questions of this task; you do not take it up. Its questions are the lines under `{REPORT.hand_back_part}` in its report (above), each with the handoff entry it points to, if any.\nYour answering opens no task and creates none: run no `memar {_INIT_CALL}`, `task_ensure`, `task_claim` or `task_claims`. It writes nothing: no content of this task, nothing in the checkout, or elsewhere; the task that handed you the questions writes what follows from your answers.\nFor each question, in the order asked: read the plan, the entry it points to, and the passages of the documents it concerns, found as the skill says; answer it with its reasons, citing the passages they rest on; and say whether you are sure. Say you are unsure where the documents do not settle it, and say so too where it is one of the kinds the Norm Application Points (above) send to the owner however well settled: those go to the owner.\nReturn the answers as your final text, one per question, each marked sure or unsure, and name the model you run on."

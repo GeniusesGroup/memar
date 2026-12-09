@@ -3,7 +3,7 @@
 
 """Tests for the task verbs that print a prompt: which service declares each and what each reaches.
 
-    python modules-plugable/management/agency/tests/prompt_verbs.py
+    python modules-plugable/management/task/tests/prompt_verbs.py
 
 What each prompt's text is, is pinned by its own service's suite beside this
 one; a behavior pinned in two files is one of them to forget. Nothing here
@@ -37,9 +37,9 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 answering = import_module('modules-plugable.mind.attention.widgets.answer_context.answer_context')
-new_chats = import_module('modules-plugable.management.agency.widgets.new_chats_ask.new_chats_ask')
-plan_brief = import_module('modules-plugable.management.agency.widgets.plan_carry_out_brief.plan_carry_out_brief')
-questions_brief = import_module('modules-plugable.management.agency.widgets.questions_answer_brief.questions_answer_brief')
+new_chats = import_module('modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.new_chats_ask')
+plan_brief = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief')
+questions_brief = import_module('modules-plugable.management.task.widgets.questions_answer_brief.questions_answer_brief')
 LAUNCHER = SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar'
 launcher = importlib.import_module('bundles.memar_adaptor.cli.router')
 from bundles.memar_adaptor.cli.call_names import LegacyDetails

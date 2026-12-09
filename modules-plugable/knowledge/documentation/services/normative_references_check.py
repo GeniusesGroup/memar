@@ -48,7 +48,7 @@ read_list = _m_normative_references.read_list
 from modules.computer.software.edges.manifest.services.preferences import preferences_path
 _m_normative_references = import_module('modules-plugable.knowledge.documentation.services.normative_references')
 normative_reference_places = _m_normative_references.normative_reference_places
-_m_acts = import_module('modules.management.agency.labels.acts')
+_m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 Acts = _m_acts.Acts
 OUTSIDE_WARNING = 'not read: outside the declared places'
 CHANGED = 'changed since reviewed: re-read the section, then update the hash; if the section was split, add an entry for each part the act must read'

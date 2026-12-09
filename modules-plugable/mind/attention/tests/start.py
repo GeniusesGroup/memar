@@ -3,7 +3,7 @@
 
 """Stable-verb face for get-task-init-context; contract tests live on the agency widget.
 
-    python modules-plugable/management/agency/tests/start.py
+    python modules-plugable/mind/attention/tests/start.py
 
 Composition is `modules-plugable/mind/attention/widgets/context_compose/`;
 this file loads that suite so the stable verb still runs the same checks.

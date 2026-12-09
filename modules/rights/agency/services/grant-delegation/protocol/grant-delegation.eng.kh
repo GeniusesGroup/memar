@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Grant_Delegation in "modules/rights/agency/services/grant-delegation/protocol/grant-delegation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Grant_Delegation) () (str) {
+	CharacterRun_From.FromCharacterRun("rights/agency")(str, VoidError)
+}
+
+tp Name mt (Grant_Delegation) () (str) {
+	CharacterRun_From.FromCharacterRun("grant_delegation")(str, VoidError)
+}
+
+tp Summary mt (Grant_Delegation) () (str) {
+	CharacterRun_From.FromCharacterRun("delegates bounded authority from a principal to an agent")(str, VoidError)
+}
+
+tp Overview mt (Grant_Delegation) () (str) {
+	CharacterRun_From.FromCharacterRun("Records an agency delegation from a Principal User to an Agent User bounded by an authorizing Rule Identifier, writing the directed agent_for edge and its reverse has_agent edge atomically. Sub-delegation is permitted only when the governing rule allows it.")(str, VoidError)
+}

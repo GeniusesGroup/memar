@@ -2,7 +2,7 @@
 
 tp Composition_Version in "modules/mind/attention/protocol/composition-version.kh"
 tp Addressable_Entity in "modules/knowledge/content/protocol/addressable-entity.kh"
-tp Takeup_Binding in "modules/management/agency/protocol/takeup-binding.kh"
+tp Takeup_Binding in "modules/mind/attention/protocol/takeup-binding.kh"
 tp User_Identifier in "modules/identity/user/protocol/identifier.kh"
 
 tp err in "modules/process/error/primitive/err.kh"

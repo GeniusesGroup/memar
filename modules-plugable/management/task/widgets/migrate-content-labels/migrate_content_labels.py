@@ -47,7 +47,7 @@ def _imports():
         "state": import_module("modules-plugable.management.task.widgets.migrate-content-labels.migration_state"),
         "content_type": import_module("modules.knowledge.content.content_type"),
         "type_put": import_module("modules.math.type.services.put-type-is.put_type_is"),
-        "act": import_module("modules.management.agency.labels.Act"),
+        "act": import_module("modules-plugable.management.task.labels.acts.Act"),
         "declared": import_module("modules.knowledge.label.primitive.declared_label").DeclaredLabel,
         "label": import_module("modules.knowledge.label.primitive.label"),
         "supersedes": import_module("modules.identity.thing.services.put-supersedes.put_supersedes"),

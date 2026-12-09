@@ -3,9 +3,9 @@
 
 """Stable-verb face for get-new-chats-ask; contract tests live on the agency widget.
 
-    python modules-plugable/management/agency/tests/new_chats.py
+    python modules-plugable/management/timeline/widgets/conversation/tests/new_chats.py
 
-Composition is `modules-plugable/management/agency/widgets/new_chats_ask/`;
+Composition is `modules-plugable/management/timeline/widgets/conversation/widgets/new_chats_ask/`;
 this file loads that suite so the prior path still runs the same checks.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
-_suite = import_module('modules-plugable.management.agency.widgets.new_chats_ask.tests.new_chats_ask')
+_suite = import_module('modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.tests.new_chats_ask')
 
 def load_tests(loader, tests, pattern):
     return loader.loadTestsFromModule(_suite)

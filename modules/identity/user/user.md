@@ -26,7 +26,7 @@ Each user must have a valid public key. New CPU structures have a unique immutab
 ### Future possibilities
 
 - A key-recovery/multi-device design (threshold or delegated recovery) so identity survives hardware loss.
-- Reconciling `User` with `rights/delegate` for authority that persists across devices.
+- Reconciling `User` with `rights/agency` for authority that persists across devices.
 
 ## Idea backlog
 
