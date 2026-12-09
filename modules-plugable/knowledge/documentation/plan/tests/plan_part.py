@@ -12,7 +12,7 @@ sys.path.insert(1, str(TOP))
 sys.dont_write_bytecode = True
 Catalog = import_module('modules.knowledge.content.primitive.catalog').Catalog
 BUDGET_SECONDS = 10
-FOLDER = TESTS.parent / 'plan' / 'primitive'
+FOLDER = TESTS.parent / 'primitive'
 CATALOG = Catalog(['.'.join(path.relative_to(TOP).with_suffix('').parts) for path in sorted(FOLDER.glob('*.py')) if not path.name.startswith('_')], 'plan-part')
 NAMES = ('Request', 'Why', 'Steps', 'Next')
 

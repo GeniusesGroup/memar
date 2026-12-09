@@ -3,7 +3,7 @@
 // One pending Test per capability the plan still lists as owed
 // (modules/process/test/rules/test-development-cycle/test-development-cycle.md#development-cycle → Pending). Each title carries
 // `owed:<id>`, the identifier the document's `Owed: <id>` line carries
-// (modules/knowledge/documentation/documentation.md → Owed or planned capability), and each is `todo`: it
+// (modules-plugable/knowledge/documentation/documentation/documentation.md → Owed or planned capability), and each is `todo`: it
 // still runs, and a todo that passes is the runner telling a reader that the
 // document's mark is stale. A Test here states the plan's own "done when" for its
 // goal (bundles/khayyam/khayyam.handoff.md → The goals, in the order they come),

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules-plugable/knowledge/documentation/services/normative_references.py — the curated index of sections that may govern each act, read from declared places.
+"""modules-plugable/knowledge/documentation/documentation/services/normative_references.py — the curated index of sections that may govern each act, read from declared places.
 
-The rule is [Normative References](../../../../modules/knowledge/content/rules/normative_references/normative_references.md):
+The rule is [Normative References](../../../../../modules/knowledge/content/rules/normative_references/normative_references.md):
 the lists index potentially governing sections; Agency selects applicable context by each
 step's subject, while an explicit audit may print every indexed section. This file reads
 those lists and nothing else;
 which kinds exist is `modules-plugable/management/task/labels/acts/acts.py`'s, how the sections print is
 `modules-plugable/mind/attention/widgets/context_index/context_index.py`'s, and what `memar content_check` reports of a list
-is `modules-plugable/knowledge/documentation/services/normative_references_check.py`'s.
+is `modules-plugable/knowledge/documentation/documentation/services/normative_references_check.py`'s.
 
 **Declared places.** A list is read only in a place declared to hold lists, so a
 fixture or an example saved under a list's name binds nobody. Memar's place is

@@ -2,6 +2,10 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
 from __future__ import annotations
+
+# LEGACY ADAPTER — RETIRE AFTER MIGRATION: task.yaml remains live until Task graph
+# migration and the owning domains' retirement checks have succeeded.  Its
+# cleanup gate is widgets/migrate-relations/migrate-relations.md.
 from importlib import import_module
 import hashlib
 from datetime import datetime, timezone
@@ -21,7 +25,7 @@ _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.serv
 _generation = import_module('modules-plugable.management.task.services.task_generation')
 plan_skeleton = _m_plan_text.plan_skeleton
 status_word = _m_plan_text.status_word
-_m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
+_m_record = import_module('modules-plugable.knowledge.documentation.documentation.primitive.record')
 PLAN = _m_record.PLAN
 REPORT = _m_record.REPORT
 _m_plan_key = import_module('modules-plugable.knowledge.documentation.plan.primitive.plan_key')
@@ -51,11 +55,13 @@ def _task_id(task) -> str:
     return task if isinstance(task, str) else Path(task).name
 
 
-def has_task(folder) -> bool:
+def has_task(folder, project: Path | None=None) -> bool:
     store = import_module('bundles.memar_adaptor.git.services.task_store')
     tid = _task_id(folder)
-    if TASK_FACTS_NAME in store.tree(tid):
+    if TASK_FACTS_NAME in (store.tree(tid, project) if project is not None else store.tree(tid)):
         return True
+    if project is not None:
+        return False
     if isinstance(folder, Path) and (folder / TASK_FACTS_NAME).is_file():
         return True
     if isinstance(folder, str):
@@ -64,16 +70,18 @@ def has_task(folder) -> bool:
     return False
 
 
-def has_plan(folder) -> bool:
-    return has_task(folder)
+def has_plan(folder, project: Path | None=None) -> bool:
+    return has_task(folder, project)
 
 
-def read_facts(folder) -> dict | None:
+def read_facts(folder, project: Path | None=None) -> dict | None:
     store = import_module('bundles.memar_adaptor.git.services.task_store')
     tid = _task_id(folder)
-    data = store.tree(tid).get(TASK_FACTS_NAME)
+    data = (store.tree(tid, project) if project is not None else store.tree(tid)).get(TASK_FACTS_NAME)
     if data is not None:
         return _header.parse(data.decode('utf-8-sig').splitlines())
+    if project is not None:
+        return None
     disk = folder if isinstance(folder, Path) else import_module('bundles.memar.services.location.memar_location').task_dir(tid)
     try:
         data = _m_fs_storage.Storage_File(disk / TASK_FACTS_NAME, watch_root=disk).get_file_data()
@@ -202,7 +210,7 @@ def create_task(folder, task: str, title: str, parent, conversation, project: Pa
 def _yaml_write(task_id: str, fact: str, value: str, expected: str, project=None) -> str:
     store = import_module('bundles.memar_adaptor.git.services.task_store')
     refused = import_module('bundles.memar_adaptor.git.services.branch').RecordRefused
-    data = store.tree(task_id).get(TASK_FACTS_NAME)
+    data = (store.tree(task_id, project) if project is not None else store.tree(task_id)).get(TASK_FACTS_NAME)
     if data is None:
         raise Task_Error_NotFound()
     pairs = _header.parse(data.decode('utf-8-sig').splitlines())
@@ -223,19 +231,18 @@ class FileTaskStores:
     def __init__(self, resolve: Callable) -> None:
         self.resolve = resolve
 
-    def _task(self, project, task) -> str:
+    def _task(self, project, task) -> str | Path:
         resolved = self.resolve(project, task)
-        task_id = _task_id(resolved)
-        if not has_task(task_id):
+        if not has_task(resolved, project):
             raise Task_Error_NotFound()
-        return task_id
+        return resolved
 
     def _read(self, project, task, fact: str) -> tuple:
-        text = (read_facts(self._task(project, task)) or {}).get(fact, '')
+        text = (read_facts(self._task(project, task), project) or {}).get(fact, '')
         return (text, _version(text))
 
     def _replace(self, project, task, fact: str, value: str, expected: str) -> str:
-        return _yaml_write(self._task(project, task), fact, value, expected, project)
+        return _yaml_write(_task_id(self._task(project, task)), fact, value, expected, project)
 
     def read_status(self, project, task) -> tuple:
         return self._read(project, task, 'status')
@@ -257,8 +264,7 @@ class FileTaskStores:
 
 
 def stores_at(folder) -> FileTaskStores:
-    task_id = _task_id(folder)
-    return FileTaskStores(lambda project, task: task_id)
+    return FileTaskStores(lambda project, task: folder)
 
 
 def stores() -> FileTaskStores:

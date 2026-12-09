@@ -8,12 +8,12 @@ import re
 from datetime import date
 from pathlib import Path
 from machine.console import note
-_m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
+_m_record = import_module('modules-plugable.knowledge.documentation.documentation.primitive.record')
 REPORT = _m_record.REPORT
-_m_content_questions = import_module('modules-plugable.knowledge.documentation.services.content_questions')
+_m_content_questions = import_module('modules-plugable.knowledge.documentation.documentation.services.content_questions')
 BLOCKING_MARK = _m_content_questions.BLOCKING_MARK
 open_questions = _m_content_questions.open_questions
-_m_contents = import_module('modules-plugable.knowledge.documentation.services.contents_of_tasks')
+_m_contents = import_module('modules-plugable.knowledge.documentation.documentation.services.contents_of_tasks')
 contents_of_tasks = _m_contents.contents_of_tasks
 from modules.knowledge.content.services.reference import content_root
 _m_dependency = import_module('modules-plugable.management.task.services.dependency')
@@ -52,7 +52,7 @@ PlanKey = _m_plan_key.PlanKey
 OPEN_HEADING = 'Open questions'
 DECISION_KIND = 'decision'
 DIGEST_COMMAND = 'get-decisions-digest'
-_POINTER = re.compile(r'\b(\d{8}-?T\d{6}Z[\w-]*)#(\d+)')
+_POINTER = re.compile(r'\b(\d{8}-?T\d{6}(?:\.\d+)?Z[\w-]*)#(\d+)')
 _FIELD = re.compile(r'^\s*-\s+\*{0,2}(Decided|Confidence|Reason)\*{0,2}\s*:\s*(.*)$', re.I)
 CLOSE_LINE = 'close, once the owner confirms it is finished: memar git_trash_task_folder --task-id'
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for what `memar content_check` reports of a normative-references list, in `modules-plugable/knowledge/documentation/services/normative_references_check.py`.
+"""Tests for what `memar content_check` reports of a normative-references list, in `modules-plugable/knowledge/documentation/documentation/services/normative_references_check.py`.
 
-    python modules-plugable/knowledge/documentation/tests/normative_references_check.py
+    python modules-plugable/knowledge/documentation/documentation/tests/normative_references_check.py
 
 The subject is the governance report of the rule
 [Normative References](../../rules/normative_references/normative_references.md):
@@ -66,19 +66,19 @@ SCRIPTS = next(p for p in TESTS.parents if p.name == 'modules-plugable').parent 
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
-_m_content_check = import_module('modules-plugable.knowledge.documentation.services.content_check')
+_m_content_check = import_module('modules-plugable.knowledge.documentation.documentation.services.content_check')
 check_file = _m_content_check.check_file
 cmd_check = _m_content_check.cmd_check
 _m_content_section = import_module('modules-plugable.computer.codec.markdown.services.content_section')
 by_anchor = _m_content_section.by_anchor
 section_hash = _m_content_section.section_hash
-_m_normative_references = import_module('modules-plugable.knowledge.documentation.services.normative_references')
+_m_normative_references = import_module('modules-plugable.knowledge.documentation.documentation.services.normative_references')
 EVERY_ACT = _m_normative_references.EVERY_ACT
 LIST_NAME = _m_normative_references.LIST_NAME
 PREFERENCE = _m_normative_references.PREFERENCE
 lists = _m_normative_references.lists
 memar_place = _m_normative_references.memar_place
-_m_normative_references_check = import_module('modules-plugable.knowledge.documentation.services.normative_references_check')
+_m_normative_references_check = import_module('modules-plugable.knowledge.documentation.documentation.services.normative_references_check')
 OUTSIDE_WARNING = _m_normative_references_check.OUTSIDE_WARNING
 list_drops = _m_normative_references_check.list_drops
 list_problems = _m_normative_references_check.list_problems

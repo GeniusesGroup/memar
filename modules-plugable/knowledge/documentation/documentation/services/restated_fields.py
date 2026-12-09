@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 from importlib import import_module
 from pathlib import Path
-_m_document_module = import_module('modules-plugable.knowledge.documentation.services.document_module')
-RULE = 'modules-plugable/knowledge/documentation/rules/document-restates-no-code/document-restates-no-code.md'
+_m_document_module = import_module('modules-plugable.knowledge.documentation.documentation.services.document_module')
+RULE = 'modules-plugable/knowledge/documentation/documentation/rules/document-restates-no-code/document-restates-no-code.md'
 LEAST_RESTATED = 3
 FENCE = re.compile('(?ms)^(```|~~~).*?^\\1[ \\t]*$')
 LINKED_CELL = re.compile('^\\[([^\\]]+)\\]\\([^)]*\\)$')

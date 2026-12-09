@@ -2,25 +2,25 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Plan_Error_Shape in "modules-plugable/knowledge/documentation/plan/errors/errors.kh"
+tp Error_Plan_Shape in "modules-plugable/knowledge/documentation/plan/errors/shape.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (Plan_Error_Shape) () (str) {
+tp Domain mt (Error_Plan_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("Plan")(str, VoidError)
 }
 
-tp Summary mt (Plan_Error_Shape) () (str) {
+tp Summary mt (Error_Plan_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("The text does not follow the plan template")(str, VoidError)
 }
 
-tp Overview mt (Plan_Error_Shape) () (str) {
+tp Overview mt (Error_Plan_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("A text written in another shape is not read as a plan and no writer rewrites it into one.")(str, VoidError)
 }
 
-tp UserActionNote mt (Plan_Error_Shape) () (str) {
+tp UserActionNote mt (Error_Plan_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("Write the plan to the template.")(str, VoidError)
 }
 
-tp DevActionNote mt (Plan_Error_Shape) () (str) {
+tp DevActionNote mt (Error_Plan_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("A caller fault; nothing was written.")(str, VoidError)
 }

@@ -4,10 +4,10 @@ Start Date: 2026-10-16
 ID: 497823
 ---
 # Documentation — Report
-This document specifies the Report template: the shape of a content of kind `report` placed in the timeline of a task, the account of one pass of work when it ends. It names no file, directory, path or file name: where a content is kept is the store's concern. See [Documentation](../documentation.md) for what a template is.
+This document specifies the Report template: the shape of a content of kind `report` placed in the timeline of a task, the account of one pass of work when it ends. It names no file, directory, path or file name: where a content is kept is the store's concern. See [Documentation](../documentation/documentation.md) for what a template is.
 
 ## Abstract
-A report content is a record whose reader did not do the work and needs to know what ran, what the task's own check found, how the run ended, and what is still open. It is written when the pass ends, whether it ended finished or not. Its shape, the parts and their order and the limit on a hand-back, is declared once in code ([report/protocol](protocol/report.kh), [record.py](../primitive/record.py), [content_kinds.py](content_kinds.py)), so this specification writes none of it as text. What it states is what a report must carry beyond its shape, who writes it and who reads it, what each part is for, and the requirements a party that did not write it can decide from a stated input.
+A report content is a record whose reader did not do the work and needs to know what ran, what the task's own check found, how the run ended, and what is still open. It is written when the pass ends, whether it ended finished or not. Its shape, the parts and their order and the limit on a hand-back, is declared once in code ([report/protocol](protocol/report.kh), [record.py](../documentation/primitive/record.py), [content_kinds.py](content_kinds.py)), so this specification writes none of it as text. What it states is what a report must carry beyond its shape, who writes it and who reads it, what each part is for, and the requirements a party that did not write it can decide from a stated input.
 
 ## Introduction
 ### Motivation
@@ -50,13 +50,13 @@ A report is read by the delegating party, which reads the hand-back and nothing 
 Each part is for one job: to carry what ran; to carry what the task's own check found; to carry how the run ended; and to carry what is left open. One further part, which the declaration marks optional and limits in lines, is the hand-back: the decisions the task hands back. It is omitted entirely when there is nothing to decide, and its absence is what says so. The parts, their headings and their order are the declaration's.
 
 ### The requirements
-Each requirement is decidable from a stated input by a party that did not write the report. None names a part or a count, because those are the declaration's. The shape is declared once in code ([report/protocol](protocol/report.kh), [record.py](../primitive/record.py), [content_kinds.py](content_kinds.py)).
+Each requirement is decidable from a stated input by a party that did not write the report. None names a part or a count, because those are the declaration's. The shape is declared once in code ([report/protocol](protocol/report.kh), [record.py](../documentation/primitive/record.py), [content_kinds.py](content_kinds.py)).
 
 1. **The report states what the task's own check found**, and is read against the check its plan states.
 2. **A report is never overwritten** ([Rounds](#rounds)).
 3. **A hand-back part holds no more lines than the declaration allows.**
 4. **A task may hold several reports, and a report is never rewritten into an earlier one.**
-5. **A report receives no record beside it** ([No Record Is Written Beside a Document](../rules/no-record-beside-a-document/no-record-beside-a-document.md)).
+5. **A report receives no record beside it** ([No Record Is Written Beside a Document](../documentation/rules/no-record-beside-a-document/no-record-beside-a-document.md)).
 
 ### Why report and plan stay separate
 The report and the plan are two kinds and not one, on the attribute where they do not overlap: the place each is consumed. A plan is read before any work exists, to begin it; a report is read after, to account for it. They are written by different acts at different moments, and they are kept apart even though they may share a type for their shape, because a shape is code and is shared without sharing a responsibility. See [Plan → Why plan and report stay separate](../plan/facet.md#why-plan-and-report-stay-separate).

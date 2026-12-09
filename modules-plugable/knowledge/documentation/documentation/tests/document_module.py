@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 sys.dont_write_bytecode = True
-document_module = import_module('modules-plugable.knowledge.documentation.services.document_module')
+document_module = import_module('modules-plugable.knowledge.documentation.documentation.services.document_module')
 BUDGET_SECONDS = 20
 
 

@@ -17,7 +17,7 @@ A **category** is a browsing grouping label for [kernel](kernel.md) and [pluggab
 - **A category names a subject, not a mechanism or an implementation.** A concept with no independent identity belongs to the category it is a part of: hardware, codecs, cryptography and memory are parts of the computer, and an identifier is a part of how a computer names things.
 - **The categories are not final.** A category is merged, split, nested, dissolved or renamed when its subject is better served another way, and a category in this repository is not assumed to be right because another repository uses it.
 - **A role name is never a category's or a module's.** `services`, `analytics`, `tests`, `rules`, `errors`, `protocol`, `primitive`, `labels`, and `temp` are read as module roles at any depth by tools that walk the tree projection ([Module skeleton](../../../modules.md#module-skeleton)).
-- **No complete inventory of modules is kept in a category's document.** A category's document may name modules as examples of its subject, and the list of what it holds is what belongs to the category ([Documentation → No derivative inventories](../../../../modules-plugable/knowledge/documentation/documentation.md)).
+- **No complete inventory of modules is kept in a category's document.** A category's document may name modules as examples of its subject, and the list of what it holds is what belongs to the category ([Documentation → No derivative inventories](../../../../modules-plugable/knowledge/documentation/documentation/documentation.md)).
 
 ## Related artifacts
 | Artifact | Relation | Action |

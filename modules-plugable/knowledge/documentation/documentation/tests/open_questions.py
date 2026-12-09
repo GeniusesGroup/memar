@@ -6,7 +6,7 @@ from importlib import import_module
 import sys
 import unittest
 sys.dont_write_bytecode = True
-open_questions = import_module('modules-plugable.knowledge.documentation.services.open_questions')
+open_questions = import_module('modules-plugable.knowledge.documentation.documentation.services.open_questions')
 _m_markdown = import_module('modules-plugable.computer.codec.markdown.services.markdown')
 BUDGET_SECONDS = 10
 

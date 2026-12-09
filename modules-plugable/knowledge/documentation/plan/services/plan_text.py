@@ -68,7 +68,7 @@ import time
 from pathlib import Path
 from typing import NamedTuple
 from machine.console import fail
-_m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
+_m_record = import_module('modules-plugable.knowledge.documentation.documentation.primitive.record')
 PLAN = _m_record.PLAN
 REPORT = _m_record.REPORT
 _m_plan_key = import_module('modules-plugable.knowledge.documentation.plan.primitive.plan_key')

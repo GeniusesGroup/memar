@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 Approved = import_module('modules-plugable.knowledge.documentation.changelog.primitive.approved').Approved
 _m_markdown = import_module('modules-plugable.computer.codec.markdown.services.markdown')
-_m_refs = import_module('modules-plugable.knowledge.documentation.services.content_refs')
+_m_refs = import_module('modules-plugable.knowledge.documentation.documentation.services.content_refs')
 _m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 without_code = _m_markdown.without_code
 NATURAL_PERSON = 'natural person'

@@ -4,14 +4,14 @@ Start Date: 2026-10-20
 ID: 496333
 ---
 # Kernel Neutrality
-This is the rule for what a kernel module may fix: its subject, and no choice another organization may make otherwise. It is held for the placements [Kernel](../../labels/kernel.md) and [Pluggable](../../labels/pluggable.md), and it is to modules what [Khayyam → Minimal Legislation](../../../../../modules/computer/khayyam/khayyam.md#minimal-legislation-a-principle) is to the grammar.
+This is the rule for what a kernel module may fix: its subject, and no choice another organization may make otherwise. It is held for the placements [Kernel](../../labels/kernel.md) and [Pluggable](../../labels/pluggable.md), and it is to modules what [Khayyam → Minimal Legislation](../../../../computer/khayyam/khayyam.md) is to the grammar.
 
 ## The rule
 - **A kernel module states what its subject is and requires, and fixes no choice an organization may make otherwise.** A taxonomy, a list of names (folder roles, categories, label or status words), a vocabulary, a policy or a workflow is a choice when a second organization could make it differently and the module's subject would mean the same. A choice is a pluggable module attached to the kernel module, or the composition's (a bundle, a project's `memar:` preferences), and the kernel module reaches it only through an abstraction it owns.
 - **The test is two questions, in order.** Could a second organization choose this differently? Would choosing it differently change what the subject means? Yes and no: it is a choice, and it leaves the kernel module. Otherwise it is the subject, and it stays.
 - **A domain may be partly kernel and partly pluggable, and each part is judged on its own.** The kernel is the domain's core function, without which the function does not exist; the test is put to each part with care, case by case, and never answered for a whole domain by a list decided in advance. The domain's optional parts sit in a pluggable module that may carry the domain's name ([Pluggable → Operational rules](../../labels/pluggable.md#operational-rules)).
 - **A value the subject needs is a parameter, not a choice the module makes.** The module exposes it; the value an organization picks is set where the organization configures ([Pluggable → Operational rules](../../labels/pluggable.md#operational-rules): a difference in parameters is configuration).
-- **A choice is written once, in the module that owns it.** No kernel module, tool or document keeps a copy of it ([Documentation → A Fact in Code Is Written Once](../../../../../modules-plugable/knowledge/documentation/documentation.md#a-fact-in-code-is-written-once)).
+- **A choice is written once, in the module that owns it.** No kernel module, tool or document keeps a copy of it ([Documentation → A Fact in Code Is Written Once](../../../../../modules-plugable/knowledge/documentation/documentation/documentation.md#a-fact-in-code-is-written-once)).
 - **Placing anything in a kernel module asks three questions, in this order:** is it the subject or a choice (this rule); is it kernel or pluggable ([Pluggable → The test](../../labels/pluggable.md#the-test)); does every dependence run toward the foundation ([Placement → The rule](../placement/placement.md#the-rule)).
 
 ## Why it exists

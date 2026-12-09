@@ -9,7 +9,7 @@ Label_Final = import_module('modules-plugable.knowledge.label.status.labels.Fina
 Label_Superseded = import_module('modules-plugable.knowledge.label.status.labels.Superseded').Label_Superseded
 Label_Rejected = import_module('modules-plugable.knowledge.label.status.labels.Rejected').Label_Rejected
 Label_DocumentKind = import_module(
-    'modules-plugable.knowledge.documentation.labels.DocumentKind'
+    'modules-plugable.knowledge.documentation.documentation.labels.DocumentKind'
 ).Label_DocumentKind
 
 class Label_Explanation(DeclaredLabel):

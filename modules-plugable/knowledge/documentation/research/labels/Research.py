@@ -8,7 +8,7 @@ Label_Paused = import_module('modules-plugable.knowledge.label.status.labels.Pau
 Label_Complete = import_module('modules-plugable.knowledge.label.status.labels.Complete').Label_Complete
 Label_Withdrawn = import_module('modules-plugable.knowledge.label.status.labels.Withdrawn').Label_Withdrawn
 Label_DocumentKind = import_module(
-    'modules-plugable.knowledge.documentation.labels.DocumentKind'
+    'modules-plugable.knowledge.documentation.documentation.labels.DocumentKind'
 ).Label_DocumentKind
 
 class Label_Research(DeclaredLabel):

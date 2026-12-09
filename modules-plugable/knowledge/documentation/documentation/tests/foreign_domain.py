@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 sys.dont_write_bytecode = True
-foreign_domain = import_module('modules-plugable.knowledge.documentation.services.foreign_domain')
+foreign_domain = import_module('modules-plugable.knowledge.documentation.documentation.services.foreign_domain')
 _m_markdown = import_module('modules-plugable.computer.codec.markdown.services.markdown')
 BUDGET_SECONDS = 20
 

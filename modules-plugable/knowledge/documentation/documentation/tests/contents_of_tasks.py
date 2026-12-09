@@ -16,7 +16,7 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 30
-adapter = import_module('modules-plugable.knowledge.documentation.services.contents_of_tasks')
+adapter = import_module('modules-plugable.knowledge.documentation.documentation.services.contents_of_tasks')
 task_records = import_module('modules-plugable.management.task.services.task_records')
 
 

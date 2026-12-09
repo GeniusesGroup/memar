@@ -9,7 +9,7 @@ A rule of this repository, held for [Type](../../type.md), whose human-facing id
 ## The rule
 - **Code carries no comment, except the license header below.** In Khayyam: no `//` line and no `/* */` block. In Python: no `#` line, and no docstring. In any other language: its comment forms.
 - **What a type says of itself is said by its [`detail.kh`](../../protocol/detail.kh) methods** (`Summary`, `Overview`, `UserActionNote`, `DevActionNote`, `Domain`), and every type follows them. A comment is a second, unchecked place for the same fact.
-- **The one exception is the license header** a file opens with, and any exception a rule of the owning module states for a reason that [A Fact in Code Is Written Once](../../../../../modules-plugable/knowledge/documentation/documentation.md#a-fact-in-code-is-written-once) allows: a trade-off, a history or a warning that no declaration can hold, never a statement of what the code does.
+- **The one exception is the license header** a file opens with, and any exception a rule of the owning module states for a reason that [A Fact in Code Is Written Once](../../../../../modules-plugable/knowledge/documentation/documentation/documentation.md#a-fact-in-code-is-written-once) allows: a trade-off, a history or a warning that no declaration can hold, never a statement of what the code does.
 - **A new or changed file follows the rule;** older files are repaired when a task changes them, not in a sweep that touches files for no other reason.
 
 ## Why it exists

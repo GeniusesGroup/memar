@@ -19,8 +19,8 @@ sys.path.insert(0, str(TOP))
 sys.dont_write_bytecode = True
 suite_scratch = import_module('modules.process.test.services.test_scratch').suite_scratch
 file_problems = import_module('modules.knowledge.text.services.text-check.text_check').file_problems
-owed_hints = import_module('modules-plugable.knowledge.documentation.services.owed').owed_hints
-content_check = import_module('modules-plugable.knowledge.documentation.services.content_check')
+owed_hints = import_module('modules-plugable.knowledge.documentation.documentation.services.owed').owed_hints
+content_check = import_module('modules-plugable.knowledge.documentation.documentation.services.content_check')
 
 class DocumentationRead(unittest.TestCase):
 

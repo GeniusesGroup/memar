@@ -5,8 +5,8 @@ from importlib import import_module
 import argparse
 import sys
 from pathlib import Path
-_m_changelog_record = import_module('modules-plugable.knowledge.documentation.services.changelog_record')
-_m_contents = import_module('modules-plugable.knowledge.documentation.services.contents_of_tasks')
+_m_changelog_record = import_module('modules-plugable.knowledge.documentation.documentation.services.changelog_record')
+_m_contents = import_module('modules-plugable.knowledge.documentation.documentation.services.contents_of_tasks')
 EMPTY = '(no changelog record has only AI authors)'
 CONTRIBUTORS_FILE = 'CONTRIBUTORS.md'
 

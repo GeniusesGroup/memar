@@ -21,7 +21,7 @@ SCRIPTS = next(p for p in TESTS.parents if p.name == 'modules-plugable').parent 
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
-content_check = import_module('modules-plugable.knowledge.documentation.services.content_check')
+content_check = import_module('modules-plugable.knowledge.documentation.documentation.services.content_check')
 BUDGET_SECONDS = 60
 
 class LinkFixture(unittest.TestCase):

@@ -1,5 +1,5 @@
-# Documentation Rules (`modules-plugable/knowledge/documentation/rules/`)
-Rules for the conditions a document is held to. The general Memar concept of Rule is defined in [`modules/process/rule/rule.md`](../../../../modules/process/rule/rule.md); a Rule is held by the module that owns its subject ([Rule → Which Module a Rule Belongs To](../../../../modules/process/rule/rule.md#which-module-a-rule-belongs-to)).
+# Documentation Rules (`modules-plugable/knowledge/documentation/documentation/rules/`)
+Rules for the conditions a document is held to. The general Memar concept of Rule is defined in [`modules/process/rule/rule.md`](../../../../../modules/process/rule/rule.md); a Rule is held by the module that owns its subject ([Rule → Which Module a Rule Belongs To](../../../../../modules/process/rule/rule.md#which-module-a-rule-belongs-to)).
 
 | Rule | Subject | Tier | What it is |
 | --- | --- | --- | --- |

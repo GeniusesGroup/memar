@@ -12,7 +12,7 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
-content_refs = import_module('modules-plugable.knowledge.documentation.services.content_refs')
+content_refs = import_module('modules-plugable.knowledge.documentation.documentation.services.content_refs')
 Content = import_module('modules.management.timeline.services.timeline_files').Content
 
 

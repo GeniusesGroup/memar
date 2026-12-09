@@ -23,4 +23,4 @@ An organization may place the contents at the end of every task. It then fills t
 
 ## What this rule does not claim
 - It does not say what a tangent found mid-task becomes; that is not decided here.
-- It does not make an empty result an artifact: a task with nothing to hand over places nothing ([Written surface](../../../documentation.md#written-surface)).
+- It does not make an empty result an artifact: a task with nothing to hand over places nothing ([Written surface](../../../documentation/documentation.md#written-surface)).

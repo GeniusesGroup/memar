@@ -4,10 +4,10 @@ Start Date: 2026-10-16
 ID: 497822
 ---
 # Documentation — Plan
-This document specifies the Plan template: the shape of a content of kind `plan` placed in the timeline of a task, the agreement one task is given in before it is worked. It names no file, directory, path or file name: where a content is kept is the store's concern. See [Documentation](../documentation.md) for what a template is.
+This document specifies the Plan template: the shape of a content of kind `plan` placed in the timeline of a task, the agreement one task is given in before it is worked. It names no file, directory, path or file name: where a content is kept is the store's concern. See [Documentation](../documentation/documentation.md) for what a template is.
 
 ## Abstract
-A plan content is a record whose reader is about to carry out one agreed task and needs what was asked, what checks it is done, and what comes next, without the context of the task that agreed it. It is written at intake, before the material the work is about has been read. Its shape, the parts and their order, is declared once in code ([plan/protocol](protocol/plan.kh), [record.py](../primitive/record.py), [content_kinds.py](content_kinds.py)), so this specification writes none of it as text. What it states is what a plan must carry beyond its shape, who writes it and who reads it, what each part is for, and the requirements a party that did not write it can decide from a stated input.
+A plan content is a record whose reader is about to carry out one agreed task and needs what was asked, what checks it is done, and what comes next, without the context of the task that agreed it. It is written at intake, before the material the work is about has been read. Its shape, the parts and their order, is declared once in code ([plan/protocol](protocol/plan.kh), [record.py](../documentation/primitive/record.py), [content_kinds.py](content_kinds.py)), so this specification writes none of it as text. What it states is what a plan must carry beyond its shape, who writes it and who reads it, what each part is for, and the requirements a party that did not write it can decide from a stated input.
 
 ## Introduction
 ### Motivation
@@ -48,12 +48,12 @@ A plan is read by the party taking the task up, before anything else; by the par
 Each part is for one job: to carry what was asked together with what checks the task is done; to carry the reason for the task in the writer's own words; to carry the steps, each decided to be local or delegated; and to carry what the next party does first. The parts, their headings and their order are the declaration's, and no writer creates, renames or reorders one.
 
 ### The requirements
-Each requirement is decidable from a stated input by a party that did not write the plan. None names a part or a count, because those are the declaration's. The shape is declared once in code ([plan/protocol](protocol/plan.kh), [record.py](../primitive/record.py), [content_kinds.py](content_kinds.py)).
+Each requirement is decidable from a stated input by a party that did not write the plan. None names a part or a count, because those are the declaration's. The shape is declared once in code ([plan/protocol](protocol/plan.kh), [record.py](../documentation/primitive/record.py), [content_kinds.py](content_kinds.py)).
 
 1. **The plan states what was asked and what checks the task is done.** A plan whose statement of what was asked is empty is not ready and is not taken up.
 2. **The plan's check is that something was done**: a change applied, or a decision recorded where it governs. A task whose outcome would be a finding or a proposal is a step of the plan of the work it improves ([A task is for work](../../../management/task/rules/a-task-is-for-work/a-task-is-for-work.md)), and a plan whose only check is a proposal is not ready.
 3. **A task may hold several plans, and a plan is never rewritten into an earlier one** ([Rounds](#rounds)).
-4. **A plan receives no record beside it** ([No Record Is Written Beside a Document](../rules/no-record-beside-a-document/no-record-beside-a-document.md)).
+4. **A plan receives no record beside it** ([No Record Is Written Beside a Document](../documentation/rules/no-record-beside-a-document/no-record-beside-a-document.md)).
 
 ### Labels on a plan
 A plan's template kind is `plan`; an act such as design or implement is a Label attached to the plan Content identifier. The plan facet does not declare which acts are valid and does not parse Label values from the text or front matter. Label owns resolution and the policy that permits a Label on a Content identifier. A task-opening or plan-writing flow supplies the requested Labels separately and attaches them through Label services before placing the Content on the task timeline. Legacy plan front matter is read only by the temporary task-content migration; ordinary plan readers never fall back to it, and a later release removes that decoder after migration verification.

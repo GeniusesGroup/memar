@@ -12,6 +12,8 @@ The document does not propose a new markup language. It identifies distinct **co
 
 A central discovery running through the document: much of what appeared at first to require new semantic primitives turned out to already be solved — better — by a proper type system with absolute encapsulation (no unwrapped primitives). What a type system does not reach is content that carries no predefined field to hold its meaning: **unstructured content** — content of any medium, which is a Type like everything else and become independently addressable entities, so what meaning they carry attaches to them as Reference edges rather than as a schema they would have had to be shaped to carry. This is where the [Semantic](#semantic-definition-and-scope) and [Addressability](#addressability) topics concentrate their weight.
 
+**Content identity is immutable after create.** A correction or successor is a new Content (and edges), not an in-place rewrite of the identity's meaning. Derived forms are owned by the domain that produces them: Text tokenization attaches to the Text through the [tokens edge](../text/edges/tokens/tokens.md), not to Content as a second Content. Authorship and bag context for Model-produced Contents sit on provenance fields beside the authorship User ([provenance service](services/provenance/)), not by inventing adaptors as Users.
+
 ## Introduction
 
 ### Motivation
@@ -125,7 +127,7 @@ This was deliberately phrased as **Addressable Entity**, not "Thing," because it
 ### Composition
 Content is rarely atomic. A product listing contains a title, price, image, and an action; an invoice contains line items; a paragraph may itself be composed of sentences carrying independent semantic weight. The relation "this Thing contains/consists-of these Things" is real, necessary, and unavoidable — the question is how it should be modeled.
 
-**Composition is real semantic information about Content, but its concrete mechanics are not defined by this document.** `contains` and `refers-to` are the same kind of edge playing different roles — both are ordinary edges, and what separates them is what the edge asserts: a reference is a pointer the referencing node depends on but does not own, while ownership binds the referenced node's lifecycle to the owning one ([Modeling → Edge Types and Their Traditional Counterparts](../../../modules/knowledge/modeling/modeling.md#edge-types-and-their-traditional-counterparts)). Ownership therefore needs no primitive of its own; what it adds is obligations, not a different kind of edge. Where Composition is expressed for a well-typed structure (a form, a widget, a domain aggregate), it is fully — and better — expressed in a host language's type/capsule system (e.g., Khayyam), where fields carry real types (`Price`, not `string`) and derived values can be guaranteed correct by construction rather than manually kept in sync across multiple call sites. A concrete legacy example examined during discovery showed exactly the failure mode this avoids: four separate code paths each manually incrementing/decrementing the same running totals, with no single source of truth — a class of bug that a proper Aggregate/derived-property model eliminates by construction.
+**Composition is real semantic information about Content, but its concrete mechanics are not defined by this document.** `contains` and `refers-to` are the same kind of edge playing different roles — both are ordinary edges, and what separates them is what the edge asserts: a reference is a pointer the referencing node depends on but does not own, while ownership binds the referenced node's lifecycle to the owning one ([Modeling → Edge Types and Their Traditional Counterparts](../../../modules/mind/modeling/modeling.md#edge-types-and-their-traditional-counterparts)). Ownership therefore needs no primitive of its own; what it adds is obligations, not a different kind of edge. Where Composition is expressed for a well-typed structure (a form, a widget, a domain aggregate), it is fully — and better — expressed in a host language's type/capsule system (e.g., Khayyam), where fields carry real types (`Price`, not `string`) and derived values can be guaranteed correct by construction rather than manually kept in sync across multiple call sites. A concrete legacy example examined during discovery showed exactly the failure mode this avoids: four separate code paths each manually incrementing/decrementing the same running totals, with no single source of truth — a class of bug that a proper Aggregate/derived-property model eliminates by construction.
 
 **A critical distinction discovered during this analysis: Composition appears in at least two structurally different graphs, and conflating them is a specific, observed failure mode.**
 
@@ -263,7 +265,7 @@ The same evidence carries a second consequence, and it is about checking rather 
 
 That asymmetry says what such a rendering may be used for, and the answer is not nothing. A generated diagram is a **comparator, not a substitute**. It earns a reader's trust at the moment it disagrees with a reading that reader already holds, because a disagreement is the one thing a rendering can show that prose cannot; it locates the difference, and locating it is what sends the reader back to the subject. The moment the diagram agrees, it stops testing anything: a reader who already holds a reading has it confirmed rather than examined, and a reader who never formed one has been handed the generator's reading of the subject in the belief that it is the subject's. The rendering is therefore worth producing and worth reading, and what it may never become is the material a later reader is given — a rendering promoted into the record is not a clearer statement of the model but a second source of it, and the promotion is silent, because the promoted text reads like the project's own knowledge from the position where the project's own knowledge sits.
 
-What makes such a rendering legitimate rather than malformed is that it names its reader. A Facet is defined by the reader's relationship to its content ([Documentation → Facet](../../../modules-plugable/knowledge/documentation/documentation.md#facet)), and a rendering is classifiable the same way: a diagram produced so that a person can see at a glance whether a plan took the right path is a well-formed artifact of the human-oversight class, and it stops being well-formed at the moment some later reader is expected to recover the model from it. The medium is not neutral in what it carries ([Cognition → A Conversation as Two Cognitive Systems Connected Through a Medium](../../../modules/knowledge/cognition/cognition.md#a-conversation-as-two-cognitive-systems-connected-through-a-medium)), and a notation chosen because a human eye reads it quickly is not thereby a notation a token stream reads at all — that is a property of the artifact's declared reader, not a defect in the artifact.
+What makes such a rendering legitimate rather than malformed is that it names its reader. A Facet is defined by the reader's relationship to its content ([Documentation → Facet](../../../modules-plugable/knowledge/documentation/documentation/documentation.md#facet)), and a rendering is classifiable the same way: a diagram produced so that a person can see at a glance whether a plan took the right path is a well-formed artifact of the human-oversight class, and it stops being well-formed at the moment some later reader is expected to recover the model from it. The medium is not neutral in what it carries ([Cognition → A Conversation as Two Cognitive Systems Connected Through a Medium](../../../modules/mind/cognition/cognition.md#a-conversation-as-two-cognitive-systems-connected-through-a-medium)), and a notation chosen because a human eye reads it quickly is not thereby a notation a token stream reads at all — that is a property of the artifact's declared reader, not a defect in the artifact.
 
 This settles only the consequence for renderers. The broader question above — the appropriate replacement for tree/graph notation in a fully non-visual-neutral Authoring Model — is left open, along with the rest of this topic.
 
@@ -275,7 +277,7 @@ A piece of work may produce many contents, each answered by replies that say wha
 ### The edges
 Content declares no edge of its own for a proposal. Three declared edges serve:
 - **A proposal** is an ordinary content that replies to the content it would replace, `(proposal)-[:reply_to]->(content)` ([reply](edges/reply/reply.md)), and carries the Status word `Proposed` through Label's `label` edge ([Label](../label/label.md)).
-- **Accepting a proposal** is one write of Thing's [supersedes](../../identity/thing/edges/supersedes/supersedes.md), `(proposal)-[:supersedes]->(content)`. A relation several domains need is defined once, and Thing defines this one ([Modeling → A relation several domains need is defined once](../../../modules/knowledge/modeling/modeling.md#a-relation-several-domains-need-is-defined-once)).
+- **Accepting a proposal** is one write of Thing's [supersedes](../../identity/thing/edges/supersedes/supersedes.md), `(proposal)-[:supersedes]->(content)`. A relation several domains need is defined once, and Thing defines this one ([Modeling → A relation several domains need is defined once](../../../modules/mind/modeling/modeling.md#a-relation-several-domains-need-is-defined-once)).
 - **The path of changes** of a content is its line of `supersedes` edges, read along their reverse.
 
 ### Under change before the change exists
@@ -316,11 +318,11 @@ Contents P1, P2 and P3 may each be meant to replace the same content C, with rep
 | Successive values of one text while it is drafted, and the edit that writes them ([Editing a held text](../text/text.md#editing-a-held-text)) | Text |
 | Translations, and suggested translations, between texts | Text ([translation](../text/edges/translation/translation.md), [translation suggestion](../text/edges/translation_suggestion/translation_suggestion.md)) |
 | Search and likeness over texts | Pluggable text ([Retrieval](../../../modules-plugable/knowledge/text/retrieval/retrieval.md), [Likeness](../../../modules-plugable/knowledge/text/likeness/likeness.md)); kernel [Text](../text/text.md#text-search-and-retrieval) only points |
-| Which text a content holds | Content (`Content_Store`) |
+| Which Text identity a Content refers to | Content (`has_text` relation; [Text relation](edges/text/text.md)) |
 | Which content is proposed for which; the rule that at most one `supersedes` enters a content; the current content; the path of changes | Content (this section) |
 | The `supersedes` edge itself | Thing |
 | Replies, quotes, forwards and attachments between contents | Content |
-| The kind of a content, and the Status word `Proposed` | Label (moving from `Content_Store`) |
+| The kind of a content, and the Status word `Proposed` | Label |
 | Who decided an acceptance | Request |
 | Who claims, created or confirmed; who may decide | Rights (Ownership) |
 
@@ -338,7 +340,7 @@ A **version** of a module's content is a content on the line of `supersedes` edg
 | "I am working on this file" | `claimer_is` on the content |
 
 ### Abstractions
-Proposing is a widget's composition of `Content_Add`, `reply_to` and Label's attach of `Proposed`. Accepting is Thing's write of `supersedes` under Content's rule that at most one enters a content. Content's refusal of a second one is [`Content_Error_AlreadySuperseded`](errors/supersedes.kh); Thing's service for the write is Thing's and is owed there. A proposal is rejected or withdrawn by replacing its Status word `Proposed` with `Rejected` or `Withdrawn` through Label's `Label_Replace` (owner, 2026-11-05).
+Proposing is a widget's composition of separate calls: `Add_Has_Text` adds the proposal Content's `has_text` relation to an existing Text, `Add_Reply_To` adds its `reply_to` relation to the target Content, and Label's attach service adds `Proposed`. Each call has its own Request and outcome. Accepting is Thing's write of `supersedes` under Content's rule that at most one enters a content. Content's refusal of a second one is [`Content_Error_AlreadySuperseded`](errors/supersedes.kh); Thing's service for the write is Thing's and is owed there. A proposal is rejected or withdrawn by replacing its Status word `Proposed` with `Rejected` or `Withdrawn` through Label's `Label_Replace` (owner, 2026-11-05).
 
 ### Considered and not chosen
 - **Moving the module's edge on every acceptance.** It needs the module domain to write on every change, which takes a second domain into one decision. The current content is read along `supersedes` instead.
@@ -346,18 +348,12 @@ Proposing is a widget's composition of `Content_Add`, `reply_to` and Label's att
 
 ### Open decisions on proposals
 1. Who may accept a proposal, and whether a second `claimer_is` on one content is refused. These are queued to rights.
-2. How a content is added to a module where none stood before, how one is removed, and whether a module holds its first content by an edge of its own. These are queued to the module domain.
+2. **Owner decided 2026-11-29:** Modularity owns Content membership as an explicit graph relation, documented in [Modularity — Content Membership](../../../modules-plugable/knowledge/modularity/content-membership.md). The cardinality, lifecycle, and physical graph/store resolution are still open in that owner's specification.
 3. Whether a text is fixed once its content is proposed or replied to. This is queued to Text.
-
-## Deleting, moving, restoring, and committing
-These acts on files and history are the file domain's, stated in [Filesystem Practice → Deleting, moving, restoring, and committing](../../../modules-plugable/computer/memory/filesystem/filesystem.practice.md#deleting-moving-restoring-and-committing).
-
-## Putting text into a file
-Putting text into a file is the file domain's, stated in [Filesystem Practice → Putting text into a file](../../../modules-plugable/computer/memory/filesystem/filesystem.practice.md#putting-text-into-a-file).
 
 ## Checking a node
 A check answers whether a node is fit to be kept and read. Content holds a node's labels and edges, so it is the dispatcher: the check of a node asks each domain the node belongs to, and content fixes none of those domains' rules. A domain attaches its check through the relationship content exposes for it, so a project adopts a domain's rules by attaching its check, and a node outside a domain is judged by none of that domain's rules. A finding has a severity, a place and a message; a problem fails the check, and a warning or a hint is printed and not counted. A finding about a set of nodes belongs to the check of the set. What each domain judges, and when a check runs, is stated by the domain: for text, in [Text → Checking text](../text/text.md#checking-text).
 
-- **Until the dispatcher is built** `memar content check` stays as it is, on files, with the rules where they are written today, and after it is built the dispatcher serves `check --id` over nodes while `check` over a path keeps judging files until the files adapter exists; building the dispatcher moves each rule to the domain that owns it without changing what it reports, and what `--memar-rules` decides becomes whether the documentation domain's check is attached.
+- **Until the dispatcher is built** `memar content_check` stays as it is, on files, with the rules where they are written today, and after it is built the dispatcher serves `check --id` over nodes while `check` over a path keeps judging files until the files adapter exists; building the dispatcher moves each rule to the domain that owns it without changing what it reports, and what `--memar-rules` decides becomes whether the documentation domain's check is attached.
 
 Owed: content.check-dispatcher

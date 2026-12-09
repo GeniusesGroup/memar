@@ -19,7 +19,7 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 30
-content_questions = import_module('modules-plugable.knowledge.documentation.services.content_questions')
+content_questions = import_module('modules-plugable.knowledge.documentation.documentation.services.content_questions')
 task_records = import_module('modules-plugable.management.task.services.task_records')
 Content = import_module('modules.management.timeline.services.timeline_files').Content
 

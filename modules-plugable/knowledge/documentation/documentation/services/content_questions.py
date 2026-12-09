@@ -7,8 +7,8 @@ import argparse
 import re
 import sys
 from pathlib import Path
-_m_contents = import_module('modules-plugable.knowledge.documentation.services.contents_of_tasks')
-_m_refs = import_module('modules-plugable.knowledge.documentation.services.content_refs')
+_m_contents = import_module('modules-plugable.knowledge.documentation.documentation.services.contents_of_tasks')
+_m_refs = import_module('modules-plugable.knowledge.documentation.documentation.services.content_refs')
 QUESTION_KIND = 'question'
 BLOCKING_MARK = '[blocks]'
 EMPTY = '(no open questions)'

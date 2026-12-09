@@ -4,7 +4,7 @@
 from __future__ import annotations
 import re
 from pathlib import Path
-RULE = 'modules-plugable/knowledge/documentation/documentation.md#written-surface'
+RULE = 'modules-plugable/knowledge/documentation/documentation/documentation.md#written-surface'
 DECISIVE = ('holds no', 'holds nothing', 'knows no', 'knows nothing', 'does not hold', 'does not know')
 WEAK = ('has no', 'is not a', 'is not an', 'does not have', 'owns no', 'does not own', 'carries no', 'does not carry')
 VERB = '|'.join((re.escape(verb) for verb in sorted(DECISIVE + WEAK, key=len, reverse=True)))

@@ -11,7 +11,7 @@ from modules.computer.software.edges.manifest.services.preferences import most_c
 _m_storage = import_module('modules-plugable.management.task.services.agent_task_storage.agent_task_storage')
 _m_report_text = import_module('modules-plugable.knowledge.documentation.report.services.report_text')
 _decisions_needed = _m_report_text.decisions_needed
-_m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
+_m_record = import_module('modules-plugable.knowledge.documentation.documentation.primitive.record')
 REPORT = _m_record.REPORT
 _m_compose = import_module('modules-plugable.mind.attention.widgets.context_compose.context_compose')
 marked_part = _m_compose.marked_part

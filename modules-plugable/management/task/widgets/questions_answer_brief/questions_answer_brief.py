@@ -11,7 +11,7 @@ ANSWER_CALL = call_of_module(
     'modules-plugable.mind.attention.widgets.answer_context.answer_context',
     ANSWERING_COMMAND,
 )
-_m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
+_m_record = import_module('modules-plugable.knowledge.documentation.documentation.primitive.record')
 REPORT = _m_record.REPORT
 _m_report_text = import_module('modules-plugable.knowledge.documentation.report.services.report_text')
 _decisions_needed = _m_report_text.decisions_needed

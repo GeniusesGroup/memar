@@ -148,14 +148,36 @@ modules:
   - modules-plugable.identity.thing.priority.services.read-priority.read_priority
   - modules-plugable.identity.thing.priority.services.register_services
   - modules-plugable.identity.thing.priority.services.set-priority.set_priority
+  - modules-plugable.knowledge.documentation.approval.labels.Approval
+  - modules-plugable.knowledge.documentation.changelog.labels.Changelog
   - modules-plugable.knowledge.documentation.changelog.primitive.approved
   - modules-plugable.knowledge.documentation.changelog.primitive.done
   - modules-plugable.knowledge.documentation.changelog.primitive.pending
   - modules-plugable.knowledge.documentation.changelog.primitive.rejected
+  - modules-plugable.knowledge.documentation.documentation.labels.DocumentKind
+  - modules-plugable.knowledge.documentation.documentation.labels.Documentation
+  - modules-plugable.knowledge.documentation.documentation.primitive.record
+  - modules-plugable.knowledge.documentation.documentation.services.changelog_record
+  - modules-plugable.knowledge.documentation.documentation.services.content_check
+  - modules-plugable.knowledge.documentation.documentation.services.content_hour_id
+  - modules-plugable.knowledge.documentation.documentation.services.content_list_ai_only_changelog_records
+  - modules-plugable.knowledge.documentation.documentation.services.content_list_undischarged_propagations
+  - modules-plugable.knowledge.documentation.documentation.services.content_questions
+  - modules-plugable.knowledge.documentation.documentation.services.content_refs
+  - modules-plugable.knowledge.documentation.documentation.services.contents_of_tasks
+  - modules-plugable.knowledge.documentation.documentation.services.denial
+  - modules-plugable.knowledge.documentation.documentation.services.document_module
+  - modules-plugable.knowledge.documentation.documentation.services.foreign_domain
+  - modules-plugable.knowledge.documentation.documentation.services.normative_references
+  - modules-plugable.knowledge.documentation.documentation.services.normative_references_check
+  - modules-plugable.knowledge.documentation.documentation.services.open_questions
+  - modules-plugable.knowledge.documentation.documentation.services.owed
+  - modules-plugable.knowledge.documentation.documentation.services.propagation
+  - modules-plugable.knowledge.documentation.documentation.services.restated_fields
+  - modules-plugable.knowledge.documentation.documentation.services.temp_duplicate
   - modules-plugable.knowledge.documentation.explanation.labels.Explanation
   - modules-plugable.knowledge.documentation.explanation.primitive.abstract
   - modules-plugable.knowledge.documentation.handoff.labels.Handoff
-  - modules-plugable.knowledge.documentation.labels.DocumentKind
   - modules-plugable.knowledge.documentation.plan.labels.Plan
   - modules-plugable.knowledge.documentation.plan.primitive.next
   - modules-plugable.knowledge.documentation.plan.primitive.plan_key
@@ -165,8 +187,8 @@ modules:
   - modules-plugable.knowledge.documentation.plan.services.plan-front.plan_front
   - modules-plugable.knowledge.documentation.plan.services.plan-registry.plan_registry
   - modules-plugable.knowledge.documentation.plan.services.plan_text
+  - modules-plugable.knowledge.documentation.practice.labels.Practice
   - modules-plugable.knowledge.documentation.practice.primitive.practice_key
-  - modules-plugable.knowledge.documentation.primitive.record
   - modules-plugable.knowledge.documentation.report.labels.Report
   - modules-plugable.knowledge.documentation.report.primitive.check
   - modules-plugable.knowledge.documentation.report.primitive.decisions_needed
@@ -177,24 +199,6 @@ modules:
   - modules-plugable.knowledge.documentation.report.services.report_summary
   - modules-plugable.knowledge.documentation.report.services.report_text
   - modules-plugable.knowledge.documentation.research.labels.Research
-  - modules-plugable.knowledge.documentation.services.changelog_record
-  - modules-plugable.knowledge.documentation.services.content_check
-  - modules-plugable.knowledge.documentation.services.content_hour_id
-  - modules-plugable.knowledge.documentation.services.content_list_ai_only_changelog_records
-  - modules-plugable.knowledge.documentation.services.content_list_undischarged_propagations
-  - modules-plugable.knowledge.documentation.services.content_questions
-  - modules-plugable.knowledge.documentation.services.content_refs
-  - modules-plugable.knowledge.documentation.services.contents_of_tasks
-  - modules-plugable.knowledge.documentation.services.denial
-  - modules-plugable.knowledge.documentation.services.document_module
-  - modules-plugable.knowledge.documentation.services.foreign_domain
-  - modules-plugable.knowledge.documentation.services.normative_references
-  - modules-plugable.knowledge.documentation.services.normative_references_check
-  - modules-plugable.knowledge.documentation.services.open_questions
-  - modules-plugable.knowledge.documentation.services.owed
-  - modules-plugable.knowledge.documentation.services.propagation
-  - modules-plugable.knowledge.documentation.services.restated_fields
-  - modules-plugable.knowledge.documentation.services.temp_duplicate
   - modules-plugable.knowledge.label.services.attach-label-service.attach_label_service
   - modules-plugable.knowledge.label.services.allow-label.allow-label
   - modules-plugable.knowledge.label.services.detach-label-service.detach_label_service

@@ -13,7 +13,7 @@ a report may state, so the task that writes a report and the list that checks
 it read it one way.
 
 A report states a Status of the one vocabulary
-[Status](../../documentation.md#status) defines, held in
+[Status](../../documentation/documentation.md#status) defines, held in
 `modules/knowledge/status/primitive/status.py`, and no second field for how the run ended: each Status a
 report may state says in the type how a run that stated it ended
 (`Status.report_ending`). A report whose Status is empty says nothing yet and is not checked; a Status the
@@ -47,7 +47,7 @@ EARLIER_STATUS_WORDS = _m_plan_text.EARLIER_STATUS_WORDS
 front_key = _m_plan_text.front_key
 front_matter = _m_plan_text.front_matter
 status_word = _m_plan_text.status_word
-_m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
+_m_record = import_module('modules-plugable.knowledge.documentation.documentation.primitive.record')
 PLAN = _m_record.PLAN
 REPORT = _m_record.REPORT
 _m_report_key = import_module('modules-plugable.knowledge.documentation.report.primitive.report_key')

@@ -79,7 +79,7 @@ answering = import_module('modules-plugable.mind.attention.widgets.answer_contex
 import shape
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 plan_skeleton = _m_plan_text.plan_skeleton
-_m_normative_references = import_module('modules-plugable.knowledge.documentation.services.normative_references')
+_m_normative_references = import_module('modules-plugable.knowledge.documentation.documentation.services.normative_references')
 EVERY_ACT = _m_normative_references.EVERY_ACT
 lists = _m_normative_references.lists
 memar_place = _m_normative_references.memar_place

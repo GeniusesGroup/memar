@@ -19,8 +19,8 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 30
-record = import_module('modules-plugable.knowledge.documentation.services.changelog_record')
-listing = import_module('modules-plugable.knowledge.documentation.services.content_list_ai_only_changelog_records')
+record = import_module('modules-plugable.knowledge.documentation.documentation.services.changelog_record')
+listing = import_module('modules-plugable.knowledge.documentation.documentation.services.content_list_ai_only_changelog_records')
 task_records = import_module('modules-plugable.management.task.services.task_records')
 Content = import_module('modules.management.timeline.services.timeline_files').Content
 CONTRIBUTORS = '# Contributors\n\n## Template\n- Full Legal Name: Legal entity name (legal persons only).\n\n### {Brand}\n- **Bio**: One line.\n\n## Omid Hekayati\n- **Bio**: Architect.\n\n## Anthropic\n- Full Legal Name: Anthropic, PBC\n\n### Claude\n- **Bio**: A model.\n\n### Claude Code\n- **Bio**: A tool.\n\n## Zhipu\n- Full Legal Name: Zhipu AI\n\n### Super Z\n- **Bio**: A model.\n'

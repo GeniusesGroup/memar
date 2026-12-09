@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 import sys
 from modules.knowledge.label.primitive.label import Label, Labels
-_m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
+_m_record = import_module('modules-plugable.knowledge.documentation.documentation.primitive.record')
 PLAN = _m_record.PLAN
 Label_Status = import_module('modules-plugable.knowledge.label.status.labels.Status').Label_Status
 task_identifier = import_module('modules-plugable.management.task.services.task_identifier')

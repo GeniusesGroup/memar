@@ -3,7 +3,7 @@ Title: "A Document Names Only Its Own Domain"
 Start Date: 2026-11-06
 ---
 # A Document Names Only Its Own Domain
-A rule of this repository, held for [Documentation](../../documentation.md), which owns the claim in [Content Rule: No Fabricated or Redundant Provenance](../../documentation.md#content-rule-no-fabricated-or-redundant-provenance); it is what [A Concept Has One Owner Module](../../../../../modules/knowledge/modularity/rules/one-owner/one-owner.md) requires of a module's prose. The owner's rulings of 2026-11-05 and 2026-11-06 (task 20261101-T073218Z-4460, decisions 94 and 95).
+A rule of this repository, held for [Documentation](../../documentation.md), which owns the claim in [Content Rule: No Fabricated or Redundant Provenance](../../documentation.md#content-rule-no-fabricated-or-redundant-provenance); it is what [A Concept Has One Owner Module](../../../../../../modules/knowledge/modularity/rules/one-owner/one-owner.md) requires of a module's prose. The owner's rulings of 2026-11-05 and 2026-11-06 (task 20261101-T073218Z-4460, decisions 94 and 95).
 
 ## The rule
 - **A module's document names the concepts of its own module and of the modules its module imports, and no other,** not even as an example: a Group document mentions no Task. Where a concept of another domain seems needed, the dependency is the module's to declare first, or the sentence belongs to the document of the module that composes both.

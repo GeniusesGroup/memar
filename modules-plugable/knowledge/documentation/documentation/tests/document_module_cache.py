@@ -21,7 +21,7 @@ WAITS_ON_CLOCK = False
 
 _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 suite_scratch = _m_test_scratch.suite_scratch
-document_module = import_module('modules-plugable.knowledge.documentation.services.document_module')
+document_module = import_module('modules-plugable.knowledge.documentation.documentation.services.document_module')
 
 
 class DocumentModuleContentCache(unittest.TestCase):

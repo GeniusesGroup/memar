@@ -12,7 +12,7 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
-lint = import_module('modules-plugable.knowledge.documentation.services.questions_lint')
+lint = import_module('modules-plugable.knowledge.documentation.documentation.services.questions_lint')
 Content = import_module('modules.management.timeline.services.timeline_files').Content
 
 

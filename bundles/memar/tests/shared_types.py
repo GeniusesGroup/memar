@@ -5,7 +5,7 @@
 
     python bundles/memar/tests/shared_types.py
 
-The subject is the rule [A Fact in Code Is Written Once](../../../../modules-plugable/knowledge/documentation/documentation.md#a-fact-in-code-is-written-once)
+The subject is the rule [A Fact in Code Is Written Once](../../../../modules-plugable/knowledge/documentation/documentation/documentation.md#a-fact-in-code-is-written-once)
 applied to a few facts the memar shelf still shares across scripts: a task id,
 a project's name and its path, a claim, and plan dependency keys. Each is
 declared as a type in a file of its own. This suite is a stopgap scan of

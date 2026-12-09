@@ -4,7 +4,7 @@ from __future__ import annotations
 from importlib import import_module
 Label_Status = import_module('modules-plugable.knowledge.label.status.labels.Status').Label_Status
 from machine.plugable_import import load as plugable_load
-Label_DocumentKind = plugable_load('knowledge.documentation.labels.DocumentKind').Label_DocumentKind
+Label_DocumentKind = plugable_load('knowledge.documentation.documentation.labels.DocumentKind').Label_DocumentKind
 Label_Explanation = plugable_load('knowledge.documentation.explanation.labels.Explanation').Label_Explanation
 Label_Plan = plugable_load('knowledge.documentation.plan.labels.Plan').Label_Plan
 Label_Report = plugable_load('knowledge.documentation.report.labels.Report').Label_Report

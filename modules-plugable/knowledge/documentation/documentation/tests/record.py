@@ -3,7 +3,7 @@
 from __future__ import annotations
 from importlib import import_module
 from machine.plugable_import import load as plugable_load
-Label_DocumentKind = plugable_load('knowledge.documentation.labels.DocumentKind').Label_DocumentKind
+Label_DocumentKind = plugable_load('knowledge.documentation.documentation.labels.DocumentKind').Label_DocumentKind
 Label_Explanation = plugable_load('knowledge.documentation.explanation.labels.Explanation').Label_Explanation
 Label_Plan = plugable_load('knowledge.documentation.plan.labels.Plan').Label_Plan
 Label_Report = plugable_load('knowledge.documentation.report.labels.Report').Label_Report
@@ -22,7 +22,7 @@ SCRIPTS = TOP / 'bundles' / 'memar'
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(TOP))
 sys.dont_write_bytecode = True
-_m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
+_m_record = import_module('modules-plugable.knowledge.documentation.documentation.primitive.record')
 PLAN = _m_record.PLAN
 REPORT = _m_record.REPORT
 _m_plan_key = import_module('modules-plugable.knowledge.documentation.plan.primitive.plan_key')

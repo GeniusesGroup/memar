@@ -5,9 +5,9 @@ from __future__ import annotations
 import os
 from importlib import import_module
 from pathlib import Path
-_m_document_module = import_module('modules-plugable.knowledge.documentation.services.document_module')
+_m_document_module = import_module('modules-plugable.knowledge.documentation.documentation.services.document_module')
 _m_links = import_module('modules-plugable.computer.codec.markdown.services.links')
-RULE = 'modules-plugable/knowledge/documentation/rules/document-names-only-its-own-domain/document-names-only-its-own-domain.md'
+RULE = 'modules-plugable/knowledge/documentation/documentation/rules/document-names-only-its-own-domain/document-names-only-its-own-domain.md'
 NOT_JUDGED_LAYER = 'bundles'
 NOT_JUDGED_FOLDER = 'widgets'
 

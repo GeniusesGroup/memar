@@ -19,4 +19,4 @@ An organization may record only the verdict. It then re-argues each decision whe
 
 ## What this rule does not claim
 - It does not require the reasons to be long; a reason a session with no memory can follow is enough.
-- It does not move a rejected alternative into the governing document ([A Rejected Position Leaves the Body](../../../rules/rejected-position-leaves-the-body/rejected-position-leaves-the-body.md)).
+- It does not move a rejected alternative into the governing document ([A Rejected Position Leaves the Body](../../../documentation/rules/rejected-position-leaves-the-body/rejected-position-leaves-the-body.md)).

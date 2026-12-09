@@ -4,7 +4,7 @@
 """modules-plugable/management/task/services/dependency.py — a plan's dependencies, declared once: the tasks that must be Complete before it can start.
 
 A plan's `Depends_on` is the tasks it cannot start without, as
-[Documentation → Citations](../../../modules-plugable/knowledge/documentation/documentation.md#citations)
+[Documentation → Citations](../../../modules-plugable/knowledge/documentation/documentation/documentation.md#citations)
 uses the word for documents ("cannot be implemented or understood without the
 cited work"), stronger in time for a task: it cannot start until each cited
 task is Complete. The key is declared once, as `PlanKey.DEPENDS_ON`
@@ -20,7 +20,7 @@ does not resolve is refused, with why. Why a task waits goes in the plan's
 Next, as before: the key holds ids alone.
 
 When a dependency is met. The cited task's Status is Complete
-([Status](../../../modules-plugable/knowledge/documentation/documentation.md#status):
+([Status](../../../modules-plugable/knowledge/documentation/documentation/documentation.md#status):
 only Complete is safe to depend on; the task holds that Status, and no plan or
 report content repeats it). A task that no longer resolves (deleted, or archived
 and gone from the project's records branch) is not met, and says so: it stays
@@ -35,15 +35,16 @@ This file only reads and checks. Writing the key is `task_plan_depends`,
 the Status a dependency gives a task is `task_depends`.
 """
 from __future__ import annotations
-from modules.identity.thing.labels.Complete import Label_Complete
+from modules.identity.identifier.spelling import text
 from importlib import import_module
+Label_Complete = import_module('modules-plugable.knowledge.label.status.labels.Complete').Label_Complete
 import re
 from pathlib import Path
 from typing import ClassVar, Iterable, NamedTuple
 from machine.console import fail
 from modules.computer.software.services.project_find import project_by_name
 from modules.computer.software.primitive.project_path import ProjectPath
-_m_branch = import_module('bundles.memar_git.services.branch')
+_m_branch = import_module('bundles.memar_adaptor.git.services.branch')
 read_from_branch = _m_branch.read
 read_many_from_branch = _m_branch.read_many
 held_on_branch = _m_branch.held
@@ -186,19 +187,35 @@ class Reader:
             folder = folder_of(ref.id)
         except SystemExit as refused:
             return str(refused.code).removeprefix('error: ')
-        if folder.is_dir() and has_task(folder):
+        # A scratch folder is only a fallback when no records project was
+        # supplied. A same-named task in another project must never win.
+        if where is None and folder.is_dir() and has_task(folder):
             task = read_task(folder)
             named = (task.front or {}).get(PlanKey.PROJECT.key, '').strip()
-            return Found(ref.id, task.front, task.status, Path(named) if named else where)
+            status = import_module('modules-plugable.management.task.services.task_thing_services').read_status_key(task.id, Path(named) if named else where)
+            return Found(ref.id, task.front, status, Path(named) if named else where)
         if where is None and not ref.project:
-            where = import_module('bundles.memar_git.services.task_store').records_project()
+            where = import_module('bundles.memar_adaptor.git.services.task_store').records_project()
         if where is not None:
             # TODO(memory-port): one git start per cited task is still one start per record; read all cited tasks in one batch (task 20261023-T074643Z-5420).
             held = read_many_from_branch(where, ref.id, [TASK_FACTS_NAME])
             if TASK_FACTS_NAME in held:
                 held = read_many_from_branch(where, ref.id, record_names(held_on_branch(where, ref.id)))
                 record = record_of(held)
-                return Found(ref.id, record[0], record[1], where)
+                if record is None:
+                    return Found(ref.id, None, '', where)
+                front, _legacy = record
+                project = where if isinstance(where, Path) else None
+                status = _legacy
+                if project is not None:
+                    read_mod = import_module('modules-plugable.management.task.services.task_thing_services')
+                    try:
+                        status = read_mod.read_status_key(ref.id, project)
+                    except SystemExit:
+                        thing_id_of = import_module('modules-plugable.management.task.services.task_identifier').of_folder
+                        held = read_mod.registry().get_by_id(read_mod.SERVICE_READ_STATUS).do(thing=text(thing_id_of(ref.id)), project=project)
+                        status = read_mod._status_key(held)
+                return Found(ref.id, front, status, project or where)
         return "cannot be found: it has no task folder, and the project's records branch holds nothing for it"
 
     def unmet(self, refs: Iterable[Ref], home: Path | None=None) -> list[str]:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules-plugable/knowledge/documentation/services/normative_references_check.py — what `memar content_check` reports of a normative-references list.
+"""modules-plugable/knowledge/documentation/documentation/services/normative_references_check.py — what `memar content_check` reports of a normative-references list.
 
 The governance report of the rule
 [Normative References](../../../../modules/knowledge/content/rules/normative_references/normative_references.md):
@@ -35,7 +35,7 @@ from pathlib import Path
 from modules.knowledge.content.services.reference import read_text
 _m_content_get_section = import_module('modules-plugable.computer.codec.markdown.services.content_get_section')
 span_by_anchor = _m_content_get_section.span_by_anchor
-_m_normative_references = import_module('modules-plugable.knowledge.documentation.services.normative_references')
+_m_normative_references = import_module('modules-plugable.knowledge.documentation.documentation.services.normative_references')
 EVERY_ACT = _m_normative_references.EVERY_ACT
 LIST_FILE = _m_normative_references.LIST_FILE
 REVIEWED_MARK = _m_normative_references.REVIEWED_MARK
@@ -46,7 +46,7 @@ lists = _m_normative_references.lists
 memar_place = _m_normative_references.memar_place
 read_list = _m_normative_references.read_list
 from modules.computer.software.edges.manifest.services.preferences import preferences_path
-_m_normative_references = import_module('modules-plugable.knowledge.documentation.services.normative_references')
+_m_normative_references = import_module('modules-plugable.knowledge.documentation.documentation.services.normative_references')
 normative_reference_places = _m_normative_references.normative_reference_places
 _m_acts = import_module('modules-plugable.management.task.labels.acts.acts')
 Acts = _m_acts.Acts

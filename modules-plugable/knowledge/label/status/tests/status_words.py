@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 from machine.plugable_import import load as plugable_load
 Label_Status = import_module('modules-plugable.knowledge.label.status.labels.Status').Label_Status
 from modules.knowledge.label.primitive.label import LabelKind, LabelRegistry, Labels
+from modules.identity.identifier.spelling import is_text
 Label_Active = import_module('modules-plugable.knowledge.label.status.labels.Active').Label_Active
 Label_Blocked = import_module('modules-plugable.knowledge.label.status.labels.Blocked').Label_Blocked
 Label_Complete = import_module('modules-plugable.knowledge.label.status.labels.Complete').Label_Complete
@@ -30,7 +31,7 @@ Label_Queued = import_module('modules-plugable.knowledge.label.status.labels.Que
 Label_Rejected = import_module('modules-plugable.knowledge.label.status.labels.Rejected').Label_Rejected
 Label_Superseded = import_module('modules-plugable.knowledge.label.status.labels.Superseded').Label_Superseded
 Label_Withdrawn = import_module('modules-plugable.knowledge.label.status.labels.Withdrawn').Label_Withdrawn
-Label_DocumentKind = plugable_load('knowledge.documentation.labels.DocumentKind').Label_DocumentKind
+Label_DocumentKind = plugable_load('knowledge.documentation.documentation.labels.DocumentKind').Label_DocumentKind
 Label_Explanation = plugable_load('knowledge.documentation.explanation.labels.Explanation').Label_Explanation
 Label_Plan = plugable_load('knowledge.documentation.plan.labels.Plan').Label_Plan
 Label_Report = plugable_load('knowledge.documentation.report.labels.Report').Label_Report
@@ -73,12 +74,11 @@ class StatusIsALabel(unittest.TestCase):
             with self.subTest(label=definition.label.title):
                 self.assertTrue(definition.is_a(Label_Status.as_label))
 
-    def test_the_identifiers_are_distinct_uuid_version_7(self) -> None:
-        import re
+    def test_the_identifiers_are_distinct_current_identifier_text(self) -> None:
         ids = [status.label.id for status in Label_Status.members()]
         self.assertEqual(len(set(ids)), len(ids))
         for one in ids:
-            self.assertRegex(one, '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+            self.assertTrue(is_text(one), one)
 
     def test_the_registry_knows_them_as_statuses(self) -> None:
         kind = LabelKind(Label_Status.as_label, 'where a document stands', 'everything that reads a Status', str, Label_Status.definitions())

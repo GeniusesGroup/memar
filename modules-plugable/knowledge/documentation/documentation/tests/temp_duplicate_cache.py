@@ -18,7 +18,7 @@ sys.path.insert(0, str(TOP / 'bundles' / 'memar' / 'services'))
 sys.path.insert(0, str(TOP))
 sys.dont_write_bytecode = True
 suite_scratch = import_module('modules.process.test.services.test_scratch').suite_scratch
-checker = import_module('modules-plugable.knowledge.documentation.services.temp_duplicate')
+checker = import_module('modules-plugable.knowledge.documentation.documentation.services.temp_duplicate')
 
 class TemporaryContentRead(unittest.TestCase):
 

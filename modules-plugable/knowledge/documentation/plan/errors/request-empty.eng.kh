@@ -2,25 +2,25 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Plan_Error_RequestEmpty in "modules-plugable/knowledge/documentation/plan/errors/errors.kh"
+tp Error_Plan_RequestEmpty in "modules-plugable/knowledge/documentation/plan/errors/request-empty.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (Plan_Error_RequestEmpty) () (str) {
+tp Domain mt (Error_Plan_RequestEmpty) () (str) {
     CharacterRun_From.FromCharacterRun("Plan")(str, VoidError)
 }
 
-tp Summary mt (Plan_Error_RequestEmpty) () (str) {
+tp Summary mt (Error_Plan_RequestEmpty) () (str) {
     CharacterRun_From.FromCharacterRun("A plan states nothing that was asked")(str, VoidError)
 }
 
-tp Overview mt (Plan_Error_RequestEmpty) () (str) {
+tp Overview mt (Error_Plan_RequestEmpty) () (str) {
     CharacterRun_From.FromCharacterRun("The part of what was asked and what checks the task done is empty, so the plan is not ready.")(str, VoidError)
 }
 
-tp UserActionNote mt (Plan_Error_RequestEmpty) () (str) {
+tp UserActionNote mt (Error_Plan_RequestEmpty) () (str) {
     CharacterRun_From.FromCharacterRun("State what was asked and what shows it done.")(str, VoidError)
 }
 
-tp DevActionNote mt (Plan_Error_RequestEmpty) () (str) {
+tp DevActionNote mt (Error_Plan_RequestEmpty) () (str) {
     CharacterRun_From.FromCharacterRun("A caller fault; nothing was written.")(str, VoidError)
 }

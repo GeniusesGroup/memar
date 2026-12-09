@@ -8,7 +8,7 @@ Label_Active = import_module('modules-plugable.knowledge.label.status.labels.Act
 Label_Blocked = import_module('modules-plugable.knowledge.label.status.labels.Blocked').Label_Blocked
 Label_Complete = import_module('modules-plugable.knowledge.label.status.labels.Complete').Label_Complete
 Label_DocumentKind = import_module(
-    'modules-plugable.knowledge.documentation.labels.DocumentKind'
+    'modules-plugable.knowledge.documentation.documentation.labels.DocumentKind'
 ).Label_DocumentKind
 
 class Label_Plan(DeclaredLabel):

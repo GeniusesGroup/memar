@@ -21,4 +21,4 @@ An organization may edit the governing document as soon as a point is settled. I
 
 ## What this rule does not claim
 - It does not say who approves; that is the owner's, or the owner's word relayed.
-- It does not replace the document's own rules for a change ([Documentation](../../../documentation.md)).
+- It does not replace the document's own rules for a change ([Documentation](../../../documentation/documentation.md)).

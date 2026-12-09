@@ -14,7 +14,7 @@ tp Summary mt (Plan_Check) () (str) {
 }
 
 tp Overview mt (Plan_Check) () (str) {
-    CharacterRun_From.FromCharacterRun("A text that does not give the parts of a plan in their order is Plan_Error_Shape, and a plan whose statement of what was asked is empty is Plan_Error_RequestEmpty and is not taken up. Nothing is written: placing the plan as a content is the timeline's.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A text that does not give the parts of a plan in their order is Error_Plan_Shape, and a plan whose statement of what was asked is empty is Error_Plan_RequestEmpty and is not taken up. Nothing is written: placing the plan as a content is the timeline's.")(str, VoidError)
 }
 
 tp UserActionNote mt (Plan_Check) () (str) {

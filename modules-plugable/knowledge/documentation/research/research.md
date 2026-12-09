@@ -4,7 +4,7 @@ Start Date: 2026-09-08
 ID: 496903
 ---
 # Documentation — Research
-This document specifies the Research template: the shape of the content that records one deliberate inquiry into a stated question. It names no file, directory, path or file name: where a content is kept is the store's concern (a task timeline, a module, or another holder the store admits). See [Documentation](../documentation.md) for what a template is.
+This document specifies the Research template: the shape of the content that records one deliberate inquiry into a stated question. It names no file, directory, path or file name: where a content is kept is the store's concern (a task timeline, a module, or another holder the store admits). See [Documentation](../documentation/documentation.md) for what a template is.
 
 ## Abstract
 A research records one deliberate inquiry: its question and goals, how it was conducted, what it found, and its conclusion, including a negative or inconclusive outcome, which has no other home in this documentation system. It is neither current understanding ([Explanation](../explanation/explanation.md#reader-relationship)), a change history ([Changelog](../changelog/changelog.md#reader-relationship)), nor resumable discussion state ([Handoff](../handoff/handoff.md#reader-relationship)): the research carries the trail of a question deliberately pursued. Its parts are declared in code ([primitive](./primitive/), [content_kinds.py](content_kinds.py)), so this specification writes none of them as text. What it states is what a research is, which inquiries qualify, how it relates to the other templates, and the requirements a party that did not write it can decide from a stated input.
@@ -66,4 +66,4 @@ Each requirement is decidable from a stated input by a party that did not write 
 2. **A research cites at least one source from outside this project**, or it is not a research ([What Qualifies](#what-qualifies-as-an-inquiry-worth-this-template)).
 3. **A research states its methodology**, and a finding is never stated as established by a source that does not support it.
 4. **A research is a content and is never overwritten or removed.** A correction is a later research that replies to the earlier one; a wrong finding and a negative result are equally part of the inquiry's trail.
-5. **A research receives no record beside it** ([No Record Is Written Beside a Document](../rules/no-record-beside-a-document/no-record-beside-a-document.md)).
+5. **A research receives no record beside it** ([No Record Is Written Beside a Document](../documentation/rules/no-record-beside-a-document/no-record-beside-a-document.md)).

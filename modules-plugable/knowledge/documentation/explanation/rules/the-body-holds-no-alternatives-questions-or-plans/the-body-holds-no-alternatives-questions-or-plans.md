@@ -6,10 +6,10 @@ Start Date: 2026-11-01
 A rule of this repository, held for [Explanation](../../explanation.md), which owns the claim in [Relevance discipline](../../explanation.md#relevance-discipline). This rule states where the matter a body must not hold is placed.
 
 ## The rule
-- **A considered and rejected alternative** is written in the Options of a `decision` content ([Handoff → The kinds](../../../handoff/handoff.md#the-kinds)), not in the body ([A Rejected Position Leaves the Body](../../../rules/rejected-position-leaves-the-body/rejected-position-leaves-the-body.md)).
-- **An open question** is a `question` content of the task timeline only ([No Record Is Written Beside a Document](../../../rules/no-record-beside-a-document/no-record-beside-a-document.md)).
+- **A considered and rejected alternative** is written in the Options of a `decision` content ([Handoff → The kinds](../../../handoff/handoff.md#the-kinds)), not in the body ([A Rejected Position Leaves the Body](../../../documentation/rules/rejected-position-leaves-the-body/rejected-position-leaves-the-body.md)).
+- **An open question** is a `question` content of the task timeline only ([No Record Is Written Beside a Document](../../../documentation/rules/no-record-beside-a-document/no-record-beside-a-document.md)).
 - **Anticipated work** is an `anticipated-work` content.
-- **A result** has no section: its home is set by its type ([Results routing](../../../documentation.md#results-routing)), and an observed outcome is not body content.
+- **A result** has no section: its home is set by its type ([Results routing](../../../documentation/documentation.md#results-routing)), and an observed outcome is not body content.
 - **A claim that is genuinely tentative says so in its own statement;** the question and the work that resolves it live in the content.
 
 ## Why it exists

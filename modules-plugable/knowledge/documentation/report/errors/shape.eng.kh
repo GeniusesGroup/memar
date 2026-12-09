@@ -2,25 +2,25 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Report_Error_Shape in "modules-plugable/knowledge/documentation/report/errors/errors.kh"
+tp Error_Report_Shape in "modules-plugable/knowledge/documentation/report/errors/shape.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (Report_Error_Shape) () (str) {
+tp Domain mt (Error_Report_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("Report")(str, VoidError)
 }
 
-tp Summary mt (Report_Error_Shape) () (str) {
+tp Summary mt (Error_Report_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("The text does not follow the report template")(str, VoidError)
 }
 
-tp Overview mt (Report_Error_Shape) () (str) {
+tp Overview mt (Error_Report_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("A text written in another shape is not read as a report.")(str, VoidError)
 }
 
-tp UserActionNote mt (Report_Error_Shape) () (str) {
+tp UserActionNote mt (Error_Report_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("Write the report to the template.")(str, VoidError)
 }
 
-tp DevActionNote mt (Report_Error_Shape) () (str) {
+tp DevActionNote mt (Error_Report_Shape) () (str) {
     CharacterRun_From.FromCharacterRun("A caller fault; nothing was written.")(str, VoidError)
 }

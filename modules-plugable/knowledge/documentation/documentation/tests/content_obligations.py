@@ -19,7 +19,7 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 30
-verb = import_module('modules-plugable.knowledge.documentation.services.content_list_undischarged_propagations')
+verb = import_module('modules-plugable.knowledge.documentation.documentation.services.content_list_undischarged_propagations')
 task_records = import_module('modules-plugable.management.task.services.task_records')
 CHANGELOG = '---\nkind: changelog\n---\n### A change\n- Propagates to:\n  - {artifact}: {state} - why\n'
 
@@ -64,7 +64,7 @@ class ListUndischargedPropagations(unittest.TestCase):
 
     def test_the_other_verb_is_gone(self) -> None:
         with self.assertRaises(ModuleNotFoundError):
-            import_module('modules-plugable.knowledge.documentation.services.content_obligations')
+            import_module('modules-plugable.knowledge.documentation.documentation.services.content_obligations')
 
 
 if __name__ == '__main__':

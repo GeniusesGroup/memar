@@ -15,23 +15,23 @@ anchor_problems = _m_links.anchor_problems
 link_problems = _m_links.link_problems
 _m_markdown = import_module('modules-plugable.computer.codec.markdown.services.markdown')
 without_code = _m_markdown.without_code
-_m_owed = import_module('modules-plugable.knowledge.documentation.services.owed')
+_m_owed = import_module('modules-plugable.knowledge.documentation.documentation.services.owed')
 owed_hints = _m_owed.owed_hints
 from modules.knowledge.content.services.reference import content_root, read_text
 from modules.knowledge.text.services.file_text import plain_path
 _m_text_check = import_module('modules.knowledge.text.services.text-check.text_check')
 file_problems = _m_text_check.file_problems
-_m_normative_references_check = import_module('modules-plugable.knowledge.documentation.services.normative_references_check')
+_m_normative_references_check = import_module('modules-plugable.knowledge.documentation.documentation.services.normative_references_check')
 is_declared = _m_normative_references_check.is_declared
 list_drops = _m_normative_references_check.list_drops
 list_problems = _m_normative_references_check.list_problems
 list_warnings = _m_normative_references_check.list_warnings
-_m_temp_duplicate = import_module('modules-plugable.knowledge.documentation.services.temp_duplicate')
+_m_temp_duplicate = import_module('modules-plugable.knowledge.documentation.documentation.services.temp_duplicate')
 temp_duplicate_problems = _m_temp_duplicate.temp_duplicate_problems
-open_questions_problems = import_module('modules-plugable.knowledge.documentation.services.open_questions').open_questions_problems
-denial_findings = import_module('modules-plugable.knowledge.documentation.services.denial').denial_findings
-restated_field_problems = import_module('modules-plugable.knowledge.documentation.services.restated_fields').restated_field_problems
-foreign_domain_hints = import_module('modules-plugable.knowledge.documentation.services.foreign_domain').foreign_domain_hints
+open_questions_problems = import_module('modules-plugable.knowledge.documentation.documentation.services.open_questions').open_questions_problems
+denial_findings = import_module('modules-plugable.knowledge.documentation.documentation.services.denial').denial_findings
+restated_field_problems = import_module('modules-plugable.knowledge.documentation.documentation.services.restated_fields').restated_field_problems
+foreign_domain_hints = import_module('modules-plugable.knowledge.documentation.documentation.services.foreign_domain').foreign_domain_hints
 HINTS_KEY = 'document-hints'
 CHECKED_SUFFIXES = ('.md', '.kh', '.py', '.ts', '.json', '.yaml', '.yml', '.txt', '.ps1', '.sh', '.bat', '.cmd')
 def describe(verbs):

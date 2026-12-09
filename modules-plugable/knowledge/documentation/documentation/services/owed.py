@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules-plugable/knowledge/documentation/services/owed.py — owed marks found on one side only: hints, not defects.
+"""modules-plugable/knowledge/documentation/documentation/services/owed.py — owed marks found on one side only: hints, not defects.
 
 Shared with `check`, which prints them apart from the problems it counts.
 
 Owed capability is marked by an opaque identifier ([Content Rule → Owed or
-planned capability](../../../modules-plugable/knowledge/documentation/documentation.md#content-rule-no-fabricated-or-redundant-provenance)):
+planned capability](../../../../modules-plugable/knowledge/documentation/documentation/documentation.md#content-rule-no-fabricated-or-redundant-provenance)):
 a line `Owed: <id>` in a Markdown document, and `owed:<id>` in the title of a
 pending Test ([Test Development Cycle → Pending](../../../modules/process/test/rules/test-development-cycle/test-development-cycle.md#development-cycle)).
 Only the identifiers are read; no path is opened or resolved, so moving or

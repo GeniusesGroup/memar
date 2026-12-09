@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 import re
-RULE = 'modules-plugable/knowledge/documentation/rules/no-record-beside-a-document/no-record-beside-a-document.md'
+RULE = 'modules-plugable/knowledge/documentation/documentation/rules/no-record-beside-a-document/no-record-beside-a-document.md'
 HEADING = re.compile('^#{1,6}[ \\t]+(?:\\d+[.)][ \\t]+)?\\**((?:open|unresolved|review)[ \\t]+questions?|(?:open[ \\t]+)?questions?[ \\t]+for[ \\t]+the[ \\t]+owner)\\**[ \\t]*(?:\\([^)]*\\))?[ \\t]*:?[ \\t]*#*[ \\t]*$', re.IGNORECASE | re.MULTILINE)
 
 

@@ -7,7 +7,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.dont_write_bytecode = True
-denial = import_module('modules-plugable.knowledge.documentation.services.denial')
+denial = import_module('modules-plugable.knowledge.documentation.documentation.services.denial')
 _m_markdown = import_module('modules-plugable.computer.codec.markdown.services.markdown')
 BUDGET_SECONDS = 10
 

@@ -14,7 +14,7 @@ tp Summary mt (Report_Check) () (str) {
 }
 
 tp Overview mt (Report_Check) () (str) {
-    CharacterRun_From.FromCharacterRun("A text that does not give the parts of a report in their order is Report_Error_Shape. Nothing is written.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A text that does not give the parts of a report in their order is Error_Report_Shape. Nothing is written.")(str, VoidError)
 }
 
 tp UserActionNote mt (Report_Check) () (str) {

@@ -10,7 +10,7 @@ This document specifies the canonical documentation structure every formal expla
 ## Abstract
 This specification defines the structure every formal document in any projects must follow: a YAML front-matter block for identity and classification, followed by a body organized as `Abstract`, `Introduction`, and `Explanation`. Provenance — citations, contributor attribution, cross-document propagation tracking, and revision history — does not live in this document's front matter or body; it lives in the changelog contents of the tasks that changed the document ([Changelog](../changelog/changelog.md)), since a reader of the base artifact needs its current state, not its provenance. The same reader-relationship governs more than field-level provenance: any body content that serves the audit reader rather than the current-state reader is excluded by the same criterion — see [Relevance discipline](#relevance-discipline).
 
-See [Documentation](../documentation.md) for what a template is and how this specification fits into the wider documentation system.
+See [Documentation](../documentation/documentation.md) for what a template is and how this specification fits into the wider documentation system.
 
 ## Introduction
 *This section's subsections (`Motivation`, `Methodology`) are a suggested partitioning, not the only one — an author may add another subsection here with a stated reason the existing ones don't cover what's needed. The `Introduction` heading itself carries no direct content.*
@@ -31,7 +31,7 @@ Content meant to be *studied* to understand something: specifications, analyses,
 A short, unique, human-readable name for the document, in double quotes. A title change that alters the concept is a new document with a new `ID`; a title change that merely rephrases the same concept is a minor revision of the same document.
 
 ### Labels
-An Explanation-facet document is content and may carry [labels](../../../../modules/knowledge/label/label.md), including Status-kind words that take `Status` (`Label_Status`). Attachment is Label's edge `(document)-[:label]->(Draft)`. On the Markdown surface those edges are written under the front-matter key `Labels` (comma-separated words: `Labels: Draft` or `Labels: Draft, guest`) — the written form of the content record's label edges, not a parallel hack ([documentation.md → Status](../../label/status/status.md)). `ExplanationKey` declares `LABELS` and has no `STATUS`. Status-kind members are the `Label_<Word>` types under [status/labels](/modules-plugable/knowledge/label/status/labels/), asked through `Label_Status`. A `Superseded` document names its successor through [`Superseded by`](../documentation.md#citations).
+An Explanation-facet document is content and may carry [labels](../../../../modules/knowledge/label/label.md), including Status-kind words that take `Status` (`Label_Status`). Attachment is Label's edge `(document)-[:label]->(Draft)`. On the Markdown surface those edges are written under the front-matter key `Labels` (comma-separated words: `Labels: Draft` or `Labels: Draft, guest`) — the written form of the content record's label edges, not a parallel hack ([documentation.md → Status](../../label/status/status.md)). `ExplanationKey` declares `LABELS` and has no `STATUS`. Status-kind members are the `Label_<Word>` types under [status/labels](/modules-plugable/knowledge/label/status/labels/), asked through `Label_Status`. A `Superseded` document names its successor through [`Superseded by`](../documentation/documentation.md#citations).
 
 Rules specific to this facet's Status-kind labels:
 - `ID` is never reused, regardless of which Status-kind label the document carries, including Rejected.
@@ -48,7 +48,7 @@ The calendar date (`YYYY-MM-DD`, UTC) the document file was first drafted. Set o
 ### ID
 A UTC unix-time-derived integer, generated once when the file is first drafted, never reused or reassigned. It carries no meaning beyond relative creation order — generating it does not imply approval; that is the Status-kind label's job under [Labels](#labels).
 
-**Value and generation.** The value is UTC unix time truncated to the hour, as a plain decimal integer; `memar content_hour_id` prints it ([`content_hour_id.py`](../services/content_hour_id.py)), and nothing else defines it.
+**Value and generation.** The value is UTC unix time truncated to the hour, as a plain decimal integer; `memar content_hour_id` prints it ([`content_hour_id.py`](../documentation/services/content_hour_id.py)), and nothing else defines it.
 
 **Uniqueness and collisions.** Two or more documents drafted in the same working chat landing in the same hour is expected and normal. Resolve manually today: keep the first document's number, give the next one the following hour's value or any other free value. Manual resolution is a stopgap, not the preferred end state (an `anticipated-work` content of the task that records it).
 
@@ -97,10 +97,10 @@ The full routing of former discussion-section content follows from this criterio
 - **Considered and not done** - alternatives examined and rejected, with their reasons, are decision-shaping context: they serve the audit reader, and an AI-assisted reader cannot reliably tell a negated position from an affirmed one when loading a document into context. They live in the `Options` field of the `decision` content that made the decision ([Handoff](../handoff/handoff.md#the-kinds)).
 - **Open questions** - working state, not current design; they may be answered, may be moot. They live as `question` contents of a task ([Handoff](../handoff/handoff.md#the-kinds)). One boundary keeps this from over-applying: where a *specific claim* is genuinely tentative, the claim itself says so in its own statement - that is content; the question and its resolution work live in its `question` content. `Status` carries document-level maturity; the body does not restate it question by question.
 - **Anticipated work** - extensions and growth paths the design anticipates are not current design either; they live as `anticipated-work` contents.
-- **Observed results** - what real use of the document's decision actually produced is not body content; a result's home is determined by its type, per the cross-cutting routing map in [documentation.md → Results routing](../documentation.md#results-routing).
+- **Observed results** - what real use of the document's decision actually produced is not body content; a result's home is determined by its type, per the cross-cutting routing map in [documentation.md → Results routing](../documentation/documentation.md#results-routing).
 
 #### URI
-URI format (absolute vs. relative reference, the `file:` scheme prohibition) is defined in [documentation.md → URI](../documentation.md#uri) as a cross-cutting convention, applying wherever a URI appears in any document of any facet.
+URI format (absolute vs. relative reference, the `file:` scheme prohibition) is defined in [documentation.md → URI](../documentation/documentation.md#uri) as a cross-cutting convention, applying wherever a URI appears in any document of any facet.
 
 ### Optional Sections
 A non-exhaustive catalog of building blocks a document's author may use — nowhere is any of these mandatory, and this list may grow. Where exactly one goes, and at what heading depth, is the author's choice; the only hard rule is the one already stated under [Body sections](#body-sections) — no new top-level (`##`) section beside the fixed three. In practice, these are typically nested under `Introduction` or `Explanation`, wherever fits that document's actual content.

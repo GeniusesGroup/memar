@@ -26,7 +26,7 @@ What is pinned, and what each pin is for:
   Refused   A folder that does not exist, the top folder itself, an absolute
             path, and one that leaves the project are each a problem naming
             the file and the value, and give no place; the others still do.
-  Template  The file `memar install` writes holds the key, empty, and says
+  Template  The file `memar memar_install` writes holds the key, empty, and says
             what it is.
 
 Usage is the interface. Do not duplicate these recipes as prose catalogs.
@@ -45,7 +45,7 @@ SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
-_m_normative_references = plugable_load('knowledge.documentation.services.normative_references')
+_m_normative_references = plugable_load('knowledge.documentation.documentation.services.normative_references')
 PREFERENCE = _m_normative_references.PREFERENCE
 Place = _m_normative_references.Place
 normative_reference_places = _m_normative_references.normative_reference_places

@@ -6,8 +6,8 @@ from importlib import import_module
 import argparse
 import sys
 from pathlib import Path
-_m_contents = import_module('modules-plugable.knowledge.documentation.services.contents_of_tasks')
-_m_propagation = import_module('modules-plugable.knowledge.documentation.services.propagation')
+_m_contents = import_module('modules-plugable.knowledge.documentation.documentation.services.contents_of_tasks')
+_m_propagation = import_module('modules-plugable.knowledge.documentation.documentation.services.propagation')
 from modules.knowledge.content.services.reference import content_root
 COMMAND = 'list-undischarged-propagations'
 

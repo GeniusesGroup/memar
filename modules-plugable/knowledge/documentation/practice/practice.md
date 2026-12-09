@@ -4,7 +4,7 @@ Start Date: 2026-07-25
 ID: 495821
 ---
 # Documentation — Practice
-This document specifies the Practice facet. See [Documentation](../documentation.md) for what a facet is and why Practice is governed separately from Explanation.
+This document specifies the Practice facet. See [Documentation](../documentation/documentation.md) for what a facet is and why Practice is governed separately from Explanation.
 
 ## Abstract
 A Practice-facet document (a **Skill file**, named `SKILL.md`) is a short, imperative, self-contained procedure. Its front matter is exactly `name` and `description` — no other fields — and its body stays under roughly 500 lines, with anything longer split into reference files loaded only when needed. This is not this project's own invention: it is the schema three independently-maintained AI ecosystems (Anthropic, OpenAI, Microsoft) converged on without coordinating with each other, adopted here rather than replaced with something new.

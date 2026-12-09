@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for reading the normative-references lists, in `modules-plugable/knowledge/documentation/services/normative_references.py`.
+"""Tests for reading the normative-references lists, in `modules-plugable/knowledge/documentation/documentation/services/normative_references.py`.
 
-    python modules-plugable/knowledge/documentation/tests/normative_references.py
+    python modules-plugable/knowledge/documentation/documentation/tests/normative_references.py
 
 The subject is the reader of the lists the rule
 [Normative References](../../rules/normative_references/normative_references.md)
@@ -60,7 +60,7 @@ sys.dont_write_bytecode = True
 _m_content_section = import_module('modules-plugable.computer.codec.markdown.services.content_section')
 by_anchor = _m_content_section.by_anchor
 section_hash = _m_content_section.section_hash
-_m_normative_references = import_module('modules-plugable.knowledge.documentation.services.normative_references')
+_m_normative_references = import_module('modules-plugable.knowledge.documentation.documentation.services.normative_references')
 EVERY_ACT = _m_normative_references.EVERY_ACT
 LIST_NAME = _m_normative_references.LIST_NAME
 MEMAR_REPOSITORY = _m_normative_references.MEMAR_REPOSITORY
