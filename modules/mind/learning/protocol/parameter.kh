@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Token in "modules/mind/token/protocol/token.kh"
+tp Observer_Learning_Model_State in "modules/mind/learning/protocol/model-state.observers.kh"
+
+tp Parameter ab {
+	Token
+	Observer_Learning_Model_State
+}

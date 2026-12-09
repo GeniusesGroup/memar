@@ -5,7 +5,7 @@
 
     python modules-plugable/mind/attention/widgets/context_index/tests/context_index.py
 
-The subject is the full-list audit `memar agency_get_act_context` prints from the lists of
+The subject is the full-list audit `memar attention_get_act_context` prints from the lists of
 [Normative References](../rules/normative_references/normative_references.md),
 named for the file that holds it per
 [Test Naming](../../../process/test/rules/test-naming/test-naming.md),
@@ -61,7 +61,7 @@ What is pinned, and what each pin is for:
   Absence          A document a plan names that is not there, or a section of it,
                    is said, and the rest still printed.
   Real             Every kind's context, on the real lists, is not empty.
-  CommandLine      `memar agency_get_act_context` prints the composition, its help
+  CommandLine      `memar attention_get_act_context` prints the composition, its help
                    lists every kind with when it applies; `--after` without
                    `--task-id` is refused; with `--task-id` the record is
                    written and `--after` subtracts it, and covering everything
@@ -453,10 +453,10 @@ def run_memar(*arguments: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, str(LAUNCHER), *arguments], capture_output=True, env=environment)
 
 def every_part(*arguments: str) -> list[str]:
-    """What `memar agency_get_act_context ARGUMENTS` prints, part after part, until the part that says it is the last."""
+    """What `memar attention_get_act_context ARGUMENTS` prints, part after part, until the part that says it is the last."""
     parts: list[str] = []
     while True:
-        done = run_memar('agency_get_act_context', *arguments, '--part', str(len(parts) + 1))
+        done = run_memar('attention_get_act_context', *arguments, '--part', str(len(parts) + 1))
         if done.returncode != 0:
             raise AssertionError(done.stderr.decode('utf-8'))
         parts.append(done.stdout.decode('utf-8').replace('\r\n', '\n'))
@@ -482,7 +482,7 @@ class CommandLine(unittest.TestCase):
         for number, part in enumerate(parts, 1):
             with self.subTest(part=number):
                 self.assertLessEqual(len(part), bound)
-        self.assertIn(f'`memar agency_get_act_context --kind design --most-characters {bound} --part 2`', parts[0])
+        self.assertIn(f'`memar attention_get_act_context --kind design --most-characters {bound} --part 2`', parts[0])
         self.assertEqual(joined(parts), real([DESIGN]))
 
     def test_by_default_each_part_is_under_the_declared_bound(self) -> None:
@@ -494,7 +494,7 @@ class CommandLine(unittest.TestCase):
         parts = every_part('--kind', 'critique', '--kind', 'plan')
         self.assertEqual(joined(parts), real([CRITIQUE, Acts.PLAN]))
         if len(parts) > 1:
-            self.assertIn('`memar agency_get_act_context --kind critique --kind plan --part 2`', parts[0])
+            self.assertIn('`memar attention_get_act_context --kind critique --kind plan --part 2`', parts[0])
 
     def test_the_named_projects_preference_is_the_bound_and_the_closing_line_names_the_project(self) -> None:
         bound = 8000
@@ -505,17 +505,17 @@ class CommandLine(unittest.TestCase):
         for number, part in enumerate(parts, 1):
             with self.subTest(part=number):
                 self.assertLessEqual(len(part), bound)
-        self.assertIn(f'`memar agency_get_act_context --kind design --project-path {folder} --part 2`', parts[0])
+        self.assertIn(f'`memar attention_get_act_context --kind design --project-path {folder} --part 2`', parts[0])
         self.assertEqual(joined(parts), real([DESIGN], project_named=True))
 
     def test_after_without_task_id_is_refused(self) -> None:
-        done = run_memar('agency_get_act_context', '--kind', 'critique', '--after', 'design')
+        done = run_memar('attention_get_act_context', '--kind', 'critique', '--after', 'design')
         self.assertNotEqual(done.returncode, 0)
         self.assertIn("--after needs --task-id: the record of what was printed is the task's", done.stderr.decode('utf-8'))
         self.assertEqual(done.stdout, b'')
 
     def test_the_help_lists_every_kind_with_when_it_applies(self) -> None:
-        done = run_memar('agency_get_act_context', '--help')
+        done = run_memar('attention_get_act_context', '--help')
         self.assertEqual(done.returncode, 0, done.stderr)
         shown = ' '.join(done.stdout.decode('utf-8').split())
         for kind in Acts.all():
@@ -525,7 +525,7 @@ class CommandLine(unittest.TestCase):
         self.assertIn('--task-id', shown)
 
     def test_a_word_that_is_no_kind_is_refused(self) -> None:
-        done = run_memar('agency_get_act_context', '--kind', 'modelling')
+        done = run_memar('attention_get_act_context', '--kind', 'modelling')
         self.assertEqual(done.returncode, 2)
 
 class CommandLineWithTask(Fixture):
@@ -545,7 +545,7 @@ class CommandLineWithTask(Fixture):
         self.lists({DESIGN.title: [('plain.md', 'one')], CRITIQUE.title: [('plain.md', 'one'), ('plain.md', 'two')]})
 
     def run_with(self, *arguments: str) -> str:
-        content_context = import_module('modules-plugable.mind.attention.widgets.context_index_audit.audit_context_index')
+        content_context = import_module('modules-plugable.mind.attention.widgets.context_index_audit.context_index_audit')
         parser = argparse.ArgumentParser()
         run = content_context.describe(parser.add_subparsers())
         printed = io.StringIO()
@@ -597,7 +597,7 @@ class CommandLineWithTask(Fixture):
         self.assertIn('20261016-T000000Z-2', str(refused.exception.code))
 
     def run_with_id(self, task_id: str, *arguments: str) -> None:
-        content_context = import_module('modules-plugable.mind.attention.widgets.context_index_audit.audit_context_index')
+        content_context = import_module('modules-plugable.mind.attention.widgets.context_index_audit.context_index_audit')
         parser = argparse.ArgumentParser()
         run = content_context.describe(parser.add_subparsers())
         with contextlib.redirect_stdout(io.StringIO()):

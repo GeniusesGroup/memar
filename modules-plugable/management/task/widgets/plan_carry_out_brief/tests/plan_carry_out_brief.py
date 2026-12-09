@@ -6,7 +6,7 @@
 
     python modules-plugable/management/task/widgets/plan_carry_out_brief/tests/plan_carry_out_brief.py
 
-The stable command face remains `memar agency_get_task_plan_carry_out_brief`.
+The stable command face remains `memar task_get_task_plan_carry_out_brief`.
 That `new --parent` prints it is pinned in `task_new`'s suite.
 
 Filesystem fixtures patch the Memar root onto a scratch folder and remove it
@@ -15,7 +15,7 @@ after each test. The invocation test uses in-memory storage and streams.
 What is pinned, and what each pin is for:
 
   OneText          The brief is one line holding the task's id and naming
-                   `memar agency_get_task_init_context --task-id ID` as the first command;
+                   `memar attention_get_task_init_context --task-id ID` as the first command;
                    it carries nothing of the task itself.
   Printed          The verb prints that text alone for a task that is there with
                    its plan, in Memar's own root or a project's location, and
@@ -54,7 +54,7 @@ shape = import_module('modules-plugable.management.task.tests.shape')
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 plan_skeleton = _m_plan_text.plan_skeleton
 SID = '20261011-T000000Z-1'
-BRIEF = f'Your task is task {SID}. Run `memar agency_get_task_init_context --task-id {SID}` first, before anything else, and follow what it prints. Where Memar\'s MCP tools are listed, call the tool `agency_get_task_init_context` with the same arguments instead of running the command.'
+BRIEF = f'Your task is task {SID}. Run `memar attention_get_task_init_context --task-id {SID}` first, before anything else, and follow what it prints. Where Memar\'s MCP tools are listed, call the tool `attention_get_task_init_context` with the same arguments instead of running the command.'
 
 class Fixture(unittest.TestCase):
 

@@ -226,3 +226,97 @@ def compile_attention_rule_from_miss(
     for cand in resolved_identifiers:
         graph.add_rule_proposes_identifier(rule_id, cand.identifier, cand.type_identifier)
     return (rule_id, clause_id)
+
+
+def _cli_propose_candidates_for_labels(
+    *,
+    label: tuple[str, ...] | None = None,
+    subject: str = '',
+    cursor: str | None = None,
+    limit: int = 24,
+) -> str:
+    from importlib import import_module
+    _ref = import_module('modules.knowledge.content.services.reference')
+    _dl = import_module('modules.knowledge.label.primitive.declared_label')
+    _rgi = import_module('modules-plugable.mind.attention.services.rule_graph_index.rule_graph_index')
+    root = _ref.content_root()
+    declared = tuple(lbl.title for lbl in _dl.DeclaredLabel.all_declared())
+    graph, known = _rgi.build_rule_graph(root, declared_labels=declared)
+    in_labels = [x.strip().lower() for x in (label or ()) if x and x.strip()]
+    if subject.strip():
+        for lbl in _rgi.extract_subject_labels(subject, known):
+            if lbl not in in_labels:
+                in_labels.append(lbl)
+    if not in_labels:
+        return 'no input labels matched the Attention Graph'
+    page = propose_candidates_for_labels(graph, in_labels, cursor=cursor, limit=limit)
+    if not page.candidates:
+        return f'no candidates proposed for labels: {", ".join(in_labels)}'
+    lines = [f'Proposed candidates ({len(page.candidates)}) for labels [{", ".join(in_labels)}]:']
+    for cand in page.candidates:
+        lines.append(f'{cand.type_identifier} | /{cand.identifier}')
+    if page.next_cursor is not None:
+        lines.append(f'next_cursor: {page.next_cursor}')
+    return '\n'.join(lines)
+
+
+def _cli_compile_rule_from_miss(
+    *,
+    rule_id: str,
+    label: tuple[str, ...],
+    propose: tuple[str, ...],
+    type_identifier: str = 'rule',
+) -> str:
+    from importlib import import_module
+    _ref = import_module('modules.knowledge.content.services.reference')
+    _rgi = import_module('modules-plugable.mind.attention.services.rule_graph_index.rule_graph_index')
+    root = _ref.content_root()
+    resolved = [
+        ProposedCandidate(identifier=item.lstrip('/'), type_identifier=type_identifier)
+        for item in (propose or ())
+        if item and item.strip()
+    ]
+    rec = _rgi.record_attention_rule_from_miss(
+        _rgi.default_learned_rules_path(root),
+        rule_id=rule_id,
+        input_labels=tuple(label or ()),
+        resolved_identifiers=resolved,
+    )
+    return (
+        f"recorded Attention rule {rec['rule_id']} | labels={','.join(rec['input_labels'])} | "
+        f"proposes={len(rec['resolved_identifiers'])}"
+    )
+
+
+def _declare_services():
+    from importlib import import_module
+    declare = import_module('modules.process.service.primitive.declaration').declare
+    return (
+        declare(
+            _cli_propose_candidates_for_labels,
+            name='propose-candidates-for-labels',
+            summary='mechanically propose candidate identifiers from the Attention Graph for given labels or subject',
+            description='Stateless mechanical Graph evaluator realizing Propose_Candidates_For_Labels (All/Any/None Condition_Clauses, Rule_Scopes_Type, Rule_Proposes_Identifier, and learned Attention rules). Reads no Content bodies and never forces inclusion; feeds Decision_Making Yes/No before Reasoning.',
+            help={
+                'label': 'an input label to evaluate against Attention Condition_Clauses (repeatable)',
+                'subject': 'optional subject text whose known Graph labels are added to the input set',
+                'cursor': 'optional pagination cursor returned by a previous call',
+                'limit': 'maximum candidates per page (default: 24)',
+            },
+        ),
+        declare(
+            _cli_compile_rule_from_miss,
+            name='compile-rule-from-miss',
+            summary='compile a resolved Need_More_Material miss into a persistent Graph-backed Attention rule',
+            description='Non-parametric structural learning (Compile_Attention_Rule_From_Miss): records a Condition_Clause (All over --label) proposing --propose identifiers so future runs surface the needed material mechanically without repeating the miss.',
+            help={
+                'rule_id': 'stable identifier for the learned Attention rule',
+                'label': 'input label required by the rule Condition_Clause (repeatable)',
+                'propose': 'target identifier or relative path proposed when all labels match (repeatable)',
+                'type_identifier': 'Memar Type identifier for proposed targets (default: rule)',
+            },
+        ),
+    )
+
+
+DECLARATIONS = _declare_services()

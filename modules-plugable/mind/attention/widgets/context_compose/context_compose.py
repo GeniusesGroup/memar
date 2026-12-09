@@ -56,6 +56,18 @@ from modules.process.service.primitive.call_name import call_name
 _m_task_id = import_module('modules-plugable.management.task.primitive.task_id')
 TaskId = _m_task_id.TaskId
 START_COMMAND = 'get-task-init-context'
+_INIT_CALL = call_of_module(
+    'modules-plugable.mind.attention.widgets.context_compose.context_compose',
+    START_COMMAND,
+)
+_RULES_CALL = call_of_module(
+    'modules-plugable.mind.attention.widgets.rule_delivery.rule_delivery',
+    'get-rules-for-subject',
+)
+_ACT_CONTEXT_CALL = call_of_module(
+    'modules-plugable.mind.attention.widgets.context_index_audit.context_index_audit',
+    'get-act-context',
+)
 STEP_DOCUMENT = re.compile('(?<![\\w./-])/?((?:docs|modules|modules-plugable|bundles|\\.agents)/[\\w./-]+?\\.md)(?:#([\\w-]+))?')
 MARK = '==='
 ENDING = f"Do what the plan's Request says, without rewriting that Request. A read-only step takes no development or modeling act, so beyond what this prints it reads only what its step needs.\nEnd with a report content (kind report) and Status: post the report through `memar conversation_post --timeline ID --kind report` with the text on standard input (or the verb's `text`), or `--content-file SCRATCHFILE` only under the project's `{_m_temp.TEMP_FOLDER}/` scratch root — never under `.agents/` and never as `.agents/tmp_*` — then set Status with `{SET_STATUS_LINE}`. Where you may only return text, return the report as your final text, and the delegating task posts it as kind report and sets Status before its next step.\n{TEMP_SENTENCE}\n- A text of a task is added as a new content with `memar conversation_post`, never written over; the current plan is the latest content of kind plan and the current report the latest of kind report; read them with `memar git_show_task_records` (by kind); a fact of a task (status, title, …) is changed through its task verbs, never by naming a facts filename."
@@ -148,7 +160,21 @@ def documents(root, kinds: list, named: list, project) -> Composed:
     places, problems = context_places(root, project)
     return context(places, kinds, extra=named, project_named=project is not None, place_problems=problems)
 
-def documents_bootstrap(kind: str, composed: Composed) -> str:
+def propose_startup_candidates(root, kind: str, steps_text: str, *, limit: int = 8) -> tuple[str, ...]:
+    """Mechanically propose candidate Rule paths for the task's Act kind and step text."""
+    subject = f'{kind} {steps_text}'.strip()
+    if not subject:
+        return ()
+    _rgi = import_module('modules-plugable.mind.attention.services.rule_graph_index.rule_graph_index')
+    page, _matched = _rgi.propose_rules_for_subject(
+        root,
+        subject,
+        declared_labels=act_titles(),
+        limit=limit,
+    )
+    return tuple(cand.identifier for cand in page.candidates)
+
+def documents_bootstrap(kind: str, composed: Composed, *, proposed_rules: tuple[str, ...] = ()) -> str:
     if kind in act_titles():
         head = f'kinds: {kind}; index only — bodies are not dumped in init'
     elif kind:
@@ -156,11 +182,15 @@ def documents_bootstrap(kind: str, composed: Composed) -> str:
     else:
         head = 'kinds: none; index only — bodies are not dumped in init'
     paths: list[str] = []
+    indexed_docs: set[str] = set()
     for printed in composed.printed:
+        indexed_docs.add(printed.path)
         paths.append(f'{printed.path}#{printed.anchor}' if printed.anchor else printed.path)
-    fetch = 'This is a bounded reference index, not a passage dump. Before each step, call `memar agency_get_rules_for_subject` with its subject and read the governing sections needed for that step. Use `memar agency_get_act_context` only when the task explicitly audits or compares a complete act list.'
+    fetch = f'This is a bounded reference index, not a passage dump. Before each step, call `memar {_RULES_CALL}` with its subject and read the governing sections needed for that step. Use `memar {_ACT_CONTEXT_CALL}` only when the task explicitly audits or compares a complete act list.'
     index = '\n'.join(paths) if paths else '(no index entries)'
-    return marked_part('documents', f'{head}\n{fetch}\nIndex:\n{index}')
+    novel = [p for p in proposed_rules if p not in indexed_docs]
+    extra = ('\nGraph-proposed rule candidates (Attention):\n' + '\n'.join(novel)) if novel else ''
+    return marked_part('documents', f'{head}\n{fetch}\nIndex:\n{index}{extra}')
 
 def _kinds(kind: str) -> list:
     found = DeclaredLabel.read_among(act_labels(), kind)
@@ -269,7 +299,9 @@ class ContextCompose:
         plan = store.plan_text(task_id)
         kind = act_of_plan_content(task_id, store.project_named(task_id))
         root = store.content_root()
-        composed = documents(root, _kinds(kind), step_documents(root, _heading_part(plan, Steps.heading)), store.project_named(task_id))
+        steps_text = _heading_part(plan, Steps.heading)
+        composed = documents(root, _kinds(kind), step_documents(root, steps_text), store.project_named(task_id))
+        proposed_rules = propose_startup_candidates(root, kind, steps_text)
         write_record(task_id, composed.printed)
         skill_relative = store.skill_relative()
         version = self.composition_store.put(OrderedComposition(_stable_entries(composed, with_skill, skill_relative)))
@@ -279,7 +311,7 @@ class ContextCompose:
         expected = ([skill_relative] if with_skill else []) + [printed.path for printed in composed.printed]
         if [entry.locator.document for entry in ordered.entries] != expected:
             fail('ResolveComposition returned a different Stable order than Bind stored')
-        passages = [_task_part(task_id), model_part(kind), marked_part('plan', plan), _folder_part(task_id), *([marked_part('skill', store.skill_text(root))] if with_skill else []), documents_bootstrap(kind, composed), marked_part('ending', ENDING)]
+        passages = [_task_part(task_id), model_part(kind), marked_part('plan', plan), _folder_part(task_id), *([marked_part('skill', store.skill_text(root))] if with_skill else []), documents_bootstrap(kind, composed, proposed_rules=proposed_rules), marked_part('ending', ENDING)]
         return [passage + '\n' for passage in passages[:-1]] + passages[-1:]
 
 def start_passages(task_id: str, with_skill: bool=True) -> list[str]:
@@ -289,7 +321,7 @@ def start_text(task_id: str, with_skill: bool=True) -> str:
     return ''.join(start_passages(task_id, with_skill))
 
 def get_task_init_context(task_id: str, with_skill: bool=True, part: int=1, most: int | None=None, stdout=None) -> None:
-    words = ['memar', *_flat_words(('agency', START_COMMAND)), TaskId.FLAG, task_id, *([] if with_skill else ['--without-skill'])]
+    words = ['memar', _INIT_CALL, TaskId.FLAG, task_id, *([] if with_skill else ['--without-skill'])]
     passages = start_passages(task_id, with_skill)
     limit = bound(most, most_characters_preference(plan_project(task_id)))
     (sys.stdout if stdout is None else stdout).write(parted(passages, part, limit, next_command(words, most)))

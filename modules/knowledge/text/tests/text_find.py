@@ -148,7 +148,7 @@ class Output(Fixture):
     def test_the_first_line_says_it_is_informative_and_where_the_references_are(self) -> None:
         first = self.lines('harbor')[0]
         self.assertEqual(first, INFORMATIVE)
-        self.assertTrue(first.startswith('informative: ranked by word similarity; the normative references of an act are printed by `memar agency_get_act_context`'))
+        self.assertTrue(first.startswith('informative: ranked by word similarity; the normative references of an act are printed by `memar attention_get_act_context`'))
 
     def test_a_hit_is_root_path_anchor_heading_first_sentence_and_the_sections_hash(self) -> None:
         line, = [each for each in self.lines('fog horn', top=1) if '#fog-horn' in each]

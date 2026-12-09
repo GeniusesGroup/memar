@@ -7,7 +7,7 @@ For what no normative-references list reaches: a subject that enters the work mi
 question the lists do not answer. `search` answers where a term occurs; this answers which
 sections are about a text, best first, so a reader opens the few that matter instead of grepping.
 It is informative and nothing more: it ranks by word similarity, binds nobody, and does not find
-what an act must read — that is what `memar agency_get_act_context` prints from the lists of
+what an act must read — that is what `memar attention_get_act_context` prints from the lists of
 [Normative References](../../content/rules/normative_references/normative_references.md).
 
 The ranking and its corpus are `modules/knowledge/text/services/index.py`'s, with the support its constants have.
@@ -24,7 +24,7 @@ import argparse
 import re
 from pathlib import Path
 COMMAND = 'find'
-INFORMATIVE = 'informative: ranked by word similarity; the normative references of an act are printed by `memar agency_get_act_context`'
+INFORMATIVE = 'informative: ranked by word similarity; the normative references of an act are printed by `memar attention_get_act_context`'
 TOP = 10
 SENTENCE_LIMIT = 160
 LINKED = '    linked from above: '
@@ -36,7 +36,7 @@ NO_HEADING = '(before the first heading)'
 def describe(verbs):
     from modules.knowledge.text.primitive.corpus_source import CorpusSource
     from modules.computer.software.services.project_find import add_project_flags
-    parser = verbs.add_parser(COMMAND, help="rank the sections of the checkout's content by word similarity to a text", description=f"{INFORMATIVE}.\n\nPrint the sections of the checkout's content most like TEXT, best first, one line each:\nroot:path#anchor | heading | first sentence | hash. The hash is the one\n`memar content_get_section FILE '#anchor' --hash` prints. Under each hit are the sections it\nlinks by anchor, one level, each once, marked; --no-links leaves them out. Open a hit with\n`memar content_get_section FILE '#anchor'`. The words are compared as they are written, with no\nstemming, and a section whose heading holds them ranks above one that mentions them. It\ndoes not find what an act must read: that is printed by `memar agency_get_act_context`. To see\nwhere a term occurs, use `memar text_search`.\n\nWhat is read is chosen with --from. A hit from the tasks is a task's record, what\nthat task wrote and never a ruling: its path begins with the records branch, opened with\n`memar git_show_task_records --task-id ID --file FILE`, or lies in a live task folder. A text\nfile of theirs that is not Markdown is ranked as one unit, named by its file. What of the\ntasks could not be read is said on standard error.", formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = verbs.add_parser(COMMAND, help="rank the sections of the checkout's content by word similarity to a text", description=f"{INFORMATIVE}.\n\nPrint the sections of the checkout's content most like TEXT, best first, one line each:\nroot:path#anchor | heading | first sentence | hash. The hash is the one\n`memar content_get_section FILE '#anchor' --hash` prints. Under each hit are the sections it\nlinks by anchor, one level, each once, marked; --no-links leaves them out. Open a hit with\n`memar content_get_section FILE '#anchor'`. The words are compared as they are written, with no\nstemming, and a section whose heading holds them ranks above one that mentions them. It\ndoes not find what an act must read: that is printed by `memar attention_get_act_context`. To see\nwhere a term occurs, use `memar text_search`.\n\nWhat is read is chosen with --from. A hit from the tasks is a task's record, what\nthat task wrote and never a ruling: its path begins with the records branch, opened with\n`memar git_show_task_records --task-id ID --file FILE`, or lies in a live task folder. A text\nfile of theirs that is not Markdown is ranked as one unit, named by its file. What of the\ntasks could not be read is said on standard error.", formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('text', help='the words to look for: a subject, a question, a sentence')
     parser.add_argument('--top', type=int, default=TOP, metavar='N', help=f'how many hits to print (default {TOP})')
     parser.add_argument('--no-links', dest='links', action='store_false', help='leave out the sections each hit links')

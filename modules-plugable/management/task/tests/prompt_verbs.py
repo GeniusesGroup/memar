@@ -46,10 +46,10 @@ from bundles.memar_adaptor.cli.call_names import LegacyDetails
 from modules.process.service.primitive.call_name import call_name
 TASK_SERVICES = launcher.services_of('agency')
 LEAF = {
-    'get-task-answer-context': 'agency_get_task_answer_context',
-    'get-new-chats-ask': 'agency_get_new_chats_ask',
-    'get-task-plan-carry-out-brief': 'agency_get_task_plan_carry_out_brief',
-    'get-task-questions-answer-brief': 'agency_get_task_questions_answer_brief',
+    'get-task-answer-context': 'attention_get_task_answer_context',
+    'get-new-chats-ask': 'conversation_get_new_chats_ask',
+    'get-task-plan-carry-out-brief': 'task_get_task_plan_carry_out_brief',
+    'get-task-questions-answer-brief': 'task_get_task_questions_answer_brief',
 }
 VERBS = list(LEAF)
 
@@ -91,10 +91,10 @@ class Dispatch(unittest.TestCase):
 
     def test_each_verb_reaches_its_service_with_the_parsed_arguments(self) -> None:
         for argv, module, name, expected in (
-            (['agency_get_task_plan_carry_out_brief', 's-1'], plan_brief, 'get_task_plan_carry_out_brief', ('s-1',)),
-            (['agency_get_task_questions_answer_brief', 's-1'], questions_brief, 'get_task_questions_answer_brief', ('s-1',)),
-            (['agency_get_task_answer_context', '--task-id', 's-1'], answering, 'get_task_answer_context', ('s-1', True, 1, None)),
-            (['agency_get_task_answer_context', '--task-id', 's-1', '--without-skill', '--part', '2', '--most-characters', '9000'], answering, 'get_task_answer_context', ('s-1', False, 2, 9000)),
+            (['task_get_task_plan_carry_out_brief', 's-1'], plan_brief, 'get_task_plan_carry_out_brief', ('s-1',)),
+            (['task_get_task_questions_answer_brief', 's-1'], questions_brief, 'get_task_questions_answer_brief', ('s-1',)),
+            (['attention_get_task_answer_context', '--task-id', 's-1'], answering, 'get_task_answer_context', ('s-1', True, 1, None)),
+            (['attention_get_task_answer_context', '--task-id', 's-1', '--without-skill', '--part', '2', '--most-characters', '9000'], answering, 'get_task_answer_context', ('s-1', False, 2, 9000)),
         ):
             with self.subTest(argv=argv):
                 with unittest.mock.patch.object(module, name) as service:
@@ -104,7 +104,7 @@ class Dispatch(unittest.TestCase):
     def test_a_brief_with_the_old_answer_flag_is_refused(self) -> None:
         with unittest.mock.patch.object(plan_brief, 'get_task_plan_carry_out_brief') as service, contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit):
-                command('agency_get_task_plan_carry_out_brief', 's-1', '--answer')
+                command('task_get_task_plan_carry_out_brief', 's-1', '--answer')
         service.assert_not_called()
 
 class Help(unittest.TestCase):
@@ -113,9 +113,9 @@ class Help(unittest.TestCase):
         init = call_name(LegacyDetails('agency', 'get-task-init-context'))
         answer = call_name(LegacyDetails('agency', 'get-task-answer-context'))
         for verb, phrases in (
-            ('agency_get_task_plan_carry_out_brief', ('ID', 'ready to paste', '`ensure --parent` prints', 'to a sub-agent', 'carry out', f'`memar {init} --task-id ID`')),
-            ('agency_get_task_questions_answer_brief', ('ID', 'ready to paste', 'to an agent that answers them', 'Decisions needed', f'`memar {answer} --task-id ID`', 'opens no task')),
-            ('agency_get_task_answer_context', ('--task-id ID', '=== NAME ===', 'For an agent', 'writes nothing', 'opens no task', 'Decisions needed', 'refuses an ID')),
+            ('task_get_task_plan_carry_out_brief', ('ID', 'ready to paste', '`ensure --parent` prints', 'to a sub-agent', 'carry out', f'`memar {init} --task-id ID`')),
+            ('task_get_task_questions_answer_brief', ('ID', 'ready to paste', 'to an agent that answers them', 'Decisions needed', f'`memar {answer} --task-id ID`', 'opens no task')),
+            ('attention_get_task_answer_context', ('--task-id ID', '=== NAME ===', 'For an agent', 'writes nothing', 'opens no task', 'Decisions needed', 'refuses an ID')),
         ):
             with self.subTest(verb=verb):
                 text = run_help(verb)

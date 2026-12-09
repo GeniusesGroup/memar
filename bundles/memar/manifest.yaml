@@ -108,7 +108,7 @@ modules:
   - machine.windows_file_icon
   - modules-plugable.mind.attention.widgets.context_index.context_index
   - modules-plugable.management.task.services.agent_task_storage.agent_task_storage
-  - modules-plugable.mind.attention.widgets.context_index_audit.audit_context_index
+  - modules-plugable.mind.attention.widgets.context_index_audit.context_index_audit
   - modules-plugable.management.task.services.task_get_decisions_digest.task_get_decisions_digest
   - modules-plugable.computer.codec.markdown.services.content_backlinks
   - modules-plugable.computer.codec.markdown.services.content_get_meta
@@ -240,6 +240,8 @@ modules:
   - modules-plugable.mind.attention.services.resolve_composition
   - modules-plugable.mind.attention.widgets.answer_context.answer_context
   - modules-plugable.mind.attention.services.propose_candidates_for_labels.propose_candidates_for_labels
+  - modules-plugable.mind.attention.services.rule_graph_index.rule_graph_index
+  - modules-plugable.mind.learning.services.capability_cache.capability_cache
   - modules-plugable.mind.attention.widgets.context_compose.context_compose
   - modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.new_chats_ask
   - modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief

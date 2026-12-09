@@ -15,4 +15,4 @@ A rule held for [Agency](../../agency.md), for briefs that start another agent.
 Owner correction (2026-11-16) on task `20261116-T070005Z-21344`: a brief used a negative sentence about another task the callee had never been given. The callee needed only its own task id and plan. Naming foreign work by denial confuses the callee and fights Memar's preference for affirmative instruction.
 
 ## How a check would run
-Search agent briefs, sub-agent prompts, and `ai_get_new_chats_ask` handovers for sentences that deny unrelated work when the denied subject is absent from the call's listed contents; each is a defect unless the denial is itself the examined claim of a critique.
+Search agent briefs, sub-agent prompts, and `conversation_get_new_chats_ask` handovers for sentences that deny unrelated work when the denied subject is absent from the call's listed contents; each is a defect unless the denial is itself the examined claim of a critique.

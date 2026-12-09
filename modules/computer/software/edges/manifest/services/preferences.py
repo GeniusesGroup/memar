@@ -25,7 +25,7 @@ binary files, files over 256 KB that are not documents, and its own temp folder
 — are kept on the records branch of the project's own repository by
 `memar git_archive_task_records` (and added by the sweep before it moves a
 folder): `on` or `off`; unset, they are. Nothing is pushed. `most-characters` is
-the most characters one printed part of a long text holds, the text `memar agency_get_task_init_context` and `memar content_get_act_context` print in ordered parts: a whole
+the most characters one printed part of a long text holds, the text `memar attention_get_task_init_context` and `memar attention_get_act_context` print in ordered parts: a whole
 number below the smallest output cut of the agent runtimes the project uses;
 unset, Memar's default, `MOST_CHARACTERS` in machine/console_parts.py.
 `normative_references` names the folders where the project's own lists of the
@@ -35,7 +35,7 @@ commas, each a folder inside the project and none the top folder itself.
 `memory` says which adapter serves which class of nodes: `class=adapter`
 pairs separated by commas, each class once, an adapter named by its module's
 capability name, as Memory Record ("Binding adapters to classes",
-`modules-plugable/computer/memory/store/record/record.md`) says; unset, no
+`modules-plugable/computer/memory/record/record.md`) says; unset, no
 class is bound, and opening one is refused. An adapter's own parameters are
 keys its module declares, and so is the key of a module that consumes a class,
 as the memory view's does; a key of a class takes the same form,
@@ -50,8 +50,10 @@ read. A file that is absent, has no block, or cannot be read sets nothing: what
 a project has not said is Memar's default.
 """
 from __future__ import annotations
+from importlib import import_module
 from enum import Enum
 from pathlib import Path
+_m_fs_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 from machine.console import fail
 from machine.console_parts import MOST_FLAG
 PREFERENCES_RELATIVE = Path('manifest.yaml')
@@ -84,8 +86,9 @@ def preferences_path(project: Path) -> Path:
 
 def read_preferences(project: Path) -> dict[str, str]:
     """The keys PROJECT's preferences file sets; none when it is absent or cannot be read."""
+    path = preferences_path(project)
     try:
-        lines = preferences_path(project).read_text(encoding='utf-8-sig').splitlines()
+        lines = _m_fs_storage.Storage_File(path, watch_root=project).get_file_data().decode('utf-8-sig').splitlines()
     except (OSError, UnicodeDecodeError):
         return {}
     found: dict[str, str] = {}

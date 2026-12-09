@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Parameter_Relation in "modules/mind/learning/protocol/parameter-relation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Parameter_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Parameter_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("parameter_relation")(str, VoidError)
+}
+
+tp Summary mt (Parameter_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("observable relational link between two Parameter Tokens inside a Learning_Model_State")(str, VoidError)
+}
+
+tp Overview mt (Parameter_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Represents one directed relational connection between two Parameter Tokens in a model graph. Being modeled for observability imposes zero execution cost while unobserved; only active observation incurs inspection cost.")(str, VoidError)
+}
+
+tp UserActionNote mt (Parameter_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Parameter_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

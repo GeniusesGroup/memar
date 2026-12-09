@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Parameter in "modules/mind/learning/protocol/parameter.kh"
+tp Token_Identifier in "modules/mind/token/protocol/identifier.kh"
+
+tp Observer_Parameter ab
+
+tp GetParameter mt (Observer_Parameter) () (Parameter)
+
+tp Observer_Parameter_Correspondence ab
+
+tp GetCorrespondingTokenIdentifier mt (Observer_Parameter_Correspondence) () (Token_Identifier)

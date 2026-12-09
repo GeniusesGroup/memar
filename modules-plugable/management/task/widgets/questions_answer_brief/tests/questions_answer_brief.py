@@ -6,7 +6,7 @@
 
     python modules-plugable/management/task/widgets/questions_answer_brief/tests/questions_answer_brief.py
 
-The stable command face remains `memar agency_get_task_questions_answer_brief`.
+The stable command face remains `memar task_get_task_questions_answer_brief`.
 
 Nothing here writes outside its scratch folder: the Memar root is patched onto
 one, made under the folder `modules/process/test/services/test_scratch.py` names, and removed
@@ -16,7 +16,7 @@ What is pinned, and what each pin is for:
 
   OneText          The text is one line: it hands over the questions of ID to
                    answer, not its task, names
-                   `memar agency_get_task_answer_context --task-id ID` as
+                   `memar attention_get_task_answer_context --task-id ID` as
                    the first command and never `start`, and carries nothing of
                    the questions.
   Printed          It is printed alone for a task with a line under its
@@ -51,7 +51,7 @@ import shape
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 plan_skeleton = _m_plan_text.plan_skeleton
 SID = '20261011-T000000Z-1'
-QUESTIONS_BRIEF = f'Your task is to answer the questions of task {SID}, not to take it up. Run `memar agency_get_task_answer_context --task-id {SID}` first, before anything else, and follow what it prints. Where Memar\'s MCP tools are listed, call the tool `agency_get_task_answer_context` with the same arguments instead of running the command.'
+QUESTIONS_BRIEF = f'Your task is to answer the questions of task {SID}, not to take it up. Run `memar attention_get_task_answer_context --task-id {SID}` first, before anything else, and follow what it prints. Where Memar\'s MCP tools are listed, call the tool `attention_get_task_answer_context` with the same arguments instead of running the command.'
 REPORT_WITH_QUESTIONS = '---\nTitle: R\nStatus: Blocked\n---\n# Report\n\n## Decisions needed\n- Q1: which name?\n'
 REPORT_WITHOUT = '---\nTitle: R\nStatus: Complete\n---\n# Report\n\n## Decisions needed\n\n## Result\nDone.\n'
 

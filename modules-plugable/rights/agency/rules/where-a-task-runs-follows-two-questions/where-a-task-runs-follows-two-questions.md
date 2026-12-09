@@ -19,7 +19,7 @@ A conversation that takes in several tasks' reading and the owner's answers grow
 An organization may run every task in one conversation, and then pays one growing context for all.
 
 ## What this rule does not claim
-- It does not say how a chat is opened or briefed; `memar agency_get_new_chats_ask --help` and `memar agency_get_task_plan_carry_out_brief --help` say that.
+- It does not say how a chat is opened or briefed; `memar conversation_get_new_chats_ask --help` and `memar task_get_task_plan_carry_out_brief --help` say that.
 - It does not say how a task that is waited on is recorded: [a blocking task is recorded in Depends_on](/modules-plugable/management/task/rules/a-blocking-task-is-recorded-in-depends-on/a-blocking-task-is-recorded-in-depends-on.md).
 - The owner's words never pick where a task runs; "open a task" or "ask an agent" name the work, not the place.
 - This repository runs no check of it today.

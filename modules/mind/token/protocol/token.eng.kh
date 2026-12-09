@@ -18,7 +18,7 @@ tp Summary mt (Token) () (str) {
 }
 
 tp Overview mt (Token) () (str) {
-	CharacterRun_From.FromCharacterRun("One addressable, sequence-positioned occurrence in a segmented cognitive or computational representation (text unit, image patch, audio frame, sensor frame, or action unit). Distinct from folded Model_State parameters, from Language sign systems, from authentication tokens, and from provider-specific numeric vocabulary codes.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("One addressable, sequence-positioned or graph-addressable unit in a cognitive or computational representation (text unit, image patch, audio frame, sensor frame, action unit, or learned Parameter specialization). Distinct from Language sign systems, from authentication tokens, and from provider-specific numeric vocabulary codes.")(str, VoidError)
 }
 
 tp UserActionNote mt (Token) () (str) {

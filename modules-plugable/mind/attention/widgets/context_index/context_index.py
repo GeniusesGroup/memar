@@ -5,7 +5,7 @@
 This is Agency's act-takeup join for Content-owned normative-reference lists — not
 cognitive material selection (Decision 180). The lists live under Content
 (`modules/knowledge/content/rules/normative_references/`); Documentation parses them.
-`memar agency_get_act_context` prints the composition; `memar agency_get_task_init_context`
+`memar attention_get_act_context` prints the composition; `memar attention_get_task_init_context`
 prints the bounded index only; the full composition is reserved for an explicit audit.
 Durable print-state for `--after` goes through one storage method only
 ([rewrite-uses-memory-adapter]).

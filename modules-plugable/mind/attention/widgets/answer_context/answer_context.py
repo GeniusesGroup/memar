@@ -118,6 +118,15 @@ def propose_answer_candidates(graph, input_labels, *, cursor=None, limit: int=50
     return _prop.propose_candidates_for_labels(graph, input_labels, cursor=cursor, limit=limit)
 
 
+def propose_answer_rules(root, questions, *, limit: int=12):
+    _rgi = import_module(
+        'modules-plugable.mind.attention.services.rule_graph_index.rule_graph_index'
+    )
+    subject = '\n'.join(questions) if isinstance(questions, (list, tuple)) else str(questions)
+    page, _matched = _rgi.propose_rules_for_subject(root, subject, limit=limit)
+    return page.candidates
+
+
 def get_task_answer_context(task_id: str, with_skill: bool=True, part: int=1, most: int | None=None) -> None:
     words = ['memar', _ANSWER_CALL, TaskId.FLAG, task_id, *([] if with_skill else ['--without-skill'])]
     passages = answer_passages(task_id, with_skill)

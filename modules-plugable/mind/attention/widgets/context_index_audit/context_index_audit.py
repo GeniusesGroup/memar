@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""`memar agency_get_act_context` — audit the complete Normative References lists for act kinds.
+"""`memar attention_get_act_context` — audit the complete Normative References lists for act kinds.
 
 Prints the Agency-owned composition (`act_context`): every indexed section the Content
 lists name for the kinds given. Task startup prints only the bounded index; ordinary

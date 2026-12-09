@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Parameter in "modules/mind/learning/protocol/parameter.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Parameter) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Parameter) () (str) {
+	CharacterRun_From.FromCharacterRun("parameter")(str, VoidError)
+}
+
+tp Summary mt (Parameter) () (str) {
+	CharacterRun_From.FromCharacterRun("specialized Token participating in a learned Learning_Model_State")(str, VoidError)
+}
+
+tp Overview mt (Parameter) () (str) {
+	CharacterRun_From.FromCharacterRun("A Parameter is a special kind of Token elevated with membership in a Learning_Model_State. Black-box opacity is a limitation of particular neural implementations rather than an intrinsic property of Parameter: by principled modeling, a Parameter remains addressable via its Token_Identifier and structurally ready for transparent relation observation with zero runtime cost until observed.")(str, VoidError)
+}
+
+tp UserActionNote mt (Parameter) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Parameter) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

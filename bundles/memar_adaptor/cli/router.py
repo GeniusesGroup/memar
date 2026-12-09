@@ -207,8 +207,10 @@ def placed(name: str) -> tuple[tuple[str, ...], str | None] | None:
         return None
     nested_widget_service = (
         len(parts) > 5
-        and parts[-2] == SERVICES
-        and parts[-4] == WIDGETS
+        and (
+            (parts[-2] == SERVICES and parts[-4] == WIDGETS)
+            or (parts[-3] in CAPABILITY_ROLES and parts[-1] == parts[-2] and parts[-5] == WIDGETS)
+        )
     )
     # Capability package: …/services|widgets/<name>/<name>.py — before twin detection,
     # because those role folders would refuse a twin whose path holds them.
