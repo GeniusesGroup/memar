@@ -2,8 +2,9 @@
 
 tp Composition_Version in "modules/management/agency/protocol/composition-version.kh"
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Prefix_Stability ab
 
-tp Holds mt (self Prefix_Stability) (version Composition_Version, firstStable Computer_Buffer, secondStable Computer_Buffer) (holds Boolean)
+tp Holds mt (Prefix_Stability) (version Composition_Version, firstStable Computer_Buffer, secondStable Computer_Buffer) (bool)

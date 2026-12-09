@@ -13,7 +13,7 @@ sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 _m = import_module('modules-plugable.management.agency.widgets.rule_delivery.rule_delivery')
 RuleDelivery = _m.RuleDelivery
-_rule = import_module('modules.process.rule.services.find_rules')
+_rule = import_module('modules.process.rule.services.find-rules.find_rules')
 RuleHit = _rule.RuleHit
 
 class FakeFind:

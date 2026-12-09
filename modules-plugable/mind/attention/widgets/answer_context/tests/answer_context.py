@@ -36,7 +36,7 @@ What is pinned, and what each pin is for:
   Documents        The sections the every-act and `answer` lists name, then
                    each document a question names, at its section or its
                    Abstract; nothing is recorded, since answering writes nothing.
-  Commands         The part names `memar memar_commands`, the one command that prints
+  Commands         (removed: no dump-all-commands face)
                    every command and what it takes, and copies nothing.
   Ending           The agent answers each question with its reasons, says which
                    it is unsure of, writes nothing, opens no task, and
@@ -76,7 +76,6 @@ sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
 from machine.console_parts import CLOSING_MARK
 answering = import_module('modules-plugable.management.agency.widgets.answer_context.answer_context')
-commands = import_module('bundles.memar_adaptor.cli.services.commands')
 import shape
 _m_plan_text = import_module('modules-plugable.knowledge.documentation.plan.services.plan_text')
 plan_skeleton = _m_plan_text.plan_skeleton
@@ -84,12 +83,12 @@ _m_normative_references = import_module('modules-plugable.knowledge.documentatio
 EVERY_ACT = _m_normative_references.EVERY_ACT
 lists = _m_normative_references.lists
 memar_place = _m_normative_references.memar_place
-_m_task_context = import_module('modules-plugable.management.task.services.task_context.task_context')
-context_text = _m_task_context.context_text
+_m_act_context = import_module('modules-plugable.management.agency.widgets.context_index.context_index')
+context_text = _m_act_context.context_text
+task_start = import_module('modules-plugable.management.agency.widgets.context_compose.context_compose')
 from modules.knowledge.label.primitive.label import Label, Labels
 _m_acts = import_module('modules.management.agency.labels.acts')
 Acts = _m_acts.Acts
-plan_acts = import_module('modules-plugable.knowledge.documentation.plan.services.plan_acts')
 SID = '20261011-T000000Z-9'
 ROOT = SCRIPTS.parent.parent
 SKILL = '# Skill\n- SKILL-TEXT, printed whole.\n'
@@ -97,7 +96,10 @@ DOCS = {'plain.md': '# Plain\n\n## Abstract\nPLAIN-ABSTRACT\n\n## Body\nPLAIN-BO
 LISTS = [found for found in lists([memar_place(ROOT)]) if found.word in (EVERY_ACT, Acts.ANSWER.title)]
 REAL = sorted({entry.path for found in LISTS for entry in found.entries} | {found.path.relative_to(ROOT).as_posix() for found in LISTS})
 MARK = '=== '
-PLAN = plan_skeleton('20261011T000000Z-1-0', 'Delegated', '2026-10-11T00:00:00Z', Path('/project'), labels=Labels((Label('design', '01a14a04-6531-73d5-8eeb-6e37ddce016d'),))).replace('## Request\n', '## Request\nPLAN-REQUEST\n')
+PLAN = plan_skeleton('20261011T000000Z-1-0', 'Delegated', '2026-10-11T00:00:00Z', Path('/project'))
+_plan_end = PLAN.index('\n---\n')
+PLAN = PLAN[:_plan_end] + '\nLabels:\n  - design(20261017-T131924.465000981Z-8EEB6E37DDCE016D)' + PLAN[_plan_end:]
+PLAN = PLAN.replace('## Request\n', '## Request\nPLAN-REQUEST\n')
 REPORT = '---\nTitle: R\nStatus: Blocked\n---\n# Report\n\n## Result\nREPORT-RESULT\n\n## Decisions needed\n- Q1: is /docs/steps.md#detail the home of the rule? Recommended: yes.\n- Q2: which name, per `docs/plain.md`? Recommended: answer.\n'
 NO_QUESTIONS = '---\nTitle: R\nStatus: Complete\n---\n# Report\n\n## Decisions needed\n\n## Result\nDone.\n'
 
@@ -111,7 +113,7 @@ class Fixture(unittest.TestCase):
         self.scratch = tempfile.TemporaryDirectory(dir=suite_scratch())
         self.addCleanup(self.scratch.cleanup)
         self.fake_root = Path(self.scratch.name)
-        patched = unittest.mock.patch.object(memar_fs, 'memar_root', return_value=self.fake_root)
+        patched = unittest.mock.patch.object(memar_fs, 'memar_repository', return_value=self.fake_root)
         patched.start()
         self.addCleanup(patched.stop)
         skill = self.fake_root / '.agents' / 'skills' / 'memar' / 'SKILL.md'
@@ -186,7 +188,7 @@ class ModelPart(Fixture):
         self.task()
         part = self.parts()['model']
         self.assertIn('kind: answer', part)
-        self.assertIn(plan_acts.MODEL_RULE, part)
+        self.assertIn(task_start.MODEL_RULE, part)
         self.assertNotIn('strongest', part)
         self.assertNotIn('cheaper', part)
 
@@ -218,12 +220,6 @@ class Documents(Fixture):
         self.task(plan=PLAN.replace('PLAN-REQUEST', 'PLAN-REQUEST, see /docs/plain.md#body'))
         self.assertNotIn('PLAIN-BODY', self.parts()['documents'])
 
-class Commands(Fixture):
-
-    def test_the_part_is_the_card_the_command_module_generates(self) -> None:
-        self.task()
-        part = self.parts()['commands']
-        self.assertEqual(part.strip(), commands.card_text().strip())
 
 class Ending(Fixture):
 

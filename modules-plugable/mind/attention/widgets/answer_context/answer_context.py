@@ -14,7 +14,6 @@ _decisions_needed = _m_report_text.decisions_needed
 _m_record = import_module('modules-plugable.knowledge.documentation.primitive.record')
 REPORT = _m_record.REPORT
 _m_compose = import_module('modules-plugable.management.agency.widgets.context_compose.context_compose')
-commands = _m_compose.commands
 marked_part = _m_compose.marked_part
 marked_passages = _m_compose.marked_passages
 model_part = _m_compose.model_part
@@ -66,7 +65,7 @@ class _Storage:
 
     def skill_relative(self):
         _m_fs = import_module('bundles.memar.services.location.memar_location')
-        return (_m_fs.SKILL_RELATIVE / 'SKILL.md').as_posix()
+        return f'{_m_fs.SKILL_RELATIVE}/SKILL.md'
 
     def skill_text(self, root) -> str:
         return read_text(root / self.skill_relative())
@@ -100,7 +99,7 @@ class AnswerContext:
             fail(f'no questions to answer in {task_id}: {problem}')
         root = store.content_root()
         questions = store.decisions_needed(task_id)
-        passages = [_task_part(task_id), model_part(Acts.ANSWER.title), marked_part('plan', store.plan_text(task_id)), marked_part('report', store.report_text(task_id)), *([marked_part('skill', store.skill_text(root))] if with_skill else []), *marked_passages('documents', documents(root, [Acts.ANSWER], step_documents(root, '\n'.join(questions)), store.project_named(task_id)).blocks), marked_part('commands', commands.card_text()), marked_part('ending', ENDING)]
+        passages = [_task_part(task_id), model_part(Acts.ANSWER.title), marked_part('plan', store.plan_text(task_id)), marked_part('report', store.report_text(task_id)), *([marked_part('skill', store.skill_text(root))] if with_skill else []), *marked_passages('documents', documents(root, [Acts.ANSWER], step_documents(root, '\n'.join(questions)), store.project_named(task_id)).blocks), marked_part('ending', ENDING)]
         return [passage + '\n' for passage in passages[:-1]] + passages[-1:]
 
 
