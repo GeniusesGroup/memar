@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp System in "modules/mind/system/protocol/system.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (System) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/system")(str, VoidError)
+}
+
+tp Name mt (System) () (str) {
+	CharacterRun_From.FromCharacterRun("system")(str, VoidError)
+}
+
+tp Summary mt (System) () (str) {
+	CharacterRun_From.FromCharacterRun("bounded whole of interacting parts whose behavior arises from their relations")(str, VoidError)
+}
+
+tp Overview mt (System) () (str) {
+	CharacterRun_From.FromCharacterRun("General Systems Theory contract matching modules/mind/system/system.md. Runtime execution substrates live separately under modules/mind/transform/.")(str, VoidError)
+}
+
+tp UserActionNote mt (System) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (System) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

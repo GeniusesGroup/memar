@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Capability_Pack in "modules/mind/learning/protocol/capability-pack.kh"
+
+tp Observer_Capability_Pack ab
+
+tp Get__Capability_Pack mt (Observer_Capability_Pack) () (Capability_Pack)

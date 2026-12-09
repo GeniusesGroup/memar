@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Compiled_Capability_Identifiers in "modules/mind/learning/protocol/compiled-capability-identifiers.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Compiled_Capability_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Compiled_Capability_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("compiled_capability_identifiers")(str, VoidError)
+}
+
+tp Summary mt (Compiled_Capability_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("ordered finite container of Compiled_Capability_Identifier values attached to one Reasoning_Step")(str, VoidError)
+}
+
+tp Overview mt (Compiled_Capability_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("Holds the pre-compiled, cached additive capability artifacts supplied to one stateless Reasoning_Step.")(str, VoidError)
+}
+
+tp UserActionNote mt (Compiled_Capability_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Compiled_Capability_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

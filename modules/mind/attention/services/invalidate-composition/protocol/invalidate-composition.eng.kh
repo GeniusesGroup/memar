@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Invalidate_Composition in "modules/mind/attention/services/invalidate-composition/protocol/invalidate-composition.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Invalidate_Composition) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/attention")(str, VoidError)
+}
+
+tp Name mt (Invalidate_Composition) () (str) {
+	CharacterRun_From.FromCharacterRun("invalidate_composition")(str, VoidError)
+}
+
+tp Summary mt (Invalidate_Composition) () (str) {
+	CharacterRun_From.FromCharacterRun("invalidate cached composition snapshots referencing a changed Normative_Mark")(str, VoidError)
+}
+
+tp Overview mt (Invalidate_Composition) () (str) {
+	CharacterRun_From.FromCharacterRun("Invalidates ordered composition snapshots carrying the specified Normative_Mark and reports the invalidated count through NumberOfElement.")(str, VoidError)
+}
+
+tp UserActionNote mt (Invalidate_Composition) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Invalidate_Composition) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

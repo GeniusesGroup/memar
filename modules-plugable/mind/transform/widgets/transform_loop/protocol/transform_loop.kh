@@ -2,8 +2,8 @@
 
 tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
 
-tp Runtime_System_Identifier in "modules/mind/system/protocol/system-identifier.kh"
-tp Token_Count in "modules/knowledge/text/protocol/token-count.kh"
+tp Runtime_System_Identifier in "modules/mind/transform/protocol/runtime-system-identifier.kh"
+tp Token_Count in "bundles/memar_adaptor/llm_cache/protocol/token-count.kh"
 tp Transform_Label_Policy in "modules/mind/terminology/protocol/transform-label-policy.kh"
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
 tp User_Identifier in "modules/identity/user/protocol/identifier.kh"

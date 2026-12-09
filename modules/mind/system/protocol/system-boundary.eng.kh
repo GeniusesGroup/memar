@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp System_Boundary in "modules/mind/system/protocol/system-boundary.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (System_Boundary) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/system")(str, VoidError)
+}
+
+tp Name mt (System_Boundary) () (str) {
+	CharacterRun_From.FromCharacterRun("system_boundary")(str, VoidError)
+}
+
+tp Summary mt (System_Boundary) () (str) {
+	CharacterRun_From.FromCharacterRun("separation between what belongs to a System and its external environment")(str, VoidError)
+}
+
+tp Overview mt (System_Boundary) () (str) {
+	CharacterRun_From.FromCharacterRun("Names the boundary of one System_Identifier in General Systems Theory: what lies inside the system, what lies outside, and what crosses the boundary.")(str, VoidError)
+}
+
+tp UserActionNote mt (System_Boundary) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (System_Boundary) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

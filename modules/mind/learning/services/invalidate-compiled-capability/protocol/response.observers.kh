@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Invalidate_Compiled_Capability_Response in "modules/mind/learning/services/invalidate-compiled-capability/protocol/response.kh"
+
+tp Observer_Response_Invalidate_Compiled_Capability ab
+
+tp GetResponse mt (Observer_Response_Invalidate_Compiled_Capability) () (Invalidate_Compiled_Capability_Response)

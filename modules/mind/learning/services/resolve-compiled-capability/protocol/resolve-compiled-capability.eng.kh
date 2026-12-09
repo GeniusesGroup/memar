@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Resolve_Compiled_Capability in "modules/mind/learning/services/resolve-compiled-capability/protocol/resolve-compiled-capability.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Resolve_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Resolve_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("resolve_compiled_capability")(str, VoidError)
+}
+
+tp Summary mt (Resolve_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("resolve a ready-to-invoke cached Compiled_Capability_Artifact for a Capability_Pack and substrate")(str, VoidError)
+}
+
+tp Overview mt (Resolve_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("Looks up the cached Compiled_Capability_Artifact matching one Capability_Pack_Identifier, execution substrate, and Normative_Mark version without recompiling.")(str, VoidError)
+}
+
+tp UserActionNote mt (Resolve_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Resolve_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Capability_Pack_Identifier in "modules/mind/learning/protocol/capability-pack-identifier.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Capability_Pack_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Capability_Pack_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("capability_pack_identifier")(str, VoidError)
+}
+
+tp Summary mt (Capability_Pack_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("stable Identifier of one additive knowledge pack (formal language, operational skill, or domain capability)")(str, VoidError)
+}
+
+tp Overview mt (Capability_Pack_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("Identifies an additive Capability_Pack such as Khayyam syntax, Python syntax, body language, car driving, or truck driving that a compact cognitive foundation attaches on demand.")(str, VoidError)
+}
+
+tp UserActionNote mt (Capability_Pack_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Capability_Pack_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

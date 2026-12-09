@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Invalidate_Compiled_Capability in "modules/mind/learning/services/invalidate-compiled-capability/protocol/invalidate-compiled-capability.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Invalidate_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Invalidate_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("invalidate_compiled_capability")(str, VoidError)
+}
+
+tp Summary mt (Invalidate_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("invalidate cached Compiled_Capability_Artifacts when a Capability_Pack source version changes")(str, VoidError)
+}
+
+tp Overview mt (Invalidate_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("Marks stale compiled artifacts for one Capability_Pack_Identifier invalid after its source Contents, Rules, or Language change, returning the invalidated count through NumberOfElement.")(str, VoidError)
+}
+
+tp UserActionNote mt (Invalidate_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Invalidate_Compiled_Capability) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Compile_Capability_Pack_Response in "modules/mind/learning/services/compile-capability-pack/protocol/response.kh"
+
+tp Observer_Response_Compile_Capability_Pack ab
+
+tp GetResponse mt (Observer_Response_Compile_Capability_Pack) () (Compile_Capability_Pack_Response)

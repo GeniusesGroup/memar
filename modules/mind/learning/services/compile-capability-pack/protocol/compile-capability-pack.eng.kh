@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Compile_Capability_Pack in "modules/mind/learning/services/compile-capability-pack/protocol/compile-capability-pack.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Compile_Capability_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Compile_Capability_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("compile_capability_pack")(str, VoidError)
+}
+
+tp Summary mt (Compile_Capability_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("compile one Capability_Pack once for a target execution substrate into a cached Compiled_Capability_Artifact")(str, VoidError)
+}
+
+tp Overview mt (Compile_Capability_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("Prepares a human-authored Capability_Pack (formal language or operational skill) into a cached, version-pinned Compiled_Capability_Artifact for a target execution substrate so runtime invocations reuse the compiled representation instead of recompiling raw text on every call.")(str, VoidError)
+}
+
+tp UserActionNote mt (Compile_Capability_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Compile_Capability_Pack) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

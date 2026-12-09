@@ -239,12 +239,13 @@ modules:
   - modules-plugable.mind.attention.services.bind_takeup
   - modules-plugable.mind.attention.services.resolve_composition
   - modules-plugable.mind.attention.widgets.answer_context.answer_context
+  - modules-plugable.mind.attention.services.propose_candidates_for_labels.propose_candidates_for_labels
   - modules-plugable.mind.attention.widgets.context_compose.context_compose
   - modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.new_chats_ask
   - modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief
   - modules-plugable.management.task.widgets.questions_answer_brief.questions_answer_brief
   - modules-plugable.mind.attention.widgets.rule_delivery.rule_delivery
-  - modules-plugable.mind.transform.widgets.serialize_for_intelligence.serialize_for_intelligence
+  - bundles.memar_adaptor.llm_cache.widgets.serialize_for_intelligence.serialize_for_intelligence
   - modules-plugable.management.task.errors.errors
   - modules-plugable.management.task.primitive.claim
   - modules-plugable.management.task.primitive.task_id

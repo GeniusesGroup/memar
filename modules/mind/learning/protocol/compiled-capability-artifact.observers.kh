@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Compiled_Capability_Artifact in "modules/mind/learning/protocol/compiled-capability-artifact.kh"
+
+tp Observer_Compiled_Capability_Artifact ab
+
+tp Get__Compiled_Capability_Artifact mt (Observer_Compiled_Capability_Artifact) () (Compiled_Capability_Artifact)

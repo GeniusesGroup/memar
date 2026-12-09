@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Compiled_Capability_Identifier in "modules/mind/learning/protocol/compiled-capability-identifier.kh"
+
+tp Observer_Compiled_Capability_Identifier ab
+
+tp Get__Compiled_Capability_Identifier mt (Observer_Compiled_Capability_Identifier) () (Compiled_Capability_Identifier)

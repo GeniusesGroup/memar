@@ -1,10 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Normative_Mark in "modules/mind/attention/protocol/normative-mark.kh"
-tp W32 in "modules/math/number/primitive/w32.kh"
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Invalidate_Composition in "modules/mind/attention/services/invalidate-composition/protocol/request.observers.kh"
+tp Observer_Response_Invalidate_Composition in "modules/mind/attention/services/invalidate-composition/protocol/response.observers.kh"
 
-tp err in "modules/process/error/primitive/err.kh"
-
-tp Invalidate_Composition ab
-
-tp InvalidateByMark mt (Invalidate_Composition) (mark Normative_Mark) (invalidatedCount W32, err)
+tp Invalidate_Composition ab {
+	Service
+	Observer_Request_Invalidate_Composition
+	Observer_Response_Invalidate_Composition
+}

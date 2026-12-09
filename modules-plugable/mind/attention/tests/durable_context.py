@@ -29,16 +29,16 @@ _m_bind = import_module('modules-plugable.mind.attention.services.bind_takeup')
 BindTakeup = _m_bind.BindTakeup
 _m_invalidate = import_module('modules-plugable.mind.attention.services.invalidate_composition')
 InvalidateComposition = _m_invalidate.InvalidateComposition
-_m_serialize = import_module('modules-plugable.mind.transform.widgets.serialize_for_intelligence.serialize_for_intelligence')
+_m_serialize = import_module('bundles.memar_adaptor.llm_cache.widgets.serialize_for_intelligence.serialize_for_intelligence')
 SerializeForIntelligence = _m_serialize.SerializeForIntelligence
 _m_compose = import_module('modules-plugable.mind.attention.widgets.context_compose.context_compose')
 ContextCompose = _m_compose.ContextCompose
-_m_prefix = import_module('modules-plugable.mind.transform.adapters.prefix_cache')
+_m_prefix = import_module('bundles.memar_adaptor.llm_cache.adapters.prefix_cache')
 MemoryPrefixCache = _m_prefix.MemoryPrefixCache
-_m_kv = import_module('modules-plugable.mind.transform.adapters.durable_kv')
+_m_kv = import_module('bundles.memar_adaptor.llm_cache.adapters.durable_kv')
 MemoryDurableKV = _m_kv.MemoryDurableKV
 FileDurableKV = _m_kv.FileDurableKV
-_m_light = import_module('modules-plugable.mind.transform.adapters.light_model')
+_m_light = import_module('bundles.memar_adaptor.llm_cache.adapters.light_model')
 StubLightModel = _m_light.StubLightModel
 
 def _entry(document: str, section: str, layer: str, mark: bytes) -> CompositionEntry:

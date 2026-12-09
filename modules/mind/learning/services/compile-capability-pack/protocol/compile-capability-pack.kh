@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Compile_Capability_Pack in "modules/mind/learning/services/compile-capability-pack/protocol/request.observers.kh"
+tp Observer_Response_Compile_Capability_Pack in "modules/mind/learning/services/compile-capability-pack/protocol/response.observers.kh"
+
+tp Compile_Capability_Pack ab {
+	Service
+	Observer_Request_Compile_Capability_Pack
+	Observer_Response_Compile_Capability_Pack
+}

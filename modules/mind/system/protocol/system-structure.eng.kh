@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp System_Structure in "modules/mind/system/protocol/system-structure.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (System_Structure) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/system")(str, VoidError)
+}
+
+tp Name mt (System_Structure) () (str) {
+	CharacterRun_From.FromCharacterRun("system_structure")(str, VoidError)
+}
+
+tp Summary mt (System_Structure) () (str) {
+	CharacterRun_From.FromCharacterRun("arrangement of interacting components and relations that constitute a System")(str, VoidError)
+}
+
+tp Overview mt (System_Structure) () (str) {
+	CharacterRun_From.FromCharacterRun("Represents the internal organization of one System_Identifier in General Systems Theory, distinct from any specific runtime executor.")(str, VoidError)
+}
+
+tp UserActionNote mt (System_Structure) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (System_Structure) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

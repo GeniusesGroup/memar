@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Compiled_Capability_Artifact in "modules/mind/learning/protocol/compiled-capability-artifact.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Compiled_Capability_Artifact) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Compiled_Capability_Artifact) () (str) {
+	CharacterRun_From.FromCharacterRun("compiled_capability_artifact")(str, VoidError)
+}
+
+tp Summary mt (Compiled_Capability_Artifact) () (str) {
+	CharacterRun_From.FromCharacterRun("substrate-prepared, version-pinned, cached execution form of a Capability_Pack")(str, VoidError)
+}
+
+tp Overview mt (Compiled_Capability_Artifact) () (str) {
+	CharacterRun_From.FromCharacterRun("Compiled once from a Capability_Pack for a target execution substrate and pinned to a Normative_Mark version. Substrate adaptors may realize the cached artifact as pre-computed attention state, compiled rule automatons, or native adapters while keeping raw prose out of the hot execution path.")(str, VoidError)
+}
+
+tp UserActionNote mt (Compiled_Capability_Artifact) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Compiled_Capability_Artifact) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

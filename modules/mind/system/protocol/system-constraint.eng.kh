@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp System_Constraint in "modules/mind/system/protocol/system-constraint.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (System_Constraint) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/system")(str, VoidError)
+}
+
+tp Name mt (System_Constraint) () (str) {
+	CharacterRun_From.FromCharacterRun("system_constraint")(str, VoidError)
+}
+
+tp Summary mt (System_Constraint) () (str) {
+	CharacterRun_From.FromCharacterRun("invariant or limit that bounds the valid states and transitions of a System")(str, VoidError)
+}
+
+tp Overview mt (System_Constraint) () (str) {
+	CharacterRun_From.FromCharacterRun("Models a standing constraint governing one System_Identifier in General Systems Theory.")(str, VoidError)
+}
+
+tp UserActionNote mt (System_Constraint) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (System_Constraint) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

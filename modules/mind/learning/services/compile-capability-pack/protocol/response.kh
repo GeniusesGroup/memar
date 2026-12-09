@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp Observer_Compiled_Capability_Artifact in "modules/mind/learning/protocol/compiled-capability-artifact.observers.kh"
+
+tp Compile_Capability_Pack_Response ab {
+	Process_Response
+	Observer_Compiled_Capability_Artifact
+}

@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_Normative_Mark in "modules/mind/attention/protocol/normative-mark.observers.kh"
+
+tp Invalidate_Composition_Request ab {
+	Process_Request
+	Observer_Normative_Mark
+}

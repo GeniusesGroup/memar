@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Type in "modules/math/type/protocol/type.kh"
+tp Observer_Compiled_Capability_Identifier in "modules/mind/learning/protocol/compiled-capability-identifier.observers.kh"
+tp Observer_Capability_Pack_Identifier in "modules/mind/learning/protocol/capability-pack-identifier.observers.kh"
+tp Observer_Runtime_System_Identifier in "modules/mind/transform/protocol/runtime-system-identifier.observers.kh"
+tp Observer_Normative_Mark in "modules/mind/attention/protocol/normative-mark.observers.kh"
+
+tp Compiled_Capability_Artifact ab {
+	Type
+	Observer_Compiled_Capability_Identifier
+	Observer_Capability_Pack_Identifier
+	Observer_Runtime_System_Identifier
+	Observer_Normative_Mark
+}

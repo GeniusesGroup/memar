@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Compiled_Capability_Identifier in "modules/mind/learning/protocol/compiled-capability-identifier.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Compiled_Capability_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+}
+
+tp Name mt (Compiled_Capability_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("compiled_capability_identifier")(str, VoidError)
+}
+
+tp Summary mt (Compiled_Capability_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("stable Identifier of one compiled, cached, substrate-prepared Capability_Pack artifact")(str, VoidError)
+}
+
+tp Overview mt (Compiled_Capability_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("Addresses a pre-compiled, cached representation of a Capability_Pack ready for immediate attachment to stateless Reasoning_Steps without recompiling raw human text on every invocation.")(str, VoidError)
+}
+
+tp UserActionNote mt (Compiled_Capability_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Compiled_Capability_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

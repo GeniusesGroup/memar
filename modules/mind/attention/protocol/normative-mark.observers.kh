@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Normative_Mark in "modules/mind/attention/protocol/normative-mark.kh"
+
+tp Observer_Normative_Mark ab
+
+tp Get__Normative_Mark mt (Observer_Normative_Mark) () (Normative_Mark)

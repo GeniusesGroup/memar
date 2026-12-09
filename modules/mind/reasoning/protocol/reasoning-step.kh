@@ -4,10 +4,12 @@ tp Type in "modules/math/type/protocol/type.kh"
 tp Observer_Content_Identifier in "modules/knowledge/content/protocol/identifier.observers.kh"
 tp Observer_Content_Identifiers in "modules/knowledge/content/protocol/identifiers.observers.kh"
 tp Observer_Rule_Identifiers in "modules/process/rule/protocol/identifiers.observers.kh"
+tp Observer_Compiled_Capability_Identifiers in "modules/mind/learning/protocol/compiled-capability-identifiers.observers.kh"
 
 tp Reasoning_Step ab {
 	Type
 	Observer_Content_Identifier
 	Observer_Content_Identifiers
 	Observer_Rule_Identifiers
+	Observer_Compiled_Capability_Identifiers
 }

@@ -111,6 +111,13 @@ def answer_text(task_id: str, with_skill: bool=True) -> str:
     return ''.join(answer_passages(task_id, with_skill))
 
 
+def propose_answer_candidates(graph, input_labels, *, cursor=None, limit: int=50):
+    _prop = import_module(
+        'modules-plugable.mind.attention.services.propose_candidates_for_labels.propose_candidates_for_labels'
+    )
+    return _prop.propose_candidates_for_labels(graph, input_labels, cursor=cursor, limit=limit)
+
+
 def get_task_answer_context(task_id: str, with_skill: bool=True, part: int=1, most: int | None=None) -> None:
     words = ['memar', _ANSWER_CALL, TaskId.FLAG, task_id, *([] if with_skill else ['--without-skill'])]
     passages = answer_passages(task_id, with_skill)

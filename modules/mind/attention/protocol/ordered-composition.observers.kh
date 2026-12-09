@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Ordered_Composition in "modules/mind/attention/protocol/ordered-composition.kh"
+
+tp Observer_Ordered_Composition ab
+
+tp Get__Ordered_Composition mt (Observer_Ordered_Composition) () (Ordered_Composition)
