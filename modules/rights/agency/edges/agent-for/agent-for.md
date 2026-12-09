@@ -7,8 +7,8 @@
 ## Semantics
 - `agent_for` is the single core graph edge of `modules/rights/agency`. It states that `agent` (a person, organization, department, software system, or thing acting as a user) holds delegated authority to act on behalf of `principal` within the boundary defined by `Rule_Identifier`.
 - Neither `Agent` nor `Principal` is a separate node type or an independent observer concept; both are relational endpoint positions (`User_Identifier`) on `Agency_Relation`.
-- Acceptance, active status, and revocation are governed by the directed graph-edge services (`add-agent-for`, `accept-agent-for`, `end-agent-for`, `get-agent-for`, `list-agent-for`, `list-has-agent`) and recorded as Request history and Status labels rather than duplicated as mutable flags on the edge.
-- Specialized legal and organizational agency roles — such as `attorney`, `representative`, and organizational employment representation (`staff`) — are pluggable specializations under `modules-plugable/rights/agency/` rather than additional kernel primitives.
+- Acceptance, active status, and revocation are governed by the directed graph-edge services under `../../services/` and recorded as Request history and Status labels rather than duplicated as mutable flags on the edge.
+- Specialized legal and organizational agency roles live under `modules-plugable/rights/agency/` rather than as additional kernel primitives.
 
 ## Policies
 - A principal may delegate authority to a department in its organizational chart, an organization, a person (typically in bounded situations), or a thing (as a `User`).

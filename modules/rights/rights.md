@@ -8,4 +8,4 @@ Rights covers the normative layer of organizations: law, ownership, contract, ca
 
 Topics:
 - [law.md](law/law.md) — the law *type* (text plus companions; frozen once voting). Proposed statutes are instances; they live as modules of the bundle that enforces them ([Bundles](../../bundles/bundles.md)).
-- [agency.md](agency/agency.md) — Agency, Principal, Agent, `agent_for`, and delegation of bounded authority (unified with former `delegate`).
+- [agency.md](agency/agency.md) — Agency, Principal, Agent, `agent_for`, and delegation of bounded authority.
