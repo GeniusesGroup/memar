@@ -1,5 +1,13 @@
 ## Reaction
-Reaction (emoji, like, rate) is an optional overlay on content/users. Home: `modules-plugable/knowledge/reaction` — not kernel knowledge.
+Reaction (emotion, body-language gesture, evaluation/rating signal) is an optional overlay on content/users. Home: `modules-plugable/knowledge/reaction` — not kernel knowledge.
+
+## Character Representation (Harf Alignment)
+Reaction symbols are designed to align with Harf's primary 2-octet expressive symbol languages under `modules-plugable/computer/codec/harf/` rather than legacy 4–15 byte Unicode Emoji sequences:
+- [Emotion & Expression (`0x85`)](../../computer/codec/harf/emotion/emotion.md)
+- [Body Language & Gestures (`0x86`)](../../computer/codec/harf/body-language/body-language.md)
+- [Evaluation & Signal (`0x87`)](../../computer/codec/harf/evaluation-signal/evaluation-signal.md)
+
+Both `reaction` and these Harf language packs are developed together so every reaction value can be stored as a compact 2-octet `Harf_Char`.
 
 ## Dictionary
 reaction  [rɪ'ækʃn]
