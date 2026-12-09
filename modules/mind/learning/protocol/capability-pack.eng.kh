@@ -18,7 +18,7 @@ tp Summary mt (Capability_Pack) () (str) {
 }
 
 tp Overview mt (Capability_Pack) () (str) {
-	CharacterRun_From.FromCharacterRun("Generalizes additive knowledge beyond programming languages: packages any Skill (such as car or truck driving emitting steering/speed command Contents onto a Timeline) or Language (Khayyam, Python, body language) with its specification Contents, governing Rules, and optional formal validator Service so it can be compiled once and cached for fast cognitive invocation.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Generalizes additive knowledge under Memar's Content -> Practice -> Skill distinction: packages the explicit Practice/specification Contents, governing Rules, optional formal validator Service, and target command Timeline that codify or target a Skill_Identifier (such as car or truck driving emitting steering/speed command Contents onto a Timeline) or Language_Identifier (Khayyam, Python, body language) so it can be compiled once and cached for fast cognitive invocation without equating a short prose file with an agent's acquired Skill.")(str, VoidError)
 }
 
 tp UserActionNote mt (Capability_Pack) () (str) {

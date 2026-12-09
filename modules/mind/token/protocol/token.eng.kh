@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Token in "modules/mind/token/protocol/token.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Token) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/token")(str, VoidError)
+}
+
+tp Name mt (Token) () (str) {
+	CharacterRun_From.FromCharacterRun("token")(str, VoidError)
+}
+
+tp Summary mt (Token) () (str) {
+	CharacterRun_From.FromCharacterRun("modality-neutral discrete unit in a segmented representation sequence")(str, VoidError)
+}
+
+tp Overview mt (Token) () (str) {
+	CharacterRun_From.FromCharacterRun("One addressable, sequence-positioned occurrence in a segmented cognitive or computational representation (text unit, image patch, audio frame, sensor frame, or action unit). Distinct from folded Model_State parameters, from Language sign systems, from authentication tokens, and from provider-specific numeric vocabulary codes.")(str, VoidError)
+}
+
+tp UserActionNote mt (Token) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Token) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

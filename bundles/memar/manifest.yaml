@@ -375,7 +375,7 @@ modules:
   - resident.services.serve
   - bundles.memar_adaptor.git.services._blob_cache
   - bundles.memar_adaptor.git.services._records_tree_cache
-  - modules-plugable.knowledge.ai.services.transform.transform
+  - modules-plugable.mind.transform.services.transform.transform
   - modules-plugable.knowledge.label.services.accepted-labels.accepted-labels
   - modules-plugable.mind.transform.services.bag_discipline_eval.bag_discipline_eval
   - modules-plugable.mind.attention.widgets.step_compose.step_compose

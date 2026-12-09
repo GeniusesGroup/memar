@@ -6,7 +6,7 @@ tp Apply_Transform_Relation in "./apply-transform-relation.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Apply_Transform_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("math/graph")(str, VoidError)
 }
 
 tp Summary mt (Apply_Transform_Relation) () (str) {

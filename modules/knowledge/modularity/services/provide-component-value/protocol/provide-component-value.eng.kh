@@ -6,7 +6,7 @@ tp Provide_Component_Value in "./provide-component-value.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Provide_Component_Value) () (str) {
-	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("knowledge/modularity")(str, VoidError)
 }
 
 tp Name mt (Provide_Component_Value) () (str) {

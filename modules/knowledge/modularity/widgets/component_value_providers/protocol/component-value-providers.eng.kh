@@ -6,7 +6,7 @@ tp Component_Value_Providers in "modules/knowledge/modularity/widgets/component_
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Component_Value_Providers) () (str) {
-	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("knowledge/modularity")(str, VoidError)
 }
 
 tp Summary mt (Component_Value_Providers) () (str) {

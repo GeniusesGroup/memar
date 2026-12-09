@@ -18,7 +18,7 @@ tp Summary mt (Compiled_Capability_Artifact) () (str) {
 }
 
 tp Overview mt (Compiled_Capability_Artifact) () (str) {
-	CharacterRun_From.FromCharacterRun("Compiled once from a Capability_Pack for a target execution substrate and pinned to a Normative_Mark version. Substrate adaptors may realize the cached artifact as pre-computed attention state, compiled rule automatons, or native adapters while keeping raw prose out of the hot execution path.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Non-Content preparation artifact compiled once from a Capability_Pack for a target execution substrate and pinned to a Normative_Mark version (aligned with PreparationArtifacts on edges, never a sibling authorship Content or Timeline entry). Substrate adaptors may realize the cached artifact as pre-computed attention state, compiled rule automatons, or native adapters while keeping raw prose out of the hot execution path.")(str, VoidError)
 }
 
 tp UserActionNote mt (Compiled_Capability_Artifact) () (str) {
