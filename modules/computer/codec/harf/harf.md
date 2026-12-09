@@ -106,6 +106,13 @@ Harf does not attempt C/POSIX byte-level `ASCII` compatibility (NUL-termination,
 - **Pluggable language & symbol packs (`modules-plugable/computer/codec/harf/<language>/`)**: Each language or semantic symbol system lives in its own independent folder declaring its assigned script ID and curated character pack.
 - **Character boundary ([Character](../character/character.md))**: A character and an octet are not numeric widths. Harf provides its own `Harf_Char` capsule satisfying `Character` without introducing a replacement abstraction for `Character`.
 
+## Value for Memar's `Mind` and `Text` Domains
+Although subword/lexical tokenization and semantic interpretation operate *above* the character codec, Harf provides a cleaner, more equitable substrate for both [Mind](../../../mind/mind.md) and [Text](../../../knowledge/text/text.md):
+- **Eliminating UTF-8's multilingual "script tax"**: Empirical studies of byte-level BPE tokenizers show that UTF-8's 1-byte Latin vs. 2–4-byte non-Latin asymmetry inflates token counts and compute costs for non-Latin scripts by multiple factors. Treating all natural languages as equal 2-octet peers—with Core Mathematics at 1 octet and expressive languages (`emotion`, `body-language`, `evaluation-signal`) at 2 octets—gives cognitive pipelines a script-fair foundation.
+- **O(1) homoglyph and script-mixing detection**: Because every non-math character explicitly carries its language prefix octet (`1sssssss`), mixed-script spoofing or accidental cross-language pollution (e.g., Cyrillic `а` inside Latin or Arabic `ي`/`ك` inside Persian) is detectable in O(1) per character without relying solely on large external confusable tables.
+- **Additive pluggable languages for `Mind`**: Aligns directly with `Mind`'s *Compact Cognitive Foundation + Additive Pluggable Knowledge* architecture, allowing new natural, symbolic, or experimental languages to be attached as independent modules under `modules-plugable/computer/codec/harf/` without altering core framing.
+- **Canonical stability for `Text`**: Removing BOMs, pre-OpenType presentation-form duplicates, and obsolete control-code clutter protects `Text`'s single-identity invariant ("one exact Text value resolves to one stable identity").
+
 ## References
 - [ASCII](https://en.wikipedia.org/wiki/ASCII)
 - [UTF-8 (RFC 3629)](https://www.rfc-editor.org/rfc/rfc3629)

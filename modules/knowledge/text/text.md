@@ -16,13 +16,14 @@ In [literary theory, a text](https://en.wikipedia.org/wiki/Text_(literary_theory
   comes from the generator (an `Implements` intent), never hand-written.
 - `Field_TextID` / `TextID` — a text's identity. A text is a thing, so its
   identity is a `MemoryAddress`; the text domain does not declare a competing
-  identifier. A text's identity is unique across all domains, and therefore
-  unique across all languages: the same text in two languages is two texts,
-  which is what makes `(text)-[:text_language]->(language_human)` a relation
-  between two things rather than a field.
-- `TextModel` — what a thing in the text domain's model must be: the thing
+  identifier. One exact Text value resolves to one stable identity across all
+  holders and domains. A spelling difference, including a typo, is a different
+  Text value and receives a different identity. Language is related to the Text
+  value through `text_language`; it does not create a second identity for the
+  same exact value.
+- `Text_Model` — what a thing in the text domain's model must be: the thing
   domain's model, a text identity, and text. The `uri` domain composes
-  `TextModel`, which is the shape of the decision above seen from outside: a
+  `Text_Model`, which is the shape of the decision above seen from outside: a
   URI is a thing that reads as text.
 
 ## Where things live
@@ -43,16 +44,19 @@ Read the module by folder, not by opening every file in `protocol/`:
 Exact-text replacement and the writing of a whole text are the text domain's own act, declared in [`services/edit-text/protocol/edit-text.kh`](services/edit-text/protocol/edit-text.kh); it reaches a text only through the port [`services/edit-text/protocol/text-edit-store.kh`](services/edit-text/protocol/text-edit-store.kh), reads and writes bytes through the module codec port [`protocol/text-codec.kh`](protocol/text-codec.kh), takes its line ending from [`services/edit-text/protocol/text-line-ending-rule.kh`](services/edit-text/protocol/text-line-ending-rule.kh), and holds the text under the lock [`services/edit-text/protocol/text-edit-lock.kh`](services/edit-text/protocol/text-edit-lock.kh), whose refusals and failures are in [`errors/edit.kh`](errors/edit.kh).
 
 ## Durable storage
-A text’s durable value is the character sequence of the `Text` — the bytes of that sequence as the text domain stores them as a memory part. How a Files body codec embeds those part bytes inside one node body is private to the bound codec and is not Text’s concern. **Escaped JSON** that wraps a long body (the JSON codec’s `$files.text` object) is **not** Text’s durable form. Memar projects follow [Text Rule — Long Body Not JSON-Escaped](rules/long-body-not-json-escaped/long-body-not-json-escaped.md): bind a Files body codec that does not force that shape; JSON is not mandatory; [Syllab](../../computer/codec/syllab/syllab.md) is the intended bind once its Files body codec exists.
+A text’s durable value is the character sequence of the `Text` — the bytes of that sequence as the text domain stores them as a memory part. How a Memory parts format embeds those part bytes inside one node body is private to the bound codec and is not Text’s concern. **Escaped JSON** that wraps a long body (the JSON codec’s `$memar.text` object) is **not** Text’s durable form. Memar projects follow [Long Body Not JSON-Escaped](rules/long-body-not-json-escaped/long-body-not-json-escaped.md): bind a Memory parts format that does not force that shape; JSON is not mandatory; [Syllab](../../computer/codec/syllab/syllab.md) is the intended bind once its Memory parts format exists. For character encoding itself, [Harf](../../computer/codec/harf/harf.md) stands alongside `UTF-8` as a BOM-free, script-fair, canonical codec option that prevents presentation-form duplicates and cross-language character pollution from splitting one `Text` value into competing identities.
 
 ## Text with style
 Text carries style. HTML and CSS are more expressive than Markdown and are what
 article text should be written in.
 
 ## Locale text
-A `Text` is a name in the human world — a title, a label, a sentence. It need
-not be unique, and it is not unique: two things may hold equal text. What is
-unique is the text's identity, not its words.
+A `Text` is a value used in the human world — a title, a label, a sentence.
+The value need not be a unique name for the thing that holds it: many things
+may use the same exact Text value and refer to its one stable Text identity.
+Spelling differences, including typos, are different Text values. Language and
+meaning are relations or interpretations of a Text value; they do not create a
+parallel identity for an equal spelling.
 
 ## Text Search and retrieval
 **Likeness** (ranking texts by kept word signatures) and **retrieval** (words + typed field predicates + bound scoring) are not this kernel module's subject. They are optional pluggable capabilities under [Text (pluggable)](../../../modules-plugable/knowledge/text/text.md): [Likeness](../../../modules-plugable/knowledge/text/likeness/likeness.md) and [Retrieval](../../../modules-plugable/knowledge/text/retrieval/retrieval.md). Kernel Text stays extensible: an organization may omit either or both, use only graph standing among texts, or bind other methods. Identifiers follow [Identifiers Are Memory Addresses](../../computer/memory/address/rules/identifiers-are-memory-addresses/identifiers-are-memory-addresses.md).
@@ -87,18 +91,15 @@ A `Text` is validated before it is stored, on two counts.
   still runs.
 
 ## Lexical tokens and senses
-If [Reference is a graph edge](../content/content.md#reference-as-a-relation-not-a-property) from *some node* to a target, a hard question follows immediately: what is that source node's identity, when the source is a word or phrase repeated many times inside a larger body of free text?
+A word or phrase is a Text value. Its identity is the stable Text identity for that exact spelling; repeated occurrences and holders refer to that identity. A spelling change, including a typo, is a different Text value. There is no second Lexical_Token identity beside Text. Tokenization records occurrences that point to Text identities; it does not create another identity for the lexical value ([Token](edges/tokens/protocol/token.kh)).
 
-**The uniqueness decision:** a given string (e.g., "Architecture") is treated as a single, globally unique **Lexical Token** — analogous to how a single physical product (a bottle of dish soap) remains one product even when sold by many different vendors under many different terms. Multiple parties may attach different relations/annotations to the same lexical token without this threatening its identity.
+Text identity does not settle meaning. A single exact spelling may be used with different senses, and one phrase may provide context for interpreting its component words. The phrase itself has its own Text identity because it is a distinct exact Text value; no token-composition identity is needed to make that true. Any relationship that records a sense or a phrase's semantic composition belongs to the model that owns that meaning, not to a second lexical-string registry declared here.
 
-This alone does not resolve ambiguity, however, because a single lexical string frequently denotes *more than one distinct concept*. Two genuinely different linguistic phenomena were identified, and must be handled differently:
+- **Polysemy** describes related senses sharing a root. "Architecture" may refer to building design or software design; the same Text identity can remain ambiguous until context is considered.
+- **Homonymy** describes unrelated senses that share spelling or pronunciation by historical accident, such as Persian "شیر" (lion, water tap, milk). The shared spelling keeps one Text identity; the unrelated meanings remain distinct interpretations.
+- **Unresolved meaning is valid.** A title, tag, or isolated word may not provide enough context to choose among senses. No consumer must force one sense, and an unresolved interpretation is not an error.
 
-- **Polysemy** (related senses sharing a common root): "Architecture" as building-design and "Architecture" as software-design share a conceptual root (design/structure). In this case, disambiguation happens through **token composition**: "Software Architecture" is itself a distinct, dependent lexical token that links back to the bare token "Architecture," rather than the bare token acquiring multiple independent sense-edges. Two adjacent tokens (e.g., "S" and "A" forming a bigram) both remain individually identifiable, and both also connect to the surrounding text; the compound resolves ambiguity without contradicting the base word's core meaning.
-- **Homonymy** (unrelated senses that happen to share spelling/pronunciation by historical accident, not shared meaning — e.g., Persian "شیر": lion, water-tap, milk — three etymologically unrelated words that converged phonetically). Here, no amount of "the phrase must be a non-contradictory refinement of the word's meaning" rule applies, because there is no single core meaning to refine. **This is an explicit exception** to the general disambiguation-by-composition rule and must be documented as such, or the general rule will silently break on real-world homonyms.
-
-**Bare, unmodified tokens may remain unresolved.** A document that contains only the word "Architecture" — a title, a tag, a project name with no surrounding disambiguating phrase — has no compositional context to resolve which sense is meant. The correct behavior is to **let the ambiguity stand explicitly** (the lexical token exists with no resolved sense-edge, or with multiple candidate sense-edges left unranked) rather than forcing a guess. **This is not an error state.** Any engine built on top of this model must not assume every token eventually resolves to exactly one sense.
-
-**Why ambiguity exists in natural language at all** (background, not architecture): partly cognitive economy (metaphorical extension of existing words costs less than inventing new ones for every related concept), and partly pure historical accident (etymologically distinct words converging phonetically over centuries). Artificial disambiguation-first languages (e.g., Lojban) demonstrate that unambiguous vocabularies *can* be built, but natural languages never migrate toward them because ambiguity resolved cheaply by context is more efficient for everyday communication than maintaining large precise vocabularies. Technical documentation is the opposite case — the cost of ambiguity typically exceeds the cost of precise terminology — which is consistent with this project's general preference (seen elsewhere, e.g., [framework.md](../../../modules/knowledge/framework/framework.md)) for exact, non-overlapping definitions.
+The distinction between polysemy and homonymy remains useful for interpreting language, but neither case creates another identity for an equal Text value. This section describes the ambiguity; it does not declare a sense relation or an interpretation algorithm.
 
 ## Authoring syntax
 The syntax an author types is not the model it compiles to. This section was moved here from [Content → Authoring Syntax vs. Semantic Graph](../content/content.md#authoring-syntax-vs-semantic-graph), which keeps the half about the graph and its renderers.
