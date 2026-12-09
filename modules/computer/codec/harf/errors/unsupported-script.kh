@@ -2,4 +2,4 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 
-tp Harf_Error_ReservedPaddingByte ab { Error }
+tp Error_Harf_UnsupportedScript ab { Error }

@@ -2,25 +2,25 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Harf_Error_UnsupportedScript in "modules/computer/codec/harf/errors/harf-error-unsupported-script.kh"
+tp Error_Harf_UnsupportedScript in "modules/computer/codec/harf/errors/unsupported-script.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (Harf_Error_UnsupportedScript) () (str) {
+tp Domain mt (Error_Harf_UnsupportedScript) () (str) {
     CharacterRun_From.FromCharacterRun("Harf")(str, VoidError)
 }
 
-tp Summary mt (Harf_Error_UnsupportedScript) () (str) {
+tp Summary mt (Error_Harf_UnsupportedScript) () (str) {
     CharacterRun_From.FromCharacterRun("Harf script module is not installed or supported")(str, VoidError)
 }
 
-tp Overview mt (Harf_Error_UnsupportedScript) () (str) {
+tp Overview mt (Error_Harf_UnsupportedScript) () (str) {
     CharacterRun_From.FromCharacterRun("The encountered Harf script identifier refers to a natural, extended, or experimental script whose pluggable script module is not loaded in this runtime.")(str, VoidError)
 }
 
-tp UserActionNote mt (Harf_Error_UnsupportedScript) () (str) {
+tp UserActionNote mt (Error_Harf_UnsupportedScript) () (str) {
     CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (Harf_Error_UnsupportedScript) () (str) {
+tp DevActionNote mt (Error_Harf_UnsupportedScript) () (str) {
     CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
