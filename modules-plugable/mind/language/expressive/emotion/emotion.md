@@ -9,7 +9,7 @@ Start Date: 2026-12-09
 - **2-octet Primary Script ID**: `0x85` (`0x85 0x00..0x7F`, 128 curated slots).
 
 ## Why a Primary 2-Octet Language?
-Emotional expressions are among the highest-frequency units in modern digital writing and are a primary symbol source for Memar's [`reaction`](../../../knowledge/reaction/reaction.md) domain. In `UTF-8`, emotional Emoji cost 4 bytes (and up to 15+ bytes for ZWJ sequences). Elevating Emotion to a primary 2-octet Harf language cuts storage and wire cost by 50%–85% while replacing Unicode's ad-hoc Emoji catalog with a taxonomy grounded in affective science.
+Emotional expressions are among the highest-frequency units in modern digital writing and are a primary symbol source for Memar's [`reaction`](../../../../knowledge/reaction/reaction.md) domain. In `UTF-8`, emotional Emoji cost 4 bytes (and up to 15+ bytes for ZWJ sequences). Elevating Emotion to a primary 2-octet Harf language cuts storage and wire cost by 50%–85% while replacing Unicode's ad-hoc Emoji catalog with a taxonomy grounded in affective science.
 
 ## Scientific Foundation
 This 128-slot vocabulary synthesizes two established empirical frameworks:

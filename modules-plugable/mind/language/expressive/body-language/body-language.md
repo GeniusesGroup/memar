@@ -9,7 +9,7 @@ Start Date: 2026-12-09
 - **2-octet Primary Script ID**: `0x86` (`0x86 0x00..0x7F`, 128 curated slots).
 
 ## Why a Primary 2-Octet Language?
-Physical gestures—such as thumbs-up, applause, waving, nodding, shrugging, and pointing—are among the most frequently sent symbols in messaging and in Memar's [`reaction`](../../../knowledge/reaction/reaction.md) domain. Assigning Body Language a primary 2-octet Harf ID makes every gesture 2 octets (instead of 4–15+ bytes in `UTF-8` with skin-tone/gender ZWJ modifiers), while keeping visual rendering attributes (skin tone, handedness, illustration style) in the presentation/font layer rather than bloating the character set.
+Physical gestures—such as thumbs-up, applause, waving, nodding, shrugging, and pointing—are among the most frequently sent symbols in messaging and in Memar's [`reaction`](../../../../knowledge/reaction/reaction.md) domain. Assigning Body Language a primary 2-octet Harf ID makes every gesture 2 octets (instead of 4–15+ bytes in `UTF-8` with skin-tone/gender ZWJ modifiers), while keeping visual rendering attributes (skin tone, handedness, illustration style) in the presentation/font layer rather than bloating the character set.
 
 ## Scientific Foundation
 This 128-slot vocabulary is structured around **Ekman & Friesen's (1969) Kinesics Taxonomy** (*The Repertoire of Nonverbal Behavior*, Semiotica):

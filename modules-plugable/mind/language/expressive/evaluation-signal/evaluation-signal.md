@@ -9,7 +9,7 @@ Start Date: 2026-12-09
 - **2-octet Primary Script ID**: `0x87` (`0x87 0x00..0x7F`, 128 curated slots).
 
 ## Why a Primary 2-Octet Language?
-Alongside `emotion` (`0x85`) and `body-language` (`0x86`), modern collaborative systems—and specifically Memar's [`reaction`](../../../knowledge/reaction/reaction.md) domain—rely heavily on **non-facial, non-bodily evaluative and signaling symbols**: star ratings, likes/hearts, checkmarks, warnings, pins, bookmarks, priority badges, awards, and status markers. Giving Evaluation & Signal its own primary 2-octet Harf pack keeps `emotion` and `body-language` conceptually pure while ensuring every reaction type in Memar fits in a uniform 2-octet `Harf_Char`.
+Alongside `emotion` (`0x85`) and `body-language` (`0x86`), modern collaborative systems—and specifically Memar's [`reaction`](../../../../knowledge/reaction/reaction.md) domain—rely heavily on **non-facial, non-bodily evaluative and signaling symbols**: star ratings, likes/hearts, checkmarks, warnings, pins, bookmarks, priority badges, awards, and status markers. Giving Evaluation & Signal its own primary 2-octet Harf pack keeps `emotion` and `body-language` conceptually pure while ensuring every reaction type in Memar fits in a uniform 2-octet `Harf_Char`.
 
 ## Proposed 2-Octet Table (`0x87 0x00..0x7F`)
 

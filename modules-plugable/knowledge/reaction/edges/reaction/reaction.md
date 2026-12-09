@@ -6,7 +6,7 @@
 
 ## Policies (rules)
 - "DataModel store user reaction to any content in the application such as laws, comments, products, ..." — the target is any domain.
-- One unified `Type()` character: designed to transition from legacy Unicode Emoji `rune` values (like/dislike, 5-star ratings, emojis) to Harf's primary 2-octet expressive symbol packs — [Emotion (`0x85`)](../../../../computer/codec/harf/emotion/emotion.md), [Body Language (`0x86`)](../../../../computer/codec/harf/body-language/body-language.md), and [Evaluation & Signal (`0x87`)](../../../../computer/codec/harf/evaluation-signal/evaluation-signal.md) — so every reaction stores as a compact 2-octet `Harf_Char`. Both modules are coordinated to prepare this representation together.
+- One unified `Type()` character: designed to transition from legacy Unicode Emoji `rune` values (like/dislike, 5-star ratings, emojis) to Harf's primary 2-octet expressive symbol packs — [Emotion (`0x85`)](../../../../mind/language/expressive/emotion/emotion.md), [Body Language (`0x86`)](../../../../mind/language/expressive/body-language/body-language.md), and [Evaluation & Signal (`0x87`)](../../../../mind/language/expressive/evaluation-signal/evaluation-signal.md) — so every reaction stores as a compact 2-octet `Harf_Char`. Both modules are coordinated to prepare this representation together.
 - "It is also time series data that store user reaction in time if any changes to reaction occurred."
 
 ## Placement
