@@ -2,25 +2,25 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Harf_Error_InvalidLeadingByte in "modules/computer/codec/harf/errors/harf-error-invalid-leading-byte.kh"
+tp Error_Harf_InvalidLeadingByte in "modules/computer/codec/harf/errors/invalid-leading-byte.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (Harf_Error_InvalidLeadingByte) () (str) {
+tp Domain mt (Error_Harf_InvalidLeadingByte) () (str) {
     CharacterRun_From.FromCharacterRun("Harf")(str, VoidError)
 }
 
-tp Summary mt (Harf_Error_InvalidLeadingByte) () (str) {
-    CharacterRun_From.FromCharacterRun("Harf sequence does not start with a leading octet (MSB 0)")(str, VoidError)
+tp Summary mt (Error_Harf_InvalidLeadingByte) () (str) {
+    CharacterRun_From.FromCharacterRun("Harf sequence does not start with a valid leading octet")(str, VoidError)
 }
 
-tp Overview mt (Harf_Error_InvalidLeadingByte) () (str) {
-    CharacterRun_From.FromCharacterRun("Every Harf character must begin with an octet whose most significant bit is 0 (0x00..0x7F). An octet with MSB 1 at the start of a stream or character boundary indicates a desynchronized or malformed Harf sequence.")(str, VoidError)
+tp Overview mt (Error_Harf_InvalidLeadingByte) () (str) {
+    CharacterRun_From.FromCharacterRun("The octet at the start of a Harf stream or character boundary violates Harf's leading-octet framing rule, indicating a desynchronized or malformed sequence.")(str, VoidError)
 }
 
-tp UserActionNote mt (Harf_Error_InvalidLeadingByte) () (str) {
+tp UserActionNote mt (Error_Harf_InvalidLeadingByte) () (str) {
     CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (Harf_Error_InvalidLeadingByte) () (str) {
+tp DevActionNote mt (Error_Harf_InvalidLeadingByte) () (str) {
     CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
