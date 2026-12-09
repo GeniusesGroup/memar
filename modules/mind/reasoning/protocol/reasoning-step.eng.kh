@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Reasoning_Step in "modules/mind/reasoning/protocol/reasoning-step.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("reasoning")(str, VoidError)
+}
+
+tp Name mt (Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("reasoning_step")(str, VoidError)
+}
+
+tp Summary mt (Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("one stateless reasoning pass naming its focal work Content and explicit judged premise Content identities")(str, VoidError)
+}
+
+tp Overview mt (Reasoning_Step) () (str) {
+	CharacterRun_From.FromCharacterRun("Identifies one focal work Content and the complete, explicit set of premise Content identities supplied to a single stateless reasoning pass. Carries no hidden session state, no prior-turn memory, and no Content bodies; every premise enters through explicit judgment and owner reads.")(str, VoidError)
+}

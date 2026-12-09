@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
+tp Observer_Request_Select_Component_Value_Writers_For_Type in "modules-plugable/mind/transform/widgets/component_value_writers/services/select_component_value_writers_for_type/protocol/request.observers.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp DeclaredAbstractions mt (Observer_Request_Select_Component_Value_Writers_For_Type) () (abstractions Abstractions) {
+    abstractions.Push(Observer_Request)(VoidError)
+}
+
+

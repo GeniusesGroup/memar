@@ -26,5 +26,5 @@ tp UserActionNote mt (Agency_Transform_Loop) () (str) {
 }
 
 tp DevActionNote mt (Agency_Transform_Loop) () (str) {
-	CharacterRun_From.FromCharacterRun("The role-category Label, additional-context request Label, and retrieval query Label come from the selected Runtime_System's transform Label policy. The policy returns Label identities only; it does not return names or text. Other Label identifiers remain in the AI input bag. Query output labelling uses the Label owner's Attach service; Agency does not classify or mint Labels.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("The role-category Label, additional-context request Label, and retrieval query Label come from the selected Runtime_System's transform Label policy. The policy returns Label identities only; it does not return names or text. Other Label identifiers remain in the Transform input bag. Query output labelling uses the Label owner's Attach service; Agency does not classify or mint Labels.")(str, VoidError)
 }

@@ -12,13 +12,13 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 5
-_m = import_module('modules-plugable.management.agency.services.bag_discipline_eval.bag_discipline_eval')
+_m = import_module('modules-plugable.mind.transform.services.bag_discipline_eval.bag_discipline_eval')
 BagContent = _m.BagContent
 OutputContent = _m.OutputContent
 Fixture = _m.Fixture
 score_fixture = _m.score_fixture
 score_pack = _m.score_pack
-tiny_fixtures = import_module('modules-plugable.management.agency.services.bag_discipline_eval.fixtures').tiny_fixtures
+tiny_fixtures = import_module('modules-plugable.mind.transform.services.bag_discipline_eval.fixtures').tiny_fixtures
 NEED_MORE = _m.NEED_MORE_KIND
 SUPPORT = _m.SUPPORT_FROM_BAG
 NEED_MORE_OBL = _m.NEED_MORE_CONTENT

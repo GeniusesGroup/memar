@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Select_Component_Value_Writers_For_Type_Response in "modules-plugable/mind/transform/widgets/component_value_writers/services/select_component_value_writers_for_type/protocol/response.kh"
+
+tp Observer_Response_Select_Component_Value_Writers_For_Type ab
+
+tp GetResponse mt (Observer_Response_Select_Component_Value_Writers_For_Type) () (response Select_Component_Value_Writers_For_Type_Response)
+
+

@@ -14,11 +14,11 @@ tp Name mt (Observer_Transform_Input_Bag) () (str) {
 }
 
 tp Summary mt (Observer_Transform_Input_Bag) () (str) {
-	CharacterRun_From.FromCharacterRun("reads the invocation bag from an AI transform request")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("reads the invocation bag from a Transform request")(str, VoidError)
 }
 
 tp Overview mt (Observer_Transform_Input_Bag) () (str) {
-	CharacterRun_From.FromCharacterRun("Exposes the complete ordered AI input bag carried by one request.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Exposes the complete ordered Transform input bag carried by one request.")(str, VoidError)
 }
 
 tp UserActionNote mt (Observer_Transform_Input_Bag) () (str) {

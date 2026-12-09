@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Observer_Label_Identifiers in "modules/knowledge/label/protocol/identifiers.observers.kh"
+tp Pagination_Cursor_Request in "modules/math/pagination/protocol/pagination-cursor-request.kh"
+
+tp Propose_Candidates_For_Labels_Request ab {
+	Process_Request
+	Observer_Label_Identifiers
+	Pagination_Cursor_Request
+}

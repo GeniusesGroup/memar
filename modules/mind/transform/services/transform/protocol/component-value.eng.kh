@@ -18,7 +18,7 @@ tp Summary mt (Transform_Component_Value) () (str) {
 }
 
 tp Overview mt (Transform_Component_Value) () (str) {
-	CharacterRun_From.FromCharacterRun("Carries a Computer_Buffer and its MediaType for one transient invocation component. It is not a stored Content value and it does not implement encoding or decoding; the owning component domain uses its existing Codec when it needs to encode a stored value before providing it to the AI adapter.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Carries a Computer_Buffer and its MediaType for one transient invocation component. It is not a stored Content value and it does not implement encoding or decoding; the owning component domain uses its existing Codec when it needs to encode a stored value before providing it to the Transform adapter.")(str, VoidError)
 }
 
 tp UserActionNote mt (Transform_Component_Value) () (str) {
@@ -26,5 +26,5 @@ tp UserActionNote mt (Transform_Component_Value) () (str) {
 }
 
 tp DevActionNote mt (Transform_Component_Value) () (str) {
-	CharacterRun_From.FromCharacterRun("AI input projection and owner-provided AI component readers share this transient value shape. Codec remains the owner module's encoding and decoding capability.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Transform input projection and owner-provided component readers share this transient value shape. Codec remains the owner module's encoding and decoding capability.")(str, VoidError)
 }

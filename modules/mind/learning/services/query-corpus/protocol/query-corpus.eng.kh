@@ -6,7 +6,7 @@ tp Query_Corpus in "modules/mind/learning/services/query-corpus/protocol/query-c
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Query_Corpus) () (str) {
-    CharacterRun_From.FromCharacterRun("AI corpus model")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
 }
 
 tp Name mt (Query_Corpus) () (str) {

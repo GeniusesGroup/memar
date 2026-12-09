@@ -10,9 +10,9 @@ tp Domain mt (Resolved_Transform_Input_Component) () (str) {
 }
 
 tp Summary mt (Resolved_Transform_Input_Component) () (str) {
-	CharacterRun_From.FromCharacterRun("one Content component identity paired with its owner-provided transient AI value")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("one Content component identity paired with its owner-provided transient Transform value")(str, VoidError)
 }
 
 tp Overview mt (Resolved_Transform_Input_Component) () (str) {
-	CharacterRun_From.FromCharacterRun("This internal AI preparation input joins one Content_Component identity with the typed value returned by that component's owning domain. It does not write or replace the Content value. Agency uses it only to prepare the invocation-scoped model projection; it is not returned in the caller-visible identity bag.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("This internal Transform preparation input joins one Content_Component identity with the typed value returned by that component's owning domain. It does not write or replace the Content value. The caller uses it only to prepare the invocation-scoped projection; it is not returned in the caller-visible identity bag.")(str, VoidError)
 }

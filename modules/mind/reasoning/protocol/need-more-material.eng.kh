@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Need_More_Material in "modules/mind/reasoning/protocol/need-more-material.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Need_More_Material) () (str) {
+	CharacterRun_From.FromCharacterRun("reasoning")(str, VoidError)
+}
+
+tp Name mt (Need_More_Material) () (str) {
+	CharacterRun_From.FromCharacterRun("need_more_material")(str, VoidError)
+}
+
+tp Summary mt (Need_More_Material) () (str) {
+	CharacterRun_From.FromCharacterRun("explicit declaration of missing material needed before a conclusion can be supported")(str, VoidError)
+}
+
+tp Overview mt (Need_More_Material) () (str) {
+	CharacterRun_From.FromCharacterRun("Emitted by a stateless reasoning pass when the supplied premises are insufficient. Names explicit requested Content identities and optional Label identities so Attention can propose candidates and Decision_Making can judge inclusion for a fresh stateless pass. It does not mutate state or fetch bodies.")(str, VoidError)
+}

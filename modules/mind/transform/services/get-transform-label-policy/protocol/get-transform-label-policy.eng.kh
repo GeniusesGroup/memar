@@ -6,7 +6,7 @@ tp Get_Transform_Label_Policy in "modules/mind/transform/services/get-transform-
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Get_Transform_Label_Policy) () (str) {
-	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/transform")(str, VoidError)
 }
 
 tp Name mt (Get_Transform_Label_Policy) () (str) {

@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Propose_Candidates_For_Labels in "modules/mind/attention/services/propose-candidates-for-labels/protocol/propose-candidates-for-labels.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Propose_Candidates_For_Labels) () (str) {
+	CharacterRun_From.FromCharacterRun("attention")(str, VoidError)
+}
+
+tp Name mt (Propose_Candidates_For_Labels) () (str) {
+	CharacterRun_From.FromCharacterRun("propose_candidates_for_labels")(str, VoidError)
+}
+
+tp Summary mt (Propose_Candidates_For_Labels) () (str) {
+	CharacterRun_From.FromCharacterRun("mechanically propose candidate Identifiers from registered Label_Candidate_Rule declarations")(str, VoidError)
+}
+
+tp Overview mt (Propose_Candidates_For_Labels) () (str) {
+	CharacterRun_From.FromCharacterRun("Takes the Label_Identifiers present on input material entering Mind and returns one paginated page of Proposed_Candidates (any addressable Identifier: Content, Module, Rule, or other typed thing) surfaced by registered Label_Candidate_Rule declarations. This service is mechanical and stateless: it reads no bodies, does not decide inclusion into Reasoning, and does not grant authorization. Decision_Making commits Yes/No over the proposed candidates before Reasoning runs.")(str, VoidError)
+}

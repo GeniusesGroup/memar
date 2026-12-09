@@ -6,7 +6,7 @@ tp Transform_Input_Fit in "./transform-input-fit.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Transform_Input_Fit) () (str) {
-	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/transform")(str, VoidError)
 }
 
 tp Summary mt (Transform_Input_Fit) () (str) {

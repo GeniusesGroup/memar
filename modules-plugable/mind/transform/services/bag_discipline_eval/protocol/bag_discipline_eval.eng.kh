@@ -6,7 +6,7 @@ tp Bag_Discipline_Eval in "./bag_discipline_eval.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Bag_Discipline_Eval) () (str) {
-	CharacterRun_From.FromCharacterRun("agency")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/transform")(str, VoidError)
 }
 
 tp Name mt (Bag_Discipline_Eval) () (str) {

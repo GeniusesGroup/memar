@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Apply_Transform_Relations_Request in "modules-plugable/management/agency/widgets/apply_transform_relations/apply_transform_relations/protocol/request.kh"
+tp Apply_Transform_Relations_Request in "modules-plugable/mind/transform/widgets/apply_transform_relations/apply_transform_relations/protocol/request.kh"
 
 tp Observer_Request_Apply_Transform_Relations ab
 

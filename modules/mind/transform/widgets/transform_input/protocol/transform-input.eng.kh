@@ -6,7 +6,7 @@ tp Transform_Input in "modules/mind/transform/widgets/transform_input/protocol/t
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Transform_Input) () (str) {
-	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/transform")(str, VoidError)
 }
 
 tp Name mt (Transform_Input) () (str) {
@@ -14,11 +14,11 @@ tp Name mt (Transform_Input) () (str) {
 }
 
 tp Summary mt (Transform_Input) () (str) {
-	CharacterRun_From.FromCharacterRun("prepares an ordered Content input projection through its owning component services and checks fit for one AI system")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("prepares an ordered Content input projection through its owning component services and checks fit for one Runtime_System")(str, VoidError)
 }
 
 tp Overview mt (Transform_Input) () (str) {
-	CharacterRun_From.FromCharacterRun("Prepare_Transform_Context receives the complete unique ordered Content Identifier list and an Runtime_System identifier. Output headroom is supplied only when the selected model protocol requires it. Duplicate identifiers are invalid input; a caller must not pass repeated references from separate context sources. The Widget preserves the complete supplied identity set and order; it does not rank or omit Content identities. If the complete request does not fit, the caller decomposes the work. It resolves each unique Content component and Label through their owners once per request. For each component it requires a complete owner-Module provider scan and exactly one Provide_Component_Value Service. An incomplete scan, no provider, or multiple providers returns Error; a partial member prefix is never treated as proof of uniqueness. The owner Service reads its own component value. The AI System applies its own Label policy and provider serialization, then returns the complete explicit prepared input bag and fit result. Text owns tokenization and retains its result on the tokens_by relation; AI consumes that result through Text's owner capability. The Widget retains no model history, infers no role from Timeline order, and reads no component value directly.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Prepare_Transform_Context receives the complete unique ordered Content Identifier list and an Runtime_System identifier. Output headroom is supplied only when the selected model protocol requires it. Duplicate identifiers are invalid input; a caller must not pass repeated references from separate context sources. The Widget preserves the complete supplied identity set and order; it does not rank or omit Content identities. If the complete request does not fit, the caller decomposes the work. It resolves each unique Content component and Label through their owners once per request. For each component it requires a complete owner-Module provider scan and exactly one Provide_Component_Value Service. An incomplete scan, no provider, or multiple providers returns Error; a partial member prefix is never treated as proof of uniqueness. The owner Service reads its own component value. The Runtime_System applies its own Label policy and provider serialization, then returns the complete explicit prepared input bag and fit result. Text owns tokenization and retains its result on the tokens_by relation; Transform consumes that result through Text's owner capability. The Widget retains no model history, infers no role from Timeline order, and reads no component value directly.")(str, VoidError)
 }
 
 tp UserActionNote mt (Transform_Input) () (str) {
@@ -26,5 +26,5 @@ tp UserActionNote mt (Transform_Input) () (str) {
 }
 
 tp DevActionNote mt (Transform_Input) () (str) {
-	CharacterRun_From.FromCharacterRun("The caller supplies the complete Content identity set and order for this request; Agency does not rank or cap it. Component owners read their own values. Text owns tokenization and its cache; the selected AI System controls its own Label policy, provider serialization, and fit refusal.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("The caller supplies the complete Content identity set and order for this request; Agency does not rank or cap it. Component owners read their own values. Text owns tokenization and its cache; the selected Runtime_System controls its own Label policy, provider serialization, and fit refusal.")(str, VoidError)
 }

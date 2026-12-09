@@ -1,0 +1,33 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
+tp Select_Component_Value_Writers_For_Type in "modules-plugable/mind/transform/widgets/component_value_writers/services/select_component_value_writers_for_type/protocol/select-component-value-writers-for-type.kh"
+tp Select_Component_Value_Writers_For_Type_Request in "modules-plugable/mind/transform/widgets/component_value_writers/services/select_component_value_writers_for_type/protocol/request.kh"
+tp Select_Component_Value_Writers_For_Type_Response in "modules-plugable/mind/transform/widgets/component_value_writers/services/select_component_value_writers_for_type/protocol/response.kh"
+tp Resolve_Module_Identifier in "modules/knowledge/modularity/widgets/resolve-module-identifier/protocol/resolve-module-identifier.kh"
+tp Resolve_Module_Identifier_Request in "modules/knowledge/modularity/widgets/resolve-module-identifier/protocol/request.kh"
+tp Resolve_Module_Identifier_Response in "modules/knowledge/modularity/widgets/resolve-module-identifier/protocol/response.kh"
+tp List_Content_For_Module in "modules-plugable/knowledge/modularity/content-membership/services/list-content-for-module/protocol/list-content-for-module.kh"
+tp List_Content_For_Module_Request in "modules-plugable/knowledge/modularity/content-membership/services/list-content-for-module/protocol/request.kh"
+tp List_Content_For_Module_Response in "modules-plugable/knowledge/modularity/content-membership/services/list-content-for-module/protocol/response.kh"
+tp Has_Type_Is in "modules/math/type/services/has-type-is/protocol/has-type-is.kh"
+tp Has_Type_Is_Request in "modules/math/type/services/has-type-is/protocol/request.kh"
+tp Has_Type_Is_Response in "modules/math/type/services/has-type-is/protocol/response.kh"
+
+tp Component_Value_Writers ab {
+	Widget
+	Select_Component_Value_Writers_For_Type
+	Select_Component_Value_Writers_For_Type_Request
+	Select_Component_Value_Writers_For_Type_Response
+	Resolve_Module_Identifier
+	Resolve_Module_Identifier_Request
+	Resolve_Module_Identifier_Response
+	List_Content_For_Module
+	List_Content_For_Module_Request
+	List_Content_For_Module_Response
+	Has_Type_Is
+	Has_Type_Is_Request
+	Has_Type_Is_Response
+}
+
+

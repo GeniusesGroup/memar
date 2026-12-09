@@ -14,7 +14,7 @@ tp Name mt (Transform_Input_Content) () (str) {
 }
 
 tp Summary mt (Transform_Input_Content) () (str) {
-	CharacterRun_From.FromCharacterRun("one Content identity and all its Label identities for one stateless AI invocation")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("one Content identity and all its Label identities for one stateless Transform invocation")(str, VoidError)
 }
 
 tp Overview mt (Transform_Input_Content) () (str) {

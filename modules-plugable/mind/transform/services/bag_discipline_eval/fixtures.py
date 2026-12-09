@@ -2,7 +2,7 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 from importlib import import_module
-_m = import_module('modules-plugable.management.agency.services.bag_discipline_eval.bag_discipline_eval')
+_m = import_module('modules-plugable.mind.transform.services.bag_discipline_eval.bag_discipline_eval')
 BagContent = _m.BagContent
 OutputContent = _m.OutputContent
 Fixture = _m.Fixture

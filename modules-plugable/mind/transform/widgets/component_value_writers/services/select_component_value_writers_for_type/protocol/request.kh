@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+
+tp Select_Component_Value_Writers_For_Type_Request ab {
+    Process_Request
+}
+
+tp GetMaximumModuleMembersToScan mt (Select_Component_Value_Writers_For_Type_Request) () (maximum NumberOfElement)

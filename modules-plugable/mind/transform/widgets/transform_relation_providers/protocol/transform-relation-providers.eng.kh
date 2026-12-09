@@ -1,0 +1,23 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Transform_Relation_Providers in "./transform-relation-providers.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Transform_Relation_Providers) () (str) {
+	CharacterRun_From.FromCharacterRun("agency")(str, VoidError)
+}
+
+tp Name mt (Transform_Relation_Providers) () (str) {
+	CharacterRun_From.FromCharacterRun("transform_relation_providers")(str, VoidError)
+}
+
+tp Summary mt (Transform_Relation_Providers) () (str) {
+	CharacterRun_From.FromCharacterRun("finds owner Services that accept one Transform-proposed relation for an Edge type")(str, VoidError)
+}
+
+tp Overview mt (Transform_Relation_Providers) () (str) {
+	CharacterRun_From.FromCharacterRun("Select_Transform_Relation_Providers_For_Edge is the Widget's bounded provider-discovery operation. It resolves the Edge identity as its owner Module, inspects no more than the caller's membership limit, and returns identities of member Services whose Type_Is facet identifies Apply_Transform_Relation. It returns Service identifiers only, reads no relation endpoints, and performs no write. An empty result means no provider was found in the inspected prefix; it does not prove none exists beyond the bound. Multiple providers are returned for the caller to resolve. It does not write graph relations or map an Edge type to an Operation through a static edge.")(str, VoidError)
+}
+

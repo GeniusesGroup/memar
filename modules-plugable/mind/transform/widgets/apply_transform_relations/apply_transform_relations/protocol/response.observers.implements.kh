@@ -2,7 +2,7 @@
 
 tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
-tp Observer_Response_Apply_Transform_Relations in "modules-plugable/management/agency/widgets/apply_transform_relations/apply_transform_relations/protocol/response.observers.kh"
+tp Observer_Response_Apply_Transform_Relations in "modules-plugable/mind/transform/widgets/apply_transform_relations/apply_transform_relations/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
 tp DeclaredAbstractions mt (Observer_Response_Apply_Transform_Relations) () (abstractions Abstractions) {

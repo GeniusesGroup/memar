@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Select_Component_Value_Writers_For_Type_Request in "modules-plugable/mind/transform/widgets/component_value_writers/services/select_component_value_writers_for_type/protocol/request.kh"
+tp Select_Component_Value_Writers_For_Type_Response in "modules-plugable/mind/transform/widgets/component_value_writers/services/select_component_value_writers_for_type/protocol/response.kh"
+tp Observer_Request_Select_Component_Value_Writers_For_Type in "modules-plugable/mind/transform/widgets/component_value_writers/services/select_component_value_writers_for_type/protocol/request.observers.kh"
+tp Observer_Response_Select_Component_Value_Writers_For_Type in "modules-plugable/mind/transform/widgets/component_value_writers/services/select_component_value_writers_for_type/protocol/response.observers.kh"
+
+tp Select_Component_Value_Writers_For_Type ab {
+    Service
+    Observer_Request_Select_Component_Value_Writers_For_Type
+    Observer_Response_Select_Component_Value_Writers_For_Type
+}
+
+

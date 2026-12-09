@@ -6,7 +6,7 @@ tp Transform_Label_Policy in "modules/mind/terminology/protocol/transform-label-
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Transform_Label_Policy) () (str) {
-	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/terminology")(str, VoidError)
 }
 
 tp Summary mt (Transform_Label_Policy) () (str) {

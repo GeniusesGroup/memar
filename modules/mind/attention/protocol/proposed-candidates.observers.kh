@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Proposed_Candidates in "modules/mind/attention/protocol/proposed-candidates.kh"
+
+tp Observer_Proposed_Candidates ab
+
+tp GetProposedCandidates mt (Observer_Proposed_Candidates) () (candidates Proposed_Candidates)

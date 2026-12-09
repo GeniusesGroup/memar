@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Reasoning_Outcome in "modules/mind/reasoning/protocol/reasoning-outcome.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("reasoning")(str, VoidError)
+}
+
+tp Name mt (Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("reasoning_outcome")(str, VoidError)
+}
+
+tp Summary mt (Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("produced Content identities and optional Need_More_Material signal of one stateless reasoning pass")(str, VoidError)
+}
+
+tp Overview mt (Reasoning_Outcome) () (str) {
+	CharacterRun_From.FromCharacterRun("Carries the output Content identities produced by one stateless reasoning pass and whether additional premises are required via Need_More_Material. It carries no hidden session handle and does not commit authorization or external actions.")(str, VoidError)
+}

@@ -372,7 +372,7 @@ modules:
   - bundles.memar_adaptor.git.services._records_tree_cache
   - modules-plugable.knowledge.ai.services.transform.transform
   - modules-plugable.knowledge.label.services.accepted-labels.accepted-labels
-  - modules-plugable.management.agency.services.bag_discipline_eval.bag_discipline_eval
+  - modules-plugable.mind.transform.services.bag_discipline_eval.bag_discipline_eval
   - modules-plugable.management.agency.widgets.step_compose.step_compose
   - modules-plugable.management.task.services.task_identifier
   - modules-plugable.management.timeline.widgets.conversation.get-latest.timeline_latest

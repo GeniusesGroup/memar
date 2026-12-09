@@ -6,7 +6,7 @@ tp Prepare_Transform_Context in "./prepare-transform-context.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Prepare_Transform_Context) () (str) {
-    CharacterRun_From.FromCharacterRun("knowledge/ai/widgets/transform_input")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("mind/transform/widgets/transform_input")(str, VoidError)
 }
 
 tp Name mt (Prepare_Transform_Context) () (str) {

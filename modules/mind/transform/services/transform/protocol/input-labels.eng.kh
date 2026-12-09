@@ -14,5 +14,5 @@ tp Summary mt (Transform_Input_Labels) () (str) {
 }
 
 tp Overview mt (Transform_Input_Labels) () (str) {
-	CharacterRun_From.FromCharacterRun("Preserves every Label Identifier attached to one Content once, in Label's returned order, with a Boolean indicating relation to the AI input-role category. No Label text is included.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Preserves every Label Identifier attached to one Content once, in Label's returned order, with a Boolean indicating relation to the Transform input-role category. No Label text is included.")(str, VoidError)
 }

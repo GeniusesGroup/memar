@@ -13,8 +13,8 @@ sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 5
 _step = import_module('modules-plugable.management.agency.widgets.step_compose.step_compose')
-_loop = import_module('modules-plugable.management.agency.widgets.transform_loop.transform_loop')
-_ai = import_module('modules-plugable.knowledge.ai.services.transform.transform')
+_loop = import_module('modules-plugable.mind.transform.widgets.transform_loop.transform_loop')
+_ai = import_module('modules-plugable.mind.transform.services.transform.transform')
 BagMember = _step.BagMember
 ROLE_PLAN = _step.ROLE_PLAN
 ROLE_REF = _step.ROLE_REF

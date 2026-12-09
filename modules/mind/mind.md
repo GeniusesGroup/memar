@@ -11,3 +11,6 @@ Mind is not an implementation technology, a product class, or a claim about cons
 
 ## The Modules of This Category
 This document stands in `modules/mind/`, the category of modules whose subject is cognition or a cognitive process or abstraction. A module belongs here when that is its subject, its specification and realization sit together as for every module, and no other category already owns that subject. What the category holds is the folders it holds; this document does not inventory them.
+
+### Artificial Intelligence (Defined Once, Not Used as a Domain Term)
+In external usage, **Artificial Intelligence (AI)** is a broad umbrella label for computational systems exhibiting some behavior associated with perception, learning, reasoning, language, or decision making. Because that umbrella conflates distinct concepts with different owners, lifecycles, and guarantees — cognitive processes, learned artifacts, stateless transformations, runtime systems, and agency — Memar defines the term once here and does not use `AI` as a module name, type prefix, or domain term across Mind's protocols. Each capability is named and modeled directly by its own concept (`Cognition`, `Thinking`, `Reasoning`, `Attention`, `Decision_Making`, `Learning`, `Transform`, `System`, `Language`, `Terminology`, `Modeling`, `Token`).

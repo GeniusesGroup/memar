@@ -1,0 +1,23 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Component_Value_Writers in "./component-value-writers.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Component_Value_Writers) () (str) {
+	CharacterRun_From.FromCharacterRun("agency")(str, VoidError)
+}
+
+tp Name mt (Component_Value_Writers) () (str) {
+	CharacterRun_From.FromCharacterRun("component_value_writers")(str, VoidError)
+}
+
+tp Summary mt (Component_Value_Writers) () (str) {
+	CharacterRun_From.FromCharacterRun("lists owner-provided Transform output-value writer Service identities for one component Type")(str, VoidError)
+}
+
+tp Overview mt (Component_Value_Writers) () (str) {
+	CharacterRun_From.FromCharacterRun("Select_Component_Value_Writers_For_Type is the Widget's bounded provider-discovery operation. It resolves the supplied Type identity as its Module, inspects no more than the caller's member limit, and returns identities of member Services whose Type_Is facet identifies Materialize_Component_Value. It returns Service identifiers only; it reads no output values and performs no writes. Agency's materializer invokes the selected owner Service. An empty result only means that no writer was found in the inspected prefix.")(str, VoidError)
+}
+

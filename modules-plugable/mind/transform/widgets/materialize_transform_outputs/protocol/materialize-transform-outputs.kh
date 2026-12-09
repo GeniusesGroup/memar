@@ -1,15 +1,15 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
-tp Materialize_Transform_Outputs_Request in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/request.kh"
-tp Materialize_Transform_Outputs_Response in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/response.kh"
-tp Observer_Request_Materialize_Transform_Outputs in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/request.observers.kh"
-tp Observer_Response_Materialize_Transform_Outputs in "modules-plugable/management/agency/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/response.observers.kh"
+tp Materialize_Transform_Outputs_Request in "modules-plugable/mind/transform/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/request.kh"
+tp Materialize_Transform_Outputs_Response in "modules-plugable/mind/transform/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/response.kh"
+tp Observer_Request_Materialize_Transform_Outputs in "modules-plugable/mind/transform/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/request.observers.kh"
+tp Observer_Response_Materialize_Transform_Outputs in "modules-plugable/mind/transform/widgets/materialize_transform_outputs/materialize_transform_outputs/protocol/response.observers.kh"
 
 tp User_Identifier in "modules/identity/user/protocol/identifier.kh"
 tp Transform_Output_Contents in "modules/mind/transform/services/transform/protocol/output-contents.kh"
 tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
-tp Component_Value_Writers in "modules-plugable/management/agency/widgets/component_value_writers/protocol/component-value-writers.kh"
+tp Component_Value_Writers in "modules-plugable/mind/transform/widgets/component_value_writers/protocol/component-value-writers.kh"
 tp Materialize_Component_Value in "modules/knowledge/modularity/services/materialize-component-value/protocol/materialize-component-value.kh"
 tp Materialize_Component_Value_Request in "modules/knowledge/modularity/services/materialize-component-value/protocol/request.kh"
 tp Materialize_Component_Value_Response in "modules/knowledge/modularity/services/materialize-component-value/protocol/response.kh"

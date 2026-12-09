@@ -6,7 +6,7 @@ tp Extend_Transform_Input in "./extend-transform-input.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Extend_Transform_Input) () (str) {
-	CharacterRun_From.FromCharacterRun("knowledge/ai")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("mind/transform")(str, VoidError)
 }
 
 tp Name mt (Extend_Transform_Input) () (str) {
