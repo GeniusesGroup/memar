@@ -5,10 +5,6 @@ One folder per rule; each cites where the owner's word is recorded and may be ch
 | --- | --- |
 | [A Tangent Is Recorded at Once, Not Followed](./a-tangent-is-recorded-at-once/a-tangent-is-recorded-at-once.md) | A request the task will not need is recorded at once for a task of its own |
 | [Another Task's Work Is Corrected Only After It Ends, and the Correction Is Reported](./correct-another-tasks-work-only-after-it-ends/correct-another-tasks-work-only-after-it-ends.md) | Correct only a finished task's work, and report it |
-| [A Commit Needs the Owner's Word, and a Small Commit Needs No Task](./commit-needs-the-owners-word/commit-needs-the-owners-word.md) | Permission, timing, and no task for a commit |
-| [A Chat Commits Only the Files It Changed](./a-chat-commits-only-its-own-files/a-chat-commits-only-its-own-files.md) | Other chats' files are theirs |
-| [Commits Are Few and Readable](./commits-are-few-and-readable/commits-are-few-and-readable.md) | Fold mistakes, group by top folder, move alone |
-| [Old Task Folders Are Swept by the Owner's Ruling](./old-task-folders-are-swept-by-ruling/old-task-folders-are-swept-by-ruling.md) | What becomes of a folder the daily sweep leaves |
 | [A Further Task Is Queued, Never Done in the Conversation](./queue-a-further-task-never-do-it-here/queue-a-further-task-never-do-it-here.md) | Queue with a whole plan and leave it |
 | [Queued Work Is Taken for One Project and Handed Out by One Topic](./one-topic-one-project-per-delegated-batch/one-topic-one-project-per-delegated-batch.md) | Scope and batching of taken work |
 | [Where a Task Runs Follows Two Questions](./where-a-task-runs-follows-two-questions/where-a-task-runs-follows-two-questions.md) | Result needed, owner needed |
