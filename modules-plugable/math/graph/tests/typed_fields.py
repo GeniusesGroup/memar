@@ -76,7 +76,7 @@ class String_Codec:
 
 
 def system(formats: tuple[str, ...] = ('utf-8', 'utf-16-le')):
-    types = Type_Catalog()
+    types = Types()
     types.register(String_Type())
     types.register(Variable_Type(NAME_TYPE))
     types.register(Variable_Type(LABEL_TYPE))
