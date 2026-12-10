@@ -3,4 +3,4 @@
 tp Decimal_Quantity in "modules/math/number/protocol/decimal-quantity.kh"
 
 tp Observer_Quantity ab
-tp GetQuantity mt (Observer_Quantity) () (q Decimal_Quantity)
+tp GetQuantity mt (Observer_Quantity) () (Decimal_Quantity)
