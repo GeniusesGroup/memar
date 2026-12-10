@@ -8,6 +8,6 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Durable_KV_Adapter ab
 
-tp GetBytes mt (Durable_KV_Adapter) (version Composition_Version) (value Computer_Buffer, bool, err)
+tp GetBytes mt (Durable_KV_Adapter) (Composition_Version) (Computer_Buffer, bool, err)
 
-tp PutBytes mt (Durable_KV_Adapter) (version Composition_Version, value Computer_Buffer) (err)
+tp PutBytes mt (Durable_KV_Adapter) (Composition_Version, Computer_Buffer) (err)

@@ -8,6 +8,6 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Prefix_Cache_Adapter ab
 
-tp GetPrefix mt (Prefix_Cache_Adapter) (version Composition_Version) (prefix Computer_Buffer, bool, err)
+tp GetPrefix mt (Prefix_Cache_Adapter) (Composition_Version) (Computer_Buffer, bool, err)
 
-tp PutPrefix mt (Prefix_Cache_Adapter) (version Composition_Version, prefix Computer_Buffer) (err)
+tp PutPrefix mt (Prefix_Cache_Adapter) (Composition_Version, Computer_Buffer) (err)
