@@ -9,4 +9,4 @@ tp Composition_Version ab {
 	Equal
 }
 
-tp Of mt (Composition_Version) (composition Ordered_Composition) (version Composition_Version)
+tp Of mt (Composition_Version) (Ordered_Composition) (Composition_Version)

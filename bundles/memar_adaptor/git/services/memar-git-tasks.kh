@@ -6,4 +6,4 @@ tp err in "modules/process/error/primitive/err.kh"
 
 tp Memar_Git_Tasks ab
 
-tp Unknown mt (Memar_Git_Tasks) (repository String, tasks Array_Dynamic) (unknown Array_Dynamic, err)
+tp Unknown mt (Memar_Git_Tasks) (String, Array_Dynamic) (Array_Dynamic, err)

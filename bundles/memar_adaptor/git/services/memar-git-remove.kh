@@ -9,4 +9,4 @@ tp Memar_Git_Remove ab {
     Service
 }
 
-tp Remove mt (Memar_Git_Remove) (repository String, paths Array_Dynamic) (err)
+tp Remove mt (Memar_Git_Remove) (String, Array_Dynamic) (err)

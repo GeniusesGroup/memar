@@ -4,4 +4,4 @@ tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 
 tp Dispatch_Wire_Version ab
 
-tp GetDispatchWireVersion mt (Dispatch_Wire_Version) () (version NumberOfElement)
+tp GetDispatchWireVersion mt (Dispatch_Wire_Version) () (NumberOfElement)

@@ -7,7 +7,7 @@ tp err in "modules/process/error/primitive/err.kh"
 
 tp Store_Filesystem_Address_Bytes ab
 
-tp ByteCount mt (Store_Filesystem_Address_Bytes) () (count NumberOfElement)
+tp ByteCount mt (Store_Filesystem_Address_Bytes) () (NumberOfElement)
 
-tp ByteAt mt (Store_Filesystem_Address_Bytes) (index NumberOfElement) (value Unsigned, err)
+tp ByteAt mt (Store_Filesystem_Address_Bytes) (NumberOfElement) (Unsigned, err)
 
