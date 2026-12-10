@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Hardware_Storage_Space in "modules/computer/hardware/protocol/storage-space.kh"
+tp Observer_Hardware_Storage_Region_Allocation_Incarnation in "modules/computer/hardware/protocol/storage-region-allocation-incarnation.observers.kh"
+tp MemoryAddress in "modules/computer/memory/address/protocol/address.kh"
+
+tp Observer_Hardware_Storage_Region ab {
+	Observer_Hardware_Storage_Region_Allocation_Incarnation
+}
+
+tp Get__Hardware_Storage_Space mt (Observer_Hardware_Storage_Region) () (space Hardware_Storage_Space)
+
+tp Get__Region_Start_Address mt (Observer_Hardware_Storage_Region) () (start MemoryAddress)
+
+tp Get__Region_Exclusive_End_Address mt (Observer_Hardware_Storage_Region) () (end MemoryAddress)

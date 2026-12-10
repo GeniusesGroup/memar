@@ -1,1 +1,23 @@
 # Hardware
+
+## Coherent byte-addressable observation
+
+The members composed by [Hardware_Byte_Addressable_Storage_Space](./protocol/byte-addressable-storage-space.kh) are one descriptor from one provider observation. A consumer must not pair geometry from one observation with a storage binding from another, or combine values observed before and after a backing or geometry change. This coherence relation is a contract invariant of the aggregate.
+
+## Storage-space identity and geometry
+
+A Hardware storage space is one provider-established canonical allocation scope associated with one Hardware identity. Its authority identifier names the single provider authority that serializes allocation and prevents overlap within the scope; its stable space identifier names the scope within that authority. Every alias of the same backing scope has the same authority and space identifiers. The provider attests alias equivalence and enforces one overlap/fencing boundary across those aliases. An unknown or unverifiable binding is unavailable.
+
+The space incarnation is durable and never reused. It changes when the provider replaces or retargets the backing space or allocation authority, including across restart; operations refuse every earlier incarnation. This backing generation is distinct from stable authority/space identity and from region allocation identity.
+
+A byte-addressable geometry is one coherent provider snapshot. Its origin is inclusive, its exclusive end is the first address outside the space, and its alignment is a positive count of octets. Geometry revision and all geometry fields describe the same provider state. Any change to coordinate unit, origin, exclusive end/capacity boundary, or alignment increments a durable strictly increasing geometry revision. Revisions are never reused; if a finite realization cannot advance without wrapping, it refuses the geometry change. A descriptor with an old revision is stale and a region must be revalidated against current geometry before use.
+
+## Provider-bound storage regions
+
+[Hardware_Storage_Region](./protocol/storage-region.kh) identifies one provider-issued bounded allocation in one [Hardware_Storage_Space](./protocol/storage-space.kh). Its start and exclusive-end coordinates are MemoryAddress values of the same address kind, ordered by that address kind, and form a nonempty half-open range. The selected provider must declare support for the address kind and refuse bounds it cannot interpret. The space descriptor, bounds, and allocation incarnation describe the same provider-issued observation.
+
+[Hardware_Storage_Region_Allocation_Incarnation](./protocol/storage-region-allocation-incarnation.kh) distinguishes a region allocation from every prior allocation at the same coordinates. Within one authority and stable space identity, a provider never reuses the allocation incarnation, including across release and restart. It is distinct from [Hardware_Storage_Space_Incarnation](./protocol/storage-space-incarnation.kh), which fences replacement or retargeting of the backing space, and [Hardware_Storage_Space_Geometry_Revision](./protocol/storage-space-geometry-revision.kh), which fences changes to coordinate geometry. A later allocation at the same bounds has a new allocation incarnation.
+
+[Hardware_Byte_Addressable_Storage_Region](./protocol/byte-addressable-storage-region.kh) composes a Hardware region with the existing coherent [Hardware_Byte_Addressable_Storage_Space](./protocol/byte-addressable-storage-space.kh) descriptor. Both views refer to the same Hardware identity, authority, stable space identity, and backing incarnation. The descriptor's geometry revision and fields are the same provider observation used to interpret the region's byte bounds. Geometry origin, geometry exclusive end, region start, and region exclusive end must all be MemoryAddress values with the same address-kind Type_Identifier in the same octet-indexed coordinate domain; ordering different address kinds is not a valid bounds check. Within that domain the required order is origin <= start < end <= exclusive end; start and end both satisfy the declared positive alignment relative to origin, using checked arithmetic. The provider refuses stale backing, geometry, or allocation incarnations; unknown or unverifiable space identity; and invalid bounds.
+
+These protocols state the binding and refusal requirements; they do not allocate, release, or perform I/O. A separate provider operation must validate the captured binding when it uses the region, and must define how validation is coupled to I/O when reassignment can race with use. This checkout has no provider allocation/I/O realization, so the prose is not evidence of stale-use prevention.

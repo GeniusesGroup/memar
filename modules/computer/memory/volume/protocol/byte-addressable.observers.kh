@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Hardware_Byte_Addressable_Storage_Region in "modules/computer/hardware/protocol/byte-addressable-storage-region.kh"
+
+tp Observer_Volume_Byte_Addressable ab
+
+tp Get__Hardware_Byte_Addressable_Storage_Region mt (Observer_Volume_Byte_Addressable) () (region Hardware_Byte_Addressable_Storage_Region)

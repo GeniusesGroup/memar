@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp MemoryAddress in "modules/computer/memory/address/protocol/address.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp Observer_Hardware_Storage_Space_Geometry_Revision in "modules/computer/hardware/protocol/storage-space-geometry-revision.observers.kh"
+
+tp Observer_Hardware_Byte_Addressable_Storage_Space_Geometry ab {
+	Observer_Hardware_Storage_Space_Geometry_Revision
+}
+
+tp Get__Origin_Address mt (Observer_Hardware_Byte_Addressable_Storage_Space_Geometry) () (origin MemoryAddress)
+
+tp Get__Exclusive_End_Address mt (Observer_Hardware_Byte_Addressable_Storage_Space_Geometry) () (end MemoryAddress)
+
+tp Get__Alignment_In_Octets mt (Observer_Hardware_Byte_Addressable_Storage_Space_Geometry) () (alignment NumberOfElement)

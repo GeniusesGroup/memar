@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Hardware_Storage_Space_Incarnation in "modules/computer/hardware/protocol/storage-space-incarnation.kh"
+
+tp Observer_Hardware_Storage_Space_Incarnation ab
+
+tp Get__Hardware_Storage_Space_Incarnation mt (Observer_Hardware_Storage_Space_Incarnation) () (incarnation Hardware_Storage_Space_Incarnation)

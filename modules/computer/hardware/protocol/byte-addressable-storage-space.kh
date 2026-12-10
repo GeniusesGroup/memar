@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Hardware_Storage_Space in "modules/computer/hardware/protocol/storage-space.kh"
+tp Hardware_Byte_Addressable_Storage_Space_Geometry in "modules/computer/hardware/protocol/byte-addressable-storage-space-geometry.kh"
+
+tp Hardware_Byte_Addressable_Storage_Space ab {
+	Hardware_Storage_Space
+	Hardware_Byte_Addressable_Storage_Space_Geometry
+}
