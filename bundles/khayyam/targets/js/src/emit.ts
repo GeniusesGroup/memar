@@ -105,7 +105,8 @@ function methodCalled(
   owner: string,
   name: string,
   seen = new Set<string>(),
-): { unit: CompiledUnit; method: CompiledMethod } {
+  receiverDepth = 0,
+): { unit: CompiledUnit; method: CompiledMethod; receiverDepth: number } {
   const key = `${typeDeclaredIn(unit, owner)}\0${owner}`;
   if (seen.has(key)) throw new UnresolvedName(owner, "the Type inheritance chain contains a cycle");
   seen.add(key);
@@ -114,7 +115,7 @@ function methodCalled(
   if (method === undefined) {
     const parent = holder.composition[owner]?.[0];
     if (parent !== undefined && holder.types[owner]?.kind === "variable-type") {
-      return methodCalled(program, holder, parent, name, seen);
+      return methodCalled(program, holder, parent, name, seen, receiverDepth + 1);
     }
     throw new UnresolvedName(`${owner}$${name}`, `no method of that name on the type ${owner} or its declared parent`);
   }
@@ -128,7 +129,13 @@ function methodCalled(
       "is a contract of an abstraction, and this target resolves a call by the receiver's declared type",
     );
   }
-  return { unit: holder, method };
+  return { unit: holder, method, receiverDepth };
+}
+
+/** Whether a named type declaration is a Variable Type, resolved through its owning unit. */
+function isVariableType(program: CompiledProgram, unit: CompiledUnit, name: string): boolean {
+  const declaring = unitDeclaring(program, typeDeclaredIn(unit, name));
+  return declaring.types[name]?.kind === "variable-type";
 }
 
 /** The value a type stands for, where a value is required: the receiver of a call
@@ -228,6 +235,8 @@ interface Reading {
   /** The field the receiver is, where the receiver is a field rather than a
    *  variable the body binds. */
   receiverField: string | undefined;
+  receiverIsVariableType: boolean;
+  receiverDepth: number;
   method: Reached;
   influencing: { name: string; marker: Reached | undefined; field: string | undefined }[];
   influenced: string[];
@@ -252,11 +261,14 @@ function read(
     bound === undefined && onField === undefined ? markerOf(program, unit, command.receiver) : undefined;
   const owner =
     bound !== undefined
-      ? bound.parent ?? bound.type
+      ? bound.type
       : onField === undefined
         ? command.receiver
         : onField.type;
   const called = methodCalled(program, unit, owner, command.method);
+  const receiverType = bound?.type ?? onField?.type;
+  const receiverIsVariableType =
+    receiverType !== undefined && isVariableType(program, unit, receiverType);
   const influencing = command.influencing.map((argument) => {
     if (typeof argument !== "string") {
       throw new UnresolvedName("quoted form", "the JavaScript target cannot yet lower a quoted form to a CharacterRun");
@@ -282,6 +294,8 @@ function read(
   return {
     receiver: command.receiver,
     receiverField: onField?.name,
+    receiverIsVariableType,
+    receiverDepth: called.receiverDepth,
     method: { uri: called.unit.uri, exported: called.method.exportedAs },
     influencing,
     influenced: [...command.influenced],
@@ -446,12 +460,18 @@ function emitBlock(
     const reading = read(program, unit, method, chain, command);
     const bound = findLocal(chain, command.receiver);
     const owner = jsName(method.ownerParameter);
-    const receiver =
+    const receiverStart =
       reading.receiverField !== undefined
-        ? `${property(owner, reading.receiverField)}.value`
+        ? property(owner, reading.receiverField)
         : bound === undefined
           ? markerExpression(program, unit, command.receiver, local)
-          : valueOf(bound);
+          : reading.receiverIsVariableType
+            ? referenceOf(bound)
+            : valueOf(bound);
+    const receiver =
+      reading.receiverIsVariableType && (bound !== undefined || reading.receiverField !== undefined)
+        ? receiverStart + ".value".repeat(reading.receiverDepth)
+        : receiverStart;
     const name =
       reading.method.uri === unit.uri
         ? jsName(reading.method.exported)
