@@ -9,6 +9,6 @@ tp Ordered_Composition ab {
 	Details
 }
 
-tp GetEntryCount mt (Ordered_Composition) () (count NumberOfElement)
+tp GetEntryCount mt (Ordered_Composition) () (NumberOfElement)
 
-tp GetEntryAt mt (Ordered_Composition) (position ElementIndex) (entry Composition_Entry)
+tp GetEntryAt mt (Ordered_Composition) (ElementIndex) (Composition_Entry)

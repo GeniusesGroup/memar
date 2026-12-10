@@ -3,4 +3,4 @@
 tp Prepare_Transform_Context_Request in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/request.kh"
 
 tp Observer_Request_Prepare_Transform_Context ab
-tp GetRequest mt (Observer_Request_Prepare_Transform_Context) () (value Prepare_Transform_Context_Request)
+tp GetRequest mt (Observer_Request_Prepare_Transform_Context) () (Prepare_Transform_Context_Request)
