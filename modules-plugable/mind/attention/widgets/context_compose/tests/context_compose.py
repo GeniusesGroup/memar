@@ -413,7 +413,7 @@ class Ending(Fixture):
 
     def test_what_a_sub_agent_does_last_is_printed(self) -> None:
         part = self.parts(plan_with())['ending']
-        for phrase in ('without rewriting', f'`{SET_STATUS_LINE}`', 'return the report as your final text', 'never as `.agents/tmp_*`', f"project's `{task_temp.TEMP_FOLDER}/`", task_temp.TEMP_SENTENCE):
+        for phrase in ('without rewriting', f'`{SET_STATUS_LINE}`', 'return the report as your final text', "without staging files under Memar's paths", task_temp.TEMP_SENTENCE):
             self.assertIn(phrase, part)
 
     def test_the_folder_rule_is_said_once_in_the_task_context(self) -> None:

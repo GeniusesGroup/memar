@@ -84,7 +84,7 @@ class TempIsNotKept(unittest.TestCase):
     def test_the_sentence_that_tells_an_agent_names_the_folder_and_what_goes_in_it(self) -> None:
         said = task_temp.TEMP_SENTENCE
         self.assertEqual(said.count('.'), 1, said)
-        for words in ('temp/', 'draft changelog record', 'script', 'never archived'):
+        for words in ("agent app's scratch path", 'outside Memar', 'tested service', 'throwaway scripts'):
             self.assertIn(words, said)
 
     def test_no_kind_files_into_temp(self) -> None:
