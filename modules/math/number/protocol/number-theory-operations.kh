@@ -2,7 +2,7 @@
 
 tp bool in "modules/math/boolean/primitive/bool.kh"
 tp err in "modules/process/error/primitive/err.kh"
-tp number in "modules/math/number/primitive/number.kh"
+tp integer in "modules/math/number/primitive/number.kh"
 tp whole in "modules/math/number/primitive/number.kh"
 tp GreatestCommonDivisor in "modules/math/number/primitive/number.kh"
 tp LeastCommonMultiple in "modules/math/number/primitive/number.kh"
@@ -17,21 +17,21 @@ tp BezoutCoefficient_right in "modules/math/number/primitive/number.kh"
 // silently overflow a machine width.
 tp Number_Theory_Operations ab
 
-// GreatestCommonDivisor is nonnegative; GreatestCommonDivisor(0,0) is 0.
-tp Greatest_Common_Divisor mt (Number_Theory_Operations) (number, number) (GreatestCommonDivisor, err)
+// GreatestCommonDivisor accepts integers, is nonnegative, and gcd(0,0) is 0.
+tp Greatest_Common_Divisor mt (Number_Theory_Operations) (integer, integer) (GreatestCommonDivisor, err)
 
 // LeastCommonMultiple is nonnegative; LeastCommonMultiple(0,n) is 0.
-tp Least_Common_Multiple mt (Number_Theory_Operations) (number, number) (LeastCommonMultiple, err)
+tp Least_Common_Multiple mt (Number_Theory_Operations) (integer, integer) (LeastCommonMultiple, err)
 
 // ExtendedGreatestCommonDivisor returns g,x,y such that left*x + right*y = g.
-tp Extended_Greatest_Common_Divisor mt (Number_Theory_Operations) (number, number) (GreatestCommonDivisor, BezoutCoefficient_left, BezoutCoefficient_right, err)
+tp Extended_Greatest_Common_Divisor mt (Number_Theory_Operations) (integer, integer) (GreatestCommonDivisor, BezoutCoefficient_left, BezoutCoefficient_right, err)
 
 // IsPrime is false for 0 and 1 and true exactly for primes greater than 1.
 tp Is_Prime mt (Number_Theory_Operations) (whole) (bool, err)
 
-// ModularExponentiation requires a positive modulus and returns the canonical
-// residue in [0, modulus). A zero modulus is a domain error.
-tp Modular_Exponentiation mt (Number_Theory_Operations) (number, whole, whole) (ModularResidue, err)
+// ModularExponentiation takes an integer base and positive whole modulus,
+// returning the canonical residue in [0, modulus). A zero modulus is a domain error.
+tp Modular_Exponentiation mt (Number_Theory_Operations) (integer, whole, whole) (ModularResidue, err)
 
 // Factorial returns n! and is defined for every Whole value.
 tp Factorial mt (Number_Theory_Operations) (whole) (Factorial_value, err)
