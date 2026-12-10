@@ -2,18 +2,8 @@
 
 tp Equal in "modules/math/boolean/protocol/equal.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
-
-// Harf_Script_Direction declares the reading direction of a script.
-tp Harf_Script_Direction ab {
-    Equal
-}
-
-// Harf_Script_Tier classifies which Harf byte tier a script belongs to:
-// 1-byte Core Mathematics, 2-byte peer natural scripts, 3-byte extended scripts,
-// or 4-byte deep / experimental / legacy-wrapper scripts.
-tp Harf_Script_Tier ab {
-    Equal
-}
+tp Harf_Script_Direction in "./harf-script-direction.kh"
+tp Harf_Script_Tier in "./harf-script-tier.kh"
 
 // Harf_Script identifies a modular, independently loadable script in Harf.
 tp Harf_Script ab {

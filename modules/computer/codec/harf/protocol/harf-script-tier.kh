@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// Harf_Script_Tier classifies which Harf byte tier a script belongs to:
+// 1-byte Core Mathematics, 2-byte peer natural scripts, 3-byte extended scripts,
+// or 4-byte deep / experimental / legacy-wrapper scripts.
+tp Equal in "modules/math/boolean/protocol/equal.kh"
+
+tp Harf_Script_Tier ab {
+    Equal
+}
