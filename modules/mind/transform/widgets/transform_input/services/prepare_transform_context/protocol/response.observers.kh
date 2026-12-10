@@ -3,4 +3,4 @@
 tp Prepare_Transform_Context_Response in "modules/mind/transform/widgets/transform_input/services/prepare_transform_context/protocol/response.kh"
 
 tp Observer_Response_Prepare_Transform_Context ab
-tp GetResponse mt (Observer_Response_Prepare_Transform_Context) () (value Prepare_Transform_Context_Response)
+tp GetResponse mt (Observer_Response_Prepare_Transform_Context) () (Prepare_Transform_Context_Response)

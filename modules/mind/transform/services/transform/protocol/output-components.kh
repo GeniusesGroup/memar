@@ -6,5 +6,5 @@ tp Transform_Output_Component in "./output-component.kh"
 
 tp Transform_Output_Components ab
 
-tp GetComponentCount mt (Transform_Output_Components) () (count NumberOfElement)
-tp GetComponentAt mt (Transform_Output_Components) (position ElementIndex) (component Transform_Output_Component)
+tp GetComponentCount mt (Transform_Output_Components) () (NumberOfElement)
+tp GetComponentAt mt (Transform_Output_Components) (ElementIndex) (Transform_Output_Component)

@@ -9,4 +9,4 @@ tp Generate_Format_Adjunct ab {
     Service
 }
 
-tp Do mt (Generate_Format_Adjunct) (req Generate_Format_Adjunct_Request) (res Generate_Format_Adjunct_Response, err)
+tp Do mt (Generate_Format_Adjunct) (Generate_Format_Adjunct_Request) (Generate_Format_Adjunct_Response, err)

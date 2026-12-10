@@ -3,5 +3,5 @@
 tp Select_Component_Value_Providers_For_Component_Response in "modules/knowledge/modularity/widgets/component_value_providers/select_component_value_providers_for_component/protocol/response.kh"
 
 tp Observer_Response_Select_Component_Value_Providers_For_Component ab
-tp GetResponse mt (Observer_Response_Select_Component_Value_Providers_For_Component) () (response Select_Component_Value_Providers_For_Component_Response)
+tp GetResponse mt (Observer_Response_Select_Component_Value_Providers_For_Component) () (Select_Component_Value_Providers_For_Component_Response)
 

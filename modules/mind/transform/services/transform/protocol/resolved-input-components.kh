@@ -6,5 +6,5 @@ tp Resolved_Transform_Input_Component in "./resolved-input-component.kh"
 
 tp Resolved_Transform_Input_Components ab
 
-tp GetComponentCount mt (Resolved_Transform_Input_Components) () (count NumberOfElement)
-tp GetComponentAt mt (Resolved_Transform_Input_Components) (position ElementIndex) (component Resolved_Transform_Input_Component)
+tp GetComponentCount mt (Resolved_Transform_Input_Components) () (NumberOfElement)
+tp GetComponentAt mt (Resolved_Transform_Input_Components) (ElementIndex) (Resolved_Transform_Input_Component)

@@ -12,8 +12,8 @@ tp Composition_Entry ab {
 	Normative_Mark
 }
 
-tp GetLocator mt (Composition_Entry) () (locator Addressable_Entity)
+tp GetLocator mt (Composition_Entry) () (Addressable_Entity)
 
-tp GetLayer mt (Composition_Entry) () (layer Context_Layer)
+tp GetLayer mt (Composition_Entry) () (Context_Layer)
 
-tp GetMark mt (Composition_Entry) () (mark Normative_Mark)
+tp GetMark mt (Composition_Entry) () (Normative_Mark)

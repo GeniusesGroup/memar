@@ -3,4 +3,4 @@
 tp Edge_Identifier in "modules/knowledge/edge/protocol/identifier.kh"
 
 tp Observer_Transform_Relation_Edge ab
-tp GetEdgeIdentifier mt (Observer_Transform_Relation_Edge) () (value Edge_Identifier)
+tp GetEdgeIdentifier mt (Observer_Transform_Relation_Edge) () (Edge_Identifier)

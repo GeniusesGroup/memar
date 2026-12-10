@@ -3,4 +3,4 @@
 tp Get_Transform_Label_Policy_Response in "modules/mind/transform/services/get-transform-label-policy/protocol/response.kh"
 
 tp Observer_Response_Get_Transform_Label_Policy ab
-tp GetResponse mt (Observer_Response_Get_Transform_Label_Policy) () (response Get_Transform_Label_Policy_Response)
+tp GetResponse mt (Observer_Response_Get_Transform_Label_Policy) () (Get_Transform_Label_Policy_Response)

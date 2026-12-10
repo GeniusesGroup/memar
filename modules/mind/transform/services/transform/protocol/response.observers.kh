@@ -3,4 +3,4 @@
 tp Transform_Response in "modules/mind/transform/services/transform/protocol/response.kh"
 
 tp Observer_Response_Transform ab
-tp GetResponse mt (Observer_Response_Transform) () (value Transform_Response)
+tp GetResponse mt (Observer_Response_Transform) () (Transform_Response)

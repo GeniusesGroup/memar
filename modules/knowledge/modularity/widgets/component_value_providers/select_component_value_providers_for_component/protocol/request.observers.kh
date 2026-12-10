@@ -3,5 +3,5 @@
 tp Select_Component_Value_Providers_For_Component_Request in "modules/knowledge/modularity/widgets/component_value_providers/select_component_value_providers_for_component/protocol/request.kh"
 
 tp Observer_Request_Select_Component_Value_Providers_For_Component ab
-tp GetRequest mt (Observer_Request_Select_Component_Value_Providers_For_Component) () (request Select_Component_Value_Providers_For_Component_Request)
+tp GetRequest mt (Observer_Request_Select_Component_Value_Providers_For_Component) () (Select_Component_Value_Providers_For_Component_Request)
 

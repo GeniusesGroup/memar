@@ -3,4 +3,4 @@
 tp Transform_Request in "./request.kh"
 
 tp Observer_Request_Transform ab
-tp GetRequest mt (Observer_Request_Transform) () (value Transform_Request)
+tp GetRequest mt (Observer_Request_Transform) () (Transform_Request)

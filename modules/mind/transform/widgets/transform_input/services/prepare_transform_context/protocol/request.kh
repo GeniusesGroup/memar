@@ -13,5 +13,5 @@ tp Prepare_Transform_Context_Request ab {
 }
 
 // The request names the complete ordered Content set for this one stateless invocation.
-tp GetContentIdentifiers mt (Prepare_Transform_Context_Request) () (identifiers Content_Identifiers)
-tp GetOutputHeadroomTokens mt (Prepare_Transform_Context_Request) () (tokens Token_Count)
+tp GetContentIdentifiers mt (Prepare_Transform_Context_Request) () (Content_Identifiers)
+tp GetOutputHeadroomTokens mt (Prepare_Transform_Context_Request) () (Token_Count)

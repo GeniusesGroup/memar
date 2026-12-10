@@ -10,7 +10,7 @@ tp err in "modules/process/error/primitive/err.kh"
 // coupling Harf's core framing contract to a single external encoding.
 tp Harf_Codec ab
 
-tp Compress mt (Harf_Codec) (in source_Buffer, out destination_Buffer) (err)
-tp Uncompress mt (Harf_Codec) (in source_Buffer, out destination_Buffer) (err)
-tp ValidateCompressed mt (Harf_Codec) (in source_Buffer) (err)
-tp ValidateUncompressed mt (Harf_Codec) (in source_Buffer) (err)
+tp Compress mt (Harf_Codec) (source_Buffer, destination_Buffer) (err)
+tp Uncompress mt (Harf_Codec) (source_Buffer, destination_Buffer) (err)
+tp ValidateCompressed mt (Harf_Codec) (source_Buffer) (err)
+tp ValidateUncompressed mt (Harf_Codec) (source_Buffer) (err)
