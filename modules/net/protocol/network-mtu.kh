@@ -4,4 +4,4 @@ tp Signed in "modules/math/number/protocol/signed.kh"
 
 // NetworkMTU
 tp NetworkMTU ab
-tp MTU mt (NetworkMTU) () (s Signed)
+tp MTU mt (NetworkMTU) () (Signed)
