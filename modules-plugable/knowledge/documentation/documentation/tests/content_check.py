@@ -482,7 +482,7 @@ class DocumentRulesInTheCheck(LinkFixture):
         return (out.getvalue(), code)
 
     def test_each_decided_breach_is_a_problem_of_the_file(self) -> None:
-        self.write('modules/a/protocol/a.kh', 'tp Thing ab {\n}\n\ntp GetName mt (self Thing) () (name Thing)\n\ntp GetSize mt (self Thing) () (size Thing)\n')
+        self.write('modules/a/protocol/a.kh', 'tp Thing ab {\n}\n\ntp GetName mt (Thing) () (name Thing)\n\ntp GetSize mt (Thing) () (size Thing)\n')
         self.write('modules/c/c.md', '# C\n')
         self.write('modules/c/protocol/c.kh', 'tp C ab {\n}\n')
         path = self.write('modules/a/a.md', '# A\nA group holds no Topics.\nSee [C](../c/c.md).\n| Name | Meaning |\n|---|---|\n| GetName | x |\n| GetSize | y |\n| Thing | z |\n## Open Questions\n- Q?\n')

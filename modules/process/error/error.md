@@ -62,9 +62,9 @@ A capability is an independent contract. A realization may express composition a
 ```khayyam
 tp IsTemporary ab
 
-tp IsTemporary mt (self IsTemporary) () (yes Boolean)
+tp IsTemporary mt (IsTemporary) () (yes Boolean)
 
-tp Retry mt (self SomeService) (req Request) (result Result) (err Error) {
+tp Retry mt (SomeService) (req Request) (result Result) (err Error) {
     tp temporaryErr vr { IsTemporary }
     err.As(temporaryErr)()
     temporaryErr.IsTemporary()(yes)
@@ -83,10 +83,10 @@ A method that can fail in more than one way returns the `Error` abstraction; a m
 
 ```khayyam
 tp Decoder ab
-tp Decode mt (self Decoder) (input Input) (result Output, err ErrMalformedInput)
+tp Decode mt (Decoder) (input Input) (result Output, err ErrMalformedInput)
 
 tp Reader ab
-tp Read mt (self Reader) (id Identifier) (result Record, err Error)
+tp Read mt (Reader) (id Identifier) (result Record, err Error)
 ```
 
 `Decode` can fail in exactly one way (the input is malformed), so its error type is the concrete `ErrMalformedInput` — the caller can dispatch on the type directly and the realization's covariant-return support gives this no runtime cost. `Read`, by contrast, can fail for several distinct reasons (not found, storage unavailable, timeout, malformed data) and so returns the abstraction; the caller uses the realization's type inspection to recover the specific cause.
@@ -163,7 +163,7 @@ tp Err_TransactionTemporarilyUnavailable in "org/finance/errors/transaction_unav
 tp LE_TransactionFailure in "org/finance/log-events/transaction_failure-log_event.kh"
 tp StorageError in "org/storage/errors/storage-error.kh"
 
-tp RecordTransaction mt (self TransactionService) (req TransactionRequest) (err Error) {
+tp RecordTransaction mt (TransactionService) (req TransactionRequest) (err Error) {
   tp storageErr vr { StorageError }
   storage.Save(req.TransactionRecord)(storageErr)
 
@@ -226,7 +226,7 @@ tp ErrServiceNotFound cp {
     // ... other Error methods, possibly generated ...
 }
 
-tp DeclaredAbstractions mt (self ErrServiceNotFound) () (abstractions Abstractions) {
+tp DeclaredAbstractions mt (ErrServiceNotFound) () (abstractions Abstractions) {
     abstractions.Push(Error)(VoidError)
 }
 ```

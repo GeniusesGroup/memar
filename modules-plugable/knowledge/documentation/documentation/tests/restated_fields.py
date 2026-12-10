@@ -11,7 +11,7 @@ _m_test_scratch = import_module('modules.process.test.services.test_scratch')
 sys.dont_write_bytecode = True
 restated_fields = import_module('modules-plugable.knowledge.documentation.documentation.services.restated_fields')
 BUDGET_SECONDS = 20
-KHAYYAM = 'tp Text in "modules/c/protocol/c.kh"\ntp Thing ab {\n\tDetails\n}\n\ntp GetName mt (self Thing) () (name Text)\n\ntp GetSize mt (self Thing) () (size Text)\n\ntp GetColor mt (self Thing) () (color Text)\n'
+KHAYYAM = 'tp Text in "modules/c/protocol/c.kh"\ntp Thing ab {\n\tDetails\n}\n\ntp GetName mt (Thing) () (name Text)\n\ntp GetSize mt (Thing) () (size Text)\n\ntp GetColor mt (Thing) () (color Text)\n'
 
 
 class RestatedFields(unittest.TestCase):

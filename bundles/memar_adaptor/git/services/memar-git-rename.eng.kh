@@ -5,22 +5,22 @@ tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-fr
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Memar_Git_Rename in "bundles/memar_adaptor/git/services/memar-git-rename.kh"
 
-tp Domain mt (self Memar_Git_Rename) () (s String) {
+tp Domain mt (Memar_Git_Rename) () (s String) {
     CharacterRun_From.FromCharacterRun("Memar Git")(s, VoidError)
 }
 
-tp Summary mt (self Memar_Git_Rename) () (s String) {
+tp Summary mt (Memar_Git_Rename) () (s String) {
     CharacterRun_From.FromCharacterRun("Move a tracked path so that history follows it")(s, VoidError)
 }
 
-tp Overview mt (self Memar_Git_Rename) () (s String) {
+tp Overview mt (Memar_Git_Rename) () (s String) {
     CharacterRun_From.FromCharacterRun("Move a tracked path so that history follows it.")(s, VoidError)
 }
 
-tp UserActionNote mt (self Memar_Git_Rename) () (s String) {
+tp UserActionNote mt (Memar_Git_Rename) () (s String) {
     CharacterRun_From.FromCharacterRun("")(s, VoidError)
 }
 
-tp DevActionNote mt (self Memar_Git_Rename) () (s String) {
+tp DevActionNote mt (Memar_Git_Rename) () (s String) {
     CharacterRun_From.FromCharacterRun("The move is staged and rides with the commit of the task while git still sees it as a rename; an edit that breaks the detection needs the move committed first. Do not move or trash the source with a filesystem verb first: this verb is the move, and a separate trash leaves history and the index wrong. The verb itself refuses only a source that does not exist (PathAbsent) or a path outside the repository; an untracked source or an existing destination is refused by the git move it runs, whose failure is GitFailed.")(s, VoidError)
 }

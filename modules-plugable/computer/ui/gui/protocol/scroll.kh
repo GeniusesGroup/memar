@@ -44,7 +44,7 @@ tp Scroll_Options cp {
     Behavior
 }
 
-// TODO(go-migrate): [tp ScrollToID] Scroll_Options is a Go struct (a cp here) and khayyam.md → Abstraction says an abstraction's methods use abstractions, not capsules, as arguments; decide whether Scroll_Options becomes an ab or the signature changes. Proposed `tp GUI_Scroll_Scroll mt (self Scroll) (x Signed, y Signed, options Scroll_Options) ()`.
+// TODO(go-migrate): [tp ScrollToID] Scroll_Options is a Go struct (a cp here) and khayyam.md → Abstraction says an abstraction's methods use abstractions, not capsules, as arguments; decide whether Scroll_Options becomes an ab or the signature changes. Proposed `tp GUI_Scroll_Scroll mt (Scroll) (x Signed, y Signed, options Scroll_Options) ()`.
 // TODO(go-migrate):
 /*
 package gui_p

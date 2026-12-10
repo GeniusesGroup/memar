@@ -62,7 +62,7 @@ class DeclaredNamesAndImports(ModuleTree):
     def setUp(self) -> None:
         super().setUp()
         self.write('modules/a/a.md', '# A\n')
-        self.write('modules/a/protocol/a.kh', 'tp Text in "modules/c/protocol/c.kh"\ntp Thing ab {\n\tDetails\n\tsize W32\n}\n// tp Ghost ab {\n/*\ntp Phantom ab {\n\tspectre\n}\n*/\n\ntp GetName mt (self Thing) (at W32) (name Text)\n')
+        self.write('modules/a/protocol/a.kh', 'tp Text in "modules/c/protocol/c.kh"\ntp Thing ab {\n\tDetails\n\tsize W32\n}\n// tp Ghost ab {\n/*\ntp Phantom ab {\n\tspectre\n}\n*/\n\ntp GetName mt (Thing) (at W32) (name Text)\n')
         self.write('modules/a/b/b.md', '# B\n')
         self.write('modules/a/b/protocol/b.kh', 'tp Hidden ab {\n}\n')
         self.write('modules/c/c.md', '# C\n')
