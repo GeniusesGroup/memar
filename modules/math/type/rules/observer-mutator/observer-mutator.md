@@ -42,9 +42,9 @@ These protocol examples use the current action/concept separator; each declarati
 ### Examples — bad
 ```khayyam
 tp URI_Observer_Scheme ab          // qualifier before Observer_
-tp Observer_Scheme mt (self Observer_Scheme) () (s URI_Scheme)  // bare noun accessor — use Get__Scheme
-tp Observer_Time_Access mt (self Observer_Time_Access) () (t Time_Point)  // use Get__AccessTime for the access-time concept
-tp Mutator_SetMemoryAddress mt (self Mutator_SetMemoryAddress) (a Memory_Address) ()  // bare Set — use Set__MemoryAddress
+tp Observer_Scheme mt (Observer_Scheme) () (URI_Scheme)  // bare noun accessor — use Get__Scheme
+tp Observer_Time_Access mt (Observer_Time_Access) () (Time_Point)  // use Get__AccessTime for the access-time concept
+tp Mutator_SetMemoryAddress mt (Mutator_SetMemoryAddress) (Memory_Address) ()  // bare Set — use Set__MemoryAddress
 ```
 
 ## Research
