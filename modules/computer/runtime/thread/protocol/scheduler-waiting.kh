@@ -5,8 +5,8 @@ tp Signed in "modules/math/number/protocol/signed.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Scheduler_Waiting ab
-tp AddToWaitList mt (Scheduler_Waiting) (id Signed) (err)
+tp AddToWaitList mt (Scheduler_Waiting) (Signed) (err)
 
-tp NotifyWaitList mt (Scheduler_Waiting) (id Signed) (err)
+tp NotifyWaitList mt (Scheduler_Waiting) (Signed) (err)
 
-tp Wait mt (Scheduler_Waiting) () (id Signed, er Error)
+tp Wait mt (Scheduler_Waiting) () (Signed, Error)

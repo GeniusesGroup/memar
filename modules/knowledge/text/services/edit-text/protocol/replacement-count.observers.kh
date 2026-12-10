@@ -4,4 +4,4 @@ tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 
 tp Observer_Replacement_Count ab
 
-tp GetReplacementCount mt (Observer_Replacement_Count) () (replacements NumberOfElement)
+tp GetReplacementCount mt (Observer_Replacement_Count) () (NumberOfElement)

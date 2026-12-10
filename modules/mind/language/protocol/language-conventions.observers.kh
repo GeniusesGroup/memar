@@ -4,4 +4,4 @@ tp Convention_Identifiers in "modules/mind/language/protocol/convention-identifi
 
 tp Observer_Language_Conventions ab
 
-tp GetLanguageConventions mt (Observer_Language_Conventions) () (identifiers Convention_Identifiers)
+tp GetLanguageConventions mt (Observer_Language_Conventions) () (Convention_Identifiers)

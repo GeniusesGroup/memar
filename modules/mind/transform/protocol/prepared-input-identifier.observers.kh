@@ -3,4 +3,4 @@
 tp Prepared_Input_Identifier in "modules/mind/transform/protocol/prepared-input-identifier.kh"
 
 tp Observer_Prepared_Input_Identifier ab
-tp GetPreparedInputIdentifier mt (Observer_Prepared_Input_Identifier) () (identifier Prepared_Input_Identifier)
+tp GetPreparedInputIdentifier mt (Observer_Prepared_Input_Identifier) () (Prepared_Input_Identifier)

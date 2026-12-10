@@ -4,4 +4,4 @@ tp Expression_Sign_Occurrence_Identifier in "modules/mind/language/protocol/expr
 
 tp Observer_Expression_Sign_Occurrence_Identifier ab
 
-tp GetExpressionSignOccurrenceIdentifier mt (Observer_Expression_Sign_Occurrence_Identifier) () (identifier Expression_Sign_Occurrence_Identifier)
+tp GetExpressionSignOccurrenceIdentifier mt (Observer_Expression_Sign_Occurrence_Identifier) () (Expression_Sign_Occurrence_Identifier)

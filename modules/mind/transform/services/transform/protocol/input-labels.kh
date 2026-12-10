@@ -6,5 +6,5 @@ tp Transform_Input_Label in "./input-label.kh"
 
 tp Transform_Input_Labels ab
 
-tp GetLabelCount mt (Transform_Input_Labels) () (count NumberOfElement)
-tp GetLabelAt mt (Transform_Input_Labels) (position ElementIndex) (label Transform_Input_Label)
+tp GetLabelCount mt (Transform_Input_Labels) () (NumberOfElement)
+tp GetLabelAt mt (Transform_Input_Labels) (ElementIndex) (Transform_Input_Label)

@@ -6,5 +6,5 @@ tp Transform_Relation in "./relation.kh"
 
 tp Transform_Relations ab
 
-tp GetRelationCount mt (Transform_Relations) () (count NumberOfElement)
-tp GetRelationAt mt (Transform_Relations) (position ElementIndex) (relation Transform_Relation)
+tp GetRelationCount mt (Transform_Relations) () (NumberOfElement)
+tp GetRelationAt mt (Transform_Relations) (ElementIndex) (Transform_Relation)

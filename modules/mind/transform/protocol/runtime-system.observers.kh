@@ -4,4 +4,4 @@ tp Runtime_System in "modules/mind/transform/protocol/runtime-system.kh"
 
 tp Observer_Runtime_System ab
 
-tp GetRuntimeSystem mt (Observer_Runtime_System) () (system Runtime_System)
+tp GetRuntimeSystem mt (Observer_Runtime_System) () (Runtime_System)

@@ -3,4 +3,4 @@
 tp ElementIndex in "modules/math/container/protocol/element-index.kh"
 
 tp Observer_Transform_Relation_Target ab
-tp GetTargetIndex mt (Observer_Transform_Relation_Target) () (value ElementIndex)
+tp GetTargetIndex mt (Observer_Transform_Relation_Target) () (ElementIndex)

@@ -6,4 +6,4 @@ tp Unsigned in "modules/math/number/protocol/unsigned.kh"
 tp SRPC_Frame_PacketSequenceNumber ab {
     SRPC_Frame
 }
-tp SequenceNumber mt (SRPC_Frame_PacketSequenceNumber) () (sequence Unsigned)
+tp SequenceNumber mt (SRPC_Frame_PacketSequenceNumber) () (Unsigned)

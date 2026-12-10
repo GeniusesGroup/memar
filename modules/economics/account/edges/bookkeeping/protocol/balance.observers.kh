@@ -4,4 +4,4 @@ tp Decimal_Quantity in "modules/math/number/protocol/decimal-quantity.kh"
 
 tp Observer_Balance ab
 
-tp GetBalance mt (Observer_Balance) () (b Decimal_Quantity)
+tp GetBalance mt (Observer_Balance) () (Decimal_Quantity)

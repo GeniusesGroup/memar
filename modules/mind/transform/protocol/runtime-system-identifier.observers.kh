@@ -4,4 +4,4 @@ tp Runtime_System_Identifier in "modules/mind/transform/protocol/runtime-system-
 
 tp Observer_Runtime_System_Identifier ab
 
-tp GetRuntimeSystemIdentifier mt (Observer_Runtime_System_Identifier) () (identifier Runtime_System_Identifier)
+tp GetRuntimeSystemIdentifier mt (Observer_Runtime_System_Identifier) () (Runtime_System_Identifier)

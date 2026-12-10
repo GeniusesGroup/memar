@@ -4,4 +4,4 @@ tp Sign_Identifier in "modules/mind/language/protocol/sign-identifier.kh"
 
 tp Observer_Sign_Identifier ab
 
-tp GetSignIdentifier mt (Observer_Sign_Identifier) () (identifier Sign_Identifier)
+tp GetSignIdentifier mt (Observer_Sign_Identifier) () (Sign_Identifier)

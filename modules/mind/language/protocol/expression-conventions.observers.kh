@@ -4,4 +4,4 @@ tp Convention_Identifiers in "modules/mind/language/protocol/convention-identifi
 
 tp Observer_Expression_Conventions ab
 
-tp GetExpressionConventions mt (Observer_Expression_Conventions) () (identifiers Convention_Identifiers)
+tp GetExpressionConventions mt (Observer_Expression_Conventions) () (Convention_Identifiers)

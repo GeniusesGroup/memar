@@ -4,4 +4,4 @@ tp Language_Expression_Identifier in "modules/mind/language/protocol/expression-
 
 tp Observer_Language_Expression_Identifier ab
 
-tp GetLanguageExpressionIdentifier mt (Observer_Language_Expression_Identifier) () (identifier Language_Expression_Identifier)
+tp GetLanguageExpressionIdentifier mt (Observer_Language_Expression_Identifier) () (Language_Expression_Identifier)

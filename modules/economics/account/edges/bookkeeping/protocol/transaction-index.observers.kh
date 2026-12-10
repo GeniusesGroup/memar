@@ -4,4 +4,4 @@ tp ElementIndex in "modules/math/container/protocol/element-index.kh"
 
 tp Observer_TransactionIndex ab
 
-tp GetTransactionIndex mt (Observer_TransactionIndex) () (i ElementIndex)
+tp GetTransactionIndex mt (Observer_TransactionIndex) () (ElementIndex)

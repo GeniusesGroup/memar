@@ -4,4 +4,4 @@ tp Sign_Identifiers in "modules/mind/language/protocol/sign-identifiers.kh"
 
 tp Observer_Language_Signs ab
 
-tp GetLanguageSigns mt (Observer_Language_Signs) () (identifiers Sign_Identifiers)
+tp GetLanguageSigns mt (Observer_Language_Signs) () (Sign_Identifiers)

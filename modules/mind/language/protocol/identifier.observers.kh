@@ -4,4 +4,4 @@ tp Language_Identifier in "modules/mind/language/protocol/identifier.kh"
 
 tp Observer_Language_Identifier ab
 
-tp GetLanguageIdentifier mt (Observer_Language_Identifier) () (identifier Language_Identifier)
+tp GetLanguageIdentifier mt (Observer_Language_Identifier) () (Language_Identifier)

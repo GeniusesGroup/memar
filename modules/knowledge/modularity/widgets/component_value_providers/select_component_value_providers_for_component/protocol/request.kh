@@ -9,4 +9,4 @@ tp Select_Component_Value_Providers_For_Component_Request ab {
 	Content_Component
 }
 
-tp GetMaximumModuleMembersToScan mt (Select_Component_Value_Providers_For_Component_Request) () (maximum NumberOfElement)
+tp GetMaximumModuleMembersToScan mt (Select_Component_Value_Providers_For_Component_Request) () (NumberOfElement)

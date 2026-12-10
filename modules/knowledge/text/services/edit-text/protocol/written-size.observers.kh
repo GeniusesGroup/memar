@@ -4,4 +4,4 @@ tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 
 tp Observer_Written_Size ab
 
-tp GetWrittenSize mt (Observer_Written_Size) () (size NumberOfElement)
+tp GetWrittenSize mt (Observer_Written_Size) () (NumberOfElement)

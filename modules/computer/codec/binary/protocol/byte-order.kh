@@ -10,5 +10,5 @@ tp err in "modules/process/error/primitive/err.kh"
 tp Binary_ByteOrder ab {
     Type
 }
-tp ReadUnsigned mt (Binary_ByteOrder) (source Computer_Buffer, octetCount NumberOfElement) (value Unsigned, err)
-tp WriteUnsigned mt (Binary_ByteOrder) (destination Computer_Buffer, value Unsigned, octetCount NumberOfElement) (err)
+tp ReadUnsigned mt (Binary_ByteOrder) (Computer_Buffer, NumberOfElement) (Unsigned, err)
+tp WriteUnsigned mt (Binary_ByteOrder) (Computer_Buffer, Unsigned, NumberOfElement) (err)

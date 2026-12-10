@@ -4,4 +4,4 @@ tp Convention_Identifier in "modules/mind/language/protocol/convention-identifie
 
 tp Observer_Convention_Identifier ab
 
-tp GetConventionIdentifier mt (Observer_Convention_Identifier) () (identifier Convention_Identifier)
+tp GetConventionIdentifier mt (Observer_Convention_Identifier) () (Convention_Identifier)

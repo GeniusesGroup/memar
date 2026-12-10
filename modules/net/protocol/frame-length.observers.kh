@@ -3,4 +3,4 @@
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 
 tp Observer_FrameLength ab
-tp FrameLength mt (Observer_FrameLength) () (length NumberOfElement)
+tp FrameLength mt (Observer_FrameLength) () (NumberOfElement)

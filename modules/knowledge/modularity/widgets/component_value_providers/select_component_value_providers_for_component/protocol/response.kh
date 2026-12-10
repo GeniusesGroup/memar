@@ -11,6 +11,6 @@ tp Select_Component_Value_Providers_For_Component_Response ab {
 	Service_Identifiers
 }
 
-tp GetModuleMembersExamined mt (Select_Component_Value_Providers_For_Component_Response) () (count NumberOfElement)
+tp GetModuleMembersExamined mt (Select_Component_Value_Providers_For_Component_Response) () (NumberOfElement)
 tp GetIsComplete mt (Select_Component_Value_Providers_For_Component_Response) () (bool)
 
