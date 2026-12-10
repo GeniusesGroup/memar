@@ -20,6 +20,6 @@ tp Harf_Script ab {
     Equal
 }
 
-tp DirectionOf mt (Harf_Script) () (d Harf_Script_Direction)
-tp TierOf mt (Harf_Script) () (t Harf_Script_Tier)
+tp DirectionOf mt (Harf_Script) () (Harf_Script_Direction)
+tp TierOf mt (Harf_Script) () (Harf_Script_Tier)
 tp IsExperimental mt (Harf_Script) () (bool)
