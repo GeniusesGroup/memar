@@ -2,7 +2,6 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Unsigned in "modules/math/number/protocol/unsigned.kh"
 tp Syllab_Length in "modules/computer/codec/syllab/protocol/length.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
@@ -10,11 +9,11 @@ tp Domain mt (Syllab_Length) () (str) {
     CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
 }
 tp Summary mt (Syllab_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("An unsigned count of bytes in one Syllab encoding")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A byte count of one Syllab-encoded value or region")(str, VoidError)
 }
 tp Overview mt (Syllab_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("Syllab_Length composes NumberOfElement and Unsigned. It counts the octet elements occupied by a Syllab value in a byte buffer; it does not name a generic storage capacity.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Syllab_Length composes NumberOfElement, which is a Whole cardinality. It counts byte elements occupied by a Syllab value or its Stack or Heap region; it does not name a generic storage capacity.")(str, VoidError)
 }
 tp DevActionNote mt (Syllab_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("It does not include outer framing or storage metadata owned by another domain.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Each Type codec selects the wire representation for its length fields. This logical length excludes outer framing and storage metadata owned by another domain.")(str, VoidError)
 }

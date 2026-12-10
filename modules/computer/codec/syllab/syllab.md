@@ -48,9 +48,9 @@ This still interprets bytes according to the Type's codec. Syllab avoids a gener
 
 Stack and Heap positions use one absolute byte-index space measured from the start of the buffer. A position may also be the exclusive write cursor one byte past the last written byte. These are logical indexes into a bounded buffer, not machine addresses.
 
-A length counts bytes, while a position identifies a byte boundary. The source Stack position is an explicit argument to CheckSyllab and DecodeSyllab. Destination Stack and Heap positions are explicit arguments to EncodeSyllab. These positions belong to each call, so one generated Type codec can be reused at different locations in a buffer.
+A length counts bytes, while a position identifies a byte boundary. The source Stack position is an explicit argument to CheckSyllab and DecodeSyllab. Destination Stack and Heap positions are explicit arguments to EncodeSyllab. Each codec call uses these supplied positions, so generated Type codec code can be reused across values and locations. A buffer's internal cursor does not determine where CheckSyllab or DecodeSyllab reads, or where EncodeSyllab writes. The no-argument Get__Syllab_Stack and Get__Syllab_Heap methods expose region views, but the current contract does not define how they select a backing buffer or byte span.
 
-The caller can ask for Stack length, Heap length, or the total byte length. Stack length includes fixed fields and descriptors. Heap length counts dynamic payload bytes. These lengths let a caller size an output buffer and locate dynamic data.
+The caller can ask for Stack length, Heap length, or the total byte length. Stack length includes fixed fields and descriptors. Heap length counts dynamic payload bytes. These lengths let a caller size an output buffer and locate dynamic data. Length queries that combine Whole values propagate resource errors rather than wrapping or hiding a failed computation.
 
 ### A small example
 
@@ -64,7 +64,7 @@ The field encodings remain choices of that Type. For example, a Type that stores
 
 A Type selects Syllab by composing the codec contract. Its sibling `<base>.codec.syllab.kh` companion supplies the Type-specific codec declaration; the format generator produces the codec implementation. A developer does not hand-write a separate encoder and decoder body for every Type.
 
-The generated code follows the Type's choices for its own index and length fields. Different Types may choose different unsigned widths and byte orders. Syllab places no global width limit or uniform-width requirement on those fields. A Type codec must either represent the positions and lengths it accepts or return an error when a value exceeds its chosen representation; it must not wrap the value. An exclusive terminal cursor may be one greater than the last byte index.
+The generated code follows the Type's choices for its own index and length fields. Different Types may choose different concrete widths and byte orders for storing Whole positions and counts. Syllab places no global width limit or uniform-width requirement on those fields. A Type codec must either represent the positions and lengths it accepts or return an error when a value exceeds its chosen representation; it must not wrap the value. An exclusive terminal cursor may be one greater than the last byte index.
 
 ### Validation and direct-access costs
 
@@ -80,4 +80,6 @@ A consumer that stores records may put a version field in its own Type and selec
 
 ## Changelog
 
-- 2026-12-07: Restored the fixed-offset/code-generation rationale for separating Stack and Heap, including the NVM direct-access use case and its limits. Renamed the main protocol abstraction to Syllab and clarified that Stack positions are call-scoped arguments rather than state of a reusable Type codec. Fresh review confirmed this choice and the Buffer role names; it identified an open naming-policy exception for Syllab_Lengths and missing Unsigned addition semantics for implementation. Parser behavior and type safety are not certified.
+- 2026-12-07: Restored the fixed-offset/code-generation rationale for separating Stack and Heap, including the NVM direct-access use case and its limits. Renamed the main protocol abstraction to Syllab and clarified that Stack positions are call-scoped arguments rather than state of a reusable Type codec. Fresh review confirmed the choice and Buffer role names; it identified follow-up work for per-value length observers and number-domain ownership.
+- 2026-12-08: Added one Observer contract for each serialized, Stack, and Heap length; Syllab_Lengths now composes them without defining getters. Syllab_Index composes ElementIndex and Syllab_Length composes NumberOfElement. NumberOfElement.Add returns a type-preserving Whole sum for serialization length, and total/Heap length queries propagate its resource errors. Syllab no longer declares or imports Unsigned. Parser behavior and type safety are not certified.
+- 2026-12-10: Removed the unsupported receiver-binding interpretation. CheckSyllab and DecodeSyllab read from their explicit source_Buffer and stackIndex; EncodeSyllab writes to destination_Buffer at its explicit stackIndex and heapIndex. Buffer cursor state does not determine these positions. Renamed the Stack and Heap view methods; their buffer and byte-span selection remains unspecified.

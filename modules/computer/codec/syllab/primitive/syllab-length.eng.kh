@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp syllabLength in "modules/computer/codec/syllab/primitive/syllab-length.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (syllabLength) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (syllabLength) () (str) {
+    CharacterRun_From.FromCharacterRun("The total byte count of one Syllab value")(str, VoidError)
+}
+tp Overview mt (syllabLength) () (str) {
+    CharacterRun_From.FromCharacterRun("syllabLength represents the serialized byte length as a Syllab_Length value.")(str, VoidError)
+}
+tp DevActionNote mt (syllabLength) () (str) {
+    CharacterRun_From.FromCharacterRun("It is the exact NumberOfElement.Add sum of the Stack and Heap byte counts; outer framing is excluded.")(str, VoidError)
+}

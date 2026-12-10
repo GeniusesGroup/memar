@@ -3,59 +3,20 @@
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Syllab_Lengths in "modules/computer/codec/syllab/protocol/lengths.kh"
-tp Get__Syllab_Serialization_Length in "modules/computer/codec/syllab/protocol/lengths.kh"
-tp Get__Syllab_Stack_Length in "modules/computer/codec/syllab/protocol/lengths.kh"
-tp Get__Syllab_Heap_Length in "modules/computer/codec/syllab/protocol/lengths.kh"
+tp Observer_Syllab_Length in "modules/computer/codec/syllab/primitive/syllab-length.observers.kh"
+tp Observer_Syllab_Stack_Length in "modules/computer/codec/syllab/primitive/syllab-stack-length.observers.kh"
+tp Observer_Syllab_Heap_Length in "modules/computer/codec/syllab/primitive/syllab-heap-length.observers.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Syllab_Lengths) () (str) {
     CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
 }
 tp Summary mt (Syllab_Lengths) () (str) {
-    CharacterRun_From.FromCharacterRun("Queries the serialized byte lengths of a Type")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The grouped length-observer contract for a Type codec")(str, VoidError)
 }
 tp Overview mt (Syllab_Lengths) () (str) {
-    CharacterRun_From.FromCharacterRun("Get__Syllab_Stack_Length is the fixed prefix size; Get__Syllab_Heap_Length is the dynamic suffix size; Get__Syllab_Serialization_Length is their total. These queries let callers allocate output and place Heap data.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Syllab_Lengths composes separate observers for total serialization length, fixed Stack length, and dynamic Heap length. It declares no length calculation of its own.")(str, VoidError)
 }
 tp DevActionNote mt (Syllab_Lengths) () (str) {
-    CharacterRun_From.FromCharacterRun("All results are byte counts. A Type may compute the dynamic length from its value and nested Syllab_Length values.")(str, VoidError)
-}
-
-tp Domain mt (Get__Syllab_Serialization_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
-}
-tp Summary mt (Get__Syllab_Serialization_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("Returns the total serialized byte length")(str, VoidError)
-}
-tp Overview mt (Get__Syllab_Serialization_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("The total is the sum of the Stack and Heap byte counts.")(str, VoidError)
-}
-tp DevActionNote mt (Get__Syllab_Serialization_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("Outer framing bytes are excluded.")(str, VoidError)
-}
-
-tp Domain mt (Get__Syllab_Stack_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
-}
-tp Summary mt (Get__Syllab_Stack_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("Returns the fixed Stack byte length")(str, VoidError)
-}
-tp Overview mt (Get__Syllab_Stack_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("The result includes the Type's fixed fields and dynamic descriptors, not dynamic payload bytes.")(str, VoidError)
-}
-tp DevActionNote mt (Get__Syllab_Stack_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("Generated accessors use this length to locate the Heap start from the view's Stack index.")(str, VoidError)
-}
-
-tp Domain mt (Get__Syllab_Heap_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
-}
-tp Summary mt (Get__Syllab_Heap_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("Returns the dynamic Heap byte length")(str, VoidError)
-}
-tp Overview mt (Get__Syllab_Heap_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("The result counts the bytes emitted after the fixed Stack prefix for this Type's dynamic values.")(str, VoidError)
-}
-tp DevActionNote mt (Get__Syllab_Heap_Length) () (str) {
-    CharacterRun_From.FromCharacterRun("A caller combines this with the Stack length to size the encoded value.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Syllab_Encoder composes this group to expose all three byte counts.")(str, VoidError)
 }

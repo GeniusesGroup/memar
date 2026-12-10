@@ -9,5 +9,5 @@ tp Syllab ab {
     Syllab_Codec
 }
 
-tp Get__Stack mt (Syllab) () (syllabStack, err)
-tp Get__Heap mt (Syllab) () (syllabHeap, err)
+tp Get__Syllab_Stack mt (Syllab) () (syllabStack, err)
+tp Get__Syllab_Heap mt (Syllab) () (syllabHeap, err)

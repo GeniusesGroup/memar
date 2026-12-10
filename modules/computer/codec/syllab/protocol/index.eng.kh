@@ -2,18 +2,18 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Unsigned in "modules/math/number/protocol/unsigned.kh"
 tp Syllab_Index in "modules/computer/codec/syllab/protocol/index.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
+
 tp Domain mt (Syllab_Index) () (str) {
     CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
 }
 tp Summary mt (Syllab_Index) () (str) {
-    CharacterRun_From.FromCharacterRun("An unsigned ElementIndex in a Syllab byte buffer")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A byte-boundary index in a Syllab buffer")(str, VoidError)
 }
 tp Overview mt (Syllab_Index) () (str) {
-    CharacterRun_From.FromCharacterRun("Syllab_Index is an Unsigned ordinal byte position from the start of one flat encoded buffer, or an exclusive write cursor. Stack and Heap use the same index space. It composes ElementIndex and Unsigned; it is not a machine address.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Syllab_Index identifies a logical byte position or exclusive write cursor in one bounded buffer. It composes the shape-relative ElementIndex concept, while Stack and Heap positions share one index space.")(str, VoidError)
 }
 tp DevActionNote mt (Syllab_Index) () (str) {
-    CharacterRun_From.FromCharacterRun("Each Type codec chooses the wire representation, width and byte order for its stored Syllab_Index values. Syllab sets no width limit or endianness.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("ElementIndex.Advance moves the index by a NumberOfElement count and reports a result outside its admitted position domain. A Type codec chooses the encoded width and byte order for its stored indexes.")(str, VoidError)
 }

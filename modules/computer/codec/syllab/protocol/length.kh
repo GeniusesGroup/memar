@@ -1,9 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
-tp Unsigned in "modules/math/number/protocol/unsigned.kh"
 
 tp Syllab_Length ab {
     NumberOfElement
-    Unsigned
 }

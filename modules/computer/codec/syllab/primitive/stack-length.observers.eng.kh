@@ -1,0 +1,33 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Syllab_Stack_Length in "modules/computer/codec/syllab/primitive/stack-length.observers.kh"
+tp Get__Syllab_Stack_Length in "modules/computer/codec/syllab/primitive/stack-length.observers.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Observer_Syllab_Stack_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (Observer_Syllab_Stack_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("Observes the fixed Stack byte length of a Type")(str, VoidError)
+}
+tp Overview mt (Observer_Syllab_Stack_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("Get__Syllab_Stack_Length counts fixed fields and dynamic descriptors in the Stack prefix.")(str, VoidError)
+}
+tp DevActionNote mt (Observer_Syllab_Stack_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("Dynamic payload bytes in the Heap are excluded.")(str, VoidError)
+}
+
+tp Domain mt (Get__Syllab_Stack_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
+}
+tp Summary mt (Get__Syllab_Stack_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("Returns the fixed Stack byte length")(str, VoidError)
+}
+tp Overview mt (Get__Syllab_Stack_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("The result counts the Stack prefix, including all descriptors laid out there.")(str, VoidError)
+}
+tp DevActionNote mt (Get__Syllab_Stack_Length) () (str) {
+    CharacterRun_From.FromCharacterRun("The result is used with the Heap length to size one encoded value.")(str, VoidError)
+}

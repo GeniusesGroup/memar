@@ -3,8 +3,8 @@
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Syllab in "modules/computer/codec/syllab/protocol/syllab.kh"
-tp Get__Stack in "modules/computer/codec/syllab/protocol/syllab.kh"
-tp Get__Heap in "modules/computer/codec/syllab/protocol/syllab.kh"
+tp Get__Syllab_Stack in "modules/computer/codec/syllab/protocol/syllab.kh"
+tp Get__Syllab_Heap in "modules/computer/codec/syllab/protocol/syllab.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Syllab) () (str) {
@@ -14,34 +14,34 @@ tp Summary mt (Syllab) () (str) {
     CharacterRun_From.FromCharacterRun("A Syllab value with access to its Stack and Heap views")(str, VoidError)
 }
 tp Overview mt (Syllab) () (str) {
-    CharacterRun_From.FromCharacterRun("Syllab composes the generated codec contract and exposes Stack and Heap views over regions of the same bounded buffer. The regions are layout roles, not independent address spaces.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Syllab composes the Type-specific codec contract and exposes Stack and Heap views. Stack and Heap are regions of one bounded byte buffer, not independent address spaces. Codec operations use their explicit source or destination buffer and byte positions.")(str, VoidError)
 }
 tp DevActionNote mt (Syllab) () (str) {
-    CharacterRun_From.FromCharacterRun("Use the Syllab_Codec methods for normal encoding and decoding. Get__Stack and Get__Heap expose lower-level buffer views and may require runtime work.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Get__Syllab_Stack returns a Stack view and Get__Syllab_Heap returns a Heap view. The contract does not specify how these no-argument methods select their backing buffer or byte spans. CheckSyllab, DecodeSyllab, and EncodeSyllab use the explicit buffer and positions in their method signatures.")(str, VoidError)
 }
 
-tp Domain mt (Get__Stack) () (str) {
+tp Domain mt (Get__Syllab_Stack) () (str) {
     CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
 }
-tp Summary mt (Get__Stack) () (str) {
+tp Summary mt (Get__Syllab_Stack) () (str) {
     CharacterRun_From.FromCharacterRun("Returns a view of the fixed Stack region")(str, VoidError)
 }
-tp Overview mt (Get__Stack) () (str) {
-    CharacterRun_From.FromCharacterRun("The returned syllabStack view covers the fixed-layout region of the encoded value.")(str, VoidError)
+tp Overview mt (Get__Syllab_Stack) () (str) {
+    CharacterRun_From.FromCharacterRun("Returns a view of the fixed-layout Stack region. The buffer and byte-span selection for this no-argument view is unspecified by the current contract.")(str, VoidError)
 }
-tp DevActionNote mt (Get__Stack) () (str) {
-    CharacterRun_From.FromCharacterRun("The view shares the backing buffer.")(str, VoidError)
+tp DevActionNote mt (Get__Syllab_Stack) () (str) {
+    CharacterRun_From.FromCharacterRun("The view is a buffer view, not the position input for DecodeSyllab or EncodeSyllab. Those methods use their explicit stackIndex and heapIndex arguments.")(str, VoidError)
 }
 
-tp Domain mt (Get__Heap) () (str) {
+tp Domain mt (Get__Syllab_Heap) () (str) {
     CharacterRun_From.FromCharacterRun("Syllab")(str, VoidError)
 }
-tp Summary mt (Get__Heap) () (str) {
+tp Summary mt (Get__Syllab_Heap) () (str) {
     CharacterRun_From.FromCharacterRun("Returns a view of the dynamic Heap region")(str, VoidError)
 }
-tp Overview mt (Get__Heap) () (str) {
-    CharacterRun_From.FromCharacterRun("The returned syllabHeap view covers dynamic payload bytes in the encoded value.")(str, VoidError)
+tp Overview mt (Get__Syllab_Heap) () (str) {
+    CharacterRun_From.FromCharacterRun("Returns a view of the dynamic Heap region. The buffer and byte-span selection for this no-argument view is unspecified by the current contract.")(str, VoidError)
 }
-tp DevActionNote mt (Get__Heap) () (str) {
-    CharacterRun_From.FromCharacterRun("The view shares the backing buffer.")(str, VoidError)
+tp DevActionNote mt (Get__Syllab_Heap) () (str) {
+    CharacterRun_From.FromCharacterRun("The view is a buffer view, not the position input for DecodeSyllab or EncodeSyllab. Those methods use their explicit stackIndex and heapIndex arguments.")(str, VoidError)
 }
