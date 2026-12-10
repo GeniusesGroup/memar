@@ -18,4 +18,4 @@ tp Memory_Reference ab {
 
 // Returns the referenced datum. This general contract does not report the datum's Type
 // or assign an independent identity to the reference occurrence.
-tp Dereference mt (self Memory_Reference) () (t Type, err Error)
+tp Dereference mt (Memory_Reference) () (Type, Error)

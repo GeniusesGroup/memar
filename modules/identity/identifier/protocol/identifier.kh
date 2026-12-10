@@ -19,8 +19,8 @@ tp IsEmpty mt (Identifier) () (bool)
 
 tp Generate mt (Identifier) () (err)
 
-tp GetIssuanceTime mt (Identifier) () (time Time_Point, err)
-tp GetDiscriminator mt (Identifier) () (value Unsigned, err)
-tp Equivalence mt (Identifier) (with Identifier) (bool, err)
+tp GetIssuanceTime mt (Identifier) () (Time_Point, err)
+tp GetDiscriminator mt (Identifier) () (Unsigned, err)
+tp Equivalence mt (Identifier) (Identifier) (bool, err)
 
-tp Precedes mt (Identifier) (than Identifier) (bool, err)
+tp Precedes mt (Identifier) (Identifier) (bool, err)
