@@ -41,6 +41,8 @@ func TestGenerateGoSyllabMethodsUsesDeclaredFieldCodecsAndCurrentContract(t *tes
 		"CheckSyllab(source_Buffer []byte, stackIndex uint64) error",
 		"DecodeSyllab(source_Buffer []byte, stackIndex uint64) error",
 		"EncodeSyllab(destination_Buffer []byte, stackIndex uint64, heapIndex uint64)",
+		"syllab.CheckDisjointSpan(source_Buffer",
+		"syllab.CheckDisjointSpan(destination_Buffer",
 		"Get__SerializationLength()",
 		"Get__Syllab_Stack_Length()",
 		"Get__Syllab_Heap_Length()",
@@ -57,8 +59,8 @@ func TestGenerateGoSyllabMethodsUsesDeclaredFieldCodecsAndCurrentContract(t *tes
 		t.Error("generated code includes an excluded field")
 	}
 
-	if !strings.Contains(generated, "syllab.CheckSpan(destination_Buffer") {
-		t.Error("encoder validates destination regions through the shared span check")
+	if !strings.Contains(generated, "syllab.CheckDisjointSpan(destination_Buffer") {
+		t.Error("encoder validates destination Stack and Heap regions through the shared disjoint-span check")
 	}
 	if strings.Contains(generated, "ReadSpan(destination_Buffer") {
 		t.Error("encoder must not use a read operation to validate its destination")

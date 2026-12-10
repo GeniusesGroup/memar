@@ -290,7 +290,7 @@ func renderCheck(output *bytes.Buffer, req GenerateGoSyllabMethodsRequest, field
 		}
 		fmt.Fprintf(output, "index_%s, err := syllab.ReadWhole(source_Buffer, stackIndex+%d, %d, %s); if err != nil { return err }\n", field.name, field.offset, field.indexWidth, fieldOrder(field.indexOrder))
 		fmt.Fprintf(output, "length_%s, err := syllab.ReadWhole(source_Buffer, stackIndex+%d, %d, %s); if err != nil { return err }\n", field.name, field.offset+uint64(field.indexWidth), field.lengthWidth, fieldOrder(field.lengthOrder))
-		fmt.Fprintf(output, "if _, err := syllab.ReadSpan(source_Buffer, index_%s, length_%s); err != nil { return err }\n", field.name, field.name)
+		fmt.Fprintf(output, "if err := syllab.CheckDisjointSpan(source_Buffer, stackIndex, %d, index_%s, length_%s); err != nil { return err }\n", stackLength, field.name, field.name)
 	}
 	fmt.Fprintln(output, "return nil")
 	fmt.Fprintln(output, "}")
@@ -325,9 +325,8 @@ func renderDecode(output *bytes.Buffer, req GenerateGoSyllabMethodsRequest, fiel
 
 func renderEncode(output *bytes.Buffer, req GenerateGoSyllabMethodsRequest, fields []generatedField, stackLength uint64) {
 	fmt.Fprintf(output, "func (%s *%s) EncodeSyllab(destination_Buffer []byte, stackIndex uint64, heapIndex uint64) (freeHeapIndex uint64, err error) {\n", req.ReceiverName, req.TypeName)
-	fmt.Fprintf(output, "if err = syllab.CheckSpan(destination_Buffer, stackIndex, %d); err != nil { return heapIndex, err }\n", stackLength)
 	fmt.Fprintf(output, "heapLength, err := %s.Get__Syllab_Heap_Length(); if err != nil { return heapIndex, err }\n", req.ReceiverName)
-	fmt.Fprintln(output, "if err = syllab.CheckSpan(destination_Buffer, heapIndex, heapLength); err != nil { return heapIndex, err }")
+	fmt.Fprintf(output, "if err = syllab.CheckDisjointSpan(destination_Buffer, stackIndex, %d, heapIndex, heapLength); err != nil { return heapIndex, err }\n", stackLength)
 	fmt.Fprintln(output, "freeHeapIndex = heapIndex")
 	for _, field := range fields {
 		position := fmt.Sprintf("stackIndex+%d", field.offset)

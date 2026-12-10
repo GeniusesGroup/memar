@@ -120,6 +120,7 @@ func syllabRuntimePackage(byteOrder types.Type) *types.Package {
 		{"ReadWhole", []types.Type{byteSlice, uint64Type, uint8Type, byteOrder}, []types.Type{uint64Type, errorType}},
 		{"WriteWhole", []types.Type{byteSlice, uint64Type, uint8Type, byteOrder, uint64Type}, []types.Type{errorType}},
 		{"CheckSpan", []types.Type{byteSlice, uint64Type, uint64Type}, []types.Type{errorType}},
+		{"CheckDisjointSpan", []types.Type{byteSlice, uint64Type, uint64Type, uint64Type, uint64Type}, []types.Type{errorType}},
 		{"ReadSpan", []types.Type{byteSlice, uint64Type, uint64Type}, []types.Type{byteSlice, errorType}},
 		{"WriteSpan", []types.Type{byteSlice, uint64Type, byteSlice}, []types.Type{uint64Type, errorType}},
 		{"AddWhole", []types.Type{uint64Type, uint64Type}, []types.Type{uint64Type, errorType}},

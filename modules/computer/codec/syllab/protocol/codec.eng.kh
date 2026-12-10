@@ -60,7 +60,7 @@ tp Overview mt (CheckSyllab) () (str) {
     CharacterRun_From.FromCharacterRun("CheckSyllab validates the known Type's layout and dynamic spans in source_Buffer, starting from the supplied stackIndex, using the Type codec's index and length representations. It checks each referenced span against the supplied buffer and does not use the buffer's internal cursor to choose the starting position.")(str, VoidError)
 }
 tp DevActionNote mt (CheckSyllab) () (str) {
-    CharacterRun_From.FromCharacterRun("A root stack length check alone is insufficient when the Type follows dynamic indexes.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("CheckSyllab verifies each dynamic span against the source buffer and rejects any Heap payload span that intersects the value Stack span. It uses checked arithmetic; a root Stack-length check alone is insufficient.")(str, VoidError)
 }
 
 tp Domain mt (DecodeSyllab) () (str) {
@@ -86,5 +86,5 @@ tp Overview mt (EncodeSyllab) () (str) {
     CharacterRun_From.FromCharacterRun("EncodeSyllab uses destination_Buffer, stackIndex, and heapIndex as explicit inputs for writing. It does not select its write positions from the buffer's internal cursor.")(str, VoidError)
 }
 tp DevActionNote mt (EncodeSyllab) () (str) {
-    CharacterRun_From.FromCharacterRun("The next free dynamic-byte index is returned as freeHeapIndex; it is an output position and does not replace the supplied stackIndex or heapIndex. The Type-specific codec chooses wire representations for Syllab_Index and Syllab_Length values. A bounded representation must report err when it cannot represent a position or length; it must never wrap. Buffer growth remains the destination owner's responsibility.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The next free dynamic-byte index is returned as freeHeapIndex; it is an output position and does not replace the supplied stackIndex or heapIndex. The codec checks the complete Stack span and Heap payload span and rejects their intersection. The Type-specific codec chooses wire representations for Syllab_Index and Syllab_Length values. A bounded representation must report err when it cannot represent a position or length; it must never wrap. Buffer growth remains the destination owner's responsibility.")(str, VoidError)
 }

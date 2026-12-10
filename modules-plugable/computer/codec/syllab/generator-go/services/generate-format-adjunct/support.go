@@ -27,6 +27,7 @@ var (
 	errNumberOverflow = errors.New("Syllab whole number does not fit its width")
 	errInvalidByteOrder = errors.New("unsupported Syllab byte order")
 	errSpanOutsideBuffer = errors.New("Syllab span is outside the buffer")
+	errSpanOverlap = errors.New("Syllab Stack and Heap spans overlap")
 )
 
 func ReadWhole(source []byte, index uint64, width uint8, order binary.ByteOrder) (uint64, error) {
@@ -88,6 +89,21 @@ func CheckSpan(buffer []byte, index uint64, length uint64) error {
 	return nil
 }
 
+func CheckDisjointSpan(buffer []byte, stackIndex uint64, stackLength uint64, heapIndex uint64, heapLength uint64) error {
+	if !containsSpan(buffer, stackIndex, stackLength) || !containsSpan(buffer, heapIndex, heapLength) {
+		return errSpanOutsideBuffer
+	}
+	if stackLength == 0 || heapLength == 0 {
+		return nil
+	}
+	stackEnd := stackIndex + stackLength
+	heapEnd := heapIndex + heapLength
+	if stackIndex < heapEnd && heapIndex < stackEnd {
+		return errSpanOverlap
+	}
+	return nil
+}
+
 func ReadSpan(source []byte, index uint64, length uint64) ([]byte, error) {
 	if !containsSpan(source, index, length) {
 		return nil, errSpanOutsideBuffer
@@ -135,6 +151,26 @@ func byteOrderDirection(order binary.ByteOrder) (bool, error) {
 	return false, errInvalidByteOrder
 }
 `
+
+func CheckDisjointSpan(buffer []byte, stackIndex uint64, stackLength uint64, heapIndex uint64, heapLength uint64) error {
+	if !fitsSpan(buffer, stackIndex, stackLength) || !fitsSpan(buffer, heapIndex, heapLength) {
+		return fmt.Errorf("Syllab span is outside the buffer")
+	}
+	if stackLength == 0 || heapLength == 0 {
+		return nil
+	}
+	stackEnd := stackIndex + stackLength
+	heapEnd := heapIndex + heapLength
+	if stackIndex < heapEnd && heapIndex < stackEnd {
+		return fmt.Errorf("Syllab Stack and Heap spans overlap")
+	}
+	return nil
+}
+
+func fitsSpan(buffer []byte, index uint64, length uint64) bool {
+	bufferLength := uint64(len(buffer))
+	return index <= bufferLength && length <= bufferLength-index
+}
 
 func WriteGoSyllabSupport(projectRoot string) error {
 	outputDirectory := filepath.Join(projectRoot, "internal", "syllab")

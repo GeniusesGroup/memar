@@ -72,6 +72,29 @@ test("fixed eight-byte unsigned fields retain exact BigInt values", async () => 
   }
 });
 
+test("encoder and CheckSyllab reject Stack/Heap overlap", async () => {
+  const source = generateTypeScriptSyllabCompanion({
+    name: "Record",
+    fields: [
+      { name: "Kind", kind: "unsigned", width: 2, order: "big" },
+      { name: "Payload", kind: "bytes", indexWidth: 2, lengthWidth: 4,
+        indexOrder: "little", lengthOrder: "big" },
+    ],
+  });
+  const directory = await mkdtemp(join(tmpdir(), "syllab-ts-overlap-"));
+  try {
+    const output = join(directory, "record.ts");
+    await writeFile(output, source, "utf8");
+    const codec = (await import(pathToFileURL(output).href)).Record_Syllab_Codec;
+    assert.throws(() => codec.EncodeSyllab({ Kind: 1, Payload: new Uint8Array([1]) }, new Uint8Array(11), 0, 4), /overlap/);
+    const buffer = new Uint8Array(11);
+    buffer[2] = 6; buffer[3] = 0; buffer[7] = 2;
+    assert.throws(() => codec.CheckSyllab(buffer, 0), /overlap/);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 test("writer rejects a missing source file", async () => {
   const directory = await mkdtemp(join(tmpdir(), "syllab-ts-missing-"));
   try {

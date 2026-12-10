@@ -14,10 +14,10 @@ tp Summary mt (Syllab) () (str) {
     CharacterRun_From.FromCharacterRun("A Syllab value with access to its Stack and Heap views")(str, VoidError)
 }
 tp Overview mt (Syllab) () (str) {
-    CharacterRun_From.FromCharacterRun("Syllab composes the Type-specific codec contract and exposes Stack and Heap views. Stack and Heap are regions of one bounded byte buffer, not independent address spaces. Codec operations use their explicit source or destination buffer and byte positions.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("At runtime, a Syllab value is bound to one backing Computer_Buffer and its fixed Stack and dynamic Heap spans. Get__Syllab_Stack and Get__Syllab_Heap return bounded views into those disjoint spans over the same backing bytes. Codec operations use their explicit source or destination buffer and byte positions; they do not use or change the bound view.")(str, VoidError)
 }
 tp DevActionNote mt (Syllab) () (str) {
-    CharacterRun_From.FromCharacterRun("Get__Syllab_Stack returns a Stack view and Get__Syllab_Heap returns a Heap view. The contract does not specify how these no-argument methods select their backing buffer or byte spans. CheckSyllab, DecodeSyllab, and EncodeSyllab use the explicit buffer and positions in their method signatures.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A runtime Syllab value is bound to one backing Computer_Buffer and its two disjoint region spans before either getter is called. The getters do not infer or mutate this binding from codec calls. CheckSyllab, DecodeSyllab, and EncodeSyllab use the explicit buffer and positions in their method signatures. Computer_Buffer does not yet declare a general zero-copy bounded-view constructor.")(str, VoidError)
 }
 
 tp Domain mt (Get__Syllab_Stack) () (str) {
@@ -27,7 +27,7 @@ tp Summary mt (Get__Syllab_Stack) () (str) {
     CharacterRun_From.FromCharacterRun("Returns a view of the fixed Stack region")(str, VoidError)
 }
 tp Overview mt (Get__Syllab_Stack) () (str) {
-    CharacterRun_From.FromCharacterRun("Returns a view of the fixed-layout Stack region. The buffer and byte-span selection for this no-argument view is unspecified by the current contract.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Returns a bounded view of the fixed Stack span on the runtime Syllab value, sharing the bound Computer_Buffer bytes, lifetime, and mutation. The value is bound before this call.")(str, VoidError)
 }
 tp DevActionNote mt (Get__Syllab_Stack) () (str) {
     CharacterRun_From.FromCharacterRun("The view is a buffer view, not the position input for DecodeSyllab or EncodeSyllab. Those methods use their explicit stackIndex and heapIndex arguments.")(str, VoidError)
@@ -40,7 +40,7 @@ tp Summary mt (Get__Syllab_Heap) () (str) {
     CharacterRun_From.FromCharacterRun("Returns a view of the dynamic Heap region")(str, VoidError)
 }
 tp Overview mt (Get__Syllab_Heap) () (str) {
-    CharacterRun_From.FromCharacterRun("Returns a view of the dynamic Heap region. The buffer and byte-span selection for this no-argument view is unspecified by the current contract.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Returns a bounded view of the Heap span on the runtime Syllab value, sharing the bound Computer_Buffer bytes, lifetime, and mutation. The value is bound before this call.")(str, VoidError)
 }
 tp DevActionNote mt (Get__Syllab_Heap) () (str) {
     CharacterRun_From.FromCharacterRun("The view is a buffer view, not the position input for DecodeSyllab or EncodeSyllab. Those methods use their explicit stackIndex and heapIndex arguments.")(str, VoidError)

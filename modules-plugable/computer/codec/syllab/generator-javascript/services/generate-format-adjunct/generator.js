@@ -55,7 +55,10 @@ export class ${className} {
     if (heapIndex === null) heapIndex = stackIndex + stackLength;
     if (stackIndex < 0 || heapIndex < 0 || stackIndex + stackLength > destination.length)
       throw new RangeError("Syllab stack span is outside destination");
-    const view = new DataView(destination.buffer, destination.byteOffset, destination.byteLength);
+    const heapLength = this.Get__Syllab_Heap_Length(value);
+    if (heapIndex + heapLength > destination.length) throw new RangeError("Syllab heap span is outside destination");
+    if (heapLength > 0 && stackIndex < heapIndex + heapLength && heapIndex < stackIndex + stackLength)
+      throw new RangeError("Syllab Stack and Heap spans overlap");
     let cursor = heapIndex;
     for (const f of _FIELDS) {
       if (f.kind === "unsigned") {
@@ -93,10 +96,33 @@ export class ${className} {
     }
     return cursor;
   }
-  static DecodeSyllab(source, stackIndex = 0) {
+  static _readWhole(source, stackIndex, width, order) {
+    let n = 0n;
+    for (let i = 0; i < width; i++) {
+      const at = order === "little" ? width - 1 - i : i;
+      n = (n << 8n) | BigInt(source[stackIndex + at]);
+    }
+    if (n > BigInt(Number.MAX_SAFE_INTEGER)) throw new RangeError("index or length exceeds safe JavaScript range");
+    return Number(n);
+  }
+  static CheckSyllab(source, stackIndex = 0) {
     if (!(source instanceof Uint8Array)) throw new TypeError("source must be Uint8Array");
-    if (stackIndex < 0 || stackIndex + this.Get__Syllab_Stack_Length() > source.length)
-      throw new RangeError("Syllab stack span is outside source");
+    const stackStart = stackIndex;
+    const stackLength = this.Get__Syllab_Stack_Length();
+    const stackEnd = stackStart + stackLength;
+    if (stackStart < 0 || stackEnd > source.length) throw new RangeError("Syllab stack span is outside source");
+    for (const f of _FIELDS) {
+      if (f.kind === "unsigned") { stackIndex += f.width; continue; }
+      const index = this._readWhole(source, stackIndex, f.indexWidth, f.indexOrder); stackIndex += f.indexWidth;
+      const length = this._readWhole(source, stackIndex, f.lengthWidth, f.lengthOrder); stackIndex += f.lengthWidth;
+      if (index + length > source.length) throw new RangeError("Syllab heap span is outside source");
+      if (length > 0 && stackStart < index + length && index < stackEnd)
+        throw new RangeError("Syllab Stack and Heap spans overlap");
+    }
+    return true;
+  }
+  static DecodeSyllab(source, stackIndex = 0) {
+    this.CheckSyllab(source, stackIndex);
     const result = {};
     for (const f of _FIELDS) {
       if (f.kind === "unsigned") {

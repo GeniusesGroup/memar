@@ -68,6 +68,25 @@ class PythonSyllabGeneratorTests(unittest.TestCase):
                 write_python_syllab_companion(source, specification)
             self.assertEqual(output.read_text(encoding="utf-8"), "owner code\\n")
 
+    def test_encode_rejects_heap_overlap_and_check_rejects_overlapping_reference(self):
+        spec = TypeSpec(name="Record", fields=(
+            FieldSpec(name="Kind", kind="unsigned", width=2, order="big"),
+            FieldSpec(name="Payload", kind="bytes", index_width=2, length_width=4,
+                      index_order="little", length_order="big"),
+        ))
+        namespace = {}
+        exec(compile(generate_python_syllab_companion(spec), "<generated>", "exec"), namespace)
+        codec = namespace["Record_Syllab_Codec"]
+        destination = bytearray(11)
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            codec.EncodeSyllab({"Kind": 1, "Payload": b"abc"}, destination, 0, 4)
+
+        source = bytearray(11)
+        source[2:4] = (6).to_bytes(2, "little")
+        source[4:8] = (2).to_bytes(4, "big")
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            codec.CheckSyllab(source, 0)
+
     def test_writer_requires_a_real_source_file(self):
         import tempfile
         from generator import write_python_syllab_companion
