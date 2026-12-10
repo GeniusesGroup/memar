@@ -259,16 +259,26 @@ function read(
   const onField = bound === undefined ? fieldOf(program, unit, method, command.receiver) : undefined;
   const marker =
     bound === undefined && onField === undefined ? markerOf(program, unit, command.receiver) : undefined;
+  const localVariableType = bound?.kind === "cell" && bound.parent !== undefined;
   const owner =
     bound !== undefined
-      ? bound.type
+      ? localVariableType
+        ? bound.parent!
+        : bound.type
       : onField === undefined
         ? command.receiver
         : onField.type;
-  const called = methodCalled(program, unit, owner, command.method);
+  const called = methodCalled(
+    program,
+    unit,
+    owner,
+    command.method,
+    new Set(),
+    localVariableType ? 1 : 0,
+  );
   const receiverType = bound?.type ?? onField?.type;
   const receiverIsVariableType =
-    receiverType !== undefined && isVariableType(program, unit, receiverType);
+    localVariableType || (receiverType !== undefined && isVariableType(program, unit, receiverType));
   const influencing = command.influencing.map((argument) => {
     if (typeof argument !== "string") {
       throw new UnresolvedName("quoted form", "the JavaScript target cannot yet lower a quoted form to a CharacterRun");

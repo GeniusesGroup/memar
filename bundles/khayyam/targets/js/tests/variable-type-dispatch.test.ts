@@ -66,3 +66,31 @@ test("Variable Type method dispatch preserves the binding and unwraps one parent
   assert.equal(observed[1], slot);
   assert.equal(observed[2], inner);
 });
+
+test("body-local Variable Types dispatch through their declared parent", options, () => {
+  const source = [
+    "tp Value cp {}",
+    "tp inner vr { Value }",
+    "tp Host cp {}",
+    "tp DirectInner mt (inner) () ()",
+    "tp ParentValue mt (Value) () ()",
+    "tp Read mt (Host) () () {",
+    "    tp local vr { inner }",
+    "    local.DirectInner()()",
+    "    local.ParentValue()()",
+    "}",
+    "",
+  ].join("\n");
+  const result = compileProgram({
+    root: URI,
+    files: { read: (path) => (path === URI ? source : undefined) },
+    links: {},
+    buildRoot: "build",
+  });
+  assert.equal(result.ok, true, result.ok ? "" : result.problem);
+  if (!result.ok) return;
+
+  const artifact = emitUnit(result.program, URI);
+  assert.match(artifact, /inner\$DirectInner\(local\$\.value\);/);
+  assert.match(artifact, /Value\$ParentValue\(local\$\.value\.value\);/);
+});
