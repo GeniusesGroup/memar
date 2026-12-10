@@ -6,7 +6,7 @@ tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Variable_Assignment in "./assignment.kh"
 
 tp Domain mt (Variable_Assignment) () (str) {
-    CharacterRun_From.FromCharacterRun("Computer Type")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Math Type Variable")(str, VoidError)
 }
 
 tp Summary mt (Variable_Assignment) () (str) {
