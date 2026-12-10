@@ -1,16 +1,3 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
-tp err in "modules/process/error/primitive/err.kh"
-
-// ElementIndex identifies a candidate position in the domain selected by a
-// Container shape. Validity depends on that shape. An index may be an ordinal,
-// a product coordinate, a key, an address, or another domain value.
 tp ElementIndex ab
-
-// Advance translates the index by a finite cardinality when the position domain
-// admits translation by a count (ordinal and address domains). It never wraps
-// to zero or otherwise folds the domain; a result outside the admitted range is
-// an error. Domains without translation (for example unordered keys) report a
-// domain error. Universal successor and predecessor remain Sequence_OrdinalIndex.
-tp Advance mt (ElementIndex) (NumberOfElement) (ElementIndex, err)

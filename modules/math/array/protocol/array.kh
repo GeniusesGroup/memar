@@ -1,7 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp FiniteContainer in "modules/math/container/protocol/finite-container.kh"
+tp Array_Shape in "modules/math/array/protocol/array-shape.kh"
 
 tp Array ab {
     FiniteContainer
+    Array_Shape
 }

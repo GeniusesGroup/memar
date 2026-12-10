@@ -16,12 +16,12 @@ Let a shape be s and its position domain be P(s). A Container value of shape s a
 A position domain may be an ordinal domain, a product of axis domains, a key set, an address domain, or another mathematical set. For a product domain, the coordinate tuple is one position in the product. Each coordinate belongs to its own axis domain. The Container contract does not impose one universal numeric representation or traversal order.
 
 ### Access and assignment
-`Container_Accessor` composes `GetElement` (reads the value at a valid position) and `Contain` (tests whether a value occurs at some position). `Container_Assignment` pairs with it and composes `Container_Add` (container-chosen placement), `Container_SetElement`, `Container_SetElements`, `Container_Replace`, and `Container_ReplaceElements` to produce updated Container assignments. `Container_Resizable` exposes `Resizable` and `Resized` capability predicates. These operations are part of the mathematical structure: a container value is the assignment itself.
+A Container's values are its assignment over the positions selected by its shape. Access and assignment are relative to that domain. A shape-specific structure defines any operation that changes its domain or chooses a new position.
 
 ### Values and finite cardinality
 Container_Element names the role of values assigned to positions. Repeated equal values at distinct positions remain distinct occurrences. Empty is the predicate that no position carries an element value.
 
-A finite Container has a finite position domain. NumberOfElement is the cardinality of that domain: it counts positions, regardless of whether their values are equal. Count(element) instead counts the positions whose assigned value equals that element. These measures are distinct. The abstractions `ElementIndex`, `NumberOfElement`, `Container_Element`, `Container`, and `Containers` are realized by the variable roles `element_index`, `number_of_element`, `element`, `container`, and `containers` under `primitive/`.
+A finite Container has a finite position domain. NumberOfElement is the cardinality of that domain: it counts positions, regardless of whether their values are equal. Count(element) instead counts the positions whose assigned value equals that element. These measures are distinct.
 
 ### Bounds, capacity, and read-only composition
 A finite Container may state minimum and maximum cardinality (`Container_Bounds`). Capacity and available cardinality are bounded-finite faces on that same measure; they are not a second Container theory. `READONLY` / `READONLY_Type` compose `Empty`, `Container_Accessor`, and `Container_Bounds` (without `Container_Assignment`) for collections that expose access without assignment.
@@ -29,7 +29,5 @@ A finite Container may state minimum and maximum cardinality (`Container_Bounds`
 ### Traversal callbacks
 `Container_Iterate` and `Container_Traversal` declare the callback and start-index traversal faces used by domains that walk positions. Coverage and order obligations for a given domain remain to be stated with that domain; these faces do not invent a Computer catch-all owner.
 
-### Reuse by mathematical and computer domains
-A domain uses Container when its structure has a shape-selected position set with values at those positions. This contract is shared; a realizing domain imports it rather than declaring a second Container identity. Computer memory is not a second theory of positions: it reuses these identities.
-
-Memory is one such reuse. A whole byte-addressed memory is a Container whose positions are addresses and whose elements are bytes; the address is the ElementIndex. A bounded region may select a subset of that domain and use local coordinates with a mapping to absolute addresses. Window overwrite (`Memory_Window_Clear`, `Memory_Window_Delete`), physical layout, allocation and other effects belong to computer memory modules and do not require a duplicate position or cardinality concept.
+### Realization
+A realizing structure chooses the positions selected by its shape and assigns values at those positions. Its representation may differ while the mathematical position domain and value assignment remain the same.

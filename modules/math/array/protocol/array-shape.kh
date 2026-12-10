@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sequence_OrdinalIndex in "modules/math/sequence/protocol/ordinal-index.kh"
+tp sequence_ordinal_index vr { Sequence_OrdinalIndex }
+tp NumberOfElement in "modules/math/container/primitive/number-of-element.kh"
+tp number_of_element vr { NumberOfElement }
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Array_Shape ab
+
+tp GetNumberOfAxis mt (Array_Shape) () (number_of_element)
+tp GetAxisCardinality mt (Array_Shape) (sequence_ordinal_index) (number_of_element, err)

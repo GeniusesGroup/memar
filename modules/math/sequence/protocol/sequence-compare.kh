@@ -1,11 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp sequence in "modules/math/sequence/primitive/sequence.kh"
-tp ComparisonOperator in "modules/math/boolean/protocol/comparison-operator.kh"
+tp Element_Ordering in "modules/math/ordered/protocol/element-ordering.kh"
 tp order in "modules/math/boolean/primitive/order.kh"
-
-tp err in "modules/process/error/primitive/err.kh"
 
 tp Sequence_Compare ab
 
-tp Compare mt (Sequence_Compare) (sequence, ComparisonOperator) (order, err)
+tp CompareSequence mt (Sequence_Compare) (sequence, Element_Ordering) (order)

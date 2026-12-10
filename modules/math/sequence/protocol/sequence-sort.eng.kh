@@ -3,6 +3,7 @@
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Sequence_Sort in "modules/math/sequence/protocol/sequence-sort.kh"
+tp Element_Ordering in "modules/math/ordered/protocol/element-ordering.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Sequence_Sort) () (str) {
@@ -14,7 +15,7 @@ tp Summary mt (Sequence_Sort) () (str) {
 }
 
 tp Overview mt (Sequence_Sort) () (str) {
-    CharacterRun_From.FromCharacterRun("Sort takes an explicit ComparisonOperator on the sequence's element values and returns a sequence of the same length whose values are nondecreasing under that order and which is a permutation of the input. Sequence identity alone does not supply an element order. Stability under equivalent values requires a separate rule and is not claimed here.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Sort takes an explicit Element_Ordering and returns a same-length permutation whose values are nondecreasing under that relation. Sequence identity does not supply an order on values. No stability rule is imposed among values equivalent under the chosen total preorder.")(str, VoidError)
 }
 
 tp UserActionNote mt (Sequence_Sort) () (str) {

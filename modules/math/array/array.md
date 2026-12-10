@@ -11,7 +11,7 @@ An Array is a value assignment over a finite Cartesian product of position domai
 ## Explanation
 
 ### Shape and positions
-An Array shape consists of a finite family of axes and one position domain for each axis. The position domain of the whole Array is their Cartesian product. A one-axis Array has positions from that axis domain; a multi-axis Array has tuple positions. These positions are instances of the shared, shape-relative ElementIndex concept owned by [Container](../container/container.md).
+An Array shape consists of an ordered finite family of axes and one finite position domain for each axis. `Array_Shape` exposes the number of axes and the cardinality of each axis through `GetNumberOfAxis` and `GetAxisCardinality`; axis positions use `Sequence_OrdinalIndex`. The position domain of the whole Array is the Cartesian product of those axis domains. A one-axis Array has positions from that axis domain; a multi-axis Array has tuple positions. Each tuple is one instance of the shared, shape-relative ElementIndex concept owned by [Container](../container/container.md). `GetAxisCardinality` fails when its axis position is outside the shape.
 
 ### Cardinality
 The number of positions is the product of the cardinalities of the axes. A zero-axis shape has one tuple position, the empty tuple. An axis with no positions yields no Array positions. The values assigned to positions do not determine the shape or cardinality.

@@ -14,7 +14,7 @@ tp Summary mt (ElementIndex) () (str) {
 }
 
 tp Overview mt (ElementIndex) () (str) {
-    CharacterRun_From.FromCharacterRun("ElementIndex identifies a candidate position in the domain selected by a Container shape. Validity depends on that shape. An index may be an ordinal, a product coordinate, a key, an address, or another domain value. Universal successor and predecessor belong to Sequence_OrdinalIndex. Advance by NumberOfElement translates the index when the domain admits translation by a count and never wraps to zero; domains without translation report a domain error.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("ElementIndex identifies a candidate position in a shape-selected Container domain. Its value is relative to that domain and need not be an ordinal or admit universal translation.")(str, VoidError)
 }
 
 tp UserActionNote mt (ElementIndex) () (str) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (ElementIndex) () (str) {
 }
 
 tp DevActionNote mt (ElementIndex) () (str) {
-    CharacterRun_From.FromCharacterRun("A byte address may be an ElementIndex in a whole memory-address domain. A bounded region may use local indices mapped to addresses.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sequence in "modules/math/sequence/protocol/sequence.kh"
+tp BoundedFiniteContainer in "modules/math/container/protocol/bounded-finite-container.kh"
+tp Accessor_String_Character in "./accessor-string-character.kh"
+tp Assignment_String_Character in "./assignment-string-character.kh"
+
+tp String_Character ab {
+    Sequence
+    BoundedFiniteContainer
+    Accessor_String_Character
+    Assignment_String_Character
+}

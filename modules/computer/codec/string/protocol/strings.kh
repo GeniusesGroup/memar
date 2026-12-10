@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sequence in "modules/math/sequence/protocol/sequence.kh"
+tp Strings_Accessor in "modules/computer/codec/string/protocol/strings-accessor.kh"
+
+tp Strings ab {
+    Sequence
+    Strings_Accessor
+}

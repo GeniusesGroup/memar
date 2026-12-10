@@ -1,22 +1,22 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp Strings in "modules/computer/codec/string/protocol/strings.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Details ab
 
-tp Domain mt (self Details) () (s String)
+tp Domain mt (Details) () (str)
 
-tp Summary mt (self Details) () (s String)
+tp Summary mt (Details) () (str)
 
-tp Overview mt (self Details) () (s String)
+tp Overview mt (Details) () (str)
 
-tp UserActionNote mt (self Details) () (s String)
+tp UserActionNote mt (Details) () (str)
 
-tp DevActionNote mt (self Details) () (s String)
+tp DevActionNote mt (Details) () (str)
 
-tp Name mt (self Details) () (s String)
+tp Name mt (Details) () (str)
 
-tp Abbreviation mt (self Details) () (s String)
+tp Abbreviation mt (Details) () (str)
 
-tp Aliases mt (self Details) () (s Strings)
+tp Aliases mt (Details) () (Strings)

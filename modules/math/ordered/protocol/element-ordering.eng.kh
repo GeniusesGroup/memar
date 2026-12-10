@@ -1,0 +1,24 @@
+tp Element_Ordering in "modules/math/ordered/protocol/element-ordering.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Element_Ordering) () (str) {
+    CharacterRun_From.FromCharacterRun("Math/Ordered")(str, VoidError)
+}
+
+tp Summary mt (Element_Ordering) () (str) {
+    CharacterRun_From.FromCharacterRun("A three-way relation over mathematical element values")(str, VoidError)
+}
+
+tp Overview mt (Element_Ordering) () (str) {
+    CharacterRun_From.FromCharacterRun("CompareElements returns less, equal, or greater for every pair in the value domain being ordered. The relation is a total preorder: it is reflexive, transitive, and compares every pair.")(str, VoidError)
+}
+
+tp UserActionNote mt (Element_Ordering) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Element_Ordering) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

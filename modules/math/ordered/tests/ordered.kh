@@ -8,5 +8,5 @@ BUDGET_SECONDS = 30
 // O2 — `Boolean` does not compose `ComparisonOperator`.
 // Decided by: read `modules/math/boolean/protocol/boolean.kh` composition block.
 
-// O3 — `Signed`, `Unsigned`, and `Float` compose `Ordered` and declare Equal, Greater_Than, Less_Than methods.
+// O3 — Whole, Integer, Rational, and Real compose `Ordered`; signedness and unsignedness alone do not.
 // Decided by: read those three protocol files.

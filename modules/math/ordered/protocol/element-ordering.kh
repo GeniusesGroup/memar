@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Container_Element in "modules/math/container/protocol/element.kh"
+tp order in "modules/math/boolean/primitive/order.kh"
+
+tp Element_Ordering ab
+
+tp CompareElements mt (Element_Ordering) (Container_Element, Container_Element) (order)

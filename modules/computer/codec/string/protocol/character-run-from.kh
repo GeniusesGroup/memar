@@ -2,7 +2,7 @@
 
 tp CharacterRun in "modules/computer/codec/character/protocol/character-run.kh"
 tp err in "modules/process/error/primitive/err.kh"
-tp str in "../primitive/str.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp CharacterRun_From ab
 tp FromCharacterRun mt (CharacterRun_From) (CharacterRun) (str, err)

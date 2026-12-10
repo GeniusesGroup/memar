@@ -2,10 +2,10 @@
 
 tp element in "modules/math/container/primitive/element.kh"
 tp err in "modules/process/error/primitive/err.kh"
-tp HashTable_Key in "modules/computer/hash_table/protocol/key.kh"
+tp Map_Key in "modules/math/map/protocol/map-key.kh"
 
 tp HashTable_Accessor ab
 
-tp Get mt (HashTable_Accessor) (HashTable_Key) (element, err)
-tp Put mt (HashTable_Accessor) (HashTable_Key, element) (err)
-tp Remove mt (HashTable_Accessor) (HashTable_Key) (err)
+tp HashTable_Get mt (HashTable_Accessor) (Map_Key) (element, err)
+tp HashTable_Put mt (HashTable_Accessor) (Map_Key, element) (err)
+tp HashTable_Remove mt (HashTable_Accessor) (Map_Key) (err)

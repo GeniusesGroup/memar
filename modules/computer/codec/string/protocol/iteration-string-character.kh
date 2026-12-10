@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp Iterate_String_Character in "modules/computer/codec/string/protocol/iterate-string-character.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Iteration_String_Character ab
+tp Iteration mt (Iteration_String_Character) (ElementIndex, Iterate_String_Character) (err)

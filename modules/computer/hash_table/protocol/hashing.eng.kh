@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp HashTable_Hashing in "modules/computer/hash_table/protocol/hashing.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (HashTable_Hashing) () (str) {
+    CharacterRun_From.FromCharacterRun("Computer/HashTable")(str, VoidError)
+}
+
+tp Summary mt (HashTable_Hashing) () (str) {
+    CharacterRun_From.FromCharacterRun("A hash function from a Map_Key to a Whole")(str, VoidError)
+}
+
+tp Overview mt (HashTable_Hashing) () (str) {
+    CharacterRun_From.FromCharacterRun("Hash returns a deterministic Whole value for a Map_Key. If two keys are Equal under Map_Key, Hash returns the same value for both. Distinct keys may collide; collision handling remains part of the HashTable realization.")(str, VoidError)
+}
+
+tp UserActionNote mt (HashTable_Hashing) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (HashTable_Hashing) () (str) {
+    CharacterRun_From.FromCharacterRun("Hashing is a HashTable operation. Map_Key owns key identity and equality; the key does not own a hash algorithm.")(str, VoidError)
+}

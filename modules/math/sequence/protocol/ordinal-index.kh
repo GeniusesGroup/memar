@@ -6,11 +6,8 @@ tp Sequence_OrdinalIndex ab {
     ElementIndex
 }
 
-// Increment moves one step forward in the ordinal. It must not wrap to zero or
-// fold the domain; overflow or leaving the admitted ordinal is an error path for
-// the realization, not silent modular reset.
-tp Increment mt (Sequence_OrdinalIndex) () ()
+tp sequence_ordinal_index vr { Sequence_OrdinalIndex }
+tp err in "modules/process/error/primitive/err.kh"
 
-// Decrement moves one step backward in the ordinal. It must not wrap from the
-// first position to the last; underflow is an error path for the realization.
-tp Decrement mt (Sequence_OrdinalIndex) () ()
+tp Successor mt (Sequence_OrdinalIndex) () (sequence_ordinal_index, err)
+tp Predecessor mt (Sequence_OrdinalIndex) () (sequence_ordinal_index, err)

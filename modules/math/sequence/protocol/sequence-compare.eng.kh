@@ -3,6 +3,7 @@
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Sequence_Compare in "modules/math/sequence/protocol/sequence-compare.kh"
+tp Element_Ordering in "modules/math/ordered/protocol/element-ordering.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Sequence_Compare) () (str) {
@@ -14,7 +15,7 @@ tp Summary mt (Sequence_Compare) () (str) {
 }
 
 tp Overview mt (Sequence_Compare) () (str) {
-    CharacterRun_From.FromCharacterRun("Compare walks equal ElementIndex positions under the given ComparisonOperator until the first unequal pair and returns that Ordering. If every shared position agrees, the proper prefix is less than the longer sequence. This is ordinary lexicographic order, not length-lex order. The result is Ordering, not a count of shared positions.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("CompareSequence compares corresponding values with an explicit Element_Ordering until the first unequal pair, returning that pair's Ordering. If all shared positions are equivalent, the proper prefix is less than the longer sequence. This is lexicographic order, not length-lex order or a shared-prefix count.")(str, VoidError)
 }
 
 tp UserActionNote mt (Sequence_Compare) () (str) {

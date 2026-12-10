@@ -15,5 +15,5 @@ tp Overview mt (Syllab_Index) () (str) {
     CharacterRun_From.FromCharacterRun("Syllab_Index identifies a logical byte position or exclusive write cursor in one bounded buffer. It composes the shape-relative ElementIndex concept, while Stack and Heap positions share one index space.")(str, VoidError)
 }
 tp DevActionNote mt (Syllab_Index) () (str) {
-    CharacterRun_From.FromCharacterRun("ElementIndex.Advance moves the index by a NumberOfElement count and reports a result outside its admitted position domain. A Type codec chooses the encoded width and byte order for its stored indexes.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A Type codec chooses the encoded width and byte order for its stored indexes.")(str, VoidError)
 }

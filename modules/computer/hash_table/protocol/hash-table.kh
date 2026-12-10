@@ -4,6 +4,7 @@ tp Capsule_LifeCycle in "modules/math/type-capsule/protocol/life_cycle.kh"
 tp FiniteMap in "modules/math/map/protocol/finite-map.kh"
 tp BoundedFiniteContainer in "modules/math/container/protocol/bounded-finite-container.kh"
 tp HashTable_Accessor in "modules/computer/hash_table/protocol/accessor.kh"
+tp HashTable_Hashing in "modules/computer/hash_table/protocol/hashing.kh"
 tp HashTable_AtomicAccessor in "modules/computer/hash_table/protocol/atomic.kh"
 tp HashTable_Iteration in "modules/computer/hash_table/protocol/iteration.kh"
 tp number_of_element in "modules/math/container/primitive/number-of-element.kh"
@@ -15,6 +16,7 @@ tp Computer_HashTable ab {
     BoundedFiniteContainer
     Capsule_LifeCycle
     HashTable_Accessor
+    HashTable_Hashing
     HashTable_AtomicAccessor
     HashTable_Iteration
 }

@@ -7,10 +7,10 @@ tp Details in "modules/math/type/protocol/detail.kh"
 
 tp CharacterRun_Extent ab { Details }
 
-tp GetSource mt (self CharacterRun_Extent) () (source CharacterRun_Extent_Source)
+tp GetSource mt (CharacterRun_Extent) () (CharacterRun_Extent_Source)
 
-tp GetStart mt (self CharacterRun_Extent) () (start CharacterRun_Position)
+tp GetStart mt (CharacterRun_Extent) () (CharacterRun_Position)
 
-tp GetEnd mt (self CharacterRun_Extent) () (end CharacterRun_Position)
+tp GetEnd mt (CharacterRun_Extent) () (CharacterRun_Position)
 
-tp GetSurface mt (self CharacterRun_Extent) () (surface CharacterRun)
+tp GetSurface mt (CharacterRun_Extent) () (CharacterRun)
