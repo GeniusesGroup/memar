@@ -4,8 +4,8 @@ tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-fr
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Syllab_Lengths in "modules/computer/codec/syllab/protocol/lengths.kh"
 tp Observer_Syllab_Length in "modules/computer/codec/syllab/primitive/syllab-length.observers.kh"
-tp Observer_Syllab_Stack_Length in "modules/computer/codec/syllab/primitive/syllab-stack-length.observers.kh"
-tp Observer_Syllab_Heap_Length in "modules/computer/codec/syllab/primitive/syllab-heap-length.observers.kh"
+tp Observer_Syllab_Stack_Length in "modules/computer/codec/syllab/primitive/stack-length.observers.kh"
+tp Observer_Syllab_Heap_Length in "modules/computer/codec/syllab/primitive/heap-length.observers.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Syllab_Lengths) () (str) {

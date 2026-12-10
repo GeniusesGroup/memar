@@ -62,7 +62,7 @@ The field encodings remain choices of that Type. For example, a Type that stores
 
 ### Generated codec companion
 
-A Type selects Syllab by composing the codec contract. Its sibling `<base>.codec.syllab.kh` companion supplies the Type-specific codec declaration; the format generator produces the codec implementation. A developer does not hand-write a separate encoder and decoder body for every Type.
+A Type selects Syllab through a codec companion generated for its implementation language. In Memar's Khayyam integration, the sibling `<base>.codec.syllab.kh` companion declares the Type-specific codec and the Khayyam generator produces its implementation. A standalone project can use Syllab without Khayyam or other Memar components: its language-native generator writes a sibling `<base>.codec.syllab.<language>` file, such as `.codec.syllab.go`, `.codec.syllab.py`, `.codec.syllab.ts`, or `.codec.syllab.js`. Both routes follow the same Syllab byte-layout contract; they do not require the other route's companion. Developers provide the Type's representation choices to the generator rather than hand-writing a separate encoder and decoder body for every Type.
 
 The generated code follows the Type's choices for its own index and length fields. Different Types may choose different concrete widths and byte orders for storing Whole positions and counts. Syllab places no global width limit or uniform-width requirement on those fields. A Type codec must either represent the positions and lengths it accepts or return an error when a value exceeds its chosen representation; it must not wrap the value. An exclusive terminal cursor may be one greater than the last byte index.
 
