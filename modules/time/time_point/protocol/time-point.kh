@@ -19,4 +19,4 @@ tp Time_Point ab {
     Stringer
 }
 
-tp PartsInEpoch mt (Time_Point) (reference Epoch) (seconds Signed, nanosecondRemainder Unsigned, err)
+tp PartsInEpoch mt (Time_Point) (Epoch) (Signed, Unsigned, err)
