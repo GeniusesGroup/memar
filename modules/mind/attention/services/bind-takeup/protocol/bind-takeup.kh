@@ -10,4 +10,4 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Bind_Takeup ab
 
-tp Bind mt (Bind_Takeup) (principal User_Identifier, version Composition_Version, event Addressable_Entity, bool) (binding Takeup_Binding, err)
+tp Bind mt (Bind_Takeup) (User_Identifier, Composition_Version, Addressable_Entity, bool) (Takeup_Binding, err)
