@@ -5,6 +5,6 @@ tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Request_Run_Agency_Transform_Loop in "modules-plugable/mind/transform/widgets/transform_loop/run/protocol/request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_Run_Agency_Transform_Loop) () (abstractions Abstractions) {
-    abstractions.Push(Observer_Request)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Run_Agency_Transform_Loop) () (Abstractions) {
+    Abstractions.Push(Observer_Request)(VoidError)
 }

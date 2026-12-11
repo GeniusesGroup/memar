@@ -5,6 +5,6 @@ tp Observer_Response in "modules/process/response/protocol/response.observers.kh
 tp Observer_Response_Compose_Task_Startup_Context in "modules-plugable/mind/attention/widgets/context_compose/services/compose_task_startup_context/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Response_Compose_Task_Startup_Context) () (abstractions Abstractions) {
-    abstractions.Push(Observer_Response)(VoidError)
+tp DeclaredAbstractions mt (Observer_Response_Compose_Task_Startup_Context) () (Abstractions) {
+    Abstractions.Push(Observer_Response)(VoidError)
 }

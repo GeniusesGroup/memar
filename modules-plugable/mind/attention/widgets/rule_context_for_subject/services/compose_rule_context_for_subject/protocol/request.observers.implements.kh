@@ -5,6 +5,6 @@ tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Request_Compose_Rule_Context_For_Subject in "modules-plugable/mind/attention/widgets/rule_context_for_subject/services/compose_rule_context_for_subject/protocol/request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_Compose_Rule_Context_For_Subject) () (abstractions Abstractions) {
-    abstractions.Push(Observer_Request)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Compose_Rule_Context_For_Subject) () (Abstractions) {
+    Abstractions.Push(Observer_Request)(VoidError)
 }

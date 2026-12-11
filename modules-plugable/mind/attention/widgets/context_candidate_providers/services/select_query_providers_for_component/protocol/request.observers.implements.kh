@@ -5,7 +5,7 @@ tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Request_Select_Query_Providers_For_Component in "modules-plugable/mind/attention/widgets/context_candidate_providers/services/select_query_providers_for_component/protocol/request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_Select_Query_Providers_For_Component) () (abstractions Abstractions) {
-    abstractions.Push(Observer_Request)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Select_Query_Providers_For_Component) () (Abstractions) {
+    Abstractions.Push(Observer_Request)(VoidError)
 }
 

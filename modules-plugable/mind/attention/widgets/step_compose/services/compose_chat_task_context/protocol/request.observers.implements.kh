@@ -5,6 +5,6 @@ tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Request_Compose_Chat_Task_Context in "modules-plugable/mind/attention/widgets/step_compose/services/compose_chat_task_context/protocol/request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_Compose_Chat_Task_Context) () (abstractions Abstractions) {
-    abstractions.Push(Observer_Request)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Compose_Chat_Task_Context) () (Abstractions) {
+    Abstractions.Push(Observer_Request)(VoidError)
 }
