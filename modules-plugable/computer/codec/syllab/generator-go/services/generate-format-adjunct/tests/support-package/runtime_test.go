@@ -37,6 +37,9 @@ func TestWriteGoSyllabSupportCreatesAndUpdatesOnlyInternalPackage(t *testing.T) 
 	if !strings.Contains(string(first), "package syllab") {
 		t.Fatal("generated support source does not declare package syllab")
 	}
+	if !strings.Contains(string(first), "return source[start:end:end], nil") {
+		t.Fatal("generated support does not cap the ReadSpan view at its declared end")
+	}
 	for _, expected := range []string{"ReadWhole", "WriteWhole", "CheckSpan", "CheckDisjointSpan", "ReadSpan", "WriteSpan", "AddWhole"} {
 		if !strings.Contains(string(first), expected) {
 			t.Errorf("generated support source does not contain %s", expected)

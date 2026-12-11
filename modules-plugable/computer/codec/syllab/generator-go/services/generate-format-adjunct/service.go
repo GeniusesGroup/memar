@@ -79,7 +79,7 @@ func ReadSpan(source []byte, index uint64, length uint64) ([]byte, error) {
 	}
 	start := int(index)
 	end := start + int(length)
-	return source[start:end], nil
+	return source[start:end:end], nil
 }
 
 func WriteSpan(destination []byte, heapIndex uint64, value []byte) (freeHeapIndex uint64, err error) {

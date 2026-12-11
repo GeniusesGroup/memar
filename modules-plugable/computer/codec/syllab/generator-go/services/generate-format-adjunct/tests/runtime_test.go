@@ -78,6 +78,13 @@ func TestReadSpanBoundsTheDeclaredSpan(t *testing.T) {
 	if !bytes.Equal(span, []byte{1, 2, 3}) {
 		t.Fatalf("ReadSpan() = %x", span)
 	}
+	if cap(span) != len(span) {
+		t.Fatalf("ReadSpan() cap = %d, want span length %d", cap(span), len(span))
+	}
+	span = append(span, 0xFF)
+	if source[4] != 4 {
+		t.Fatalf("appending to ReadSpan() changed the following byte: %x", source)
+	}
 	for _, test := range []struct {
 		index  uint64
 		length uint64

@@ -12,7 +12,7 @@ tp Summary mt (syllabStackLength) () (str) {
     CharacterRun_From.FromCharacterRun("A Syllab Stack byte count")(str, VoidError)
 }
 tp Overview mt (syllabStackLength) () (str) {
-    CharacterRun_From.FromCharacterRun("syllabStackLength measures the fixed Stack prefix of one encoded Type value.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("syllabStackLength measures the fixed Stack byte count of one Type value. It does not determine where the Stack lies relative to Heap.")(str, VoidError)
 }
 tp DevActionNote mt (syllabStackLength) () (str) {
     CharacterRun_From.FromCharacterRun("It excludes dynamic payload bytes stored in the Heap.")(str, VoidError)

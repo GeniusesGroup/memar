@@ -12,7 +12,7 @@ tp Summary mt (syllabHeapLength) () (str) {
     CharacterRun_From.FromCharacterRun("A Syllab Heap byte count")(str, VoidError)
 }
 tp Overview mt (syllabHeapLength) () (str) {
-    CharacterRun_From.FromCharacterRun("syllabHeapLength measures dynamic payload bytes after the fixed Stack prefix.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("syllabHeapLength measures the sum of dynamic payload bytes in one Type value. It counts payload bytes and does not identify their positions or imply that Heap follows Stack.")(str, VoidError)
 }
 tp DevActionNote mt (syllabHeapLength) () (str) {
     CharacterRun_From.FromCharacterRun("It excludes fixed fields and their dynamic descriptors stored in the Stack.")(str, VoidError)

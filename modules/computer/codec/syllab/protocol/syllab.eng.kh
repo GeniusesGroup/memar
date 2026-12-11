@@ -14,10 +14,10 @@ tp Summary mt (Syllab) () (str) {
     CharacterRun_From.FromCharacterRun("A Syllab value with access to its Stack and Heap views")(str, VoidError)
 }
 tp Overview mt (Syllab) () (str) {
-    CharacterRun_From.FromCharacterRun("At runtime, a Syllab value is bound to one backing Computer_Buffer and its fixed Stack and dynamic Heap spans. Get__Syllab_Stack and Get__Syllab_Heap return bounded views into those disjoint spans over the same backing bytes. Codec operations use their explicit source or destination buffer and byte positions; they do not use or change the bound view.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("At runtime, a Syllab value is bound to one backing Computer_Buffer, a fixed Stack span, and a contiguous Heap extent that contains every dynamic payload span. Get__Syllab_Stack and Get__Syllab_Heap return bounded views of those nonoverlapping spans over the same backing bytes. Codec operations use their explicit source or destination buffer and byte positions; they do not use or change the bound view.")(str, VoidError)
 }
 tp DevActionNote mt (Syllab) () (str) {
-    CharacterRun_From.FromCharacterRun("A runtime Syllab value is bound to one backing Computer_Buffer and its two disjoint region spans before either getter is called. The getters do not infer or mutate this binding from codec calls. CheckSyllab, DecodeSyllab, and EncodeSyllab use the explicit buffer and positions in their method signatures. Computer_Buffer does not yet declare a general zero-copy bounded-view constructor.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A runtime Syllab value is bound to one backing Computer_Buffer, a Stack span, and an explicit contiguous Heap extent containing every payload before either getter is called. CheckSyllab validates payload spans against the source and Stack, but does not derive this Heap extent. The getters do not infer or mutate the binding from codec calls. CheckSyllab, DecodeSyllab, and EncodeSyllab use the explicit buffer and positions in their method signatures. Computer_Buffer does not yet declare a general zero-copy bounded-view constructor.")(str, VoidError)
 }
 
 tp Domain mt (Get__Syllab_Stack) () (str) {
@@ -40,7 +40,7 @@ tp Summary mt (Get__Syllab_Heap) () (str) {
     CharacterRun_From.FromCharacterRun("Returns a view of the dynamic Heap region")(str, VoidError)
 }
 tp Overview mt (Get__Syllab_Heap) () (str) {
-    CharacterRun_From.FromCharacterRun("Returns a bounded view of the Heap span on the runtime Syllab value, sharing the bound Computer_Buffer bytes, lifetime, and mutation. The value is bound before this call.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Returns a bounded view of the explicitly bound contiguous Heap extent on the runtime Syllab value, sharing the backing Computer_Buffer bytes, lifetime, and mutation. The bound extent contains every dynamic payload span and does not overlap Stack.")(str, VoidError)
 }
 tp DevActionNote mt (Get__Syllab_Heap) () (str) {
     CharacterRun_From.FromCharacterRun("The view is a buffer view, not the position input for DecodeSyllab or EncodeSyllab. Those methods use their explicit stackIndex and heapIndex arguments.")(str, VoidError)
