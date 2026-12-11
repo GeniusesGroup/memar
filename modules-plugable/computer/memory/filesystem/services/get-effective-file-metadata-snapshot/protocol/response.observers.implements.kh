@@ -5,6 +5,6 @@ tp Observer_Response in "modules/process/response/protocol/response.observers.kh
 tp Observer_Response_Get_Effective_File_Metadata_Snapshot in "modules-plugable/computer/memory/filesystem/services/get-effective-file-metadata-snapshot/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (self Observer_Response_Get_Effective_File_Metadata_Snapshot) () (abstractions Abstractions) {
-    abstractions.Push(Observer_Response)(VoidError)
+tp DeclaredAbstractions mt (Observer_Response_Get_Effective_File_Metadata_Snapshot) () (Abstractions) {
+    Abstractions.Push(Observer_Response)(VoidError)
 }

@@ -5,6 +5,6 @@ tp Observer_Response in "modules/process/response/protocol/response.observers.kh
 tp Observer_Response_Get_Rank in "modules-plugable/identity/thing/priority/services/get-rank/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (self Observer_Response_Get_Rank) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Response)(VoidError)
+tp DeclaredAbstractions mt (Observer_Response_Get_Rank) () (Abstractions) {
+	Abstractions.Push(Observer_Response)(VoidError)
 }

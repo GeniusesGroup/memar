@@ -5,6 +5,6 @@ tp Observer_Response in "modules/process/response/protocol/response.observers.kh
 tp Observer_Response_Likeness_Compact in "modules-plugable/knowledge/text/likeness/services/compact-likeness/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (self Observer_Response_Likeness_Compact) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Response)(VoidError)
+tp DeclaredAbstractions mt (Observer_Response_Likeness_Compact) () (Abstractions) {
+	Abstractions.Push(Observer_Response)(VoidError)
 }

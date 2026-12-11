@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
+tp Observer_Text_Scope in "modules/knowledge/text/protocol/scope.observers.kh"
+tp Observer_Retrieval_Term in "modules-plugable/knowledge/text/retrieval/edges/term-posting/protocol/retrieval-term.observers.kh"
+tp Observer_After_Term_Posting in "./after-term-posting.observers.kh"
+tp Observer_Request_Get_Term_Postings in "./request.observers.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp DeclaredAbstractions mt (Observer_Request_Get_Term_Postings) () (Abstractions) {
+	Abstractions.Push(Observer_Request)(VoidError)
+	Abstractions.Push(Observer_Text_Scope)(VoidError)
+	Abstractions.Push(Observer_Retrieval_Term)(VoidError)
+	Abstractions.Push(Observer_After_Term_Posting)(VoidError)
+}

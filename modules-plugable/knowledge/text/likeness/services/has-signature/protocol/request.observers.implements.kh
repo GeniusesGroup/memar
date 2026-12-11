@@ -5,6 +5,6 @@ tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Request_Has_Signature in "modules-plugable/knowledge/text/likeness/services/has-signature/protocol/request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (self Observer_Request_Has_Signature) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Request)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Has_Signature) () (Abstractions) {
+	Abstractions.Push(Observer_Request)(VoidError)
 }

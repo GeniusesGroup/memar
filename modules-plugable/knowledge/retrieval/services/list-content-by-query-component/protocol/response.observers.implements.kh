@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
+tp Observer_Content_Identifiers in "modules/knowledge/content/protocol/identifiers.observers.kh"
+tp Observer_Response_List_Content_By_Query_Component in "./response.observers.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp DeclaredAbstractions mt (Observer_Response_List_Content_By_Query_Component) () (Abstractions) {
+	Abstractions.Push(Observer_Response)(VoidError)
+	Abstractions.Push(Observer_Content_Identifiers)(VoidError)
+}

@@ -6,7 +6,7 @@ tp Observer_Query_Text in "modules/knowledge/text/edges-loop/query/protocol/quer
 tp Observer_Request_Text_Index_Score in "modules-plugable/knowledge/text/retrieval/services/score-text-index/protocol/request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (self Observer_Request_Text_Index_Score) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Request)(VoidError)
-	abstractions.Push(Observer_Query_Text)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Text_Index_Score) () (Abstractions) {
+	Abstractions.Push(Observer_Request)(VoidError)
+	Abstractions.Push(Observer_Query_Text)(VoidError)
 }
