@@ -3,5 +3,5 @@
 tp Plan_Front_Response in "modules-plugable/knowledge/documentation/plan/services/plan-front/protocol/response.kh"
 
 tp Observer_Response_Plan_Front ab {
-	GetResponse mt (self Observer_Response_Plan_Front) () (value Plan_Front_Response)
+	GetResponse mt (Observer_Response_Plan_Front) () (Plan_Front_Response)
 }

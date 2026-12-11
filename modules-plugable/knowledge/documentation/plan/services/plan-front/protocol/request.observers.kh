@@ -3,5 +3,5 @@
 tp Plan_Front_Request in "modules-plugable/knowledge/documentation/plan/services/plan-front/protocol/request.kh"
 
 tp Observer_Request_Plan_Front ab {
-	GetRequest mt (self Observer_Request_Plan_Front) () (value Plan_Front_Request)
+	GetRequest mt (Observer_Request_Plan_Front) () (Plan_Front_Request)
 }
