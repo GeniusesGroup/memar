@@ -7,6 +7,6 @@ tp Conformance_Case in "modules/computer/memory/conformance/conformance-case.kh"
 
 tp Conformance_Cases ab
 
-tp GetCase mt (Conformance_Cases) (position ElementIndex) (c Conformance_Case)
+tp GetCase mt (Conformance_Cases) (ElementIndex) (Conformance_Case)
 
-tp GetCount mt (Conformance_Cases) () (count NumberOfElement)
+tp GetCount mt (Conformance_Cases) () (NumberOfElement)

@@ -7,7 +7,7 @@ tp Memory_Page_Slot_State in "modules/computer/memory/page/protocol/memory-page-
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Observer_Memory_Page_Slot_Inspection ab
-tp Get__Slot_Index mt (Observer_Memory_Page_Slot_Inspection) () (index ElementIndex)
-tp Get__Entry_Key_Bytes mt (Observer_Memory_Page_Slot_Inspection) () (bytes source_Buffer, given Boolean, err)
-tp Get__Chunk_Key_Bytes mt (Observer_Memory_Page_Slot_Inspection) () (bytes source_Buffer, given Boolean, err)
-tp Get__Slot_State mt (Observer_Memory_Page_Slot_Inspection) () (state Memory_Page_Slot_State)
+tp Get__Slot_Index mt (Observer_Memory_Page_Slot_Inspection) () (ElementIndex)
+tp Get__Entry_Key_Bytes mt (Observer_Memory_Page_Slot_Inspection) () (source_Buffer, Boolean, err)
+tp Get__Chunk_Key_Bytes mt (Observer_Memory_Page_Slot_Inspection) () (source_Buffer, Boolean, err)
+tp Get__Slot_State mt (Observer_Memory_Page_Slot_Inspection) () (Memory_Page_Slot_State)

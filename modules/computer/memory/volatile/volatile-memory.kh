@@ -4,4 +4,4 @@ tp W64 in "modules/math/number/primitive/w64.kh"
 
 tp Volatile_Memory ab
 
-tp GetCommitCount mt (Volatile_Memory) () (count W64)
+tp GetCommitCount mt (Volatile_Memory) () (W64)

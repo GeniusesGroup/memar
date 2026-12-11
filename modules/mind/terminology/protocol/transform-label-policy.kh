@@ -3,13 +3,13 @@
 tp Label_Identifier in "modules/knowledge/label/protocol/identifier.kh"
 
 tp Transform_Input_Role_Category ab
-tp GetInputRoleCategoryLabel mt (Transform_Input_Role_Category) () (label Label_Identifier)
+tp GetInputRoleCategoryLabel mt (Transform_Input_Role_Category) () (Label_Identifier)
 
 tp Transform_Additional_Context_Request ab
-tp GetAdditionalContextRequestLabel mt (Transform_Additional_Context_Request) () (label Label_Identifier)
+tp GetAdditionalContextRequestLabel mt (Transform_Additional_Context_Request) () (Label_Identifier)
 
 tp Transform_Retrieval_Query ab
-tp GetRetrievalQueryLabel mt (Transform_Retrieval_Query) () (label Label_Identifier)
+tp GetRetrievalQueryLabel mt (Transform_Retrieval_Query) () (Label_Identifier)
 
 tp Transform_Label_Policy ab {
 	Transform_Input_Role_Category

@@ -5,6 +5,6 @@ tp Error in "modules/process/error/protocol/error.kh"
 tp Memory_Page_Slot_Inspections in "modules/computer/memory/page/protocol/memory-page-slot-inspections.kh"
 
 tp Observer_Memory_Page_Slot_Scan ab
-tp Get__Inspections mt (Observer_Memory_Page_Slot_Scan) () (inspections Memory_Page_Slot_Inspections)
-tp Get__Coverage_Complete mt (Observer_Memory_Page_Slot_Scan) () (complete Boolean)
-tp Get__Interruption_Error mt (Observer_Memory_Page_Slot_Scan) () (error Error, given Boolean)
+tp Get__Inspections mt (Observer_Memory_Page_Slot_Scan) () (Memory_Page_Slot_Inspections)
+tp Get__Coverage_Complete mt (Observer_Memory_Page_Slot_Scan) () (Boolean)
+tp Get__Interruption_Error mt (Observer_Memory_Page_Slot_Scan) () (Error, Boolean)

@@ -7,6 +7,6 @@ tp Conformance_Group in "modules/computer/memory/conformance/conformance-group.k
 
 tp Conformance_Groups ab
 
-tp GetGroup mt (Conformance_Groups) (position ElementIndex) (group Conformance_Group)
+tp GetGroup mt (Conformance_Groups) (ElementIndex) (Conformance_Group)
 
-tp GetCount mt (Conformance_Groups) () (count NumberOfElement)
+tp GetCount mt (Conformance_Groups) () (NumberOfElement)

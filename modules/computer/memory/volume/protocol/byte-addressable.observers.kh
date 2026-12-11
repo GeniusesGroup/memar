@@ -4,4 +4,4 @@ tp Hardware_Byte_Addressable_Storage_Region in "modules/computer/hardware/protoc
 
 tp Observer_Volume_Byte_Addressable ab
 
-tp Get__Hardware_Byte_Addressable_Storage_Region mt (Observer_Volume_Byte_Addressable) () (region Hardware_Byte_Addressable_Storage_Region)
+tp Get__Hardware_Byte_Addressable_Storage_Region mt (Observer_Volume_Byte_Addressable) () (Hardware_Byte_Addressable_Storage_Region)

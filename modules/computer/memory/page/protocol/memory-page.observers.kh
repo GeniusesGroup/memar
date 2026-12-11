@@ -6,7 +6,7 @@ tp Memory_Page_Header in "modules/computer/memory/page/protocol/memory-page-head
 tp Memory_Page_Slot_Scan in "modules/computer/memory/page/protocol/memory-page-slot-scan.kh"
 
 tp Observer_Memory_Page ab
-tp Get__Volume_Byte_Addressable mt (Observer_Memory_Page) () (volume Volume_Byte_Addressable)
-tp Get__Format mt (Observer_Memory_Page) () (format Memory_Page_Format)
-tp Get__Header mt (Observer_Memory_Page) () (header Memory_Page_Header)
-tp Get__Slot_Scan mt (Observer_Memory_Page) () (scan Memory_Page_Slot_Scan)
+tp Get__Volume_Byte_Addressable mt (Observer_Memory_Page) () (Volume_Byte_Addressable)
+tp Get__Format mt (Observer_Memory_Page) () (Memory_Page_Format)
+tp Get__Header mt (Observer_Memory_Page) () (Memory_Page_Header)
+tp Get__Slot_Scan mt (Observer_Memory_Page) () (Memory_Page_Slot_Scan)

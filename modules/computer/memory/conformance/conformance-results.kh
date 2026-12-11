@@ -7,6 +7,6 @@ tp Conformance_Result in "modules/computer/memory/conformance/conformance-result
 
 tp Conformance_Results ab
 
-tp GetResult mt (Conformance_Results) (position ElementIndex) (result Conformance_Result)
+tp GetResult mt (Conformance_Results) (ElementIndex) (Conformance_Result)
 
-tp GetCount mt (Conformance_Results) () (count NumberOfElement)
+tp GetCount mt (Conformance_Results) () (NumberOfElement)

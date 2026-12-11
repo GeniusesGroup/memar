@@ -5,7 +5,7 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Conformance_Cost ab
 
-tp GetSubprocesses mt (Conformance_Cost) () (most W32)
+tp GetSubprocesses mt (Conformance_Cost) () (W32)
 
 tp GetWritesFiles mt (Conformance_Cost) () (bool)
 
