@@ -12,6 +12,6 @@ tp Store_Addresses ab {
     Store_ChangesAnswer
 }
 
-tp GetAddress mt (Store_Addresses) (position ElementIndex) (address MemoryAddress)
+tp GetAddress mt (Store_Addresses) (ElementIndex) (MemoryAddress)
 
-tp GetCount mt (Store_Addresses) () (count NumberOfElement)
+tp GetCount mt (Store_Addresses) () (NumberOfElement)

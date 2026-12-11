@@ -10,16 +10,16 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Store_Parameters ab
 
-tp GetAddressTypeIdentifier mt (Store_Parameters) () (identifier Type_Identifier)
+tp GetAddressTypeIdentifier mt (Store_Parameters) () (Type_Identifier)
 
-tp GetAddressLength mt (Store_Parameters) () (length NumberOfElement, bool)
+tp GetAddressLength mt (Store_Parameters) () (NumberOfElement, bool)
 
 tp GetDense mt (Store_Parameters) () (bool)
 
-tp GetCapacity mt (Store_Parameters) () (capacity W64, bool)
+tp GetCapacity mt (Store_Parameters) () (W64, bool)
 
-tp GetValueLength mt (Store_Parameters) () (length NumberOfElement, bool)
+tp GetValueLength mt (Store_Parameters) () (NumberOfElement, bool)
 
 tp GetCompareAndWrite mt (Store_Parameters) () (bool)
 
-tp Unwritten mt (Store_Parameters) () (value Computer_Buffer)
+tp Unwritten mt (Store_Parameters) () (Computer_Buffer)

@@ -3,4 +3,4 @@
 tp Memory_Page_Format_Identifier in "modules/computer/memory/page/protocol/memory-page-format-identifier.kh"
 
 tp Observer_Memory_Page_Format_Identifier ab
-tp Get__Memory_Page_Format_Identifier mt (Observer_Memory_Page_Format_Identifier) () (identifier Memory_Page_Format_Identifier)
+tp Get__Memory_Page_Format_Identifier mt (Observer_Memory_Page_Format_Identifier) () (Memory_Page_Format_Identifier)

@@ -4,6 +4,6 @@ tp W64 in "modules/math/number/primitive/w64.kh"
 
 tp Store_Stats ab
 
-tp GetProcessesStarted mt (Store_Stats) () (count W64)
+tp GetProcessesStarted mt (Store_Stats) () (W64)
 
-tp GetFilesOpened mt (Store_Stats) () (count W64)
+tp GetFilesOpened mt (Store_Stats) () (W64)

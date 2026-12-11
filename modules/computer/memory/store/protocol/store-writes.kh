@@ -7,6 +7,6 @@ tp Store_Write in "modules/computer/memory/store/protocol/store-write.kh"
 
 tp Store_Writes ab
 
-tp GetWrite mt (Store_Writes) (position ElementIndex) (write Store_Write)
+tp GetWrite mt (Store_Writes) (ElementIndex) (Store_Write)
 
-tp GetCount mt (Store_Writes) () (count NumberOfElement)
+tp GetCount mt (Store_Writes) () (NumberOfElement)

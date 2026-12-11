@@ -7,6 +7,6 @@ tp Store_Expect in "modules/computer/memory/store/protocol/store-expect.kh"
 
 tp Store_Expects ab
 
-tp GetExpect mt (Store_Expects) (position ElementIndex) (expect Store_Expect)
+tp GetExpect mt (Store_Expects) (ElementIndex) (Store_Expect)
 
-tp GetCount mt (Store_Expects) () (count NumberOfElement)
+tp GetCount mt (Store_Expects) () (NumberOfElement)

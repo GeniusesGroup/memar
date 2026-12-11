@@ -3,4 +3,4 @@
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Mutator_Nand_Erase_Block ab
-tp Erase mt (Mutator_Nand_Erase_Block) () (err Error)
+tp Erase mt (Mutator_Nand_Erase_Block) () (Error)

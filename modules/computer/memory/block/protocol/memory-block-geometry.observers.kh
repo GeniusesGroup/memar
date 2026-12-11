@@ -3,5 +3,5 @@
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 
 tp Observer_Memory_Block_Geometry ab
-tp Get__Block_Octet_Count mt (Observer_Memory_Block_Geometry) () (count NumberOfElement)
-tp Get__Block_Count mt (Observer_Memory_Block_Geometry) () (count NumberOfElement)
+tp Get__Block_Octet_Count mt (Observer_Memory_Block_Geometry) () (NumberOfElement)
+tp Get__Block_Count mt (Observer_Memory_Block_Geometry) () (NumberOfElement)

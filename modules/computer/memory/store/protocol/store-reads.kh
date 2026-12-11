@@ -10,6 +10,6 @@ tp Store_Reads ab {
     Store_GetAnswer
 }
 
-tp GetRead mt (Store_Reads) (position ElementIndex) (read Store_Read)
+tp GetRead mt (Store_Reads) (ElementIndex) (Store_Read)
 
-tp GetCount mt (Store_Reads) () (count NumberOfElement)
+tp GetCount mt (Store_Reads) () (NumberOfElement)

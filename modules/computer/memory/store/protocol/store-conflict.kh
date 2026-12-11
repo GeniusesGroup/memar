@@ -8,4 +8,4 @@ tp Store_Conflict ab {
     Store_BatchAnswer
 }
 
-tp GetIndex mt (Store_Conflict) () (index ElementIndex)
+tp GetIndex mt (Store_Conflict) () (ElementIndex)
