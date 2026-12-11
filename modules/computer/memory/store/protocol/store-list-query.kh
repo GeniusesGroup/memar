@@ -7,12 +7,12 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Store_ListQuery ab
 
-tp GetFrom mt (Store_ListQuery) () (from MemoryAddress, bool)
+tp GetFrom mt (Store_ListQuery) () (MemoryAddress, bool)
 
-tp GetTo mt (Store_ListQuery) () (to MemoryAddress, bool)
+tp GetTo mt (Store_ListQuery) () (MemoryAddress, bool)
 
-tp GetAfter mt (Store_ListQuery) () (after MemoryAddress, bool)
+tp GetAfter mt (Store_ListQuery) () (MemoryAddress, bool)
 
-tp GetLimit mt (Store_ListQuery) () (limit W32, bool)
+tp GetLimit mt (Store_ListQuery) () (W32, bool)
 
 tp GetDescending mt (Store_ListQuery) () (bool)

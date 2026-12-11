@@ -10,10 +10,10 @@ tp Nand_Page_IO ab
 // Reads the main data area of this provider-bound physical NAND Page into the caller's destination.
 // The returned count is the exact prefix appended and known valid; on success it equals the
 // provider-reported Page_Octet_Count. A Buffer refusal returns its concrete Error. OOB bytes are outside this capability.
-tp Read__Page_Data mt (Nand_Page_IO) (destination_Buffer destination_Buffer) (completed_Octet_Count NumberOfElement, err Error)
+tp Read__Page_Data mt (Nand_Page_IO) (destination_Buffer) (NumberOfElement, Error)
 
 // Programs the main data area of this physical NAND Page from exactly Page_Octet_Count unread
 // source-buffer octets. A different length returns Error_Nand_Page_Invalid_Data_Length before I/O.
 // The source remains caller-owned and is not retained. After a provider Error, only the returned
 // prefix is confirmed complete; the rest may have an unknown effect.
-tp Program__Page_Data mt (Nand_Page_IO) (source_Buffer source_Buffer) (completed_Octet_Count NumberOfElement, err Error)
+tp Program__Page_Data mt (Nand_Page_IO) (source_Buffer) (NumberOfElement, Error)

@@ -8,8 +8,8 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Store_Limits ab
 
-tp GetWritesPerBatch mt (Store_Limits) () (count NumberOfElement, bool)
+tp GetWritesPerBatch mt (Store_Limits) () (NumberOfElement, bool)
 
-tp GetBytesPerBatch mt (Store_Limits) () (count W64, bool)
+tp GetBytesPerBatch mt (Store_Limits) () (W64, bool)
 
-tp GetBytesPerValue mt (Store_Limits) () (count NumberOfElement, bool)
+tp GetBytesPerValue mt (Store_Limits) () (NumberOfElement, bool)
