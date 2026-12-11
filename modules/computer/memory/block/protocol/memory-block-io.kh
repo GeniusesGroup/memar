@@ -11,7 +11,7 @@ tp Memory_Block_IO ab
 // Reads blocks from the provider-bound logical address space into the caller's destination buffer.
 // Invalid LBA range or unrepresentable transfer returns Error_Memory_Block_Invalid_Request before I/O.
 // The returned count is the exact prefix appended and known valid; on success it equals
-// block_Count multiplied by the provider-reported Block_Octet_Count. A Buffer refusal returns its concrete Error.
+// requested block count multiplied by the provider-reported Block_Octet_Count. A Buffer refusal returns its concrete Error.
 tp Read__Blocks mt (Memory_Block_IO) (Logical_Block_Address, NumberOfElement, destination_Buffer) (NumberOfElement, Error)
 
 // Writes the unread source-buffer span to the provider-bound logical address space.
