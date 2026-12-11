@@ -4,4 +4,4 @@ tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 
 tp Type_Implementation_Intent ab
 
-tp DeclaredAbstractions mt (self Type_Implementation_Intent) () (abstractions Abstractions)
+tp DeclaredAbstractions mt (Type_Implementation_Intent) () (Abstractions)
