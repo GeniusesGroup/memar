@@ -5,6 +5,6 @@ tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Request_Write_Text_From in "modules/knowledge/text/services/write-text-from/protocol/request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (self Observer_Request_Write_Text_From) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Request)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Write_Text_From) () (Abstractions) {
+	Abstractions.Push(Observer_Request)(VoidError)
 }

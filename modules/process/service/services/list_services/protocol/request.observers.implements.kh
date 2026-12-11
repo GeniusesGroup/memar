@@ -5,6 +5,6 @@ tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Request_List_Services in "modules/process/service/services/list_services/protocol/request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (self Observer_Request_List_Services) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Request)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_List_Services) () (Abstractions) {
+	Abstractions.Push(Observer_Request)(VoidError)
 }

@@ -5,6 +5,6 @@ tp Observer_Response in "modules/process/response/protocol/response.observers.kh
 tp Observer_Response_Register_Service in "modules/process/service/services/register-service/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (self Observer_Response_Register_Service) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Response)(VoidError)
+tp DeclaredAbstractions mt (Observer_Response_Register_Service) () (Abstractions) {
+	Abstractions.Push(Observer_Response)(VoidError)
 }
