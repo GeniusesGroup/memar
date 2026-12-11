@@ -42,9 +42,9 @@ tp IF in "memar/process/control-flow/if.kh"
 tp ELSE in "memar/process/control-flow/else.kh"
 tp Error in "memar/process/error/error.kh"
 
-tp CheckSomeThing mt (DataService) (data Data) (err Error) {
+tp CheckSomeThing mt (DataService) (Data) (Error) {
   tp isValid vr { Status }
-  self.validator.Check(data)(isValid)
+  DataService.validator.Check(Data)(isValid)
 
   IF(isValid, ValidData)
   tp ValidData sc {
@@ -70,12 +70,12 @@ Consider a payment processing method that saves a transaction to a storage servi
 tp IF in "memar/process/control-flow/if.kh"
 tp ELSE in "memar/process/control-flow/else.kh"
 
-tp ProcessPayment mt (PaymentService) (req PaymentRequest) (err Error) {
+tp ProcessPayment mt (PaymentService) (PaymentRequest) (Error) {
   tp transaction vr { Transaction }
-  req.Transaction()(transaction)
+  PaymentRequest.Transaction()(transaction)
 
   tp saveErr vr { StorageError }
-  self.storage.Save(transaction)(saveErr)
+  PaymentService.storage.Save(transaction)(saveErr)
 
   tp saveFailed vr { Boolean }
   // A method-result contract, not Error.IsNull, supplies this condition.
@@ -90,18 +90,18 @@ tp ProcessPayment mt (PaymentService) (req PaymentRequest) (err Error) {
 }
 ```
 
-A future method-result contract may expose domain-named conditional behavior; the example below expresses the intended call shape, but its scope parameter is not yet modeled by Khayyam:
+A method-result contract may expose domain-named conditional behavior. The example below uses the current direct-Type form for a scope input:
 
 ```khayyam
 tp Error in "memar/process/error/error.kh"
 tp Logger in "memar/process/log/logger.kh"
 
-tp ProcessPayment mt (PaymentService) (req PaymentRequest) (err Error) {
+tp ProcessPayment mt (PaymentService) (PaymentRequest) (Error) {
     tp transaction vr { Transaction }
-    req.Transaction()(transaction)
+    PaymentRequest.Transaction()(transaction)
 
     tp saveErr vr { StorageError }
-    self.storage.Save(transaction)(saveErr)
+    PaymentService.storage.Save(transaction)(saveErr)
 
     saveErr.OnAbsent(PaymentRecorded)
     tp PaymentRecorded sc {
@@ -116,11 +116,11 @@ tp ProcessPayment mt (PaymentService) (req PaymentRequest) (err Error) {
         tp logEntry vr { StorageFailureLog }
         logEntry.From(saveErr)()
         tp transactionID vr { TransactionID }
-        req.TransactionID()(transactionID)
-        logEntry.AttachContext(self.InstanceID, transactionID)()
+        PaymentRequest.TransactionID()(transactionID)
+        logEntry.AttachContext(PaymentService.InstanceID, transactionID)()
         Logger.DispatchEvent(logEntry)()
 
-        err.CloneFrom(ErrPaymentTemporarilyUnavailable)()
+        Error.CloneFrom(ErrPaymentTemporarilyUnavailable)()
     }
 }
 ```
@@ -209,7 +209,7 @@ Ending the current execution without passing through the ordinary path of any Fl
 
 [Error Propagation](control-flow.md#error-propagation) states that abrupt execution halts are explicit operations in the realization's library or contract layer, and [Topics to be developed here](control-flow.md#topics-to-be-developed-here) registers halting semantics as a subject the protocol does not yet hold. It therefore has one settled property — it is an operation, not a grammar form — and no contract.
 
-What already exists around it is owned elsewhere. `modules/computer/runtime/protocol/stack.kh` declares `Stack ab` with `RuntimeStack() (s String)` for the panic-tracing case, and `modules/process/log/panic_handler.kh` holds a Go-draft handler that recovers a halt and turns it into a log event. Whether a halt carries an `Error` and which class of `Error` justifies one is undecided in [The Error's handoff](../error/error.md) and in this protocol's own.
+What already exists around it is owned elsewhere. `modules/computer/runtime/protocol/stack.kh` declares `Stack ab` with `RuntimeStack() (str)` for the panic-tracing case, and `modules/process/log/panic_handler.kh` holds a Go-draft handler that recovers a halt and turns it into a log event. Whether a halt carries an `Error` and which class of `Error` justifies one is undecided in [The Error's handoff](../error/error.md) and in this protocol's own.
 
 **Node.** It has an independent lifecycle — a halt can end an execution that no Flow Decision would otherwise end — and it enforces rules nothing else owns, once those rules are written.
 
@@ -299,7 +299,7 @@ The two listener pairs are no longer treated as competing names or owners. The o
 
 **Sixteen files carry sixteen ecosystem spellings; three of them are one relation.** [`protocol/`](./protocol/) holds one file per form a mainstream language offers. Under this model, `case`, `default`, and `else-if` are compositions of Conditional Pair and Flow Decision; `while`, `for`, and `loop` are the one repetition composition; `goto` and `jump` are one written-target decision; `break` and `continue` are derived-target decisions. [File Layout](../../../bundles/khayyam/rules/file-layout/file-layout.md) asks for one abstraction per protocol file and says to split when abstractions are distinct concepts — which is a test this layout passes by construction and not by meaning.
 
-**The one non-empty draft declares three unbound names.** [`protocol/if.kh`](./protocol/if.kh) writes `tp IF mt (CF) (condition Condition, execute labelType) (err Error) {}` with an inclusion of `modules/process/error/error.kh`, a file whose entire body is inside a `TODO(go-migrate)` comment and which therefore declares no `Error`. Roughly 130 files name the real address, `modules/process/error/protocol/error.kh`; the toolchain handoff records the count and the two files that name the wrong one. Separately, [`protocol/panic-recovery.kh`](./protocol/panic-recovery.kh) declares `RuntimePanicRecovery cp {}` — a capsule with no field, no method, and no importer — and [`protocol/continue.kh`](./protocol/continue.kh) carries only a note about which other languages spell the form.
+**The current IF declaration.** [`protocol/if.kh`](./protocol/if.kh) imports the Error and Scope contracts and declares `tp IF mt (CF) (bool, Scope) (Error)`. Its owner and parameter groups use direct Type references. Whether the operation is fallible and how a realization executes its branch remain separate protocol questions.
 
 ## Settlements (from former answers.md)
 
@@ -340,17 +340,7 @@ Each of the two candidates on the table breaks one of this repository's own rule
 **What is missing.** One sentence naming a Type category as the owner of the flow forms in Khayyam. It would sit in `modules/math/type-scope/type-scope.md` or a new topic under `modules/computer/khayyam/` if the answer is a `sc`, and in `modules/process/control-flow/control-flow.md` as a statement about this realization if the answer is an `ab`. `modules/process/control-flow/control-flow.md#library-defined-control-flow` and [`README.md:4`](../process.md) would change with it, and so would the three worked examples at `modules/process/control-flow/control-flow.md:39-57`, `:66-88`, and `:90-118`, which today write an owner-less call.
 
 ### What type does a scope parameter take?
-**The repository does not answer this.** Three documents touch it and each stops one sentence short.
-
-- The position is admitted. `modules/computer/khayyam/khayyam.md` (under [Type-level arguments for `sc` and `mt`](../../computer/compiler/compiler.md#an-argument-position-may-hold-a-variable-or-a-type)): "A method's influencing group may receive a `vr`, an `sc`, or an `mt`. The compiler distinguishes the three from the callee's signature and performs the behavior that position requires… An `sc` is a code scope: a library method that drives a scope receives that scope here". `modules/computer/khayyam/khayyam.md:131` (under [Scope](../../computer/type-scope/type-scope.md)) repeats it from the grammar's side: "An argument position may be satisfied by a `vr` of the declared type or, for `sc` and `mt`, by the type itself passed as a type-level argument."
-- The spelling is unstated, and the toolchain's own reading of that gap is recorded. `bundles/khayyam/targets/js/target.handoff.md:54` (under Ambiguities Resolved): "**What a scope argument's position is.** … What fills that position is settled by nothing in this repository … Which of the two documents misstates the model's state is the owner's to decide rather than this file's".
-- The repository's rule catalog does not close it either. `bundles/khayyam/rules/type-as-argument/type-as-argument.md:15` states only that "Type-level arguments for `sc` and `mt` positions that the signature explicitly allows remain valid", and `:24` states only what it "does not claim".
-
-The one declaration in this repository that wrote such a parameter chose a capsule: `bundles/khayyam/targets/js/test/emit.test.ts:15` declares `tp Scope cp {` in the fixture it compiles, and every branch parameter is written `(branch Scope)` at `:23`, `:29`, `:33`, `:35`, and `:39`. The same shape survives as the artifact `bundles/khayyam/targets/js/build/modules/khayyam/targets/js/lib/control-flow.js` and as the stored representation `bundles/khayyam/targets/js/build/.cache/modules_khayyam_targets_js_lib_control-flow.kh.json`. The unit's source is absent from the tree: `bundles/khayyam/targets/js/target.changelog.md:87-88` records "Removed: `targets/js/lib/` — the Khayyam libraries this folder held, and the demo that branched through them."
-
-`modules/process/operation/protocol/listeners.kh` now declares `OnAbsent` and `OnPresent` in Khayyam. Neither declaration has a callback method: the former comments `(call scope)` were not valid Khayyam signatures. `sc` is a code block, not a value type, and the current grammar has no approved way to type such a parameter. The concept placement is settled; the callable scope contract remains open.
-
-**What is missing.** A sentence in `modules/computer/compiler/compiler.md#an-argument-position-may-hold-a-variable-or-a-type`, or in `modules/math/type-scope/type-scope.md`, stating whether a scope parameter's type is written as the grammar's own `sc`, as a named abstraction over scopes, or as a capsule. `modules/math/type-scope/type-scope.md` would change with it, since that section is where the `sc` subtype is declared (`tp {name} sc { ___ }` at `:127`), and `bundles/khayyam/targets/js/target.handoff.md:54` would change only in the half of it that names this disagreement, since that entry already records the position as unsettled.
+A Method that receives a code Scope names the declared `Scope` Type in its influencing group. The current `IF` declaration uses `tp IF mt (CF) (bool, Scope) (Error)`; a call may supply a declared scope Type whose role is `sc` where the receiving contract admits that type-level argument. The signature names the Type directly; it has no separate parameter name or category keyword in the group. This settles the signature spelling. It does not decide how a conditional evaluates its condition, which operations may fail, or how a realization implements scope execution; those are separate protocol questions.
 
 ### What type does a condition take, and does the generic form take one at all?
 **The repository does not answer either half.**
@@ -367,7 +357,7 @@ On the condition's type:
 - It cannot be a method, because nothing can hold one. `bundles/khayyam/targets/js/target.handoff.md:90` measures it: "The language admits a method in an argument position, and no unit can declare the type that holds one."
 - The truth-value concept already has an owner, and it is split. `modules/math/boolean/protocol/boolean.kh:24` declares `tp Boolean ab` composed of `Conjunction`, `Disjunction`, `Logic_Equivalence`, and `Negation`; `modules/math/math.md:26` (under [The number tower](../../../math/math.md#the-number-tower)) states the split: "Truth values follow the same split: the capsule of one truth value (1 for true and 0 for false) is distinct from the concept of Boolean truth."
 - In the preferred form there is no condition argument to type, because the receiver carries it. `modules/process/control-flow/control-flow.md:100` reads `saveErr.OnAbsent(PaymentRecorded)` with the example's `tp saveErr vr { StorageError }` Variable Type declaration at `:97`; runtime value binding is outside that declaration syntax.
-- The one measured signature wrote a capsule: `bundles/khayyam/targets/js/test/emit.test.ts:12` declares `tp Condition cp {`, used as `(condition Condition)` at `:23`, `:25`, `:29`, `:33`, `:35`, and `:39`. No `.kh` file in the tree declares a `Condition`.
+- The historical target fixture at `bundles/khayyam/targets/js/test/emit.test.ts:12` declared a `Condition` capsule and used it in branch tests at `:23`, `:25`, `:29`, `:33`, `:35`, and `:39`. No `.kh` file in the tree declares a `Condition`; the fixture is not a current signature contract.
 
 **A conflict, recorded rather than resolved.** [`control-flow.md:123`](./control-flow.md#the-names-to-use-and-the-names-to-refuse) refuses `Condition` as this library's type name and `control-flow.handoff.md:18` records that refusal as Decided, on the ground that a type here names a domain concept and `modules/math/boolean/protocol/boolean.kh` already owns the truth-value concept. The only measured realization of a generic conditional in this repository names a capsule `Condition`. Neither side is a document claim about the protocol: one is a naming decision in a Draft model, the other a build product of a unit whose source is absent. If a ruling adopts a capsule named `Condition`, then [`control-flow.md`'s names section](./control-flow.md#the-names-to-use-and-the-names-to-refuse) and the handoff entry above it must both change together.
 
@@ -383,10 +373,10 @@ On the condition's type:
 
 Four witnesses disagree, and none of them is a ruling:
 
-- [`modules/process/control-flow/protocol/if.kh:6`](../protocol/if.kh) writes `(err Error)`.
+- [`modules/process/control-flow/protocol/if.kh:6`](../protocol/if.kh) writes `(Error)`.
 - `OnAbsent` and `OnPresent` are now declared in [`modules/process/operation/protocol/listeners.kh`](../operation/protocol/listeners.kh); no callback method or error result is yet modeled.
 - `modules/process/control-flow/control-flow.md:44-56` and `:68-88` write no influenced group at all on their `IF`/`ELSE` examples, which `modules/process/control-flow/control-flow.md:61` explains as a consequence of the owner being unsettled.
-- The one measurement writes an empty influenced group on every branch: `bundles/khayyam/targets/js/test/emit.test.ts:23`, `:29`, `:33`, `:35`, and `:39` all end in `()`, and the only non-empty influenced group in that unit is `:25`, `(reversed Condition)` on `Revise`.
+- The historical target fixture gave every branch an empty influenced group except its `Revise` case at `:25`. That measurement describes the fixture's former source form and does not establish the current protocol contract.
 
 The target handoff's former statement that method parameters are not writable slots because a body binds them with standalone `vr` syntax no longer describes Khayyam. A Variable Type declaration (`tp Name vr { Parent }`) declares a Type, while method parameter names and runtime references have separate contracts. The Method module specifies reference passing; the JavaScript target's cell representation is one lowering. If a fallible operation must expose its error, whether that error belongs in the influenced group remains a protocol question, independent of the old slot explanation.
 
@@ -411,7 +401,7 @@ The target handoff's former statement that method parameters are not writable sl
 - Neither process concept decides it. `modules/process/process.md#failure` lists termination as one of several possible responses and `modules/process/process.md#cancellation` states that cancellation "does not necessarily mean that every effect already produced by the process should be removed".
 - Whether a halt carries an `Error` at all is unstated, and it is the prior question: nothing in `modules/process/error/error.md` mentions halting, and nothing in `modules/process/control-flow/control-flow.md` says the halt's argument is an error.
 
-On Recovery, the repository holds no concept and two names. [`modules/process/control-flow/protocol/panic-recovery.kh:3`](../protocol/panic-recovery.kh) declares `tp RuntimePanicRecovery cp {` with no field, no method, and no importer. [`modules/computer/runtime/thread/protocol/thread.kh:31-33`](../../../computer/runtime/thread/protocol/thread.kh) carries the whole thing commented out — `// type Execution_Exception interface {` / `// 	Panic(e Event)` / `// 	Recover() (e Event)` — with the author's own question in the comment above at `:30`: "TODO::: Is it good idea to have these logics? Why not just Errors??". The diagnostics belong elsewhere: [`modules/computer/runtime/protocol/stack.kh:5,8`](../../../computer/runtime/protocol/stack.kh) declares `tp Stack ab` and `tp RuntimeStack mt (Stack) () (s String)` under the comment "if log need to trace, specially in panic situation", and [`modules/process/log/panic_handler.kh`](../../log/panic_handler.kh) is a Go-draft `PanicHandler` that recovers a halt and turns it into a log event. [`control-flow.md:131`](./control-flow.md#the-names-to-use-and-the-names-to-refuse) refuses the name `Recover` and says why: what observation of a halt means "is [the protocol's own open topic]".
+On Recovery, the repository holds no concept and two names. [`modules/process/control-flow/protocol/panic-recovery.kh:3`](../protocol/panic-recovery.kh) declares `tp RuntimePanicRecovery cp {` with no field, no method, and no importer. [`modules/computer/runtime/thread/protocol/thread.kh:31-33`](../../../computer/runtime/thread/protocol/thread.kh) carries the whole thing commented out — `// type Execution_Exception interface {` / `// 	Panic(e Event)` / `// 	Recover() (e Event)` — with the author's own question in the comment above at `:30`: "TODO::: Is it good idea to have these logics? Why not just Errors??". The diagnostics belong elsewhere: [`modules/computer/runtime/protocol/stack.kh:5,8`](../../../computer/runtime/protocol/stack.kh) declares `tp Stack ab` and `tp RuntimeStack mt (Stack) () (str)` under the comment "if log need to trace, specially in panic situation", and [`modules/process/log/panic_handler.kh`](../../log/panic_handler.kh) is a Go-draft `PanicHandler` that recovers a halt and turns it into a log event. [`control-flow.md:131`](./control-flow.md#the-names-to-use-and-the-names-to-refuse) refuses the name `Recover` and says why: what observation of a halt means "is [the protocol's own open topic]".
 
 **What is missing.** `modules/process/control-flow/control-flow.md` must gain the halting-semantics topic it registers at `:152`, and that topic must say which of the three dimensions at `modules/process/error/error.md:56-67` conditions a halt, and whether a Halt carries an `Error` at all. If it names `Temporary`, then `modules/process/error/error.md` needs a sentence connecting a capability to a control path, because that section currently states the capabilities as opt-in per concrete error and says nothing about what any consumer may do with one. If observation of a halt is a concept, its owner is this module's question and the answer would need `modules/process/log/panic_handler.kh` and `modules/computer/runtime/protocol/stack.kh` to point at it.
 
@@ -424,7 +414,7 @@ On Recovery, the repository holds no concept and two names. [`modules/process/co
 - The sources cannot keep both. `modules/computer/khayyam/khayyam.md:62`: a file needing both "has no `as` alias syntax", and the correct fix is "a root-cause redesign so that one abstraction is the single owner of that concept".
 - The protocol itself points away from the error-specific spelling. `modules/process/control-flow/control-flow.md:29` frames the presence/absence candidate as "built around the presence/absence behavior a type may expose as a contract term", citing `modules/computer/memory/memory.md#absence-is-a-types-contract-not-a-universal-machine-condition` — a different document claiming the concept. `:120` states the naming convention for "such presence/absence or success/failure branch pairs is still an open question".
 
-**Preferred-form truth branches are declared.** `OnTrue` lives on [`True`](../../../math/boolean/primitive/true.kh); `OnFalse` on [`False`](../../../math/boolean/primitive/false.kh). They are not composed into `Boolean`. The Error protocol's worked example that wrote `yes.OnTrue` / `yes.OnFalse` on a `Boolean`-typed variable is therefore the wrong receiver for the preferred form — the receiver should be a truth value (`True`/`False`), not the Boolean algebra abstraction.
+**Preferred-form truth branches are declared.** `OnTrue` lives on [`True`](../../../math/boolean/primitive/true.kh); `OnFalse` on [`False`](../../../math/boolean/primitive/false.kh). They are not composed into `Boolean`. A Boolean abstraction value is not itself the receiver of these truth-specific Methods; their declared receivers are the `True` and `False` Variable Types.
 
 **What is missing.** A ruling on the shared abstraction, then a name. `modules/process/control-flow/control-flow.md` under [Candidates for the success/failure branching pair](../control-flow.md#candidates-for-the-successfailure-branching-pair) would change, as would the `Boolean` abstraction's method set if `OnTrue`/`OnFalse` are to be the pair, and `modules/process/error/error.md:80-81` would have to be written against whatever that set becomes. One of the three `.kh` files then moves or is deleted; `modules/computer/khayyam/khayyam.md:62` and `bundles/khayyam/rules/qualified-names/qualified-names.md:23` are the two rules that decide which.
 
@@ -439,7 +429,7 @@ The protocol requires the pair to reach the branch body and does not require it 
 
 The measured shape satisfies `modules/computer/khayyam/khayyam.md` by making the owner a capsule: `bundles/khayyam/targets/js/test/emit.test.ts:18-20` puts `IF` and `ELSE` inside `tp Flow cp {`, and the abstractions' own contract methods at `:27-33` are satisfied by that capsule's methods at `:35-43`. What that costs is stated by the language rather than by the protocol: a call names its owner type in the owner group (`modules/computer/khayyam/khayyam.md`), and this target resolves a call by the receiver's declared type and refuses one whose receiver is an abstraction — `bundles/khayyam/targets/js/target.md:58`, under [The three kinds of body-less method](../../../../bundles/khayyam/targets/js/target.md#the-three-kinds-of-body-less-method): "No artifact carries one, and a call whose receiver is typed as an abstraction is refused where it stands" — so an organization's own implementation of a capsule-owned library reaches the program only by changing the call sites that name the capsule. What `modules/process/control-flow/control-flow.md:130` states is that an organization may configure its Linter to mandate its own approved control-flow libraries; that is a claim about a library and about governance, and the protocol states it without conditioning it on the owner's Type category.
 
-**What is missing.** `modules/process/control-flow/control-flow.md` must gain the conditional-pair topic it registers at `:150` — "the contract a well-formed conditional method pair must satisfy: how the condition is evaluated, whether the two branches are symmetric, how the receiver's state is read, and how the pair relates to the presence/absence abstraction family" — and that topic must say what the pair's well-formedness is. What it need not say is that a member names a scope: the dependency boundary it must preserve is already stated at `:59`, and the mechanism that realizes it is named there as three. Whether an Abstraction may own such a pair is a language question the language has answered — `modules/math/type-abstraction/type-abstraction.md` states the rule as it stands, and the ruling of 2026-10-02 confirms it — so a change there is a language change the owner would have to ask for rather than a dependency this topic waits on. What the first declaration does wait on is the owner question at `modules/process/control-flow/control-flow.handoff.md:8` and the spelling of the scope parameter, and it is why the first, second, third, seventh, and ninth questions cannot be answered independently of each other.
+**What is missing.** `modules/process/control-flow/control-flow.md` must gain the conditional-pair topic it registers at `:150` — "the contract a well-formed conditional method pair must satisfy: how the condition is evaluated, whether the two branches are symmetric, how the receiver's state is read, and how the pair relates to the presence/absence abstraction family" — and that topic must say what the pair's well-formedness is. What it need not say is that a member names a scope: the dependency boundary it must preserve is already stated at `:59`, and the mechanism that realizes it is named there as three. Whether an Abstraction may own such a pair is a language question the language has answered — `modules/math/type-abstraction/type-abstraction.md` states the rule as it stands, and the ruling of 2026-10-02 confirms it — so a change there is a language change the owner would have to ask for rather than a dependency this topic waits on. The owner question at `modules/process/control-flow/control-flow.handoff.md:8` remains separate from the now-settled spelling of a scope Type in a Method group.
 
 ### Is a branch's own driver a jump the library must declare, or the compiler's?
 **The repository does not choose for this library**, and one protocol sentence excludes the compiler from holding it. What the repository answers is that the jump cannot be a grammar form, that a host mechanism beneath a library jump is the language's own FFI form, and that the protocol deliberately leaves the packaging to the realization.
@@ -448,7 +438,7 @@ The measured shape satisfies `modules/computer/khayyam/khayyam.md` by making the
 - The compiler may not hold a library's jump. `modules/computer/compiler/compiler.md` under [The compiler recognizes language primitives, not library names](../../../computer/compiler/compiler.md#the-compiler-recognizes-language-primitives-not-library-names): "It does not treat library-provided operations as intrinsics because they are common, useful, or imported from a privileged package. Framework control-flow methods, numeric helpers, and lifecycle hooks are ordinary library code."
 - The form a library jump takes is settled by the language. `modules/computer/khayyam/khayyam.md`, under [Body-bearing and body-less declarations](../../computer/khayyam/khayyam.md#body-bearing-and-body-less-declarations): "When the receiver is a concrete capsule (`cp`), a body-less method signals to the compiler that the implementation will be provided externally during the linking phase"; `:79` gives the other case, the contract form on an `ab`, where "The implementation is provided by each capsule that implements the abstraction".
 - The protocol permits all three packagings and names one as the common denominator. `modules/process/control-flow/control-flow.md:32`: "A realization may package these operations as library methods, compiler intrinsics, or another explicit mechanism … Across realizations, the common denominator is the branch-grouping primitive, not how a particular library or compiler drives it." `:124` says a realization "can provide low-level compiler-intrinsic jump methods for repetition and use its collection-iteration contract", and `:134` makes a jump "exactly as valid, and exactly as unprivileged, as an `IF`/`ELSE` pair", governable by a Linter rather than the grammar.
-- The one measurement declared it, as a body-less method on a concrete capsule. `bundles/khayyam/targets/js/test/emit.test.ts:23` reads `tp Drive mt (Flow) (condition Condition, branch Scope) ()` with no body; the stored representation at `bundles/khayyam/targets/js/build/.cache/modules_khayyam_targets_js_lib_control-flow.kh.json` records it as `"kind":"supplied"`; the two conditional methods are built on it at `bundles/khayyam/targets/js/test/emit.test.ts:35-43`.
+- The one measurement declared it, as a body-less method on a concrete capsule. `bundles/khayyam/targets/js/test/emit.test.ts:23` reads `tp Drive mt (Flow) (Condition, Scope) ()` with no body; the stored representation at `bundles/khayyam/targets/js/build/.cache/modules_khayyam_targets_js_lib_control-flow.kh.json` records it as `"kind":"supplied"`; the two conditional methods are built on it at `bundles/khayyam/targets/js/test/emit.test.ts:35-43`.
 - What the host supplies under it was stated at the time. `bundles/khayyam/targets/js/target.changelog.md:113` records that the hosts "supply the jump, a condition the other way, and what a text can be asked, and nothing that decides what a branch means", and `:124` records that "A JavaScript implementation of the branch library was not kept … the answer is a Khayyam library, and only the jump under it comes from the host."
 - That unit is gone. `bundles/khayyam/targets/js/target.handoff.md:89` names "the jump this target's control-flow unit is built on", and `bundles/khayyam/targets/js/target.changelog.md:87-88` records the folder's removal, so what remains of it is a build product under `bundles/khayyam/targets/js/build/`.
 
@@ -467,11 +457,11 @@ The declarations below are in the tree as they stand. Every one of them is the w
 - `modules/process/operation/protocol/on-success.kh:3` — `tp OnSuccess ab`. No method, no `in`.
 - `modules/math/boolean/protocol/implies.kh` — `tp IMPLIES ab` (material IF THEN; Abbreviation Conditional).
 - `modules/math/boolean/protocol/boolean.kh` — `tp Boolean ab` composed of the connective set (`AND`, `OR`, `NOT`, `EXCEPT`, `XOR`, `NAND`, `NOR`, `XNOR`, `IMPLIES`, `Equivalence`, `Equal`); methods are realized on capsules such as `Bool`, not redeclared on the abstraction.
-- `modules/math/container/protocol/traversal.kh` — `tp Container_Traversal ab` and `tp Iteration mt (Container_Traversal) (startIndex ElementIndex, iterator Container_Iterate) (err)`. This is the repetition relation [`control-flow.md:83`](./control-flow.md#repetition) reuses, already carrying an `Error` output.
-- `modules/math/container/protocol/iterate.kh` — `tp Container_Iterate ab` and `tp Iterate mt (Container_Iterate) (index ElementIndex, el Container_Element) (err)`. Traversal that stops on error is `modules/math/container/protocol/traversal.kh`.
-- `modules/process/control-flow/protocol/if.kh:6` — `tp IF mt (CF) (condition Condition, execute labelType) (err Error) {}`, the folder's only non-empty method, with an `Error` inclusion at `:3` naming a path that declares nothing (see below).
+- `modules/math/container/protocol/traversal.kh` — `tp Container_Traversal ab` and `tp Iteration mt (Container_Traversal) (element_index, Container_Iterate) (err)`. This is the repetition relation [`control-flow.md:83`](./control-flow.md#repetition) reuses, already carrying an `Error` output.
+- `modules/math/container/protocol/iterate.kh` — `tp Container_Iterate ab` and `tp Iterate mt (Container_Iterate) (element_index, element) (err)`. Traversal that stops on error is `modules/math/container/protocol/traversal.kh`.
+- `modules/process/control-flow/protocol/if.kh:9` — `tp IF mt (CF) (bool, Scope) (Error)`, the current direct-Type declaration.
 - `modules/process/control-flow/protocol/panic-recovery.kh:3` — `tp RuntimePanicRecovery cp {}`, an empty capsule with no importer.
-- `modules/computer/runtime/protocol/stack.kh:5,8` — `tp Stack ab` and `tp RuntimeStack mt (Stack) () (s String)`, for panic tracing.
+- `modules/computer/runtime/protocol/stack.kh:5,8` — `tp Stack ab` and `tp RuntimeStack mt (Stack) () (str)`, for panic tracing.
 - Of the sixteen files under [`protocol/`](../protocol/), thirteen carry only the licence header; [`continue.kh:3-4`](../protocol/continue.kh) carries a note about which other languages spell the form and no declaration; [`panic-recovery.kh`](../protocol/panic-recovery.kh) declares the empty capsule above; [`if.kh`](../protocol/if.kh) is the one file that declares a method.
 
 One of those inclusions is a dead claim, measured rather than argued: [`protocol/if.kh:3`](../protocol/if.kh) reads `tp Error in "modules/process/error/error.kh"`, and `bundles/khayyam/khayyam.handoff.md` records that this file "is a Go source whose whole body sits inside a `TODO(go-migrate)` comment, so it declares nothing", that "**Two files name it**, not one: `modules/process/control-flow/protocol/if.kh:3` and `main.kh:3`", and that "About 130 name `modules/process/error/protocol/error.kh` … which one does declare `Error`".
@@ -485,12 +475,12 @@ Each item names the document and section that would have to carry the missing se
 4. `modules/process/control-flow/control-flow.md#error-propagation` requires a visible error path for every fallible operation and does not say whether a branch decision is one. `modules/process/process.md#failure` would not change — it already declines to decide — but `modules/process/error/error.md#multi-cause-returns` would have to say which class a failed decision returns if the answer is yes.
 5. `modules/process/control-flow/control-flow.md` still owes the full conditional-pair well-formedness contract and Halt semantics versus Error classes. `modules/process/error/error.md#optional-capability-interfaces` would change if the Halt topic names one of its dimensions.
 6. Material IF THEN versus progression is settled: Boolean owns `IMPLIES`; this module owns `Break`/`Continue`/`Return`/`Halt`. No catch-all `modules/math/logic/` remains.
-7. `modules/process/error/error.md:80-81` that wrote `OnTrue`/`OnFalse` on a `Boolean`-typed variable should use `True`/`False` receivers ([`true.kh`](../../math/boolean/primitive/true.kh) / [`false.kh`](../../math/boolean/primitive/false.kh)); those methods are not composed into `Boolean`.
+7. The Boolean algebra abstraction does not compose `OnTrue` or `OnFalse`; those operations remain on the `True` and `False` Variable Types.
 
 ### Implications
 If the questions above are answered in the direction their evidence points, four things follow that no session has yet recorded.
 
-- The first declaration in this module cannot be an Abstraction, because a member of the pair has to reach the branch body and no Abstraction may name one — a limit `modules/computer/khayyam/khayyam.md` states and the owner's ruling of 2026-10-02 confirms on the ground that a code scope is an implementation rather than an abstraction. It is not a shape `modules/process/control-flow/control-flow.md` compels: `:37` and `:59` both say a realization *may* express the dependency boundary, `:59` naming named scopes, explicit closures, and another mechanism as the ways to do it. The scope parameter's type is therefore still the critical path rather than a detail of one signature, because the pair must reach the scope by some mechanism and the language names none — and it is why the first and the eighth questions are the same decision wearing two hats.
+- The first declaration in this module cannot be an Abstraction, because a member of the pair has to reach the branch body and no Abstraction may name one — a limit `modules/computer/khayyam/khayyam.md` states and the owner's ruling of 2026-10-02 confirms on the ground that a code scope is an implementation rather than an abstraction. It is not a shape `modules/process/control-flow/control-flow.md` compels: `:37` and `:59` both say a realization *may* express the dependency boundary, `:59` naming named scopes, explicit closures, and another mechanism as the ways to do it. The Scope Type spelling is settled by the current direct-Type contract. Whether the pair's remaining protocol conditions can be met by an Abstraction is a separate question.
 - If the owner is a concrete capsule, an organization's own library cannot be mandated without the call sites changing, because a call names its owner type (`modules/computer/khayyam/khayyam.md`) and this toolchain resolves a call by the receiver's declared type and refuses an abstraction-typed receiver (`bundles/khayyam/targets/js/target.md:58`). That cost is the language's and the toolchain's. What `modules/process/control-flow/control-flow.md:130` states is that an organization may configure its Linter to mandate its own approved control-flow libraries, which is a claim about a library and about governance and is not conditioned on the owner's Type category. The measured shape at `bundles/khayyam/targets/js/test/emit.test.ts:18-20` is the capsule shape.
 - Three of the four declarations a conditional pair needs already exist in two other modules and one in a third. Under `modules/computer/khayyam/khayyam.md:62` and `bundles/khayyam/rules/qualified-names/qualified-names.md:23` one declaration survives and the others are deleted or moved, so the placement ruling is a change to files this module does not own — the propagation `control-flow.handoff.md:87` already names as unexamined.
 - The sources in this folder cannot be a starting point. [`protocol/if.kh:6`](../protocol/if.kh) binds three names that no declaration in this repository provides, and its `Error` inclusion at `:3` names a path that declares nothing; whichever question is answered first, that file is superseded by it rather than by this document.

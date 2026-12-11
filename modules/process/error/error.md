@@ -57,20 +57,14 @@ tp ErrStorageUnavailable cp {
 
 `Internal`, `Temporary`, and `Timeout` are independent dimensions — an error may be any combination of them, or none. This lets a circuit breaker, retry policy, or alerting system reason about a *class* of errors ("is this retryable?") without needing to enumerate every concrete `Type_Identifier`, while keeping this reasoning entirely opt-in per concrete error rather than a mandatory field every error must populate.
 
-A capability is an independent contract. A realization may express composition and inspection with its own type-system features; generic infrastructure then recognizes the capability on a received `Error` value. The following Khayyam source shows that realization pattern:
+A capability is an independent contract. A realization may express composition and inspection with its own type-system features; generic infrastructure then recognizes the capability on a received `Error` value. The following Khayyam declaration shows the direct Type references at this consumer boundary; branching on a capability result belongs to the Boolean and Control Flow contracts:
 
 ```khayyam
 tp IsTemporary ab
 
-tp IsTemporary mt (IsTemporary) () (yes Boolean)
+tp IsTemporary mt (IsTemporary) () (Boolean)
 
-tp Retry mt (SomeService) (req Request) (result Result) (err Error) {
-    tp temporaryErr vr { IsTemporary }
-    err.As(temporaryErr)()
-    temporaryErr.IsTemporary()(yes)
-    yes.OnTrue(WaitAndRetry)
-    yes.OnFalse(ReturnErr)
-}
+tp Retry mt (SomeService) (Request) (Result, Error)
 ```
 
 The point is that the dispatch is by *type*, not by string comparison or an enum field, and that a concrete error remains free to declare *none* of these capabilities when none apply.
@@ -83,16 +77,16 @@ A method that can fail in more than one way returns the `Error` abstraction; a m
 
 ```khayyam
 tp Decoder ab
-tp Decode mt (Decoder) (input Input) (result Output, err ErrMalformedInput)
+tp Decode mt (Decoder) (Input) (Output, ErrMalformedInput)
 
 tp Reader ab
-tp Read mt (Reader) (id Identifier) (result Record, err Error)
+tp Read mt (Reader) (Identifier) (Record, Error)
 ```
 
 `Decode` can fail in exactly one way (the input is malformed), so its error type is the concrete `ErrMalformedInput` — the caller can dispatch on the type directly and the realization's covariant-return support gives this no runtime cost. `Read`, by contrast, can fail for several distinct reasons (not found, storage unavailable, timeout, malformed data) and so returns the abstraction; the caller uses the realization's type inspection to recover the specific cause.
 
 ### Declining the error
-`err Error` stays in a shared abstraction's signature even where an implementation cannot fail, so that no implementation is written as if it alone existed. A caller that does not want the error passes the discard value this module provides: a variable, not a capsule, whose `Error` implementation takes what is written to it and keeps nothing. The abstraction is not bypassed, and the call says at its site that it takes no error. Every abstraction whose influenced output a caller may decline has its own module provide its own discard value in the same way; the compiler knows none of them ([Compiler → The compiler recognizes language primitives, not library names](../../computer/compiler/compiler.md#the-compiler-recognizes-language-primitives-not-library-names)). The discard value's name and file are not settled here.
+`Error` stays in a shared abstraction's output group even where an implementation cannot fail, so that no implementation is written as if it alone existed. A caller that does not want the error passes the discard value this module provides: a variable, not a capsule, whose `Error` implementation takes what is written to it and keeps nothing. The abstraction is not bypassed, and the call says at its site that it takes no error. Every abstraction whose influenced output a caller may decline has its own module provide its own discard value in the same way; the compiler knows none of them ([Compiler → The compiler recognizes language primitives, not library names](../../computer/compiler/compiler.md#the-compiler-recognizes-language-primitives-not-library-names)). The discard value's name and file are not settled here.
 
 ### Identity and equality
 Identity is the complete identifier exposed by [Type](../../computer/type/protocol/identifiers.kh), compared through the shared [identifier contract](../../identity/identifier/protocol/identifier.kh). `Error` does not declare an `Equivalence` method. A realization may provide a convenience comparison helper, such as an implementation-package-level `IsEqual`, where an explicit comparison is useful; the helper does not add a second identity source.
@@ -163,9 +157,9 @@ tp Err_TransactionTemporarilyUnavailable in "org/finance/errors/transaction_unav
 tp LE_TransactionFailure in "org/finance/log-events/transaction_failure-log_event.kh"
 tp StorageError in "org/storage/errors/storage-error.kh"
 
-tp RecordTransaction mt (TransactionService) (req TransactionRequest) (err Error) {
+tp RecordTransaction mt (TransactionService) (TransactionRequest) (Error) {
   tp storageErr vr { StorageError }
-  storage.Save(req.TransactionRecord)(storageErr)
+  storage.Save(TransactionRequest.TransactionRecord)(storageErr)
 
   storageErr.OnAbsent(TransactionSaved)
   tp TransactionSaved sc {
@@ -177,7 +171,7 @@ tp RecordTransaction mt (TransactionService) (req TransactionRequest) (err Error
       // 1. Capture: enrich the low-level error with all available context
       tp logEntry vr { LE_TransactionFailure }
       logEntry.From(storageErr)()
-      logEntry.AttachContext(self.ServerInstanceID, self.ConnectionID, req.TransactionID)()
+      logEntry.AttachContext(TransactionService.ServerInstanceID, TransactionService.ConnectionID, TransactionRequest.TransactionID)()
 
       // 2. Persist: emit to the logging sink, decoupled from the return path
       //    (if the log sink itself fails, that is a separate, lower-priority concern)
@@ -185,7 +179,7 @@ tp RecordTransaction mt (TransactionService) (req TransactionRequest) (err Error
 
       // 3. Re-express: return a new error appropriate to the caller (e.g. a GUI or upstream service)
       //    The caller never learns the cause was a storage connectivity failure
-      err.Clone(Err_TransactionTemporarilyUnavailable)()
+      Error.Clone(Err_TransactionTemporarilyUnavailable)()
   }
 }
 ```
@@ -212,7 +206,7 @@ A companion document specifying the concrete API of the recommended Memar loggin
 `Aliases` and `Abbreviation` are human-lookup conveniences only, never unique and never usable for dispatch or equality — `Type_Identifier` is the only identifier with that guarantee. A concrete, confirmed use case for `Aliases` on `Error` specifically: a support agent searching for an error by a user's vaguely-remembered wording over the phone.
 
 ### Error results and the absence of an error
-An `Error` value describes an error occurrence. A method that returns `err Error` may use the absence of that result to mean that no error occurred, but this is a convention of the method's result surface; it does not make an Error occurrence a Nil reference, Null optional value, or Empty object. Khayyam currently lacks a distinct result type that would make this outcome explicit. The archived Go implementation's `IsNil`, `IsNull`, and `IsEmpty` methods are legacy text, not requirements of the current Error contract.
+An `Error` value describes an error occurrence. A method whose output group includes `Error` may use the absence of that result to mean that no error occurred, but this is a convention of the method's result surface; it does not make an Error occurrence a Nil reference, Null optional value, or Empty object. Khayyam currently lacks a distinct result type that would make this outcome explicit. The archived Go implementation's `IsNil`, `IsNull`, and `IsEmpty` methods are legacy text, not requirements of the current Error contract.
 
 ### Implementation intent — tooling-facing, not a safety mechanism
 `Error` does not compose a domain-specific intent marker. A capsule that wants tooling to discover its intent to become an `Error` before it structurally qualifies implements [`DeclaredAbstractions`](../../computer/type-implements/protocol/implements.kh) and `Push`es `Error` into the influenced [`Abstractions`](../../computer/type-abstraction/protocol/abstractions.kh) slot, per [Intent via Type_Implementation_Intent](../../computer/type-implements/rules/intent-via-implements/intent-via-implements.md). The caller (or tooling) supplies that slot; the body does not construct it. `Push`'s `Error` path is typed like any other; tooling-facing bodies commonly hand [`VoidError`](./primitive/void-error.kh) when they disregard it.
@@ -226,8 +220,8 @@ tp ErrServiceNotFound cp {
     // ... other Error methods, possibly generated ...
 }
 
-tp DeclaredAbstractions mt (ErrServiceNotFound) () (abstractions Abstractions) {
-    abstractions.Push(Error)(VoidError)
+tp DeclaredAbstractions mt (ErrServiceNotFound) () (Abstractions) {
+    Abstractions.Push(Error)(VoidError)
 }
 ```
 
