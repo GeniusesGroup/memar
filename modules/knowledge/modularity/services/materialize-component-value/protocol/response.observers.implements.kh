@@ -6,7 +6,7 @@ tp Observer_Identifier in "modules/identity/identifier/protocol/identifier.obser
 tp Observer_Response_Materialize_Component_Value in "./response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Response_Materialize_Component_Value) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Response)(VoidError)
-	abstractions.Push(Observer_Identifier)(VoidError)
+tp DeclaredAbstractions mt (Observer_Response_Materialize_Component_Value) () (Abstractions) {
+	Abstractions.Push(Observer_Response)(VoidError)
+	Abstractions.Push(Observer_Identifier)(VoidError)
 }

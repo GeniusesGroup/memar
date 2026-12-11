@@ -6,7 +6,7 @@ tp Transform_Output_Component in "modules/mind/transform/services/transform/prot
 tp Observer_Request_Materialize_Component_Value in "./request.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_Materialize_Component_Value) () (abstractions Abstractions) {
-	abstractions.Push(Observer_Request)(VoidError)
-	abstractions.Push(Transform_Output_Component)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Materialize_Component_Value) () (Abstractions) {
+	Abstractions.Push(Observer_Request)(VoidError)
+	Abstractions.Push(Transform_Output_Component)(VoidError)
 }
