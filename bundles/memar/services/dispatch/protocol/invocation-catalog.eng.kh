@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Invocation_Catalog in "./invocation-catalog.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-mt Domain (self Invocation_Catalog) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memar Dispatch")(s, VoidError)
+mt Domain (Invocation_Catalog) () (str) {
+    CharacterRun_From.FromCharacterRun("Memar Dispatch")(str, VoidError)
 }
 
-mt Summary (self Invocation_Catalog) () (s String) {
-    CharacterRun_From.FromCharacterRun("Resolve release-fixed CLI and MCP aliases to exact handler registrations")(s, VoidError)
+mt Summary (Invocation_Catalog) () (str) {
+    CharacterRun_From.FromCharacterRun("Resolve release-fixed CLI and MCP aliases to exact handler registrations")(str, VoidError)
 }
 
-mt Overview (self Invocation_Catalog) () (s String) {
-    CharacterRun_From.FromCharacterRun("The catalog is a closed release table. Each route has one CLI alias, one MCP tool alias and one exact Handler_Registration. Validation refuses duplicate aliases within a face and any registration not present in the release registry. ResolveInvocation matches both face identity and alias. GetMCPToolCount and GetMCPToolAt expose that same table to tools/list; list output cannot introduce a call absent from dispatch. New routes are a release change, never caller registration.")(s, VoidError)
+mt Overview (Invocation_Catalog) () (str) {
+    CharacterRun_From.FromCharacterRun("The catalog is a closed release table. Each route has one CLI alias, one MCP tool alias and one exact Handler_Registration. Validation refuses duplicate aliases within a face and any registration not present in the release registry. ResolveInvocation matches both face identity and alias. GetMCPToolCount and GetMCPToolAt expose that same table to tools/list; list output cannot introduce a call absent from dispatch. New routes are a release change, never caller registration.")(str, VoidError)
 }
 
-mt UserActionNote (self Invocation_Catalog) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+mt UserActionNote (Invocation_Catalog) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-mt DevActionNote (self Invocation_Catalog) () (s String) {
-    CharacterRun_From.FromCharacterRun("Catalog routes reference the same Handler_Registration values held by Handler_Registry. The registration's canonical Service_Call_Name is never copied onto a route.")(s, VoidError)
+mt DevActionNote (Invocation_Catalog) () (str) {
+    CharacterRun_From.FromCharacterRun("Catalog routes reference one Handler_Registration metadata projection and never carry a handler. Handler_Registry selects its Service through the core Process Service_Invoker, which returns the stable registration token used across admission and invocation. The registration's canonical Service_Call_Name is never copied onto a route.")(str, VoidError)
 }

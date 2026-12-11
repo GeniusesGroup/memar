@@ -1,20 +1,20 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp MCP_Resident_Gateway in "./mcp-gateway.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-mt Domain (self MCP_Resident_Gateway) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memar MCP Resident Gateway")(s, VoidError)
+mt Domain (MCP_Resident_Gateway) () (str) {
+    CharacterRun_From.FromCharacterRun("Memar MCP Resident Gateway")(str, VoidError)
 }
 
-mt Summary (self MCP_Resident_Gateway) () (s String) {
-    CharacterRun_From.FromCharacterRun("The stable local MCP ingress and release gateway owned by the resident")(s, VoidError)
+mt Summary (MCP_Resident_Gateway) () (str) {
+    CharacterRun_From.FromCharacterRun("The stable local MCP ingress and release gateway owned by the resident")(str, VoidError)
 }
 
-mt Overview (self MCP_Resident_Gateway) () (s String) {
+mt Overview (MCP_Resident_Gateway) () (str) {
 	CharacterRun_From.FromCharacterRun("Agent applications connect to one authenticated loopback Streamable HTTP endpoint owned by the resident server. The same process accepts CLI socket calls and MCP HTTP calls, loads the handler catalog once, and owns service caches. It starts no backend child or per-request execution process. MCP transport requests are stateless JSON-RPC exchanges; request identity and session data stay on the invocation context.
 
-An installed release update changes MEMAR_APP/current. The next CLI, MCP or HTTP ingress detects a resident from an older release, asks it to stop, waits for accepted calls to drain, and starts the selected release. A request accepted by the old resident is never retried automatically because its effects may already have begun.")(s, VoidError)
+An installed release update changes MEMAR_APP/current. A successful CLI or stdio request delivers its response before the stable client drains and replaces the old resident. An HTTP request flushes its response before the gateway schedules replacement. The old resident stops accepting calls and drains accepted CLI and HTTP requests before the selected release starts. Handoff completes only when the shared locator names the selected release, its resident answers a ping, and the authenticated HTTP MCP route accepts requests; MCP registration points to that same endpoint. This happens as part of the update request, without requiring another ingress to warm the server. A request accepted by the old resident is never retried automatically because its effects may already have begun.")(str, VoidError)
 }
