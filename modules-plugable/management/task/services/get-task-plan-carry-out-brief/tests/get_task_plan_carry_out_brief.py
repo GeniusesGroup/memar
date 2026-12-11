@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for agency Plan_Carry_Out_Brief, realized in
-`modules-plugable/management/task/services/get_task_plan_carry_out_brief/get_task_plan_carry_out_brief.py`.
+"""Tests for the Task plan handoff brief, realized in
+`modules-plugable/management/task/services/get-task-plan-carry-out-brief/get_task_plan_carry_out_brief.py`.
 
     python modules-plugable/management/task/services/get-task-plan-carry-out-brief/tests/get_task_plan_carry_out_brief.py
 
