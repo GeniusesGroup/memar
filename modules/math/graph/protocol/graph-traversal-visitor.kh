@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Graph_Node in "./node.kh"
+tp Graph_Slice in "./slice.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp Graph_Traversal_Visitor ab
+
+tp VisitNode mt (Graph_Traversal_Visitor) (node Graph_Node) (bool, err)
+tp VisitSlice mt (Graph_Traversal_Visitor) (slice Graph_Slice) (bool, err)

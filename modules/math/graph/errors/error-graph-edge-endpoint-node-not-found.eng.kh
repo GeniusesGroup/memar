@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Error_Graph_EdgeEndpointNodeNotFound in "modules/math/graph/errors/error-graph-edge-endpoint-node-not-found.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Error_Graph_EdgeEndpointNodeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+tp Domain mt (Error_Graph_EdgeEndpointNodeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("Graph")(str, VoidError)
 }
 
-tp Summary mt (self Error_Graph_EdgeEndpointNodeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("An initialized Edge endpoint identifier is not a Node in this Graph.")(s, VoidError)
+tp Summary mt (Error_Graph_EdgeEndpointNodeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("An initialized Edge endpoint identifier is not a Node in this Graph.")(str, VoidError)
 }
 
-tp Overview mt (self Error_Graph_EdgeEndpointNodeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("AddEdge returns this error when an initialized source or target Node identifier is not a member of the same Graph. An uninitialized endpoint identifier returns Error_Graph_InvalidIdentifier. The rejected Edge insertion leaves the Graph unchanged.")(s, VoidError)
+tp Overview mt (Error_Graph_EdgeEndpointNodeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("AddEdge returns this error when an initialized source or target Node identifier is not a member of the same Graph. An uninitialized endpoint identifier returns Error_Graph_InvalidIdentifier. The rejected Edge insertion leaves the Graph unchanged.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Error_Graph_EdgeEndpointNodeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("Add both Nodes named by the initialized endpoint identifiers to this Graph, then retry the Edge insertion.")(s, VoidError)
+tp UserActionNote mt (Error_Graph_EdgeEndpointNodeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("Add both Nodes named by the initialized endpoint identifiers to this Graph, then retry the Edge insertion.")(str, VoidError)
 }
 
-tp DevActionNote mt (self Error_Graph_EdgeEndpointNodeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("Distinguish an initialized identifier missing from this Graph from an uninitialized identifier; use Error_Graph_InvalidIdentifier for the latter.")(s, VoidError)
+tp DevActionNote mt (Error_Graph_EdgeEndpointNodeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("Distinguish an initialized identifier missing from this Graph from an uninitialized identifier; use Error_Graph_InvalidIdentifier for the latter.")(str, VoidError)
 }

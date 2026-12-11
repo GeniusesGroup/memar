@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Graph_Edge_Records in "modules/math/graph/protocol/edge-records.observers.kh"
+
+tp Domain mt (Observer_Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph")(String, VoidError)
+}
+
+tp Summary mt (Observer_Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("Observes the finite Graph_Edge_Records value in a response")(String, VoidError)
+}
+
+tp Overview mt (Observer_Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("Get__Graph_Edge_Records returns detached incidence records. Page continuation belongs to the shared Pagination_Cursor_Response.")(String, VoidError)
+}
+
+tp UserActionNote mt (Observer_Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Observer_Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("The observer belongs to a response that supplies Graph_Edge_Records.")(String, VoidError)
+}

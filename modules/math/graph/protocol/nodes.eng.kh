@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Graph_Nodes in "modules/math/graph/protocol/nodes.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Graph_Nodes) () (s String) {
-    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+tp Domain mt (Graph_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("Graph")(str, VoidError)
 }
 
-tp Summary mt (self Graph_Nodes) () (s String) {
-    CharacterRun_From.FromCharacterRun("The finite set of Nodes belonging to a Graph.")(s, VoidError)
+tp Summary mt (Graph_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("The finite set of Nodes belonging to a Graph.")(str, VoidError)
 }
 
-tp Overview mt (self Graph_Nodes) () (s String) {
-    CharacterRun_From.FromCharacterRun("Membership is keyed by Graph_Node_Identifier. ContainsNode returns false for an uninitialized or absent identifier. GetNode refuses an uninitialized identifier with Error_Graph_InvalidIdentifier and an initialized identifier not in the set with Error_Graph_NodeNotFound. The set has no semantic order.")(s, VoidError)
+tp Overview mt (Graph_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("Membership is keyed by Graph_Node_Identifier. ContainsNode returns false for an uninitialized or absent identifier. GetNode refuses an uninitialized identifier with Error_Graph_InvalidIdentifier and an initialized identifier not in the set with Error_Graph_NodeNotFound. The set has no semantic order.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Graph_Nodes) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Graph_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Graph_Nodes) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp DevActionNote mt (Graph_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

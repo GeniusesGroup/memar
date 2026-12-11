@@ -4,4 +4,4 @@ tp Graph_Edge in "modules/math/graph/protocol/edge.kh"
 
 tp Observer_Edge ab
 
-tp GetEdge mt (self Observer_Edge) () (edge Graph_Edge)
+tp GetEdge mt (Observer_Edge) () (edge Graph_Edge)

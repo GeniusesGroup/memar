@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Graph_Edge_Record in "modules/math/graph/protocol/edge-record.observers.kh"
+
+tp Graph_Edge_Record ab {
+    Observer_Graph_Edge_Record
+}

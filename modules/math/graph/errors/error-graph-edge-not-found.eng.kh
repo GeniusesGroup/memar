@@ -1,25 +1,25 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Error_Graph_EdgeNotFound in "modules/math/graph/errors/error-graph-edge-not-found.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Error_Graph_EdgeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+tp Domain mt (Error_Graph_EdgeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("Graph")(str, VoidError)
 }
-tp Summary mt (self Error_Graph_EdgeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("The requested Edge is not a member of this Graph.")(s, VoidError)
-}
-
-tp Overview mt (self Error_Graph_EdgeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("A fallible Graph operation that requires a present Edge returns this error when the initialized Edge identifier is not in the Graph. ContainsEdge returns false for an absent identifier.")(s, VoidError)
+tp Summary mt (Error_Graph_EdgeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("The requested Edge is not a member of this Graph.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Error_Graph_EdgeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use the identifier of an Edge that belongs to this Graph.")(s, VoidError)
+tp Overview mt (Error_Graph_EdgeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("A fallible Graph operation that requires a present Edge returns this error when the initialized Edge identifier is not in the Graph. ContainsEdge returns false for an absent identifier.")(str, VoidError)
 }
 
-tp DevActionNote mt (self Error_Graph_EdgeNotFound) () (s String) {
-    CharacterRun_From.FromCharacterRun("Check graph membership before changing an Edge or one of its fields.")(s, VoidError)
+tp UserActionNote mt (Error_Graph_EdgeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("Use the identifier of an Edge that belongs to this Graph.")(str, VoidError)
+}
+
+tp DevActionNote mt (Error_Graph_EdgeNotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("Check graph membership before changing an Edge or one of its fields.")(str, VoidError)
 }

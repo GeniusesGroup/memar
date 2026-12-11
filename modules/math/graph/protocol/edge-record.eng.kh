@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph_Edge_Record in "modules/math/graph/protocol/edge-record.kh"
+
+tp Domain mt (Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph")(String, VoidError)
+}
+
+tp Summary mt (Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("One directed edge incidence with endpoint identifiers")(String, VoidError)
+}
+
+tp Overview mt (Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph_Edge_Record is a detached view of one directed Edge incidence. It provides the source and target Graph_Node_Identifiers and the Graph_Edge. It does not hydrate endpoint Nodes and holds no Graph or storage adapter handle. It is a Graph value shared by the core Graph query and consumers that need an Edge without endpoint details; it is not Graph_Slice, which contains both endpoint Nodes.")(String, VoidError)
+}
+
+tp UserActionNote mt (Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("Use this value when an edge query needs endpoint identity but not endpoint details.")(String, VoidError)
+}

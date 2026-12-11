@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Edge_Type in "modules/math/graph/protocol/edge-type.observers.kh"
+
+tp Domain mt (Observer_Edge_Type) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph")(String, VoidError)
+}
+
+tp Summary mt (Observer_Edge_Type) () (String) {
+    CharacterRun_From.FromCharacterRun("Optional Edge Type filter for the endpoint incidence query")(String, VoidError)
+}
+
+tp Overview mt (Observer_Edge_Type) () (String) {
+    CharacterRun_From.FromCharacterRun("Get__Edge_Type returns the Type_Identifier and a Boolean that states whether the filter was supplied. A valid identifier with no matching Edges returns an empty result.")(String, VoidError)
+}
+
+tp UserActionNote mt (Observer_Edge_Type) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Observer_Edge_Type) () (String) {
+    CharacterRun_From.FromCharacterRun("An absent filter is distinct from a valid all-zero Type_Identifier.")(String, VoidError)
+}

@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Graph_Outgoing_Slice_Visitor in "modules/math/graph/protocol/outgoing-slice-visitor.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Graph_Outgoing_Slice_Visitor) () (s String) {
-    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+tp Domain mt (Graph_Outgoing_Slice_Visitor) () (str) {
+    CharacterRun_From.FromCharacterRun("Graph")(str, VoidError)
 }
 
-tp Summary mt (self Graph_Outgoing_Slice_Visitor) () (s String) {
-    CharacterRun_From.FromCharacterRun("Receives outgoing Graph_Slice values during Graph traversal.")(s, VoidError)
+tp Summary mt (Graph_Outgoing_Slice_Visitor) () (str) {
+    CharacterRun_From.FromCharacterRun("Receives outgoing Graph_Slice values during Graph traversal.")(str, VoidError)
 }
 
-tp Overview mt (self Graph_Outgoing_Slice_Visitor) () (s String) {
-    CharacterRun_From.FromCharacterRun("Graph.VisitOutgoingSlices calls Visit once for each outgoing Graph_Slice, while the visitor asks to continue. Each slice supplies the source Node, edge identifier and fields, and target Node together. Returning visitNext=false with no Error stops traversal successfully. Returning an Error stops traversal and returns that same Error; earlier callback effects remain.")(s, VoidError)
+tp Overview mt (Graph_Outgoing_Slice_Visitor) () (str) {
+    CharacterRun_From.FromCharacterRun("Graph.VisitOutgoingSlices calls Visit once for each outgoing Graph_Slice, while the visitor asks to continue. Each slice supplies the source Node, edge identifier and fields, and target Node together. Returning visitNext=false with no Error stops traversal successfully. Returning an Error stops traversal and returns that same Error; earlier callback effects remain.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Graph_Outgoing_Slice_Visitor) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Graph_Outgoing_Slice_Visitor) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Graph_Outgoing_Slice_Visitor) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp DevActionNote mt (Graph_Outgoing_Slice_Visitor) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

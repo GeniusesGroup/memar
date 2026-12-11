@@ -1,12 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp Type in "modules/math/type/protocol/type.kh"
 tp Observer_Graph_Identifier in "modules/math/graph/protocol/graph-identifier.observers.kh"
 tp Observer_Graph_Nodes in "modules/math/graph/protocol/nodes.observers.kh"
 tp Observer_Graph_Edges in "modules/math/graph/protocol/edges.observers.kh"
 tp Graph_Outgoing_Slice_Visitor in "modules/math/graph/protocol/outgoing-slice-visitor.kh"
+tp Graph_Traversal_Visitor in "./graph-traversal-visitor.kh"
 tp Graph_Node in "modules/math/graph/protocol/node.kh"
 tp Graph_Node_Identifier in "modules/math/graph/protocol/node-identifier.kh"
 tp Graph_Nodes in "modules/math/graph/protocol/nodes.kh"
@@ -15,6 +15,11 @@ tp Graph_Slice in "modules/math/graph/protocol/slice.kh"
 tp Graph_Edge_Identifier in "modules/math/graph/protocol/edge-identifier.kh"
 tp Fields in "modules/math/type-field/protocol/fields.kh"
 tp Graph_Edges in "modules/math/graph/protocol/edges.kh"
+tp Graph_Edge_Records in "modules/math/graph/protocol/edge-records.kh"
+tp Graph_Revision in "modules/math/graph/protocol/graph-revision.kh"
+tp Graph_Endpoint_Edge_Query in "modules/math/graph/protocol/endpoint-edge-query.kh"
+tp Pagination_Cursor_Response in "modules/math/pagination/protocol/pagination-cursor-response.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Graph ab {
     Type
@@ -23,20 +28,14 @@ tp Graph ab {
     Observer_Graph_Edges
 }
 
-tp AddNode mt (self Graph) (node Graph_Node) (err Error)
-
-tp RemoveNode mt (self Graph) (identifier Graph_Node_Identifier) (err Error)
-
-tp AddEdge mt (self Graph) (slice Graph_Slice) (err Error)
-
-tp RemoveEdge mt (self Graph) (identifier Graph_Edge_Identifier) (err Error)
-
-tp GetSliceForEdge mt (self Graph) (identifier Graph_Edge_Identifier) (slice Graph_Slice, err Error)
-
-tp Adjacent mt (self Graph) (source Graph_Node_Identifier, target Graph_Node_Identifier) (adjacent Boolean, err Error)
-
-tp OutgoingNeighbors mt (self Graph) (source Graph_Node_Identifier) (nodes Graph_Nodes, err Error)
-
-tp VisitOutgoingSlices mt (self Graph) (source Graph_Node_Identifier, visitor Graph_Outgoing_Slice_Visitor) (err Error)
-
-tp SetEdgeFields mt (self Graph) (identifier Graph_Edge_Identifier, fields Fields) (err Error)
+tp AddNode mt (Graph) (Graph_Node) (Error)
+tp RemoveNode mt (Graph) (Graph_Node_Identifier) (Error)
+tp AddEdge mt (Graph) (Graph_Slice) (Error)
+tp RemoveEdge mt (Graph) (Graph_Edge_Identifier) (Error)
+tp GetSliceForEdge mt (Graph) (Graph_Edge_Identifier) (Graph_Slice, Error)
+tp Adjacent mt (Graph) (Graph_Node_Identifier, Graph_Node_Identifier) (bool, Error)
+tp OutgoingNeighbors mt (Graph) (Graph_Node_Identifier) (Graph_Nodes, Error)
+tp VisitOutgoingSlices mt (Graph) (Graph_Node_Identifier, Graph_Outgoing_Slice_Visitor) (Error)
+tp VisitAllNodesAndSlices mt (Graph) (Graph_Traversal_Visitor) (Error)
+tp List__Edges_By_Endpoint mt (Graph) (Graph_Endpoint_Edge_Query) (Graph_Edge_Records, Graph_Revision, Pagination_Cursor_Response, Error)
+tp SetEdgeFields mt (Graph) (Graph_Edge_Identifier, Fields) (Error)

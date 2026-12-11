@@ -5,8 +5,8 @@ tp Graph_Edge in "modules/math/graph/protocol/edge.kh"
 
 tp Graph_Slice ab
 
-tp GetSourceNode mt (self Graph_Slice) () (node Graph_Node)
+tp GetSourceNode mt (Graph_Slice) () (node Graph_Node)
 
-tp GetEdge mt (self Graph_Slice) () (edge Graph_Edge)
+tp GetEdge mt (Graph_Slice) () (edge Graph_Edge)
 
-tp GetTargetNode mt (self Graph_Slice) () (node Graph_Node)
+tp GetTargetNode mt (Graph_Slice) () (node Graph_Node)

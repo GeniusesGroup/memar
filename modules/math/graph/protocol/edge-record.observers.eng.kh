@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Graph_Edge_Record in "modules/math/graph/protocol/edge-record.observers.kh"
+
+tp Domain mt (Observer_Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph")(String, VoidError)
+}
+
+tp Summary mt (Observer_Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("Observes one detached edge incidence")(String, VoidError)
+}
+
+tp Overview mt (Observer_Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("Get__Source_Identifier, Get__Edge, and Get__Target_Identifier return the directed incidence's endpoint identifiers and Graph_Edge. The observer returns no endpoint Node or live Graph handle.")(String, VoidError)
+}
+
+tp UserActionNote mt (Observer_Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Observer_Graph_Edge_Record) () (String) {
+    CharacterRun_From.FromCharacterRun("The Graph_Edge_Record value owns these three observations.")(String, VoidError)
+}

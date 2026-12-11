@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp Graph_Edge_Record in "modules/math/graph/protocol/edge-record.kh"
+
+tp Graph_Edge_Records ab
+
+tp Get__Record mt (Graph_Edge_Records) (ElementIndex) (Graph_Edge_Record, Error)
+
+tp Get__Count mt (Graph_Edge_Records) () (NumberOfElement)

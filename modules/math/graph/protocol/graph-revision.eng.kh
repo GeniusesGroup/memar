@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph_Revision in "modules/math/graph/protocol/graph-revision.kh"
+
+tp Domain mt (Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph")(String, VoidError)
+}
+
+tp Summary mt (Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("Version of one Graph incarnation")(String, VoidError)
+}
+
+tp Overview mt (Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph_Revision identifies one coherent version of one Graph incarnation. Every accepted Graph mutation changes it. A new incarnation or a rebind under the same Graph_Identifier receives a revision that cannot resume a cursor from the earlier incarnation. ")(String, VoidError)
+}
+
+tp UserActionNote mt (Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("A paged Graph query returns the revision of its coherent view and binds its continuation to that revision.")(String, VoidError)
+}

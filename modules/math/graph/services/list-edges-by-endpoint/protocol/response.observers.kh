@@ -3,5 +3,4 @@
 tp List_Edges_By_Endpoint_Response in "./response.kh"
 
 tp Observer_Response_List_Edges_By_Endpoint ab
-
-tp GetResponse mt (self Observer_Response_List_Edges_By_Endpoint) () (value List_Edges_By_Endpoint_Response)
+tp GetResponse mt (Observer_Response_List_Edges_By_Endpoint) () (List_Edges_By_Endpoint_Response)

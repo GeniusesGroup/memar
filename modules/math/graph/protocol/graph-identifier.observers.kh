@@ -3,5 +3,4 @@
 tp Graph_Identifier in "modules/math/graph/protocol/graph-identifier.kh"
 
 tp Observer_Graph_Identifier ab
-
-tp GetGraphIdentifier mt (self Observer_Graph_Identifier) () (identifier Graph_Identifier)
+tp GetGraphIdentifier mt (Observer_Graph_Identifier) () (Graph_Identifier)

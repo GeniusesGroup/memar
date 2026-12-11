@@ -3,11 +3,14 @@
 tp Service in "modules/process/service/protocol/service.kh"
 tp Observer_Request_List_Edges_By_Endpoint in "./request.observers.kh"
 tp Observer_Response_List_Edges_By_Endpoint in "./response.observers.kh"
+tp Error_Graph_InvalidIdentifier in "modules/math/graph/errors/error-graph-invalid-identifier.kh"
+tp Error_Graph_NodeNotFound in "modules/math/graph/errors/error-graph-node-not-found.kh"
+tp Error_Graph_QueryUnavailable in "modules/math/graph/errors/error-graph-query-unavailable.kh"
 tp Error_Graph_QueryStale in "modules/math/graph/errors/error-graph-query-stale.kh"
 tp Error_Graph_QueryLimitInvalid in "modules/math/graph/errors/error-graph-query-limit-invalid.kh"
 
 tp List_Edges_By_Endpoint ab {
-	Service
-	Observer_Request_List_Edges_By_Endpoint
-	Observer_Response_List_Edges_By_Endpoint
+    Service
+    Observer_Request_List_Edges_By_Endpoint
+    Observer_Response_List_Edges_By_Endpoint
 }

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Graph_Revision in "modules/math/graph/protocol/graph-revision.observers.kh"
+
+tp Domain mt (Observer_Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph")(String, VoidError)
+}
+
+tp Summary mt (Observer_Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("Observes the Graph_Revision of one coherent Graph view")(String, VoidError)
+}
+
+tp Overview mt (Observer_Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("Get__Graph_Revision returns the revision of the Graph view represented by the response. A continuation is valid only for that Graph incarnation and revision.")(String, VoidError)
+}
+
+tp UserActionNote mt (Observer_Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Observer_Graph_Revision) () (String) {
+    CharacterRun_From.FromCharacterRun("Composed by the response of a versioned Graph query.")(String, VoidError)
+}

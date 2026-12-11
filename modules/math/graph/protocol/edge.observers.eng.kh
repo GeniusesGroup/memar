@@ -1,14 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Observer_Edge in "modules/math/graph/protocol/edge.observers.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Summary mt (self Observer_Edge) () (s String) {
-    CharacterRun_From.FromCharacterRun("Observer of a graph edge")(s, VoidError)
+tp Summary mt (Observer_Edge) () (str) {
+    CharacterRun_From.FromCharacterRun("Observer of a graph edge")(str, VoidError)
 }
 
-tp Overview mt (self Observer_Edge) () (s String) {
-    CharacterRun_From.FromCharacterRun("Observes a typed graph edge element. Its Type and instance Identifier are distinct values; endpoint structure is declared by the edge contract.")(s, VoidError)
+tp Overview mt (Observer_Edge) () (str) {
+    CharacterRun_From.FromCharacterRun("Observes a typed graph edge element. Its Type and instance Identifier are distinct values; endpoint structure is declared by the edge contract.")(str, VoidError)
 }

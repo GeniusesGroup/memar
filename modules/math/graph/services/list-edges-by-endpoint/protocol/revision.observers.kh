@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Graph_Query_Revision in "./revision.kh"
-
-tp Observer_Graph_Query_Revision ab
-
-tp GetRevision mt (self Observer_Graph_Query_Revision) () (revision Graph_Query_Revision)

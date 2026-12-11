@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph_Edge_Records in "modules/math/graph/protocol/edge-records.kh"
+
+tp Domain mt (Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph")(String, VoidError)
+}
+
+tp Summary mt (Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("Finite sequence of detached Graph_Edge_Record values")(String, VoidError)
+}
+
+tp Overview mt (Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph_Edge_Records contains one finite result set. Get__Count returns the number of records in this set. Get__Record uses a zero-based ElementIndex and returns Error when the index is at or above that count. This value contains no continuation token or traversal state.")(String, VoidError)
+}
+
+tp UserActionNote mt (Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Graph_Edge_Records) () (String) {
+    CharacterRun_From.FromCharacterRun("The edge query may return fewer records than the requested maximum.")(String, VoidError)
+}

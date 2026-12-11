@@ -10,15 +10,15 @@ Graph_Error = _graph.Graph_Error
 
 @dataclass(frozen=True)
 class List_Edges_By_Endpoint_Request:
-    graph_identifier: bytes
+    graph_identifier: bytes | None
     endpoint_identifier: bytes
     edge_type_identifier: bytes | None
     incoming: bool
     limit: int
     cursor: bytes | None = None
 
-    def GetGraphIdentifier(self) -> bytes:
-        return self.graph_identifier
+    def GetGraphIdentifierSelection(self) -> tuple[bytes | None, bool]:
+        return self.graph_identifier, self.graph_identifier is not None
 
     def GetNodeIdentifier(self) -> bytes:
         return self.endpoint_identifier
@@ -65,17 +65,34 @@ class List_Edges_By_Endpoint:
         return 'List Edges by Endpoint'
 
     def Do(self, request: List_Edges_By_Endpoint_Request) -> tuple[List_Edges_By_Endpoint_Response | None, Exception | None]:
+        request_identifiers_valid = False
         try:
-            if request.GetGraphIdentifier() != self.graph.GetGraphIdentifier():
-                raise Graph_Error('QueryStale', 'request names another Graph')
+            graph_identifier, selected = request.GetGraphIdentifierSelection()
+            if selected and (type(graph_identifier) is not bytes or len(graph_identifier) != 16):
+                raise Graph_Error('InvalidIdentifier', 'Graph_Identifier must be 16 bytes')
+            endpoint_identifier = request.GetNodeIdentifier()
+            if type(endpoint_identifier) is not bytes or len(endpoint_identifier) != 16:
+                raise Graph_Error('InvalidIdentifier', 'Graph_Node_Identifier must be 16 bytes')
             edge_type, given = request.GetEdgeType()
+            if given and (type(edge_type) is not bytes or len(edge_type) != 16):
+                raise Graph_Error('InvalidIdentifier', 'Type_Identifier must be 16 bytes')
+            request_identifiers_valid = True
+            if selected and graph_identifier != self.graph.GetGraphIdentifier():
+                raise Graph_Error('QueryUnavailable', 'selected Graph is not invocation-bound')
             cursor, has_cursor = request.GetCursor()
-            page = self.graph.ListEdgesByEndpoint(request.GetNodeIdentifier(), edge_type if given else None,
+            page = self.graph.ListEdgesByEndpoint(endpoint_identifier, edge_type if given else None,
                                                   request.GetIncoming(), request.GetLimit(),
                                                   cursor if has_cursor else None)
             return List_Edges_By_Endpoint_Response(page.records, page.revision, page.next_cursor), None
+        except Graph_Error as refused:
+            public_codes = {'NodeNotFound', 'QueryLimitInvalid', 'QueryStale', 'QueryUnavailable'}
+            if refused.code in public_codes or (refused.code == 'InvalidIdentifier' and not request_identifiers_valid):
+                reason = refused
+            else:
+                reason = Graph_Error('QueryUnavailable', refused.detail)
+            return None, List_Edges_By_Endpoint_Handler_Error(reason)
         except Exception as refused:
-            return None, List_Edges_By_Endpoint_Handler_Error(refused)
+            return None, List_Edges_By_Endpoint_Handler_Error(Graph_Error('QueryUnavailable', str(refused)))
 
     def Process(self, socket: Any, request: List_Edges_By_Endpoint_Request) -> tuple[List_Edges_By_Endpoint_Response | None, Exception | None]:
         del socket

@@ -2,16 +2,18 @@
 
 tp Type in "modules/math/type/protocol/type.kh"
 tp Type_Identifier in "modules/math/type/protocol/identifier.kh"
-tp Fields in "modules/math/type-field/protocol/fields.kh"
-tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+tp Field in "modules/math/type-field/protocol/field.kh"
+tp Codec in "modules/computer/codec/codec/protocol/codec.kh"
+tp formatName in "modules/computer/codec/codec/primitive/format-name.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
 
 tp Graph_Runtime_Bindings ab
 
-tp ResolveType mt (self Graph_Runtime_Bindings) (identifier Type_Identifier) (type Type, err Error)
+tp ResolveType mt (Graph_Runtime_Bindings) (Type_Identifier) (Type, err)
 
-tp NewValue mt (self Graph_Runtime_Bindings) (type Type) (value Any, err Error)
+tp NewField mt (Graph_Runtime_Bindings) (Type) (Field, err)
 
-tp EncodeFields mt (self Graph_Runtime_Bindings) (fields Fields) (encoded Computer_Buffer, err Error)
+tp GetWriteCodec mt (Graph_Runtime_Bindings) (Field) (formatName, Codec, err)
 
-tp DecodeFields mt (self Graph_Runtime_Bindings) (encoded Computer_Buffer) (fields Fields, err Error)
+tp GetReadCodec mt (Graph_Runtime_Bindings) (Field, formatName) (Codec, err)

@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp Graph_Identifier in "modules/math/graph/protocol/graph-identifier.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
+tp Graph_Identifiers ab
+
+tp GetGraphIdentifier mt (Graph_Identifiers) (ElementIndex) (Graph_Identifier, Error)
+
+tp GetCount mt (Graph_Identifiers) () (NumberOfElement)

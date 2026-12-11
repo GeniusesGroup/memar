@@ -5,10 +5,10 @@ tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-fr
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Error_Graph_QueryLimitInvalid in "modules/math/graph/errors/error-graph-query-limit-invalid.kh"
 
-tp Domain mt (self Error_Graph_QueryLimitInvalid) () (s String) {
-	CharacterRun_From.FromCharacterRun("Graph query page limit is invalid.")(s, VoidError)
+tp Domain mt (Error_Graph_QueryLimitInvalid) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph query page limit is invalid.")(String, VoidError)
 }
 
-tp Summary mt (self Error_Graph_QueryLimitInvalid) () (s String) {
-	CharacterRun_From.FromCharacterRun("The page limit must be between 1 and 256, inclusive.")(s, VoidError)
+tp Summary mt (Error_Graph_QueryLimitInvalid) () (String) {
+    CharacterRun_From.FromCharacterRun("The page limit must be between 1 and 256, inclusive.")(String, VoidError)
 }

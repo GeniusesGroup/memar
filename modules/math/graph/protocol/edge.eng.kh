@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Graph_Edge in "modules/math/graph/protocol/edge.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Graph_Edge) () (s String) {
-    CharacterRun_From.FromCharacterRun("Graph")(s, VoidError)
+tp Domain mt (Graph_Edge) () (str) {
+    CharacterRun_From.FromCharacterRun("Graph")(str, VoidError)
 }
 
-tp Summary mt (self Graph_Edge) () (s String) {
-    CharacterRun_From.FromCharacterRun("An independently identified edge value carrying a Fields collection of typed runtime values. Its ordered endpoints are held by its containing Graph as incidence data, not by the edge value.")(s, VoidError)
+tp Summary mt (Graph_Edge) () (str) {
+    CharacterRun_From.FromCharacterRun("An independently identified edge value carrying a Fields collection of typed runtime values. Its ordered endpoints are held by its containing Graph as incidence data, not by the edge value.")(str, VoidError)
 }
 
-tp Overview mt (self Graph_Edge) () (s String) {
-    CharacterRun_From.FromCharacterRun("A Graph_Edge has an independent, stable Graph_Edge_Identifier while it belongs to a Graph. The edge value has its nominal Type identity separately; the Type_Identifier identifies that Type, not this edge instance. Its Fields collection carries zero or more typed values, each with the Type_Identifier of its own Variable Type. Graph stores and returns the complete collection without assigning a separate identity to each member. The containing Graph relates the edge identity to its ordered endpoint Nodes through a Graph_Slice; endpoint identities are not properties of the Graph_Edge value itself.")(s, VoidError)
+tp Overview mt (Graph_Edge) () (str) {
+    CharacterRun_From.FromCharacterRun("A Graph_Edge has an independent, stable Graph_Edge_Identifier while it belongs to a Graph. The edge value has its nominal Type identity separately; the Type_Identifier identifies that Type, not this edge instance. Its Fields collection carries zero or more typed values, each with the Type_Identifier of its own Variable Type. Graph stores and returns the complete collection without assigning a separate identity to each member. The containing Graph relates the edge identity to its ordered endpoint Nodes through a Graph_Slice; endpoint identities are not properties of the Graph_Edge value itself.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Graph_Edge) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Graph_Edge) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Graph_Edge) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp DevActionNote mt (Graph_Edge) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

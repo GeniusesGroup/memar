@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Graph_Identifier in "modules/math/graph/protocol/graph-identifier.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+tp Observer_Graph_Identifier_Selection ab
+
+tp Get__Graph_Identifier_Selection mt (Observer_Graph_Identifier_Selection) () (identifier Graph_Identifier, given Boolean)

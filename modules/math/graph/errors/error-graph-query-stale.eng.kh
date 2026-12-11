@@ -5,6 +5,10 @@ tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-fr
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Error_Graph_QueryStale in "modules/math/graph/errors/error-graph-query-stale.kh"
 
-tp Domain mt (self Error_Graph_QueryStale) () (s String) {
-	CharacterRun_From.FromCharacterRun("Graph query cursor is stale because the Graph changed after its first page.")(s, VoidError)
+tp Domain mt (Error_Graph_QueryStale) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph query continuation cannot be used for the current Graph view.")(String, VoidError)
+}
+
+tp Summary mt (Error_Graph_QueryStale) () (String) {
+    CharacterRun_From.FromCharacterRun("The cursor is malformed, belongs to another Graph query or source incarnation, or refers to a changed query view. Restart from the first page.")(String, VoidError)
 }

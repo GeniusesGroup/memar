@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Graph_Revision in "modules/math/graph/protocol/graph-revision.kh"
+
+tp Observer_Graph_Revision ab
+tp Get__Graph_Revision mt (Observer_Graph_Revision) () (Graph_Revision)

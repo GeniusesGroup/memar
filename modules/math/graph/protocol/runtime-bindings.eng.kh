@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Graph_Runtime_Bindings in "./runtime-bindings.kh"
+tp Graph_Runtime_Bindings in "modules/math/graph/protocol/runtime-bindings.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Graph_Runtime_Bindings) () (s String) {
-    CharacterRun_From.FromCharacterRun("Graph composition")(s, VoidError)
+tp Domain mt (Graph_Runtime_Bindings) () (str) {
+    CharacterRun_From.FromCharacterRun("Graph composition")(str, VoidError)
 }
 
-tp Summary mt (self Graph_Runtime_Bindings) () (s String) {
-    CharacterRun_From.FromCharacterRun("Composition bindings that resolve Graph Types and round-trip runtime Fields.")(s, VoidError)
+tp Summary mt (Graph_Runtime_Bindings) () (str) {
+    CharacterRun_From.FromCharacterRun("Composition bindings that resolve Graph Types and round-trip runtime Fields.")(str, VoidError)
 }
 
-tp Overview mt (self Graph_Runtime_Bindings) () (s String) {
-    CharacterRun_From.FromCharacterRun("ResolveType returns the canonical registered Type definition for a Type_Identifier; it does not construct a value. NewValue creates a fresh runtime value (Any) conforming to the supplied Type definition, independently of Type lookup. Graph stores each edge's Fields collection as opaque encoded bytes and delegates its interpretation to EncodeFields and DecodeFields; it does not inspect, reorder, or drop collection members. The composition binding persists each ordered value with its exact Type_Identifier, selected codec format, and encoded bytes. DecodeFields resolves each Type, calls NewValue to construct a fresh value, and decodes into that value without requiring a pre-existing receiver. Multiple formats may be registered for one Type. A binding must continue decoding formats it has written and return Error for an unknown Type, factory, codec, or format rather than dropping a member or returning an identifier-only shell.")(s, VoidError)
+tp Overview mt (Graph_Runtime_Bindings) () (str) {
+    CharacterRun_From.FromCharacterRun("ResolveType returns the canonical registered Type definition for a Type_Identifier. NewField creates a fresh Field of the supplied Variable Type with an accessible value ready for decoding. GetWriteCodec takes the Field instance, chooses a format for its declared parent Type and returns that format with a Codec bound to the value exposed by that Field. GetReadCodec takes the fresh Field instance and the format recorded for that member and returns the matching Codec bound to that Field's value. The binding verifies the Field's Variable Type, its declared parent Type and its exposed value's Type before supplying either Codec. Each Codec is bound only to the supplied Field: Encode observes only that Field's value, and Decode changes only that Field's value. Decoding never mutates another Field, a previously published value, or mutable value state shared with another Field. Each reconstructed mutable Field value is isolated from the mutable value state of every other Field. Multiple formats may be retained for one value Type, and the realization must retain access to the readers of formats it has written. The realization stores each Field's Variable Type_Identifier, selected formatName and encoded value bytes. It owns the collection framing and graph topology encoding. An unavailable factory or Codec, an inconsistent Type, or a malformed member refuses the operation.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Graph_Runtime_Bindings) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Graph_Runtime_Bindings) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Graph_Runtime_Bindings) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp DevActionNote mt (Graph_Runtime_Bindings) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

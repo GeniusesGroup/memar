@@ -4,4 +4,4 @@ tp Graph_Edge_Identifier in "modules/math/graph/protocol/edge-identifier.kh"
 
 tp Observer_Graph_Edge_Identifier ab
 
-tp GetEdgeIdentifier mt (self Observer_Graph_Edge_Identifier) () (identifier Graph_Edge_Identifier)
+tp GetEdgeIdentifier mt (Observer_Graph_Edge_Identifier) () (identifier Graph_Edge_Identifier)

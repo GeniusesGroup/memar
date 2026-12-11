@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph_Identifiers in "modules/math/graph/protocol/identifiers.kh"
+
+tp Domain mt (Graph_Identifiers) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph_Identifiers is one detached page of Graph identifiers. GetCount returns the number of entries in this page. GetGraphIdentifier returns the typed Graph_Identifier at the requested zero-based page index. Index zero is the first identifier; indexes at or above GetCount return Error. The page contains no live Graph or adapter handle.")(String, VoidError)
+}
+
+tp Summary mt (Graph_Identifiers) () (String) {
+    CharacterRun_From.FromCharacterRun("A detached page of graph identities.")(String, VoidError)
+}

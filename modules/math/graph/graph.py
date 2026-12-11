@@ -126,7 +126,7 @@ class Graph_Store:
     def __init__(self, store: Any, graph_identifier: bytes, runtime_bindings: Any) -> None:
         self._check_identifier(graph_identifier, 'Graph_Identifier')
         if runtime_bindings is None or not all((callable(getattr(runtime_bindings, name, None)) or callable(getattr(runtime_bindings, alt, None))
-                                                 for name, alt in (('resolve_type', 'ResolveType'), ('new_value', 'NewValue'), ('encode_fields', 'EncodeFields'), ('decode_fields', 'DecodeFields')))):
+                                                 for name, alt in (('resolve_type', 'ResolveType'), ('new_field', 'NewField'), ('get_write_codec', 'GetWriteCodec'), ('get_read_codec', 'GetReadCodec')))):
             raise Graph_Error('RuntimeBindingsUnavailable')
         if _store.Capability.ATOMIC_BATCH not in store.capabilities or not store.parameters.compare_and_write:
             raise Graph_Error('StoreNeedsAtomicBatch')
@@ -216,37 +216,25 @@ class Graph_Store:
         return value
 
     def _encode_fields(self, fields: Any) -> bytes:
-        encoder = getattr(self._runtime, 'encode_fields', None) or getattr(self._runtime, 'EncodeFields', None)
-        if not callable(encoder):
-            raise Graph_Error('RuntimeBindingsUnavailable', 'Graph Runtime Bindings has no EncodeFields')
+        codec_support = import_module('modules-plugable.math.graph.typed_fields')
         try:
-            value = encoder(fields)
-        except Graph_Error:
-            raise
+            value = codec_support._Graph_Typed_Fields_Codecs.encode_bound_fields(fields, self._runtime)
         except Exception as error:
             raise Graph_Error('FieldsInvalid', str(error))
-        if isinstance(value, tuple):
-            if len(value) != 2 or value[1] is not None:
-                raise Graph_Error('FieldsInvalid', repr(value[1] if len(value) > 1 else value))
-            value = value[0]
+        if isinstance(value, codec_support.Refused):
+            raise Graph_Error('FieldsInvalid', repr(value))
         if type(value) is not bytes:
-            raise Graph_Error('FieldsInvalid', 'EncodeFields must return bytes')
+            raise Graph_Error('FieldsInvalid', 'Field Codec framing must return bytes')
         return value
 
     def _decode_fields(self, encoded: bytes) -> Any:
-        decoder = getattr(self._runtime, 'decode_fields', None) or getattr(self._runtime, 'DecodeFields', None)
-        if not callable(decoder):
-            raise Graph_Error('RuntimeBindingsUnavailable', 'Graph Runtime Bindings has no DecodeFields')
+        codec_support = import_module('modules-plugable.math.graph.typed_fields')
         try:
-            values = decoder(encoded)
+            values = codec_support._Graph_Typed_Fields_Codecs.decode_bound_fields(encoded, self._runtime)
         except Exception as error:
             raise Graph_Error('FieldsUnavailable', str(error))
-        if isinstance(values, (Refused, Unavailable)):
+        if isinstance(values, (codec_support.Refused, Refused, Unavailable)):
             raise Graph_Error('FieldsUnavailable', repr(values))
-        if isinstance(values, tuple) and len(values) == 2 and isinstance(values[1], BaseException):
-            raise Graph_Error('FieldsUnavailable', repr(values[1]))
-        if isinstance(values, tuple) and len(values) == 2 and values[1] is None:
-            values = values[0]
         return values
 
     def _node_from_record(self, identifier: bytes, record: dict[str, Any]) -> Graph_Node:
@@ -550,6 +538,9 @@ class Graph_Store:
             cursor_graph, cursor_endpoint, cursor_incoming, cursor_type, cursor_revision, last_key = self._decode_cursor(cursor)
             if (cursor_graph, cursor_endpoint, cursor_incoming, cursor_type) != (self._graph_identifier, endpoint, incoming, edge_type):
                 raise Graph_Error('QueryStale', 'Graph edge cursor belongs to another query')
+            expected_anchor_prefix = (b'I' if incoming else b'O') + endpoint + (edge_type or b'')
+            if type(last_key) is not bytes or len(last_key) != 49 or not last_key.startswith(expected_anchor_prefix):
+                raise Graph_Error('QueryStale', 'Graph edge cursor anchor does not match its query')
         before, _ = self._revision()
         if cursor is not None and cursor_revision != before:
             raise Graph_Error('QueryStale', 'Graph changed after this cursor was issued')
@@ -560,34 +551,70 @@ class Graph_Store:
         lower = self._key(local_prefix)
         upper = _successor(lower)
         after = None if last_key is None else self._key(last_key)
-        addresses = self._store.list(from_=lower, to=upper, after=after, limit=limit + 1)
-        if isinstance(addresses, (Refused, Unavailable)):
-            raise Graph_Error('StoreUnavailable', repr(addresses))
-        if not isinstance(addresses, tuple) or any(not address.startswith(lower) or len(address) != len(lower) + (0 if edge_type is not None else _ID_LENGTH) + _ID_LENGTH for address in addresses):
-            raise Graph_Error('StoreMalformed', 'Graph incidence query returned a malformed index')
         records: list[Graph_Edge_Record] = []
-        selected = addresses[:limit]
-        for address in selected:
-            marker = self._get(address)
-            if marker != b'\x01':
-                continue
-            edge_id = address[-_ID_LENGTH:]
-            record = self._read_edge(edge_id)
-            if record is None:
-                raise Graph_Error('StoreMalformed', 'active Graph incidence has no active Edge')
-            records.append(Graph_Edge_Record(
-                bytes.fromhex(record['source_identifier']),
-                self._edge_from_record(edge_id, record),
-                bytes.fromhex(record['target_identifier']),
-            ))
+        returned_keys: list[bytes] = []
+        has_more = False
+        scan_after = after
+        expected_length = len(lower) + (0 if edge_type is not None else _ID_LENGTH) + _ID_LENGTH
+        while True:
+            addresses = self._store.list(from_=lower, to=upper, after=scan_after, limit=limit + 1)
+            if isinstance(addresses, (Refused, Unavailable)):
+                raise Graph_Error('StoreUnavailable', repr(addresses))
+            if not isinstance(addresses, tuple):
+                raise Graph_Error('StoreMalformed', 'Graph incidence query did not return an address tuple')
+            if any(type(address) is not bytes or not address.startswith(lower) or len(address) != expected_length
+                   for address in addresses):
+                raise Graph_Error('StoreMalformed', 'Graph incidence query returned a malformed index')
+            if any(left >= right for left, right in zip(addresses, addresses[1:])):
+                raise Graph_Error('StoreMalformed', 'Graph incidence query returned unordered or duplicate addresses')
+            if scan_after is not None and any(address <= scan_after for address in addresses):
+                raise Graph_Error('StoreMalformed', 'Graph incidence query did not advance after its bound')
+            if not addresses:
+                break
+            for address in addresses:
+                scan_after = address
+                marker = self._get(address)
+                if marker == b'\x00' or marker is None:
+                    continue
+                if marker != b'\x01':
+                    raise Graph_Error('StoreMalformed', 'Graph incidence marker has an unknown value')
+                edge_id = address[-_ID_LENGTH:]
+                record = self._read_edge(edge_id)
+                if record is None:
+                    raise Graph_Error('StoreMalformed', 'active Graph incidence has no active Edge')
+                try:
+                    source_identifier = bytes.fromhex(record['source_identifier'])
+                    target_identifier = bytes.fromhex(record['target_identifier'])
+                    record_type_identifier = bytes.fromhex(record['type_identifier'])
+                except (KeyError, TypeError, ValueError) as error:
+                    raise Graph_Error('StoreMalformed', 'active Graph Edge has malformed identity fields') from error
+                if any(len(value) != _ID_LENGTH for value in
+                       (source_identifier, target_identifier, record_type_identifier)):
+                    raise Graph_Error('StoreMalformed', 'active Graph Edge has an invalid identifier length')
+                indexed_type_identifier = edge_type if edge_type is not None else address[-2 * _ID_LENGTH:-_ID_LENGTH]
+                indexed_endpoint_identifier = target_identifier if incoming else source_identifier
+                if (indexed_endpoint_identifier != endpoint or record_type_identifier != indexed_type_identifier
+                        or (edge_type is not None and record_type_identifier != edge_type)):
+                    raise Graph_Error('StoreMalformed', 'active Graph incidence does not match its Edge record')
+                edge_record = Graph_Edge_Record(
+                    source_identifier,
+                    self._edge_from_record(edge_id, record),
+                    target_identifier,
+                )
+                if len(records) == limit:
+                    has_more = True
+                    break
+                records.append(edge_record)
+                returned_keys.append(address)
+            if has_more or len(addresses) < limit + 1:
+                break
         after_revision, _ = self._revision()
         if before != after_revision:
             raise Graph_Error('QueryStale', 'Graph changed while assembling this page')
-        has_more = len(addresses) > limit
         next_cursor = None
-        if has_more and selected:
+        if has_more and returned_keys:
             next_cursor = self._cursor(self._graph_identifier, endpoint, incoming, edge_type,
-                                       before, selected[-1][len(self._prefix):])
+                                       before, returned_keys[-1][len(self._prefix):])
         return Graph_Edge_Page(tuple(records), before.to_bytes(8, 'big'), next_cursor)
 
     def _edge_index_addresses(self, incoming: bool, endpoint: bytes, edge_type: bytes | None=None) -> tuple[bytes, ...]:

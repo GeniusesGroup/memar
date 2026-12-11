@@ -3,5 +3,4 @@
 tp Graph_Node_Identifier in "modules/math/graph/protocol/node-identifier.kh"
 
 tp Observer_Graph_Node_Identifier ab
-
-tp GetGraphNodeIdentifier mt (self Observer_Graph_Node_Identifier) () (identifier Graph_Node_Identifier)
+tp GetGraphNodeIdentifier mt (Observer_Graph_Node_Identifier) () (Graph_Node_Identifier)

@@ -4,4 +4,4 @@ tp Graph_Nodes in "modules/math/graph/protocol/nodes.kh"
 
 tp Observer_Graph_Nodes ab
 
-tp GetGraphNodes mt (self Observer_Graph_Nodes) () (nodes Graph_Nodes)
+tp GetGraphNodes mt (Observer_Graph_Nodes) () (nodes Graph_Nodes)

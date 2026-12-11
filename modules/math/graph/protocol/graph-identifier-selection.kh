@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Graph_Identifier_Selection in "modules/math/graph/protocol/graph-identifier-selection.observers.kh"
+
+tp Graph_Identifier_Selection ab {
+    Observer_Graph_Identifier_Selection
+}

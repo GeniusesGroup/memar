@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Graph_Endpoint_Edge_Query in "modules/math/graph/protocol/endpoint-edge-query.observers.kh"
+
+tp Domain mt (Observer_Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph")(String, VoidError)
+}
+
+tp Summary mt (Observer_Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("Observes one Graph endpoint incidence query value")(String, VoidError)
+}
+
+tp Overview mt (Observer_Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("Get__Graph_Endpoint_Edge_Query returns the complete query selection, including shared Pagination_Cursor_Request.")(String, VoidError)
+}
+
+tp UserActionNote mt (Observer_Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Observer_Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("The Graph module owns the query value and its observer.")(String, VoidError)
+}

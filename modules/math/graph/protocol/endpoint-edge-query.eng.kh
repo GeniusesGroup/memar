@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph_Endpoint_Edge_Query in "modules/math/graph/protocol/endpoint-edge-query.kh"
+tp Graph_Node_Identifier in "modules/math/graph/protocol/node-identifier.kh"
+tp Type_Identifier in "modules/math/type/protocol/identifier.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Pagination_Cursor_Request in "modules/math/pagination/protocol/pagination-cursor-request.kh"
+
+tp Domain mt (Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph")(String, VoidError)
+}
+
+tp Summary mt (Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("Endpoint and pagination values for one structural Graph edge query")(String, VoidError)
+}
+
+tp Overview mt (Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("Composes the endpoint identity, optional Edge Type, direction and shared Pagination_Cursor_Request. An absent Edge Type is distinguished from a valid identifier by Observer_Edge_Type's presence Boolean. The endpoint, direction, filter, ordering, revision and Cursor together define one query scope.")(String, VoidError)
+}
+
+tp UserActionNote mt (Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Graph_Endpoint_Edge_Query) () (String) {
+    CharacterRun_From.FromCharacterRun("The shared Cursor is opaque here; Graph owns the query binding and freshness.")(String, VoidError)
+}

@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Graph_Node_Identifier in "modules/math/graph/protocol/node-identifier.kh"
+tp Graph_Edge in "modules/math/graph/protocol/edge.kh"
+
+tp Observer_Graph_Edge_Record ab
+
+tp Get__Source_Identifier mt (Observer_Graph_Edge_Record) () (Graph_Node_Identifier)
+tp Get__Edge mt (Observer_Graph_Edge_Record) () (Graph_Edge)
+tp Get__Target_Identifier mt (Observer_Graph_Edge_Record) () (Graph_Node_Identifier)
