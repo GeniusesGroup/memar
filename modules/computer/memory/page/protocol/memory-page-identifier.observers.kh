@@ -3,4 +3,4 @@
 tp Memory_Page_Identifier in "modules/computer/memory/page/protocol/memory-page-identifier.kh"
 
 tp Observer_Memory_Page_Identifier ab
-tp Get__Memory_Page_Identifier mt (Observer_Memory_Page_Identifier) () (identifier Memory_Page_Identifier)
+tp Get__Memory_Page_Identifier mt (Observer_Memory_Page_Identifier) () (Memory_Page_Identifier)

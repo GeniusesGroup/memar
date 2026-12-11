@@ -9,5 +9,5 @@ tp Observer_Memory_Page_Header ab {
     Observer_Memory_Page_Identifier
     Observer_Memory_Page_Format_Identifier
 }
-tp Get__Format_Revision mt (Observer_Memory_Page_Header) () (revision NumberOfElement)
-tp Get__Geometry mt (Observer_Memory_Page_Header) () (geometry Memory_Page_Geometry)
+tp Get__Format_Revision mt (Observer_Memory_Page_Header) () (NumberOfElement)
+tp Get__Geometry mt (Observer_Memory_Page_Header) () (Memory_Page_Geometry)

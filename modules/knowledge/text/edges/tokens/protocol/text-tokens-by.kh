@@ -12,8 +12,8 @@ tp Text_Tokens_By_Relation ab {
 	Details
 }
 
-tp GetLexicalModelIdentifier mt (Text_Tokens_By_Relation) () (id Lexical_Model_Identifier)
+tp GetLexicalModelIdentifier mt (Text_Tokens_By_Relation) () (Lexical_Model_Identifier)
 
-tp GetSourceVersion mt (Text_Tokens_By_Relation) () (version Text_Version)
+tp GetSourceVersion mt (Text_Tokens_By_Relation) () (Text_Version)
 
-tp GetTokens mt (Text_Tokens_By_Relation) () (tokens Text_Tokens)
+tp GetTokens mt (Text_Tokens_By_Relation) () (Text_Tokens)

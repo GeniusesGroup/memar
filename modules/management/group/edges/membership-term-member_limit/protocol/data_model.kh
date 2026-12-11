@@ -7,15 +7,15 @@ tp Observer_Time_Request in "modules/process/time/protocol/request.observers.kh"
 
 tp Observer_GroupMemberLimit_Minimum ab
 
-tp GetMinimum mt (Observer_GroupMemberLimit_Minimum) () (n W32)
+tp GetMinimum mt (Observer_GroupMemberLimit_Minimum) () (W32)
 
 tp Observer_GroupMemberLimit_Expected ab
 
-tp GetExpected mt (Observer_GroupMemberLimit_Expected) () (n W32)
+tp GetExpected mt (Observer_GroupMemberLimit_Expected) () (W32)
 
 tp Observer_GroupMemberLimit_Maximum ab
 
-tp GetMaximum mt (Observer_GroupMemberLimit_Maximum) () (n W32)
+tp GetMaximum mt (Observer_GroupMemberLimit_Maximum) () (W32)
 
 tp GroupMemberLimitDataModel ab {
 	Observer_Group_Identifier

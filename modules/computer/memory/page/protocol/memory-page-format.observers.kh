@@ -7,5 +7,5 @@ tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 tp Observer_Memory_Page_Format ab {
     Observer_Memory_Page_Format_Identifier
 }
-tp Get__Format_Revision mt (Observer_Memory_Page_Format) () (revision NumberOfElement)
-tp Get__Geometry mt (Observer_Memory_Page_Format) () (geometry Memory_Page_Geometry)
+tp Get__Format_Revision mt (Observer_Memory_Page_Format) () (NumberOfElement)
+tp Get__Geometry mt (Observer_Memory_Page_Format) () (Memory_Page_Geometry)

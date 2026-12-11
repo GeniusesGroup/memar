@@ -3,4 +3,4 @@
 tp Nand_Page_Geometry in "modules/computer/memory/nand-page/protocol/nand-page-geometry.kh"
 
 tp Observer_Nand_Page ab
-tp Get__Geometry mt (Observer_Nand_Page) () (geometry Nand_Page_Geometry)
+tp Get__Geometry mt (Observer_Nand_Page) () (Nand_Page_Geometry)

@@ -7,9 +7,9 @@ tp Memory_Page_Format in "modules/computer/memory/page/protocol/memory-page-form
 tp Volume_Byte_Addressable in "modules/computer/memory/volume/protocol/byte-addressable.kh"
 
 tp Observer_Memory_Page_Scan ab
-tp Get__Volume_Byte_Addressable mt (Observer_Memory_Page_Scan) () (volume Volume_Byte_Addressable)
-tp Get__Format mt (Observer_Memory_Page_Scan) () (format Memory_Page_Format)
-tp Get__Inspections mt (Observer_Memory_Page_Scan) () (inspections Memory_Page_Inspections)
-tp Get__Coverage_Complete mt (Observer_Memory_Page_Scan) () (complete Boolean)
-tp Get__Index_Rebuild_Inputs_Complete mt (Observer_Memory_Page_Scan) () (complete Boolean)
-tp Get__Interruption_Error mt (Observer_Memory_Page_Scan) () (error Error, given Boolean)
+tp Get__Volume_Byte_Addressable mt (Observer_Memory_Page_Scan) () (Volume_Byte_Addressable)
+tp Get__Format mt (Observer_Memory_Page_Scan) () (Memory_Page_Format)
+tp Get__Inspections mt (Observer_Memory_Page_Scan) () (Memory_Page_Inspections)
+tp Get__Coverage_Complete mt (Observer_Memory_Page_Scan) () (Boolean)
+tp Get__Index_Rebuild_Inputs_Complete mt (Observer_Memory_Page_Scan) () (Boolean)
+tp Get__Interruption_Error mt (Observer_Memory_Page_Scan) () (Error, Boolean)

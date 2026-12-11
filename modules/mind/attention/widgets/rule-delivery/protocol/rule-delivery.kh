@@ -11,4 +11,4 @@ tp Rule_Delivery ab {
 	Find_Rules
 }
 
-tp ForSubject mt (Rule_Delivery) (subject Text) (hits Rule_Hits, err)
+tp ForSubject mt (Rule_Delivery) (Text) (Rule_Hits, err)

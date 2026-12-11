@@ -3,4 +3,4 @@
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 
 tp Observer_Nand_Page_Geometry ab
-tp Get__Page_Octet_Count mt (Observer_Nand_Page_Geometry) () (count NumberOfElement)
+tp Get__Page_Octet_Count mt (Observer_Nand_Page_Geometry) () (NumberOfElement)

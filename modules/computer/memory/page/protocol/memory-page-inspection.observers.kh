@@ -6,6 +6,6 @@ tp Memory_Page in "modules/computer/memory/page/protocol/memory-page.kh"
 tp Memory_Page_Inspection_State in "modules/computer/memory/page/protocol/memory-page-inspection-state.kh"
 
 tp Observer_Memory_Page_Inspection ab
-tp Get__Page_Index mt (Observer_Memory_Page_Inspection) () (index ElementIndex)
-tp Get__Page_State mt (Observer_Memory_Page_Inspection) () (state Memory_Page_Inspection_State)
-tp Get__Memory_Page mt (Observer_Memory_Page_Inspection) () (page Memory_Page, given Boolean)
+tp Get__Page_Index mt (Observer_Memory_Page_Inspection) () (ElementIndex)
+tp Get__Page_State mt (Observer_Memory_Page_Inspection) () (Memory_Page_Inspection_State)
+tp Get__Memory_Page mt (Observer_Memory_Page_Inspection) () (Memory_Page, Boolean)

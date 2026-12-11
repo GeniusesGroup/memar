@@ -10,4 +10,4 @@ tp Methods ab {
 	FiniteContainer_NumberOfElement
 }
 
-tp GetElement mt (Methods) (offset ElementIndex) (method Method, err)
+tp GetElement mt (Methods) (ElementIndex) (Method, err)
