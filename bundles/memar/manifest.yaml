@@ -259,7 +259,6 @@ modules:
   - modules-plugable.management.task.services.depends
   - modules-plugable.management.task.services.depends_on
   - modules-plugable.management.task.services.ensure
-  - modules-plugable.management.task.services.fact_retry
   - modules-plugable.management.task.services.folder
   - modules-plugable.management.task.services.ids
   - modules-plugable.management.task.services.ids_source

@@ -3,8 +3,24 @@
 
 from __future__ import annotations
 from importlib import import_module
-change_fact = import_module('modules-plugable.management.task.services.fact_retry').change_fact
+from machine.console import fail
+
+_m_errors = import_module('modules-plugable.management.task.errors.errors')
+Task_Error_Changed = _m_errors.Task_Error_Changed
+Task_Error_WrittenByPredecessor = _m_errors.Task_Error_WrittenByPredecessor
+ATTEMPTS = 5
 
 
 def set_depends_on(store, project, task, depends_on) -> None:
-    change_fact(task, 'depends_on', lambda: store.read_depends_on(project, task), lambda value, version: store.replace_depends_on(project, task, value, version), lambda was: depends_on)
+    if depends_on is None:
+        return
+    for _ in range(ATTEMPTS):
+        _, version = store.read_depends_on(project, task)
+        try:
+            store.replace_depends_on(project, task, depends_on, version)
+            return
+        except Task_Error_Changed:
+            continue
+        except Task_Error_WrittenByPredecessor as refused:
+            fail(f'task {task} was written by the module {refused.writer}, which is EndOfLife; its successor is {refused.successor}. Convert this task with {refused.conversion} and ask again')
+    fail(f'the depends_on of task {task} kept changing while it was being rewritten, so nothing was written; try again')
