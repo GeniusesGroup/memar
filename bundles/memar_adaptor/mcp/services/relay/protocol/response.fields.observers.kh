@@ -3,5 +3,5 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Observer_MCP_Response_JSON_Text ab
-tp GetMCPResponseJSONText mt (self Observer_MCP_Response_JSON_Text) () (text String)
+tp GetMCPResponseJSONText mt (Observer_MCP_Response_JSON_Text) () (text String)
 

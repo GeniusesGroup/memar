@@ -4,4 +4,4 @@ tp Memar_View_Refresh in "bundles/memar/services/view/services/view-refresh.kh"
 
 tp Memar_View_Services ab
 
-tp GetRefresh mt (self Memar_View_Services) () (refresh Memar_View_Refresh)
+tp GetRefresh mt (Memar_View_Services) () (refresh Memar_View_Refresh)

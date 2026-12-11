@@ -11,7 +11,7 @@ tp Store_Filesystem_Parameters ab
 
 tp GetMemoryRoot mt (Store_Filesystem_Parameters) (class Record_Class) (root String)
 
-tp GetPartsFormatName mt (Store_Filesystem_Parameters) (class Record_Class) (name String)
+tp GetPartsFormatName mt (Store_Filesystem_Parameters) (Record_Class) (String)
 
 tp GetShardThreshold mt (Store_Filesystem_Parameters) (class Record_Class) (count W64, bool)
 

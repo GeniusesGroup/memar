@@ -3,4 +3,4 @@
 tp Memar_Release_Identifier in "bundles/memar/services/update/protocol/release-identifier.kh"
 
 tp Observer_Memar_Release_Identifier ab
-tp GetMemarReleaseIdentifier mt (self Observer_Memar_Release_Identifier) () (identifier Memar_Release_Identifier)
+tp GetMemarReleaseIdentifier mt (Observer_Memar_Release_Identifier) () (identifier Memar_Release_Identifier)

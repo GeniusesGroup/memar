@@ -4,6 +4,6 @@ tp Codec in "modules/computer/codec/codec/protocol/codec.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Observer_Dispatch_Handler_Error ab
-tp GetHandlerError mt (self Observer_Dispatch_Handler_Error) () (error Error)
-tp GetHandlerErrorCodec mt (self Observer_Dispatch_Handler_Error) () (codec Codec)
+tp GetHandlerError mt (Observer_Dispatch_Handler_Error) () (error Error)
+tp GetHandlerErrorCodec mt (Observer_Dispatch_Handler_Error) () (codec Codec)
 

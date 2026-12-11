@@ -8,5 +8,5 @@ tp Memar_Machine_File_Icon ab {
     Details
 }
 
-tp GetExtension mt (self Memar_Machine_File_Icon) () (extension File_Extension)
-tp GetIcon mt (self Memar_Machine_File_Icon) () (icon File_URI)
+tp GetExtension mt (Memar_Machine_File_Icon) () (extension File_Extension)
+tp GetIcon mt (Memar_Machine_File_Icon) () (icon File_URI)

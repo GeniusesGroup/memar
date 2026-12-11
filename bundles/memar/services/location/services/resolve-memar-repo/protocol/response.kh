@@ -7,4 +7,4 @@ tp Resolve_Memar_Repo_Response ab {
     Process_Response
 }
 
-tp GetMemarRepoDirectory mt (self Resolve_Memar_Repo_Response) () (directory Directory)
+tp GetMemarRepoDirectory mt (Resolve_Memar_Repo_Response) () (directory Directory)

@@ -4,4 +4,4 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp GitStore_SharedStore ab
 
-tp GetRemote mt (self GitStore_SharedStore) () (remote String)
+tp GetRemote mt (GitStore_SharedStore) () (remote String)

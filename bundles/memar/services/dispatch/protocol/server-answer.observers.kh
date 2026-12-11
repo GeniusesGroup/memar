@@ -4,4 +4,4 @@ tp Server_Answer in "./response.kh"
 tp Observer_Standard_Error_Text in "./response.kh"
 
 tp Observer_Server_Answer ab
-tp GetServerAnswer mt (self Observer_Server_Answer) () (answer Server_Answer)
+tp GetServerAnswer mt (Observer_Server_Answer) () (answer Server_Answer)

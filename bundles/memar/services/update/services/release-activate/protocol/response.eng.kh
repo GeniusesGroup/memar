@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Memar_Release_Activate_Response in "bundles/memar/services/update/services/release-activate/protocol/response.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Memar_Release_Activate_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+tp Domain mt (Memar_Release_Activate_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(str, VoidError)
 }
 
-tp Summary mt (self Memar_Release_Activate_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memar_Release_Activate_Response")(s, VoidError)
+tp Summary mt (Memar_Release_Activate_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Memar_Release_Activate_Response")(str, VoidError)
 }
 
-tp Overview mt (self Memar_Release_Activate_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("The response exposes the Memar_Release_Identifier named by MEMAR_APP/current after successful activation.")(s, VoidError)
+tp Overview mt (Memar_Release_Activate_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("The response exposes the Memar_Release_Identifier named by MEMAR_APP/current after successful activation.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Memar_Release_Activate_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Memar_Release_Activate_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Memar_Release_Activate_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("The identifier is returned only after the pointer update succeeds. Pointer write failures use the Service handler's Error result.")(s, VoidError)
+tp DevActionNote mt (Memar_Release_Activate_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("The identifier is returned only after the pointer update succeeds. Pointer write failures use the Service handler's Error result.")(str, VoidError)
 }

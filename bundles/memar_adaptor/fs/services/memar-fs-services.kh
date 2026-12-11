@@ -8,8 +8,8 @@ tp Memar_Fs_Commands in "bundles/memar_adaptor/fs/services/memar-fs-commands.kh"
 
 tp Memar_Fs_Services ab
 
-tp GetLink mt (self Memar_Fs_Services) () (link Memar_Fs_Link)
-tp GetTree mt (self Memar_Fs_Services) () (tree Memar_Fs_Tree)
-tp GetCopy mt (self Memar_Fs_Services) () (copy Memar_Fs_Copy)
-tp GetTrash mt (self Memar_Fs_Services) () (trash Memar_Fs_Trash)
-tp GetCommands mt (self Memar_Fs_Services) () (commands Memar_Fs_Commands)
+tp GetLink mt (Memar_Fs_Services) () (link Memar_Fs_Link)
+tp GetTree mt (Memar_Fs_Services) () (tree Memar_Fs_Tree)
+tp GetCopy mt (Memar_Fs_Services) () (copy Memar_Fs_Copy)
+tp GetTrash mt (Memar_Fs_Services) () (trash Memar_Fs_Trash)
+tp GetCommands mt (Memar_Fs_Services) () (commands Memar_Fs_Commands)

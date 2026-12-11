@@ -8,5 +8,5 @@ tp Memar_Machine_Resident_Locator ab {
     Details
 }
 
-tp GetCompiledLocator mt (self Memar_Machine_Resident_Locator) (root Directory) (locator File_URI)
-tp GetSourceLocator mt (self Memar_Machine_Resident_Locator) (root Directory) (locator File_URI)
+tp GetCompiledLocator mt (Memar_Machine_Resident_Locator) (root Directory) (locator File_URI)
+tp GetSourceLocator mt (Memar_Machine_Resident_Locator) (root Directory) (locator File_URI)

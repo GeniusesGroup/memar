@@ -23,7 +23,7 @@ tp Store_Filesystem_Adapter ab {
 
 tp GetMemoryRoot mt (Store_Filesystem_Adapter) () (root Directory)
 
-tp GetPartsFormat mt (Store_Filesystem_Adapter) () (codec Memory_Parts_Format)
+tp GetPartsFormat mt (Store_Filesystem_Adapter) () (Memory_Parts_Format)
 
 tp GetShardThreshold mt (Store_Filesystem_Adapter) () (count W64, bool)
 
@@ -31,13 +31,13 @@ tp GetShardPrefixLength mt (Store_Filesystem_Adapter) () (length NumberOfElement
 
 tp GetPath mt (Store_Filesystem_Adapter) () (path Store_Filesystem_Path)
 
-tp AddressBytes mt (Store_Filesystem_Adapter) (address MemoryAddress) (bytes Store_Filesystem_Address_Bytes, err)
+tp AddressBytes mt (Store_Filesystem_Adapter) (MemoryAddress) (Store_Filesystem_Address_Bytes, err)
 
-tp MemoryAddressFromBytes mt (Store_Filesystem_Adapter) (bytes Store_Filesystem_Address_Bytes) (address MemoryAddress, err)
+tp MemoryAddressFromBytes mt (Store_Filesystem_Adapter) (Store_Filesystem_Address_Bytes) (MemoryAddress, err)
 
 tp PathAddress mt (Store_Filesystem_Adapter) (bytes Store_Filesystem_Address_Bytes) (pathAddress Store_Filesystem_Address_Bytes, bool, err)
 
-tp FileAt mt (Store_Filesystem_Adapter) (address MemoryAddress) (file File, err)
+tp FileAt mt (Store_Filesystem_Adapter) (MemoryAddress) (File, err)
 
 tp Close mt (Store_Filesystem_Adapter) () ()
 

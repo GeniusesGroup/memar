@@ -5,6 +5,6 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Invocation_Route ab
 
-tp GetLegacyCLIWords mt (self Invocation_Route) () (words String)
-tp GetMCPToolAlias mt (self Invocation_Route) () (alias String)
-tp GetHandlerRegistration mt (self Invocation_Route) () (registration Handler_Registration)
+tp GetLegacyCLIWords mt (Invocation_Route) () (words String)
+tp GetMCPToolAlias mt (Invocation_Route) () (alias String)
+tp GetHandlerRegistration mt (Invocation_Route) () (registration Handler_Registration)

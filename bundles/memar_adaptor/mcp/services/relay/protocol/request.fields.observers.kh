@@ -3,8 +3,8 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Observer_MCP_Request_JSON_Text ab
-tp GetMCPRequestJSONText mt (self Observer_MCP_Request_JSON_Text) () (text String)
+tp GetMCPRequestJSONText mt (Observer_MCP_Request_JSON_Text) () (text String)
 
 tp Observer_MCP_Request_Identifier ab
-tp GetMCPRequestIdentifier mt (self Observer_MCP_Request_Identifier) () (identifier String)
+tp GetMCPRequestIdentifier mt (Observer_MCP_Request_Identifier) () (identifier String)
 

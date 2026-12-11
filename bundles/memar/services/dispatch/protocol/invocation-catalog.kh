@@ -10,6 +10,6 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 tp Invocation_Catalog ab
 
 tp ValidateCatalog mt (Invocation_Catalog) () (bool, err)
-tp ResolveInvocation mt (Invocation_Catalog) (selector Invocation_Selector) (route Invocation_Route, bool, err)
-tp GetMCPToolCount mt (Invocation_Catalog) () (count Unsigned)
-tp GetMCPToolAt mt (Invocation_Catalog) (index Unsigned) (route Invocation_Route, bool, err)
+tp ResolveInvocation mt (Invocation_Catalog) (Invocation_Selector) (Invocation_Route, bool, err)
+tp GetMCPToolCount mt (Invocation_Catalog) () (Unsigned)
+tp GetMCPToolAt mt (Invocation_Catalog) (Unsigned) (Invocation_Route, bool, err)

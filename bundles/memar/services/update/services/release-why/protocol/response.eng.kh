@@ -4,23 +4,24 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Memar_Release_Why_Response in "bundles/memar/services/update/services/release-why/protocol/response.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Memar_Release_Why_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memar Release")(s, VoidError)
+tp Domain mt (Memar_Release_Why_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Memar Release")(str, VoidError)
 }
 
-tp Summary mt (self Memar_Release_Why_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("A structured assessment of whether a newer Memar source file exists")(s, VoidError)
+tp Summary mt (Memar_Release_Why_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("A structured assessment of whether a newer Memar source file exists")(str, VoidError)
 }
 
-tp Overview mt (self Memar_Release_Why_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("HasInstalledRelease states whether MEMAR_APP/current names an installed release. InstalledReleaseIsCurrent is meaningful only when a release is installed. HasNewerSourceFile states whether the source inventory contains a file newer than the installed build. GetNewerSourceFileURI returns that file's filesystem-owned File_URI only when HasNewerSourceFile is true; otherwise its value has no meaning.")(s, VoidError)
+tp Overview mt (Memar_Release_Why_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("HasInstalledRelease states whether MEMAR_APP/current names an installed release. InstalledReleaseIsCurrent is meaningful only when a release is installed. HasNewerSourceFile states whether the source inventory contains a file newer than the installed build. GetNewerSourceFileURI returns that file's filesystem-owned File_URI only when HasNewerSourceFile is true; otherwise its value has no meaning.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Memar_Release_Why_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Memar_Release_Why_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Memar_Release_Why_Response) () (s String) {
-    CharacterRun_From.FromCharacterRun("State and source identity are separate values. The source file locator is File_URI, not a status string or a path encoded as String.")(s, VoidError)
+tp DevActionNote mt (Memar_Release_Why_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("State and source identity are separate values. The source file locator is File_URI, not a status string or a path encoded as String.")(str, VoidError)
 }

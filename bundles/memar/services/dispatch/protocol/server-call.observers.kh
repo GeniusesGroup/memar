@@ -3,4 +3,4 @@
 tp Server_Call in "./request.kh"
 
 tp Observer_Server_Call ab
-tp GetServerCall mt (self Observer_Server_Call) () (call Server_Call)
+tp GetServerCall mt (Observer_Server_Call) () (call Server_Call)

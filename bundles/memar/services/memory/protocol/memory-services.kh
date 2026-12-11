@@ -5,6 +5,6 @@ tp Memar_Memory_Open_Graph in "bundles/memar/services/memory/services/open-graph
 
 tp Memar_Memory_Services ab
 
-tp GetOpen mt (self Memar_Memory_Services) () (open Memar_Memory_Open)
+tp GetOpen mt (Memar_Memory_Services) () (open Memar_Memory_Open)
 
-tp GetOpenGraph mt (self Memar_Memory_Services) () (open Memar_Memory_Open_Graph)
+tp GetOpenGraph mt (Memar_Memory_Services) () (open Memar_Memory_Open_Graph)

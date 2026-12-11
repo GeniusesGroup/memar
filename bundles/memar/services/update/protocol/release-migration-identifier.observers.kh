@@ -3,4 +3,4 @@
 tp Memar_Release_Migration_Identifier in "bundles/memar/services/update/protocol/release-migration-identifier.kh"
 
 tp Observer_Memar_Release_Migration_Identifier ab
-tp GetMemarReleaseMigrationIdentifier mt (self Observer_Memar_Release_Migration_Identifier) () (identifier Memar_Release_Migration_Identifier)
+tp GetMemarReleaseMigrationIdentifier mt (Observer_Memar_Release_Migration_Identifier) () (identifier Memar_Release_Migration_Identifier)

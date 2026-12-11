@@ -3,5 +3,5 @@
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp MCP_Relay_Error_Response ab
-tp GetMCPRelayErrorJSONText mt (self MCP_Relay_Error_Response) () (text String)
+tp GetMCPRelayErrorJSONText mt (MCP_Relay_Error_Response) () (text String)
 

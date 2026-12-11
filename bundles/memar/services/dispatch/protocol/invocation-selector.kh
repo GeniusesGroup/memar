@@ -9,7 +9,7 @@ tp Invocation_Selector ab {
 }
 
 tp Observer_Invocation_Alias ab
-tp GetInvocationAlias mt (self Observer_Invocation_Alias) () (alias String)
+tp GetInvocationAlias mt (Observer_Invocation_Alias) () (alias String)
 
 tp Observer_Invocation_Face ab
-tp GetInvocationFace mt (self Observer_Invocation_Face) () (face Invocation_Face)
+tp GetInvocationFace mt (Observer_Invocation_Face) () (face Invocation_Face)

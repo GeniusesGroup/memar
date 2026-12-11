@@ -1,12 +1,18 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Invocation_Context in "./invocation_context.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Invocation_Context in "bundles/memar/services/dispatch/protocol/invocation_context.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-mt Summary (self Invocation_Context) () (s str) {
-	return "the request-owned environment and I/O values used for one invocation"
+tp Domain mt (Invocation_Context) () (str) {
+    CharacterRun_From.FromCharacterRun("Process invocation context")(str, VoidError)
 }
 
-mt Overview (self Invocation_Context) () (s str) {
-	return "Each invocation receives an immutable Invocation_Context with its own working directory, read-only environment, input, output, error and request-scoped cancellation event. Optional identity and session values are exposed with presence flags. The request owns this value; no invocation affinity to a child process is used. Services consume context values explicitly. Dispatch does not install them in process-wide cwd, environment or standard streams, so concurrent invocations cannot overwrite one another's context. The Python realization currently supplies an unset cancellation event: disconnect after acceptance does not set it, and cancellation works only where a handler checks the event. The local capability token authenticates the Memar client and handler effects run as the resident OS principal."
+tp Summary mt (Invocation_Context) () (str) {
+    CharacterRun_From.FromCharacterRun("Request-owned context for one selected service invocation")(str, VoidError)
 }
 
+tp Overview mt (Invocation_Context) () (str) {
+    CharacterRun_From.FromCharacterRun("Invocation_Context carries execution environment, input/output, session and cancellation metadata; it carries no User identity or policy decision. `Authenticated_Server_Call` separately requires a typed User identifier established by an Identity-owned flow. Identity owns the proof method: it may use a Certificate for an organizational relationship or a certificate-free user/device proof. Access Control separately decides whether the selected Service call is permitted; identity evidence is not itself policy permission. Dispatch consumes the required User identifier, binds the decision to the selected call, and invokes only after permission. This contract does not require TLS, a Certificate, or one particular authentication mechanism.")(str, VoidError)
+}

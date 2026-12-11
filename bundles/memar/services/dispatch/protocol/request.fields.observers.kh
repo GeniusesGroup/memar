@@ -4,8 +4,8 @@ tp Invocation_Context in "./invocation_context.kh"
 tp Invocation_Selector in "./invocation-selector.kh"
 
 tp Observer_Request_Invocation_Selector ab
-tp GetRequestInvocationSelector mt (self Observer_Request_Invocation_Selector) () (selector Invocation_Selector)
+tp GetRequestInvocationSelector mt (Observer_Request_Invocation_Selector) () (selector Invocation_Selector)
 
 tp Observer_Invocation_Context ab
-tp GetInvocationContext mt (self Observer_Invocation_Context) () (context Invocation_Context)
+tp GetInvocationContext mt (Observer_Invocation_Context) () (context Invocation_Context)
 
