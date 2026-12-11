@@ -80,6 +80,14 @@ Their supported representations also differ. The Go generator accepts selected f
 
 The current tests cover representative round-trips, selected field widths and byte orders, span bounds, Stack/Heap overlap, generated companion ownership, and Go generated-code type checking. They do not establish cross-language byte-for-byte compatibility, relative speed or output size, nor benchmark performance. No performance comparison is claimed here.
 
+### Khayyam's reference-oriented route
+
+Khayyam gives Syllab a path to expose a field as a reference into the same backing Computer_Buffer instead of first decoding the field into a separate language value. A fixed numeric field such as an int32 can use its compile-time Stack offset to identify its encoded byte span, just as a dynamic field uses its descriptor to identify Heap bytes. Dereferencing a numeric field still follows that Type's byte order and representation. A reference to encoded bytes is not automatically a native int32 pointer: alignment, host byte order, mutation, and the backing buffer's lifetime must agree before a target can provide that stronger form.
+
+This model can avoid decoding every field into an intermediate object graph; for dynamic values it can also avoid copying payload bytes into separate allocations. A fixed-width numeric value may still need to be loaded and interpreted when the caller uses it. When access stays near other fields in the same buffer, it can improve spatial locality and make cache-line reuse more likely. Cache residency and CPU performance depend on the target, layout, and access pattern; Syllab has no benchmark evidence for a hot-cache speedup yet.
+
+The Khayyam route's reference-based field access is a design advantage over the four native generators described above, which currently decode whole values and return materialized fields. It is not a claim that every other language is inherently unable to alias bytes: their available view and pointer forms differ, and a target still needs an implementation that preserves Syllab's bounds, type, byte-order, and lifetime contracts.
+
 ### Validation and direct-access costs
 
 Dynamic references introduce an extra lookup and a range check. Before following them, validation must use checked arithmetic, ensure that every referenced span fits the supplied buffer, and reject any Heap payload span that intersects the value's Stack span. A root Stack-length check alone cannot validate dynamic payload ranges or Stack/Heap separation.
