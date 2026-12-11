@@ -244,7 +244,7 @@ modules:
   - modules-plugable.mind.learning.services.capability_cache.capability_cache
   - modules-plugable.mind.attention.widgets.context_compose.context_compose
   - modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.new_chats_ask
-  - modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief
+  - modules-plugable.management.task.services.get_task_plan_carry_out_brief.get_task_plan_carry_out_brief
   - modules-plugable.management.task.widgets.questions_answer_brief.questions_answer_brief
   - modules-plugable.mind.attention.widgets.rule_delivery.rule_delivery
   - bundles.memar_adaptor.llm_cache.widgets.serialize_for_intelligence.serialize_for_intelligence

@@ -44,7 +44,7 @@ sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
 import shape
 new_chats = import_module('modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.new_chats_ask')
-brief_text = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief').brief_text
+brief_text = import_module('modules-plugable.management.task.services.get_task_plan_carry_out_brief.get_task_plan_carry_out_brief').brief_text
 FIRST, SECOND = ('20261016-T000000Z-1', '20261016-T000000Z-2')
 
 class Fixture(unittest.TestCase):

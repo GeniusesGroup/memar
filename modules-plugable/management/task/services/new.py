@@ -96,7 +96,7 @@ from modules.computer.software.services.project_find import add_project_flags, p
 from bundles.memar_adaptor.cli.call_names import call_of_module
 _m_status_face = import_module('modules-plugable.knowledge.label.status.services.status_of_thing')
 SET_STATUS_LINE = f"memar {call_of_module(_m_status_face.__name__, 'set')} ID WORD --project NAME"
-_m_plan_brief = plugable_load('management.task.widgets.plan_carry_out_brief.plan_carry_out_brief')
+_m_plan_brief = plugable_load('management.task.services.get_task_plan_carry_out_brief.get_task_plan_carry_out_brief')
 PLAN_BRIEF_COMMAND = _m_plan_brief.PLAN_BRIEF_COMMAND
 PLAN_BRIEF_CALL = call_of_module(_m_plan_brief.__name__, PLAN_BRIEF_COMMAND)
 brief_text = _m_plan_brief.brief_text

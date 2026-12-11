@@ -2,7 +2,7 @@
 
 tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
-tp Observer_Response_Compose_Plan_Carry_Out_Brief in "modules-plugable/management/task/widgets/plan_carry_out_brief/services/compose_plan_carry_out_brief/protocol/response.observers.kh"
+tp Observer_Response_Compose_Plan_Carry_Out_Brief in "modules-plugable/management/task/services/get-task-plan-carry-out-brief/protocol/response.observers.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 
 tp DeclaredAbstractions mt (Observer_Response_Compose_Plan_Carry_Out_Brief) () (abstractions Abstractions) {

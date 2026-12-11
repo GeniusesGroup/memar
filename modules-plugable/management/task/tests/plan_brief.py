@@ -5,7 +5,7 @@
 
     python modules-plugable/management/task/tests/plan_brief.py
 
-Composition is `modules-plugable/management/task/widgets/plan_carry_out_brief/`;
+Composition is `modules-plugable/management/task/services/get-task-plan-carry-out-brief/`;
 this file loads that suite so the prior path still runs the same checks.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ sys.path.insert(1, str(SCRIPTS))
 sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 BUDGET_SECONDS = 10
-_suite = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.tests.plan_carry_out_brief')
+_suite = import_module('modules-plugable.management.task.services.get_task_plan_carry_out_brief.tests.get_task_plan_carry_out_brief')
 
 def load_tests(loader, tests, pattern):
     return loader.loadTestsFromModule(_suite)

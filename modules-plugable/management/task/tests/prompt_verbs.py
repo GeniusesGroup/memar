@@ -38,7 +38,7 @@ sys.path.insert(2, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
 answering = import_module('modules-plugable.mind.attention.widgets.answer_context.answer_context')
 new_chats = import_module('modules-plugable.management.timeline.widgets.conversation.widgets.new_chats_ask.new_chats_ask')
-plan_brief = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief')
+plan_brief = import_module('modules-plugable.management.task.services.get_task_plan_carry_out_brief.get_task_plan_carry_out_brief')
 questions_brief = import_module('modules-plugable.management.task.widgets.questions_answer_brief.questions_answer_brief')
 LAUNCHER = SCRIPTS.parent / 'memar_adaptor' / 'cli' / 'memar'
 launcher = importlib.import_module('bundles.memar_adaptor.cli.router')

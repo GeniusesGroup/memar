@@ -2,9 +2,9 @@
 # For license and copyright information please see the LEGAL file in the code repository
 
 """Tests for agency Plan_Carry_Out_Brief, realized in
-`modules-plugable/management/task/widgets/plan_carry_out_brief/plan_carry_out_brief.py`.
+`modules-plugable/management/task/services/get_task_plan_carry_out_brief/get_task_plan_carry_out_brief.py`.
 
-    python modules-plugable/management/task/widgets/plan_carry_out_brief/tests/plan_carry_out_brief.py
+    python modules-plugable/management/task/services/get-task-plan-carry-out-brief/tests/get_task_plan_carry_out_brief.py
 
 The stable command face remains `memar task_get_task_plan_carry_out_brief`.
 That `new --parent` prints it is pinned in `task_new`'s suite.
@@ -47,7 +47,7 @@ sys.dont_write_bytecode = True
 from bundles.memar.services.dispatch.dispatch import InvocationContext
 from bundles.memar_adaptor.cli.derive import describer
 BUDGET_SECONDS = 10
-plan_brief = import_module('modules-plugable.management.task.widgets.plan_carry_out_brief.plan_carry_out_brief')
+plan_brief = import_module('modules-plugable.management.task.services.get_task_plan_carry_out_brief.get_task_plan_carry_out_brief')
 _m_task_location = import_module('modules-plugable.management.task.services.task_location')
 register = _m_task_location.register
 shape = import_module('modules-plugable.management.task.tests.shape')

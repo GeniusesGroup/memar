@@ -2,11 +2,11 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Compose_Plan_Carry_Out_Brief in "modules-plugable/management/task/widgets/plan_carry_out_brief/services/compose_plan_carry_out_brief/protocol/compose-plan-carry-out-brief.kh"
+tp Compose_Plan_Carry_Out_Brief in "modules-plugable/management/task/services/get-task-plan-carry-out-brief/protocol/compose-plan-carry-out-brief.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Compose_Plan_Carry_Out_Brief) () (str) {
-    CharacterRun_From.FromCharacterRun("Agency")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Task")(str, VoidError)
 }
 
 tp Name mt (Compose_Plan_Carry_Out_Brief) () (str) {
@@ -18,5 +18,5 @@ tp Summary mt (Compose_Plan_Carry_Out_Brief) () (str) {
 }
 
 tp Overview mt (Compose_Plan_Carry_Out_Brief) () (str) {
-    CharacterRun_From.FromCharacterRun("The request supplies an existing Task Identifier. The Widget returns the plan handoff brief as Text for the explicit task-intake flow. It does not create a Task or choose a Task from prompt content.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The request supplies a Task Identifier. The Service returns the plan handoff brief as Text for the explicit task-intake flow. It does not create a Task or choose a Task from prompt content.")(str, VoidError)
 }
