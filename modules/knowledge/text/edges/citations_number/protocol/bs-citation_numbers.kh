@@ -5,11 +5,11 @@ tp W64 in "modules/math/number/primitive/w64.kh"
 
 tp BS_TextCitationNumber_Request ab
 
-tp GetTextID mt (BS_TextCitationNumber_Request) () (id Text_Identifier)
+tp GetTextID mt (BS_TextCitationNumber_Request) () (Text_Identifier)
 
 tp BS_TextCitationNumber_Response ab
 
-tp GetBackLinksNumber mt (BS_TextCitationNumber_Response) () (n W64)
+tp GetBackLinksNumber mt (BS_TextCitationNumber_Response) () (W64)
 
 // TODO(go-migrate):
 /*

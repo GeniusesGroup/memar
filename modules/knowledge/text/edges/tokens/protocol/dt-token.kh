@@ -7,21 +7,21 @@ tp Token ab {
 	Field_TextID
 }
 
-tp GetTokenOffsetInSentence mt (Token) () (o W64)
+tp GetTokenOffsetInSentence mt (Token) () (W64)
 
-tp GetTokenOffsetInText mt (Token) () (o W64)
+tp GetTokenOffsetInText mt (Token) () (W64)
 
-tp GetOffsetInSentence mt (Token) () (o W64)
+tp GetOffsetInSentence mt (Token) () (W64)
 
-tp GetOffsetInText mt (Token) () (o W64)
+tp GetOffsetInText mt (Token) () (W64)
 
-tp GetWeight mt (Token) () (w W64)
+tp GetWeight mt (Token) () (W64)
 
-tp GetScoreInSentence mt (Token) () (s W64)
+tp GetScoreInSentence mt (Token) () (W64)
 
-tp GetScoreInText mt (Token) () (s W64)
+tp GetScoreInText mt (Token) () (W64)
 
-tp GetRankingScore mt (Token) () (s W64)
+tp GetRankingScore mt (Token) () (W64)
 
 // TODO(go-migrate):
 /*

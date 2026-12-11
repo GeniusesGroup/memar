@@ -4,11 +4,11 @@ tp Signed in "modules/math/number/protocol/signed.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Observer_Invocation_Status ab
-tp GetStatus mt (Observer_Invocation_Status) () (status Signed)
+tp GetStatus mt (Observer_Invocation_Status) () (Signed)
 
 tp Observer_Standard_Output_Text ab
-tp GetStandardOutput mt (Observer_Standard_Output_Text) () (text String)
+tp GetStandardOutput mt (Observer_Standard_Output_Text) () (String)
 
 tp Observer_Standard_Error_Text ab
-tp GetStandardErrorOutput mt (Observer_Standard_Error_Text) () (text String)
+tp GetStandardErrorOutput mt (Observer_Standard_Error_Text) () (String)
 

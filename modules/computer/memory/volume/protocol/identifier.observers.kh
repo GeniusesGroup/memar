@@ -4,4 +4,4 @@ tp Volume_Identifier in "modules/computer/memory/volume/protocol/identifier.kh"
 
 tp Observer_Volume_Identifier ab
 
-tp Get__Volume_Identifier mt (Observer_Volume_Identifier) () (identifier Volume_Identifier)
+tp Get__Volume_Identifier mt (Observer_Volume_Identifier) () (Volume_Identifier)

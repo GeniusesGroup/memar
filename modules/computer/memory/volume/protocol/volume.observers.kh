@@ -7,4 +7,4 @@ tp Observer_Volume ab {
 	Observer_Volume_Identifier
 }
 
-tp Get__Hardware_Storage_Region mt (Observer_Volume) () (region Hardware_Storage_Region)
+tp Get__Hardware_Storage_Region mt (Observer_Volume) () (Hardware_Storage_Region)

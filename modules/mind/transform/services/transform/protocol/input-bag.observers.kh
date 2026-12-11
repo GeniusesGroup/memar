@@ -3,4 +3,4 @@
 tp Transform_Input_Bag in "./input-bag.kh"
 
 tp Observer_Transform_Input_Bag ab
-tp GetInputBag mt (Observer_Transform_Input_Bag) () (bag Transform_Input_Bag)
+tp GetInputBag mt (Observer_Transform_Input_Bag) () (Transform_Input_Bag)

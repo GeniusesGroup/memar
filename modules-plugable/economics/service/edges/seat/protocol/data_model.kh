@@ -8,12 +8,12 @@ tp Record_Identifier in "modules-plugable/computer/memory/record/protocol/identi
 tp W64 in "modules/math/number/primitive/w64.kh"
 tp Observer_Seat_SeatCapacity ab
 
-tp GetSeatCapacity mt (Observer_Seat_SeatCapacity) () (n W64)
+tp GetSeatCapacity mt (Observer_Seat_SeatCapacity) () (W64)
 
 // The map is the stored picture of the seats. Its key is a record identifier.
 tp Observer_Seat_MapID ab
 
-tp GetMapID mt (Observer_Seat_MapID) () (m Record_Identifier)
+tp GetMapID mt (Observer_Seat_MapID) () (Record_Identifier)
 
 tp SeatDataModel ab {
 	Observer_Product_Identifier

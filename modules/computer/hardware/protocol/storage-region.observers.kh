@@ -8,8 +8,8 @@ tp Observer_Hardware_Storage_Region ab {
 	Observer_Hardware_Storage_Region_Allocation_Incarnation
 }
 
-tp Get__Hardware_Storage_Space mt (Observer_Hardware_Storage_Region) () (space Hardware_Storage_Space)
+tp Get__Hardware_Storage_Space mt (Observer_Hardware_Storage_Region) () (Hardware_Storage_Space)
 
-tp Get__Region_Start_Address mt (Observer_Hardware_Storage_Region) () (start MemoryAddress)
+tp Get__Region_Start_Address mt (Observer_Hardware_Storage_Region) () (MemoryAddress)
 
-tp Get__Region_Exclusive_End_Address mt (Observer_Hardware_Storage_Region) () (end MemoryAddress)
+tp Get__Region_Exclusive_End_Address mt (Observer_Hardware_Storage_Region) () (MemoryAddress)

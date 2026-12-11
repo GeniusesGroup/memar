@@ -7,27 +7,27 @@ tp Signed in "modules/math/number/protocol/signed.kh"
 // Screen indicate some information about screen that a page-state(window) can render to it.
 // https://developer.mozilla.org/en-US/docs/Web/API/Screen
 tp Screen ab
-tp GUI_Screen_ID mt (Screen) () (s Signed)
+tp GUI_Screen_ID mt (Screen) () (Signed)
 
-tp GUI_Screen_Type mt (Screen) () (s ScreenType)
+tp GUI_Screen_Type mt (Screen) () (ScreenType)
 
-tp Mode mt (Screen) () (s ScreenMode)
+tp Mode mt (Screen) () (ScreenMode)
 
-tp Height mt (Screen) () (s Signed)
+tp Height mt (Screen) () (Signed)
 
-tp Width mt (Screen) () (s Signed)
+tp Width mt (Screen) () (Signed)
 
-tp AvailHeight mt (Screen) () (s Signed)
+tp AvailHeight mt (Screen) () (Signed)
 
-tp AvailWidth mt (Screen) () (s Signed)
+tp AvailWidth mt (Screen) () (Signed)
 
 // The rate where screen updates are performed (per seconds).
-tp UpdateRate mt (Screen) () (s Signed)
+tp UpdateRate mt (Screen) () (Signed)
 
-tp PixelDepth mt (Screen) () (s Signed)
+tp PixelDepth mt (Screen) () (Signed)
 
-tp ColorDepth mt (Screen) () (s Signed)
+tp ColorDepth mt (Screen) () (Signed)
 
-tp Orientation mt (Screen) () (s ScreenOrientation)
+tp Orientation mt (Screen) () (ScreenOrientation)
 
 // event_p.EventTarget[GUIScreen]

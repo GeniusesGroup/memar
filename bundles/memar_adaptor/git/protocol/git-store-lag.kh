@@ -7,8 +7,8 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp GitStore_Lag ab
 
-tp GetBatches mt (GitStore_Lag) () (count W64)
+tp GetBatches mt (GitStore_Lag) () (W64)
 
-tp GetOldestAge mt (GitStore_Lag) () (age Duration, bool)
+tp GetOldestAge mt (GitStore_Lag) () (Duration, bool)
 
-tp GetRefusal mt (GitStore_Lag) () (refusal Error, bool)
+tp GetRefusal mt (GitStore_Lag) () (Error, bool)

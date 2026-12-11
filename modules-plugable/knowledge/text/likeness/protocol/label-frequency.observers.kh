@@ -4,4 +4,4 @@ tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 
 tp Observer_Label_Frequency ab
 
-tp GetFrequency mt (Observer_Label_Frequency) () (count NumberOfElement)
+tp GetFrequency mt (Observer_Label_Frequency) () (NumberOfElement)

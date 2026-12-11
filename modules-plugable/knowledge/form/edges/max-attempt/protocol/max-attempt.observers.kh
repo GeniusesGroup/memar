@@ -3,4 +3,4 @@
 tp W16 in "modules/math/number/primitive/w16.kh"
 tp Observer_MaxAttempt ab
 
-tp GetMaxAttempt mt (Observer_MaxAttempt) () (a W16)
+tp GetMaxAttempt mt (Observer_MaxAttempt) () (W16)

@@ -7,15 +7,15 @@ tp Observer_Time_Request in "modules/process/time/protocol/request.observers.kh"
 
 tp Observer_Number_Minimum ab
 
-tp GetMinimum mt (Observer_Number_Minimum) () (q Decimal_Quantity)
+tp GetMinimum mt (Observer_Number_Minimum) () (Decimal_Quantity)
 
 tp Observer_Number_Maximum ab
 
-tp GetMaximum mt (Observer_Number_Maximum) () (q Decimal_Quantity)
+tp GetMaximum mt (Observer_Number_Maximum) () (Decimal_Quantity)
 
 tp Observer_Number_MaximumInvoiceByBuy ab
 
-tp GetMaximumInvoiceByBuy mt (Observer_Number_MaximumInvoiceByBuy) () (q Decimal_Quantity)
+tp GetMaximumInvoiceByBuy mt (Observer_Number_MaximumInvoiceByBuy) () (Decimal_Quantity)
 
 tp NumberDataModel ab {
 	Observer_Product_Identifier

@@ -4,4 +4,4 @@ tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 
 tp Observer_Text_Count ab
 
-tp GetTextCount mt (Observer_Text_Count) () (count NumberOfElement)
+tp GetTextCount mt (Observer_Text_Count) () (NumberOfElement)

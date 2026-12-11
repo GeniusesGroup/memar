@@ -9,5 +9,5 @@ tp Transform_Input_Bag ab {
 	Observer_Label_Identifier
 }
 
-tp GetContentCount mt (Transform_Input_Bag) () (count NumberOfElement)
-tp GetContentAt mt (Transform_Input_Bag) (position ElementIndex) (content Transform_Input_Content)
+tp GetContentCount mt (Transform_Input_Bag) () (NumberOfElement)
+tp GetContentAt mt (Transform_Input_Bag) (ElementIndex) (Transform_Input_Content)

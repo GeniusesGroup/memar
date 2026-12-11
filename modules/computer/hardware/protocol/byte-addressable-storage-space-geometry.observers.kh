@@ -8,8 +8,8 @@ tp Observer_Hardware_Byte_Addressable_Storage_Space_Geometry ab {
 	Observer_Hardware_Storage_Space_Geometry_Revision
 }
 
-tp Get__Origin_Address mt (Observer_Hardware_Byte_Addressable_Storage_Space_Geometry) () (origin MemoryAddress)
+tp Get__Origin_Address mt (Observer_Hardware_Byte_Addressable_Storage_Space_Geometry) () (MemoryAddress)
 
-tp Get__Exclusive_End_Address mt (Observer_Hardware_Byte_Addressable_Storage_Space_Geometry) () (end MemoryAddress)
+tp Get__Exclusive_End_Address mt (Observer_Hardware_Byte_Addressable_Storage_Space_Geometry) () (MemoryAddress)
 
-tp Get__Alignment_In_Octets mt (Observer_Hardware_Byte_Addressable_Storage_Space_Geometry) () (alignment NumberOfElement)
+tp Get__Alignment_In_Octets mt (Observer_Hardware_Byte_Addressable_Storage_Space_Geometry) () (NumberOfElement)
