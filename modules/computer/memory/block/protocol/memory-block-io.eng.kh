@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Block_IO in "modules/computer/memory/block/protocol/memory-block-io.kh"
+
+tp Domain mt (Memory_Block_IO) () (String) {
+    CharacterRun_From.FromCharacterRun("Computer memory")(String, VoidError)
+}
+tp Summary mt (Memory_Block_IO) () (String) {
+    CharacterRun_From.FromCharacterRun("Reads and writes whole logical block ranges through one provider-bound Memory_Block.")(String, VoidError)
+}
+tp Overview mt (Memory_Block_IO) () (String) {
+    CharacterRun_From.FromCharacterRun("Block_Octet_Count is positive; Block_Count may be zero. Logical_Block_Address is zero-based. For count zero, address may be any value through and including Block_Count; the operation transfers zero octets and performs no I/O. For nonzero count, first validate address is below Block_Count, then validate count is at most Block_Count minus address. Check count times Block_Octet_Count and provider representation before I/O. Invalid range, arithmetic, representation, or Write source length returns Error_Memory_Block_Invalid_Request before Block I/O. Read appends only a valid prefix to destination_Buffer at its initial write index and reports that exact appended octet count; after the call, write index equals its initial value plus the completed count, read index and earlier bytes are unchanged, and no bytes beyond the write index are made visible. The provider retains no buffer view. A destination-buffer failure is returned as that buffer's concrete Error and the completed count still names the appended prefix. Write requires exactly the requested octets in the source buffer's unread range, does not change its indexes, and retains no view. On success each operation's completed count equals the requested byte length. On Error it is the confirmed complete prefix; a Write's remaining range may have unknown effect. A successful Write means the selected provider completed the operation, not that it survived power loss. Stronger durability or atomicity is a separately selected capability.")(String, VoidError)
+}
+tp UserActionNote mt (Memory_Block_IO) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+tp DevActionNote mt (Memory_Block_IO) () (String) {
+    CharacterRun_From.FromCharacterRun("Do not assume destination capacity: Computer_Buffer has no capacity or reservation contract. Surface any buffer mutation error during transfer and return the exact appended prefix. Keep provider-specific device errors provider-owned.")(String, VoidError)
+}

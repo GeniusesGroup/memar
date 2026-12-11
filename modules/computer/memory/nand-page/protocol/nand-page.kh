@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Nand_Page in "modules/computer/memory/nand-page/protocol/nand-page.observers.kh"
+tp Nand_Page_Geometry in "modules/computer/memory/nand-page/protocol/nand-page-geometry.kh"
+tp Nand_Page_IO in "modules/computer/memory/nand-page/protocol/nand-page-io.kh"
+
+tp Nand_Page ab {
+    Observer_Nand_Page
+    Nand_Page_Geometry
+    Nand_Page_IO
+}

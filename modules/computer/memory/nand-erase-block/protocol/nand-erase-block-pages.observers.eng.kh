@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Nand_Erase_Block_Pages in "modules/computer/memory/nand-erase-block/protocol/nand-erase-block-pages.observers.kh"
+
+tp Domain mt (Observer_Nand_Erase_Block_Pages) () (String) {
+    CharacterRun_From.FromCharacterRun("Computer memory")(String, VoidError)
+}
+tp Summary mt (Observer_Nand_Erase_Block_Pages) () (String) {
+    CharacterRun_From.FromCharacterRun("Selects a physical NAND Page by its local index within one provider-bound erase block.")(String, VoidError)
+}
+tp Overview mt (Observer_Nand_Erase_Block_Pages) () (String) {
+    CharacterRun_From.FromCharacterRun("The index is zero-based and must be below the containing block's positive Page_Count. The returned Nand_Page capability addresses that same contained Page; it has no global address and its lifetime does not exceed the containing provider-bound erase block. An out-of-range index returns Error_Nand_Erase_Block_Invalid_Page_Index without resolving a Page. A provider refusal to resolve a valid index returns that provider's concrete Error.")(String, VoidError)
+}
+tp UserActionNote mt (Observer_Nand_Erase_Block_Pages) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+tp DevActionNote mt (Observer_Nand_Erase_Block_Pages) () (String) {
+    CharacterRun_From.FromCharacterRun("Keep page selection scoped to the containing erase block and the same selected device incarnation.")(String, VoidError)
+}
