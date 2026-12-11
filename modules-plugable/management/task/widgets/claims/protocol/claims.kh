@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp CharacterRun in "modules/computer/codec/character/protocol/character-run.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp Project_Path in "modules/computer/software/protocol/project-path.kh"
+tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
+tp Claimed_Tasks in "modules-plugable/management/task/widgets/claims/protocol/claimed-tasks.kh"
+
+tp Claims ab {
+    Widget
+}
+
+tp Claim_First_Batch mt (Claims) (count NumberOfElement, project Project_Path, fill Boolean) (tasks Claimed_Tasks, transcript CharacterRun)
+
+tp Claim_Topic_Batch mt (Claims) (count NumberOfElement, project Project_Path, topic_text CharacterRun, fill Boolean) (tasks Claimed_Tasks, transcript CharacterRun)

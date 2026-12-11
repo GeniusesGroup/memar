@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Container_Element in "modules/math/container/protocol/element.kh"
+tp Observer_Task_Identifier in "modules/management/task/protocol/identifier.observers.kh"
+
+tp Claimed_Task ab {
+    Container_Element
+    Observer_Task_Identifier
+}

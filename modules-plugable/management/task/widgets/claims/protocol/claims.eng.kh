@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Claims in "modules-plugable/management/task/widgets/claims/protocol/claims.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Claims) () (str) {
+    CharacterRun_From.FromCharacterRun("Task")(str, VoidError)
+}
+
+tp Name mt (Claims) () (str) {
+    CharacterRun_From.FromCharacterRun("Claims")(str, VoidError)
+}
+
+tp Summary mt (Claims) () (str) {
+    CharacterRun_From.FromCharacterRun("claims queued Task work through Task, Label, Priority and Plan owner operations")(str, VoidError)
+}
+
+tp Overview mt (Claims) () (str) {
+    CharacterRun_From.FromCharacterRun("Both operations require a project and a count of at least one. Claim_First_Batch selects queued Tasks by Priority and queue order. After its first successful claim, it follows that Task's Topic when one is present; when it has no Topic, it keeps the plain queue. Claim_Topic_Batch requires a Topic text and selects that Topic. When an operation has selected a Topic, fill true lets remaining queue order fill the requested count from other Topics, while fill false stays within that Topic. If Claim_First_Batch's first successful Task has no Topic, it continues the plain queue regardless of fill. Both operations compose Task queue and dependency reads, Plan Request, Label Topic reads, Priority ranking, Task claim and handoff-brief production. The Widget returns the claimed Task identifiers and a transcript for the command adapter to present. It is a caller-side composition and does not expose a Process Service endpoint. The command adapter remains the stable task_claims entry.")(str, VoidError)
+}

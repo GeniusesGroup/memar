@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp Claimed_Task in "modules-plugable/management/task/widgets/claims/protocol/claimed-task.kh"
+
+tp Claimed_Tasks ab {}
+
+tp GetClaimedTaskCount mt (Claimed_Tasks) () (count NumberOfElement)
+
+tp GetClaimedTask mt (Claimed_Tasks) (index ElementIndex) (task Claimed_Task)
