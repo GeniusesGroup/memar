@@ -4,5 +4,4 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Null ab
 
-// IsNull reports whether the value has been set.
 tp IsNull mt (Null) () (bool)

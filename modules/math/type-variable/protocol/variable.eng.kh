@@ -14,7 +14,7 @@ tp Summary mt (Variable) () (str) {
 }
 
 tp Overview mt (Variable) () (str) {
-    CharacterRun_From.FromCharacterRun("Optional exposes AllowsValueAbsence as a separate policy of the exact Variable Type identity. A same-named Method on another Type is not this slot policy. The Boolean answer does not define the representation or runtime handling of absence. Type-use and operation authorization remain independent policies. A Variable Type declares its default by a GetDefaultValue Method owned directly by that exact Type and returning its declared parent Type; this is independent of absence and assignment.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Optional exposes AllowsValueAbsence as a separate policy of the exact Variable Type identity. A same-named Method on another Type is not this slot policy. The Boolean answer does not define the representation or runtime handling of absence. Type-use and operation authorization remain independent policies. A Variable Type declares a default with a GetDefaultValue Method owned directly by that exact Variable Type and returning its declared parent Type; this is independent of absence and assignment.")(str, VoidError)
 }
 
 tp UserActionNote mt (Variable) () (str) {

@@ -1,8 +1,5 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Empty in "modules/math/container/protocol/empty.kh"
-tp Nil in "modules/computer/memory/reference/protocol/nil.kh"
-tp Null in "modules/math/type/protocol/null.kh"
 tp Observer_Fields in "modules/math/type-field/protocol/fields.observers.kh"
 tp Observer_Methods in "modules/math/type-method/protocol/methods.observers.kh"
 tp Type in "modules/math/type/protocol/type.kh"
@@ -11,7 +8,4 @@ tp Computer_Capsule ab {
     Observer_Fields
     Observer_Methods
     Type
-    Empty
-    Nil
-    Null
 }
