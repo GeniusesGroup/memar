@@ -4,4 +4,4 @@ tp Status_Words in "modules-plugable/knowledge/label/status/protocol/status-word
 
 tp Observer_Only_From ab
 
-tp GetOnlyFrom mt (self Observer_Only_From) () (words Status_Words)
+tp GetOnlyFrom mt (Observer_Only_From) () (words Status_Words)

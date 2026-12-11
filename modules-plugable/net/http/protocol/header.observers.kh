@@ -3,4 +3,4 @@
 tp Net_Header in "modules-plugable/net/http/protocol/header.kh"
 
 tp Observer_HTTP_Header ab
-tp GetHTTPHeader mt (self Observer_HTTP_Header) () (h Net_Header)
+tp GetHTTPHeader mt (Observer_HTTP_Header) () (h Net_Header)

@@ -33,7 +33,7 @@ tp BS_FindByUsername_Response ab {
 	Pagination_Offset_Response
 }
 
-tp UserIDs mt (BS_FindByUsername_Response) () (identifiers User_Identifiers)
+tp UserIDs mt (BS_FindByUsername_Response) () (User_Identifiers)
 
 
 tp BS_SendManualVerification_Request ab {

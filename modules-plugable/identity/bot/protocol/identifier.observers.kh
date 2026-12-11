@@ -4,4 +4,4 @@ tp Bot_Identifier in "modules-plugable/identity/bot/protocol/identifier.kh"
 
 tp Observer_Bot_Identifier ab
 
-tp GetBotIdentifier mt (self Observer_Bot_Identifier) () (identifier Bot_Identifier)
+tp GetBotIdentifier mt (Observer_Bot_Identifier) () (identifier Bot_Identifier)

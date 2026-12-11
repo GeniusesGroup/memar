@@ -3,4 +3,4 @@
 tp BlockNumber in "modules-plugable/computer/memory/block/protocol/block.kh"
 
 tp Observer_BlockNumber ab
-tp GetBlockNumber mt (self Observer_BlockNumber) () (b BlockNumber)
+tp GetBlockNumber mt (Observer_BlockNumber) () (b BlockNumber)

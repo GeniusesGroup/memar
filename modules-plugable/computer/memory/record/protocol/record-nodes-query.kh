@@ -13,6 +13,6 @@ tp GetTo mt (Record_NodesQuery) () (to W64, bool)
 
 tp GetAfter mt (Record_NodesQuery) () (after Record_ID, bool)
 
-tp GetLimit mt (Record_NodesQuery) () (limit W32, bool)
+tp GetLimit mt (Record_NodesQuery) () (W32, bool)
 
 tp GetDescending mt (Record_NodesQuery) () (bool)

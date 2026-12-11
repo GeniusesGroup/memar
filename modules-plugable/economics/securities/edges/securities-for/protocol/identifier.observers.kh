@@ -4,4 +4,4 @@ tp SecuritiesAccount_Identifier in "modules-plugable/economics/securities/edges/
 
 tp Observer_SecuritiesAccount_Identifier ab
 
-tp GetSecuritiesAccountIdentifier mt (self Observer_SecuritiesAccount_Identifier) () (identifier SecuritiesAccount_Identifier)
+tp GetSecuritiesAccountIdentifier mt (Observer_SecuritiesAccount_Identifier) () (identifier SecuritiesAccount_Identifier)

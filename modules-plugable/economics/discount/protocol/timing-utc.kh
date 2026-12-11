@@ -5,9 +5,9 @@ tp Weekdays in "modules-plugable/time/utc/weekday.kh"
 
 tp Discount_TimingUTC ab
 
-tp AllowedWeekdays mt (self Discount_TimingUTC) () (w Weekdays)
+tp AllowedWeekdays mt (Discount_TimingUTC) () (w Weekdays)
 
-tp AllowedDayHours mt (self Discount_TimingUTC) () (h DayHours)
+tp AllowedDayHours mt (Discount_TimingUTC) () (h DayHours)
 
 // TODO(go-migrate):
 /*

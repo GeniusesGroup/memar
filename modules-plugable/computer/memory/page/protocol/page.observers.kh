@@ -4,4 +4,4 @@ tp PageNumber in "modules-plugable/computer/memory/page/protocol/page.kh"
 
 tp Observer_PageNumber ab
 // TODO::: on bad page e.g. bad sector return 0 or have error?
-tp GetPageNumber mt (self Observer_PageNumber) () (p PageNumber)
+tp GetPageNumber mt (Observer_PageNumber) () (p PageNumber)

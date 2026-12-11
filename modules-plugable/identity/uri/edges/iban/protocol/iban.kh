@@ -8,11 +8,11 @@ tp IBAN ab
 
 tp GetIBAN mt (IBAN) () (str)
 
-tp CountryCode mt (IBAN) () (c String)
+tp CountryCode mt (IBAN) () (String)
 
-tp CheckDigits mt (IBAN) () (d W8)
+tp CheckDigits mt (IBAN) () (W8)
 
-tp BBAN mt (IBAN) () (b String)
+tp BBAN mt (IBAN) () (String)
 
 // TODO(go-migrate):
 /*

@@ -6,7 +6,7 @@ tp deleteRequest ab
 //
 //	Service request and response shape
 //
-tp deleteRequest_RequestType mt (self deleteRequest) () (r RequestType)
+tp deleteRequest_RequestType mt (deleteRequest) () (r RequestType)
 
 // TODO(go-migrate):
 /*

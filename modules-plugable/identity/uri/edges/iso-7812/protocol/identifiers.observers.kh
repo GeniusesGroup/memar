@@ -4,4 +4,4 @@ tp Card_Identifiers in "modules-plugable/identity/uri/edges/iso-7812/protocol/id
 
 tp Observer_Card_Identifiers ab
 
-tp GetCardIdentifiers mt (self Observer_Card_Identifiers) () (identifiers Card_Identifiers)
+tp GetCardIdentifiers mt (Observer_Card_Identifiers) () (identifiers Card_Identifiers)

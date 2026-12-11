@@ -4,4 +4,4 @@ tp Brand_Identifier in "modules-plugable/economics/brand/protocol/identifier.kh"
 
 tp Observer_Brand_Identifier ab
 
-tp GetBrandIdentifier mt (self Observer_Brand_Identifier) () (identifier Brand_Identifier)
+tp GetBrandIdentifier mt (Observer_Brand_Identifier) () (identifier Brand_Identifier)

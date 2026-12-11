@@ -4,4 +4,4 @@ tp Production_Identifiers in "modules-plugable/economics/production/protocol/ide
 
 tp Observer_Production_Identifiers ab
 
-tp GetProductionIdentifiers mt (self Observer_Production_Identifiers) () (identifiers Production_Identifiers)
+tp GetProductionIdentifiers mt (Observer_Production_Identifiers) () (identifiers Production_Identifiers)

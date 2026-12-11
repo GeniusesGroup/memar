@@ -3,4 +3,4 @@
 tp URN_NID in "modules-plugable/net/uri/protocol/urn-nid.kh"
 
 tp Observer_URN_NID ab
-tp GetNID mt (self Observer_URN_NID) () (n URN_NID)
+tp GetNID mt (Observer_URN_NID) () (n URN_NID)

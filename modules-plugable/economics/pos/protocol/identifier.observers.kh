@@ -4,4 +4,4 @@ tp Pos_Identifier in "modules-plugable/economics/pos/protocol/identifier.kh"
 
 tp Observer_Pos_Identifier ab
 
-tp GetPosIdentifier mt (self Observer_Pos_Identifier) () (identifier Pos_Identifier)
+tp GetPosIdentifier mt (Observer_Pos_Identifier) () (identifier Pos_Identifier)

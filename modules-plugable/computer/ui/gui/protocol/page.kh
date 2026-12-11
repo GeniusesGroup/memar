@@ -8,7 +8,7 @@ tp Page ab {
     Page_Manifest
 }
 
-tp ActiveState mt (self Page) () (pageState PageState)
+tp ActiveState mt (Page) () (PageState)
 
 // Below methods are custom methods that must implement in each page not gui library.
 

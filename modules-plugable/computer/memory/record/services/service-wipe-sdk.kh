@@ -6,7 +6,7 @@ tp wipeRequest ab
 //
 //	Service request and response shape
 //
-tp wipeRequest_RequestType mt (self wipeRequest) () (r RequestType)
+tp wipeRequest_RequestType mt (wipeRequest) () (r RequestType)
 
 // TODO(go-migrate):
 /*

@@ -4,4 +4,4 @@ tp Text_Field_Preds in "modules-plugable/knowledge/text/retrieval/protocol/text-
 
 tp Observer_Field_Preds ab
 
-tp GetPreds mt (self Observer_Field_Preds) () (preds Text_Field_Preds)
+tp GetPreds mt (Observer_Field_Preds) () (preds Text_Field_Preds)

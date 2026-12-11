@@ -6,6 +6,6 @@ tp Record_PartsAnswer in "modules-plugable/computer/memory/record/protocol/recor
 
 tp Record_PartsAnswers ab
 
-tp GetAnswer mt (Record_PartsAnswers) (position ElementIndex) (answer Record_PartsAnswer)
+tp GetAnswer mt (Record_PartsAnswers) (ElementIndex) (Record_PartsAnswer)
 
 tp GetCount mt (Record_PartsAnswers) () (count NumberOfElement)

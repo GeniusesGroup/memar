@@ -6,4 +6,4 @@ tp Type in "modules/math/type/protocol/type.kh"
 tp Observer_DayEpoch ab {
     Type
 }
-tp Get__DayEpoch mt (self Observer_DayEpoch) () (d DayEpoch)
+tp Get__DayEpoch mt (Observer_DayEpoch) () (d DayEpoch)

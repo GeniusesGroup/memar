@@ -4,4 +4,4 @@ tp URI_Identifier in "modules-plugable/identity/uri/protocol/identifier.kh"
 
 tp Observer_URI_Identifier ab
 
-tp GetURIIdentifier mt (self Observer_URI_Identifier) () (identifier URI_Identifier)
+tp GetURIIdentifier mt (Observer_URI_Identifier) () (identifier URI_Identifier)

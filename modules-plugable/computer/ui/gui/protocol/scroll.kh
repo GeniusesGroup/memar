@@ -11,19 +11,19 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 tp Scroll ab
 // https://developer.mozilla.org/en-US/docs/Web/API/Window/scroll
 // Scrolls to the HTML element with the given id.
-tp ScrollToID mt (Scroll) (id String) ()
+tp ScrollToID mt (Scroll) (String) ()
 
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth
-tp ScrollWidth mt (Scroll) () (s Signed)
+tp ScrollWidth mt (Scroll) () (Signed)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollHeight
-tp ScrollHeight mt (Scroll) () (s Signed)
+tp ScrollHeight mt (Scroll) () (Signed)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTop
-tp ScrollTop mt (Scroll) () (s Signed)
+tp ScrollTop mt (Scroll) () (Signed)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollLeft
-tp ScrollLeft mt (Scroll) () (s Signed)
+tp ScrollLeft mt (Scroll) () (Signed)
 
 // Returns true if the scrollbars are visible; otherwise, returns false.
 // To hide/diasable/force-show scrollbars use CSS >>
@@ -44,7 +44,7 @@ tp Scroll_Options cp {
     Behavior
 }
 
-// TODO(go-migrate): [tp ScrollToID] Scroll_Options is a Go struct (a cp here) and khayyam.md → Abstraction says an abstraction's methods use abstractions, not capsules, as arguments; decide whether Scroll_Options becomes an ab or the signature changes. Proposed `tp GUI_Scroll_Scroll mt (Scroll) (x Signed, y Signed, options Scroll_Options) ()`.
+// TODO(go-migrate): Go declares Scroll with two integer coordinates and Scroll_Options. A Khayyam contract needs distinct coordinate Type identities; the frontend currently rejects a Capsule argument in an Abstraction-owned Method signature, so the Scroll_Options position depends on resolving that language contract.
 // TODO(go-migrate):
 /*
 package gui_p

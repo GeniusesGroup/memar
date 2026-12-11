@@ -4,4 +4,4 @@ tp Inventory_Identifier in "modules-plugable/economics/inventory/ui/page-invento
 
 tp Observer_Inventory_Identifier ab
 
-tp GetInventoryIdentifier mt (self Observer_Inventory_Identifier) () (identifier Inventory_Identifier)
+tp GetInventoryIdentifier mt (Observer_Inventory_Identifier) () (identifier Inventory_Identifier)

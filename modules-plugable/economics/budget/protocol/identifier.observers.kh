@@ -4,4 +4,4 @@ tp Budget_Identifier in "modules-plugable/economics/budget/protocol/identifier.k
 
 tp Observer_Budget_Identifier ab
 
-tp GetBudgetIdentifier mt (self Observer_Budget_Identifier) () (identifier Budget_Identifier)
+tp GetBudgetIdentifier mt (Observer_Budget_Identifier) () (identifier Budget_Identifier)

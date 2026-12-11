@@ -6,4 +6,4 @@ tp Record_Adapter ab {
     Conformance_Adapter
 }
 
-tp GetOver mt (self Record_Adapter) () (adapter Conformance_Adapter)
+tp GetOver mt (Record_Adapter) () (adapter Conformance_Adapter)

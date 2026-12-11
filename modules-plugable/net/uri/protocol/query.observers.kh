@@ -3,4 +3,4 @@
 tp Net_Query in "modules-plugable/net/uri/protocol/query.kh"
 
 tp Observer_Query ab
-tp GetQuery mt (self Observer_Query) () (q Net_Query)
+tp GetQuery mt (Observer_Query) () (q Net_Query)

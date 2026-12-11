@@ -16,6 +16,6 @@ tp Run_Agency_Transform_Loop_Request ab {
 
 tp GetCreatorIdentifier mt (Run_Agency_Transform_Loop_Request) () (identifier User_Identifier)
 tp GetContentIdentifiers mt (Run_Agency_Transform_Loop_Request) () (references Content_Identifiers)
-tp GetMaximumAdditionalCandidates mt (Run_Agency_Transform_Loop_Request) () (maximum NumberOfElement)
-tp GetOutputHeadroomTokens mt (Run_Agency_Transform_Loop_Request) () (tokens Token_Count)
-tp GetMaximumPasses mt (Run_Agency_Transform_Loop_Request) () (maximum NumberOfElement)
+tp GetMaximumAdditionalCandidates mt (Run_Agency_Transform_Loop_Request) () (NumberOfElement)
+tp GetOutputHeadroomTokens mt (Run_Agency_Transform_Loop_Request) () (Token_Count)
+tp GetMaximumPasses mt (Run_Agency_Transform_Loop_Request) () (NumberOfElement)

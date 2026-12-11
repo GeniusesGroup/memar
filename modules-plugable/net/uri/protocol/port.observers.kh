@@ -3,4 +3,4 @@
 tp URI_Port in "modules-plugable/net/uri/protocol/port.kh"
 
 tp Observer_Port ab
-tp GetPort mt (self Observer_Port) () (p URI_Port)
+tp GetPort mt (Observer_Port) () (p URI_Port)

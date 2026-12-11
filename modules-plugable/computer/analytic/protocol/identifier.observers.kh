@@ -4,4 +4,4 @@ tp Analytic_Identifier in "modules-plugable/computer/analytic/protocol/identifie
 
 tp Observer_Analytic_Identifier ab
 
-tp GetAnalyticIdentifier mt (self Observer_Analytic_Identifier) () (identifier Analytic_Identifier)
+tp GetAnalyticIdentifier mt (Observer_Analytic_Identifier) () (identifier Analytic_Identifier)

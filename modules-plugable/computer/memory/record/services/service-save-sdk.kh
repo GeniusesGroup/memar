@@ -3,7 +3,7 @@
 tp RequestType in "modules-plugable/computer/memory/record/services/service-init.kh"
 
 tp saveRequest ab
-tp saveRequest_RequestType mt (self saveRequest) () (r RequestType)
+tp saveRequest_RequestType mt (saveRequest) () (r RequestType)
 
 // TODO(go-migrate):
 /*

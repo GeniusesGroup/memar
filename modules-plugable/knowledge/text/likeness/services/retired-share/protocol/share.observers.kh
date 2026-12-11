@@ -4,4 +4,4 @@ tp Likeness_Weight in "modules-plugable/knowledge/text/likeness/protocol/likenes
 
 tp Observer_Retired_Share ab
 
-tp GetRetiredShare mt (self Observer_Retired_Share) () (share Likeness_Weight)
+tp GetRetiredShare mt (Observer_Retired_Share) () (share Likeness_Weight)

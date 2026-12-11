@@ -4,4 +4,4 @@ tp Government_Identifier in "modules-plugable/identity/government/protocol/ident
 
 tp Observer_Government_Identifier ab
 
-tp GetGovernmentIdentifier mt (self Observer_Government_Identifier) () (identifier Government_Identifier)
+tp GetGovernmentIdentifier mt (Observer_Government_Identifier) () (identifier Government_Identifier)

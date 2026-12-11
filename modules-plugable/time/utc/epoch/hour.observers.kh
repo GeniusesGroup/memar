@@ -6,4 +6,4 @@ tp Type in "modules/math/type/protocol/type.kh"
 tp Observer_HourEpoch ab {
     Type
 }
-tp Get__HourEpoch mt (self Observer_HourEpoch) () (h HourEpoch)
+tp Get__HourEpoch mt (Observer_HourEpoch) () (h HourEpoch)

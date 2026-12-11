@@ -6,4 +6,4 @@ tp Type in "modules/math/type/protocol/type.kh"
 tp Observer_SecondEpoch ab {
     Type
 }
-tp Get__SecondEpoch mt (self Observer_SecondEpoch) () (s SecondEpoch)
+tp Get__SecondEpoch mt (Observer_SecondEpoch) () (s SecondEpoch)

@@ -4,4 +4,4 @@ tp Distribution_Identifier in "modules-plugable/economics/distribution/protocol/
 
 tp Observer_Distribution_Identifier ab
 
-tp GetDistributionIdentifier mt (self Observer_Distribution_Identifier) () (identifier Distribution_Identifier)
+tp GetDistributionIdentifier mt (Observer_Distribution_Identifier) () (identifier Distribution_Identifier)

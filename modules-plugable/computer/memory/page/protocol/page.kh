@@ -27,8 +27,8 @@ tp Storage_Page ab {
 
 tp Storage_Page_Copy mt (Storage_Page) (desOffset PageIndex, srcOffset PageIndex, limit NumberOfElement) (err)
 tp Storage_Page_Move mt (Storage_Page) (desOffset PageIndex, srcOffset PageIndex, limit NumberOfElement) (err)
-tp Storage_Page_Read mt (Storage_Page) (offset PageIndex, limit NumberOfElement, buf Computer_Buffer) (err)
-tp Storage_Page_Write mt (Storage_Page) (offset PageIndex, buf Computer_Buffer) (err)
+tp Storage_Page_Read mt (Storage_Page) (PageIndex, NumberOfElement, Computer_Buffer) (err)
+tp Storage_Page_Write mt (Storage_Page) (PageIndex, Computer_Buffer) (err)
 
 tp PageNumber in "./page-number.kh"
 tp PageIndex in "./page-index.kh"

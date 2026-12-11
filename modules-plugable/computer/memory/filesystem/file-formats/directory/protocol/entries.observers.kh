@@ -4,4 +4,4 @@ tp Directory_Entries in "modules-plugable/computer/memory/filesystem/file-format
 
 tp Observer_Directory_Entries ab
 
-tp GetDirectoryEntries mt (self Observer_Directory_Entries) () (entries Directory_Entries)
+tp GetDirectoryEntries mt (Observer_Directory_Entries) () (entries Directory_Entries)

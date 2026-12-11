@@ -4,4 +4,4 @@ tp FormRespondent_Identifier in "modules-plugable/knowledge/form/respondent/prot
 
 tp Observer_FormRespondent_Identifier ab
 
-tp GetFormRespondentIdentifier mt (self Observer_FormRespondent_Identifier) () (identifier FormRespondent_Identifier)
+tp GetFormRespondentIdentifier mt (Observer_FormRespondent_Identifier) () (identifier FormRespondent_Identifier)

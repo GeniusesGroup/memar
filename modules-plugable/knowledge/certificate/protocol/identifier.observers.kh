@@ -4,4 +4,4 @@ tp Certificate_Identifier in "modules-plugable/knowledge/certificate/protocol/id
 
 tp Observer_Certificate_Identifier ab
 
-tp GetCertificateIdentifier mt (self Observer_Certificate_Identifier) () (identifier Certificate_Identifier)
+tp GetCertificateIdentifier mt (Observer_Certificate_Identifier) () (identifier Certificate_Identifier)

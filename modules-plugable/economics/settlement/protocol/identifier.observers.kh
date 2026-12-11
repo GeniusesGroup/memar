@@ -4,4 +4,4 @@ tp Settlement_Identifier in "modules-plugable/economics/settlement/protocol/iden
 
 tp Observer_Settlement_Identifier ab
 
-tp GetSettlementIdentifier mt (self Observer_Settlement_Identifier) () (identifier Settlement_Identifier)
+tp GetSettlementIdentifier mt (Observer_Settlement_Identifier) () (identifier Settlement_Identifier)

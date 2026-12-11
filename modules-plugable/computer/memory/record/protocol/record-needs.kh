@@ -7,8 +7,8 @@ tp Record_Unmet in "modules-plugable/computer/memory/record/protocol/record-unme
 
 tp Record_Needs ab
 
-tp GetCapabilities mt (self Record_Needs) () (capabilities Store_Capabilities)
+tp GetCapabilities mt (Record_Needs) () (capabilities Store_Capabilities)
 
-tp GetLimits mt (self Record_Needs) () (limits Store_Limits)
+tp GetLimits mt (Record_Needs) () (limits Store_Limits)
 
-tp Unmet mt (self Record_Needs) (store Store) (unmet Record_Unmet)
+tp Unmet mt (Record_Needs) (store Store) (unmet Record_Unmet)

@@ -1,35 +1,35 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent
 tp KeyboardEvent ab {
 }
 
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent#events
-tp GUI_KeyboardEvent_Type mt (self KeyboardEvent) () (k KeyboardEventType)
+tp GUI_KeyboardEvent_Type mt (KeyboardEvent) () (KeyboardEventType)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key/Key_Values
-tp GUI_KeyboardEvent_Key mt (self KeyboardEvent) () (k KeyboardEventKey)
+tp GUI_KeyboardEvent_Key mt (KeyboardEvent) () (KeyboardEventKey)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code
-tp Code mt (self KeyboardEvent) () (k KeyboardEventCode)
+tp Code mt (KeyboardEvent) () (KeyboardEventCode)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/repeat
-tp Repeat mt (self KeyboardEvent) () (b Boolean)
+tp Repeat mt (KeyboardEvent) () (bool)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/altKey
-tp AltKey mt (self KeyboardEvent) () (b Boolean)
+tp AltKey mt (KeyboardEvent) () (bool)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/ctrlKey
-tp CtrlKey mt (self KeyboardEvent) () (b Boolean)
+tp CtrlKey mt (KeyboardEvent) () (bool)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/shiftKey
-tp ShiftKey mt (self KeyboardEvent) () (b Boolean)
+tp ShiftKey mt (KeyboardEvent) () (bool)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/metaKey
-tp MetaKey mt (self KeyboardEvent) () (b Boolean)
+tp MetaKey mt (KeyboardEvent) () (bool)
 
 tp KeyboardEventType ab
 

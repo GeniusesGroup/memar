@@ -13,4 +13,4 @@ tp Compose_Content_Context_Response ab {
 }
 
 tp GetContentIdentifiers mt (Compose_Content_Context_Response) () (contents Content_Identifiers)
-tp GetModuleIdentifiers mt (Compose_Content_Context_Response) () (modules Module_Identifiers)
+tp GetModuleIdentifiers mt (Compose_Content_Context_Response) () (Module_Identifiers)

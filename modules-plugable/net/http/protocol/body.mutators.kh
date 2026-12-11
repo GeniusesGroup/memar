@@ -3,4 +3,4 @@
 tp HTTP_Body in "modules-plugable/net/http/protocol/body.kh"
 
 tp Mutator_Body ab
-tp HTTP_Mutator_Body_SetBody mt (self Mutator_Body) (body HTTP_Body) ()
+tp HTTP_Mutator_Body_SetBody mt (Mutator_Body) (body HTTP_Body) ()

@@ -4,4 +4,4 @@ tp Record_Identifiers in "modules-plugable/computer/memory/record/protocol/ident
 
 tp Observer_Record_Identifiers ab
 
-tp GetRecordIdentifiers mt (self Observer_Record_Identifiers) () (identifiers Record_Identifiers)
+tp GetRecordIdentifiers mt (Observer_Record_Identifiers) () (identifiers Record_Identifiers)

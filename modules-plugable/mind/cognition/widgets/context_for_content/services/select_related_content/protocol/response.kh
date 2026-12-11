@@ -8,4 +8,4 @@ tp Select_Related_Content_Response ab {
     Content_Identifiers
 }
 
-tp GetRelatedContentIdentifiers mt (Select_Related_Content_Response) () (related Content_Identifiers)
+tp GetRelatedContentIdentifiers mt (Select_Related_Content_Response) () (Content_Identifiers)

@@ -4,4 +4,4 @@ tp Priority_Rank in "modules-plugable/identity/thing/priority/protocol/priority-
 
 tp Observer_Priority ab
 
-tp GetPriority mt (self Observer_Priority) () (rank Priority_Rank)
+tp GetPriority mt (Observer_Priority) () (rank Priority_Rank)

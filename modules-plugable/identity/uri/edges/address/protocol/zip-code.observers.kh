@@ -3,4 +3,4 @@
 tp W32 in "modules/math/number/primitive/w32.kh"
 tp Observer_ZipCode ab
 
-tp GetZipCode mt (Observer_ZipCode) () (z W32)
+tp GetZipCode mt (Observer_ZipCode) () (W32)

@@ -3,4 +3,4 @@
 tp URN_NSS in "modules-plugable/net/uri/protocol/urn-nss.kh"
 
 tp Observer_URN_NSS ab
-tp GetNSS mt (self Observer_URN_NSS) () (n URN_NSS)
+tp GetNSS mt (Observer_URN_NSS) () (n URN_NSS)

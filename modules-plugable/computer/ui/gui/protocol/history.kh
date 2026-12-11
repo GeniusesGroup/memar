@@ -3,9 +3,9 @@
 tp PageState in "modules-plugable/computer/ui/gui/protocol/page-state.kh"
 
 tp History ab
-tp PreviousPageState mt (self History) () (p PageState)
+tp PreviousPageState mt (History) () (PageState)
 
-tp FollowingPageState mt (self History) () (p PageState)
+tp FollowingPageState mt (History) () (PageState)
 
 // Find states by PageID, Title, ...
 

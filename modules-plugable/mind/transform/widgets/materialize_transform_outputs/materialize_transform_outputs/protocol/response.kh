@@ -8,4 +8,4 @@ tp Materialize_Transform_Outputs_Response ab {
     Content_Identifiers
 }
 
-tp GetMaterializedContentIdentifiers mt (Materialize_Transform_Outputs_Response) () (contents Content_Identifiers)
+tp GetMaterializedContentIdentifiers mt (Materialize_Transform_Outputs_Response) () (Content_Identifiers)

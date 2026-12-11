@@ -4,4 +4,4 @@ tp Text_Likeness in "modules-plugable/knowledge/text/likeness/protocol/text-like
 
 tp Observer_Min_Likeness ab
 
-tp GetMinLikeness mt (self Observer_Min_Likeness) () (min Text_Likeness)
+tp GetMinLikeness mt (Observer_Min_Likeness) () (min Text_Likeness)

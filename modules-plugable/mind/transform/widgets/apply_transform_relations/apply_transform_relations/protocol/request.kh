@@ -12,5 +12,5 @@ tp Apply_Transform_Relations_Request ab {
     Content_Identifiers
 }
 
-tp GetInputBag mt (Apply_Transform_Relations_Request) () (inputs Transform_Input_Bag)
+tp GetInputBag mt (Apply_Transform_Relations_Request) () (Transform_Input_Bag)
 tp GetGeneratedContentIdentifiers mt (Apply_Transform_Relations_Request) () (outputs Content_Identifiers)

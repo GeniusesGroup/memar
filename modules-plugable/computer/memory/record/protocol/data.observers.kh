@@ -3,4 +3,4 @@
 tp Record_Data in "modules-plugable/computer/memory/record/protocol/data.kh"
 
 tp Observer_Record_Data ab
-tp GetRecordData mt (self Observer_Record_Data) () (d Record_Data)
+tp GetRecordData mt (Observer_Record_Data) () (d Record_Data)

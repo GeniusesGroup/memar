@@ -4,4 +4,4 @@ tp Likeness_Weight in "modules-plugable/knowledge/text/likeness/protocol/likenes
 
 tp Observer_Likeness_Weight ab
 
-tp GetWeight mt (self Observer_Likeness_Weight) () (weight Likeness_Weight)
+tp GetWeight mt (Observer_Likeness_Weight) () (weight Likeness_Weight)

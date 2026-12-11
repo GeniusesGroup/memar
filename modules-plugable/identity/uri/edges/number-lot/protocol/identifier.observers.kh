@@ -4,4 +4,4 @@ tp Lot_Identifier in "modules-plugable/identity/uri/edges/number-lot/protocol/id
 
 tp Observer_Lot_Identifier ab
 
-tp GetLotIdentifier mt (self Observer_Lot_Identifier) () (identifier Lot_Identifier)
+tp GetLotIdentifier mt (Observer_Lot_Identifier) () (identifier Lot_Identifier)

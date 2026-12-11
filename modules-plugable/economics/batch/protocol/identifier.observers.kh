@@ -4,4 +4,4 @@ tp Batch_Identifier in "modules-plugable/economics/batch/protocol/identifier.kh"
 
 tp Observer_Batch_Identifier ab
 
-tp GetBatchIdentifier mt (self Observer_Batch_Identifier) () (identifier Batch_Identifier)
+tp GetBatchIdentifier mt (Observer_Batch_Identifier) () (identifier Batch_Identifier)

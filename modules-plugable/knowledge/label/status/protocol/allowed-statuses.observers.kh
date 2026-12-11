@@ -4,4 +4,4 @@ tp Status_Words in "modules-plugable/knowledge/label/status/protocol/status-word
 
 tp Observer_Allowed_Statuses ab
 
-tp GetAllowedStatuses mt (self Observer_Allowed_Statuses) () (words Status_Words)
+tp GetAllowedStatuses mt (Observer_Allowed_Statuses) () (words Status_Words)

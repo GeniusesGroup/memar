@@ -6,7 +6,7 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 tp TouchEvent ab {
 }
 
-tp GUI_TouchEvent_Type mt (self TouchEvent) () (s String)
+tp GUI_TouchEvent_Type mt (TouchEvent) () (String)
 
 // https://developer.mozilla.org/en-US/docs/Web/API/Touch
 

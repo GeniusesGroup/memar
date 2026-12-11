@@ -3,4 +3,4 @@
 tp W32 in "modules/math/number/primitive/w32.kh"
 tp Observer_Postal ab
 
-tp GetPostal mt (Observer_Postal) () (p W32)
+tp GetPostal mt (Observer_Postal) () (W32)

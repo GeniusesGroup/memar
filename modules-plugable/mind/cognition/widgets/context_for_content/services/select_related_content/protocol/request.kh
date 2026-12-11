@@ -7,5 +7,5 @@ tp Select_Related_Content_Request ab {
     Process_Request
 }
 
-tp GetSourceContentIdentifiers mt (Select_Related_Content_Request) () (sources Content_Identifiers)
-tp GetAlreadySelectedContentIdentifiers mt (Select_Related_Content_Request) () (selected Content_Identifiers)
+tp GetSourceContentIdentifiers mt (Select_Related_Content_Request) () (Content_Identifiers)
+tp GetAlreadySelectedContentIdentifiers mt (Select_Related_Content_Request) () (Content_Identifiers)

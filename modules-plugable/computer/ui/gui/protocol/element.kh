@@ -18,9 +18,9 @@ tp GUI_Element ab {
 // It must be unique e.g. product
 tp GUI_Element_Name mt (GUI_Element) () (str)
 
-tp Type mt (GUI_Element) () (t Element_Type)
+tp Type mt (GUI_Element) () (Element_Type)
 
-tp Status mt (GUI_Element) () (s Element_Status)
+tp Status mt (GUI_Element) () (Element_Status)
 
 tp HTML mt (GUI_Element) (bool) (str)
 
@@ -28,29 +28,29 @@ tp GUI_Element_Text mt (GUI_Element) () (str)
 
 // Create new element as copy of existing element, new element is a full (deep) copy of the element and
 // is disconnected initially from the DOM.
-tp GUI_Element_Clone mt (GUI_Element) () (e GUI_Element)
+tp GUI_Element_Clone mt (GUI_Element) () (GUI_Element)
 
-tp GUI_Element_CloneTo mt (GUI_Element) (dom GUI_Element) ()
+tp GUI_Element_CloneTo mt (GUI_Element) (GUI_Element) ()
 
-tp GUI_Element_GetElementById mt (GUI_Element) (id String) (e GUI_Element)
+tp GUI_Element_GetElementById mt (GUI_Element) (String) (GUI_Element)
 
-tp GUI_Element_GetElementsByName mt (GUI_Element) (name String) (e GUI_Element)
+tp GUI_Element_GetElementsByName mt (GUI_Element) (String) (GUI_Element)
 
-tp GUI_Element_GetElementsByClassName mt (GUI_Element) (class String) (e GUI_Element)
+tp GUI_Element_GetElementsByClassName mt (GUI_Element) (String) (GUI_Element)
 
-tp GUI_Element_GetElementsByTagName mt (GUI_Element) (tag String) (e GUI_Element)
+tp GUI_Element_GetElementsByTagName mt (GUI_Element) (String) (GUI_Element)
 
-tp GUI_Element_GetElementsByTagNameNS mt (GUI_Element) (tag String) (e GUI_Element)
+tp GUI_Element_GetElementsByTagNameNS mt (GUI_Element) (String) (GUI_Element)
 
 tp HasFocus mt (GUI_Element) () (bool)
 
-tp GUI_Element_Append mt (GUI_Element) (e GUI_Element) ()
+tp GUI_Element_Append mt (GUI_Element) (GUI_Element) ()
 
-tp GUI_Element_Prepend mt (GUI_Element) (e GUI_Element) ()
+tp GUI_Element_Prepend mt (GUI_Element) (GUI_Element) ()
 
-tp GUI_Element_ParentElement mt (GUI_Element) () (e GUI_Element)
+tp GUI_Element_ParentElement mt (GUI_Element) () (GUI_Element)
 
-tp GUI_Element_NthChild mt (GUI_Element) (n Signed) (e GUI_Element)
+tp GUI_Element_NthChild mt (GUI_Element) (Signed) (GUI_Element)
 // NextSibling()
 // PreviousSibling()
 // RemoveChild()

@@ -15,4 +15,4 @@ tp Module_Pages ab {
 	Observer_Module_Identifier
 }
 
-tp Pages mt (Module_Pages) () (p Array_Page)
+tp Pages mt (Module_Pages) () (Array_Page)

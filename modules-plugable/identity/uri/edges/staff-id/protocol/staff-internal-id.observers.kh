@@ -3,4 +3,4 @@
 tp W32 in "modules/math/number/primitive/w32.kh"
 tp Observer_Staff_InternalID ab
 
-tp GetStaffInternalID mt (Observer_Staff_InternalID) () (i W32)
+tp GetStaffInternalID mt (Observer_Staff_InternalID) () (W32)

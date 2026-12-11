@@ -9,6 +9,6 @@ tp Record_Parts ab {
     Record_PartsAnswer
 }
 
-tp GetPart mt (Record_Parts) (position ElementIndex) (part Record_Part)
+tp GetPart mt (Record_Parts) (ElementIndex) (Record_Part)
 
 tp GetCount mt (Record_Parts) () (count NumberOfElement)

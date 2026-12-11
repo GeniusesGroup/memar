@@ -6,4 +6,4 @@ tp File_Identifier in "modules-plugable/computer/memory/filesystem/file/protocol
 tp Resolve_Root_Directory_Request ab {
     Process_Request
 }
-tp GetRootFileIdentifier mt (self Resolve_Root_Directory_Request) () (identifier File_Identifier)
+tp GetRootFileIdentifier mt (Resolve_Root_Directory_Request) () (identifier File_Identifier)

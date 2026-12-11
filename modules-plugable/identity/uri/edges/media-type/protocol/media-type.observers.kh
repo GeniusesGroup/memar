@@ -3,4 +3,4 @@
 tp MediaType in "modules-plugable/identity/uri/edges/media-type/protocol/media-type.kh"
 
 tp Observer_MediaType ab
-tp GetMediaType mt (self Observer_MediaType) () (value MediaType)
+tp GetMediaType mt (Observer_MediaType) () (value MediaType)

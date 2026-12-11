@@ -4,8 +4,8 @@ tp Record_Identifier in "modules-plugable/computer/memory/record/protocol/identi
 
 tp GUI_Widget_Services ab
 // Open a dialog to choose attach files
-tp Upload mt (self GUI_Widget_Services) () ()
+tp Upload mt (GUI_Widget_Services) () ()
 
-tp Select mt (self GUI_Widget_Services) () ()
+tp Select mt (GUI_Widget_Services) () ()
 
-tp GetSelectUUID mt (self GUI_Widget_Services) () (u Record_Identifier)
+tp GetSelectUUID mt (GUI_Widget_Services) () (u Record_Identifier)

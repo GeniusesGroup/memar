@@ -3,4 +3,4 @@
 tp W16 in "modules/math/number/primitive/w16.kh"
 tp Observer_CVC ab
 
-tp GetCVC mt (Observer_CVC) () (c W16)
+tp GetCVC mt (Observer_CVC) () (W16)

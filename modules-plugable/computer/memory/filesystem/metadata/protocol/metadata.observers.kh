@@ -4,4 +4,4 @@ tp File_Metadata in "modules-plugable/computer/memory/filesystem/metadata/protoc
 
 tp Observer_File_Metadata ab
 
-tp GetFileMetadata mt (self Observer_File_Metadata) () (metadata File_Metadata)
+tp GetFileMetadata mt (Observer_File_Metadata) () (metadata File_Metadata)

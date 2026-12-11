@@ -7,7 +7,7 @@ tp MediaType_Parsed ab {
     MediaType
 }
 
-tp MainType mt (self MediaType_Parsed) () (value String)
-tp SubType mt (self MediaType_Parsed) () (value String)
-tp Parameters mt (self MediaType_Parsed) () (value String)
-tp BaseMediaType mt (self MediaType_Parsed) () (value MediaType)
+tp MainType mt (MediaType_Parsed) () (value String)
+tp SubType mt (MediaType_Parsed) () (value String)
+tp Parameters mt (MediaType_Parsed) () (value String)
+tp BaseMediaType mt (MediaType_Parsed) () (value MediaType)

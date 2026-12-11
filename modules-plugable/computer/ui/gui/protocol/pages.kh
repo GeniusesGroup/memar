@@ -4,9 +4,9 @@ tp Page in "modules-plugable/computer/ui/gui/protocol/page.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Pages ab
-tp GUI_Pages_RegisterPage mt (self Pages) (page Page) ()
+tp GUI_Pages_RegisterPage mt (Pages) (Page) ()
 
-tp GUI_Pages_GetPageByPath mt (self Pages) (path String) (page Page)
+tp GUI_Pages_GetPageByPath mt (Pages) (String) (Page)
 
 // TODO(go-migrate):
 /*

@@ -7,4 +7,4 @@ tp Record_ScanQuery ab {
     Record_NodesQuery
 }
 
-tp GetAllOf mt (self Record_ScanQuery) () (labels Record_Labels)
+tp GetAllOf mt (Record_ScanQuery) () (labels Record_Labels)

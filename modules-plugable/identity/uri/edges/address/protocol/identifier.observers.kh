@@ -4,4 +4,4 @@ tp Address_Identifier in "modules-plugable/identity/uri/edges/address/protocol/i
 
 tp Observer_Address_Identifier ab
 
-tp GetAddressIdentifier mt (self Observer_Address_Identifier) () (identifier Address_Identifier)
+tp GetAddressIdentifier mt (Observer_Address_Identifier) () (identifier Address_Identifier)

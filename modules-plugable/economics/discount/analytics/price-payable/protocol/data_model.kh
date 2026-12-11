@@ -8,7 +8,7 @@ tp Observer_Time_Request in "modules/process/time/protocol/request.observers.kh"
 
 tp Observer_PricePayable_Price ab
 
-tp GetPrice mt (self Observer_PricePayable_Price) () (a Amount)
+tp GetPrice mt (Observer_PricePayable_Price) () (a Amount)
 
 tp PricePayableDataModel ab {
 	Observer_Product_Identifier

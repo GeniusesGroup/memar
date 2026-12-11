@@ -4,4 +4,4 @@ tp Meeting_Identifiers in "modules-plugable/management/meeting/protocol/identifi
 
 tp Observer_Meeting_Identifiers ab
 
-tp GetMeetingIdentifiers mt (self Observer_Meeting_Identifiers) () (identifiers Meeting_Identifiers)
+tp GetMeetingIdentifiers mt (Observer_Meeting_Identifiers) () (identifiers Meeting_Identifiers)

@@ -4,4 +4,4 @@ tp Utm_Identifier in "modules-plugable/computer/analytics/page-visited-utm/proto
 
 tp Observer_Utm_Identifier ab
 
-tp GetUtmIdentifier mt (self Observer_Utm_Identifier) () (identifier Utm_Identifier)
+tp GetUtmIdentifier mt (Observer_Utm_Identifier) () (identifier Utm_Identifier)

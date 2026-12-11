@@ -4,4 +4,4 @@ tp PostalCode_Identifier in "modules-plugable/identity/uri/edges/postal_code/pro
 
 tp Observer_PostalCode_Identifier ab
 
-tp GetPostalCodeIdentifier mt (self Observer_PostalCode_Identifier) () (identifier PostalCode_Identifier)
+tp GetPostalCodeIdentifier mt (Observer_PostalCode_Identifier) () (identifier PostalCode_Identifier)

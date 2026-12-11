@@ -14,16 +14,16 @@ tp GUI_Navigator cp {
 }
 
 // Active a page like alt+tab in windows to show Pages() and their states
-tp SwitcherPage mt (self GUI_Navigator) () () {}
+tp SwitcherPage mt (GUI_Navigator) () () {}
 
 // It must reorder by recently active page be last item in the array
 
 // Navigate(url string)
-tp ActivatePage mt (self GUI_Navigator) (url String) () {}
+tp ActivatePage mt (GUI_Navigator) (String) () {}
 
 // TODO(go-migrate): [tp GUI_Navigator] impl struct gui.Navigator satisfies protocol Navigator (modules-plugable/computer/ui/gui/protocol/navigator.kh); capsule name is the realization, protocol keeps Navigator.
 // TODO(go-migrate): [tp SwitcherPage] Go body is empty and is ported as an empty body `{}`; khayyam.md → Method writes "without a body (`{}`)" for the FFI form, so confirm an empty body is not read as external.
-// TODO(go-migrate): [under "// It must reorder by recently active page be last item in the array"] slice result []gui_p.Page has no Khayyam form yet, and the protocol names this method ActivePages (Navigator in modules-plugable/computer/ui/gui/protocol/navigator.kh) while the impl names it Pages; proposed `tp Pages mt (self GUI_Navigator) () (page <collection of Page>)`.
+// TODO(go-migrate): The Go implementation returns []gui_p.Page, which has no Khayyam collection Type yet, and names this method Pages while the protocol names the operation ActivePages; decide the collection contract and reconcile the names before declaring it.
 // TODO(go-migrate): [tp ActivatePage] Go body is empty and is ported as an empty body `{}`; khayyam.md → Method writes "without a body (`{}`)" for the FFI form, so confirm an empty body is not read as external.
 // TODO(go-migrate):
 /*

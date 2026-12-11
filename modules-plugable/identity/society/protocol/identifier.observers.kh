@@ -4,4 +4,4 @@ tp Society_Identifier in "modules-plugable/identity/society/protocol/identifier.
 
 tp Observer_Society_Identifier ab
 
-tp GetSocietyIdentifier mt (self Observer_Society_Identifier) () (identifier Society_Identifier)
+tp GetSocietyIdentifier mt (Observer_Society_Identifier) () (identifier Society_Identifier)

@@ -3,4 +3,4 @@
 tp URI_Fragment in "modules-plugable/net/uri/protocol/fragment.kh"
 
 tp Observer_Fragment ab
-tp GetFragment mt (self Observer_Fragment) () (f URI_Fragment)
+tp GetFragment mt (Observer_Fragment) () (f URI_Fragment)

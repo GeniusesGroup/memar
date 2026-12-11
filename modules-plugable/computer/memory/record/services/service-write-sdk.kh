@@ -6,7 +6,7 @@ tp RequestType in "modules-plugable/computer/memory/record/services/service-init
 //	Service request and response shape
 //
 tp writeRequest ab
-tp writeRequest_RequestType mt (self writeRequest) () (r RequestType)
+tp writeRequest_RequestType mt (writeRequest) () (r RequestType)
 
 // TODO(go-migrate):
 /*

@@ -3,4 +3,4 @@
 tp File_Change_Authority_Identifier in "modules-plugable/computer/memory/filesystem/services/change_feed/protocol/change-authority.kh"
 
 tp Observer_Get_File_Change_Authority_Payload ab
-tp GetChangeAuthorityIdentifier mt (self Observer_Get_File_Change_Authority_Payload) () (identifier File_Change_Authority_Identifier)
+tp GetChangeAuthorityIdentifier mt (Observer_Get_File_Change_Authority_Payload) () (identifier File_Change_Authority_Identifier)

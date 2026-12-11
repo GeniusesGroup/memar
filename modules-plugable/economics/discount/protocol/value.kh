@@ -5,9 +5,9 @@ tp Myriad in "modules/math/per/myriad.kh"
 
 tp Discount_Value ab
 
-tp MaximumMyriad mt (self Discount_Value) () (r Myriad)
+tp MaximumMyriad mt (Discount_Value) () (r Myriad)
 
-tp MaximumPrice mt (self Discount_Value) () (a Amount)
+tp MaximumPrice mt (Discount_Value) () (a Amount)
 
 // TODO(go-migrate):
 /*

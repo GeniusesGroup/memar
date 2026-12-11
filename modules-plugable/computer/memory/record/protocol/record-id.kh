@@ -8,6 +8,6 @@ tp Record_ID ab {
     Equal
 }
 
-tp GetInstant mt (Record_ID) () (instant W64)
+tp GetInstant mt (Record_ID) () (W64)
 
 tp Precedes mt (Record_ID) (than Record_ID) (bool)

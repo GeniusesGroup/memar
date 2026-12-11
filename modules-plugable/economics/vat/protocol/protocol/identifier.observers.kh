@@ -4,4 +4,4 @@ tp Tax_Identifier in "modules-plugable/economics/vat/protocol/protocol/identifie
 
 tp Observer_Tax_Identifier ab
 
-tp GetTaxIdentifier mt (self Observer_Tax_Identifier) () (identifier Tax_Identifier)
+tp GetTaxIdentifier mt (Observer_Tax_Identifier) () (identifier Tax_Identifier)

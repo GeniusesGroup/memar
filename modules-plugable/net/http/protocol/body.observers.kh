@@ -3,4 +3,4 @@
 tp HTTP_Body in "modules-plugable/net/http/protocol/body.kh"
 
 tp Observer_HTTP_Body ab
-tp GetHTTPBody mt (self Observer_HTTP_Body) () (b HTTP_Body)
+tp GetHTTPBody mt (Observer_HTTP_Body) () (b HTTP_Body)

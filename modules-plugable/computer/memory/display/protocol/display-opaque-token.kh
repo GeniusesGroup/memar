@@ -4,8 +4,8 @@ tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
 tp W64 in "modules/math/number/primitive/w64.kh"
 tp Display_Opaque_Token ab
 
-tp GetEncoding mt (Display_Opaque_Token) () (encoding Computer_Buffer)
+tp GetEncoding mt (Display_Opaque_Token) () (Computer_Buffer)
 
 tp GetBytes mt (Display_Opaque_Token) () (bytes Computer_Buffer)
 
-tp GetLength mt (Display_Opaque_Token) () (length W64)
+tp GetLength mt (Display_Opaque_Token) () (W64)

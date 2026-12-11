@@ -3,4 +3,4 @@
 tp URI_Host in "modules-plugable/net/uri/protocol/host.kh"
 
 tp Observer_Host ab
-tp GetHost mt (self Observer_Host) () (h URI_Host)
+tp GetHost mt (Observer_Host) () (h URI_Host)

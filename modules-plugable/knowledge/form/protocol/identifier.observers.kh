@@ -4,4 +4,4 @@ tp Form_Identifier in "modules-plugable/knowledge/form/protocol/identifier.kh"
 
 tp Observer_Form_Identifier ab
 
-tp GetFormIdentifier mt (self Observer_Form_Identifier) () (identifier Form_Identifier)
+tp GetFormIdentifier mt (Observer_Form_Identifier) () (identifier Form_Identifier)

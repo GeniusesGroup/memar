@@ -4,4 +4,4 @@ tp Term in "modules-plugable/knowledge/text/likeness/protocol/term.kh"
 
 tp Term_Intern_Response ab
 
-tp GetTerm mt (self Term_Intern_Response) () (term Term)
+tp GetTerm mt (Term_Intern_Response) () (term Term)

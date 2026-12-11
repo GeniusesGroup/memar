@@ -33,5 +33,5 @@ tp Agency_Apply_Transform_Relations ab {
 	Get_Service_Response
 }
 
-tp Apply_Transform_Relations mt (Agency_Apply_Transform_Relations) (request Apply_Transform_Relations_Request) (response Apply_Transform_Relations_Response, err)
+tp Apply_Transform_Relations mt (Agency_Apply_Transform_Relations) (Apply_Transform_Relations_Request) (Apply_Transform_Relations_Response, err)
 
