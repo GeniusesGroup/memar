@@ -19,7 +19,7 @@ Documents belong in this folder when they specify a Khayyam source form or a lan
 
 This repository writes Khayyam source units, which contain Type declarations, in files named with the `.kh` extension. The extension is a repository naming convention; the language's inclusion address remains a URI and the toolchain's import-address rule does not require a path-shaped URI or a particular extension. See [File extension](#file-extension) and the [Import Address rule](../../../bundles/khayyam/rules/import-address/import-address.md#the-rule).
 
-Project source location and resolution are separate from the Type relation expressed by a declaration. [Type Include](../type-include/type-include.md) owns that source-level relation; [Modularity](../../knowledge/modularity/modularity.md#dependencies-between-modules-and-projects) owns Module identity and the repository's project dependency position. The project's resolver and the selected Khayyam toolchain apply their own source-discovery and acceptance policies, as detailed below and in Import Address.
+Project source location and resolution are separate from the Type relation expressed by a declaration. [Type Include](../../math/type-include/type-include.md) owns that source-level relation; [Modularity](../../knowledge/modularity/modularity.md#dependencies-between-modules-and-projects) owns Module identity and the repository's project dependency position. The project's resolver and the selected Khayyam toolchain apply their own source-discovery and acceptance policies, as detailed below and in Import Address.
 
 The parser and Compiler contracts own detailed acceptance, diagnostics, and analysis of source after it is supplied. This document records the source distinctions that readers need in order to interpret the forms; it does not restate every lexical or tool-specific rule.
 
@@ -29,12 +29,12 @@ All declaration forms use the Type declaration marker and name a role or inclusi
 
 | Selector | Role or relation |
 | --- | --- |
-| `in` | Makes an existing Type available from a source URI; see [Type Include](../type-include/type-include.md). |
-| `vr` | Declares a Variable Type related to a parent Type; see [Type Variable](../type-variable/type-variable.md). |
-| `cp` | Declares a Capsule Type and its member references; see [Type Capsule](../type-capsule/type-capsule.md). |
-| `mt` | Declares a Method Type; see [Type Method](../type-method/type-method.md). |
-| `ab` | Declares an Abstraction Type and any composed requirements; see [Type Abstraction](../type-abstraction/type-abstraction.md). |
-| `sc` | Declares a Scope Type; see [Type Scope](../type-scope/type-scope.md). |
+| `in` | Makes an existing Type available from a source URI; see [Type Include](../../math/type-include/type-include.md). |
+| `vr` | Declares a Variable Type related to a parent Type; see [Type Variable](../../math/type-variable/type-variable.md). |
+| `cp` | Declares a Capsule Type and its member references; see [Type Capsule](../../math/type-capsule/type-capsule.md). |
+| `mt` | Declares a Method Type; see [Type Method](../../math/type-method/type-method.md). |
+| `ab` | Declares an Abstraction Type and any composed requirements; see [Type Abstraction](../../math/type-abstraction/type-abstraction.md). |
+| `sc` | Declares a Scope Type; see [Type Scope](../../math/type-scope/type-scope.md). |
 
 The selector follows the Type declaration marker. Except for `in`, which expresses inclusion of an existing Type identity, each selector declares a Type role. The roles do not form one universal inheritance hierarchy; a declaration's Type identity and its relation to other Types remain distinct.
 
@@ -44,19 +44,19 @@ The table is the compact language index. Each section below explains the distinc
 
 A local Type reference names a Type visible to the source unit. An inclusion declaration associates a local name with a source URI that supplies an existing Type identity. Inclusion does not create a second Type identity and does not itself declare a package, Module, namespace, or runtime value.
 
-The difference is between locating a declaration and naming its Type identity. The compiler or project resolver finds the source; the Type Include relation describes the source-level inclusion. Real included declarations appear throughout the repository, for example in [second.kh](../../time/duration/second.kh) and [type.kh](../type/protocol/type.kh).
+The difference is between locating a declaration and naming its Type identity. The compiler or project resolver finds the source; the Type Include relation describes the source-level inclusion. Real included declarations appear throughout the repository, for example in [second.kh](../../time/duration/second.kh) and [type.kh](../../math/type/protocol/type.kh).
 
 ### Variable Type declarations
 
-The `vr` form declares a Variable Type and names its parent Type. The relation is a Type declaration: the child retains its own identity while inheriting the parent contract as defined by [Type Variable](../type-variable/type-variable.md). It is not a declaration of a runtime binding or an instance identifier.
+The `vr` form declares a Variable Type and names its parent Type. The relation is a Type declaration: the child retains its own identity while inheriting the parent contract as defined by [Type Variable](../../math/type-variable/type-variable.md). It is not a declaration of a runtime binding or an instance identifier.
 
 The domain meaning of the Variable Type and the meaning of its parent relation belong to Type Variable. The language form does not decide how runtime instances or references are created. For concrete declarations, see [event.kh](../../process/event/event.kh), which separately declares its Variable Types and then refers to them from its Capsule.
 
-A Variable Type that names an Abstraction as parent expresses a Type relation subject to the Abstraction contract. Structural satisfaction and behavioral substitution remain distinct from Type inheritance; see [Type Abstraction](../type-abstraction/type-abstraction.md).
+A Variable Type that names an Abstraction as parent expresses a Type relation subject to the Abstraction contract. Structural satisfaction and behavioral substitution remain distinct from Type inheritance; see [Type Abstraction](../../math/type-abstraction/type-abstraction.md).
 
 ### Capsule declarations
 
-The `cp` form declares a Capsule Type. A Capsule body refers to separately declared Variable Types as members; it does not create member Types or admit arbitrary Abstraction Types as if they were Variables. The owning [Type Capsule](../type-capsule/type-capsule.md) document defines what membership means.
+The `cp` form declares a Capsule Type. A Capsule body refers to separately declared Variable Types as members; it does not create member Types or admit arbitrary Abstraction Types as if they were Variables. The owning [Type Capsule](../../math/type-capsule/type-capsule.md) document defines what membership means.
 
 For a complete repository example, [event.kh](../../process/event/event.kh) declares the event's Variable Types before the Capsule that groups those member references. [second.kh](../../time/duration/second.kh) shows a Capsule declaration with no members. These declarations illustrate that the member references and Capsule Type have their own identities.
 
@@ -74,7 +74,7 @@ A Method is callable through an explicit owner relation. The owner can be a Type
 
 #### Repository declarations and calls
 
-Use repository declarations as the concrete syntax examples: [Time_Point methods](../../time/time_point/protocol/time-point.kh) show body-less signatures, [their language details](../../time/time_point/protocol/time-point.eng.kh) show bodies, and [Float](../../math/float/protocol/float.kh) shows Abstraction-owned Method Types. Calls through a Type name appear in [exact_parts.eng.kh](../../time/time_point/errors/exact_parts.eng.kh); calls through a value receiver appear in [nano-second.kh](../../time/duration/nano-second.kh).
+Use repository declarations as the concrete syntax examples: [Time_Point methods](../../time/time_point/protocol/time-point.kh) show body-less signatures, [their language details](../../time/time_point/protocol/time-point.eng.kh) show bodies, and [Binary_Floating_Point](../../math/number/protocol/binary-floating-point.kh) shows Abstraction-owned Method Types. Calls through a Type name appear in [exact_parts.eng.kh](../../time/time_point/errors/exact_parts.eng.kh); calls through a value receiver appear in [nano-second.kh](../../time/duration/nano-second.kh).
 
 #### One callable role and explicit steps
 
@@ -92,31 +92,31 @@ A quoted form may appear in an influencing position. The Compiler contract expla
 
 ### Abstraction declarations
 
-The `ab` form declares an Abstraction Type. Its required Methods are separate Method Type declarations associated with the Abstraction. A composition body, when present, names other Abstraction Types and includes their requirements; it is not an executable Method body. The repository's [Float contract](../../math/float/protocol/float.kh) is a concrete declaration example.
+The `ab` form declares an Abstraction Type. Its required Methods are separate Method Type declarations associated with the Abstraction. A composition body, when present, names other Abstraction Types and includes their requirements; it is not an executable Method body. The repository's [Binary_Floating_Point contract](../../math/number/protocol/binary-floating-point.kh) is a concrete declaration example.
 
 An Abstraction-owned Method uses direct Type references in its signature. Its influencing and influenced groups refuse a Capsule Type. A Variable Type reference identifies its definition and policies. Structural satisfaction relates independently identified Types and their Methods through the applicable signature contract.
 
-Khayyam has no separate `implements` declaration form. Satisfaction is structural under the declared Method and Type relations. This allows a Type to meet a contract without an additional conformance declaration; the author may not have expressed deliberate intent. The optional intent relation is tooling input and does not change whether the required Methods exist; see [Type Implements](../type-implements/implements.md).
+Khayyam has no separate `implements` declaration form. Satisfaction is structural under the declared Method and Type relations. This allows a Type to meet a contract without an additional conformance declaration; the author may not have expressed deliberate intent. The optional intent relation is tooling input and does not change whether the required Methods exist; see [Type Implements](../../math/type-implements/implements.md).
 
 Abstraction satisfaction is Khayyam's stated route for using different Types through a shared behavioral contract. Khayyam declarations do not introduce Type-parameter lists: when several signature positions require one Type identity, each position names that Type. Supplying a Type as a call argument is a separate relation and does not make the declaration generic. Khayyam also does not select an overloaded Method by argument Type or insert implicit Type conversions; a change of Type uses a named Method contract. A domain collection's element meaning and membership contract belong to its own Type.
 
 An Abstraction does not provide a default Method body. Required behavior stays in the contract, while executable behavior belongs to the Type that supplies it. A Type that wants to reuse behavior calls or delegates to its owner explicitly; the source form does not route a call through an implicit default. [nano-second.kh](../../time/duration/nano-second.kh) provides a concrete body-bearing example of one Method calling another. Compiler and target contracts own lookup and dispatch.
 
-The [Float Abstraction](../../math/float/protocol/float.kh) and [R64 Capsule](../../math/float/float-64.kh) illustrate distinct contract and realization identities. An Abstraction declaration names its own Type and can compose other Abstraction Types; Method signatures state the Type of each position directly.
+The [Binary_Floating_Point Abstraction](../../math/number/protocol/binary-floating-point.kh) and [R64 Capsule](../../math/number/primitive/r64.kh) illustrate distinct contract and realization identities. An Abstraction declaration names its own Type and can compose other Abstraction Types; Method signatures state the Type of each position directly.
 
 ### Scope declarations
 
-The `sc` form declares a Scope Type. Scope is a semantic boundary, not simply a synonym for a source block; its meaning belongs to [Type Scope](../type-scope/type-scope.md). Its language-level meaning is not intrinsically restricted to Method bodies. The surrounding declaration form determines how a Scope is expressed, while an organization may adopt a narrower placement policy without changing the shared concept.
+The `sc` form declares a Scope Type. Scope is a semantic boundary, not simply a synonym for a source block; its meaning belongs to [Type Scope](../../math/type-scope/type-scope.md). Its language-level meaning is not intrinsically restricted to Method bodies. The surrounding declaration form determines how a Scope is expressed, while an organization may adopt a narrower placement policy without changing the shared concept.
 
 ## Domain operations
 
-Khayyam's declaration forms do not give arithmetic its domain meaning. Mathematical operations are Methods owned by the Types whose contracts define them; for example, [Float](../../math/float/protocol/float.kh) declares behavior for the mathematical concept while each realization keeps its own Type identity. A token or operation gains domain meaning from its owning contract, not from the fact that source can parse it.
+Khayyam's declaration forms do not give arithmetic its domain meaning. Mathematical operations are Methods owned by the Types whose contracts define them; for example, [Binary_Floating_Point](../../math/number/protocol/binary-floating-point.kh) declares behavior for that computational format while each realization keeps its own Type identity. A token or operation gains domain meaning from its owning contract, not from the fact that source can parse it.
 
 ## Metaprogramming boundary
 
 Metaprogramming can mean distinct capabilities: wrapping behavior, transforming source or declarations, and inspecting declared or runtime structure. One capability does not imply the others.
 
-The shared Type and Compiler contracts do not define a general decorator, macro-expansion, or reflection contract. The absence of such a shared contract is not a promise that every realization must prohibit every project-specific tool; it means no universal Khayyam capability is stated here. [Type Implementation Intent](../type-implements/implements.md) gives tooling a declared intent to inspect for assistance; it is not a general reflection protocol and does not grant access to runtime state.
+The shared Type and Compiler contracts do not define a general decorator, macro-expansion, or reflection contract. The absence of such a shared contract is not a promise that every realization must prohibit every project-specific tool; it means no universal Khayyam capability is stated here. [Type Implementation Intent](../../math/type-implements/implements.md) gives tooling a declared intent to inspect for assistance; it is not a general reflection protocol and does not grant access to runtime state.
 
 A future transformation or inspection capability needs a contract for what it can read or change and how the result remains reviewable. The language guide does not infer those capabilities from the existing Type roles.
 
@@ -142,7 +142,7 @@ A parser accepting or rejecting one form is evidence about that parser. A target
 
 ### Project URI resolution and ecosystem boundary
 
-The `in` declaration carries a URI for an existing Type. Khayyam defines the source-level inclusion relation, [Type Include](../type-include/type-include.md) owns which Type is named, and [Modularity](../../knowledge/modularity/modularity.md#modularity-and-implementation-representation) owns Module identity and its distinction from physical representations. The project or toolchain resolves the URI to a source unit and applies its own discovery and acceptance policy. Those three questions remain separate: what source relation is written, what Module responsibility is represented, and how a particular project finds and accepts source.
+The `in` declaration carries a URI for an existing Type. Khayyam defines the source-level inclusion relation, [Type Include](../../math/type-include/type-include.md) owns which Type is named, and [Modularity](../../knowledge/modularity/modularity.md#modularity-and-implementation-representation) owns Module identity and its distinction from physical representations. The project or toolchain resolves the URI to a source unit and applies its own discovery and acceptance policy. Those three questions remain separate: what source relation is written, what Module responsibility is represented, and how a particular project finds and accepts source.
 
 #### Why the concerns stay separate
 
@@ -250,7 +250,7 @@ tp ScopeName sc {
 - `sc` requires a brace-delimited body. Within a body, each command ends at a line break. A local Variable Type declaration has the form `tp LocalName vr { ParentType }`.
 - A Method call has the form `receiver.Method(influencing arguments)(influenced variables)`. Both call groups are written, including when empty: `receiver.Method()()`. An influencing position may carry a Variable, quoted form, or Type-level argument when its receiving Method admits it; see [Type-level arguments and quoted forms](#type-level-arguments-and-quoted-forms).
 - Method calls are not chainable expressions. Put each call on its own body line and name any intermediate value: `first.Do()(middle)` followed by `second.Use(middle)(result)`. The explicit sequence does not by itself mean that a longer Method has multiple responsibilities.
-- These declaration forms define no tuple Type or tuple literal. When multiple values form an independently meaningful contract, give that concept a named Type; a temporary pair does not automatically need its own Capsule. See [Type and Modeling](../type/type.md#type-and-modeling).
+- These declaration forms define no tuple Type or tuple literal. When multiple values form an independently meaningful contract, give that concept a named Type; a temporary pair does not automatically need its own Capsule. See [Type and Modeling](../../math/type/type.md#type-and-modeling).
 - Top-level declarations are separated by line breaks. A brace-delimited declaration body can span lines; each command inside an executable body is line-terminated.
 
 For the role semantics and repository declarations, return to [Declaration forms](#declaration-forms).
