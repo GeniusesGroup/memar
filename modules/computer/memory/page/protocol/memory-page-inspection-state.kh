@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+tp Memory_Page_Inspection_State ab
+tp IsUnused mt (Memory_Page_Inspection_State) () (Boolean)
+tp IsSupported mt (Memory_Page_Inspection_State) () (Boolean)
+tp IsUnsupported mt (Memory_Page_Inspection_State) () (Boolean)
+tp IsMalformed mt (Memory_Page_Inspection_State) () (Boolean)
+tp IsUnreadable mt (Memory_Page_Inspection_State) () (Boolean)

@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Memory_Page_Geometry in "modules/computer/memory/page/protocol/memory-page-geometry.observers.kh"
+
+tp Memory_Page_Geometry ab {
+    Observer_Memory_Page_Geometry
+}

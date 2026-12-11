@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Geometry in "modules/computer/memory/page/protocol/memory-page-geometry.kh"
+
+tp Domain mt (Memory_Page_Geometry) () (String) {
+    CharacterRun_From.FromCharacterRun("The fixed software-frame and slot geometry of one Memory Page format revision.")(String, VoidError)
+}
+tp Overview mt (Memory_Page_Geometry) () (String) {
+    CharacterRun_From.FromCharacterRun("Page size, header size, slot size, and Page alignment are positive counts of octets; slot count is a positive number of fixed slots. Every slot has the same positive slot size. Using checked arithmetic, header size plus slot count multiplied by slot size must not exceed Page size. Page format identity and revision select this geometry independently of the Page entry index. Region origin and region alignment come from the captured Volume region descriptor. A valid binding requires a positive region alignment, the region origin to satisfy both region and Page alignment, and Page size to be a multiple of both alignments so every Page start remains aligned.")(String, VoidError)
+}
+tp DevActionNote mt (Memory_Page_Geometry) () (String) {
+    CharacterRun_From.FromCharacterRun("The explicitly selected Memory_Page_Format profile supplies this geometry before any Page header is trusted. Its concrete revision must bind this geometry to one stable byte format and integrity rule. The decoded geometry must match the selected profile; this value alone is not evidence that Page bytes were validated.")(String, VoidError)
+}

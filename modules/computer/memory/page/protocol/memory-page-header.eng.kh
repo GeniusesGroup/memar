@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Header in "modules/computer/memory/page/protocol/memory-page-header.kh"
+
+tp Domain mt (Memory_Page_Header) () (String) {
+    CharacterRun_From.FromCharacterRun("Decoded metadata identifying one software Memory Page and its fixed format geometry.")(String, VoidError)
+}
+tp Overview mt (Memory_Page_Header) () (String) {
+    CharacterRun_From.FromCharacterRun("The header carries the Page identity and decoded fixed geometry plus format identity and revision. A reader already has one explicitly selected Memory_Page_Format profile before scanning; it uses that profile's fixed geometry to locate later Page frames even when this header is malformed. A valid header must match the selected format identity, revision and geometry and must pass the format's integrity check. The captured Volume region origin and alignment must satisfy the Page geometry before use.")(String, VoidError)
+}
+tp DevActionNote mt (Memory_Page_Header) () (String) {
+    CharacterRun_From.FromCharacterRun("The Page module defines the profile-selection and state-classification rules, but no concrete Memory_Page_Format revision or reader implementation exists yet. Each selected revision must provide an exact fixed byte encoding, validation-data coverage and verifier; a reader cannot be implemented until at least one such profile is declared and reviewed.")(String, VoidError)
+}

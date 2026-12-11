@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Slot_Scan in "modules/computer/memory/page/protocol/memory-page-slot-scan.kh"
+
+tp Domain mt (Memory_Page_Slot_Scan) () (String) {
+    CharacterRun_From.FromCharacterRun("The classified fixed slot positions observed in one software Memory Page scan.")(String, VoidError)
+}
+tp Overview mt (Memory_Page_Slot_Scan) () (String) {
+    CharacterRun_From.FromCharacterRun("Get__Coverage_Complete is true exactly when every fixed slot index in the Page geometry was attempted and has one inspection. An Unreadable inspection still counts as attempted coverage. A scan stopped before attempting every slot has false coverage, an interruption Error with given=true, and its known inspections may not be treated as a complete inventory. A complete scan has no interruption Error and given=false. Inspections use unique slot indices and are ordered by ascending index. Coverage_Complete does not mean every slot was understood: Unsupported, Malformed, or Unreadable slots prevent the scan from claiming complete inputs for a domain-owned key index.")(String, VoidError)
+}
+tp DevActionNote mt (Memory_Page_Slot_Scan) () (String) {
+    CharacterRun_From.FromCharacterRun("The selected Memory_Page_Format revision defines slot bytes and per-slot validation so one malformed or unreadable slot can be classified without stopping later slot attempts. This value contract does not implement the format codec or provider I/O.")(String, VoidError)
+}

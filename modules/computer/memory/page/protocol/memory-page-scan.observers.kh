@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp Memory_Page_Inspections in "modules/computer/memory/page/protocol/memory-page-inspections.kh"
+tp Memory_Page_Format in "modules/computer/memory/page/protocol/memory-page-format.kh"
+tp Volume_Byte_Addressable in "modules/computer/memory/volume/protocol/byte-addressable.kh"
+
+tp Observer_Memory_Page_Scan ab
+tp Get__Volume_Byte_Addressable mt (Observer_Memory_Page_Scan) () (volume Volume_Byte_Addressable)
+tp Get__Format mt (Observer_Memory_Page_Scan) () (format Memory_Page_Format)
+tp Get__Inspections mt (Observer_Memory_Page_Scan) () (inspections Memory_Page_Inspections)
+tp Get__Coverage_Complete mt (Observer_Memory_Page_Scan) () (complete Boolean)
+tp Get__Index_Rebuild_Inputs_Complete mt (Observer_Memory_Page_Scan) () (complete Boolean)
+tp Get__Interruption_Error mt (Observer_Memory_Page_Scan) () (error Error, given Boolean)

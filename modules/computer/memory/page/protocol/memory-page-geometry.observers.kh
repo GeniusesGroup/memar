@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+
+tp Observer_Memory_Page_Geometry ab
+tp Get__Page_Octet_Count mt (Observer_Memory_Page_Geometry) () (count NumberOfElement)
+tp Get__Header_Octet_Count mt (Observer_Memory_Page_Geometry) () (count NumberOfElement)
+tp Get__Slot_Count mt (Observer_Memory_Page_Geometry) () (count NumberOfElement)
+tp Get__Slot_Octet_Count mt (Observer_Memory_Page_Geometry) () (count NumberOfElement)
+tp Get__Page_Alignment_In_Octets mt (Observer_Memory_Page_Geometry) () (alignment NumberOfElement)

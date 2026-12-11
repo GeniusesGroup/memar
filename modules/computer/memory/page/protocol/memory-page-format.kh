@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Memory_Page_Format in "modules/computer/memory/page/protocol/memory-page-format.observers.kh"
+
+tp Memory_Page_Format ab {
+    Observer_Memory_Page_Format
+}

@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Format in "modules/computer/memory/page/protocol/memory-page-format.kh"
+
+tp Domain mt (Memory_Page_Format) () (String) {
+    CharacterRun_From.FromCharacterRun("One explicitly selected fixed software Memory Page format revision and its geometry.")(String, VoidError)
+}
+tp Overview mt (Memory_Page_Format) () (String) {
+    CharacterRun_From.FromCharacterRun("Each pair of Format_Identifier and Format_Revision selects exactly one stable Page geometry and one byte-format definition. Composition supplies that profile before scanning; the reader derives frame positions from its fixed Page size and the captured Volume region origin, without an upper content index or a trusted Page header. The profile's versioned format implementation defines the fixed header/bootstrap encoding, fixed slot encoding, integrity data coverage and validation algorithm; these must be defined before a reader for that profile is enabled. A serialized header identifies the Page, selected format, revision and geometry, and is accepted only after the selected profile validates its encoding and integrity. A recognized but unsupported revision is Unsupported; invalid encoding or integrity is Malformed; incomplete bytes are Unreadable. A format revision changes whenever geometry or byte interpretation changes. The captured Volume region origin and alignment must satisfy the Page geometry, and the Volume byte length must be an exact multiple of Page size. The reader never guesses a profile or changes it while scanning one Volume.")(String, VoidError)
+}
+tp DevActionNote mt (Memory_Page_Format) () (String) {
+    CharacterRun_From.FromCharacterRun("This abstraction names the selected stable profile and its geometry; it does not prescribe one universal byte order, checksum algorithm or codec. Each concrete profile revision must supply its own fixed encoding and validation behavior before a reader can be implemented. The scan states classify unsupported, malformed, and unreadable frames and slots; an integrity mismatch is classified as Malformed.")(String, VoidError)
+}

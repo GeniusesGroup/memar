@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp source_Buffer in "modules/computer/buffer/primitive/source-buffer.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp Memory_Page_Slot_State in "modules/computer/memory/page/protocol/memory-page-slot-state.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Observer_Memory_Page_Slot_Inspection ab
+tp Get__Slot_Index mt (Observer_Memory_Page_Slot_Inspection) () (index ElementIndex)
+tp Get__Entry_Key_Bytes mt (Observer_Memory_Page_Slot_Inspection) () (bytes source_Buffer, given Boolean, err)
+tp Get__Chunk_Key_Bytes mt (Observer_Memory_Page_Slot_Inspection) () (bytes source_Buffer, given Boolean, err)
+tp Get__Slot_State mt (Observer_Memory_Page_Slot_Inspection) () (state Memory_Page_Slot_State)
