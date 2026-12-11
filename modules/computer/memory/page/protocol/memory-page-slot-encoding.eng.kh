@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Slot_Encoding in "modules/computer/memory/page/protocol/memory-page-slot-encoding.kh"
+
+tp Domain mt (Memory_Page_Slot_Encoding) () (String) {
+    CharacterRun_From.FromCharacterRun("The fixed wire fields represented by one MPG1 revision 1 Page slot.")(String, VoidError)
+}
+tp Overview mt (Memory_Page_Slot_Encoding) () (String) {
+    CharacterRun_From.FromCharacterRun("The value corresponds exactly to the 248 data octets in one 252-octet slot; the final four CRC octets are deterministic framing and are not an independently stored field. State_Octet, Flags_Octet, Entry_Key_Octet_Count and Chunk_Key_Octet_Count are raw unsigned values preserved by decoding. The Payload_Area getter returns a fresh independent source_Buffer snapshot containing exactly 242 octets, with readIndex zero and writeIndex 242; on success the caller owns and releases this buffer, and on err no buffer is transferred. It contains the raw entry bytes, raw chunk bytes, and padding in wire order. This value contains no Slot_Index and no scan classification; Memory_Page_Slot_Inspection adds those after external index and profile validation. A codec round trip preserves every raw field and payload octet, including unknown state and flag values.")(String, VoidError)
+}
+tp DevActionNote mt (Memory_Page_Slot_Encoding) () (String) {
+    CharacterRun_From.FromCharacterRun("The selected Memory_Page_Format revision defines when raw fields are Supported, Unused, Unsupported, or Malformed. The type does not decode domain keys and does not carry read failure; incomplete input is classified by the Page slot scan.")(String, VoidError)
+}
