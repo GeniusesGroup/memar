@@ -1,10 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp sequence in "modules/math/sequence/primitive/sequence.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Request_Add_Label_Service_Permission in "./request.observers.kh"
-tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_Add_Label_Service_Permission) () (Abstractions) {
-    Abstractions.Push(Observer_Request)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Add_Label_Service_Permission) () (sequence) {
+    sequence.Append(Observer_Request)(sequence)
 }
