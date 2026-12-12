@@ -18,6 +18,10 @@ A **sign** is a distinguishable unit that a language treats as significant. Its 
 
 An occurrence of a sign is one use of it in an expression. The distinction matters: a sign can be reused in many expressions, and the same sign can occur more than once in one expression. A written sign can take several marks to represent it; some signs have no written form at all.
 
+A sign is not a synonym for every discrete unit produced by processing. A Token may be non-linguistic and need not belong to any Language. A Token becomes relevant to this module only when an interpretation establishes that it participates as a sign under a particular Language's conventions. Modality owners may read and segment text, images, audio, or other material differently; this module models the language-governed signs and expressions those processes establish, not a universal tokenizer or media reader.
+
+A sign occurrence and its realization in a carrier are distinct identities. For example, a Language occurrence may be realized by one or more Text Tokens, written marks, sound spans, or another owner-defined structure; token boundaries do not by themselves establish which sign was used. The carrier-independent Language occurrence contract records the Language Expression and Sign identities. The pluggable Written Form capability now models one text-specific link from a sign occurrence to a Text Token occurrence; it does not claim mappings for other carriers.
+
 ### Convention
 
 A **convention** is a repeatable regularity that participants use to recognize signs, combine them, distinguish acceptable from unacceptable forms, or interpret an expression. Conventions may be formal and explicit, as in a programming language specification, or learned through shared practice. They need not settle every possible interpretation.
@@ -46,7 +50,7 @@ A written sequence, a spoken signal, a signed movement, and a spatial arrangemen
 
 The same distinction answers whether *text* is a language: a text is a value or representation, not the system that gives signs and expressions their conventions. A particular text can itself be an expression formed under a language; it can also contain another representation or marks that have not been interpreted as an expression. The language is the system under which an expression is formed and read, not the written value alone. Likewise, a color palette is not automatically a design language; it participates in one when shared conventions let its signs and arrangements be interpreted consistently.
 
-The boundary is not a test of whether a system looks like speech. Ask whether it has distinguishable signs, repeatable conventions, and a capacity to form expressions that participants can interpret. A system with only a pattern but no convention-governed expression or interpretation does not meet that test. A small system can meet it; size and complexity are not requirements.
+A patterned practice may resemble speech or notation without being a Language, while a small or non-written practice may qualify. The distinction turns on whether its signs, conventions, and expressions form the repeatable interpretive system described here. [Language Qualification](rules/language-qualification/language-qualification.md) states the examination for applying this boundary to a candidate.
 
 ## Families of language
 
