@@ -14,7 +14,7 @@ tp Summary mt (Graph_Identifier_Selection) () (String) {
 }
 
 tp Overview mt (Graph_Identifier_Selection) () (String) {
-    CharacterRun_From.FromCharacterRun("When given is true, the identifier requests that Graph. When given is false, the invoking application composition's already selected and invocation-bound Graph is used; composition may resolve an explicit identity or its configured default before dispatch. This value does not select or discover a default, enumerate Graphs, or express an organization or storage namespace. Authorization and resource lifetime remain with application composition.")(String, VoidError)
+    CharacterRun_From.FromCharacterRun("When given is true, the identifier requests that Graph. When given is false, the invoking application composition's already selected and invocation-bound Graph is used; composition may resolve an explicit identity or its configured default before dispatch. This value does not select or discover a default, enumerate Graphs, or express an organization or storage namespace.")(String, VoidError)
 }
 
 tp UserActionNote mt (Graph_Identifier_Selection) () (String) {

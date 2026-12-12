@@ -56,16 +56,38 @@ class List_Edges_By_Endpoint_Handler_Error(Exception):
         super().__init__(str(reason))
         self.reason = reason
 
+@dataclass(frozen=True)
+class _Graph_Identifier_Selection:
+
+    identifier: bytes | None
+    given: bool
+
+    def Get__Graph_Identifier_Selection(self) -> tuple[bytes | None, bool]:
+        return self.identifier, self.given
+
+
 class List_Edges_By_Endpoint:
 
-    def __init__(self, graph: Any) -> None:
+    SERVICE_IDENTIFIER = '20261117-T120728Z-30848'
+
+    def __init__(self, graph: Any=None, graph_runtime: Any=None) -> None:
+        if graph is not None and graph_runtime is not None:
+            raise ValueError('provide either a legacy Graph or an invocation Graph runtime')
         self.graph = graph
+        self.graph_runtime = graph_runtime
+
+    def operation_id(self) -> str:
+        return self.SERVICE_IDENTIFIER
 
     def summary(self) -> str:
         return 'List Edges by Endpoint'
 
     def Do(self, request: List_Edges_By_Endpoint_Request) -> tuple[List_Edges_By_Endpoint_Response | None, Exception | None]:
         request_identifiers_valid = False
+        graph = self.graph
+        acquired = False
+        response = None
+        handler_error = None
         try:
             graph_identifier, selected = request.GetGraphIdentifierSelection()
             if selected and (type(graph_identifier) is not bytes or len(graph_identifier) != 16):
@@ -77,22 +99,39 @@ class List_Edges_By_Endpoint:
             if given and (type(edge_type) is not bytes or len(edge_type) != 16):
                 raise Graph_Error('InvalidIdentifier', 'Type_Identifier must be 16 bytes')
             request_identifiers_valid = True
-            if selected and graph_identifier != self.graph.GetGraphIdentifier():
-                raise Graph_Error('QueryUnavailable', 'selected Graph is not invocation-bound')
+            if self.graph_runtime is not None:
+                selection = _Graph_Identifier_Selection(graph_identifier, selected)
+                graph = self.graph_runtime.AcquireGraph(selection)
+                acquired = graph is not None
+            if graph is None:
+                raise Graph_Error('QueryUnavailable', 'no Graph is bound to this invocation')
+            if selected and graph_identifier != graph.GetGraphIdentifier():
+                raise Graph_Error('QueryUnavailable', 'selected Graph does not match the invocation binding')
             cursor, has_cursor = request.GetCursor()
-            page = self.graph.ListEdgesByEndpoint(endpoint_identifier, edge_type if given else None,
-                                                  request.GetIncoming(), request.GetLimit(),
-                                                  cursor if has_cursor else None)
-            return List_Edges_By_Endpoint_Response(page.records, page.revision, page.next_cursor), None
+            page = graph.ListEdgesByEndpoint(endpoint_identifier, edge_type if given else None,
+                                              request.GetIncoming(), request.GetLimit(),
+                                              cursor if has_cursor else None)
+            response = List_Edges_By_Endpoint_Response(page.records, page.revision, page.next_cursor)
         except Graph_Error as refused:
             public_codes = {'NodeNotFound', 'QueryLimitInvalid', 'QueryStale', 'QueryUnavailable'}
             if refused.code in public_codes or (refused.code == 'InvalidIdentifier' and not request_identifiers_valid):
                 reason = refused
             else:
                 reason = Graph_Error('QueryUnavailable', refused.detail)
-            return None, List_Edges_By_Endpoint_Handler_Error(reason)
+            handler_error = List_Edges_By_Endpoint_Handler_Error(reason)
         except Exception as refused:
-            return None, List_Edges_By_Endpoint_Handler_Error(Graph_Error('QueryUnavailable', str(refused)))
+            handler_error = List_Edges_By_Endpoint_Handler_Error(Graph_Error('QueryUnavailable', str(refused)))
+        finally:
+            if acquired:
+                try:
+                    release_error = self.graph_runtime.ReleaseGraph(graph)
+                    if isinstance(release_error, Graph_Error):
+                        raise release_error
+                except Exception as refused:
+                    reason = Graph_Error('QueryUnavailable', f'Graph could not be released: {refused}')
+                    handler_error = List_Edges_By_Endpoint_Handler_Error(reason)
+                    response = None
+        return response, handler_error
 
     def Process(self, socket: Any, request: List_Edges_By_Endpoint_Request) -> tuple[List_Edges_By_Endpoint_Response | None, Exception | None]:
         del socket

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph_Invocation_Runtime in "./graph-invocation-runtime.kh"
+
+tp Domain mt (Graph_Invocation_Runtime) () (String) {
+    CharacterRun_From.FromCharacterRun("Graph_Invocation_Runtime is an invocation-scoped capability used by a Graph service to acquire and release the Graph selected for that invocation.")(String, VoidError)
+}
+
+tp Summary mt (Graph_Invocation_Runtime) () (String) {
+    CharacterRun_From.FromCharacterRun("Acquires and releases the invocation-bound Graph for one Graph service call.")(String, VoidError)
+}
+
+tp Overview mt (Graph_Invocation_Runtime) () (String) {
+    CharacterRun_From.FromCharacterRun("The application invocation composition binds this capability to the Graph selected for the invocation, including its configured default when no explicit Graph_Identifier was requested. AcquireGraph receives the service request's existing Graph_Identifier_Selection and returns the bound Graph. An explicit selection must match the binding; an omitted selection uses only that binding. A missing binding or mismatch returns Error_Graph_QueryUnavailable without revealing whether another Graph exists. This capability never discovers Graphs or chooses a default. It contains no process-global selected Graph and is created or supplied for one invocation. The Graph service owns the acquired handle. After a successful acquisition, it uses that handle only for this call and attempts ReleaseGraph exactly once on every path. The Graph handle does not escape in a service response. If release fails, the service returns no successful page. If both the Graph operation and release fail, the service reports Error_Graph_QueryUnavailable for the release failure.")(String, VoidError)
+}
+
+tp UserActionNote mt (Graph_Invocation_Runtime) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Graph_Invocation_Runtime) () (String) {
+    CharacterRun_From.FromCharacterRun("This capability binds resource selection and lifetime only. AcquireGraph only matches the supplied optional selection to the already bound invocation Graph.")(String, VoidError)
+}
