@@ -40,8 +40,7 @@ key = _m_record.key
 labels_value = _m_record.labels_value
 
 def ident(ms: int, n: int) -> bytes:
-    b = n.to_bytes(10, 'big')
-    return ms.to_bytes(6, 'big') + bytes([112 | b[0] & 15]) + b[1:2] + bytes([128 | b[2] & 63]) + b[3:10]
+    return ms.to_bytes(8, 'big') + n.to_bytes(8, 'big')
 
 def node_writes(at: bytes, parts: dict[str, bytes]) -> list[tuple[bytes, bytes]]:
     return [(key(at, name), data) for name, data in sorted(parts.items())]
@@ -134,11 +133,56 @@ def batch_visible_whole(t: unittest.TestCase, make: Callable[[], Any]) -> None:
     thread.join()
     t.assertEqual(faults, [])
 
+def label_only_creation_refused_before_mutation(t: unittest.TestCase, make: Callable[[], Any]) -> None:
+    store = make().open()
+    at, label = (ident(4500, 1), ident(45, 1))
+    before = store.state()
+    answer = store.batch([], [(key(at, LABELS), labels_value([label]))])
+    t.assertEqual(answer, Refused(Refusal.MALFORMED))
+    t.assertEqual(store.state(), before)
+    t.assertEqual(store.get([key(at, LABELS)]), [ABSENT])
+    t.assertEqual(store.parts([at]), [ABSENT])
+    t.assertNotIn(at, store.nodes())
+    t.assertEqual(store.scan([label]), ())
+
+def content_and_labels_in_atomic_batch_create_record(t: unittest.TestCase, make: Callable[[], Any]) -> None:
+    store = make().open()
+    if not atomic(store):
+        return
+    at, label = (ident(4550, 1), ident(45, 2))
+    t.assertEqual(store.batch([], [(key(at, 'content'), b''), (key(at, LABELS), labels_value([label]))]), Committed())
+    t.assertEqual(store.parts([at]), [(('content', token(b'')), (LABELS, token(labels_value([label]))))])
+    t.assertEqual(store.nodes(), (at,))
+    t.assertEqual(store.scan([label]), (at,))
+
+def label_update_to_existing_record_is_accepted(t: unittest.TestCase, make: Callable[[], Any]) -> None:
+    store = make().open()
+    at, label = (ident(4600, 1), ident(46, 1))
+    commit(t, store, [(key(at, 'content'), b'v')])
+    t.assertEqual(store.batch([], [(key(at, LABELS), labels_value([label]))]), Committed())
+    t.assertEqual(store.parts([at]), [(('content', token(b'v')), (LABELS, token(labels_value([label]))))])
+    t.assertEqual(store.scan([label]), (at,))
+
+def zero_byte_non_label_part_creates_record(t: unittest.TestCase, make: Callable[[], Any]) -> None:
+    store = make().open()
+    at = ident(4650, 1)
+    t.assertEqual(store.batch([], [(key(at, 'content'), b'')]), Committed())
+    t.assertEqual(store.parts([at]), [(('content', token(b'')),)])
+    t.assertEqual(store.nodes(), (at,))
+
+def legacy_labels_only_state_is_absent_from_record_views(t: unittest.TestCase, make: Callable[[], Any]) -> None:
+    record = make().open()
+    at, label = (ident(4700, 1), ident(47, 1))
+    commit(t, record.store, [(key(at, LABELS), labels_value([label]))])
+    t.assertEqual(record.parts([at]), [ABSENT])
+    t.assertEqual(record.nodes(), ())
+    t.assertEqual(record.scan([label]), ())
+
 def labels_set_and_scan(t: unittest.TestCase, make: Callable[[], Any]) -> None:
     store = make().open()
     x, other = (ident(5000, 1), ident(5000, 2))
     a, b, c, lacking = (ident(1, 1), ident(1, 2), ident(1, 3), ident(1, 4))
-    write_nodes(t, store, [(x, {LABELS: labels_value([a, b, c])}), (other, {LABELS: labels_value([b])})])
+    write_nodes(t, store, [(x, {'content': b'', LABELS: labels_value([a, b, c])}), (other, {'content': b'', LABELS: labels_value([b])})])
     for subset in ([a], [b, c], [a, b, c], [c, a]):
         t.assertIn(x, store.scan(subset), subset)
     t.assertEqual(store.scan([b]), (x, other))
@@ -154,14 +198,14 @@ def scan_pages_complete(t: unittest.TestCase, make: Callable[[], Any]) -> None:
     label, unrelated = (ident(9, 1), ident(9, 2))
     chance = random.Random(20261026)
     matching = sorted((ident(chance.randrange(1, 10 ** 6), i) for i in range(300)))
-    write_nodes(t, store, [(at, {LABELS: labels_value([label])}) for at in matching])
+    write_nodes(t, store, [(at, {'content': b'', LABELS: labels_value([label])}) for at in matching])
     for descending in (False, True):
         written = [0]
 
         def call(**options: Any) -> Any:
             n = written[0] = written[0] + 1
             fresh = ident(chance.randrange(1, 10 ** 6), 10000 + n + (100000 if descending else 0))
-            commit(t, other, [(key(fresh, LABELS), labels_value([label if n % 2 else unrelated]))])
+            write_nodes(t, other, [(fresh, {'content': b'', LABELS: labels_value([label if n % 2 else unrelated])})])
             return store.scan([label], **options)
         seen = page_all(call, 7, descending)
         t.assertEqual(len(seen), len(set(seen)))
@@ -172,36 +216,48 @@ def list_ignores_adapter_boundaries(t: unittest.TestCase, make: Callable[[], Any
     store = make().open()
     month, leap_day, new_year, y2100 = (1769904000000, 1709164800000, 1767225600000, 4102444800000)
     instants = [0, 1, month - 1, month, leap_day, leap_day + 86399999, leap_day + 86400000, new_year - 1, new_year, y2100]
-    instants += [1761480000000 + i * 5 for i in range(200)]
+    instants = [each * 1000000 for each in instants]
+    instants += [1761480000000 * 1000000 + i * 5000000 for i in range(200)]
+    instants.append(1761480000000 * 1000000 + 1)
     ids = sorted((ident(ms, n) for n, ms in enumerate(instants)))
+    same_coordinate = 1761480000000 * 1000000
+    ids.extend((ident(same_coordinate, 1000), ident(same_coordinate, 1001), ident(2 ** 64 - 1, 1)))
+    ids.sort()
     write_nodes(t, store, [(at, {'content': b'x'}) for at in ids])
-    instant = lambda at: int.from_bytes(at[:6], 'big')
-    bounds = sorted({0, 1, month, leap_day, new_year, y2100, y2100 + 1, 1761480000000, 1761480000500, 2 ** 48})
+    instant = lambda at: int.from_bytes(at[:8], 'big')
+    bounds = sorted({0, 1, month * 1000000, (month + 1) * 1000000, leap_day * 1000000, new_year * 1000000, y2100 * 1000000, y2100 * 1000000 + 1, 1761480000000 * 1000000, 1761480000000 * 1000000 + 1, 1761480000500 * 1000000, 2 ** 64 - 1})
     chance = random.Random(20261026)
     for _ in range(200):
         low, high = sorted(chance.sample(bounds, 2))
-        model = [at for at in ids if low <= instant(at) < high]
+        model = [at for at in ids if low <= instant(at) <= high]
         t.assertEqual(list(store.nodes(from_=low, to=high)), model)
         for descending in (False, True):
             limit = chance.randint(1, 9)
             t.assertEqual(page_all(lambda **o: store.nodes(from_=low, to=high, **o), limit, descending), model[::-1] if descending else model)
+    t.assertEqual(store.nodes(from_=same_coordinate, to=same_coordinate), tuple(at for at in ids if instant(at) == same_coordinate))
+    t.assertEqual(store.nodes(from_=2 ** 64 - 1, to=2 ** 64 - 1), (ident(2 ** 64 - 1, 1),))
     t.assertEqual(list(store.nodes()), ids)
 
 def id_form_refused(t: unittest.TestCase, make: Callable[[], Any]) -> None:
     store = make().open()
     good = ident(6000, 1)
-    version_4 = good[:6] + bytes([64 | good[6] & 15]) + good[7:]
-    variant_11 = good[:8] + bytes([192 | good[8] & 63]) + good[9:]
-    variant_0 = good[:8] + bytes([good[8] & 63]) + good[9:]
-    for bad in (version_4, variant_11, variant_0, bytes(16)):
-        t.assertEqual(store.get([key(bad, 'alpha')]), Refused(Refusal.MALFORMED))
-        t.assertEqual(store.batch([], [(key(bad, 'alpha'), b'v')]), Refused(Refusal.MALFORMED))
-        t.assertEqual(store.batch([], [(key(good, LABELS), bad)]), Refused(Refusal.MALFORMED))
-        if store.parameters.compare_and_write:
-            t.assertEqual(store.batch([(key(bad, 'alpha'), ABSENT)], [(key(good, 'alpha'), b'v')]), Refused(Refusal.MALFORMED))
+    malformed = (good[:-1], good + b'\x00')
+    for bad in malformed:
         t.assertEqual(store.parts([bad]), Refused(Refusal.MALFORMED))
         t.assertEqual(store.scan([bad]), Refused(Refusal.MALFORMED))
         t.assertEqual(store.nodes(after=bad), Refused(Refusal.MALFORMED))
+    malformed_key = good + b'\x00alpha'
+    t.assertEqual(store.get([malformed_key]), Refused(Refusal.MALFORMED))
+    t.assertEqual(store.batch([], [(malformed_key, b'v')]), Refused(Refusal.MALFORMED))
+    t.assertEqual(store.batch([], [(key(good, LABELS), good[:-1])]), Refused(Refusal.MALFORMED))
+    opaque = bytes(16)
+    legacy_shape = bytes.fromhex('01a1d8d919c870a1b71d17600d329de3')
+    write_nodes(t, store, [(opaque, {'alpha': b'v'}), (legacy_shape, {'alpha': b'v'})])
+    t.assertEqual(store.get([key(opaque, 'alpha'), key(legacy_shape, 'alpha')]), [Found(b'v', token(b'v')), Found(b'v', token(b'v'))])
+    write_nodes(t, store, [(good, {'content': b'', LABELS: labels_value([opaque, legacy_shape])})])
+    t.assertEqual(store.parts([opaque, legacy_shape]), [(('alpha', token(b'v')) ,), (('alpha', token(b'v')), )])
+    t.assertEqual(store.scan([opaque]), (good,))
+    t.assertEqual(store.nodes(after=opaque), (good, legacy_shape))
     t.assertEqual(store.get([key(good, 'alpha')]), [ABSENT])
 
 def domain_key_charset(t: unittest.TestCase, make: Callable[[], Any]) -> None:
@@ -238,7 +294,7 @@ def derived_structures_droppable(t: unittest.TestCase, make: Callable[[], Any]) 
     store = make().open()
     labels = [ident(4, i) for i in range(4)]
     ids = [ident(10000 + i, i) for i in range(50)]
-    write_nodes(t, store, [(at, {LABELS: labels_value([labels[i % 4], labels[i % 3]])}) for i, at in enumerate(ids)])
+    write_nodes(t, store, [(at, {'content': b'', LABELS: labels_value([labels[i % 4], labels[i % 3]])}) for i, at in enumerate(ids)])
 
     def answers() -> list:
         return [store.scan([labels[0]]), store.scan([labels[1], labels[2]], limit=3, descending=True), store.scan([labels[3]], from_=10010, to=10030), store.nodes(after=ids[20], limit=5), store.parts(ids[:3])]
@@ -265,7 +321,7 @@ def one_process_sees_the_others_commit_across_processes(t: unittest.TestCase, ma
     t.assertEqual(process.communicate(timeout=120)[0].split(), ['Committed'])
     t.assertEqual(store.scan([label]), (at,))
     t.assertNotEqual(store.parts([at]), [ABSENT])
-CASES = [Case('record', lambda store: True, check) for check in (parts_are_independent, parts_lists_keys_and_tokens, batch_malformed_refused, batch_visible_whole, labels_set_and_scan, scan_pages_complete, list_ignores_adapter_boundaries, id_form_refused, domain_key_charset, read_inputs_refused, many_nodes, derived_structures_droppable, one_process_sees_the_others_commit)]
+CASES = [Case('record', lambda store: True, check) for check in (parts_are_independent, parts_lists_keys_and_tokens, batch_malformed_refused, label_only_creation_refused_before_mutation, content_and_labels_in_atomic_batch_create_record, label_update_to_existing_record_is_accepted, zero_byte_non_label_part_creates_record, legacy_labels_only_state_is_absent_from_record_views, batch_visible_whole, labels_set_and_scan, scan_pages_complete, list_ignores_adapter_boundaries, id_form_refused, domain_key_charset, read_inputs_refused, many_nodes, derived_structures_droppable, one_process_sees_the_others_commit)]
 CASES.append(Case('record-shared', lambda store: Capability.SHARED_BETWEEN_PROCESSES in store.capabilities, one_process_sees_the_others_commit_across_processes, budget=120, cost=_m_conformance.Cost(subprocesses=1)))
 
 def group(make: Callable[[], Any], cases: list[Case]) -> type[unittest.TestCase]:

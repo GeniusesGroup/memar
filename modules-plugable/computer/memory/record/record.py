@@ -10,6 +10,7 @@ _m_store = import_module('modules.computer.memory.store.protocol.store')
 _m_errors = import_module('modules-plugable.computer.memory.record.errors.errors')
 ABSENT = _m_store.ABSENT
 Absent = _m_store.Absent
+Found = _m_store.Found
 Capability = _m_store.Capability
 Limits = _m_store.Limits
 Parameters = _m_store.Parameters
@@ -19,7 +20,7 @@ Unavailable = _m_store.Unavailable
 Bad = _m_errors.Bad
 NotLayable = _m_errors.NotLayable
 ID_LENGTH = 16
-INSTANT_LENGTH = 6
+INSTANT_LENGTH = 8
 INSTANT_END = 1 << 8 * INSTANT_LENGTH
 DOMAIN_KEY_MOST = 64
 DOMAIN_KEY = re.compile('[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -27,7 +28,7 @@ LABELS = 'labels'
 _LABELS = LABELS.encode('ascii')
 
 def is_id(value: object) -> bool:
-    return isinstance(value, bytes) and len(value) == ID_LENGTH and value[6] >> 4 == 7 and value[8] >> 6 == 2
+    return isinstance(value, bytes) and len(value) == ID_LENGTH
 
 def is_domain_key(name: object) -> bool:
     return isinstance(name, str) and len(name) <= DOMAIN_KEY_MOST and DOMAIN_KEY.fullmatch(name) is not None
@@ -96,6 +97,8 @@ class _Index:
 
     def apply(self, keys: Sequence[bytes], labels: dict[bytes, bytes]) -> None:
         for each in keys:
+            if each[ID_LENGTH:] == _LABELS:
+                continue
             at = each[:ID_LENGTH]
             if at not in self.known:
                 self.known.add(at)
@@ -128,11 +131,30 @@ class Record:
         return self.store.list(from_, to, after, limit, descending)
 
     def batch(self, expect: Sequence, write: Sequence) -> Any:
-        if not all((is_key(at) for at, _ in list(expect) + list(write))):
+        expectations, writes = (list(expect), list(write))
+        if not all((is_key(at) for at, _ in expectations + writes)):
             return Refused(Refusal.MALFORMED, Bad.KEY.summary())
-        if any((at[ID_LENGTH:] == _LABELS and (not isinstance(data, bytes) or labels_of(data) is None) for at, data in write)):
+        if any((at[ID_LENGTH:] == _LABELS and (not isinstance(data, bytes) or labels_of(data) is None) for at, data in writes)):
             return Refused(Refusal.MALFORMED, Bad.LABELS.summary())
-        return self.store.batch(expect, write)
+        written_content_ids = {at[:ID_LENGTH] for at, _ in writes if at[ID_LENGTH:] != _LABELS}
+        label_ids = {at[:ID_LENGTH] for at, _ in writes if at[ID_LENGTH:] == _LABELS}
+        for at in label_ids - written_content_ids:
+            upper_value = int.from_bytes(at, 'big') + 1
+            upper = None if upper_value == 1 << (ID_LENGTH * 8) else upper_value.to_bytes(ID_LENGTH, 'big')
+            listed = self.store.list(from_=at, to=upper)
+            if not isinstance(listed, tuple):
+                return listed
+            content_keys = [each for each in listed if each[ID_LENGTH:] != _LABELS]
+            if not content_keys:
+                return Refused(Refusal.MALFORMED, 'a Record requires at least one present non-label part')
+            found = self.store.get(content_keys)
+            if isinstance(found, (Refused, Unavailable)):
+                return found
+            if any((isinstance(each, Unavailable) for each in found)):
+                return next((each for each in found if isinstance(each, Unavailable)))
+            if not any((isinstance(each, Found) for each in found)):
+                return Refused(Refusal.MALFORMED, 'a Record requires at least one present non-label part')
+        return self.store.batch(expectations, writes)
 
     def state(self) -> bytes:
         return self.store.state()
@@ -165,7 +187,9 @@ class Record:
             state = self.store.state()
             held: list[Any] = []
             for at in ids:
-                listed = self.store.list(from_=at, to=(int.from_bytes(at, 'big') + 1).to_bytes(ID_LENGTH, 'big'))
+                upper_value = int.from_bytes(at, 'big') + 1
+                upper = None if upper_value == 1 << (ID_LENGTH * 8) else upper_value.to_bytes(ID_LENGTH, 'big')
+                listed = self.store.list(from_=at, to=upper)
                 held.append(listed)
             flat = [each for listed in held if isinstance(listed, tuple) for each in listed]
             found = self.store.get(flat) if flat else []
@@ -180,9 +204,11 @@ class Record:
                     answers.append(listed)
                 elif any((isinstance(tokens[each], Unavailable) for each in listed)):
                     answers.append(next((tokens[each] for each in listed if isinstance(tokens[each], Unavailable))))
+                elif not any((each[ID_LENGTH:] != _LABELS and isinstance(tokens[each], Found) for each in listed)):
+                    answers.append(ABSENT)
                 else:
-                    pairs = tuple(((each[ID_LENGTH:].decode('ascii'), tokens[each].token) for each in listed if not isinstance(tokens[each], Absent)))
-                    answers.append(pairs or ABSENT)
+                    pairs = tuple(((each[ID_LENGTH:].decode('ascii'), tokens[each].token) for each in listed if isinstance(tokens[each], Found)))
+                    answers.append(pairs)
             return answers
 
     def _current(self) -> Any:
@@ -213,7 +239,7 @@ class Record:
 
     def _refused(self, from_: Any, to: Any, after: Any, limit: Any) -> Refused | None:
         bounds = [each for each in (from_, to) if each is not None]
-        if not all((isinstance(each, int) and (not isinstance(each, bool)) and (0 <= each <= INSTANT_END) for each in bounds)):
+        if not all((isinstance(each, int) and (not isinstance(each, bool)) and (0 <= each < INSTANT_END) for each in bounds)):
             return Refused(Refusal.MALFORMED, Bad.INSTANT.summary())
         if from_ is not None and to is not None and (from_ > to):
             return Refused(Refusal.MALFORMED, Bad.BOUNDS.summary())
@@ -224,9 +250,10 @@ class Record:
         return None
 
     def _answer(self, order: Sequence[bytes], from_: int | None, to: int | None, after: bytes | None, limit: int | None, descending: bool) -> tuple[bytes, ...]:
-        place = lambda ms: len(order) if ms >= INSTANT_END else bisect.bisect_left(order, ms.to_bytes(INSTANT_LENGTH, 'big'))
-        low = 0 if from_ is None else place(from_)
-        high = len(order) if to is None else place(to)
+        low_key = None if from_ is None else from_.to_bytes(INSTANT_LENGTH, 'big') + bytes(ID_LENGTH - INSTANT_LENGTH)
+        high_key = None if to is None else to.to_bytes(INSTANT_LENGTH, 'big') + bytes([255]) * (ID_LENGTH - INSTANT_LENGTH)
+        low = 0 if low_key is None else bisect.bisect_left(order, low_key)
+        high = len(order) if high_key is None else bisect.bisect_right(order, high_key)
         return _page(order, low, max(low, high), after, limit, descending)
 
     def nodes(self, from_: int | None=None, to: int | None=None, after: bytes | None=None, limit: int | None=None, descending: bool=False) -> Any:
@@ -248,8 +275,11 @@ class Record:
         if not isinstance(index, _Index):
             return index
         sets = sorted((index.carrying.get(each, set()) for each in set(all_of)), key=len)
-        matching = sorted(set(sets[0]).intersection(*sets[1:]))
-        return self._answer(matching, from_, to, after, limit, descending)
+        matching = set(sets[0])
+        for each in sets[1:]:
+            matching.intersection_update(each)
+        matching.intersection_update(index.known)
+        return self._answer(sorted(matching), from_, to, after, limit, descending)
 
 class RecordAdapter:
 

@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Record_ScanQuery in "modules-plugable/computer/memory/record/protocol/record-scan-query.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Record_ScanQuery) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memory Record")(s, VoidError)
+tp Domain mt (Record_ScanQuery) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory Record")(str, VoidError)
 }
 
-tp Summary mt (self Record_ScanQuery) () (s String) {
-    CharacterRun_From.FromCharacterRun("A query of node ids that carry every label of a set")(s, VoidError)
+tp Summary mt (Record_ScanQuery) () (str) {
+    CharacterRun_From.FromCharacterRun("A query of node ids that carry every label of a set")(str, VoidError)
 }
 
-tp Overview mt (self Record_ScanQuery) () (s String) {
-    CharacterRun_From.FromCharacterRun("A query of node ids that carry every label of a set.")(s, VoidError)
+tp Overview mt (Record_ScanQuery) () (str) {
+    CharacterRun_From.FromCharacterRun("A query of node ids that carry every label of a set.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Record_ScanQuery) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Record_ScanQuery) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Record_ScanQuery) () (s String) {
-    CharacterRun_From.FromCharacterRun("The set holds at least one label; paging by after visits every id that matches throughout the paging exactly once and any other id at most once, even while other nodes are written.")(s, VoidError)
+tp DevActionNote mt (Record_ScanQuery) () (str) {
+    CharacterRun_From.FromCharacterRun("The set holds at least one label; only addressable ids with at least one present non-label part match. Paging applies the after position to each query result; pages do not promise a shared snapshot while records are written.")(str, VoidError)
 }
