@@ -1,5 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp err in "modules/process/error/primitive/err.kh"
 // Weak reference is a reference that does not protect the referenced object
 // from collection by a garbage collector, unlike a strong reference.
 //
@@ -18,4 +19,4 @@ tp WeakReference ab
 // Gets an indication whether the object referenced by the current WeakReference object has been garbage collected.
 // It will return error instead of simple boolean to support more conditions.
 // All returns errors can also use by `Dereference()` method.
-tp mt ReferenceAlive (self WeakReference) () (err error_p.Error)
+tp mt ReferenceAlive (WeakReference) () (err)

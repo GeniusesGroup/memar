@@ -3,30 +3,31 @@
 tp Details in "modules/math/type/protocol/detail.kh"
 tp Type in "modules/math/type/protocol/type.kh"
 tp Flow_Analysis_Snapshot in "modules/computer/compiler/protocol/flow-analysis-snapshot.kh"
-tp Pin_Identifier in "modules/computer/compiler/protocol/identifier.kh"
+tp Region_Pin_Identifier in "./region-pin-identifier.kh"
 tp Flow_Normal_Case in "modules/computer/compiler/protocol/flow-normal-case.kh"
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+
 tp Flow_Scope_Occurrence in "modules/computer/compiler/protocol/flow-scope-occurrence.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Flow_Summary ab { Details }
 
-tp SummaryGeneration mt (self Flow_Summary) () (generation Type)
+tp SummaryGeneration mt (Flow_Summary) () (generation Type)
 
-tp Snapshot mt (self Flow_Summary) () (snapshot Flow_Analysis_Snapshot)
+tp Snapshot mt (Flow_Summary) () (snapshot Flow_Analysis_Snapshot)
 
-tp RegionPin mt (self Flow_Summary) () (pin Pin_Identifier)
+tp RegionPin mt (Flow_Summary) () (pin Region_Pin_Identifier)
 
-tp FirstNormalCase mt (self Flow_Summary) () (normal Flow_Normal_Case, present Boolean, err Error)
+tp FirstNormalCase mt (Flow_Summary) () (normal Flow_Normal_Case, bool, err)
 
-tp NextNormalCase mt (self Flow_Summary) (after Flow_Normal_Case) (normal Flow_Normal_Case, present Boolean, err Error)
+tp NextNormalCase mt (Flow_Summary) (after Flow_Normal_Case) (normal Flow_Normal_Case, bool, err)
 
-tp MayLeaveEnclosingMethod mt (self Flow_Summary) () (value Boolean)
+tp MayLeaveEnclosingMethod mt (Flow_Summary) () (bool)
 
-tp MayFailToContinue mt (self Flow_Summary) () (value Boolean)
+tp MayFailToContinue mt (Flow_Summary) () (bool)
 
-tp DriveCompletesBeforeReturn mt (self Flow_Summary) (scope Flow_Scope_Occurrence) (value Boolean, err Error)
+tp DriveCompletesBeforeReturn mt (Flow_Summary) (scope Flow_Scope_Occurrence) (bool, err)
 
-tp MayRetain mt (self Flow_Summary) (scope Flow_Scope_Occurrence) (value Boolean, err Error)
+tp MayRetain mt (Flow_Summary) (scope Flow_Scope_Occurrence) (bool, err)
 
-tp MayDriveAfterEnclosingReturn mt (self Flow_Summary) (scope Flow_Scope_Occurrence) (value Boolean, err Error)
+tp MayDriveAfterEnclosingReturn mt (Flow_Summary) (scope Flow_Scope_Occurrence) (bool, err)

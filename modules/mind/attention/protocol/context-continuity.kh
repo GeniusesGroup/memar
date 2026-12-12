@@ -1,9 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Takeup_Binding in "modules/mind/attention/protocol/takeup-binding.kh"
+tp First_Takeup_Binding in "./first-takeup-binding.kh"
+tp Second_Takeup_Binding in "./second-takeup-binding.kh"
 
 tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Context_Continuity ab
 
-tp Holds mt (Context_Continuity) (first Takeup_Binding, second Takeup_Binding) (bool)
+tp Holds mt (Context_Continuity) (first First_Takeup_Binding, second Second_Takeup_Binding) (bool)

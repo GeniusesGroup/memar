@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Unsigned in "modules/math/number/protocol/unsigned.kh"
+
+tp Invocation_Index vr { Unsigned }

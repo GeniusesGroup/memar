@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp sequence in "modules/math/sequence/primitive/sequence.kh"
 
 tp Type_Implementation_Intent ab
 
-tp DeclaredAbstractions mt (Type_Implementation_Intent) () (Abstractions)
+tp DeclaredAbstractions mt (Type_Implementation_Intent) () (sequence)

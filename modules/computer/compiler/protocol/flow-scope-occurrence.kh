@@ -2,15 +2,16 @@
 
 tp Details in "modules/math/type/protocol/detail.kh"
 tp Flow_Analysis_Snapshot in "modules/computer/compiler/protocol/flow-analysis-snapshot.kh"
-tp Pin_Identifier in "modules/computer/compiler/protocol/identifier.kh"
-tp Unsigned in "modules/math/number/protocol/unsigned.kh"
+tp Region_Pin_Identifier in "./region-pin-identifier.kh"
+tp Invocation_Index in "./invocation-index.kh"
+tp Argument_Index in "./argument-index.kh"
 
 tp Flow_Scope_Occurrence ab { Details }
 
 tp Snapshot mt (Flow_Scope_Occurrence) () (Flow_Analysis_Snapshot)
 
-tp RegionPin mt (Flow_Scope_Occurrence) () (Pin_Identifier)
+tp RegionPin mt (Flow_Scope_Occurrence) () (Region_Pin_Identifier)
 
-tp Invocation mt (Flow_Scope_Occurrence) () (Unsigned)
+tp Invocation mt (Flow_Scope_Occurrence) () (Invocation_Index)
 
-tp Argument mt (Flow_Scope_Occurrence) () (Unsigned)
+tp Argument mt (Flow_Scope_Occurrence) () (Argument_Index)

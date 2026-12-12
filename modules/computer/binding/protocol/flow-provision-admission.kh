@@ -2,11 +2,14 @@
 
 tp Details in "modules/math/type/protocol/detail.kh"
 tp Flow_Provision_Association in "modules/computer/binding/protocol/flow-provision-association.kh"
-tp Pin_Identifier in "modules/computer/compiler/protocol/identifier.kh"
+tp Declaration_Pin_Identifier in "./declaration-pin-identifier.kh"
+tp Executable_Pin_Identifier in "./executable-pin-identifier.kh"
+tp Snapshot_Pin_Identifier in "modules/computer/compiler/protocol/snapshot-pin-identifier.kh"
 tp Type in "modules/math/type/protocol/type.kh"
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Flow_Provision_Admission ab { Details }
 
-tp Admit mt (self Flow_Provision_Admission) (association Flow_Provision_Association, actualDeclaration Pin_Identifier, actualExecutable Pin_Identifier, actualSnapshot Pin_Identifier, expectedGeneration Type) (admitted Boolean, err Error)
+tp Admit mt (Flow_Provision_Admission) (association Flow_Provision_Association, actualDeclaration Declaration_Pin_Identifier, actualExecutable Executable_Pin_Identifier, actualSnapshot Snapshot_Pin_Identifier, expectedGeneration Type) (bool, err)
