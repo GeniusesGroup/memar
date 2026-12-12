@@ -2,9 +2,8 @@
 
 tp Observer_Request_Authorize_Service_Call in "modules/management/access-control/services/authorize-service-call/protocol/request.observers.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
-tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
-tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp sequence in "modules/math/sequence/primitive/sequence.kh"
 
-tp DeclaredAbstractions mt (Observer_Request_Authorize_Service_Call) () (Abstractions) {
-    Abstractions.Push(Observer_Request)(VoidError)
+tp DeclaredAbstractions mt (Observer_Request_Authorize_Service_Call) () (sequence) {
+    sequence.Append(Observer_Request)(sequence)
 }

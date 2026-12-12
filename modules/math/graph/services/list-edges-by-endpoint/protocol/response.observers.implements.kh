@@ -1,10 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Abstractions in "modules/math/type-abstraction/protocol/abstractions.kh"
+tp sequence in "modules/math/sequence/primitive/sequence.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
 tp Observer_Response_List_Edges_By_Endpoint in "modules/math/graph/services/list-edges-by-endpoint/protocol/response.observers.kh"
-tp VoidError in "modules/process/error/primitive/void-error.kh"
 
-tp DeclaredAbstractions mt (Observer_Response_List_Edges_By_Endpoint) () (Abstractions) {
-    Abstractions.Push(Observer_Response)(VoidError)
+tp DeclaredAbstractions mt (Observer_Response_List_Edges_By_Endpoint) () (sequence) {
+    sequence = sequence.Append(Observer_Response)(sequence)
 }
