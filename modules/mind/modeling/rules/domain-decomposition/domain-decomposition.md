@@ -1,0 +1,34 @@
+# Domain Decomposition
+A rule held for [Modeling](../../modeling.md), for discovering concerns and composing them without presuming a canonical owning entity.
+
+## The rule
+- **Discover concerns, responsibilities, lifecycles, and relationships before proposing an aggregator.** Aggregation is not a modeling primitive; it is a consequence of modeling. An aggregator is a context-specific assembly of independently discovered concerns, and it introduces no new responsibilities of its own when its purpose is only composition.
+- **Do not begin by searching for a canonical aggregator.** Aggregation follows use-case context rather than domain structure. The same set of concerns may be assembled differently for a registration form and a profile-viewing page; in many domains no single canonical aggregator exists.
+- **Do not treat one entity as the fixed domain owner of all related concerns.** Model each concern with an independent responsibility as its own abstraction. A `User`-like concept is one possible aggregator among several, not a fixed owner of username, email, password, and every related concern.
+- **Compose only the subset a use case needs, and keep the aggregator responsible for that assembly alone.** If the aggregator's body begins performing another concern — for example, a `RegisterComment` widget that also resolves the active user — split out a dedicated composition concern, such as a widget that returns only an `ActiveUserID`. Put the active-user resolution's own validation and error handling with that concern.
+- **Do not move a use-case-specific validation into a concern merely because two aggregators share that concern.** Either the check belongs to the concern, in which case the model may have conflated two concerns, or it is policy carried by an attached Rule.
+- **Do not mistake an output value for the concern that produces it.** `ActiveUserID` is an output of active-user resolution and selection; the concern includes maintaining the active identity, enforcing identity-switching rules, validating permissions, and exposing the selected identity.
+- **Do not model a concern as a field merely because data exists.** An abstraction is justified by an independent Responsibility, behavioral boundary, or lifecycle. Data decomposition follows responsibility decomposition.
+- **Name an aggregator after the use case it serves** — for example `RegisterComment`, `LocalLoginForm`, or `OAuthCallbackHandler) — rather than the domain concept it assembles, such as `User`.
+- **Treat composition as an ordinary realization, not as a special language-level aggregate-root or entity construct.** Any abstraction realization that composes several other realizations is structurally another realization; “aggregator” names its architectural role, not a separate grammar feature.
+
+The same decomposition test applies outside software. A physical construction is decomposed by asking which concerns can be specified, changed, and verified on their own, using independent behavioral boundaries and lifecycles rather than a parts list.
+
+For a monumental tower, do not begin from the tower. Ask which concerns can be specified, changed, and verified on their own:
+- Ground treatment: the survey and geotechnical determination are settled before anything is built above them, validated once against evidence gathered for that purpose, and no later decision about anything higher reaches back to revise them except through a deliberate re-survey.
+- Structural shell: it has its own lifecycle from design through construction into long-term monitoring.
+- Vertical circulation: a ramp or stair wears out on its own schedule, fails in its own ways, is inspected under its own regime, and can be replaced without touching the shell.
+- Masonry supply and provenance: suppliers, tests, and substitution rules change on a procurement cycle and have no necessary connection to any particular structure's geometry.
+- Environmental behaviour: the stack that drives ventilation and the thermal mass that stores the day are claims about measured outcomes. The concern is the measurement regime that makes the claim checkable, not the comfort it promises.
+- Egress capacity and visitor safety: this is answerable to an authority whose requirements and revision schedule are its own.
+
+These are not parts of a tower in the sense that a brick is a part. Each is a concern with a lifecycle discoverable even if the tower had never been proposed, which is what makes it a unit of modeling rather than a component in a parts list.
+
+The aggregators then arrive on their own and more than once. No canonical `Tower` exists because none of the concerns above is owned by the thing they compose. A construction-phase composition assembles ground treatment, shell, and supply to erect the shell to a given level. An operations composition assembles environmental behaviour and its measurement. A public-visit composition assembles circulation and egress. These are three compositions of overlapping concerns, not a tower abstraction that owns them; each can be replaced or extended without another changing for reasons of its own.
+
+The distinction between a concern and its output also survives outside software. A structural check returns a load figure, but the figure is not the concern. The concern is verification of the load path: what adequacy is claimed, against what evidence, at what interval, and who may revise the claim. It remains that concern whether or not a numeric result is produced. Filing the figure as the concern would decompose the tower into measurements, just as filing `ActiveUserID` as the concern decomposes an interface into a return value.
+
+## Why it exists
+The conventional aggregate-root pattern assumes a single, stable owning entity for a cluster of related data. Real systems may need different aggregations of the same concerns in different contexts. A local registration form and a third-party OAuth provider, for example, need different shapes; a fixed `User` aggregator can fit neither well and can tempt it to absorb credential validation that does not belong to it. Composition at the use-case layer lets each independent concern retain its validation, behavior, and lifecycle.
+
+This argument is often stated in software vocabulary because that is where the error is most often made and easiest to recognize. Its terms — concern, Responsibility, behavioral boundary, lifecycle, and use case — do not require code. The physical tower example makes the same criterion visible in a non-software domain, while also showing that the appropriate composition layer can be a sequence of activities and parties rather than a code layer. For a tower, construction sequence, operations schedule, and visit protocol are possible compositions; identifying them is itself a contestable boundary decision made by the observer.

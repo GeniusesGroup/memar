@@ -1,0 +1,14 @@
+# Dynamic Model Label Scope
+A rule held for [Modeling](../../modeling.md), for assigning labels to quantities in a model.
+
+## The rule
+- **Declare the dynamic stock-and-flow model in which each variable label is being used.** State the model boundary, modeled time horizon, time unit or step, and the quantities and relations included. These labels do not apply to an arbitrary variable merely because it appears in a graph or software schema.
+- **Establish the model's time basis and units before assigning a state or rate role.** A quantity whose unit is an amount and whose modeled value persists between time steps may be a state; a quantity expressed as an amount per time unit or as a change per modeled interval may be a rate. Identify the actual equation, transition, or inflow/outflow relation that supports the assignment.
+- **Connect every Rate Variable to the state or transition whose change it expresses.** Record whether it adds to or removes from a state, the sign convention, the relevant interval, and compatible units. If the quantity is a rate of change but the model does not identify what it changes, its role is not yet sufficiently specified for this label.
+- **Use Auxiliary Variable for a quantity according to its declared functional dependency in the model.** Show which state, rate, parameter, or external input contributes to its calculation or decision relation. If it persists through time or accumulates independently, do not use an auxiliary role to hide that stateful behavior.
+- **Classify by the quantity's role in this model's behavior, not by its name, storage shape, or real-world importance.** The same named quantity may play different roles in different models, and one model element may have different labels for distinct classification dimensions where their declared scopes permit that combination.
+- **Do not infer that the three labels exhaust the kinds of model elements or System variables.** If the model does not specify enough boundary, time, unit, accumulation, or dependency information to establish a role, leave the classification unresolved and identify the missing information.
+- **Reassess the labels when the model's equations, boundary, time basis, or relationships change.** A past classification does not determine the current role after the model changes; preserve the revision in the modeling Task when the change affects a recorded decision.
+
+## Why it exists
+State and rate roles depend on accumulation and time, while an auxiliary role depends on how a quantity participates in the model's functional dependencies. The same word can name an accumulated stock, a flow, or a calculation in different representations, so names and units viewed alone do not settle the role. Stating the model boundary, time basis, equations, and dependencies makes a label claim testable within the model and keeps these declarations from being mistaken for universal kinds of System.

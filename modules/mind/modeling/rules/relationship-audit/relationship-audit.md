@@ -1,16 +1,21 @@
----
-Title: "Relationship Audit"
-Labels: Draft
-Start Date: 2026-11-09
----
 # Relationship Audit
-A rule held for [Modeling](../../modeling.md), for auditing every edge and loop-edge.
+A rule held for [Modeling](../../modeling.md), for auditing every relationship in a graph model.
 
 ## The rule
-1. Verify that the relation joins independent concepts rather than data or a disguised classification.
-2. Verify that it does not hide a rule or constraint.
-3. Justify its cardinality and direction.
-4. When it is a shortcut, prove that it remains derivable from existing authoritative edges.
+1. **Analyze nodes together with the relationships that connect them.** Do not attempt to discover or evaluate the domain by analyzing entities in isolation. Evaluate a model as a graph of interacting concerns, not as a collection of separate structures.
+2. **For every edge, state what kind of relationship it represents and what its direction and cardinality claim.** Relationships are architectural information: they may reveal responsibilities, boundaries, ownership, lifecycle dependencies, and behavioral constraints that cannot be discovered by examining concepts independently.
+3. **Distinguish structurally different edge kinds.**
+   - An ordinary edge connects two distinct nodes. It may represent a reference, ownership/composition, or another relationship; the kinds of ordinary edges are open-ended rather than exhaustively enumerated.
+   - A loop-edge connects a node to itself. Use it to state a candidate or established classification of the node, not to disguise an ordinary relationship.
+   - A shortcut edge carries no new architectural information; it exists only to make an already-derivable traversal cheaper to compute. It is the graph-native counterpart of an index or materialized, denormalized column. It must never become the source of truth for the fact it shortcuts; it remains a cache of a fact derivable from authoritative edges and must be named so its non-authoritative status is clear.
+4. **Distinguish common roles of an ordinary edge without treating the list as closed or mandatory.**
+   - A reference is a named pointer from one node to another that the referencing node depends on but does not own, such as `Product --(Title)--> Text`; its traditional counterpart is a foreign key.
+   - An ownership/composition relation binds the referenced node's lifecycle to an owning node, outside which the referenced node has no independent existence; traditional counterparts include an embedded/owned row or a foreign key with cascading delete.
+   - A relation between instances of the same concept joins two nodes of that concept while carrying instance-to-instance meaning: one Transaction may guarantee another; a record may replace or be conditional on a predecessor; one document version may supersede another. A higher-level concern may consist only of relations among instances of a lower-level concept, without being another instance or a container that owns those instances.
+5. **Do not choose a modeling classification by selecting an implementation mechanism.** Classification is a claim about the domain. For example, a Department is a Group because it satisfies the rules that define that classification; modeling states the claim once, as a loop-edge. Whether an implementation enforces the classification statically, at compile time, or dynamically at runtime is an implementation decision.
+6. **Do not hide a policy, rule, or constraint inside an edge's apparent structural meaning.** Identify the concern that owns the invariant. For example, an Invoice can reference Financial Transaction records while the invariant governing its transition to Paid belongs to Invoice; Invoice traverses its references and permits the transition only when their amounts sum to at least the invoice total. Financial Transaction owns its own validation and lifecycle without knowing about Invoice.
+7. **When a cross-concern invariant gates one concern's state, keep the invariant with the concern whose state it gates.** It does not require a shared owning entity or composition-layer aggregator. The concern reads the facts it needs from its edges to already-independent nodes without absorbing their internal validation logic.
+8. **When a relationship is a shortcut, retain its derivation from authoritative graph relationships.** For example, a shortcut may connect an Invoice directly to the derived fact that it was paid in cash, while the authoritative path traverses its Financial Transactions and determines whether the receiving account has the Cash_Account classification.
 
 ## Why it exists
-Relationships are architectural claims. Auditing them prevents a graph from hiding data, policy, or an untraceable second source of truth in an edge.
+Relationships often reveal what responsibilities and boundaries the nodes alone cannot show. Reducing every relation to storage structures such as foreign keys or join tables makes relationships appear to be implementation details and hides their architectural meaning. The distinction between an edge and a shortcut edge parallels the general/index-or-materialized-view distinction in entity-relationship modeling and property-graph databases; loop-edges draw on the reification pattern used for classification. Cross-concern invariants also show why aggregate ownership is not required: the concern that owns a state transition can read relevant values by traversing its edges and keep its own state rule.

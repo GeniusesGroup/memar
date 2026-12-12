@@ -18,7 +18,7 @@ The decision to adopt a facet-based architecture was not made in the abstract. I
 
 ## Explanation
 ### Reading documentation
-Read only the material an act needs: start with a document's front matter and Abstract, then open the section that answers the question. A document's Status-kind label under `Labels` states how settled its content is; [Explanation → Labels](../explanation/explanation.md#labels) defines that vocabulary.
+Read the material an act needs: start with a document's front matter and Abstract, then open the section that answers the question and follow its contextual links to the content that owns the relevant definition or procedure. The main Explanation, its Rules, declared Labels, and any other module contents have different roles; reading one does not turn it into a cache or substitute for the others. When a task depends on a procedure, read its owning Rule; when it depends on a classification, read the Label declaration and applicable Rule. A document's Status-kind label under `Labels` states how settled its content is; [Explanation → Labels](../explanation/explanation.md#labels) defines that vocabulary. Do not enumerate unrelated documents merely because they share the module.
 
 ### Content Rule: No Fabricated or Redundant Provenance
 Documentation content must be current truth, not archaeology. Five rules apply to every Explanation- and Practice-facet document :

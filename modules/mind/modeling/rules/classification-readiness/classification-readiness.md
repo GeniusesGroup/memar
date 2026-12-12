@@ -1,16 +1,18 @@
----
-Title: "Classification Readiness"
-Labels: Draft
-Start Date: 2026-11-09
----
 # Classification Readiness
-A rule held for [Modeling](../../modeling.md), for detecting a classification made before its rules justify it.
+A rule held for [Modeling](../../modeling.md), for deciding when a candidate label expresses a justified classification.
 
 ## The rule
-- **Do not resolve agreement on behavior and relationships by arguing about a label.** State the definition first.
-- **Do not retain a category hierarchy whose members were not derived from observed shared properties.**
-- **When a classification needs invented caveats, a third category for cases between two, or a different label in each context, examine whether it is a role, a relation, or a continuum instead.**
-- **Promote a classification only when it completes the rule-and-relation sentence that [Modeling](../../modeling.md) requires.**
+- **Treat classification as a claim about a node, not an intrinsic property of the node.** A classification becomes applicable when the node satisfies the rules that allow it to participate in a particular role or relationship.
+- **State the complete classification claim in this form:** `[artifact] may be classified as [label] because it satisfies rules […], and therefore participates in relations […].` A label that cannot complete this sentence because its rules are unstated or because no relation recognized by the model becomes available is a label, not a justified classification.
+- **Represent a candidate classification through Label's edge to the label's own vertex** `(thing)-[:label]->(X)`. This edge is a provisional mark that says the node may be an X; it does not yet make X a concern that other records must orbit. A candidate such as Instruction, Memory, Skill, Procedure, or Research Artifact is not a fundamentally different kind of content merely because the word is assigned; it becomes a classification when its rules justify a role or relationship.
+- **Promote a label into a concern only when it has an independent responsibility, behavioral boundary, or lifecycle beyond being a word records take.** Apply the same independent-responsibility test used for any other abstraction.
+- **Do not infer that incidental metadata makes a label a data-carrying concern.** A timestamp on a status marker or scope parameter on a permission does not itself establish an independent responsibility; the same test still applies.
+- **Re-evaluate a classification as it evolves.** Something classified today may acquire rules that justify an independent concern tomorrow; graduation is a deliberate modeling decision at that point, not an automatic or silent transition.
+- **When a label is promoted, re-examine each relationship that was expressed as a loop-edge on the base node.** Do not migrate a loop-edge merely because the label now has its own node. Promote a relationship to an edge to the new node only if it carries an independent responsibility; otherwise it remains a loop-edge on the base node.
+- **Allow an established classification to enable expressly defined relationships that require nodes to share it.** For example, a `Substitute` edge may be defined once for a classification and connect two Products that are functional stand-ins for the same customer need, regardless of the other classifications either Product carries. This is explicit reuse at the abstraction level, not implicit inheritance: a node participates because it satisfies the classification's rules, not because it inherits behavior from an ambient hierarchy.
+- **Do not use bare property-graph multi-labels as a substitute for Memar's label relation.** Attach each label through Label's edge and apply the explicit promotion test; do not treat every label as equally durable or as an intrinsic mark on the node. A self-loop remains available for a genuine one-node marker that is not a label. A Status-kind value stays a label vertex reached through Label's edge; Status does not invent a second relation for the same fact ([Label_Status](/modules-plugable/knowledge/label/status/labels/Status.py), [Documentation → Status](/modules-plugable/knowledge/label/status/status.md), [Label edge](../../../../knowledge/label/edges/label/label.md)).
+- **Treat repetition as evidence only when the classification's rules and relations recur.** A label repeated across unrelated base nodes is not promoted by frequency alone. Its own consistent rules and a relation that becomes available wherever it applies are the relevant signal. Status-kind values such as Active or Archived repeat but do not thereby become intrinsic vertex labels or Status-owned edge types; they remain labels reached through Label's edge.
+- **Keep classification distinct from implementation enforcement.** Whether a realization enforces the classification statically, at compile time, or dynamically at runtime is an implementation decision; modeling states the domain claim once.
 
 ## Why it exists
-A label applied before the rules and relations that support it hides an unfinished model behind a name.
+Treating a word as an intrinsic kind confuses terminology with structure and grows a taxonomy without explaining the rules that make it useful. Connecting classification to rules and relationships makes the claim examinable, limits unnecessary type proliferation, and states what becomes possible when the classification applies. The convention also distinguishes a candidate mark from a concern substantial enough to own its own lifecycle.
