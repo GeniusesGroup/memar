@@ -1,10 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp value-absence-allowed in "../primitive/value-absence-allowed.kh"
 tp Variable in "./variable.kh"
 
 tp Optional ab {
     Variable
 }
 
-tp AllowsValueAbsence mt (Optional) () (Boolean)
+tp AllowsValueAbsence mt (Optional) () (value-absence-allowed)

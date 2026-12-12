@@ -1,8 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp bool-left in "modules/math/boolean/primitive/bool-left.kh"
+tp bool-right in "modules/math/boolean/primitive/bool-right.kh"
 tp bool-result in "modules/math/boolean/primitive/bool-result.kh"
-tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp XNOR ab
 
-tp XNOR mt (XNOR) (XNOR) (bool-result)
+tp XNOR mt (XNOR) (bool-left, bool-right) (bool-result)

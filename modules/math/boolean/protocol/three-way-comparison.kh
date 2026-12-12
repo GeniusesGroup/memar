@@ -1,7 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Ordering in "modules/math/boolean/protocol/ordering.kh"
+tp bool-left in "modules/math/boolean/primitive/bool-left.kh"
+tp bool-right in "modules/math/boolean/primitive/bool-right.kh"
+tp order in "modules/math/boolean/primitive/order.kh"
 
 tp Three_Way_Comparison ab
 
-tp Three_Way_Comparison mt (Three_Way_Comparison) (Three_Way_Comparison) (Ordering)
+tp Three_Way_Comparison mt (Three_Way_Comparison) (bool-left, bool-right) (order)

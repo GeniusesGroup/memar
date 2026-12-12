@@ -1,7 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp bool-result in "modules/math/boolean/primitive/bool-result.kh"
-tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp NOT ab
 

@@ -4,13 +4,13 @@ BUDGET_SECONDS = 30
 
 // B1 — `Boolean` composes AND, OR, NOT, EXCEPT, XOR, NAND, NOR, XNOR, IMPLIES, Equivalence, Equal.
 // It does not redeclare those methods; contracts live in the connective/Equal files.
-// Decided by: read `boolean.kh` (composition only) and e.g. `and.kh`.
+// Decided by: read `protocol/boolean.kh` (composition only) and e.g. `protocol/and.kh`.
 
 // B2 — `Equal` and `Equivalence` are distinct; no `Logic_` prefix on Equivalence.
 // Decided by: `equal.kh` and `equivalence.kh`.
 
-// B3 — Connective contract shape is `mt (NAME) (NAME) (bool-result)` (NOT unary: `() (bool-result)`),
-// not `mt (NAME) (NAME) (NAME)`.
+// B3 — Binary connective arguments use distinct `bool-left` and `bool-right` Variable Types,
+// with `bool-result` as output; NOT keeps its receiver-based unary shape `() (bool-result)`.
 // Decided by: read `and.kh` / `not.kh`.
 
 // B4 — `ComparisonOperator` / `Three_Way_Comparison` / `Ordering` are not composed into Boolean;
