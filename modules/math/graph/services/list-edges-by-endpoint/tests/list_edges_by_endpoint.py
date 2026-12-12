@@ -184,6 +184,26 @@ class ListEdgesByEndpoint(unittest.TestCase):
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryStale')
 
+    def test_cursor_anchor_with_wrong_direction_prefix_is_stale(self) -> None:
+        revision, _ = self.graph._revision()
+        wrong_direction_key = b'I' + b'n' * 16 + b't' * 16 + b'a' * 16
+        cursor = _graph.Graph_Store._cursor(
+            b'g' * 16, b'n' * 16, False, None, revision, wrong_direction_key)
+        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+            b'g' * 16, b'n' * 16, None, False, 2, cursor))
+        self.assertIsNone(response)
+        self.assertEqual(error.reason.code, 'QueryStale')
+
+    def test_cursor_anchor_with_wrong_edge_type_prefix_is_stale(self) -> None:
+        revision, _ = self.graph._revision()
+        wrong_type_key = b'O' + b'n' * 16 + self.types[0].identifier + b'a' * 16
+        cursor = _graph.Graph_Store._cursor(
+            b'g' * 16, b'n' * 16, False, self.types[1].identifier, revision, wrong_type_key)
+        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+            b'g' * 16, b'n' * 16, self.types[1].identifier, False, 2, cursor))
+        self.assertIsNone(response)
+        self.assertEqual(error.reason.code, 'QueryStale')
+
     def test_same_query_unknown_anchor_is_a_seek_position(self) -> None:
         revision, _ = self.graph._revision()
         absent_key = b'O' + b'n' * 16 + b'z' * 16 + b'?' * 16
