@@ -179,7 +179,7 @@ A Type may declare an intent that tooling can inspect before actual satisfaction
 
 #### Human-facing identity
 
-Names, summaries, overviews, localized descriptions, and user-facing labels help people understand a Type. They do not replace Type_Identifier and should not create an independent string-keyed identity system.
+Names, summaries, overviews, localized descriptions, and user-facing labels help people understand a Type. Abbreviations and aliases are human-facing lookup terms and are not guaranteed unique across Types. None of these descriptive values replaces Type_Identifier or creates an independent string-keyed identity system.
 
 For example, one Method or concept may have a long name, a short form, or a localized display name. An interface may accept aliases or choose which spelling to suggest, but an alias alone does not create another Type identity. Separating human-facing text from the functional definition allows translation wording to change without changing the Type contract.
 

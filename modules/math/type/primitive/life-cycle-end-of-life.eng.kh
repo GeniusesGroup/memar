@@ -19,7 +19,7 @@ tp Overview mt (self Type_LifeCycle_EndOfLife) () (s String) {
 }
 
 tp UserActionNote mt (self Type_LifeCycle_EndOfLife) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+    CharacterRun_From.FromCharacterRun("If you already use this type, assess whether continued use is acceptable in your context or whether you need a supported replacement; ongoing support is not provided.")(s, VoidError)
 }
 
 tp DevActionNote mt (self Type_LifeCycle_EndOfLife) () (s String) {
