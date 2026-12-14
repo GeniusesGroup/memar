@@ -55,6 +55,25 @@ class UpdatePythonService(unittest.TestCase):
         self.assertEqual(response.GetUpdatedPythonSource(),
                          'class Example:\n    pass\n    def GetName(self) -> str:\n        return \'\'\n')
 
+    def test_adds_process_error_detail_methods_to_error_class(self) -> None:
+        class_name = 'Error_Service_NotFound'
+        source = f'class {class_name}(Exception):\n    pass\n'
+        declarations = (
+            "def Domain(self) -> str:\n    return ''\n",
+            "def Summary(self) -> str:\n    return ''\n",
+            "def Overview(self) -> str:\n    return ''\n",
+            "def UserActionNote(self) -> str:\n    return ''\n",
+            "def DevActionNote(self) -> str:\n    return ''\n",
+        )
+
+        response, error = self.update(source, declarations, class_name=class_name)
+
+        self.assertIsNone(error)
+        updated = response.GetUpdatedPythonSource()
+        for method in ('Domain', 'Summary', 'Overview', 'UserActionNote', 'DevActionNote'):
+            with self.subTest(method=method):
+                self.assertIn(f'def {method}(self) -> str:', updated)
+
     def test_inserts_method_into_tab_indented_class(self) -> None:
         source = 'class Example:\n\tpass\n'
         declaration = 'def GetName(self) -> str:\n    return \'\'\n'
