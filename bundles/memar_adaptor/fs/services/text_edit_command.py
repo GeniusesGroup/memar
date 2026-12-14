@@ -45,16 +45,16 @@ class Limits:
         return 0.5
 
 
-def plain(ref: str) -> Path:
-    return _m_file_text.plain_path(ref)
+def plain(ref: str, working: str | Path | None=None) -> Path:
+    return _m_file_text.plain_path(ref, working)
 
 
 def stored(path: Path):
     return _m_store.Text_Edit_Store_Held(path)
 
 
-def named_text(source: str) -> str:
-    return _m_codec.UTF8_Codec().decode_named(stored(Path(source).expanduser()).get_bytes())
+def named_text(source: str, working: str | Path | None=None) -> str:
+    return _m_codec.UTF8_Codec().decode_named(stored(plain(source, working)).get_bytes())
 
 
 def refuse_kept_scratch(source: Path) -> None:
@@ -98,18 +98,18 @@ def translated(call, subject: str):
         raise SystemExit(f'error: {said(failure, subject)}') from None
 
 
-def replace_text(file: str, old: str | None=None, new: str | None=None, old_file: str | None=None, new_file: str | None=None, every: bool=False, newline: str | None=None, stdout=None) -> int:
+def replace_text(file: str, old: str | None=None, new: str | None=None, old_file: str | None=None, new_file: str | None=None, every: bool=False, newline: str | None=None, stdout=None, working: str | Path | None=None) -> int:
     if old is None and old_file is None:
         raise NotNamed('edit needs the text to replace')
     if new is None and new_file is None:
         raise NotNamed('edit needs the replacement')
-    path = plain(file)
+    path = plain(file, working)
     if is_content_file(path):
         raise ContentOfTask(f'{path.name} is a content of a task: a text of a task is added as a new content, never written over. Nothing was written.')
 
     def act():
-        old_text = named_text(old_file) if old_file else old
-        new_text = named_text(new_file) if new_file else new
+        old_text = named_text(old_file, working) if old_file else old
+        new_text = named_text(new_file, working) if new_file else new
         return _m_text_edit.Text_Edit().replace(stored(path), old_text, new_text, every, Choice(newline), _m_rule.Text_LineEnding_Rule(), _m_codec.UTF8_Codec(), _m_lock.Text_Edit_Lock_Held(), Limits(), _m_file_text.writer_id())
     found, had_mark = translated(act, path.name)
     if had_mark:
@@ -132,17 +132,17 @@ def describe_edit(verbs):
 def run_edit(args: argparse.Namespace) -> None:
     context = getattr(args, 'context', None)
     stdout = sys.stdout if context is None else context.stdout
-    found = replace_text(args.file, old=args.old, new=args.new, old_file=args.old_file, new_file=args.new_file, every=args.all, newline=args.newline, stdout=stdout)
-    print(f"edited {plain(args.file)} ({found} replacement{('s' if found > 1 else '')})", file=stdout)
+    found = replace_text(args.file, old=args.old, new=args.new, old_file=args.old_file, new_file=args.new_file, every=args.all, newline=args.newline, stdout=stdout, working=None if context is None else context.cwd)
+    print(f"edited {plain(args.file, None if context is None else context.cwd)} ({found} replacement{('s' if found > 1 else '')})", file=stdout)
 
 
-def write_text(file: str, text: str | None=None, source: str | None=None, newline: str | None=None, create: bool=False, stdout=None) -> int:
+def write_text(file: str, text: str | None=None, source: str | None=None, newline: str | None=None, create: bool=False, stdout=None, working: str | Path | None=None) -> int:
     stdout = sys.stdout if stdout is None else stdout
-    path = plain(file)
+    path = plain(file, working)
     if is_content_file(path):
         raise ContentOfTask(f'{path.name} is a content of a task: a text of a task is added as a new content, never written over. Nothing was written.')
     if source is not None:
-        refuse_kept_scratch(Path(source).expanduser())
+        refuse_kept_scratch(plain(source, working))
     elif text is None:
         raise NotNamed('write needs a text or a source file')
     existed = path.is_file()
@@ -153,7 +153,7 @@ def write_text(file: str, text: str | None=None, source: str | None=None, newlin
 
     def act():
         if source is not None:
-            return service.write_from(target, stored(Path(source).expanduser()), Choice(newline), create, rule, codec, _m_lock.Text_Edit_Lock_Held(), Limits(), _m_file_text.writer_id())
+            return service.write_from(target, stored(plain(source, working)), Choice(newline), create, rule, codec, _m_lock.Text_Edit_Lock_Held(), Limits(), _m_file_text.writer_id())
         return service.write(target, text, Choice(newline), create, rule, codec, _m_lock.Text_Edit_Lock_Held(), Limits(), _m_file_text.writer_id())
     size, had_mark = translated(act, path.name if source is None else f'{source} or {path.name}')
     if had_mark:
@@ -177,4 +177,4 @@ def run_write(args: argparse.Namespace, context=None) -> None:
     stdin = sys.stdin if context is None else context.stdin
     stdout = sys.stdout if context is None else context.stdout
     text = None if args.content_file else stdin.read()
-    write_text(args.file, text=text, source=args.content_file, newline=args.newline, create=args.create, stdout=stdout)
+    write_text(args.file, text=text, source=args.content_file, newline=args.newline, create=args.create, stdout=stdout, working=None if context is None else context.cwd)

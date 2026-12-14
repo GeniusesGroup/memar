@@ -12,8 +12,8 @@ tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 tp Concat_Computer_Buffer in "modules/computer/buffer/protocol/concat-computer-buffer.kh"
 tp Replace_Elements_Computer_Buffer in "modules/computer/buffer/protocol/replace-elements-computer-buffer.kh"
 tp Type in "modules/math/type/protocol/type.kh"
-tp Clone_Computer_Buffer in "modules/computer/memory/lifecycle/protocol/clone.kh"
-tp Copy_Computer_Buffer in "modules/computer/memory/lifecycle/protocol/copy.kh"
+tp Memory_Clone in "modules/computer/memory/memory/protocol/clone.kh"
+tp Memory_Copy in "modules/computer/memory/memory/protocol/copy.kh"
 tp order in "modules/math/boolean/primitive/order.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
@@ -36,9 +36,10 @@ tp Computer_Buffer ab {
     Concat_Computer_Buffer
     Replace_Elements_Computer_Buffer
 // If source is a `Split` result, no copy action need and just increase buffer write index.
-    Clone_Computer_Buffer
-    Copy_Computer_Buffer
+    Memory_Clone
+    Memory_Copy
 }
+
 
 // TODO(go-migrate):
 /*
@@ -46,7 +47,7 @@ package buffer_p
 
 import (
 	container_p "memar/math/container/protocol"
-	marker_p "memar/computer/memory/lifecycle/protocol"
+	marker_p "memar/computer/memory/memory/protocol"
 	capsule_p "memar/computer/type-capsule/protocol"
 	datatype_p "memar/computer/datatype/protocol"
 )

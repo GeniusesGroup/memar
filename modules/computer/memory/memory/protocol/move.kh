@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Memory_Move ab
+tp Move mt (Memory_Move) () (Memory_Move, err)
+tp MoveFrom mt (Memory_Move) (Memory_Move) (err)
+tp MoveTo mt (Memory_Move) (Memory_Move) (err)
