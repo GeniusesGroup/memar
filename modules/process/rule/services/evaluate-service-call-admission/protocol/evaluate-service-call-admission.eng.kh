@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Evaluate_Service_Call_Admission in "./evaluate-service-call-admission.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Evaluate_Service_Call_Admission) () (str) {
+    CharacterRun_From.FromCharacterRun("Rule")(str, VoidError)
+}
+
+tp Summary mt (Evaluate_Service_Call_Admission) () (str) {
+    CharacterRun_From.FromCharacterRun("Evaluates the admission Rule for one selected Service call before that target runs")(str, VoidError)
+}
+
+tp Overview mt (Evaluate_Service_Call_Admission) () (str) {
+    CharacterRun_From.FromCharacterRun("The caller supplies the exact Process Request, authenticated User, selected Service identifier and action. This Rule Service evaluates the admission condition and returns IsAdmitted=true only when the evidence is complete, stable and sufficient. A denial or an evaluation Error means the target Service must not run. The Service does not select or invoke the target Service, authenticate the User, or own Access Control's policy relations. Dispatch carries the retrieved Service and its Process-owned registration metadata across this Rule evaluation and invokes that same Service only after admission. The rule's owner-service composition is a Widget in the Process Rule module; its realization is not declared here.")(str, VoidError)
+}

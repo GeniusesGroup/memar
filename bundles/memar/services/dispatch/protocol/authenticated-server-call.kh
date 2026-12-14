@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Server_Call in "bundles/memar/services/dispatch/protocol/request.kh"
+tp Observer_User_Identifier in "modules/identity/user/protocol/identifier.observers.kh"
+
+// Identity proof is resolved upstream; a User identity is required here without prescribing its proof method.
+tp Authenticated_Server_Call ab {
+    Server_Call
+    Observer_User_Identifier
+}

@@ -22,5 +22,5 @@ mt UserActionNote (Invocation_Catalog) () (str) {
 }
 
 mt DevActionNote (Invocation_Catalog) () (str) {
-    CharacterRun_From.FromCharacterRun("Catalog routes reference one Handler_Registration metadata projection and never carry a handler. Handler_Registry selects its Service through the core Process Service_Invoker, which returns the stable registration token used across admission and invocation. The registration's canonical Service_Call_Name is never copied onto a route.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Catalog routes reference one Handler_Registration metadata projection and never carry a handler. Handler_Registry retrieves its Service through Process Get_Service and carries the result across admission and invocation. The Dispatch call-name string is never copied onto a route as independent service identity.")(str, VoidError)
 }

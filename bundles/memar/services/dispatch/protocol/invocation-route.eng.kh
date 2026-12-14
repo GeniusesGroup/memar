@@ -10,5 +10,5 @@ mt Summary (Invocation_Route) () (str) {
 }
 
 mt Overview (Invocation_Route) () (str) {
-    CharacterRun_From.FromCharacterRun("The route holds CLI words and an MCP tool alias as the two public names for a call. Its Handler_Registration is a metadata projection for the canonical Service_Call_Name and registered Type/Codec contracts; it carries no executable handler. Process Service_Invoker resolves that Service and returns the stable selection token. A route declares no independent service-call name, so alias resolution cannot pair a name from one Service with another Service's registration.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The route holds CLI words and an MCP tool alias as the two public names for a call. Its Handler_Registration composes Process Service_Registration and adds the Dispatch call-name string plus external-face Request, Response, and Error codecs; it carries no executable handler. Dispatch retrieves the registered Service through Process Get_Service and carries that object with its registration metadata. The route declares no independent service-call name, so alias resolution cannot pair a name from one Service with another registration.")(str, VoidError)
 }

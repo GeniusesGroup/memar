@@ -15,8 +15,30 @@ if str(TOP) not in sys.path:
 
 _core_tests = import_module('modules.math.graph.tests.core_graph')
 _graph = import_module('modules.math.graph.graph')
-_registry = import_module('modules.process.service.primitive.registry')
+_registry = import_module('modules.process.service.services.register-service.registry')
+_composition = import_module('modules.process.service.services.register-service.composition')
+_Registration = import_module('modules.process.service.services.register-service.registration').Service_Registration
 _service = import_module('modules.math.graph.services.list-edges-by-endpoint.list_edges_by_endpoint')
+
+
+class TypeValue:
+
+    def __init__(self, type_id: bytes) -> None:
+        self.type_id = type_id
+
+    def GetTypeIdentifier(self) -> bytes:
+        return self.type_id
+
+
+class TypedRequest:
+
+    def __init__(self, type_id: bytes, value: object) -> None:
+        self._type_id = type_id
+        self.value = value
+
+    def GetTypeIdentifier(self) -> bytes:
+        return self._type_id
+
 
 
 class InvocationRuntime:
@@ -111,15 +133,24 @@ class ListEdgesInvocationRuntime(unittest.TestCase):
         self.assertEqual(error.reason.code, 'QueryUnavailable')
         self.assertEqual(self.runtime.released, [])
 
-    def test_registers_the_graph_service_in_the_supplied_registry(self) -> None:
-        registry = _registry.Registry()
+    def test_graph_consumer_invokes_the_registered_endpoint_with_its_graph_binding(self) -> None:
+        scope = _composition.new_service_scope()
         register_graph_services = import_module(
             'modules.math.graph.services.register_services').register_graph_services
-        register_graph_services(registry, self.runtime)
-        service = registry.get_by_id(_service.List_Edges_By_Endpoint.SERVICE_IDENTIFIER)
-        self.assertIsNotNone(service)
-        response, error = service.Do(self.request())
+        service_id = b'S' * 16
+        request_type = TypeValue(b'Q' * 16)
+        response_type = TypeValue(b'P' * 16)
+        metadata = _Registration(
+            service_id, 'read', request_type, response_type, TypeValue(b'E' * 16))
+
+        service = register_graph_services(scope.registrar, self.runtime, metadata)
+        registered = scope.registry.get_by_id(service_id)
+        self.assertIs(registered, service)
+
+        response, error = registered.Do(TypedRequest(request_type.type_id, self.request()))
+
         self.assertIsNone(error)
+        self.assertEqual(response.GetTypeIdentifier(), response_type.type_id)
         self.assertEqual(len(response.records), 1)
         self.assertIs(self.runtime.released[-1], self.graph)
 

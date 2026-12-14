@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Evaluate_Service_Call_Admission in "./request.observers.kh"
+tp Observer_Response_Evaluate_Service_Call_Admission in "./response.observers.kh"
+
+tp Evaluate_Service_Call_Admission ab {
+    Service
+    Observer_Request_Evaluate_Service_Call_Admission
+    Observer_Response_Evaluate_Service_Call_Admission
+}

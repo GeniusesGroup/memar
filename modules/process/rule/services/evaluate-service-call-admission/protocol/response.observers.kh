@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Evaluate_Service_Call_Admission_Response in "modules/process/rule/services/evaluate-service-call-admission/protocol/response.kh"
+tp Observer_Response_Evaluate_Service_Call_Admission ab
+tp GetResponse mt (Observer_Response_Evaluate_Service_Call_Admission) () (response Evaluate_Service_Call_Admission_Response)

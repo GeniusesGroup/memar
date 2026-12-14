@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Call_Condition_Service in "./call-condition-service.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Call_Condition_Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Rule")(str, VoidError)
+}
+
+tp Summary mt (Call_Condition_Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Invokes one registered Rule condition through its typed Service contract")(str, VoidError)
+}
+
+tp Overview mt (Call_Condition_Service) () (str) {
+    CharacterRun_From.FromCharacterRun("The caller supplies the exact Rule condition Service_Identifier and one service- or resource-condition Request. This Widget retrieves that registered Service through Process Get_Service, calls its Do method as the consuming Process Rule runtime, validates the returned condition Response, and returns it. It performs no condition evaluation, Rule selection, Access Control composition, authorization or private handler lookup. Invocation errors remain errors, never IsSatisfied.")(str, VoidError)
+}
