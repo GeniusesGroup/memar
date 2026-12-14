@@ -2,6 +2,6 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 
-tp Error_Python_Service_InvalidTarget ab {
+tp Error_Python_Service_InvalidTarget cp {
     Error
 }
