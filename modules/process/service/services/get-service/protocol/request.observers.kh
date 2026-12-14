@@ -4,4 +4,4 @@ tp Get_Service_Request in "modules/process/service/services/get-service/protocol
 
 tp Observer_Request_Get_Service ab
 
-tp GetRequest mt (self Observer_Request_Get_Service) () (value Get_Service_Request)
+tp GetRequest mt (Observer_Request_Get_Service) () (value Get_Service_Request)

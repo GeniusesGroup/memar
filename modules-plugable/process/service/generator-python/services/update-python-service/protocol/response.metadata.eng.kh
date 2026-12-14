@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Update_Python_Service_Response in "./response.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Update_Python_Service_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Process Service Python Generator")(str, VoidError)
+}
+
+tp Summary mt (Update_Python_Service_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Updated Python source text")(str, VoidError)
+}
+
+tp Overview mt (Update_Python_Service_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("UpdatedPythonSource is the complete source text after adding absent method declarations with their supplied default bodies. The caller owns persistence. If nothing was added, it equals the input source.")(str, VoidError)
+}

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Service_NotFound in "modules/process/service/errors/not-found.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Error_Service_NotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("سرویس")(str, VoidError)
+}
+
+tp Summary mt (Error_Service_NotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("یافت نشد")(str, VoidError)
+}
+
+tp Overview mt (Error_Service_NotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("سرویس درخواستی با شناسه داده‌شده در این برنامه پیدا نشد")(str, VoidError)
+}
+
+tp UserActionNote mt (Error_Service_NotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("سرور دیگری را امتحان کنید یا با پشتیبانی نرم‌افزار تماس بگیرید")(str, VoidError)
+}
+
+tp DevActionNote mt (Error_Service_NotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

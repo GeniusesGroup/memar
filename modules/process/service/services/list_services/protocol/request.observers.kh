@@ -4,4 +4,4 @@ tp List_Services_Request in "modules/process/service/services/list_services/prot
 
 tp Observer_Request_List_Services ab
 
-tp GetRequest mt (self Observer_Request_List_Services) () (value List_Services_Request)
+tp GetRequest mt (Observer_Request_List_Services) () (value List_Services_Request)

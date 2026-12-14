@@ -1,10 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Process_Request in "modules/process/request/protocol/request.kh"
+tp req in "modules/process/request/primitive/req.kh"
 tp Observer_Service in "modules/process/service/protocol/service.observers.kh"
+tp Observer_Service_Registration in "./service-registration.observers.kh"
 
-// The Service being enrolled is observed here; Register does not invent a second shape for it.
+// The Service and its explicit registration metadata are the complete Register_Service input.
 tp Register_Service_Request ab {
-	Process_Request
+	req
 	Observer_Service
+	Observer_Service_Registration
 }

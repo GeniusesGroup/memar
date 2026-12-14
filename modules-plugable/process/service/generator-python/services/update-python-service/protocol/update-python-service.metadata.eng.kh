@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Update_Python_Service in "./update-python-service.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Update_Python_Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Process Service Python Generator")(str, VoidError)
+}
+
+tp Summary mt (Update_Python_Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Adds missing declared methods to Python Service source")(str, VoidError)
+}
+
+tp Overview mt (Update_Python_Service) () (str) {
+    CharacterRun_From.FromCharacterRun("The request supplies Python source text, the target Python class name, and complete method declarations already resolved from the Service's Khayyam abstraction closure. Every declaration is valid Python for one plain synchronous instance method with a self receiver and includes the default method body, usually an empty result. Decorated, static, class, and async methods are refused. The generator parses the source and declarations. It appends a declaration when the method name is absent from the target class. For an existing method, it requires the same plain instance-method form with self first and compares parameter names, kinds, defaults, annotations, and the return annotation. It preserves the existing method body only when all checks match; otherwise it returns InvalidMethodDeclaration. It never rewrites an existing method. If every required method exists with a matching signature, it returns the source unchanged. Malformed source or declarations, a missing or ambiguous target class, duplicate required method names, or a declaration that is not one Python method definition return the generator's declared errors. The caller persists the returned source. The generator neither resolves Khayyam includes nor checks full Python type compatibility.")(str, VoidError)
+}

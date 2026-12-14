@@ -1,18 +1,18 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp List_Services in "modules/process/service/services/list_services/protocol/list_services.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self List_Services) () (s String) {
-	CharacterRun_From.FromCharacterRun("Process")(s, VoidError)
+tp Domain mt (List_Services) () (str) {
+	CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
 }
 
-tp Summary mt (self List_Services) () (s String) {
-	CharacterRun_From.FromCharacterRun("Pages Service_Identifier values under a page limit")(s, VoidError)
+tp Summary mt (List_Services) () (str) {
+	CharacterRun_From.FromCharacterRun("Pages Service_Identifier values under a page limit")(str, VoidError)
 }
 
-tp Overview mt (self List_Services) () (s String) {
-	CharacterRun_From.FromCharacterRun("List_Services_Response composes Observer_Service_Identifiers and Observer_Offset. It returns no Service detail; callers that need one Service use Get_Service. An agent must not take an unnarrowed dump: find by Labels (Label List_Things_By_Labels), by words (Text), or another narrowing way. A UI widget may page an unnarrowed list. Listing by Labels is Label's, not this face; a widget under modules-plugable/process/services may compose those.")(s, VoidError)
+tp Overview mt (List_Services) () (str) {
+	CharacterRun_From.FromCharacterRun("List_Services_Response composes Observer_Service_Identifiers and Observer_Offset. It returns no Service detail; callers that need one Service use Get_Service. An agent must not take an unnarrowed dump: find by Labels (Label List_Things_By_Labels), by words (Text), or another narrowing way. A UI widget may page an unnarrowed list. Listing by Labels is Label's, not this face; a widget under modules-plugable/process/services may compose those.")(str, VoidError)
 }

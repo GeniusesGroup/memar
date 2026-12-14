@@ -1,11 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-// TODO(go-migrate):
-/*
-package services
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
 
-type MakeServiceGOReq struct {
-	DomainName  string
-	ServiceName string // Pass desire service name in ```kebab-case``` like ```register-person```
+// DomainName is the service's domain; ServiceName is kebab-case (e.g. register-person).
+tp Make_Service_Go_Request ab {
+	Process_Request
+	DomainName String
+	ServiceName String
 }
-*/

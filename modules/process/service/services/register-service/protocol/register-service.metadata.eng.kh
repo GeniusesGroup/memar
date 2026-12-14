@@ -1,18 +1,18 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Register_Service in "modules/process/service/services/register-service/protocol/register-service.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Register_Service) () (s String) {
-	CharacterRun_From.FromCharacterRun("Process")(s, VoidError)
+tp Domain mt (Register_Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
 }
 
-tp Summary mt (self Register_Service) () (s String) {
-	CharacterRun_From.FromCharacterRun("Registers one service into the Process Services registry")(s, VoidError)
+tp Summary mt (Register_Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Registers one explicitly typed Service in the Process registry")(str, VoidError)
 }
 
-tp Overview mt (self Register_Service) () (s String) {
-	CharacterRun_From.FromCharacterRun("Register_Service_Request composes Observer_Service. It adds that one Service to the registry store. Register is not safe concurrently with Get or List: enroll every service before those faces run. It does not list, get, or delete.")(s, VoidError)
+tp Overview mt (Register_Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Register_Service_Request carries the executable Service and its immutable Service_Registration metadata. Register_Service adds that exact pair to the single Process registry and returns the registered Service_Identifier in Register_Service_Response. Its Response Type is bound at trusted composition. It does not list, get, or delete Services. The registry coordinates concurrent registration, lookup and deletion; Service handler calls themselves always permit overlap.")(str, VoidError)
 }

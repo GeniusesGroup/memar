@@ -1,6 +1,18 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-// TODO(go-migrate):
+tp Service in "modules/process/service/protocol/service.kh"
+
+tp File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+// Makes a JavaScript SDK (and JSON companion) from a service file that has enough documentation.
+tp Make_Service_SDK_JS ab {
+	Service
+}
+
+tp Do mt (Make_Service_SDK_JS) (file File) (jsSDK File, jsonSDK File, err)
+
+// TODO(go-migrate): generator body not yet ported.
 /*
 package services
 

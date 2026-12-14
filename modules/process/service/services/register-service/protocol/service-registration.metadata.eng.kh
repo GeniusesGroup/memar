@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Service_Registration in "./service-registration.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Service_Registration) () (str) {
+    CharacterRun_From.FromCharacterRun("Process Service")(str, VoidError)
+}
+
+tp Summary mt (Service_Registration) () (str) {
+    CharacterRun_From.FromCharacterRun("Explicit typed metadata for one registered Service")(str, VoidError)
+}
+
+tp Overview mt (Service_Registration) () (str) {
+    CharacterRun_From.FromCharacterRun("A Service_Registration is handler-free metadata for one Service: its explicit Service_Identifier (the Service Operation's Type_Identifier value), Operation_ActionType, Request Type, Response Type, and common Error Type. A registration value carries stable metadata for one Service. Trusted Process composition pairs it with the executable Service after checking that the Service_Identifier is equivalent to the Service Operation's Type_Identifier and that ActionType matches the Service's ActionType observer. Dispatch retrieves both the Service and its metadata through Process Service. The registration carries no Codec; codecs belong to the external invocation face.")(str, VoidError)
+}

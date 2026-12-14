@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Service_Identifiers in "modules/process/service/protocol/identifiers.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Service_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
+}
+
+tp Summary mt (Service_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("A collection of Service_Identifier values")(str, VoidError)
+}
+
+tp Overview mt (Service_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("Service_Identifiers is the page of identities a List_Services face returns. It holds no Service detail; Get_Service supplies one Service for one Service_Identifier.")(str, VoidError)
+}

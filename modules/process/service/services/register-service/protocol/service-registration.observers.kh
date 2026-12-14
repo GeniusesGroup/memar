@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service_Registration in "./service-registration.kh"
+
+tp Observer_Service_Registration ab
+
+tp GetServiceRegistration mt (Observer_Service_Registration) () (registration Service_Registration)

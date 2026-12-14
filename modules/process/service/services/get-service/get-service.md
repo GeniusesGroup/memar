@@ -10,7 +10,7 @@ Returns one Service by Service_Identifier (detail; not a list). Caching of that 
 
 ## Contract
 - [protocol/get-service.kh](protocol/get-service.kh)
-- [protocol/get-service.eng.kh](protocol/get-service.eng.kh)
+- [protocol/get-service.metadata.eng.kh](protocol/get-service.metadata.eng.kh)
 - [protocol/request.kh](protocol/request.kh)
 - [protocol/response.kh](protocol/response.kh)
 

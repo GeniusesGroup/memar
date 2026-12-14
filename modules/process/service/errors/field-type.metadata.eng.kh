@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Service_FieldType in "modules/process/service/errors/field-type.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("Service")(str, VoidError)
+}
+
+tp Summary mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("Field Type")(str, VoidError)
+}
+
+tp Overview mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("Request or Response type may include function, interface, int, uint, or other type that can't encode or decode")(str, VoidError)
+}
+
+tp UserActionNote mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -50,7 +50,7 @@ def list_services(ids: tuple[str, ...], request: ListServicesRequest) -> ListSer
 def list_registered_services(request: ListServicesRequest, registry=None) -> ListServicesPage:
     store = registry
     if store is None:
-        store = import_module('modules.process.service.composition').process_services()
+        store = import_module('modules.process.service.services.register-service.composition').process_services()
     ids = tuple(_operation_id(s) for s in store.services() if _operation_id(s))
     return list_services(ids, request)
 

@@ -3,4 +3,4 @@
 tp Service_Identifier in "modules/process/service/protocol/identifier.kh"
 
 tp Observer_Service_Identifier ab
-tp GetServiceIdentifier mt (self Observer_Service_Identifier) () (identifier Service_Identifier)
+tp GetServiceIdentifier mt (Observer_Service_Identifier) () (identifier Service_Identifier)

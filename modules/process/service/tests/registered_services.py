@@ -14,7 +14,7 @@ sys.path.insert(0, str(TOP / 'bundles' / 'memar' / 'services'))
 sys.path.insert(1, str(TOP / 'bundles' / 'memar'))
 sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
-composition = import_module('modules.process.service.composition')
+composition = import_module('modules.process.service.services.register-service.composition')
 _m_memory = import_module('bundles.memar.services.memory.memory')
 SET_STATUS = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status').SERVICE_SET
 READ_STATUS = import_module('modules-plugable.knowledge.label.status.services.read-status.read_status').SERVICE_READ
@@ -48,7 +48,9 @@ class Registered(unittest.TestCase):
 
     def test_registering_opens_no_graph(self) -> None:
         with mock.patch.object(_m_memory, 'open_graph', side_effect=AssertionError('a graph was opened at registration')):
-            composition.process_services()
+            registry = composition.process_services()
+        type_service = import_module('modules.math.type.services.put-type-is.put_type_is')
+        self.assertIsNone(registry.get_by_id(type_service.SERVICE_IDENTIFIER))
 
 
 if __name__ == '__main__':

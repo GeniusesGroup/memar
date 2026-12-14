@@ -1,6 +1,18 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-// TODO(go-migrate):
+tp Service in "modules/process/service/protocol/service.kh"
+tp File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+// Makes a Go SDK from a service file that has enough documentation.
+// Live errors: Error_Service_InvalidServiceFile, Error_Service_FieldType.
+tp Make_Service_SDK_Go ab {
+	Service
+}
+
+tp Do mt (Make_Service_SDK_Go) (file File) (goSDK File, err)
+
+// TODO(go-migrate): generator body not yet ported.
 /*
 package services
 
@@ -19,7 +31,7 @@ import (
 	"memar/buffer/byteslice/convert"
 )
 
-// Errors use in SDK making process.
+// Errors use in SDK making process — live as Error_Service_InvalidServiceFile / Error_Service_FieldType.
 var (
 	ErrInvalidServiceFile = errors.New("Given service file doesn't match with standard service structure")
 	ErrFieldType          = errors.New("Request||Response type may include function, interface, int, uint, ... type that can't encode||decode")

@@ -4,4 +4,4 @@ tp Delete_Service_Request in "modules/process/service/services/delete-service/pr
 
 tp Observer_Request_Delete_Service ab
 
-tp GetRequest mt (self Observer_Request_Delete_Service) () (value Delete_Service_Request)
+tp GetRequest mt (Observer_Request_Delete_Service) () (value Delete_Service_Request)

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Service_FieldType in "modules/process/service/errors/field-type.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("سرویس")(str, VoidError)
+}
+
+tp Summary mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("نوع فیلد نامعتبر است")(str, VoidError)
+}
+
+tp Overview mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("نوع درخواست یا پاسخ شامل نوعی است که امکان کدگذاری یا کدگشایی آن وجود ندارد")(str, VoidError)
+}
+
+tp UserActionNote mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Error_Service_FieldType) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Service in "modules/process/service/protocol/service.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (self Service) () (s String) {
-    CharacterRun_From.FromCharacterRun("Process")(s, VoidError)
+tp Domain mt (Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
 }
 
-tp Summary mt (self Service) () (s String) {
-    CharacterRun_From.FromCharacterRun("Invocation face of an Operation")(s, VoidError)
+tp Summary mt (Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Invocation face of an Operation")(str, VoidError)
 }
 
-tp Overview mt (self Service) () (s String) {
-    CharacterRun_From.FromCharacterRun("A Service composes an Operation, handlers, action type, importance, and lifecycle. The Operation Type_Identifier is the Service identity.")(s, VoidError)
+tp Overview mt (Service) () (str) {
+    CharacterRun_From.FromCharacterRun("A Service composes an Operation, handlers, action type, importance, and lifecycle. The Operation Type_Identifier is the Service identity. Process may invoke the same Service concurrently; every Service realization must be safe for overlapping calls, and synchronization of shared state is part of that realization.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Service) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Service) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Service) () (s String) {
-    CharacterRun_From.FromCharacterRun("Address and retrieve a Service by Service_Identifier derived from its Operation Type_Identifier.")(s, VoidError)
+tp DevActionNote mt (Service) () (str) {
+    CharacterRun_From.FromCharacterRun("Address and retrieve a Service by Service_Identifier derived from its Operation Type_Identifier.")(str, VoidError)
 }

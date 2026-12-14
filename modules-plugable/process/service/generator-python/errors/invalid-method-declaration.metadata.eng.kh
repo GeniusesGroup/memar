@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Python_Service_InvalidMethodDeclaration in "./invalid-method-declaration.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Error_Python_Service_InvalidMethodDeclaration) () (str) {
+    CharacterRun_From.FromCharacterRun("Process Service Python Generator")(str, VoidError)
+}
+
+tp Summary mt (Error_Python_Service_InvalidMethodDeclaration) () (str) {
+    CharacterRun_From.FromCharacterRun("A required Python method declaration is malformed, duplicated or incompatible")(str, VoidError)
+}
+
+tp Overview mt (Error_Python_Service_InvalidMethodDeclaration) () (str) {
+    CharacterRun_From.FromCharacterRun("A required method declaration is not one plain instance-method definition, duplicates another requested method, or conflicts with an existing method's form or signature. The generator returns this error without changing the source.")(str, VoidError)
+}
+
+tp UserActionNote mt (Error_Python_Service_InvalidMethodDeclaration) () (str) {
+    CharacterRun_From.FromCharacterRun("Provide one undecorated synchronous instance-method declaration per method name, with self first; existing same-named methods must have matching forms and signatures.")(str, VoidError)
+}
+
+tp DevActionNote mt (Error_Python_Service_InvalidMethodDeclaration) () (str) {
+    CharacterRun_From.FromCharacterRun("Validate every declaration and existing signature before inserting any method.")(str, VoidError)
+}

@@ -4,4 +4,4 @@ tp Register_Service_Request in "modules/process/service/services/register-servic
 
 tp Observer_Request_Register_Service ab
 
-tp GetRequest mt (self Observer_Request_Register_Service) () (value Register_Service_Request)
+tp GetRequest mt (Observer_Request_Register_Service) () (value Register_Service_Request)

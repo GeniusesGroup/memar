@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Service_NotProvideIdentifier in "modules/process/service/errors/not-provide-identifier.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Error_Service_NotProvideIdentifier) () (str) {
+    CharacterRun_From.FromCharacterRun("سرویس")(str, VoidError)
+}
+
+tp Summary mt (Error_Service_NotProvideIdentifier) () (str) {
+    CharacterRun_From.FromCharacterRun("سرویس شناسه ارائه نمی‌کند")(str, VoidError)
+}
+
+tp Overview mt (Error_Service_NotProvideIdentifier) () (str) {
+    CharacterRun_From.FromCharacterRun("سرویس باید Service_Identifier معتبر داشته باشد که از Type_Identifier عملیاتش به دست آمده باشد.")(str, VoidError)
+}
+
+tp UserActionNote mt (Error_Service_NotProvideIdentifier) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Error_Service_NotProvideIdentifier) () (str) {
+    CharacterRun_From.FromCharacterRun("برای سرویس عملیاتی با Type_Identifier پایدار تعریف کنید.")(str, VoidError)
+}

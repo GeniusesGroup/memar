@@ -4,4 +4,4 @@ tp List_Services_Response in "modules/process/service/services/list_services/pro
 
 tp Observer_Response_List_Services ab
 
-tp GetResponse mt (self Observer_Response_List_Services) () (value List_Services_Response)
+tp GetResponse mt (Observer_Response_List_Services) () (value List_Services_Response)

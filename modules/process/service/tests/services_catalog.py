@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 
 BUDGET_SECONDS = 30
 
-services_mod = import_module('modules.process.service.primitive.registry')
+services_mod = import_module('modules.process.service.services.register-service.registry')
 Registry = services_mod.Registry
 
 

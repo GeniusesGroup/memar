@@ -10,7 +10,7 @@ Deletes one registered service from the Process Services registry by Service_Ide
 
 ## Contract
 - [protocol/delete-service.kh](protocol/delete-service.kh)
-- [protocol/delete-service.eng.kh](protocol/delete-service.eng.kh)
+- [protocol/delete-service.metadata.eng.kh](protocol/delete-service.metadata.eng.kh)
 - [protocol/request.kh](protocol/request.kh)
 - [protocol/response.kh](protocol/response.kh)
 

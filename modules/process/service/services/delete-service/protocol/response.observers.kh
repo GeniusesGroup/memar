@@ -4,4 +4,4 @@ tp Delete_Service_Response in "modules/process/service/services/delete-service/p
 
 tp Observer_Response_Delete_Service ab
 
-tp GetResponse mt (self Observer_Response_Delete_Service) () (value Delete_Service_Response)
+tp GetResponse mt (Observer_Response_Delete_Service) () (value Delete_Service_Response)

@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Process_Response in "modules/process/response/protocol/response.kh"
+tp res in "modules/process/response/primitive/res.kh"
 tp Observer_Service in "modules/process/service/protocol/service.observers.kh"
 
 tp Get_Service_Response ab {
-	Process_Response
+	res
 	Observer_Service
 }

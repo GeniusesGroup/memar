@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Python_Service_InvalidSource in "./invalid-source.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Error_Python_Service_InvalidSource) () (str) {
+    CharacterRun_From.FromCharacterRun("Process Service Python Generator")(str, VoidError)
+}
+
+tp Summary mt (Error_Python_Service_InvalidSource) () (str) {
+    CharacterRun_From.FromCharacterRun("Python Service source is not valid Python")(str, VoidError)
+}
+
+tp Overview mt (Error_Python_Service_InvalidSource) () (str) {
+    CharacterRun_From.FromCharacterRun("The source cannot be parsed as one Python module. The generator returns this error without changing the source.")(str, VoidError)
+}
+
+tp UserActionNote mt (Error_Python_Service_InvalidSource) () (str) {
+    CharacterRun_From.FromCharacterRun("Correct the Python source and run the generator again.")(str, VoidError)
+}
+
+tp DevActionNote mt (Error_Python_Service_InvalidSource) () (str) {
+    CharacterRun_From.FromCharacterRun("Preserve the source unchanged when parsing fails.")(str, VoidError)
+}

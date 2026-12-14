@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Update_Python_Service_Request in "./request.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Update_Python_Service_Request) () (str) {
+    CharacterRun_From.FromCharacterRun("Process Service Python Generator")(str, VoidError)
+}
+
+tp Summary mt (Update_Python_Service_Request) () (str) {
+    CharacterRun_From.FromCharacterRun("Python source, target class and complete required method declarations with default bodies")(str, VoidError)
+}
+
+tp Overview mt (Update_Python_Service_Request) () (str) {
+    CharacterRun_From.FromCharacterRun("PythonSource is the whole source text to transform. PythonClassName names one class in that source. RequiredPythonMethodDeclarations is a Strings collection supplied by the caller from the resolved Service abstraction closure. Each item is exactly one complete plain synchronous instance-method declaration (def name(self, ...) -> ...), with its signature and default method body; the body returns the default value for that method, usually an empty value. Decorated, static, class, and async methods are outside this service's target shape. The generator reads each method name and checks the selected class. If the method is absent, it adds the supplied declaration. If it exists with the required parameter names, kinds and defaults, annotations, and return annotation, it preserves the existing method and body. Existing methods must also be undecorated synchronous instance methods with self first. An async, classmethod, staticmethod, decorated method, method without self, or method with an incompatible signature returns InvalidMethodDeclaration without rewriting the existing method. The caller supplies target-language declarations so this service does not become a second Khayyam resolver or method registry.")(str, VoidError)
+}

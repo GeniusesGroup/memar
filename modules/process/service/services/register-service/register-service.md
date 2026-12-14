@@ -10,7 +10,7 @@ Registers one service into the Process Services registry
 
 ## Contract
 - [`protocol/register-service.kh`](protocol/register-service.kh)
-- [`protocol/register-service.eng.kh`](protocol/register-service.eng.kh)
+- [`protocol/register-service.metadata.eng.kh`](protocol/register-service.metadata.eng.kh)
 - [`protocol/request.kh`](protocol/request.kh)
 - [`protocol/response.kh`](protocol/response.kh)
 

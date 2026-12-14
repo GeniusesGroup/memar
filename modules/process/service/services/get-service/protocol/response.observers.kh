@@ -4,4 +4,4 @@ tp Get_Service_Response in "modules/process/service/services/get-service/protoco
 
 tp Observer_Response_Get_Service ab
 
-tp GetResponse mt (self Observer_Response_Get_Service) () (value Get_Service_Response)
+tp GetResponse mt (Observer_Response_Get_Service) () (value Get_Service_Response)

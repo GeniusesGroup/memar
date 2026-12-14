@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp Strings in "modules/computer/codec/string/protocol/strings.kh"
+
+tp Update_Python_Service_Request ab {
+    Process_Request
+}
+
+tp GetPythonSource mt (Update_Python_Service_Request) () (source String)
+tp GetPythonClassName mt (Update_Python_Service_Request) () (className String)
+tp GetRequiredPythonMethodDeclarations mt (Update_Python_Service_Request) () (declarations Strings)

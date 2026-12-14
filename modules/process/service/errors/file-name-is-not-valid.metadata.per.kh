@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Service_FileNameIsNotValid in "modules/process/service/errors/file-name-is-not-valid.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Error_Service_FileNameIsNotValid) () (str) {
+    CharacterRun_From.FromCharacterRun("سرویس")(str, VoidError)
+}
+
+tp Summary mt (Error_Service_FileNameIsNotValid) () (str) {
+    CharacterRun_From.FromCharacterRun("نام فایل معتبر نیست")(str, VoidError)
+}
+
+tp Overview mt (Error_Service_FileNameIsNotValid) () (str) {
+    CharacterRun_From.FromCharacterRun("نام فایل درخواست‌شده وجود ندارد یا ساختار آن معتبر نیست")(str, VoidError)
+}
+
+tp UserActionNote mt (Error_Service_FileNameIsNotValid) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Error_Service_FileNameIsNotValid) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -10,7 +10,7 @@ SERVICE_IDENTIFIER = 'get-service'
 def get_service(operation_id: str, registry=None) -> object:
     store = registry
     if store is None:
-        store = import_module('modules.process.service.composition').process_services()
+        store = import_module('modules.process.service.services.register-service.composition').process_services()
     held = store.get_by_id(operation_id)
     if held is None:
         raise LookupError(f'service {operation_id!r} not found')

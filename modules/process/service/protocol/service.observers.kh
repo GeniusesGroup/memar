@@ -3,4 +3,4 @@
 tp Service in "modules/process/service/protocol/service.kh"
 
 tp Observer_Service ab
-tp GetService mt (self Observer_Service) () (s Service)
+tp GetService mt (Observer_Service) () (s Service)
