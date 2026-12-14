@@ -9,7 +9,7 @@ Labels: Draft
 Process: `HandleInvocation`
 Defining contract: [/bundles/memar/services/dispatch/protocol/invocation-handler.kh](/bundles/memar/services/dispatch/protocol/invocation-handler.kh)
 
-These are expectations for identity, policy admission and invocation binding. `dispatch.invoke_admitted_registration` now realizes the narrow admission-to-invocation gate with injected Process ports, and its unit checks cover token continuity, denial/error refusal and missing identity. The legacy `dispatch.handle` run-reference path does not yet call this gate; production route selection, the executable Process Rule admission Service, and a trusted User identity source are still absent.
+These are expectations for identity, policy admission and invocation binding. `dispatch.invoke_admitted_registration` awaits the supplied Process Rule Service and directly calls `Do` on the Service carried by that exact selection; its unit checks cover registration facts, same-Service invocation, denial/error refusal and missing identity. The legacy `dispatch.handle` run-reference path and the ordinary CLI/MCP router do not select Process Service registrations and do not call this gate. Production route selection, an executable Process Rule admission Service, and a trusted User identity source are still absent.
 
 Tier: Integration  
 Cost: 0 subprocesses, writes no files, waits on no clock  

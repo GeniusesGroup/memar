@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
+
 from __future__ import annotations
 
 from copy import deepcopy
@@ -94,6 +95,14 @@ class Registry:
         with self._lock:
             entry = self._find_entry(service_identifier)
             return entry.metadata if entry is not None else None
+
+    def get_registered_by_id(self, service_identifier: object) -> tuple[object, object] | None:
+        """Return one typed registration's Service and metadata from the same locked entry."""
+        with self._lock:
+            entry = self._find_entry(service_identifier)
+            if entry is None or entry.metadata is None:
+                return None
+            return entry.service, entry.metadata
 
     def services(self) -> list[object]:
         with self._lock:

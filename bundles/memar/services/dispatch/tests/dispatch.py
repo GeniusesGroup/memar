@@ -90,7 +90,7 @@ class DispatchRunsWithoutArgv(unittest.TestCase):
         self.assertEqual(answer['stdout'].replace('\r\n', '\n'), 'payload\n')
         context = seen[0]
         self.assertEqual((context.cwd, context.env['ONLY_THIS_CALL'], context.identity, context.session),
-                         (folder, 'yes', 'request-1', 'session-a'))
+                         (folder, 'yes', None, 'session-a'))
         self.assertFalse(context.cancellation.is_set())
         with self.assertRaises(TypeError):
             context.env['ONLY_THIS_CALL'] = 'changed'
@@ -158,6 +158,115 @@ class ConcurrentInvocationsHaveIndependentContext(unittest.TestCase):
                     'env': label,
                     'stdin': f'input-{label}',
                 })
+
+
+class AdmittedRegistrationInvocation(unittest.TestCase):
+
+    def setUp(self) -> None:
+        from bundles.memar.services.dispatch import dispatch
+
+        self.dispatch = dispatch
+        self.request = object()
+        self.identity = object()
+        self.gate_requests = []
+        self.invocations = []
+
+        class RegisteredService:
+            def Do(inner_self, request):
+                self.invocations.append(request)
+                return 'response', None
+
+        self.service = RegisteredService()
+
+        class Selected:
+            def GetServiceIdentifier(inner_self):
+                return b'S' * 16
+
+            def GetActionType(inner_self):
+                return 'write'
+
+            def GetService(inner_self):
+                return self.service
+
+        self.selected = Selected()
+
+        class GateResponse:
+            def IsAdmitted(inner_self):
+                return True
+
+        class Gate:
+            def __init__(inner_self, response=None, error=None):
+                inner_self.response = response
+                inner_self.error = error
+
+            def Do(inner_self, request):
+                self.gate_requests.append(request)
+                return inner_self.response, inner_self.error
+
+        self.response = GateResponse()
+        self.gate = Gate(response=self.response)
+
+    def test_admission_uses_selected_metadata_and_invokes_that_service_and_request(self) -> None:
+        def make_request(request, identity, service_identifier, action_type):
+            return request, identity, service_identifier, action_type
+
+        answer, error = self.dispatch.invoke_admitted_registration(
+            self.selected, self.request, self.identity,
+            admission_request=make_request, admission_service=self.gate)
+
+        self.assertEqual(self.gate_requests, [(self.request, self.identity, b'S' * 16, 'write')])
+        self.assertIsNone(error)
+        self.assertEqual(answer, 'response')
+        self.assertEqual(self.invocations, [self.request])
+
+    def test_denial_and_admission_error_do_not_invoke_the_selected_service(self) -> None:
+        class Denied:
+            def IsAdmitted(inner_self):
+                return False
+
+        self.gate.response = Denied()
+        answer, error = self.dispatch.invoke_admitted_registration(
+            self.selected, self.request, self.identity,
+            admission_request=lambda *values: values, admission_service=self.gate)
+        self.assertIsNone(answer)
+        self.assertIsInstance(error, self.dispatch.Refused)
+        self.assertEqual(self.invocations, [])
+
+        failure = RuntimeError('Rule unavailable')
+        self.gate.response, self.gate.error = None, failure
+        answer, error = self.dispatch.invoke_admitted_registration(
+            self.selected, self.request, self.identity,
+            admission_request=lambda *values: values, admission_service=self.gate)
+        self.assertIsNone(answer)
+        self.assertIs(error, failure)
+        self.assertEqual(self.invocations, [])
+
+    def test_missing_identity_or_selection_fails_closed_before_admission(self) -> None:
+        for selected, identity in ((self.selected, None), (None, self.identity)):
+            with self.subTest(selected=selected, identity=identity), self.assertRaises(self.dispatch.Refused):
+                self.dispatch.invoke_admitted_registration(
+                    selected, self.request, identity,
+                    admission_request=lambda *values: values, admission_service=self.gate)
+        self.assertEqual(self.gate_requests, [])
+        self.assertEqual(self.invocations, [])
+
+    def test_selected_service_without_do_fails_before_admission(self) -> None:
+        class NoDoSelection:
+            def GetServiceIdentifier(inner_self):
+                return b'S' * 16
+
+            def GetActionType(inner_self):
+                return 'write'
+
+            def GetService(inner_self):
+                return object()
+
+        with self.assertRaises(self.dispatch.Refused):
+            self.dispatch.invoke_admitted_registration(
+                NoDoSelection(), self.request, self.identity,
+                admission_request=lambda *values: values, admission_service=self.gate)
+        self.assertEqual(self.gate_requests, [])
+        self.assertEqual(self.invocations, [])
 
 
 if __name__ == '__main__':

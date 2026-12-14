@@ -4,9 +4,8 @@ Start Date: 2026-11-27
 Labels: Draft
 ---
 # Process Services — Get_Service
-
 ## Abstract
-Returns one Service by Service_Identifier (detail; not a list). Caching of that detail belongs here.
+Returns one typed Service registration detail by exact Service_Identifier: the executable Service and its matching immutable Service_Registration metadata, selected from one registry entry. It does not invoke Do or return a collection.
 
 ## Contract
 - [protocol/get-service.kh](protocol/get-service.kh)
@@ -15,4 +14,4 @@ Returns one Service by Service_Identifier (detail; not a list). Caching of that 
 - [protocol/response.kh](protocol/response.kh)
 
 ## Status
-Khayyam Draft. Response composes Observer_Service (task 20261125-T075042Z-3092).
+Khayyam Draft. The response composes the retrieved Service and its Process-owned Service_Registration from the same registry entry.

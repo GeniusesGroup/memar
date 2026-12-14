@@ -6,13 +6,13 @@ tp Get_Service in "modules/process/service/services/get-service/protocol/get-ser
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (Get_Service) () (str) {
-	CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
 }
 
 tp Summary mt (Get_Service) () (str) {
-	CharacterRun_From.FromCharacterRun("Returns one registered service by Service_Identifier")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Returns one typed Service registration detail by Service_Identifier")(str, VoidError)
 }
 
 tp Overview mt (Get_Service) () (str) {
-	CharacterRun_From.FromCharacterRun("Get_Service returns one Service for the Service_Identifier observed on the Request. Service_Identifier is the Operation's Type identity; this service does not list or search Text.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Get_Service returns the executable Service and its matching, immutable Service_Registration from one registry entry selected by the Service_Identifier observed on the Request. It does not execute the Service, expose face codecs, list registrations, or search Text.")(str, VoidError)
 }

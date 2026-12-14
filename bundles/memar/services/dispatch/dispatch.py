@@ -59,7 +59,8 @@ def _checked(call: dict) -> dict:
     cwd = call.get(CWD)
     env = call.get(ENV)
     stdin = call.get(STDIN, '')
-    identity = call.get('identity')
+    # Server_Call data is caller-controlled; only a trusted authentication composition may attach a User.
+    identity = None
     session = call.get('session')
     if not isinstance(fields, dict):
         raise Refused('fields is an object')
@@ -71,8 +72,6 @@ def _checked(call: dict) -> dict:
         raise Refused('env is an object')
     if not isinstance(stdin, str) and not callable(stdin):
         raise Refused('stdin is text or a lazy input reader')
-    if identity is not None and not isinstance(identity, str):
-        raise Refused('identity is text when present')
     if session is not None and not isinstance(session, str):
         raise Refused('session is text when present')
     return {'fields': fields, 'runs': runs, 'cwd': cwd, 'env': env, 'stdin': stdin,
@@ -122,6 +121,63 @@ def invoke(context: InvocationContext, body) -> dict[str, Any]:
         traceback.print_exc(file=context.stderr)
         status = 1
     return {'status': status, 'stdout': context.stdout.getvalue(), 'stderr': context.stderr.getvalue()}
+
+
+def invoke_admitted_registration(selected, request, identity, *, admission_request, admission_service):
+    """Await Process Rule admission, then call Do on the Service in that selection.
+
+    The route's codec has already decoded REQUEST. Identity must come from an
+    authenticated application composition, never from request fields or a peer
+    address. The caller cannot supply an admission response; only the Process
+    Rule Service can produce one.
+    """
+    if selected is None:
+        raise Refused('a selected Process Service registration is required')
+    if identity is None:
+        raise Refused('an authenticated User identifier is required before service admission')
+    if not callable(admission_request):
+        raise Refused('the Process Rule admission Request constructor is required')
+    if admission_service is None or not callable(getattr(admission_service, 'Do', None)):
+        raise Refused('the Process Rule admission Service is required')
+
+    service_identifier = _selected_value(selected, 'GetServiceIdentifier')
+    action_type = _selected_value(selected, 'GetActionType')
+    service = _selected_value(selected, 'GetService')
+    if service_identifier is None or action_type is None:
+        raise Refused('the selected registration lacks its Service identifier or action')
+    invoke = getattr(service, 'Do', None)
+    if not callable(invoke):
+        raise Refused('the selected Process Service does not provide Do')
+
+    gate_request = admission_request(request, identity, service_identifier, action_type)
+    gate_response, gate_error = _service_result(admission_service.Do(gate_request), 'admission')
+    if gate_error is not None:
+        return None, gate_error
+    admitted = _selected_value(gate_response, 'IsAdmitted')
+    if admitted is not True:
+        return None, Refused('Process Rule admission did not admit this service call')
+
+    # Invoke the same Service object whose registration facts formed the gate request.
+    return _service_result(invoke(request), 'registered Service')
+
+
+def _selected_value(value, name):
+    getter = getattr(value, name, None)
+    if not callable(getter):
+        raise Refused(f'{type(value).__name__} does not provide {name}')
+    answer = getter()
+    if isinstance(answer, tuple) and len(answer) == 2:
+        result, error = answer
+        if error is not None:
+            raise Refused(f'{name} failed: {error}')
+        return result
+    return answer
+
+
+def _service_result(answer, boundary):
+    if not isinstance(answer, tuple) or len(answer) != 2:
+        raise Refused(f'the {boundary} Service must return Response and Error separately')
+    return answer
 
 
 class Input:

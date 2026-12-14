@@ -3,6 +3,7 @@
 - `(thing)-[:service_is]->(service)` — owned on thing as [service_is](../../identity/thing/edges/service_is/service_is.md); reverse `(service)-[:offers]->(thing)`
 
 ## Changelog
+- 2026-12-14: Get_Service returns its executable Service and immutable Service_Registration from one atomic registry lookup; Dispatch owns face codecs and invocation.
 - 2026-12-14: Independent review approved the module-local `req` Value Type alias under `primitive`; Process Service method signatures and local Request compositions use that alias for generic Process requests.
 - 2026-12-14: Owner-directed deprecation: `services/declare-service/declaration.py` is legacy command-face metadata, not a Process Service abstraction or generator. New consumers must not use it. Existing consumers migrate their Python Service implementation to generator-python on the next functional change; the helper remains for unchanged faces until a kernel-neutral metadata contract replaces it.
 - 2026-12-13: Owner-directed correction moves shared Service registration metadata under the Process Service service tree so core and pluggable modules never import the CLI bundle; Register_Service returns its typed Response with the registered Service_Identifier.

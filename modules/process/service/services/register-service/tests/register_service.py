@@ -106,7 +106,11 @@ class Faces(unittest.TestCase):
         store = Registry()
         face = _Face('op-a')
         store.register(face)
-        self.assertIs(get_service('op-a', registry=store), face)
+        # Untyped compatibility entries remain available through the low-level registry;
+        # Get_Service exposes only the complete typed registration detail.
+        self.assertIs(store.get_by_id('op-a'), face)
+        with self.assertRaises(LookupError):
+            get_service('op-a', registry=store)
         self.assertEqual(face.calls, 0)
         delete_service('op-a', registry=store)
         with self.assertRaises(LookupError):
