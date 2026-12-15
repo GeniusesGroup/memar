@@ -11,7 +11,7 @@ tp Equal in "modules/math/boolean/protocol/equal.kh"
 tp Container_Element in "modules/math/container/protocol/element.kh"
 
 tp Memory_Clone in "modules/computer/memory/memory/protocol/clone.kh"
-tp Memory_Copy in "modules/computer/memory/memory/protocol/copy.kh"
+tp Copyable in "modules/computer/memory/memory/protocol/copyable.kh"
 tp String_CharacterEncoding in "modules/computer/codec/string/protocol/character-encoding.kh"
 tp Join in "modules/computer/codec/string/protocol/join.kh"
 
@@ -23,7 +23,7 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 tp String ab {
     Dynamic_String_Character
     Memory_Clone
-    Memory_Copy
+    Copyable
     Concat_String
     Join
     Split_Element_String_String_Character

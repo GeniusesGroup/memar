@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Memory_Window_Clear in "modules/computer/memory/window/protocol/clear.kh"
+tp Memory_Clear in "modules/computer/memory/memory/protocol/clear.kh"
 tp Container_AvailableNumberOfElement in "modules/math/container/protocol/available.kh"
 tp Container_Capacity in "modules/math/container/protocol/capacity.kh"
 tp FiniteContainer_NumberOfElement in "modules/math/container/protocol/cardinality.kh"
@@ -9,7 +9,7 @@ tp NonVolatile in "modules-plugable/computer/memory/nonvolatile/protocol/nonvola
 
 tp Storage_Block ab {
     Observer_PageNumber
-    Memory_Window_Clear
+    Memory_Clear
     Container_Capacity
     FiniteContainer_NumberOfElement
     Container_AvailableNumberOfElement

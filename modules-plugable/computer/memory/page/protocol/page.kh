@@ -1,8 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
-tp Memory_Window_Clear in "modules/computer/memory/window/protocol/clear.kh"
-tp Memory_Window_Delete in "modules/computer/memory/window/protocol/delete.kh"
+tp Memory_Clear in "modules/computer/memory/memory/protocol/clear.kh"
+tp Memory_Delete in "modules/computer/memory/memory/protocol/delete.kh"
 tp Container_AvailableNumberOfElement in "modules/math/container/protocol/available.kh"
 tp Container_Capacity in "modules/math/container/protocol/capacity.kh"
 tp FiniteContainer_NumberOfElement in "modules/math/container/protocol/cardinality.kh"
@@ -21,8 +21,8 @@ tp Storage_Page ab {
     Container_Capacity
     FiniteContainer_NumberOfElement
     Container_AvailableNumberOfElement
-    Memory_Window_Clear
-    Memory_Window_Delete
+    Memory_Clear
+    Memory_Delete
 }
 
 tp Storage_Page_Copy mt (Storage_Page) (desOffset PageIndex, srcOffset PageIndex, limit NumberOfElement) (err)

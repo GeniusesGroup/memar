@@ -2,9 +2,7 @@
 
 tp element_index in "modules/math/container/primitive/element-index.kh"
 tp number_of_element in "modules/math/container/primitive/number-of-element.kh"
-
 tp err in "modules/process/error/primitive/err.kh"
 
-tp Memory_Window_Clear ab
-
-tp Clear mt (Memory_Window_Clear) (element_index, number_of_element) (err)
+tp Memory_Clear ab
+tp Clear mt (Memory_Clear) (element_index, number_of_element) (err)

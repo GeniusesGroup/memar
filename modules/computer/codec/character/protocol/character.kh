@@ -2,14 +2,14 @@
 
 tp Equal in "modules/math/boolean/protocol/equal.kh"
 tp Memory_Clone in "modules/computer/memory/memory/protocol/clone.kh"
-tp Memory_Copy in "modules/computer/memory/memory/protocol/copy.kh"
+tp Copyable in "modules/computer/memory/memory/protocol/copyable.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Character ab {
     Equal
     Memory_Clone
-    Memory_Copy
+    Copyable
 }
 
 tp Equivalence mt (Character) (Character) (bool)

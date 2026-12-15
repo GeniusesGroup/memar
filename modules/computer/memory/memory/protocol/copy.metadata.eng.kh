@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memory_Copy in "modules/computer/memory/memory/protocol/copy.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Memory_Copy) () (str) {
+    CharacterRun_From.FromCharacterRun("Copying a range within memory.")(str, VoidError)
+}
+
+tp Summary mt (Memory_Copy) () (str) {
+    CharacterRun_From.FromCharacterRun("CopyRange copies elements from a source range to a destination range in the same memory.")(str, VoidError)
+}
+
+tp Overview mt (Memory_Copy) () (str) {
+    CharacterRun_From.FromCharacterRun("The destination and source indexes identify the start of each range. Count specifies the number of elements. When the ranges overlap, the destination receives the original source elements.")(str, VoidError)
+}
