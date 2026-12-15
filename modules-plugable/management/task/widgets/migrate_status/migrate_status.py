@@ -186,7 +186,7 @@ def run_migration(project, verify: bool, dry_run: bool, registry=None) -> str:
     if project is None:
         fail(str(MigrateStatus_Error_NoProject()))
     if registry is None:
-        registry = import_module('modules.process.service.composition').process_services()
+        registry = import_module('modules.process.service.services.register-service.composition').process_services()
     facts = import_module('modules-plugable.management.task.services.task_files').stores()
     listed = _task_ids(project)
     try:

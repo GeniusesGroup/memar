@@ -3,8 +3,10 @@
 from __future__ import annotations
 from importlib import import_module
 from machine.console import fail
+from datetime import datetime, timezone
+from modules.identity.identifier.adopt import service_id
 _m_graph_thing = import_module('modules-plugable.knowledge.label.services.graph_thing')
-SERVICE_UUID = '711433c0-7a70-53d7-b53d-ae14c4e1117e'
+SERVICE_IDENTIFIER = '20261122-T062807.897149376Z-B53DAE14C4E1117E'
 
 
 class Read_Labels:
@@ -13,7 +15,7 @@ class Read_Labels:
         self.opener = opener
 
     def GetServiceIdentifier(self):
-        return SERVICE_UUID
+        return SERVICE_IDENTIFIER
 
     def GetOperationIdentifier(self):
         return self.GetServiceIdentifier()
@@ -25,7 +27,7 @@ class Read_Labels:
         return 'Read Labels'
 
     def do(self, *, thing=None, word=None, project=None, only_from=None):
-        stores = _m_graph_thing.graph_stores(thing, project, self.opener, SERVICE_UUID)
+        stores = _m_graph_thing.graph_stores(thing, project, self.opener, SERVICE_IDENTIFIER)
         try:
             held = stores.labels.get(stores.thing)
         except _m_graph_thing.REFUSED as refused:

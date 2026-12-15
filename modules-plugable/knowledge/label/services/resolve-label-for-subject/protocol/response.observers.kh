@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Label_Resolve_For_Subject_Response in "modules-plugable/knowledge/label/services/resolve-label-for-subject/protocol/response.kh"
+
+tp Observer_Response_Label_Resolve_For_Subject ab
+
+tp GetResponse mt (Observer_Response_Label_Resolve_For_Subject) () (value Label_Resolve_For_Subject_Response)

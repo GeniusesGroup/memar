@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
+tp Observer_Request_Ensure_Allowed_Label_Kinds in "modules-plugable/knowledge/label/widgets/ensure-allowed-label-kinds/protocol/request.observers.kh"
+tp Observer_Response_Ensure_Allowed_Label_Kinds in "modules-plugable/knowledge/label/widgets/ensure-allowed-label-kinds/protocol/response.observers.kh"
+
+tp Ensure_Allowed_Label_Kinds ab {
+    Widget
+    Service
+    Observer_Request_Ensure_Allowed_Label_Kinds
+    Observer_Response_Ensure_Allowed_Label_Kinds
+}

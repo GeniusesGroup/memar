@@ -7,7 +7,11 @@ from modules.knowledge.label.primitive.declared_label import DeclaredLabel
 from modules.knowledge.label.primitive.label import Label
 _m_graph_thing = import_module('modules-plugable.knowledge.label.services.graph_thing')
 attach = import_module('modules.knowledge.label.services.attach-label.attach_label').attach
-SERVICE_UUID = '4b2d85c3-fc90-5183-9a57-6be190163752'
+_accepted = import_module('modules-plugable.knowledge.label.services.accepted-labels.accepted-labels')
+_identifier = import_module('modules.identity.identifier.spelling')
+from datetime import datetime, timezone
+from modules.identity.identifier.adopt import service_id
+SERVICE_IDENTIFIER = '20261122-T062807.261274563Z-9A576BE190163752'
 
 
 def label_of(word: str) -> Label:
@@ -18,7 +22,16 @@ def label_of(word: str) -> Label:
     for held in DeclaredLabel.all_declared():
         if wanted in (held.id.lower(), held.title.lower()):
             return held.as_label
-    fail(f'service {SERVICE_UUID} takes a declared label by its id or title, or a label written title(id); {word!r} is none')
+    fail(f'service {SERVICE_IDENTIFIER} takes a declared label by its id or title, or a label written title(id); {word!r} is none')
+
+
+def accepted_by_policy(label: Label, accepted_ids) -> bool:
+    """A Label is attachable when its identity or one directly declared Label is accepted."""
+    accepted = {_identifier.text(each) if isinstance(each, bytes) else str(each) for each in accepted_ids}
+    if label.id in accepted:
+        return True
+    declaration = DeclaredLabel.of(label)
+    return declaration is not None and any(member.id in accepted for member in declaration.labels)
 
 
 class Attach_Label:
@@ -27,7 +40,7 @@ class Attach_Label:
         self.opener = opener
 
     def GetServiceIdentifier(self):
-        return SERVICE_UUID
+        return SERVICE_IDENTIFIER
 
     def GetOperationIdentifier(self):
         return self.GetServiceIdentifier()
@@ -40,9 +53,15 @@ class Attach_Label:
 
     def do(self, *, thing=None, word=None, project=None, only_from=None):
         if word is None:
-            fail(f'service {SERVICE_UUID} needs thing and word')
-        stores = _m_graph_thing.graph_stores(thing, project, self.opener, SERVICE_UUID)
+            fail(f'service {SERVICE_IDENTIFIER} needs thing and word')
+        stores = _m_graph_thing.graph_stores(thing, project, self.opener, SERVICE_IDENTIFIER)
         label = label_of(word)
+        try:
+            accepted = _accepted.read(stores.graph, stores.thing)
+            if not accepted_by_policy(label, accepted):
+                fail(f'Label {label.title!r} is not allowed on Identifier {thing!r}; Label_Accepted found no matching policy edge')
+        except _m_graph_thing.REFUSED as refused:
+            fail(str(refused))
         try:
             attach(stores.labels, stores.thing, label)
         except _m_graph_thing.REFUSED as refused:

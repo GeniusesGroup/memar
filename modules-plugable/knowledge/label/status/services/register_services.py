@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from modules.identity.identifier.spelling import parse
 from importlib import import_module
-import uuid
 from machine.console import fail
 set_status_service = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status')
 read_status_service = import_module('modules-plugable.knowledge.label.status.services.read-status.read_status')
 status_widget = import_module('modules-plugable.knowledge.label.status.widgets.status.status').status
 status_words = import_module('modules-plugable.management.task.services.task_thing_services').status_words
 graph_thing = import_module('modules-plugable.knowledge.label.services.graph_thing')
-wired_opener = import_module('modules-plugable.management.task.services.graph-wiring.graph_wiring').wired_opener
+wired_opener = import_module('modules-plugable.knowledge.label.services.graph-wiring.graph_wiring').wired_opener
 
 
 class _ByText:
@@ -18,13 +18,13 @@ class _ByText:
         self.labels = labels
 
     def get(self, thing: str):
-        return self.labels.get(uuid.UUID(thing).bytes)
+        return self.labels.get(parse(thing))
 
     def put(self, thing: str, labels) -> None:
-        self.labels.put(uuid.UUID(thing).bytes, labels)
+        self.labels.put(parse(thing), labels)
 
     def edit(self, thing: str, make) -> None:
-        self.labels.edit(uuid.UUID(thing).bytes, make)
+        self.labels.edit(parse(thing), make)
 
 
 def _store_for(thing, project, opener, service_id: str):

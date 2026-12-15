@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Ensure_Allowed_Label_Kinds in "modules-plugable/knowledge/label/widgets/ensure-allowed-label-kinds/protocol/ensure-allowed-label-kinds.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Ensure_Allowed_Label_Kinds) () (str) {
+    CharacterRun_From.FromCharacterRun("Label")(str, VoidError)
+}
+
+tp Summary mt (Ensure_Allowed_Label_Kinds) () (str) {
+    CharacterRun_From.FromCharacterRun("Ensure Allowed Label Kinds")(str, VoidError)
+}
+
+tp Overview mt (Ensure_Allowed_Label_Kinds) () (str) {
+    CharacterRun_From.FromCharacterRun("Takes a subject Identifier. It declares one direct Label_Allowed edge from each declared Label_LabelKind to the subject, using the Label domain's allowed-label policy. Do and Process return an empty success response or a separate Handler Error when the request or owner store refuses. Repeating the call ensures the declared policy for that subject. It writes policy only; it does not classify or label the subject, attach Labels, or decide which Label kinds the subject should accept. Label resolves its store through its bound owner capability.")(str, VoidError)
+}
+
+tp UserActionNote mt (Ensure_Allowed_Label_Kinds) () (str) {
+    CharacterRun_From.FromCharacterRun("Give the policy subject Identifier and resolved project folder.")(str, VoidError)
+}
+
+tp DevActionNote mt (Ensure_Allowed_Label_Kinds) () (str) {
+    CharacterRun_From.FromCharacterRun("Label owns discovery of declared Label kinds and writes each policy edge through its Allow Label operation; callers do not enumerate the Label vocabulary.")(str, VoidError)
+}

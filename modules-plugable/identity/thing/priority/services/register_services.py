@@ -3,14 +3,14 @@
 from __future__ import annotations
 from importlib import import_module
 from machine.console import fail
-set_priority = import_module('modules-plugable.identity.thing.priority.services.set_priority').set_priority
-read_priority = import_module('modules-plugable.identity.thing.priority.services.read_priority').read_priority
-rank = import_module('modules-plugable.identity.thing.priority.services.read_priority').rank
-SET_UUID = import_module('modules-plugable.identity.thing.priority.services.set_priority').SERVICE_UUID
-READ_UUID = import_module('modules-plugable.identity.thing.priority.services.read_priority').SERVICE_UUID
+set_priority = import_module('modules-plugable.identity.thing.priority.services.set-priority.set_priority').set_priority
+read_priority = import_module('modules-plugable.identity.thing.priority.services.read-priority.read_priority').read_priority
+rank = import_module('modules-plugable.identity.thing.priority.services.read-priority.read_priority').rank
+SET_IDENTIFIER = import_module('modules-plugable.identity.thing.priority.services.set-priority.set_priority').SERVICE_IDENTIFIER
+READ_IDENTIFIER = import_module('modules-plugable.identity.thing.priority.services.read-priority.read_priority').SERVICE_IDENTIFIER
 priority_on_graph = import_module('modules-plugable.identity.thing.priority.services.graph_priority_ops').priority_on_graph
 graph_thing = import_module('modules-plugable.knowledge.label.services.graph_thing')
-wired_opener = import_module('modules-plugable.management.task.services.graph_wiring').wired_opener
+wired_opener = import_module('modules-plugable.knowledge.label.services.graph-wiring.graph_wiring').wired_opener
 
 
 class Set_Priority:
@@ -19,7 +19,7 @@ class Set_Priority:
         self.opener = opener or wired_opener
 
     def GetServiceIdentifier(self):
-        return SET_UUID
+        return SET_IDENTIFIER
 
     def GetOperationIdentifier(self):
         return self.GetServiceIdentifier()
@@ -32,8 +32,8 @@ class Set_Priority:
 
     def do(self, *, thing=None, word=None, project=None, only_from=None):
         if not thing or word is None:
-            fail(f'service {SET_UUID} needs thing and word')
-        stores = graph_thing.graph_stores(thing, project, self.opener, SET_UUID)
+            fail(f'service {SET_IDENTIFIER} needs thing and word')
+        stores = graph_thing.graph_stores(thing, project, self.opener, SET_IDENTIFIER)
         try:
             set_priority(stores.labels, priority_on_graph(stores.graph), stores.thing, word)
         except graph_thing.REFUSED as refused:
@@ -47,7 +47,7 @@ class Read_Priority:
         self.opener = opener or wired_opener
 
     def GetServiceIdentifier(self):
-        return READ_UUID
+        return READ_IDENTIFIER
 
     def GetOperationIdentifier(self):
         return self.GetServiceIdentifier()
@@ -60,8 +60,8 @@ class Read_Priority:
 
     def do(self, *, thing=None, word=None, project=None, only_from=None):
         if not thing:
-            fail(f'service {READ_UUID} needs thing')
-        stores = graph_thing.graph_stores(thing, project, self.opener, READ_UUID)
+            fail(f'service {READ_IDENTIFIER} needs thing')
+        stores = graph_thing.graph_stores(thing, project, self.opener, READ_IDENTIFIER)
         try:
             value, found = read_priority(stores.labels, priority_on_graph(stores.graph), stores.thing)
             held_rank = rank(stores.labels, priority_on_graph(stores.graph), stores.thing)

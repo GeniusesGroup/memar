@@ -3,10 +3,12 @@
 from __future__ import annotations
 from importlib import import_module
 from machine.console import fail
+from datetime import datetime, timezone
+from modules.identity.identifier.adopt import service_id
 _m_graph_thing = import_module('modules-plugable.knowledge.label.services.graph_thing')
 label_of = import_module('modules-plugable.knowledge.label.services.attach-label-service.attach_label_service').label_of
 detach = import_module('modules.knowledge.label.services.detach-label.detach_label').detach
-SERVICE_UUID = 'cd44554e-901e-500d-ab3c-3cfaf91828d7'
+SERVICE_IDENTIFIER = '20261122-T062807.443807566Z-AB3C3CFAF91828D7'
 
 
 class Detach_Label:
@@ -15,7 +17,7 @@ class Detach_Label:
         self.opener = opener
 
     def GetServiceIdentifier(self):
-        return SERVICE_UUID
+        return SERVICE_IDENTIFIER
 
     def GetOperationIdentifier(self):
         return self.GetServiceIdentifier()
@@ -28,8 +30,8 @@ class Detach_Label:
 
     def do(self, *, thing=None, word=None, project=None, only_from=None):
         if word is None:
-            fail(f'service {SERVICE_UUID} needs thing and word')
-        stores = _m_graph_thing.graph_stores(thing, project, self.opener, SERVICE_UUID)
+            fail(f'service {SERVICE_IDENTIFIER} needs thing and word')
+        stores = _m_graph_thing.graph_stores(thing, project, self.opener, SERVICE_IDENTIFIER)
         label = label_of(word)
         try:
             detach(stores.labels, stores.thing, label)
