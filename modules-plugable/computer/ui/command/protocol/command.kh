@@ -3,12 +3,11 @@
 tp Type in "modules/math/type/protocol/type.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Command_Handler in "modules-plugable/computer/ui/command/protocol/command-handler.kh"
-tp Operation in "modules/process/operation/protocol/operation.kh"
 tp Process_Request in "modules/process/request/protocol/request.kh"
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
-// A Command is a user-facing Operation presented by the UI command module.
+// A Command describes a UI entry, which may be runnable or documentation only.
 // Command is the interface that must implement by any struct to be a command service
 // It is old user interface, In `uni-kernel` and `Graphic UI` it is useless because there is no `terminal` and `shell`.
 // TODO::: Deprecate in favor of service??
@@ -17,7 +16,6 @@ tp String in "modules/computer/codec/string/protocol/string.kh"
 tp Command ab {
     Type
     Command_Handler
-    Operation
     Process_Request
     Process_Response
 }
@@ -27,7 +25,7 @@ tp RunnableCommand mt (self Command) () (b Boolean)
 
 // ParentCommand return the parent command for this command.
 // It can be nill for the root command.
-tp ParentCommand mt (self Command) () (c Command)
+tp ParentCommand mt (self Command) () (Command)
 
 // SubCommand return a sub command by its name or alias that must use intelligent suggestion
-tp SubCommand mt (self Command) (name String) (c Command)
+tp SubCommand mt (self Command) (name String) (Command)

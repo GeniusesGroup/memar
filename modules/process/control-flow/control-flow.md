@@ -22,7 +22,7 @@ The pair's members must cover complementary alternatives of the same condition a
 ### The Preferred Form: Domain-Specific Conditional Methods
 When the receiver owns the condition, name the alternatives in that domain. A truth value can drive its true or false branch. An optional value can drive presence or absence. An invocation outcome can drive success or failure.
 
-A present value can describe a failed invocation. An error occurrence cannot represent a successful invocation. The receiver of an outcome branch must therefore represent the completed invocation, including its successful case. [Operation](../operation/operation.md#outcome-branches) describes the branch contracts and their ownership.
+A present value can describe a failed invocation. An error occurrence cannot represent a successful invocation. The receiver of an outcome branch must therefore represent the completed invocation, including its successful case. The branch contracts are [OnSuccess](protocol/on-success.kh), [OnFailure](protocol/on-failure.kh), [OnPresent](protocol/on-present.kh) and [OnAbsent](protocol/on-absent.kh). The error returned by a selected scope describes failure of that scope.
 
 A failure produced by executing a selected branch is separate from the condition that selected it. Skipping a branch does not execute its scope.
 

@@ -8,7 +8,7 @@ The following sections describe the former plugin-first proposal for historical 
 ## Responsibility boundary
 - The core Access Control module owns service/action and per-resource decisions, the permission relations and the service contracts.
 - This mirrored plugin may own an optional policy adapter only through an explicit core contract; removing it leaves the core contract meaningful and causes missing policy capability to fail closed.
-- Role owns User-to-Role assignment; Label owns label assignment; Rule owns its condition; Process owns Request; Dispatch owns invocation; Service and Operation own their identifiers and action vocabulary; Type and resource domains own their records.
+- Role owns User-to-Role assignment; Label owns label assignment; Rule owns its condition; Process owns Request; Dispatch owns invocation; Service owns its identifier and Process Action owns the shared action vocabulary; Type and resource domains own their records.
 - Authentication, identity Certificates, TLS, private-key custody, CORS, Request provenance and legal delegation remain with their existing owners.
 - Computer Type/Capsule method-use policy remains with Computer and is separate from User-to-Service authorization. The old `type-use-permission` draft here is historical and must not be treated as the core Access Control edge.
 
@@ -48,7 +48,7 @@ Files: `authorization.md`, `protocol/data_model.kh`, `protocol/dt-access.kh`, `p
 Meaning/disposition: `(Group)-[:group_rule_authorization]->(Rule)` is a candidate, not ratified. Preserve `GroupPolicy` (U16), `ContentAccess` (U8), visibility ideas Public/Private/PrivateInDepartment/PrivateInRole, friendship-cycle flags, and the unresolved content/group distinction as unratified source terms. Do not turn Group membership into Role assignment.
 
 ### Other retired relevant files
-- `modules/process/operation/protocol/authorization.kh`: `Authorize` plus `authorize()`; commented archived memar-js CRUD and UserType sketches (Person, Thing, Organization, Application, All and localized names). Operation owns action vocabulary; its old general authorization port is not active.
+- `modules/process/operation/protocol/authorization.kh`: `Authorize` plus `authorize()`; commented archived memar-js CRUD and UserType sketches (Person, Thing, Organization, Application, All and localized names). Process Action owns action vocabulary; the old general authorization port is not active.
 - `modules-plugable/management/access-control/protocol/group-user-access-control.kh`: a `GroupUserAccessControl` record combined Group, User, AccessControl, Request, creation time and versioned storage. Preserve as a rejected mixed-owner record; do not revive without one lifecycle owner.
 - `modules-plugable/management/access-control/README.md`: pointer to `access-control.md`; alias-only retired filename.
 - `modules-plugable/management/access-control/access-control.handoff.md`: competing app-connection Allow/Deny, ZTNA ContextGraph/Matcher/Policy/AccessGrant, and Group/Rule/Selector sketches; `Where/When/Which/What/How/If` vocabulary; open application-identity and group-overlap questions; all sixteen legacy errors: `UserNotAllow`, `UserNotOwnRecord`, `NotAllowSociety`, `DeniedSociety`, `NotAllowRouter`, `DeniedRouter`, `DayNotAllow`, `DayDenied`, `HourNotAllow`, `HourDenied`, `ServiceNotAllow`, `ServiceDenied`, `CrudNotAllow`, `CRUDDenied`, `NotAllowToDelegate`, and `NotAllowToNotDelegate`. The sketches and error names are source history, not selected policy behavior.

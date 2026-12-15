@@ -43,9 +43,6 @@ class Ensure_Allowed_Label_Kinds:
     def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
 
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
-
     def GetTypeIdentifier(self):
         return self.GetServiceIdentifier()
 

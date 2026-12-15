@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Service_Identifier in "modules/process/service/protocol/identifier.kh"
+tp service_id in "modules/process/service/primitive/service-id.kh"
 
 tp Observer_Service_Identifier ab
-tp GetServiceIdentifier mt (Observer_Service_Identifier) () (identifier Service_Identifier)
+tp GetServiceIdentifier mt (Observer_Service_Identifier) () (service_id)

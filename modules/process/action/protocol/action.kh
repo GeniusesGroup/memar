@@ -3,10 +3,10 @@
 tp str in "modules/computer/codec/string/primitive/str.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
 
-tp Operation_ActionType ab
+tp ActionType ab
 
 // Set replaces the selected actions. Check tests whether every requested action is selected.
-tp Set mt (Operation_ActionType) (Operation_ActionType) ()
-tp Check mt (Operation_ActionType) (Operation_ActionType) (bool)
-tp Combine mt (Operation_ActionType) (Operation_ActionType) (Operation_ActionType)
-tp String mt (Operation_ActionType) () (str)
+tp Set mt (ActionType) (ActionType) ()
+tp Check mt (ActionType) (ActionType) (bool)
+tp Combine mt (ActionType) (ActionType) (ActionType)
+tp String mt (ActionType) () (str)

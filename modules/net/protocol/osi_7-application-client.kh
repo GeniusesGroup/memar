@@ -1,18 +1,15 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Operation_Timeout in "modules/process/operation/protocol/timeout.kh"
+tp Network_Timeout in "modules/net/protocol/timeout.kh"
 
 tp OSI_Application_Client ab {
-    Operation_Timeout
+    Network_Timeout
 }
 
 // TODO(go-migrate):
 /*
 package net_p
 
-import (
-	operation_p "memar/process/operation/protocol"
-)
 
 type OSI_Application_Client interface {
 	// SendBidirectionalRequest()

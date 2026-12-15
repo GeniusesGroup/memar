@@ -44,9 +44,6 @@ class _Registered_Graph_Service:
     def GetServiceIdentifier(self):
         return self.__registration.GetServiceIdentifier()
 
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
-
     def GetTypeIdentifier(self):
         return self.GetServiceIdentifier()
 

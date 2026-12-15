@@ -94,9 +94,6 @@ class List_Services:
     def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
 
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
-
     def summary(self) -> str:
         return 'List Services'
 

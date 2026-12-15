@@ -74,9 +74,6 @@ class Put_Type_Is:
     def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
 
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
-
     def summary(self) -> str:
         return 'Put Type_Is'
 

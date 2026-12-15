@@ -6,7 +6,7 @@ tp Observer_Error in "modules/process/error/protocol/error.observers.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
 tp Observer_Service in "modules/process/service/protocol/service.observers.kh"
-tp Importance in "modules/process/operation/protocol/importance.kh"
+tp Importance in "modules/process/scheduling/protocol/importance.kh"
 tp Observer_Request_Identifier in "modules/process/request/protocol/identifier.observers.kh"
 tp OSI_Application_Handler in "modules/net/protocol/osi_7-application-handler.kh"
 tp Process_Request in "modules/process/request/protocol/request.kh"
@@ -47,7 +47,7 @@ package net_p
 import (
 	capsule_p "memar/computer/type-capsule/protocol"
 	error_p "memar/process/error/protocol"
-	operation_p "memar/process/operation/protocol"
+	scheduling_p "memar/process/scheduling/protocol"
 	service_p "memar/process/service/protocol"
 	request_p "memar/process/request/protocol"
 	response_p "memar/process/response/protocol"
@@ -61,7 +61,7 @@ Application (OSI Layer 7: Application)
 
 // OSI_Application_LowLevelAPIs is low level APIs, don't use them in the services layer, if you don't know how it can be effect the application.
 type OSI_Application_LowLevelAPIs interface {
-	operation_p.Importance // base on the connection and the service priority and weight
+	scheduling_p.Importance // base on the connection and the service priority and weight
 	// OSI_Application_Client
 	// Stringer_To[String] // e.g. "http", ...
 }

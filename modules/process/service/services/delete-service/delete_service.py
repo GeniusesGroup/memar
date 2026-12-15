@@ -51,9 +51,6 @@ class Delete_Service:
     def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
 
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
-
     def summary(self) -> str:
         return 'Delete Service'
 

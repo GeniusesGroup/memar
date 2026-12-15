@@ -40,9 +40,6 @@ class Set_Status:
     def GetServiceIdentifier(self):
         return set_status_service.SERVICE_SET
 
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
-
     def GetTypeIdentifier(self):
         return self.GetServiceIdentifier()
 
@@ -66,9 +63,6 @@ class Read_Status:
 
     def GetServiceIdentifier(self):
         return read_status_service.SERVICE_READ
-
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
 
     def GetTypeIdentifier(self):
         return self.GetServiceIdentifier()

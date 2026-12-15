@@ -12,7 +12,8 @@ import (
 	errs "memar/net/http/errors"
 	http_p "memar/net/http/protocol"
 	net_p "memar/net/protocol"
-	operation_p "memar/process/operation/protocol"
+	action_p "memar/process/action/protocol"
+	scheduling_p "memar/process/scheduling/protocol"
 	"memar/process/service"
 	service_p "memar/operation/service/protocol"
 	ss "memar/operation/services"
@@ -51,8 +52,8 @@ func (s *muxService) ExpireInFavorOf() datatype_p.DataType { return nil }
 
 //memar:impl memar/service/protocol.Service
 func (s *muxService) URI() string                        { return MuxService_Path }
-func (s *muxService) Weight() operation_p.Weight         { return operation_p.Weight_Unset }
-func (s *muxService) ActionType() operation_p.ActionType { return operation_p.ActionType_All }
+func (s *muxService) Weight() scheduling_p.Weight         { return scheduling_p.Weight_Unset }
+func (s *muxService) ActionType() action_p.ActionType { return action_p.ActionType_All }
 func (s *muxService) UserType() user_p.Type              { return user_p.Type_All }
 
 func (s *muxService) ServeHTTP(sk net_p.Socket, httpReq http_p.Request, httpRes http_p.Response) (err error_p.Error) {

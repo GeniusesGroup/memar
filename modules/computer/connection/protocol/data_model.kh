@@ -5,7 +5,7 @@
 package connection_p
 
 import (
-	operation_p "memar/process/operation/protocol"
+	scheduling_p "memar/process/scheduling/protocol"
 	request_p "memar/process/request/protocol"
 	audit_time_p "memar/process/time/protocol"
 
@@ -21,7 +21,7 @@ type Connection interface {
 
 	/* Connection data * /
 	MTU() int
-	Weight() operation_p.Weight
+	Weight() scheduling_p.Weight
 
 	/* Peer data * /
 	Addr() [16]byte

@@ -10,11 +10,11 @@ tp Domain mt (Service) () (str) {
 }
 
 tp Summary mt (Service) () (str) {
-    CharacterRun_From.FromCharacterRun("Invocation face of an Operation")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Callable behavior offered by a Service")(str, VoidError)
 }
 
 tp Overview mt (Service) () (str) {
-    CharacterRun_From.FromCharacterRun("A Service composes an Operation, handlers, action type, importance, and lifecycle. The Operation Type_Identifier is the Service identity. Process may invoke the same Service concurrently; every Service realization must be safe for overlapping calls, and synchronization of shared state is part of that realization.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A Service exposes its Type_Identifier as Service_Identifier and composes handlers, action type, importance, and lifecycle. Process may invoke the same Service concurrently; every Service realization must be safe for overlapping calls, and synchronization of shared state is part of that realization.")(str, VoidError)
 }
 
 tp UserActionNote mt (Service) () (str) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (Service) () (str) {
 }
 
 tp DevActionNote mt (Service) () (str) {
-    CharacterRun_From.FromCharacterRun("Address and retrieve a Service by Service_Identifier derived from its Operation Type_Identifier.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Address and retrieve a Service by Service_Identifier, the Type_Identifier of the Service.")(str, VoidError)
 }

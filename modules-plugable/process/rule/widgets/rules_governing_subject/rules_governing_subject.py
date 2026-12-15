@@ -96,9 +96,6 @@ class Rules_Governing_Subject:
     def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
 
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
-
     def GetTypeIdentifier(self):
         return self.GetServiceIdentifier()
 

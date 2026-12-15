@@ -4,16 +4,16 @@ tp duration in "modules/time/duration/primitive/duration.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
 // Timeout is the interface to show how an operation must implement timeout e.g. network socket, ...
-tp Operation_Timeout ab {
+tp Network_Timeout ab {
     Timeout_Read
     Timeout_Write
 }
 // SetTimeout sets the read and write deadlines associated with the connection.
 // It is equivalent to calling both SetReadTimeout and SetWriteTimeout.
-tp SetTimeout mt (self Operation_Timeout) (duration) (err)
+tp SetTimeout mt (Network_Timeout) (duration) (err)
 
 tp Timeout_Read ab
-tp SetReadTimeout mt (self Timeout_Read) (duration) (err)
+tp SetReadTimeout mt (Timeout_Read) (duration) (err)
 
 tp Timeout_Write ab
-tp SetWriteTimeout mt (self Timeout_Write) (duration) (err)
+tp SetWriteTimeout mt (Timeout_Write) (duration) (err)

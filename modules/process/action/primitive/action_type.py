@@ -24,7 +24,7 @@ _NAMES = {
 }
 
 
-class Operation_ActionType:
+class ActionType:
     """A mutable set of operation actions."""
 
     def __init__(self, value: Action = Action.None_) -> None:
@@ -32,14 +32,14 @@ class Operation_ActionType:
             raise ValueError('action mask must fit in 64 bits')
         self._value = Action(value)
 
-    def Set(self, with_: Operation_ActionType) -> None:
+    def Set(self, with_: ActionType) -> None:
         self._value = with_._value
 
-    def Check(self, with_: Operation_ActionType) -> bool:
+    def Check(self, with_: ActionType) -> bool:
         return self._value & with_._value == with_._value
 
-    def Combine(self, with_: Operation_ActionType) -> Operation_ActionType:
-        return Operation_ActionType(self._value | with_._value)
+    def Combine(self, with_: ActionType) -> ActionType:
+        return ActionType(self._value | with_._value)
 
     def String(self, language: str = 'en') -> str:
         if language not in _NAMES:
@@ -60,12 +60,12 @@ class Operation_ActionType:
         return self._value
 
 
-Operation_ActionType_None = Operation_ActionType(Action.None_)
-Operation_ActionType_Create = Operation_ActionType(Action.Create)
-Operation_ActionType_Read = Operation_ActionType(Action.Read)
-Operation_ActionType_Update = Operation_ActionType(Action.Update)
-Operation_ActionType_Delete = Operation_ActionType(Action.Delete)
-Operation_ActionType_List = Operation_ActionType(Action.List)
-Operation_ActionType_Notify = Operation_ActionType(Action.Notify)
-Operation_ActionType_Approve = Operation_ActionType(Action.Approve)
-Operation_ActionType_All = Operation_ActionType(Action.All)
+ActionType_None = ActionType(Action.None_)
+ActionType_Create = ActionType(Action.Create)
+ActionType_Read = ActionType(Action.Read)
+ActionType_Update = ActionType(Action.Update)
+ActionType_Delete = ActionType(Action.Delete)
+ActionType_List = ActionType(Action.List)
+ActionType_Notify = ActionType(Action.Notify)
+ActionType_Approve = ActionType(Action.Approve)
+ActionType_All = ActionType(Action.All)

@@ -7,7 +7,7 @@ package ipv6
 import (
 	"memar/net/tcp"
 	error_p "memar/process/error/protocol"
-	operation_p "memar/process/operation/protocol"
+	service_p "memar/process/service/protocol"
 	"memar/process/services"
 )
 
@@ -40,7 +40,7 @@ func ReceiveTCPOverIPv6(srcIPAddr, desIPAddr Addr, tcpRawSegment []byte) (err er
 	// Check application support requested protocol
 	// TODO::: below logic not work! we must find a socket in the object that hold application layer handler that get from dev or
 	// TODO::: like net/go return new socket to Accept() and ignore all others packets
-	var serviceID = operation_p.ID(desPort)
+	var serviceID = service_p.Service_Identifier(desPort)
 	_, err = services.GetByID(serviceID)
 	if err != nil {
 		// Send response or just ignore packet

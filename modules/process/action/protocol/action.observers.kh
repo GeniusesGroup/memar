@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp action_type in "modules/process/operation/primitive/action-type.kh"
+tp action_type in "modules/process/action/primitive/action-type.kh"
 
 tp Observer_ActionType ab
 tp GetActionType mt (Observer_ActionType) () (action_type)

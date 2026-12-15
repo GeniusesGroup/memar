@@ -39,7 +39,7 @@ func (sk *Socket) TimerHandler() {
 	}
 }
 
-//memar:impl memar/process/operation/protocol.Timeout
+//memar:impl memar/net/protocol.Network_Timeout
 func (sk *Socket) SetTimeout(d duration.NanoSecond) (err error_p.Error) {
 	err = sk.SetReadTimeout(d)
 	if err != nil {

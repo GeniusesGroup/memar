@@ -10,7 +10,8 @@ import (
 	"memar/net/http"
 	http_p "memar/net/http/protocol"
 	net_p "memar/net/protocol"
-	operation_p "memar/process/operation/protocol"
+	action_p "memar/process/action/protocol"
+	scheduling_p "memar/process/scheduling/protocol"
 	ser "memar/process/service"
 	error_p "memar/process/error/protocol"
 
@@ -55,8 +56,8 @@ func (s *service) ExpireInFavorOf() datatype_p.DataType { return nil }
 
 //memar:impl memar/protocol.Service
 func (s *service) URI() string                        { return "" }
-func (s *service) Weight() operation_p.Weight         { return operation_p.Weight_Unset }
-func (s *service) ActionType() operation_p.ActionType { return operation_p.ActionType_All }
+func (s *service) Weight() scheduling_p.Weight         { return scheduling_p.Weight_Unset }
+func (s *service) ActionType() action_p.ActionType { return action_p.ActionType_All }
 func (s *service) UserType() user_p.Type              { return user_p.Type_All }
 
 // ServeWWW will serve WWW assets to request

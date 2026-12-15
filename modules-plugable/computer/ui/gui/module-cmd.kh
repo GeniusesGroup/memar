@@ -11,7 +11,8 @@ import (
 	error_p "memar/process/error/protocol"
 	cmd "memar/process/command"
 	command_p "memar/process/command/protocol"
-	operation_p "memar/process/operation/protocol"
+	action_p "memar/process/action/protocol"
+	scheduling_p "memar/process/scheduling/protocol"
 	"memar/process/service"
 	"memar/protocol"
 
@@ -55,8 +56,8 @@ func (s *command) Methods() []method_p.Method { return nil }
 
 //memar:impl memar/protocol.Service
 func (s *command) URI() string                        { return "" }
-func (s *command) Weight() operation_p.Weight         { return operation_p.Weight_Unset }
-func (s *command) ActionType() operation_p.ActionType { return operation_p.ActionType_None }
+func (s *command) Weight() scheduling_p.Weight         { return scheduling_p.Weight_Unset }
+func (s *command) ActionType() action_p.ActionType { return action_p.ActionType_None }
 
 //memar:impl memar/protocol.ServiceDetails
 func (s *command) Request() protocol.DataType  { return nil }

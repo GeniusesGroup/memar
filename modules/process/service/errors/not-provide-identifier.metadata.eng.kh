@@ -14,7 +14,7 @@ tp Summary mt (Error_Service_NotProvideIdentifier) () (str) {
 }
 
 tp Overview mt (Error_Service_NotProvideIdentifier) () (str) {
-    CharacterRun_From.FromCharacterRun("A Service must have a valid Service_Identifier derived from its Operation's Type_Identifier. Add human-facing Type details when defining the Service.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A Service must have a valid Service_Identifier derived from its Type_Identifier. Add human-facing Type details when defining the Service.")(str, VoidError)
 }
 
 tp UserActionNote mt (Error_Service_NotProvideIdentifier) () (str) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (Error_Service_NotProvideIdentifier) () (str) {
 }
 
 tp DevActionNote mt (Error_Service_NotProvideIdentifier) () (str) {
-    CharacterRun_From.FromCharacterRun("Give the Service an Operation with a stable Type_Identifier.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Give the Service a stable Type_Identifier.")(str, VoidError)
 }

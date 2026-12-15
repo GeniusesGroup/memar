@@ -13,7 +13,7 @@ import (
 	error_p "memar/process/error/protocol"
 	"memar/file"
 	lang_p "memar/language/protocol"
-	operation_p "memar/process/operation/protocol"
+	action_p "memar/process/action/protocol"
 	"memar/process/service"
 	"memar/protocol"
 	directory_p "memar/storage/directory/protocol"
@@ -27,7 +27,7 @@ var CompleteGoSyllabMethodsService = completeGoSyllabMethodsService{
 			`Before request from or pass file to CompleteGoSyllabMethods(), It is better that developer respect protocol.Syllab interface and implements its empty methods!
 Otherwise all method add to end of desire file!!`,
 			[]string{"Syllab"}).
-		SetAuthorization(operation_p.ActionType_Update, user_p.Type_App).Expired(0, ""),
+		SetAuthorization(action_p.ActionType_Update, user_p.Type_App).Expired(0, ""),
 }
 
 type completeGoSyllabMethodsService struct {

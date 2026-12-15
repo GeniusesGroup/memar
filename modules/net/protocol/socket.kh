@@ -11,7 +11,7 @@ tp Observer_OSI_Transport in "modules/net/protocol/osi_4-transport.observers.kh"
 tp Observer_SocketStatus in "modules/net/protocol/status.observers.kh"
 tp Observer_Net_Socket_Buffers in "modules/net/protocol/socket-buffer.observers.kh"
 tp Mutator_SocketStatus in "modules/net/protocol/status.mutators.kh"
-tp Operation_Timeout in "modules/process/operation/protocol/timeout.kh"
+tp Network_Timeout in "modules/net/protocol/timeout.kh"
 
 // Socket term in many textbooks refers to an entity that is uniquely identified by the socket number.
 // In the original definition of socket given in RFC 147,[2] as it was related to the ARPA network in 1971,
@@ -38,16 +38,13 @@ tp Socket_LowLevelAPIs ab {
     Observer_OSI_Application
     Mutator_SocketStatus
     Observer_Net_Socket_Buffers
-    Operation_Timeout
+    Network_Timeout
 }
 
 // TODO(go-migrate):
 /*
 package net_p
 
-import (
-	operation_p "memar/process/operation/protocol"
-)
 
 type Socket interface {
 	// PeerInitiated() bool // false means server-initiated

@@ -1,13 +1,15 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Arguments in "modules-plugable/computer/ui/command/protocol/arguments.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
 
 // Handler introduce CLI (command-line interface) service handler.
 tp Command_Handler ab
+
 // ServeCLA or serve by command-line arguments might block the caller
 // Arguments list not include the command name.
-tp ServeCLA mt (self Command_Handler) (args Arguments) (err Error)
+tp ServeCLA mt (Command_Handler) (Arguments) (err)
 
 // TODO(go-migrate):
 /*

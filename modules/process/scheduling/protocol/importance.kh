@@ -1,8 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Observer_Weight in "modules/process/operation/protocol/weight.observers.kh"
+tp Observer_Weight in "modules/process/scheduling/protocol/weight.observers.kh"
 
 tp Importance ab {
-// Finer queue band among peers. Thing Priority_Rank is observed via Observer_Priority in the Priority module, not here: Operation is kernel and must not name plugable.
+
 	Observer_Weight
 }

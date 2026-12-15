@@ -21,9 +21,6 @@ class Set_Priority:
     def GetServiceIdentifier(self):
         return SET_IDENTIFIER
 
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
-
     def GetTypeIdentifier(self):
         return self.GetServiceIdentifier()
 
@@ -48,9 +45,6 @@ class Read_Priority:
 
     def GetServiceIdentifier(self):
         return READ_IDENTIFIER
-
-    def GetOperationIdentifier(self):
-        return self.GetServiceIdentifier()
 
     def GetTypeIdentifier(self):
         return self.GetServiceIdentifier()

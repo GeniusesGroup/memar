@@ -11,7 +11,8 @@ import (
 	errs "memar/net/http/errors"
 	http_p "memar/net/http/protocol"
 	net_p "memar/net/protocol"
-	operation_p "memar/process/operation/protocol"
+	action_p "memar/process/action/protocol"
+	scheduling_p "memar/process/scheduling/protocol"
 	"memar/process/service"
 	error_p "memar/process/error/protocol"
 	"memar/process/log"
@@ -50,8 +51,8 @@ func (s *hostSupportedService) ExpireInFavorOf() datatype_p.DataType { return ni
 
 //memar:impl memar/protocol.Service
 func (s *hostSupportedService) URI() string                        { return "" }
-func (s *hostSupportedService) Weight() operation_p.Weight         { return operation_p.Weight_Unset }
-func (s *hostSupportedService) ActionType() operation_p.ActionType { return operation_p.ActionType_All }
+func (s *hostSupportedService) Weight() scheduling_p.Weight         { return scheduling_p.Weight_Unset }
+func (s *hostSupportedService) ActionType() action_p.ActionType { return action_p.ActionType_All }
 func (s *hostSupportedService) UserType() user_p.Type              { return user_p.Type_All }
 
 func (s *hostSupportedService) ServeHTTP(sk net_p.Socket, httpReq http_p.Request, httpRes http_p.Response) (supported bool) {

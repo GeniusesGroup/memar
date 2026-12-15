@@ -11,7 +11,7 @@ import (
 	"memar/libgo/codec/json"
 	"memar/math/integer"
 	error_p "memar/process/error/protocol"
-	operation_p "memar/process/operation/protocol"
+	action_p "memar/process/action/protocol"
 	"memar/time/utc"
 
 	errs "org/modules/management/role/rules/access-control/errors"
@@ -38,8 +38,8 @@ type AccessControl struct {
 	// Authorize Which:
 	AllowServices []uint64               // ["ServiceID", "ServiceID"]
 	DenyServices  []uint64               // ["ServiceID", "ServiceID"]
-	AllowCRUD     operation_p.ActionType // CRUD == Create, Read, Update, Delete
-	DenyCRUD      operation_p.ActionType // CRUD == Create, Read, Update, Delete
+	AllowCRUD     action_p.ActionType // CRUD == Create, Read, Update, Delete
+	DenyCRUD      action_p.ActionType // CRUD == Create, Read, Update, Delete
 
 	// Authorize What:
 	// Authorize How:
@@ -60,12 +60,12 @@ func (ac *AccessControl) GiveFullAccess() {
 
 	ac.AllowServices = nil
 	ac.DenyServices = nil
-	ac.AllowCRUD = operation_p.ActionType_All
-	ac.DenyCRUD = operation_p.ActionType_None
+	ac.AllowCRUD = action_p.ActionType_All
+	ac.DenyCRUD = action_p.ActionType_None
 }
 
 // AuthorizeWhich authorize by ServiceID and CRUD that allow or denied by access control table!
-func (ac *AccessControl) AuthorizeWhich(serviceID datatype_p.ID, crud operation_p.ActionType) (err error_p.Error) {
+func (ac *AccessControl) AuthorizeWhich(serviceID datatype_p.ID, crud action_p.ActionType) (err error_p.Error) {
 	if !ac.AllowCRUD.Check(crud) {
 		return &errs.CrudNotAllow
 	}
@@ -220,8 +220,8 @@ func (ac *AccessControl) FromSyllab(buf []byte, stackIndex uint32) {
 
 	ac.AllowServices = syllab.GetUInt64Array(buf, stackIndex+42)
 	ac.DenyServices = syllab.GetUInt64Array(buf, stackIndex+50)
-	ac.AllowCRUD = operation_p.ActionType(syllab.GetUInt8(buf, stackIndex+58))
-	ac.DenyCRUD = operation_p.ActionType(syllab.GetUInt8(buf, stackIndex+59))
+	ac.AllowCRUD = action_p.ActionType(syllab.GetUInt8(buf, stackIndex+58))
+	ac.DenyCRUD = action_p.ActionType(syllab.GetUInt8(buf, stackIndex+59))
 }
 func (ac *AccessControl) ToSyllab(buf []byte, stackIndex, heapIndex uint32) (nextHeapAddr uint32) {
 	heapIndex = syllab.SetUInt32Array(buf, ac.AllowSocieties, stackIndex, heapIndex)
@@ -324,11 +324,11 @@ func (ac *AccessControl) JSONDecoder(decoder *json.DecoderUnsafeMinified) (err e
 		case "AllowCRUD":
 			var num integer.U8
 			num, err = decoder.Decode_Integer_U8()
-			ac.AllowCRUD = operation_p.ActionType(num)
+			ac.AllowCRUD = action_p.ActionType(num)
 		case "DenyCRUD":
 			var num integer.U8
 			num, err = decoder.Decode_Integer_U8()
-			ac.DenyCRUD = operation_p.ActionType(num)
+			ac.DenyCRUD = action_p.ActionType(num)
 
 		default:
 			err = decoder.NotFoundKey()

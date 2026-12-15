@@ -14,7 +14,7 @@ tp Summary mt (Error_Service_DuplicateIdentifier) () (str) {
 }
 
 tp Overview mt (Error_Service_DuplicateIdentifier) () (str) {
-    CharacterRun_From.FromCharacterRun("The Operation's Type_Identifier is already registered for another Service. A Service_Identifier must identify only one registered Service.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The Service's Type_Identifier is already registered for another Service. A Service_Identifier must identify only one registered Service.")(str, VoidError)
 }
 
 tp UserActionNote mt (Error_Service_DuplicateIdentifier) () (str) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (Error_Service_DuplicateIdentifier) () (str) {
 }
 
 tp DevActionNote mt (Error_Service_DuplicateIdentifier) () (str) {
-    CharacterRun_From.FromCharacterRun("Check registered Services for a duplicate Operation Type_Identifier.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Check registered Services for a duplicate Service Type_Identifier.")(str, VoidError)
 }

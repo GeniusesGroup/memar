@@ -3,7 +3,7 @@
 tp req in "modules/process/request/primitive/req.kh"
 tp Observer_User_Identifier in "modules/identity/user/protocol/identifier.observers.kh"
 tp Observer_Service_Identifier in "modules/process/service/protocol/identifier.observers.kh"
-tp Observer_ActionType in "modules/process/operation/protocol/action.observers.kh"
+tp Observer_ActionType in "modules/process/action/protocol/action.observers.kh"
 
 tp Evaluate_Service_Call_Admission_Request ab {
     req

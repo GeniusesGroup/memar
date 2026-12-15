@@ -9,7 +9,7 @@ import (
 	"memar/json"
 	"memar/net/http"
 	"memar/net/srpc"
-	operation_p "memar/process/operation/protocol"
+	action_p "memar/process/action/protocol"
 	"memar/process/service"
 	"memar/protocol"
 	"memar/syllab"
@@ -26,7 +26,7 @@ var setConnectionThingIDService = service.Service{
 	Status:             protocol.Software_PerpetualBeta,
 
 	Authorization: authorization.Service{
-		CRUD:     operation_p.ActionType_Create,
+		CRUD:     action_p.ActionType_Create,
 		UserType: user_p.Type_All,
 	},
 

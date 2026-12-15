@@ -8,7 +8,8 @@ import (
 	"memar/codec/binary"
 	net_p "memar/net/protocol"
 	error_p "memar/process/error/protocol"
-	operation_p "memar/process/operation/protocol"
+	scheduling_p "memar/process/scheduling/protocol"
+	service_p "memar/process/service/protocol"
 	"memar/process/services"
 )
 
@@ -18,7 +19,7 @@ import (
 		ServiceID   uint64
 		CompressID  uint64
 		DataLength  uint64
-		Weight      operation_p.Weight
+		Weight      scheduling_p.Weight
 	}
 
 TotalPacket uint32 // Expected packets count that send over this stream.
@@ -29,7 +30,7 @@ func (self OpenStreamFrame) HandlerID() uint64          { return binary.LittleEn
 func (self OpenStreamFrame) ServiceID() uint64          { return binary.LittleEndian(self[2:]).Uint64() }
 func (self OpenStreamFrame) CompressID() uint64         { return binary.LittleEndian(self[10:]).Uint64() }
 func (self OpenStreamFrame) DataLength() uint64         { return binary.LittleEndian(self[18:]).Uint64() }
-func (self OpenStreamFrame) Weight() operation_p.Weight { return operation_p.Weight(self[24]) }
+func (self OpenStreamFrame) Weight() scheduling_p.Weight { return scheduling_p.Weight(self[24]) }
 
 //memar:impl memar/protocol.Network_Frame
 func (self OpenStreamFrame) NextFrame() []byte { return self[25:] }
@@ -38,7 +39,7 @@ func (self OpenStreamFrame) Do(sk net_p.Socket) (err error_p.Error) {
 	// TODO::: allow multiple settings set??
 
 	// Check server supported requested protocol
-	var serviceID = operation_p.ID(self.ServiceID())
+	var serviceID = service_p.Service_Identifier(self.ServiceID())
 	_, err = services.GetByID(serviceID)
 	if err != nil {
 		// Send response or just ignore packet

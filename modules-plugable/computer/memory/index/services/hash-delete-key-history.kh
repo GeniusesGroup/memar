@@ -12,7 +12,7 @@ import (
 	"libgo/srpc"
 	"libgo/syllab"
 	error_p "memar/process/error/protocol"
-	operation_p "memar/process/operation/protocol"
+	action_p "memar/process/action/protocol"
 )
 
 var HashDeleteKeyHistoryService = hashDeleteKeyHistoryService{
@@ -20,7 +20,7 @@ var HashDeleteKeyHistoryService = hashDeleteKeyHistoryService{
 		SetDetail(protocol.LanguageEnglish, "Index Hash - Delete Key History",
 			"Delete all records associate to given IndexKey and delete indexKey itself!",
 			[]string{}).
-		SetAuthorization(operation_p.ActionType_Delete, user_p.Type_App).Expired(0, ""),
+		SetAuthorization(action_p.ActionType_Delete, user_p.Type_App).Expired(0, ""),
 }
 
 type hashDeleteKeyHistoryService struct {

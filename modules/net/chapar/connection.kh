@@ -9,7 +9,7 @@ import (
 
 	net_p "memar/net/protocol"
 	error_p "memar/process/error/protocol"
-	operation_p "memar/process/operation/protocol"
+	scheduling_p "memar/process/scheduling/protocol"
 	// string_p "memar/codec/string/protocol"
 )
 
@@ -17,7 +17,7 @@ import (
 type Connection struct {
 	/* Connection data * /
 	state      net_p.SocketStatus
-	weight     operation_p.Weight
+	weight     scheduling_p.Weight
 	port       *port `syllab:"-"`
 	pathToPeer Path
 

@@ -14,7 +14,7 @@ import (
 	"strings"
 
 	datatype_p "memar/computer/datatype/protocol"
-	operation_p "memar/process/operation/protocol"
+	action_p "memar/process/action/protocol"
 	"memar/process/service"
 	"memar/protocol"
 	user_p "memar/user/protocol"
@@ -26,7 +26,7 @@ var GenerateGoSyllabMethodsService = generateGoSyllabMethodsService{
 			"",
 			``,
 			[]string{"Syllab"}).
-		SetAuthorization(operation_p.ActionType_Read, user_p.Type_All).Expired(0, ""),
+		SetAuthorization(action_p.ActionType_Read, user_p.Type_All).Expired(0, ""),
 }
 
 type generateGoSyllabMethodsService struct {

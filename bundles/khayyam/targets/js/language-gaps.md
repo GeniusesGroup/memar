@@ -114,7 +114,7 @@ The preferred form below tests no condition parameter at all: the receiver *is* 
 
 **Why this text and not a weaker or stronger one.** The language has no primitive types. A condition is carried by a named value, and a domain-specific branch receives that condition through its receiver. The realization chooses the representation within its language rules. The generic form remains a fallback when a domain-specific branch name is unavailable.
 
-**What it would unblock.** The [generic form](../../../../modules/process/control-flow/control-flow.md#the-generic-form-ifelse) requires the same condition for both branches. An example in Khayyam must also name the owner and both call groups. [Operation’s outcome branches](../../../../modules/process/operation/operation.md#outcome-branches) distinguish an invocation outcome from the presence of a value.
+**What it would unblock.** The [generic form](../../../../modules/process/control-flow/control-flow.md#the-generic-form-ifelse) requires the same condition for both branches. An example in Khayyam must also name the owner and both call groups. [Control Flow’s domain-specific branches](../../../../modules/process/control-flow/control-flow.md#the-preferred-form-domain-specific-conditional-methods) distinguish an invocation outcome from the presence of a value.
 
 **What it would change elsewhere.** The generic and domain-specific forms must preserve their distinct condition dependencies. A Khayyam example must name the method owner and both call groups. [Khayyam’s truth-value model](../../../../modules/math/math.md#the-number-tower) distinguishes a truth-value capsule from the Boolean concept.
 

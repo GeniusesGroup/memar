@@ -7,7 +7,7 @@ package tcp
 import (
 	error_p "memar/process/error/protocol"
 	net_p "memar/net/protocol"
-	operation_p "memar/process/operation/protocol"
+	scheduling_p "memar/process/scheduling/protocol"
 	"memar/time/duration"
 	"memar/time/monotonic"
 )
@@ -41,7 +41,7 @@ type Stream struct {
 	err error_p.Error // Decode||Encode by ErrorID
 	// state        net_p.SocketStatus      // States locate in const of this file.
 	// stateChannel chan net_p.SocketStatus // States locate in const of this file.
-	weight operation_p.Weight // 16 queue for priority weight of the streams exist.
+	weight scheduling_p.Weight // 16 queue for priority weight of the streams exist.
 
 	status
 	StreamMetrics
