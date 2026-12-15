@@ -151,38 +151,7 @@ The storage error (`StorageConnectionError: tcp reset by peer, node 10.0.4.12:54
 
 **With boundary translation (the Memar pattern):**
 
-```khayyam
-tp Logger in "memar/process/log/logger.kh"
-tp Err_TransactionTemporarilyUnavailable in "org/finance/errors/transaction_unavailable.kh"
-tp LE_TransactionFailure in "org/finance/log-events/transaction_failure-log_event.kh"
-tp StorageError in "org/storage/errors/storage-error.kh"
-
-tp RecordTransaction mt (TransactionService) (TransactionRequest) (Error) {
-  tp storageErr vr { StorageError }
-  storage.Save(TransactionRequest.TransactionRecord)(storageErr)
-
-  storageErr.OnAbsent(TransactionSaved)
-  tp TransactionSaved sc {
-      // storage succeeded — nothing further needed on this path
-  }
-
-  storageErr.OnPresent(TransactionStorageFailed)
-  tp TransactionStorageFailed sc {
-      // 1. Capture: enrich the low-level error with all available context
-      tp logEntry vr { LE_TransactionFailure }
-      logEntry.From(storageErr)()
-      logEntry.AttachContext(TransactionService.ServerInstanceID, TransactionService.ConnectionID, TransactionRequest.TransactionID)()
-
-      // 2. Persist: emit to the logging sink, decoupled from the return path
-      //    (if the log sink itself fails, that is a separate, lower-priority concern)
-      Logger.DispatchEvent(logEntry)()
-
-      // 3. Re-express: return a new error appropriate to the caller (e.g. a GUI or upstream service)
-      //    The caller never learns the cause was a storage connectivity failure
-      Error.Clone(Err_TransactionTemporarilyUnavailable)()
-  }
-}
-```
+When storage reports a failure, the transaction service captures the storage context in a correlated log record, persists it through the logging boundary, and returns a transaction-level error to its caller. A successful storage call may have no error value to inspect. Branch on the call's declared outcome and consult [Operation](../operation/operation.md#outcome-branches) for the distinction between outcome and presence.
 
 The caller of `RecordTransaction` — typically a GUI or an upstream business service — only ever sees `ErrTransactionTemporarilyUnavailable`. It never sees that the underlying cause was a storage connectivity issue, a serialization failure, or a timeout; those distinctions are irrelevant to what the GUI needs to do, which is usually "tell the user and perhaps allow retry." The full diagnostic detail, meanwhile, is fully preserved in the log record, correlated with `TransactionID`, ready for an operator to investigate. The boundary-translation discipline has been validated against the financial-transaction worked example in this section; it has not yet been exercised at scale across a real production codebase.
 

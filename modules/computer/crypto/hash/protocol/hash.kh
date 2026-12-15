@@ -3,7 +3,7 @@
 tp Capsule_LifeCycle in "modules/math/type-capsule/protocol/life_cycle.kh"
 tp Computer_Buffer in "modules/computer/buffer/protocol/buffer.kh"
 tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+tp err in "modules/process/error/primitive/err.kh"
 tp W16 in "modules/math/number/primitive/w16.kh"
 tp W32 in "modules/math/number/primitive/w32.kh"
 tp W64 in "modules/math/number/primitive/w64.kh"
@@ -25,7 +25,7 @@ tp Crypto_Hash ab {
 }
 // Init(source Buffer) Error
 // Reinit resets the Hash to its initial state.
-tp Reinit mt (Crypto_Hash) (source Computer_Buffer) (e Error)
+tp Reinit mt (Crypto_Hash) (source Computer_Buffer) (err)
 
 // HashLength returns the number of bytes Sum will return.
 tp HashLength mt (Crypto_Hash) () (n NumberOfElement)

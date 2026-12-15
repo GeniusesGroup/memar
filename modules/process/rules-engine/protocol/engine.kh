@@ -1,12 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Error in "modules/process/error/protocol/error.kh"
+tp err in "modules/process/error/primitive/err.kh"
 tp RulesEngine_Decision in "modules/process/rules-engine/protocol/decision.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp RulesEngine_Engine ab
 
-tp RulesEngine_Engine_GetDecision mt (self RulesEngine_Engine) (key String) (d RulesEngine_Decision, e Error)
+tp RulesEngine_Engine_GetDecision mt (self RulesEngine_Engine) (key String) (d RulesEngine_Decision, err)
 tp Dispose mt (self RulesEngine_Engine) () ()
 
 tp loadRules mt (self RulesEngine_Engine) () ()

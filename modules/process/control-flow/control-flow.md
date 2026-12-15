@@ -20,12 +20,9 @@ This document is the framework-level home for Memar's control-flow **library** p
 For conditional pairs in general, prefer two etymologically distinct roots over a base term plus its negation — e.g. `Failed`/`Succeeded`-style pairs rather than `X`/`NotX`-style pairs. This makes each branch immediately, visually distinguishable rather than requiring the reader to notice a single added/missing word.
 
 ### Candidates for the success/failure branching pair
-For the specific, very common case of branching on an `Error` value's success or failure, several naming and placement directions were explored during design discussion but none has been finalized. Not yet finalized — pending resolution of the Unresolved questions below.
+Success and failure describe an invocation's outcome. An Error describes an error occurrence and may be absent on success. Use the outcome-bearing receiver for success/failure branching. Use presence/absence branching when the question is whether a value exists under its own contract.
 
-- `IfErrorOccurred`/`IfErrorNotOccurred` — a negation-prefix pair whose visual similarity can make the branches easy to misread.
-- `IfFailed`/`IfSucceeded` as methods on the parent type — the receiver supplies the domain context that a global name lacks; the naming pair itself remains open (see the Unresolved questions).
-- `storageErr.OnFailure(...)` / `storageErr.OnSuccess(...)` as instance methods on the `Error` value itself — the receiver supplies domain context, while the semantic question remains open: whether success belongs on `Error` or on a more general shared abstraction.
-- `storageErr.OnPresent(...)` / `storageErr.OnAbsent(...)` — a candidate built around the presence/absence behavior a type may expose as a contract term ([Memory → Absence is a type's contract](../../computer/memory/memory.md#absence-is-a-types-contract-not-a-universal-machine-condition)), framed around whether a value exists rather than whether a business operation succeeded.
+The outcome branch contracts belong to [Operation](../operation/operation.md). An error produced by running the branch describes the branch's failure.
 
 ### Library-Defined Control Flow
 In this protocol's model, flow constructs — conditionals, loops, jumps, and domain-specific branch methods — are explicit operations over the primitive that groups a branch body. A realization may package these operations as library methods, compiler intrinsics, or another explicit mechanism. Khayyam is one realization example: its grammar ships no control-flow keywords or logical operators, and its control-flow abstractions are library-level method calls brought into scope explicitly via `in`. Across realizations, the common denominator is the branch-grouping primitive, not how a particular library or compiler drives it — an analysis tool that listens to scope-entry/exit and branch events understands every realization's flow.
@@ -62,74 +59,13 @@ tp CheckSomeThing mt (DataService) (Data) (Error) {
 The forms of this family — `IF`, `ELSE`, and the loop, jump, return, break, and halt operations this document names — are one family of operations over the branch-grouping primitive; the protocol states their behavior, and how a realization distributes them across types and files is that realization's layout. In Khayyam each form is a method, so it names a parent type in its owner group and a call writes that type, or a variable of it, before the dot and both variable groups after it (Khayyam → Declaration and call groups (`modules/computer/khayyam/khayyam.md#declaration-and-call-groups`)). Which type owns the forms in Khayyam, and what category that owner has, is open in the handoff; until it is settled, the Khayyam examples in this document write the call without its owner and its influenced group, and their `in` lines stand for wherever that owner is declared.
 
 #### The Preferred Form: Domain-Specific Conditional Methods
-`IF`/`ELSE` are a generic default only — a last resort when no more specific name exists. In real domain code, the condition being tested almost always has a name that is far more expressive than a generic boolean check. When that name exists, use it.
+Use a domain-specific branch when the receiver's contract establishes the condition. A generic conditional remains useful when the domain has no meaningful branch name.
 
-Consider a payment processing method that saves a transaction to a storage service. Instead of:
+An invocation's outcome can be successful or failed. A present error identifies an occurrence of failure when the call contract uses absence to signal no error. A successful invocation need not provide an Error receiver. Follow [Operation's outcome branches](../operation/operation.md#outcome-branches) when the receiver represents the outcome.
 
-```khayyam
-tp IF in "memar/process/control-flow/if.kh"
-tp ELSE in "memar/process/control-flow/else.kh"
+A truth value can likewise expose its own branch behavior through its concrete value types. Each realization supplies the execution semantics of the branch scope.
 
-tp ProcessPayment mt (PaymentService) (PaymentRequest) (Error) {
-  tp transaction vr { Transaction }
-  PaymentRequest.Transaction()(transaction)
-
-  tp saveErr vr { StorageError }
-  PaymentService.storage.Save(transaction)(saveErr)
-
-  tp saveFailed vr { Boolean }
-  // A method-result contract, not Error.IsNull, supplies this condition.
-  IF(saveFailed, PaymentFailed)
-  tp PaymentFailed sc {
-      // ...
-  }
-  ELSE(saveFailed, PaymentSaved)
-  tp PaymentSaved sc {
-      // ...
-  }
-}
-```
-
-A method-result contract may expose domain-named conditional behavior. The example below uses the current direct-Type form for a scope input:
-
-```khayyam
-tp Error in "memar/process/error/error.kh"
-tp Logger in "memar/process/log/logger.kh"
-
-tp ProcessPayment mt (PaymentService) (PaymentRequest) (Error) {
-    tp transaction vr { Transaction }
-    PaymentRequest.Transaction()(transaction)
-
-    tp saveErr vr { StorageError }
-    PaymentService.storage.Save(transaction)(saveErr)
-
-    saveErr.OnAbsent(PaymentRecorded)
-    tp PaymentRecorded sc {
-        // storage succeeded — no error was present
-        // continue processing
-    }
-
-    saveErr.OnPresent(PaymentStorageFailed)
-    tp PaymentStorageFailed sc {
-        // storage failed — a real error is present
-        // log it with context, return a layer-appropriate error (naming and layering of this error path is an open question owned by [The Error](error.md))
-        tp logEntry vr { StorageFailureLog }
-        logEntry.From(saveErr)()
-        tp transactionID vr { TransactionID }
-        PaymentRequest.TransactionID()(transactionID)
-        logEntry.AttachContext(PaymentService.InstanceID, transactionID)()
-        Logger.DispatchEvent(logEntry)()
-
-        Error.CloneFrom(ErrPaymentTemporarilyUnavailable)()
-    }
-}
-```
-
-The name `OnAbsent` / `OnPresent` directly expresses the semantics of the check (is an error *present* or *absent*?), which is both self-documenting and visually distinct — the two branch names cannot be confused for each other by a reader skimming a diff, unlike a pair built by negation prefix (the naming convention for such presence/absence or success/failure branch pairs is still an open question — see Unresolved questions).
-
-This pattern generalizes: whenever a capsule result has a natural binary or multi-way interpretation meaningful to its domain (valid/invalid, found/not-found, granted/denied), the capsule itself should expose conditional methods by those names, so the calling code never reduces a rich domain event to a naked boolean check. For a truth value itself, that preferred pair is `True.OnTrue(Scope)` / `False.OnFalse(Scope)` — methods on `True`/`False`, not on `CF` and not composed into Boolean algebra.
-
-Looping is built the same way: a realization can provide low-level compiler-intrinsic jump methods for repetition and use its collection-iteration contract, keeping the control-flow policy in named methods rather than raw pointer/index manipulation.
+Looping follows the same principle through the collection's iteration contract.
 
 #### Mechanism Summary
 - **Syntax Minimalism:** foundational execution jumps and condition evaluations are standard method calls tied to specific execution contexts, leaving the choice of syntax to each realization.
@@ -202,7 +138,7 @@ The pair has an owner, and the owner is the point at which this repository's thr
 
 **Node.** The pair has rules no other concern owns — the two names must be visually distinct, the two branches must reference one condition explicitly, and the branches must be symmetric in structure — and those rules are the contract the protocol has yet to write.
 
-**Owner ruling (2026-11-22):** the four listener concepts belong to Process/Operation. `OnAbsent` and `OnPresent` are declared in `modules/process/operation/protocol/listeners.kh`; `OnFailure` and `OnSuccess` remain in their concept-named files. All four remain separate abstractions. The old commented `(call scope)` sketches were removed because Khayyam currently has no modeled Scope value type or supported signature form for them; the callback signature question remains open.
+**Owner ruling:** the branch concepts belong to [Operation](../operation/operation.md). Their receivers supply the condition. Scope execution and a branch's failure follow the realization's control-flow contract.
 
 #### Halt
 Ending the current execution without passing through the ordinary path of any Flow Decision before it.
@@ -295,7 +231,7 @@ The language states three things the protocol does not carry, and each is a fact
 ### What the corpus states that neither does
 Three things are true of this repository's control-flow corpus and of no document in it.
 
-The two listener pairs are no longer treated as competing names or owners. The owner has placed all four concepts in Process/Operation. Their methodless declarations preserve the concepts; a typed scope callback remains a separate language-contract gap.
+The listener pairs belong to [Operation](../operation/operation.md). Presence and outcome are distinct conditions.
 
 **Sixteen files carry sixteen ecosystem spellings; three of them are one relation.** [`protocol/`](./protocol/) holds one file per form a mainstream language offers. Under this model, `case`, `default`, and `else-if` are compositions of Conditional Pair and Flow Decision; `while`, `for`, and `loop` are the one repetition composition; `goto` and `jump` are one written-target decision; `break` and `continue` are derived-target decisions. [File Layout](../../../bundles/khayyam/rules/file-layout/file-layout.md) asks for one abstraction per protocol file and says to split when abstractions are distinct concepts — which is a test this layout passes by construction and not by meaning.
 
@@ -311,7 +247,7 @@ The nine questions formerly tracked against the model handoff, with state as of 
 4. **Does a form carry an influenced `err`?** Current declarations do (`Error`). Whether every Flow Decision is fallible remains an open protocol nuance under Error Propagation.
 5. **Is material IF THEN / `Conditional` this module's concept?** No — Boolean owns `IMPLIES` (Abbreviation Conditional). Progression (`Break`/`Continue`/`Return`/`Halt`) is this module's.
 6. **Which error class justifies a Halt, and does Recovery exist?** Still open.
-7. **Where do `OnAbsent`/`OnPresent` and `OnFailure`/`OnSuccess` live?** Settled for presence: Process/Operation. Truth preferred-form: `True.OnTrue` / `False.OnFalse`.
+7. **Where do the branch contracts live?** [Operation](../operation/operation.md) owns the presence and outcome concepts.
 8. **Which type owns the condition's two-branch contract?** Generic pair: `CF`. Preferred pairs: the receiver type that carries the condition.
 9. **Is a branch's own driver a jump the library must declare, or the compiler's?** Library methods; compiler must not know library names.
 
@@ -356,7 +292,7 @@ On the condition's type:
 - It cannot be a primitive. `modules/computer/khayyam/khayyam.md:206` (under [Type Principles Realized](../../computer/type/type.md)): "**No primitive types**: Khayyam does not have primitive types. Even values that other languages represent as `int`, `bool`, or `string` are wrapped in named capsules (`W32`, `Bool`, `String`)."
 - It cannot be a method, because nothing can hold one. `bundles/khayyam/targets/js/target.handoff.md:90` measures it: "The language admits a method in an argument position, and no unit can declare the type that holds one."
 - The truth-value concept already has an owner, and it is split. `modules/math/boolean/protocol/boolean.kh:24` declares `tp Boolean ab` composed of `Conjunction`, `Disjunction`, `Logic_Equivalence`, and `Negation`; `modules/math/math.md:26` (under [The number tower](../../../math/math.md#the-number-tower)) states the split: "Truth values follow the same split: the capsule of one truth value (1 for true and 0 for false) is distinct from the concept of Boolean truth."
-- In the preferred form there is no condition argument to type, because the receiver carries it. `modules/process/control-flow/control-flow.md:100` reads `saveErr.OnAbsent(PaymentRecorded)` with the example's `tp saveErr vr { StorageError }` Variable Type declaration at `:97`; runtime value binding is outside that declaration syntax.
+- The preferred form lets a receiver express the condition through its own contract. An optional value and an invocation outcome supply different conditions.
 - The historical target fixture at `bundles/khayyam/targets/js/test/emit.test.ts:12` declared a `Condition` capsule and used it in branch tests at `:23`, `:25`, `:29`, `:33`, `:35`, and `:39`. No `.kh` file in the tree declares a `Condition`; the fixture is not a current signature contract.
 
 **A conflict, recorded rather than resolved.** [`control-flow.md:123`](./control-flow.md#the-names-to-use-and-the-names-to-refuse) refuses `Condition` as this library's type name and `control-flow.handoff.md:18` records that refusal as Decided, on the ground that a type here names a domain concept and `modules/math/boolean/protocol/boolean.kh` already owns the truth-value concept. The only measured realization of a generic conditional in this repository names a capsule `Condition`. Neither side is a document claim about the protocol: one is a naming decision in a Draft model, the other a build product of a unit whose source is absent. If a ruling adopts a capsule named `Condition`, then [`control-flow.md`'s names section](./control-flow.md#the-names-to-use-and-the-names-to-refuse) and the handoff entry above it must both change together.
@@ -374,7 +310,7 @@ On the condition's type:
 Four witnesses disagree, and none of them is a ruling:
 
 - [`modules/process/control-flow/protocol/if.kh:6`](../protocol/if.kh) writes `(Error)`.
-- `OnAbsent` and `OnPresent` are now declared in [`modules/process/operation/protocol/listeners.kh`](../operation/protocol/listeners.kh); no callback method or error result is yet modeled.
+- `OnAbsent` and `OnPresent` describe the presence of a value. Their separate callback contracts remain to be modeled.
 - `modules/process/control-flow/control-flow.md:44-56` and `:68-88` write no influenced group at all on their `IF`/`ELSE` examples, which `modules/process/control-flow/control-flow.md:61` explains as a consequence of the owner being unsettled.
 - The historical target fixture gave every branch an empty influenced group except its `Revise` case at `:25`. That measurement describes the fixture's former source form and does not establish the current protocol contract.
 
@@ -382,7 +318,7 @@ The target handoff's former statement that method parameters are not writable sl
 
 **A conflict, recorded rather than resolved.** `modules/process/control-flow/control-flow.md:143` requires the error path of every fallible operation to be visible, while the measured signature at `bundles/khayyam/targets/js/test/emit.test.ts:23` exposes none. Both cannot be right unless the protocol's sentence is read as not reaching a branch, which is precisely what the protocol does not say.
 
-**What is missing.** A sentence in `modules/process/control-flow/control-flow.md#error-propagation` stating whether a Flow Decision is a fallible operation. Its answer determines the result contract of [`protocol/if.kh:6`](../protocol/if.kh); the listener abstractions currently declare no callback methods or error results. If a decision can fail, `modules/process/error/error.md#multi-cause-returns` must say which class a failed decision returns, since it currently distinguishes only the one-cause case from the multi-cause case.
+**What is missing.** A sentence in `modules/process/control-flow/control-flow.md#error-propagation` stating whether a Flow Decision is a fallible operation. Its answer determines the result contract of [`protocol/if.kh:6`](../protocol/if.kh); the outcome branch contracts do not decide whether a generic Flow Decision can fail. If a decision can fail, `modules/process/error/error.md#multi-cause-returns` must say which class a failed decision returns, since it currently distinguishes only the one-cause case from the multi-cause case.
 
 ### Is material IF THEN / `Conditional` this module's concept?
 **No for material IF THEN; yes for progression.** Settled.
@@ -406,17 +342,9 @@ On Recovery, the repository holds no concept and two names. [`modules/process/co
 **What is missing.** `modules/process/control-flow/control-flow.md` must gain the halting-semantics topic it registers at `:152`, and that topic must say which of the three dimensions at `modules/process/error/error.md:56-67` conditions a halt, and whether a Halt carries an `Error` at all. If it names `Temporary`, then `modules/process/error/error.md` needs a sentence connecting a capability to a control path, because that section currently states the capabilities as opt-in per concrete error and says nothing about what any consumer may do with one. If observation of a halt is a concept, its owner is this module's question and the answer would need `modules/process/log/panic_handler.kh` and `modules/computer/runtime/protocol/stack.kh` to point at it.
 
 ### Where do `OnAbsent`/`OnPresent` and `OnFailure`/`OnSuccess` live, and under what name?
-**The repository does not answer this.** It answers which of the protocol's two questions is prior, and it answers that holding both candidates at once is what the language's collision rule forbids.
+The owner places the branch concepts in [Operation](../operation/operation.md). Presence is a property of an optional value's contract. Success and failure are properties of a completed invocation. A receiver must supply the condition its branch contract describes.
 
-- **Resolved by the owner:** all four concepts remain, and their home is Process/Operation. `OnAbsent` and `OnPresent` are in [`listeners.kh`](../operation/protocol/listeners.kh); `OnFailure` and `OnSuccess` remain in [`on-failure.kh`](../operation/protocol/on-failure.kh) and [`on-success.kh`](../operation/protocol/on-success.kh). Their callback signatures are still unmodeled.
-- The precedence is stated. `modules/process/control-flow/control-flow.handoff.md:15-17`: "Should the success/failure pair live on the Error abstraction or on a shared abstraction? … Not yet decided. Next: resolve before finalizing the pair naming." `:19-21`: "No final naming choice between the candidate pairs … Next: decide alongside the shared-abstraction question above." The placement question is prior by its own text.
-- A shared abstraction has a cost already recorded. `modules/process/control-flow/control-flow.handoff.md:23-24`: "if the shared-abstraction approach is chosen, how does it interact with [Type Abstraction]'s rejection of default implementations? Each implementing capsule would need its own Explicit Delegation Verification line to a shared internal implementation, to avoid duplicating the same check logic across every implementer without resorting to inheritance." The rejection it names is at `modules/computer/khayyam/khayyam.md` under [Rejection of Default Implementations](../../computer/type-abstraction/type-abstraction.md).
-- The sources cannot keep both. `modules/computer/khayyam/khayyam.md:62`: a file needing both "has no `as` alias syntax", and the correct fix is "a root-cause redesign so that one abstraction is the single owner of that concept".
-- The protocol itself points away from the error-specific spelling. `modules/process/control-flow/control-flow.md:29` frames the presence/absence candidate as "built around the presence/absence behavior a type may expose as a contract term", citing `modules/computer/memory/memory.md#absence-is-a-types-contract-not-a-universal-machine-condition` — a different document claiming the concept. `:120` states the naming convention for "such presence/absence or success/failure branch pairs is still an open question".
-
-**Preferred-form truth branches are declared.** `OnTrue` lives on [`True`](../../../math/boolean/primitive/true.kh); `OnFalse` on [`False`](../../../math/boolean/primitive/false.kh). They are not composed into `Boolean`. A Boolean abstraction value is not itself the receiver of these truth-specific Methods; their declared receivers are the `True` and `False` Variable Types.
-
-**What is missing.** A ruling on the shared abstraction, then a name. `modules/process/control-flow/control-flow.md` under [Candidates for the success/failure branching pair](../control-flow.md#candidates-for-the-successfailure-branching-pair) would change, as would the `Boolean` abstraction's method set if `OnTrue`/`OnFalse` are to be the pair, and `modules/process/error/error.md:80-81` would have to be written against whatever that set becomes. One of the three `.kh` files then moves or is deleted; `modules/computer/khayyam/khayyam.md:62` and `bundles/khayyam/rules/qualified-names/qualified-names.md:23` are the two rules that decide which.
+[True](../../../math/boolean/primitive/true.kh) and [False](../../../math/boolean/primitive/false.kh) have their own truth-specific branches.
 
 ### Which type owns the condition's two-branch contract — a Type, a Flow Library, or neither?
 **The repository does not answer this**, and one rule it does state makes the question harder than the handoff records.
@@ -453,8 +381,8 @@ One, recorded rather than resolved.
 The declarations below are in the tree as they stand. Every one of them is the whole of what its file holds.
 
 - `modules/process/operation/protocol/listeners.kh:3,5` — `tp OnAbsent ab` and `tp OnPresent ab`. No method and no `in`.
-- `modules/process/operation/protocol/on-failure.kh:3` — `tp OnFailure ab`. No method, no `in`.
-- `modules/process/operation/protocol/on-success.kh:3` — `tp OnSuccess ab`. No method, no `in`.
+- [Outcome branches](../operation/operation.md#outcome-branches) distinguish invocation outcomes from error occurrences.
+- [The success branch](../operation/protocol/on-success.kh) complements the failure branch.
 - `modules/math/boolean/protocol/implies.kh` — `tp IMPLIES ab` (material IF THEN; Abbreviation Conditional).
 - `modules/math/boolean/protocol/boolean.kh` — `tp Boolean ab` composed of the connective set (`AND`, `OR`, `NOT`, `EXCEPT`, `XOR`, `NAND`, `NOR`, `XNOR`, `IMPLIES`, `Equivalence`, `Equal`); methods are realized on capsules such as `Bool`, not redeclared on the abstraction.
 - `modules/math/container/protocol/traversal.kh` — `tp Container_Traversal ab` and `tp Iteration mt (Container_Traversal) (element_index, Container_Iterate) (err)`. This is the repetition relation [`control-flow.md:83`](./control-flow.md#repetition) reuses, already carrying an `Error` output.

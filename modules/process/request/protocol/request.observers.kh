@@ -4,4 +4,4 @@ tp Process_Request in "modules/process/request/protocol/request.kh"
 
 // Observer_Request ...
 tp Observer_Request ab
-tp GetRequest mt (self Observer_Request) () (r Process_Request)
+tp GetRequest mt (Observer_Request) () (Process_Request)
