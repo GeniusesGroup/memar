@@ -3,11 +3,11 @@
 tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
 tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Duration in "modules/time/duration/protocol/duration.kh"
+tp duration in "modules/time/duration/primitive/duration.kh"
 tp MemoryAddress in "modules/computer/memory/address/protocol/address.kh"
 
 tp Sweep_Reaped ab
 
-tp GetReaped mt (self Sweep_Reaped) (position Container_ElementIndex) (folder MemoryAddress, idle Duration, err Error)
+tp GetReaped mt (self Sweep_Reaped) (position Container_ElementIndex) (folder MemoryAddress, duration, err Error)
 
 tp GetCount mt (self Sweep_Reaped) () (count NumberOfElement)

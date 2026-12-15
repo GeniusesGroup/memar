@@ -44,7 +44,7 @@ class Registered(unittest.TestCase):
         registry = composition.process_services()
         for service_id in ALL:
             with self.subTest(service_id=service_id):
-                self.assertTrue(callable(getattr(registry.get_by_id(service_id), 'do', None)))
+                self.assertTrue(callable(getattr(registry.get_by_id(service_id), 'Invoke', None)))
 
     def test_registering_opens_no_graph(self) -> None:
         with mock.patch.object(_m_memory, 'open_graph', side_effect=AssertionError('a graph was opened at registration')):

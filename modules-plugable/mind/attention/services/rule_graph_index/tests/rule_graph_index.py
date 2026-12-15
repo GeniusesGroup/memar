@@ -26,7 +26,7 @@ class _StubFind:
     def __init__(self, hits):
         self._hits = hits
 
-    def do(self, subject: str, topics: list[str], most: int):
+    def Invoke(self, subject: str, topics: list[str], most: int):
         return list(self._hits)[:most]
 
 

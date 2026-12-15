@@ -43,7 +43,7 @@ class Allow_Label:
     def summary(self) -> str:
         return 'Allow Label'
 
-    def do(self, *, thing=None, word=None, project=None, only_from=None):
+    def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         del only_from
         if word is None:
             fail(f'service {SERVICE_IDENTIFIER} needs subject Identifier and Label')

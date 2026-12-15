@@ -15,6 +15,12 @@ class HandlerUpgradeTests(unittest.TestCase):
         self.assertIn('"Do"', result)
         self.assertEqual(upgrade.upgrade_python(result, reviewed=True), result)
 
+    def test_legacy_lowercase_service_entry_preserves_arguments(self):
+        source = "class Set_Priority:\n    def do(self, *, thing=None):\n        return thing\n"
+        result = upgrade.upgrade_python(source, reviewed=True)
+        self.assertIn("def Invoke(self, *, thing=None)", result)
+        self.assertEqual(upgrade.upgrade_python(result, reviewed=True), result)
+
     def test_unreviewed_python_is_unchanged(self):
         source = 'class Worker:\n    def Process(self):\n        return self.Do()\n'
         self.assertEqual(upgrade.upgrade_python(source), source)

@@ -21,7 +21,7 @@ class FakeFind:
     def __init__(self) -> None:
         self.calls: list[tuple[str, list[str], int]] = []
 
-    def do(self, subject: str, topics: list[str], most: int) -> list[RuleHit]:
+    def Invoke(self, subject: str, topics: list[str], most: int) -> list[RuleHit]:
         self.calls.append((subject, topics, most))
         return [RuleHit('modules/a/rules/r/r.md', 'the-rule', 'Why.')]
 

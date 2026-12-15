@@ -48,10 +48,10 @@ def run(args: argparse.Namespace) -> None:
             for item in registry.services()
         )
         fail(f'no service {args.service_id}; known: {known}')
-    do = getattr(service, 'do', None)
-    if do is None:
+    invoke = getattr(service, 'Invoke', None)
+    if invoke is None:
         fail(f'service {args.service_id} has no domain entry')
-    result = do(
+    result = invoke(
         thing=args.thing,
         word=args.word,
         project=project_from_args(args),

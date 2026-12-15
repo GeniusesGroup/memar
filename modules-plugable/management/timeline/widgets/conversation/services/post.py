@@ -131,8 +131,8 @@ def post_text(timeline: str, kind: str, content_file: str | None, author: str | 
         if error is not None:
             fail(str(error))
         return str(response.GetLabel())
-    attach = lambda identifier, label: label_service.do(thing=identifier, word=label, project=project)
-    detach = lambda identifier, label: detach_service.do(thing=identifier, word=label, project=project)
+    attach = lambda identifier, label: label_service.Invoke(thing=identifier, word=label, project=project)
+    detach = lambda identifier, label: detach_service.Invoke(thing=identifier, word=label, project=project)
     try:
         text = read_text(content_file, stdin=stdin)
         number, _, found = _m_latest.read_latest(files, timeline, word)

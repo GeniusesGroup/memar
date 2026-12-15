@@ -167,7 +167,7 @@ class MigrationTimeline:
 
 
 def _read_labels(service, thing: str, project: Path, label_module) -> tuple:
-    return tuple(label_module.Labels.read(service.do(thing=thing, project=project)))
+    return tuple(label_module.Labels.read(service.Invoke(thing=thing, project=project)))
 
 
 def _migrate_task(project: Path, task: str, registry, deps) -> int:
@@ -193,8 +193,8 @@ def _migrate_task(project: Path, task: str, registry, deps) -> int:
         )
         conversation = deps["conversation"].Conversation()
         resolve_exact = lambda label: label
-        attach = lambda thing, label: attach_label.do(thing=thing, word=str(label), project=project)
-        detach = lambda thing, label: detach_label.do(thing=thing, word=str(label), project=project)
+        attach = lambda thing, label: attach_label.Invoke(thing=thing, word=str(label), project=project)
+        detach = lambda thing, label: detach_label.Invoke(thing=thing, word=str(label), project=project)
         conversation.post(
             migration_timeline, migration_timeline, task, clean, source.header.get("kind", ""),
             AUTHOR, source.number, labels=wanted, resolve_label=resolve_exact,
@@ -215,12 +215,12 @@ def _migrate_task(project: Path, task: str, registry, deps) -> int:
     plan_labels = _read_labels(read_label, plan_id, project, deps["label"])
     missing = tuple(label for label in acts if label.id not in {held.id for held in plan_labels})
     for label in missing:
-        attach_label.do(thing=plan_id, word=str(label), project=project)
+        attach_label.Invoke(thing=plan_id, word=str(label), project=project)
     actual = _read_labels(read_label, plan_id, project, deps["label"])
     if not {label.id for label in acts}.issubset({label.id for label in actual}):
         raise RuntimeError(f"Task Act labels did not reach current plan Content for {task}")
     for label in acts:
-        detach_label.do(thing=task_thing, word=str(label), project=project)
+        detach_label.Invoke(thing=task_thing, word=str(label), project=project)
     remaining = _read_labels(read_label, task_thing, project, deps["label"])
     if any(label.id == act.id for act in acts for label in remaining):
         raise RuntimeError(f"Task Act labels remain on Task {task}")

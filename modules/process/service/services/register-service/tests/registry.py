@@ -33,7 +33,7 @@ class _Face:
     def summary(self) -> str:
         return self._summary
 
-    def do(self, **request):
+    def Invoke(self, **request):
         self.calls.append(request)
         return request.get('thing')
 

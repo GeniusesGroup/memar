@@ -21,7 +21,7 @@ class FindRules:
     def __init__(self, root: Path) -> None:
         self._root = Path(root)
 
-    def do(self, subject: str, topics: list[str], most: int) -> list[RuleHit]:
+    def Invoke(self, subject: str, topics: list[str], most: int) -> list[RuleHit]:
         index = _index.build(self._root)
         found: dict[str, int] = {}
         for number in index.rank(subject):

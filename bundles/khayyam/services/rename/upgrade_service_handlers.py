@@ -20,7 +20,7 @@ def upgrade_python(source: str, *, reviewed: bool = False) -> str:
     for line in lines:
         offsets.append(offsets[-1] + len(line))
     edits: list[tuple[int, int, bytes]] = []
-    names = {'Do': 'Invoke', 'Process': 'HandleIncoming'}
+    names = {'Do': 'Invoke', 'do': 'Invoke', 'Process': 'HandleIncoming'}
 
     def span(node: ast.AST) -> tuple[int, int]:
         return (offsets[node.lineno - 1] + node.col_offset,
@@ -30,15 +30,15 @@ def upgrade_python(source: str, *, reviewed: bool = False) -> str:
         if isinstance(node, ast.ClassDef):
             methods = [item for item in node.body if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))]
             method_names = {method.name for method in methods}
-            if ('Do' in method_names and 'Invoke' in method_names or
+            if (len(method_names.intersection({'Do', 'do', 'Invoke'})) > 1 or
                     'Process' in method_names and 'HandleIncoming' in method_names):
                 raise ValueError(f'conflicting handler names in {node.name}')
-            has_entry = any(method.name in ('Do', 'Invoke') for method in methods)
+            has_entry = any(method.name in ('Do', 'do', 'Invoke') for method in methods)
             for method in methods:
                 if method.name not in names or (method.name == 'Process' and not has_entry):
                     continue
                 start = offsets[method.lineno - 1] + method.col_offset
-                match = re.match(rb'(?:async[ \t]+)?def[ \t]+(Do|Process)\b', raw[start:])
+                match = re.match(rb'(?:async[ \t]+)?def[ \t]+(Do|do|Process)\b', raw[start:])
                 if match is None:
                     raise ValueError('cannot locate method declaration')
                 a, b = match.span(1)

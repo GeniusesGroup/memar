@@ -57,7 +57,7 @@ class AllowLabel(unittest.TestCase):
         services = Services()
         service_registry.register_services(services, opener=lambda: Wiring())
         instance = services.items[import_module('modules-plugable.knowledge.label.services.allow-label.allow-label').SERVICE_IDENTIFIER]
-        instance.do(thing=text(subject), word=Label_TestAllowed.title, project=Path('.'))
+        instance.Invoke(thing=text(subject), word=Label_TestAllowed.title, project=Path('.'))
         self.assertEqual(accepted.read(graph, subject), (parse(Label_TestAllowed.id),))
 
 

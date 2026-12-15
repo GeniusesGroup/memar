@@ -30,6 +30,17 @@ test("upgrades named time inputs and results with the domain primitive", () => {
   assert.equal(upgradeSignatures(result.source).rewrites, 0);
 });
 
+test("upgrades duration inputs and outputs without replacing the abstraction", () => {
+  const duration = 'tp Duration in "modules/time/duration/protocol/duration.kh"';
+  const source = duration + '\ntp Start mt (Timer) (d Duration) (err)\n' +
+    'tp Tick mt (Ticker) (first Duration, interval Duration) (remaining Duration)\n';
+  const result = upgradeSignatures(source);
+  assert.equal(result.rewrites, 4);
+  assert.ok(result.source.includes('tp duration in "modules/time/duration/primitive/duration.kh"'));
+  assert.ok(result.source.includes('(duration, duration) (duration)'));
+  assert.equal(upgradeSignatures(result.source).rewrites, 0);
+});
+
 test("keeps an import used outside the changed signatures", () => {
   const source = imported + '\ntp Holder cp { Time_Point }\ntp When mt (Timer) () (t Time_Point)\n';
   const result = upgradeSignatures(source);

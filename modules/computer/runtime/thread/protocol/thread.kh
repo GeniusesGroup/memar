@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Duration in "modules/time/duration/protocol/duration.kh"
+tp duration in "modules/time/duration/primitive/duration.kh"
 tp Computer_Runtime in "modules/computer/runtime/protocol/runtime.kh"
 tp Scheduler_Waiting in "modules/computer/runtime/thread/protocol/scheduler-waiting.kh"
 
@@ -9,7 +9,7 @@ tp Runtime_Thread ab {
     Scheduler_Waiting
     Computer_Runtime
 }
-tp Sleep mt (self Runtime_Thread) (d Duration) ()
+tp Sleep mt (self Runtime_Thread) (duration) ()
 
 // TODO(go-migrate):
 /*

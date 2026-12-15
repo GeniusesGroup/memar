@@ -213,7 +213,7 @@ class Reader:
                         status = read_mod.read_status_key(ref.id, project)
                     except SystemExit:
                         thing_id_of = import_module('modules-plugable.management.task.services.task_identifier').of_folder
-                        held = read_mod.registry().get_by_id(read_mod.SERVICE_READ_STATUS).do(thing=text(thing_id_of(ref.id)), project=project)
+                        held = read_mod.registry().get_by_id(read_mod.SERVICE_READ_STATUS).Invoke(thing=text(thing_id_of(ref.id)), project=project)
                         status = read_mod._status_key(held)
                 return Found(ref.id, front, status, project or where)
         return "cannot be found: it has no task folder, and the project's records branch holds nothing for it"

@@ -61,7 +61,7 @@ class Ensure_Allowed_Label_Kinds:
             DeclaredLabel.ensure_under('modules')
             allow = _allow.Allow_Label(self.opener)
             for kind in DeclaredLabel.having(_label_kind):
-                allow.do(thing=subject, word=kind.id, project=project)
+                allow.Invoke(thing=subject, word=kind.id, project=project)
             return Ensure_Allowed_Label_Kinds_Response(), None
         except SystemExit as refused:
             return None, Ensure_Allowed_Label_Kinds_Handler_Error(str(refused))

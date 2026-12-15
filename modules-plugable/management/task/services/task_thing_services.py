@@ -79,13 +79,13 @@ def _status_key(text: str) -> str:
 
 
 def read_status_key(task_id: str, project: Any = None, services=None) -> str:
-    held = registry(services).get_by_id(SERVICE_READ_STATUS).do(thing=thing_id(task_id, project), project=project)
+    held = registry(services).get_by_id(SERVICE_READ_STATUS).Invoke(thing=thing_id(task_id, project), project=project)
     return _status_key(held)
 
 
 def read_labels(task_id: str, project: Any = None, services=None) -> Labels:
     """Read a Task identifier's Labels through the Label domain service."""
-    raw = registry(services).get_by_id(SERVICE_READ_LABELS).do(thing=thing_id(task_id, project), project=project)
+    raw = registry(services).get_by_id(SERVICE_READ_LABELS).Invoke(thing=thing_id(task_id, project), project=project)
     lines = tuple(line for line in raw.splitlines() if line.strip())
     labels = tuple(label for line in lines if (label := Label.read(line)) is not None)
     if len(labels) != len(lines):
@@ -119,7 +119,7 @@ def read_status_keys(tasks) -> dict[str, str]:
             answer[task_id] = ''
             continue
         try:
-            raw = reader.do(thing=thing, project=project)
+            raw = reader.Invoke(thing=thing, project=project)
         except SystemExit:
             unavailable.add(project)
             print(f'warning: task project {project!s} is unavailable; its status label is omitted', file=sys.stderr)
@@ -137,19 +137,19 @@ def set_status(task_id, word: str, project: Any = None, only_from: tuple[str, ..
     arguments = {'thing': typed_thing_id(task_id, project), 'word': word, 'project': project}
     if only_from is not None:
         arguments['only_from'] = only_from
-    registry(services).get_by_id(SERVICE_SET_STATUS).do(**arguments)
+    registry(services).get_by_id(SERVICE_SET_STATUS).Invoke(**arguments)
 
 
 def attach_label(task_id, label, project: Any = None, services=None) -> None:
-    registry(services).get_by_id(SERVICE_ATTACH_LABEL).do(thing=typed_thing_id(task_id, project), word=str(label), project=project)
+    registry(services).get_by_id(SERVICE_ATTACH_LABEL).Invoke(thing=typed_thing_id(task_id, project), word=str(label), project=project)
 
 
 def set_priority(task_id: str, value: str | int, project: Any = None, services=None) -> None:
-    registry(services).get_by_id(SERVICE_SET_PRIORITY).do(thing=thing_id(task_id, project), word=str(int(value)), project=project)
+    registry(services).get_by_id(SERVICE_SET_PRIORITY).Invoke(thing=thing_id(task_id, project), word=str(int(value)), project=project)
 
 
 def read_priority_rank(task_id: str, project: Any = None, services=None) -> int:
-    held = registry(services).get_by_id(SERVICE_READ_PRIORITY).do(thing=thing_id(task_id, project), project=project)
+    held = registry(services).get_by_id(SERVICE_READ_PRIORITY).Invoke(thing=thing_id(task_id, project), project=project)
     if DEFAULT_PRIORITY_NOTE in held:
         return int(import_module('modules-plugable.identity.thing.priority.primitive.rank').Priority_Rank.of_absent())
     return int(held.split(' priority ', 1)[1].split()[0])

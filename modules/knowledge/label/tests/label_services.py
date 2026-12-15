@@ -74,7 +74,7 @@ class Fixture(unittest.TestCase):
         faces.register_services(self.services, lambda: self.opener)
 
     def call(self, service_id, **arguments):
-        return self.services.get_by_id(service_id).do(**arguments)
+        return self.services.get_by_id(service_id).Invoke(**arguments)
 
     def held(self) -> list:
         ops = import_module('modules-plugable.knowledge.label.services.graph_label_ops')

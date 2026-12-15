@@ -86,7 +86,7 @@ class RuleDelivery:
                 if len(results) >= INTERIM_RULE_LIMIT:
                     return results
 
-        lexical_hits = self._find.do(subject, topics, INTERIM_RULE_LIMIT)
+        lexical_hits = self._find.Invoke(subject, topics, INTERIM_RULE_LIMIT)
         for hit in lexical_hits:
             if hit.document in seen_docs:
                 continue

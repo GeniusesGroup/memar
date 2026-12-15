@@ -281,7 +281,7 @@ class Verb(Fixture):
                 return Response(), None
 
         class AttachmentService:
-            def do(self, **kwargs):
+            def Invoke(self, **kwargs):
                 events.append(('attach', kwargs))
 
         class ServiceRegistry:

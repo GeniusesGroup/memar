@@ -30,7 +30,7 @@ class Set_Priority:
     def summary(self) -> str:
         return 'Set Priority'
 
-    def do(self, *, thing=None, word=None, project=None, only_from=None):
+    def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         if not thing or word is None:
             fail(f'service {SET_IDENTIFIER} needs thing and word')
         stores = graph_thing.graph_stores(thing, project, self.opener, SET_IDENTIFIER)
@@ -58,7 +58,7 @@ class Read_Priority:
     def summary(self) -> str:
         return 'Read Priority'
 
-    def do(self, *, thing=None, word=None, project=None, only_from=None):
+    def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         if not thing:
             fail(f'service {READ_IDENTIFIER} needs thing')
         stores = graph_thing.graph_stores(thing, project, self.opener, READ_IDENTIFIER)

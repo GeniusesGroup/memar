@@ -20,7 +20,7 @@ def _thing_identifier(thing: str) -> str:
 
 def set_priority(thing: str, value: int, project: Any = None, services=None) -> None:
     registry = services if services is not None else import_module('modules.process.service.composition').process_services()
-    registry.get_by_id(SERVICE_SET_PRIORITY).do(thing=_thing_identifier(thing), word=str(int(value)), project=project)
+    registry.get_by_id(SERVICE_SET_PRIORITY).Invoke(thing=_thing_identifier(thing), word=str(int(value)), project=project)
 
 
 DECLARATIONS = (

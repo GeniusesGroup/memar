@@ -38,42 +38,42 @@ class OnlyRules(unittest.TestCase):
 
     def test_a_hit_is_a_rule_document_and_never_another_document(self) -> None:
         root = _root(FILES)
-        hits = FindRules(root).do('a step that reads many files', [], 10)
+        hits = FindRules(root).Invoke('a step that reads many files', [], 10)
         self.assertEqual([h.document for h in hits], ['modules/a/rules/split-a-step/split-a-step.md'])
 
 class HitShape(unittest.TestCase):
 
     def test_a_hit_carries_document_anchor_and_why(self) -> None:
         root = _root(FILES)
-        hit = FindRules(root).do('split a step', [], 10)[0]
+        hit = FindRules(root).Invoke('split a step', [], 10)[0]
         self.assertIsInstance(hit, RuleHit)
         self.assertTrue(hit.anchor)
         self.assertEqual(hit.why, 'A long step fills the context.')
 
     def test_a_rule_without_a_why_section_has_the_first_sentence_of_its_rule(self) -> None:
         root = _root({'modules/e/rules/plain/plain.md': '# Rule — Plain\n\n## The rule\nA plain rule states one thing. And another.\n'})
-        hit = FindRules(root).do('plain rule', [], 10)[0]
+        hit = FindRules(root).Invoke('plain rule', [], 10)[0]
         self.assertEqual(hit.why, 'A plain rule states one thing.')
 
 class Order(unittest.TestCase):
 
     def test_most_cuts_the_list_and_a_rule_appears_once(self) -> None:
         root = _root(FILES)
-        hits = FindRules(root).do('file name step concept', [], 1)
+        hits = FindRules(root).Invoke('file name step concept', [], 1)
         self.assertEqual(len(hits), 1)
-        both = FindRules(root).do('file name step concept', [], 10)
+        both = FindRules(root).Invoke('file name step concept', [], 10)
         self.assertEqual(len({h.document for h in both}), len(both))
 
     def test_a_topic_in_the_path_ranks_its_rules_first(self) -> None:
         root = _root(FILES)
-        plain = FindRules(root).do('file step', [], 10)
-        topical = FindRules(root).do('file step', ['b'], 10)
+        plain = FindRules(root).Invoke('file step', [], 10)
+        topical = FindRules(root).Invoke('file step', ['b'], 10)
         self.assertEqual(topical[0].document, 'modules/b/rules/name-a-file/name-a-file.md')
         self.assertEqual({h.document for h in plain}, {h.document for h in topical})
 
     def test_a_subject_no_rule_has_a_word_of_returns_nothing(self) -> None:
         root = _root(FILES)
-        self.assertEqual(FindRules(root).do('zebra', [], 10), [])
+        self.assertEqual(FindRules(root).Invoke('zebra', [], 10), [])
 
 if __name__ == '__main__':
     unittest.main()

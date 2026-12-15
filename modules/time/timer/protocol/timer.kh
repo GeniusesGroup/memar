@@ -3,7 +3,7 @@
 tp Capsule_LifeCycle in "modules/math/type-capsule/protocol/life_cycle.kh"
 tp Type in "modules/math/type/protocol/type.kh"
 tp Stringer in "modules\computer\codec\string\protocol\stringer.kh"
-tp Duration in "modules/time/duration/protocol/duration.kh"
+tp duration in "modules/time/duration/primitive/duration.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp time_point in "modules/time/time_point/primitive/time-point.kh"
 tp TimerListener in "modules/time/timer/protocol/listener.kh"
@@ -17,9 +17,9 @@ tp Timer ab {
 
 tp Init mt (self Timer) (callback TimerListener) (err Error)
 
-tp Start mt (self Timer) (d Duration) (err Error)
+tp Start mt (self Timer) (duration) (err Error)
 
-tp Reset mt (self Timer) (d Duration) (err Error)
+tp Reset mt (self Timer) (duration) (err Error)
 
 tp Stop mt (self Timer) () (err Error)
 

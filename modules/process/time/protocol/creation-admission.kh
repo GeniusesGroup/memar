@@ -2,13 +2,13 @@
 
 tp Time_Creation in "modules/process/time/protocol/creation.kh"
 tp time_point in "modules/time/time_point/primitive/time-point.kh"
-tp Duration in "modules/time/duration/protocol/duration.kh"
+tp duration in "modules/time/duration/primitive/duration.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Type in "modules/math/type/protocol/type.kh"
 
 tp Time_Creation_Admission ab {
     Type
 }
-tp GetMaximumPastDeviation mt (self Time_Creation_Admission) () (deviation Duration)
-tp GetMaximumFutureDeviation mt (self Time_Creation_Admission) () (deviation Duration)
+tp GetMaximumPastDeviation mt (self Time_Creation_Admission) () (duration)
+tp GetMaximumFutureDeviation mt (self Time_Creation_Admission) () (duration)
 tp Accepts mt (self Time_Creation_Admission) (creation Time_Creation, time_point) (accepted Boolean)

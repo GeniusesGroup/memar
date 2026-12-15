@@ -15,6 +15,13 @@ export interface SignatureUpgrade {
   refused?: string;
 }
 
+export const DURATION: ValueMapping = {
+  type: "Duration",
+  primitive: "duration",
+  typePath: "modules/time/duration/protocol/duration.kh",
+  primitivePath: "modules/time/duration/primitive/duration.kh",
+};
+
 export const TIME_POINT: ValueMapping = {
   type: "Time_Point",
   primitive: "time_point",
@@ -82,7 +89,7 @@ function group(tokens: readonly Token[], start: number, open: string, close: str
 /** Replace named method parameters with explicitly mapped domain value primitives.
  * A body that refers to the old parameter name is left for a semantic migration.
  */
-export function upgradeSignatures(source: string, mappings: readonly ValueMapping[] = [TIME_POINT]): SignatureUpgrade {
+export function upgradeSignatures(source: string, mappings: readonly ValueMapping[] = [TIME_POINT, DURATION]): SignatureUpgrade {
   const unchanged = { source, rewrites: 0 };
   if (!mappings.some(m => source.includes(m.type))) return unchanged;
   const scanned = scan(source);

@@ -73,13 +73,13 @@ def _wanted(task: str, project, facts, pool: tuple[type, ...]) -> tuple:
 
 def _held(task: str, services: dict, project) -> tuple:
     thing = text(thing_id_of(task))
-    status_line = services[SERVICE_READ_STATUS].do(thing=thing, project=project).splitlines()[0]
+    status_line = services[SERVICE_READ_STATUS].Invoke(thing=thing, project=project).splitlines()[0]
     status_key = status_line.split(' status ', 1)[1].split(',', 1)[0].strip()
-    priority_line = services[SERVICE_READ_PRIORITY].do(thing=thing, project=project)
+    priority_line = services[SERVICE_READ_PRIORITY].Invoke(thing=thing, project=project)
     rank = None
     if DEFAULT_NOTE not in priority_line:
         rank = Priority_Rank(int(priority_line.split(' priority ', 1)[1].split()[0]))
-    labels = Labels.read(services[SERVICE_READ_LABELS].do(thing=thing, project=project))
+    labels = Labels.read(services[SERVICE_READ_LABELS].Invoke(thing=thing, project=project))
     return (thing, status_key, rank, labels)
 
 
@@ -128,12 +128,12 @@ def _describe(step: tuple) -> str:
 def _apply(step: tuple, thing: str, services: dict, project) -> None:
     kind, value = step
     if kind == 'status':
-        services[SERVICE_SET_STATUS].do(thing=thing, word=value.title, project=project)
+        services[SERVICE_SET_STATUS].Invoke(thing=thing, word=value.title, project=project)
     elif kind == 'labels':
         for label in value:
-            services[SERVICE_ATTACH_LABEL].do(thing=thing, word=str(label), project=project)
+            services[SERVICE_ATTACH_LABEL].Invoke(thing=thing, word=str(label), project=project)
     else:
-        services[SERVICE_SET_PRIORITY].do(thing=thing, word=str(int(value)), project=project)
+        services[SERVICE_SET_PRIORITY].Invoke(thing=thing, word=str(int(value)), project=project)
 
 
 def _called(registry, verify: bool, dry_run: bool) -> dict:
@@ -215,7 +215,7 @@ class Migrate_Status:
     def summary(self) -> str:
         return 'Migrate Status'
 
-    def do(self, *, thing=None, word=None, project=None, only_from=None):
+    def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         if word not in (None, WORD_VERIFY, WORD_DRY_RUN):
             fail(f'service {SERVICE_IDENTIFIER} takes the word {WORD_VERIFY} or {WORD_DRY_RUN}, or none; {word!r} is neither')
         return run_migration(project, word == WORD_VERIFY, word == WORD_DRY_RUN, self.registry)

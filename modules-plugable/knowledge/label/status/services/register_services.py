@@ -49,7 +49,7 @@ class Set_Status:
     def summary(self) -> str:
         return 'Set Status'
 
-    def do(self, *, thing=None, word=None, project=None, only_from=None):
+    def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         if word is None:
             fail(f'service {set_status_service.SERVICE_SET} needs thing and word')
         store = _store_for(thing, project, self.opener, set_status_service.SERVICE_SET)
@@ -76,7 +76,7 @@ class Read_Status:
     def summary(self) -> str:
         return 'Read Status'
 
-    def do(self, *, thing=None, word=None, project=None, only_from=None):
+    def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         store = _store_for(thing, project, self.opener, read_status_service.SERVICE_READ)
         try:
             return status_widget(store, thing, status_words())

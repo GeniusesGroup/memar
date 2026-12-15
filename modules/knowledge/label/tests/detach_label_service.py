@@ -78,7 +78,7 @@ class Fixture(unittest.TestCase):
         faces.register_services(self.services, lambda: self.opener)
 
     def call(self, service_id, **arguments):
-        return self.services.get_by_id(service_id).do(**arguments)
+        return self.services.get_by_id(service_id).Invoke(**arguments)
 
     def sides(self) -> tuple:
         return tuple(self.graph.list_sides(Graph_ListSidesQuery(THING, _m_label_ops.LABEL)))

@@ -20,7 +20,7 @@ class AllowRecorder:
     def __init__(self):
         self.calls = []
 
-    def do(self, **kwargs):
+    def Invoke(self, **kwargs):
         self.calls.append(kwargs)
 
 
@@ -59,7 +59,7 @@ class EnsureAllowedLabelKinds(unittest.TestCase):
 
     def test_an_allow_refusal_is_returned_separately_from_the_success_response(self):
         class RefusingAllow:
-            def do(self, **kwargs):
+            def Invoke(self, **kwargs):
                 raise SystemExit('policy write refused')
 
         with unittest.mock.patch.object(declared, 'ensure_under'), unittest.mock.patch.object(declared, 'having', return_value=(type('Kind', (), {'id': 'kind'}),)), unittest.mock.patch.object(widget._allow, 'Allow_Label', return_value=RefusingAllow()):

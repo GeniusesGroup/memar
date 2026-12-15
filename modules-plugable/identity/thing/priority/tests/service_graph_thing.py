@@ -57,7 +57,7 @@ class Fixture(unittest.TestCase):
         faces.register_services(self.services, opener=lambda: self.opener)
 
     def call(self, service_id, **arguments):
-        return self.services.get_by_id(service_id).do(**arguments)
+        return self.services.get_by_id(service_id).Invoke(**arguments)
 
 
 class GraphThing(Fixture):

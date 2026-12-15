@@ -19,12 +19,12 @@ def classify(identifier: str, project: Path, *, wiring=None, services=None) -> N
         raise RuntimeError('the Label domain Allow Label service is not registered')
     status_kind = import_module('modules-plugable.knowledge.label.status.labels.Status').Label_Status
     for kind in (Label_Topic, status_kind):
-        allow_service.do(thing=TASK_TYPE_IDENTIFIER, word=kind.id, project=project)
+        allow_service.Invoke(thing=TASK_TYPE_IDENTIFIER, word=kind.id, project=project)
     type_edges = import_module('modules.math.type.services.put-type-is.put_type_is')
     type_service = services.get_by_id(type_edges.SERVICE_IDENTIFIER)
     if type_service is None:
         raise RuntimeError('the registered Type Put Type_Is service is missing')
-    response, error = type_service.Do(type_edges.Put_Type_Is_Request(
+    response, error = type_service.Invoke(type_edges.Put_Type_Is_Request(
         identifier, TASK_TYPE_IDENTIFIER, Path(project),
     ))
     if error is not None:

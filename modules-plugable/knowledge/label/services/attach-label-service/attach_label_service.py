@@ -51,7 +51,7 @@ class Attach_Label:
     def summary(self) -> str:
         return 'Attach Label'
 
-    def do(self, *, thing=None, word=None, project=None, only_from=None):
+    def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         if word is None:
             fail(f'service {SERVICE_IDENTIFIER} needs thing and word')
         stores = _m_graph_thing.graph_stores(thing, project, self.opener, SERVICE_IDENTIFIER)

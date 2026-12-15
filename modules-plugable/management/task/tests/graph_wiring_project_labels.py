@@ -45,7 +45,7 @@ class RoundTrip(unittest.TestCase):
         faces.register_services(self.services, lambda: self.opener)
 
     def call(self, service_id, **arguments):
-        return self.services.get_by_id(service_id).do(**arguments)
+        return self.services.get_by_id(service_id).Invoke(**arguments)
 
     def ids_read(self, project) -> list[str]:
         text = self.call(READ, thing=THING_TEXT, project=project)

@@ -231,7 +231,7 @@ def act_of_plan_content(task_id: str, project) -> str:
     service = services.get_by_id(service_module.SERVICE_IDENTIFIER)
     if service is None:
         fail('the Label domain Read Labels service is not registered')
-    raw = service.do(thing=current.header['content'], project=project)
+    raw = service.Invoke(thing=current.header['content'], project=project)
     labels = tuple(label for line in raw.splitlines() if (label := Label.read(line)) is not None)
     if raw.strip() and len(labels) != len(raw.splitlines()):
         fail(f'plan Content {current.header["content"]} has a Label that cannot be resolved')

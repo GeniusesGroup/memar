@@ -16,7 +16,7 @@ def _thing_identifier(thing: str) -> str:
 
 def attach_label(thing: str, word: str, project: Any = None, services=None) -> None:
     registry = services if services is not None else import_module('modules.process.service.composition').process_services()
-    registry.get_by_id(SERVICE_ATTACH_LABEL).do(thing=_thing_identifier(thing), word=str(word), project=project)
+    registry.get_by_id(SERVICE_ATTACH_LABEL).Invoke(thing=_thing_identifier(thing), word=str(word), project=project)
 
 
 DECLARATIONS = (

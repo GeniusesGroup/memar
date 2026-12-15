@@ -26,7 +26,7 @@ class Read_Labels:
     def summary(self) -> str:
         return 'Read Labels'
 
-    def do(self, *, thing=None, word=None, project=None, only_from=None):
+    def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         stores = _m_graph_thing.graph_stores(thing, project, self.opener, SERVICE_IDENTIFIER)
         try:
             held = stores.labels.get(stores.thing)

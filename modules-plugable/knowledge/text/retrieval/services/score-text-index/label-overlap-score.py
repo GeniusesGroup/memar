@@ -7,7 +7,7 @@ class Label_Overlap_Score:
     def __init__(self, to_labels) -> None:
         self._to_labels = to_labels
 
-    def do(self, scope, text, preds, store, excluded, limit: int):
+    def Invoke(self, scope, text, preds, store, excluded, limit: int):
         query = {label.id: label for label in self._to_labels.to_labels(text)}
         if not query or limit <= 0:
             return []

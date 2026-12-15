@@ -25,7 +25,7 @@ def set_status(thing: str, word: str, project: Any = None, only_from: tuple[str,
     arguments = {'thing': _thing_identifier(thing), 'word': word, 'project': project}
     if only_from is not None:
         arguments['only_from'] = only_from
-    registry.get_by_id(SERVICE_SET_STATUS).do(**arguments)
+    registry.get_by_id(SERVICE_SET_STATUS).Invoke(**arguments)
 
 
 DECLARATIONS = (

@@ -26,7 +26,7 @@ class AllowRecorder:
     def __init__(self):
         self.calls = []
 
-    def do(self, **kwargs):
+    def Invoke(self, **kwargs):
         self.calls.append(kwargs)
 
 
@@ -35,7 +35,7 @@ class TypeRecorder:
         self.graph = graph
         self.calls = []
 
-    def Do(self, request):
+    def Invoke(self, request):
         node, type, project = request.GetNode(), request.GetType(), request.GetProject()
         self.calls.append((node, type, project))
         _put = import_module('modules.math.type.services.put-type-is.put_type_is')
