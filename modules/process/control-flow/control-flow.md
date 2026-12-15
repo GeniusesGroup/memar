@@ -64,6 +64,8 @@ Use Scope for the body, Boolean for a truth value and a domain-specific name for
 
 Material implication belongs to [Boolean](../../math/boolean/protocol/implies.kh). It relates truth values and does not drive execution. Use Iteration for collection traversal and Halt for abrupt termination. A jump target and a scope are distinct concepts, even when a realization uses a jump to enter a scope.
 
+Branch, Block and CodeBlock introduce competing names for that boundary, while Label suggests a jump target. Use Error for the error occurrence. A runtime's panic or recovery mechanism needs its own contract before it can be treated as a general flow operation.
+
 ## The Relations
 A decision drives a scope. A conditional pair relates two decisions over one condition. The receiver supplies the condition for domain-specific branches. A halt ends the execution within which the other decisions operate.
 

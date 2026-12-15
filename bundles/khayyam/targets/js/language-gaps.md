@@ -102,7 +102,7 @@ This resolves the signature spelling without changing grammar. It does not deter
 #### I-H — What a generic condition is, and that the preferred form has none
 **The gap.** [Control Flow](../../../../modules/process/control-flow/control-flow.md#the-preferred-form-domain-specific-conditional-methods) distinguishes a condition-specific receiver from the generic conditional, which receives its condition explicitly.
 
-**Document and anchor.** [`docs/protocols/process/control-flow.md`](../../../../modules/process/control-flow/control-flow.md), section **The Generic Form: IF/ELSE** — a paragraph added after the example at `:39`–`:57` and before the sentence at `:59`.
+**Document and anchor.** [Control Flow → The Generic Form](../../../../modules/process/control-flow/control-flow.md#the-generic-form-ifelse).
 
 **Proposed text.**
 
@@ -112,11 +112,11 @@ The condition the generic form tests is a named type of the realization, never a
 The preferred form below tests no condition parameter at all: the receiver *is* the condition, so a method on it carries the fact its own name states. A generic condition parameter is therefore the signature this family needs and the preferred form does not, which is a further reason the family is a default and not the rule.
 ```
 
-**Why this text and not a weaker or stronger one.** It makes two claims, both derivable and neither new: no primitive is admissible as a condition (from the language's own no-primitive-types realization), and the preferred form needs no condition parameter (from the protocol's own example at `:100`). It deliberately does not name the type — that is the realization's choice and `modules/process/control-flow/model.handoff.md:18` has already refused `Condition` as this library's name, which is a modeling decision about one module and not a protocol claim. It does not say whether the generic form is declared at all; [`control-flow.md:37`](../../../../modules/process/control-flow/control-flow.md) is permissive and this sentence leaves it permissive. A stronger text would fix the type and foreclose the naming; a weaker one would only restate `:64`.
+**Why this text and not a weaker or stronger one.** The language has no primitive types. A condition is carried by a named value, and a domain-specific branch receives that condition through its receiver. The realization chooses the representation within its language rules. The generic form remains a fallback when a domain-specific branch name is unavailable.
 
-**What it would unblock.** The generic form's signature, in [`modules/process/control-flow/`](../../../../modules/process/control-flow), to the extent that the shape is what blocks it rather than the owner question; and [`docs/protocols/process/error.md:81`](../../../../modules/process/error/error.md#optional-capability-interfaces), whose worked example calls `yes.OnTrue(WaitAndRetry)` and `yes.OnFalse(ReturnErr)` on a `Boolean` that no abstraction in the corpus declares that pair on — a defect this paragraph makes visible as a *preferred-form* example rather than a generic one.
+**What it would unblock.** The [generic form](../../../../modules/process/control-flow/control-flow.md#the-generic-form-ifelse) requires the same condition for both branches. An example in Khayyam must also name the owner and both call groups. [Operation’s outcome branches](../../../../modules/process/operation/operation.md#outcome-branches) distinguish an invocation outcome from the presence of a value.
 
-**What it would change elsewhere.** A follow-up edit: the two `IF`/`ELSE` examples at [`control-flow.md:44`–`:56`](../../../../modules/process/control-flow/control-flow.md) and `:68`–`:88` carry no owner and no influenced group by the document's own admission at `:61`, and this paragraph does not change that — it changes what a reader expects to find in them. `docs/protocols/math/math.md:26` already splits the capsule of a truth value from the concept of Boolean truth, which is the split a realization's condition type has to respect.
+**What it would change elsewhere.** The generic and domain-specific forms must preserve their distinct condition dependencies. A Khayyam example must name the method owner and both call groups. [Khayyam’s truth-value model](../../../../modules/math/math.md#the-number-tower) distinguishes a truth-value capsule from the Boolean concept.
 
 **Language, protocol, or toolchain.** The **protocol**. Which named type a realization uses is the realization's, and the protocol states the shape; a primitive cannot be one because [`khayyam.md:171`](../../../../modules/computer/khayyam/khayyam.md) refuses protocol semantics and the language has no primitives to adopt.
 
