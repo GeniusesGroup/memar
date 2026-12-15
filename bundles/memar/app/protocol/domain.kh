@@ -2,7 +2,7 @@
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+tp err in "modules/process/error/primitive/err.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 tp Domain ab
@@ -16,7 +16,7 @@ tp Abbreviation mt (self Domain) () (s String)
 
 tp App_Domain_Optional mt (self Domain) () (b Boolean)
 
-tp Validate mt (self Domain) () (e Error)
+tp Validate mt (self Domain) () (err)
 
 tp SetDefault mt (self Domain) () ()
 
@@ -24,9 +24,9 @@ tp SetDefault mt (self Domain) () ()
 tp App_Domain_Length mt (self Domain) () (n NumberOfElement)
 
 //memar:impl memar/codec/string/protocol.Stringer
-tp ToString mt (self Domain) () (str String, err Error)
+tp ToString mt (self Domain) () (str String, err)
 
-tp FromString mt (self Domain) (str String) (err Error)
+tp FromString mt (self Domain) (str String) (err)
 
 // TODO(go-migrate):
 /*

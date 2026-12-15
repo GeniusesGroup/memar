@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Upgrade_Error_Results in "bundles/khayyam/services/upgrade-error-results/protocol/upgrade-error-results.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Upgrade_Error_Results) () (str) {
+    CharacterRun_From.FromCharacterRun("Khayyam")(str, VoidError)
+}
+
+tp Summary mt (Upgrade_Error_Results) () (str) {
+    CharacterRun_From.FromCharacterRun("Upgrades legacy error results in Khayyam source")(str, VoidError)
+}
+
+tp Overview mt (Upgrade_Error_Results) () (str) {
+    CharacterRun_From.FromCharacterRun("Transforms named error results to the shared error primitive. It preserves other uses of Error and refuses ambiguous bindings. The corpus tool previews changes by default and writes only on explicit request.")(str, VoidError)
+}

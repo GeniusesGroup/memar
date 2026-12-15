@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Upgrade_Error_Results in "bundles/khayyam/services/upgrade-error-results/protocol/request.observers.kh"
+tp Observer_Response_Upgrade_Error_Results in "bundles/khayyam/services/upgrade-error-results/protocol/response.observers.kh"
+
+tp Upgrade_Error_Results ab {
+    Service
+    Observer_Request_Upgrade_Error_Results
+    Observer_Response_Upgrade_Error_Results
+}
