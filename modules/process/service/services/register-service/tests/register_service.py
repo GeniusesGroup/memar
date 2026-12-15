@@ -82,15 +82,15 @@ class RegisterRequest:
 
 
 class _Face:
-    def __init__(self, operation_id: str) -> None:
-        self._operation_id = operation_id
+    def __init__(self, service_identifier: str) -> None:
+        self._service_identifier = service_identifier
         self.calls = 0
 
     def GetServiceIdentifier(self) -> str:
-        return self._operation_id
+        return self._service_identifier
 
     def GetTypeIdentifier(self):
-        return self._operation_id
+        return self._service_identifier
 
     def GetActionType(self):
         return 'read'

@@ -21,13 +21,13 @@ Registry = services_mod.Registry
 
 class _Face:
 
-    def __init__(self, operation_id: str, summary: str = '') -> None:
-        self._operation_id = operation_id
+    def __init__(self, service_identifier: str, summary: str = '') -> None:
+        self._service_identifier = service_identifier
         self._summary = summary
         self.calls: list[dict] = []
 
     def GetServiceIdentifier(self) -> str:
-        return self._operation_id
+        return self._service_identifier
 
     def summary(self) -> str:
         return self._summary
@@ -51,7 +51,7 @@ class RegistryTests(unittest.TestCase):
     def test_registration_requires_the_service_identifier_observer(self) -> None:
         class TypeOnly:
             service_identifier = 'field'
-            operation_id = 'legacy'
+            service_identifier = 'legacy'
 
             def GetTypeIdentifier(self):
                 return 'type'
@@ -66,12 +66,12 @@ class RegistryTests(unittest.TestCase):
         pool = Registry()
         self.assertIsNone(pool.get_by_id('19700101-T000000.000000000Z-0000000000000000'))
 
-    def test_register_refuses_empty_operation_id(self) -> None:
+    def test_register_refuses_empty_service_identifier(self) -> None:
         pool = Registry()
         with self.assertRaises(ValueError):
             pool.register(_Face(''))
 
-    def test_register_refuses_duplicate_operation_id(self) -> None:
+    def test_register_refuses_duplicate_service_identifier(self) -> None:
         pool = Registry()
         pool.register(_Face('23590914-T234302.759369932Z-DDDDEEEEEEEEEEEE'))
         with self.assertRaises(ValueError):
