@@ -2,7 +2,7 @@
 
 tp err in "modules/process/error/primitive/err.kh"
 
-tp Memory_Move ab
-tp Move mt (Memory_Move) () (Memory_Move, err)
-tp MoveFrom mt (Memory_Move) (Memory_Move) (err)
-tp MoveTo mt (Memory_Move) (Memory_Move) (err)
+tp Movable ab
+tp Move mt (Movable) () (Movable, err)
+tp MoveFrom mt (Movable) (Movable) (err)
+tp MoveTo mt (Movable) (Movable) (err)

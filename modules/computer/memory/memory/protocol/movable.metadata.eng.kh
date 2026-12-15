@@ -1,20 +1,20 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Memory_Move in "modules/computer/memory/memory/protocol/move.kh"
+tp Movable in "modules/computer/memory/memory/protocol/movable.kh"
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
-tp Domain mt (Memory_Move) () (str) {
+tp Domain mt (Movable) () (str) {
     CharacterRun_From.FromCharacterRun("Transfer of a value from a source to a destination.")(str, VoidError)
 }
 
-tp Summary mt (Memory_Move) () (str) {
+tp Summary mt (Movable) () (str) {
     CharacterRun_From.FromCharacterRun("Move transfers ownership of value state.")(str, VoidError)
 }
 
-tp Overview mt (Memory_Move) () (str) {
-    CharacterRun_From.FromCharacterRun("Move can be realized as Clone followed by Delete of the source. MoveFrom takes a source; MoveTo writes to a destination. The realization defines the source state after transfer.")(str, VoidError)
+tp Overview mt (Movable) () (str) {
+    CharacterRun_From.FromCharacterRun("MoveFrom takes a source; MoveTo writes to a destination. The realization defines the source state after transfer. Where cloning is available, a move can be realized as Clone followed by Delete of the source.")(str, VoidError)
 }
 
