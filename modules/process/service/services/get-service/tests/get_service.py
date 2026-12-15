@@ -66,9 +66,15 @@ class GetServiceTests(unittest.TestCase):
             TypeValue(b'P' * 16), TypeValue(b'E' * 16),
         )
         self.registry.register_typed(self.registration, self.service)
+        self.response_type = TypeValue(b'R' * 16)
+        self.codec = object()
+        self.api = Get_Service(self.registry, self.response_type, self.codec, lambda service, registration: (service, registration))
 
     def test_returns_service_and_matching_metadata_from_one_registration(self):
-        result = get_service_module.get_service(self.identifier, registry=self.registry)
+        result, error = self.api.Do(Request(self.identifier))
+        self.assertIsNone(error)
+        self.assertIs(result.GetType(), self.response_type)
+        self.assertIs(result.GetCodec(), self.codec)
 
         self.assertIsInstance(result, Get_Service_Response)
         self.assertIs(result.GetService(), self.service)
@@ -80,13 +86,16 @@ class GetServiceTests(unittest.TestCase):
         self.assertEqual(self.service.do_calls, 0)
 
     def test_service_returns_typed_response_and_error_channel(self):
-        service = Get_Service(registry=self.registry)
+        service = self.api
         response, error = service.Do(Request(self.identifier))
 
         self.assertIsNone(error)
         self.assertIs(response.GetService(), self.service)
         self.assertIs(response.GetServiceRegistration(), get_service_module.get_service(
-            self.identifier, registry=self.registry).GetServiceRegistration())
+            self.identifier, registry=self.registry)[1])
+        processed, error = service.Process(object(), Request(self.identifier))
+        self.assertIsNone(error)
+        self.assertIs(processed.GetService(), self.service)
 
         response, error = service.Do(Request(b'X' * 16))
         self.assertIsNone(response)
@@ -101,7 +110,7 @@ class GetServiceTests(unittest.TestCase):
         self.assertIs(self.registry.get_by_id(b'L' * 16), legacy)
 
     def test_missing_identifier_and_malformed_request_fail_through_error_channel(self):
-        service = Get_Service(registry=self.registry)
+        service = self.api
         response, error = service.Do(Request(''))
 
         self.assertIsNone(response)

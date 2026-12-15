@@ -14,6 +14,29 @@ _m = import_module('modules.process.service.services.list_services.list_services
 
 class ListServices(unittest.TestCase):
 
+    def test_registry_pagination_and_service_handlers(self) -> None:
+        registry = import_module('modules.process.service.services.register-service.registry').Registry()
+
+        class Service:
+            def __init__(self, identifier):
+                self.identifier = identifier
+
+            def operation_id(self):
+                return self.identifier
+
+        for identifier in ('a', 'b', 'c'):
+            registry.register(Service(identifier))
+        service = _m.List_Services(registry, 'response-type', 'codec', lambda ids, offset: (ids, offset))
+        page, error = service.Do(_m.ListServicesRequest(2, 0))
+        self.assertIsNone(error)
+        self.assertEqual(page.GetFields(), (('a', 'b'), 2))
+        page, error = service.Process(object(), _m.ListServicesRequest(2, 2))
+        self.assertIsNone(error)
+        self.assertEqual(page.GetFields(), (('c',), None))
+        self.assertEqual(page.GetType(), 'response-type')
+        self.assertEqual(page.GetCodec(), 'codec')
+        self.assertIsInstance(service.Do(_m.ListServicesRequest(0, 0))[1], ValueError)
+
     def test_pages(self) -> None:
         page = _m.list_services(('a', 'b', 'c'), _m.ListServicesRequest(limit=2, offset=0))
         self.assertEqual(page.service_ids, ('a', 'b'))

@@ -2,10 +2,10 @@
 
 tp res in "modules/process/response/primitive/res.kh"
 tp Observer_Service in "modules/process/service/protocol/service.observers.kh"
-tp Service_Registration in "modules/process/service/services/register-service/protocol/service-registration.kh"
+tp Observer_Service_Registration in "modules/process/service/services/register-service/protocol/service-registration.observers.kh"
 
 tp Get_Service_Response ab {
     res
     Observer_Service
-    Service_Registration
+    Observer_Service_Registration
 }

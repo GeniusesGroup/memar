@@ -57,6 +57,12 @@ class Register_Service:
     def summary(self) -> str:
         return 'Register Service'
 
+    def GetTypeIdentifier(self):
+        return SERVICE_IDENTIFIER
+
+    def GetActionType(self) -> str:
+        return 'write'
+
     def Do(self, request: object):
         service, service_error = _request_value(request, 'GetService')
         registration, registration_error = _request_value(request, 'GetServiceRegistration')

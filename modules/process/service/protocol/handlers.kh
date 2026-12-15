@@ -1,15 +1,21 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Socket in "modules/net/protocol/socket.kh"
+tp socket in "modules/net/network/primitive/socket.kh"
 tp req in "modules/process/request/primitive/req.kh"
 tp res in "modules/process/response/primitive/res.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
-// Handlers is a test (approver) interface. Do not use it as a parameter or result type.
+// Handlers is an approver interface. Services compose it to establish that they
+// implement both methods. Do not use Handlers as a parameter or result type.
 tp Handlers ab
 
-// Call service remotely by preferred(SDK generator choose) protocol.
+// Do is the consumer's call. An SDK may delegate execution to the serving side
+// through the protocol it selects when the work can be delegated. Many operations
+// cannot be delegated, including those requiring state or authority available only
+// to the local caller. Such operations must execute locally.
 tp Do mt (Handlers) (req) (res, err)
 
-// Call service locally by import service package to other one
-tp Process mt (Handlers) (Socket, req) (res, err)
+// Process is the local call made by importing the service implementation.
+// Supply the socket when processing needs the connection. When it does not,
+// pass nil. The request remains the request in either case.
+tp Process mt (Handlers) (socket, req) (res, err)

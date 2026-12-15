@@ -108,6 +108,11 @@ class Registry:
         with self._lock:
             return [entry.service for entry in self._order]
 
+    def identifiers_page(self, offset: int, limit: int) -> tuple[object, ...]:
+        """Return a snapshot of registered identifiers in registration order."""
+        with self._lock:
+            return tuple(deepcopy(entry.identifier) for entry in self._order[offset:offset + limit])
+
     def _find_entry(self, service_identifier: object) -> _RegisteredService | None:
         for entry in self._order:
             if _identifiers_equivalent(entry.identifier, service_identifier):
