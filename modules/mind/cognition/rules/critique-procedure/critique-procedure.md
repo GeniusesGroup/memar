@@ -13,5 +13,7 @@ A rule held for [Cognition](../../cognition.md), for evaluating a proposal, mode
 4. **Evaluate explanatory power.** Compare the material with the phenomenon, alternatives, and any model it would replace.
 5. **Assess implications.** Examine evolvability, maintainability, composability, and communicability.
 
+For independent evaluation, establish criteria before seeing the preferred conclusion where practical. The lead supplies the actual proposal, evidence, constraints and its own provisional reasoning. Test the strongest objection against the same criteria as the proposal, then ask the evaluator to check the revised claim and a boundary case. Record why each material objection was accepted, rejected or deferred. Agreement alone does not establish correctness. For modeling, use the exchanges in [Modeling Workflow](../../../modeling/rules/modeling-workflow/modeling-workflow.md#the-rule).
+
 ## Why it exists
 A critique reaches beyond surface terminology only by following the conceptual stack from definitions and assumptions through consequences and alternatives.
