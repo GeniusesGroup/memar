@@ -10,7 +10,7 @@ tp Split_Offset_String_String_Character in "modules/computer/codec/string/protoc
 tp Equal in "modules/math/boolean/protocol/equal.kh"
 tp Container_Element in "modules/math/container/protocol/element.kh"
 
-tp Memory_Clone in "modules/computer/memory/memory/protocol/clone.kh"
+tp Cloneable in "modules/computer/memory/memory/protocol/cloneable.kh"
 tp Copyable in "modules/computer/memory/memory/protocol/copyable.kh"
 tp String_CharacterEncoding in "modules/computer/codec/string/protocol/character-encoding.kh"
 tp Join in "modules/computer/codec/string/protocol/join.kh"
@@ -22,7 +22,7 @@ tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp String ab {
     Dynamic_String_Character
-    Memory_Clone
+    Cloneable
     Copyable
     Concat_String
     Join

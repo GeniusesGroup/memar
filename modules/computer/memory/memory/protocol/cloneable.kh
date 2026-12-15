@@ -2,7 +2,7 @@
 
 tp err in "modules/process/error/primitive/err.kh"
 
-tp Memory_Clone ab
-tp Clone mt (Memory_Clone) () (Memory_Clone, err)
-tp CloneFrom mt (Memory_Clone) (Memory_Clone) (err)
-tp CloneTo mt (Memory_Clone) (Memory_Clone) (err)
+tp Cloneable ab
+tp Clone mt (Cloneable) () (Cloneable, err)
+tp CloneFrom mt (Cloneable) (Cloneable) (err)
+tp CloneTo mt (Cloneable) (Cloneable) (err)

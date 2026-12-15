@@ -12,7 +12,7 @@ tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
 tp Concat_Computer_Buffer in "modules/computer/buffer/protocol/concat-computer-buffer.kh"
 tp Replace_Elements_Computer_Buffer in "modules/computer/buffer/protocol/replace-elements-computer-buffer.kh"
 tp Type in "modules/math/type/protocol/type.kh"
-tp Memory_Clone in "modules/computer/memory/memory/protocol/clone.kh"
+tp Cloneable in "modules/computer/memory/memory/protocol/cloneable.kh"
 tp Copyable in "modules/computer/memory/memory/protocol/copyable.kh"
 tp order in "modules/math/boolean/primitive/order.kh"
 tp err in "modules/process/error/primitive/err.kh"
@@ -36,7 +36,7 @@ tp Computer_Buffer ab {
     Concat_Computer_Buffer
     Replace_Elements_Computer_Buffer
 // If source is a `Split` result, no copy action need and just increase buffer write index.
-    Memory_Clone
+    Cloneable
     Copyable
 }
 

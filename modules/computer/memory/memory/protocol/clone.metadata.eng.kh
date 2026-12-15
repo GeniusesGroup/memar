@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memory_Clone in "modules/computer/memory/memory/protocol/clone.kh"
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Memory_Clone) () (str) {
+    CharacterRun_From.FromCharacterRun("Cloning a range within memory.")(str, VoidError)
+}
+
+tp Summary mt (Memory_Clone) () (str) {
+    CharacterRun_From.FromCharacterRun("CloneRange clones elements from a source range into a destination range in the same memory.")(str, VoidError)
+}
+
+tp Overview mt (Memory_Clone) () (str) {
+    CharacterRun_From.FromCharacterRun("The indexes identify the start of each range and count specifies the number of elements. Each destination element receives a clone of the original source element. Source elements remain available except where the destination overlaps them.")(str, VoidError)
+}
