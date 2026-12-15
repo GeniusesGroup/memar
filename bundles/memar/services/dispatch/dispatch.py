@@ -124,7 +124,7 @@ def invoke(context: InvocationContext, body) -> dict[str, Any]:
 
 
 def invoke_admitted_registration(selected, request, identity, *, admission_request, admission_service):
-    """Await Process Rule admission, then call Do on the Service in that selection.
+    """Await Process Rule admission, then call Invoke on the Service in that selection.
 
     The route's codec has already decoded REQUEST. Identity must come from an
     authenticated application composition, never from request fields or a peer
@@ -137,7 +137,7 @@ def invoke_admitted_registration(selected, request, identity, *, admission_reque
         raise Refused('an authenticated User identifier is required before service admission')
     if not callable(admission_request):
         raise Refused('the Process Rule admission Request constructor is required')
-    if admission_service is None or not callable(getattr(admission_service, 'Do', None)):
+    if admission_service is None or not callable(getattr(admission_service, 'Invoke', None)):
         raise Refused('the Process Rule admission Service is required')
 
     registration = _selected_value(selected, 'GetServiceRegistration')
@@ -146,12 +146,12 @@ def invoke_admitted_registration(selected, request, identity, *, admission_reque
     service = _selected_value(selected, 'GetService')
     if service_identifier is None or action_type is None:
         raise Refused('the selected registration lacks its Service identifier or action')
-    invoke = getattr(service, 'Do', None)
+    invoke = getattr(service, 'Invoke', None)
     if not callable(invoke):
-        raise Refused('the selected Process Service does not provide Do')
+        raise Refused('the selected Process Service does not provide Invoke')
 
     gate_request = admission_request(request, identity, service_identifier, action_type)
-    gate_response, gate_error = _service_result(admission_service.Do(gate_request), 'admission')
+    gate_response, gate_error = _service_result(admission_service.Invoke(gate_request), 'admission')
     if gate_error is not None:
         return None, gate_error
     admitted = _selected_value(gate_response, 'IsAdmitted')

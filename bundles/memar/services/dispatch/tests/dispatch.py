@@ -172,7 +172,7 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
         self.invocations = []
 
         class RegisteredService:
-            def Do(inner_self, request):
+            def Invoke(inner_self, request):
                 self.invocations.append(request)
                 return 'response', None
 
@@ -203,7 +203,7 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
                 inner_self.response = response
                 inner_self.error = error
 
-            def Do(inner_self, request):
+            def Invoke(inner_self, request):
                 self.gate_requests.append(request)
                 return inner_self.response, inner_self.error
 
@@ -245,7 +245,7 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
             def GetActionType(inner_self):
                 return 'write'
 
-            def Do(inner_self, request):
+            def Invoke(inner_self, request):
                 calls.append((inner_self.label, request))
                 return inner_self.label, None
 
@@ -253,11 +253,11 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
         first, replacement = Service('first'), Service('replacement')
         registry.register_typed(metadata, first)
         lookup = get_service(registry, 'response-type', 'codec', lambda service, info: (service, info))
-        selected, error = lookup.Do(type('Request', (), {'GetServiceIdentifier': lambda _: identifier})())
+        selected, error = lookup.Invoke(type('Request', (), {'GetServiceIdentifier': lambda _: identifier})())
         self.assertIsNone(error)
 
         class ReplacingGate:
-            def Do(inner_self, request):
+            def Invoke(inner_self, request):
                 registry.delete(first)
                 registry.register_typed(metadata, replacement)
                 return self.response, None

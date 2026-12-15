@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Upgrade_Signatures in "bundles/khayyam/services/upgrade-signatures/protocol/upgrade-signatures.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Upgrade_Signatures) () (str) {
+    CharacterRun_From.FromCharacterRun("Khayyam")(str, VoidError)
+}
+
+tp Summary mt (Upgrade_Signatures) () (str) {
+    CharacterRun_From.FromCharacterRun("Upgrades named method values to their domain primitives")(str, VoidError)
+}
+
+tp Overview mt (Upgrade_Signatures) () (str) {
+    CharacterRun_From.FromCharacterRun("Transforms explicitly mapped value types in method inputs and results. It preserves other uses of each type and refuses conflicting declarations. Methods whose bodies use the old parameter name require a semantic migration. The corpus command previews changes unless writing is requested.")(str, VoidError)
+}

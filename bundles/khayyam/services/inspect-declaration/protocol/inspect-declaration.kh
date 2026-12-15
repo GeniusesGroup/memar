@@ -13,7 +13,7 @@ tp Inspect_Declaration ab {
 	Service
 	Details
 }
-tp Do mt (Inspect_Declaration) (Declaration_Question) (Declaration_Answer, Error)
+tp Invoke mt (Inspect_Declaration) (Declaration_Question) (Declaration_Answer, Error)
 
 tp Declaration_Question ab { Details }
 tp GetSource mt (Declaration_Question) () (Source_Snapshot)

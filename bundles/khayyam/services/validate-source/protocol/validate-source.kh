@@ -19,7 +19,7 @@ tp Validate_Source ab {
 	Service
 	Details
 }
-tp Do mt (Validate_Source) (Validation_Question) (Validation_Answer, Error)
+tp Invoke mt (Validate_Source) (Validation_Question) (Validation_Answer, Error)
 
 tp Validation_Question ab { Details }
 tp GetProposal mt (Validation_Question) () (Source_Proposal)
