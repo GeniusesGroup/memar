@@ -236,8 +236,11 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
             def __init__(inner_self, label):
                 inner_self.label = label
 
-            def GetTypeIdentifier(inner_self):
+            def GetServiceIdentifier(inner_self):
                 return identifier
+
+            def GetTypeIdentifier(inner_self):
+                return inner_self.GetServiceIdentifier()
 
             def GetActionType(inner_self):
                 return 'write'
