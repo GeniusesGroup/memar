@@ -140,8 +140,9 @@ def invoke_admitted_registration(selected, request, identity, *, admission_reque
     if admission_service is None or not callable(getattr(admission_service, 'Do', None)):
         raise Refused('the Process Rule admission Service is required')
 
-    service_identifier = _selected_value(selected, 'GetServiceIdentifier')
-    action_type = _selected_value(selected, 'GetActionType')
+    registration = _selected_value(selected, 'GetServiceRegistration')
+    service_identifier = _selected_value(registration, 'GetServiceIdentifier')
+    action_type = _selected_value(registration, 'GetActionType')
     service = _selected_value(selected, 'GetService')
     if service_identifier is None or action_type is None:
         raise Refused('the selected registration lacks its Service identifier or action')

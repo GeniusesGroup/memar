@@ -178,12 +178,16 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
 
         self.service = RegisteredService()
 
-        class Selected:
+        class Registration:
             def GetServiceIdentifier(inner_self):
                 return b'S' * 16
 
             def GetActionType(inner_self):
                 return 'write'
+
+        class Selected:
+            def GetServiceRegistration(inner_self):
+                return Registration()
 
             def GetService(inner_self):
                 return self.service
@@ -219,6 +223,50 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
         self.assertEqual(answer, 'response')
         self.assertEqual(self.invocations, [self.request])
 
+    def test_registry_selection_remains_bound_when_registration_changes_during_admission(self) -> None:
+        from importlib import import_module
+
+        registry = import_module('modules.process.service.services.register-service.registry').Registry()
+        registration = import_module('modules.process.service.services.register-service.registration').Service_Registration
+        get_service = import_module('modules.process.service.services.get-service.get_service').Get_Service
+        identifier = b'S' * 16
+        calls = []
+
+        class Service:
+            def __init__(inner_self, label):
+                inner_self.label = label
+
+            def GetTypeIdentifier(inner_self):
+                return identifier
+
+            def GetActionType(inner_self):
+                return 'write'
+
+            def Do(inner_self, request):
+                calls.append((inner_self.label, request))
+                return inner_self.label, None
+
+        metadata = registration(identifier, 'write', 'request', 'response', 'error')
+        first, replacement = Service('first'), Service('replacement')
+        registry.register_typed(metadata, first)
+        lookup = get_service(registry, 'response-type', 'codec', lambda service, info: (service, info))
+        selected, error = lookup.Do(type('Request', (), {'GetServiceIdentifier': lambda _: identifier})())
+        self.assertIsNone(error)
+
+        class ReplacingGate:
+            def Do(inner_self, request):
+                registry.delete(first)
+                registry.register_typed(metadata, replacement)
+                return self.response, None
+
+        answer, error = self.dispatch.invoke_admitted_registration(
+            selected, self.request, self.identity,
+            admission_request=lambda *values: values, admission_service=ReplacingGate())
+        self.assertIsNone(error)
+        self.assertEqual(answer, 'first')
+        self.assertEqual(calls, [('first', self.request)])
+        self.assertIs(registry.get_by_id(identifier), replacement)
+
     def test_denial_and_admission_error_do_not_invoke_the_selected_service(self) -> None:
         class Denied:
             def IsAdmitted(inner_self):
@@ -252,11 +300,8 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
 
     def test_selected_service_without_do_fails_before_admission(self) -> None:
         class NoDoSelection:
-            def GetServiceIdentifier(inner_self):
-                return b'S' * 16
-
-            def GetActionType(inner_self):
-                return 'write'
+            def GetServiceRegistration(inner_self):
+                return self.selected.GetServiceRegistration()
 
             def GetService(inner_self):
                 return object()
