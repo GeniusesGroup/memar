@@ -131,9 +131,9 @@ class Recording:
         self.inner = inner
         self.asked = []
 
-    def get_by_id(self, operation_id):
-        self.asked.append(operation_id)
-        return self.inner.get_by_id(operation_id)
+    def get_by_id(self, service_identifier):
+        self.asked.append(service_identifier)
+        return self.inner.get_by_id(service_identifier)
 
 
 def registry_over(opener) -> Recording:
