@@ -268,12 +268,12 @@ class Verb(Fixture):
         content_type = import_module('modules.knowledge.content.content_type')
 
         class PolicyService:
-            def Do(self, request):
+            def Invoke(self, request):
                 events.append(('policy', request.GetSubjectIdentifier(), request.GetProjectPath()))
                 return widget.Ensure_Allowed_Label_Kinds_Response(), None
 
         class ResolverService:
-            def Do(self, request):
+            def Invoke(self, request):
                 events.append(('resolve', request.GetSubjectIdentifier(), request.GetLabelWord()))
                 class Response:
                     def GetLabel(self):

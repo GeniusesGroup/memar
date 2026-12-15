@@ -199,7 +199,7 @@ class Update_Python_Service:
     def summary(self) -> str:
         return 'Update Python Service methods from the required declarations'
 
-    def Do(self, request: object):
+    def Invoke(self, request: object):
         try:
             source = _read_text(request.GetPythonSource(), 'Python source')
             class_name = _read_target_class_name(request.GetPythonClassName())
@@ -209,6 +209,6 @@ class Update_Python_Service:
         except Exception as error:
             return None, error
 
-    def Process(self, socket: object, request: object):
+    def HandleIncoming(self, socket: object, request: object):
         del socket
-        return self.Do(request)
+        return self.Invoke(request)

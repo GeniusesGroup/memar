@@ -9,4 +9,4 @@ tp Detach_Label ab {
 	Service
 }
 
-tp Do mt (self Detach_Label) (thing String, word String, project String, wiring GraphWiring) (line String, err Error)
+tp Invoke mt (self Detach_Label) (thing String, word String, project String, wiring GraphWiring) (line String, err Error)

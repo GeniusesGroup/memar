@@ -9,4 +9,4 @@ tp Term_Intern ab {
 	Service
 }
 
-tp Do mt (self Term_Intern) (req Term_Intern_Request) (res Term_Intern_Response, err Error)
+tp Invoke mt (self Term_Intern) (req Term_Intern_Request) (res Term_Intern_Response, err Error)

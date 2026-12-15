@@ -122,9 +122,9 @@ class Rules_Governing_Subject:
                 raise Rules_Governing_Subject_Invalid('page limit must be between 1 and 256')
             if has_cursor and (type(cursor) is not bytes or not cursor):
                 raise Rules_Governing_Subject_Invalid('cursor must be a non-empty opaque byte sequence')
-            if not callable(getattr(self.list_edges_by_endpoint, 'Do', None)):
+            if not callable(getattr(self.list_edges_by_endpoint, 'Invoke', None)):
                 raise Rules_Governing_Subject_Error('Graph.List_Edges_By_Endpoint service is unavailable', code='GraphCapabilityUnavailable')
-            if not callable(getattr(self.has_type_is, 'Do', None)):
+            if not callable(getattr(self.has_type_is, 'Invoke', None)):
                 raise Rules_Governing_Subject_Error('Type.Has_Type_Is service is unavailable')
 
             graph_service = __import__(
@@ -139,7 +139,7 @@ class Rules_Governing_Subject:
                 limit=limit,
                 cursor=cursor if has_cursor else None,
             )
-            edge_page, edge_error = self.list_edges_by_endpoint.Do(edge_request)
+            edge_page, edge_error = self.list_edges_by_endpoint.Invoke(edge_request)
             if edge_error is not None or edge_page is None:
                 reason = getattr(edge_error, 'reason', edge_error)
                 if isinstance(reason, Exception):
@@ -149,7 +149,7 @@ class Rules_Governing_Subject:
             identifiers: list[bytes] = []
             for edge in edge_page.GetRecords():
                 source_identifier = edge.GetSourceIdentifier()
-                type_response, type_error = self.has_type_is.Do(
+                type_response, type_error = self.has_type_is.Invoke(
                     _type_has_type_is.Has_Type_Is_Request(source_identifier, self.rule_type_identifier)
                 )
                 if type_error is not None:
@@ -178,7 +178,7 @@ class Rules_Governing_Subject:
         except Exception as refused:
             return None, Rules_Governing_Subject_Handler_Error(refused)
 
-    def Do(
+    def Invoke(
         self,
         request: List_Rule_Identifiers_Governing_Subject_Request,
     ) -> tuple[List_Rule_Identifiers_Governing_Subject_Response | None, Exception | None]:

@@ -44,7 +44,7 @@ class EnsureAllowedLabelKinds(unittest.TestCase):
         subject = '20261126-T170000.812693089Z-BE809260FC143028'
         project = TOP
         with unittest.mock.patch.object(declared, 'ensure_under') as ensure_under, unittest.mock.patch.object(declared, 'having', return_value=(first, second)) as having, unittest.mock.patch.object(widget._allow, 'Allow_Label', return_value=allow) as allow_label:
-            response, error = widget.Ensure_Allowed_Label_Kinds(lambda: object()).Do(
+            response, error = widget.Ensure_Allowed_Label_Kinds(lambda: object()).Invoke(
                 widget.Ensure_Allowed_Label_Kinds_Request(subject, project)
             )
         self.assertIsNone(error)
@@ -63,7 +63,7 @@ class EnsureAllowedLabelKinds(unittest.TestCase):
                 raise SystemExit('policy write refused')
 
         with unittest.mock.patch.object(declared, 'ensure_under'), unittest.mock.patch.object(declared, 'having', return_value=(type('Kind', (), {'id': 'kind'}),)), unittest.mock.patch.object(widget._allow, 'Allow_Label', return_value=RefusingAllow()):
-            response, error = widget.Ensure_Allowed_Label_Kinds(lambda: object()).Do(
+            response, error = widget.Ensure_Allowed_Label_Kinds(lambda: object()).Invoke(
                 widget.Ensure_Allowed_Label_Kinds_Request('20261126-T170000.812693089Z-BE809260FC143028', TOP)
             )
         self.assertIsNone(response)

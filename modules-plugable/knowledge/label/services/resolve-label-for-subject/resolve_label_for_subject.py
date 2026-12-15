@@ -70,7 +70,7 @@ class Resolve_Label_For_Subject:
     def summary(self) -> str:
         return 'Resolve Label for Subject'
 
-    def Do(self, request: Label_Resolve_For_Subject_Request) -> tuple[Label_Resolve_For_Subject_Response | None, Exception | None]:
+    def Invoke(self, request: Label_Resolve_For_Subject_Request) -> tuple[Label_Resolve_For_Subject_Response | None, Exception | None]:
         try:
             subject = request.GetSubjectIdentifier()
             word = request.GetLabelWord()
@@ -87,6 +87,6 @@ class Resolve_Label_For_Subject:
         except Exception as refused:
             return None, Label_Resolve_For_Subject_Handler_Error(str(refused))
 
-    def Process(self, socket, request: Label_Resolve_For_Subject_Request) -> tuple[Label_Resolve_For_Subject_Response | None, Exception | None]:
+    def HandleIncoming(self, socket, request: Label_Resolve_For_Subject_Request) -> tuple[Label_Resolve_For_Subject_Response | None, Exception | None]:
         del socket
-        return self.Do(request)
+        return self.Invoke(request)

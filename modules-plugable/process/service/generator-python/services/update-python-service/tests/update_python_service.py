@@ -43,7 +43,7 @@ class UpdatePythonService(unittest.TestCase):
         self.service = Update_Python_Service()
 
     def update(self, source: str, methods: tuple[str, ...], class_name: str = 'Example'):
-        return self.service.Do(Request(source, class_name, methods))
+        return self.service.Invoke(Request(source, class_name, methods))
 
     def test_adds_missing_method_with_supplied_default_body(self) -> None:
         source = 'class Example:\n    pass\n'

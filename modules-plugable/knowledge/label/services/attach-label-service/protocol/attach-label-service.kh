@@ -9,4 +9,4 @@ tp Attach_Label ab {
 	Service
 }
 
-tp Do mt (self Attach_Label) (thing String, word String, project String, wiring GraphWiring) (line String, err Error)
+tp Invoke mt (self Attach_Label) (thing String, word String, project String, wiring GraphWiring) (line String, err Error)

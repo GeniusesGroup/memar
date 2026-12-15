@@ -52,7 +52,7 @@ class Ensure_Allowed_Label_Kinds:
     def summary(self) -> str:
         return 'Ensure Allowed Label Kinds'
 
-    def Do(self, request: Ensure_Allowed_Label_Kinds_Request) -> tuple[Ensure_Allowed_Label_Kinds_Response | None, Exception | None]:
+    def Invoke(self, request: Ensure_Allowed_Label_Kinds_Request) -> tuple[Ensure_Allowed_Label_Kinds_Response | None, Exception | None]:
         try:
             subject = request.GetSubjectIdentifier()
             project = Path(request.GetProjectPath())
@@ -68,6 +68,6 @@ class Ensure_Allowed_Label_Kinds:
         except Exception as refused:
             return None, Ensure_Allowed_Label_Kinds_Handler_Error(str(refused))
 
-    def Process(self, socket, request: Ensure_Allowed_Label_Kinds_Request) -> tuple[Ensure_Allowed_Label_Kinds_Response | None, Exception | None]:
+    def HandleIncoming(self, socket, request: Ensure_Allowed_Label_Kinds_Request) -> tuple[Ensure_Allowed_Label_Kinds_Response | None, Exception | None]:
         del socket
-        return self.Do(request)
+        return self.Invoke(request)

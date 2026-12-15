@@ -9,4 +9,4 @@ tp Read_Labels ab {
 	Service
 }
 
-tp Do mt (self Read_Labels) (thing String, project String, wiring GraphWiring) (lines String, err Error)
+tp Invoke mt (self Read_Labels) (thing String, project String, wiring GraphWiring) (lines String, err Error)

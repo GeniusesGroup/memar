@@ -34,7 +34,7 @@ class ResolveLabelForSubject(unittest.TestCase):
         subject = spelling.text(spelling.fresh())
         canonical = label_module.Label('Implement', spelling.text(spelling.fresh()))
         with unittest.mock.patch.object(service, 'registry_for', return_value=('registry', ('declared',))) as registry_for, unittest.mock.patch.object(service._resolve, 'check', return_value=canonical) as check:
-            response, error = service.Resolve_Label_For_Subject(lambda: wiring).Do(
+            response, error = service.Resolve_Label_For_Subject(lambda: wiring).Invoke(
                 service.Label_Resolve_For_Subject_Request(subject, 'implement', project)
             )
         self.assertIsNone(error)
@@ -46,7 +46,7 @@ class ResolveLabelForSubject(unittest.TestCase):
     def test_a_refusal_is_returned_separately_from_the_success_response(self):
         subject = spelling.text(spelling.fresh())
         with unittest.mock.patch.object(service._resolve, 'check', side_effect=SystemExit('not allowed')):
-            response, error = service.Resolve_Label_For_Subject(lambda: Wiring(object())).Do(
+            response, error = service.Resolve_Label_For_Subject(lambda: Wiring(object())).Invoke(
                 service.Label_Resolve_For_Subject_Request(subject, 'implement', TOP)
             )
         self.assertIsNone(response)

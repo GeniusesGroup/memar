@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Text_Index_Upsert_Fields_Request in "modules-plugable/knowledge/text/retrieval/services/upsert-text-index-fields/protocol/request.kh"
+tp Text_Index_Upsert_Fields_Response in "modules-plugable/knowledge/text/retrieval/services/upsert-text-index-fields/protocol/response.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Text_Index_Upsert_Fields ab {
+	Service
+}
+
+tp Invoke mt (Text_Index_Upsert_Fields) (req Text_Index_Upsert_Fields_Request) (res Text_Index_Upsert_Fields_Response, err)

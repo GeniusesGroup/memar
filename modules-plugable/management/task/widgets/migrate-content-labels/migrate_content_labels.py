@@ -115,7 +115,7 @@ class MigrationTimeline:
     def add_content(self, kind: str, text_value: str) -> str:
         content = _stable_content_id(self.timeline, self.source, VERSION)
         type_module = import_module("modules.math.type.services.put-type-is.put_type_is")
-        response, error = self.type_service.Do(type_module.Put_Type_Is_Request(
+        response, error = self.type_service.Invoke(type_module.Put_Type_Is_Request(
             content, self.content_type.CONTENT_TYPE_IDENTIFIER, self.project,
         ))
         if error is not None:
@@ -126,7 +126,7 @@ class MigrationTimeline:
             "modules-plugable.knowledge.label.widgets.ensure-allowed-label-kinds.ensure_allowed_label_kinds"
         )
         policy_service = _service(self.registry, policy_module, "Label policy")
-        response, error = policy_service.Do(policy_module.Ensure_Allowed_Label_Kinds_Request(
+        response, error = policy_service.Invoke(policy_module.Ensure_Allowed_Label_Kinds_Request(
             self.content_type.CONTENT_TYPE_IDENTIFIER, self.project,
         ))
         if error is not None:

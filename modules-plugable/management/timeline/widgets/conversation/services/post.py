@@ -113,7 +113,7 @@ def post_text(timeline: str, kind: str, content_file: str | None, author: str | 
     if labels:
         if not project:
             fail('a Content Label needs the named project so Label policy can be provisioned and checked before writing')
-        policy_response, policy_error = policy_service.Do(_m_policy.Ensure_Allowed_Label_Kinds_Request(
+        policy_response, policy_error = policy_service.Invoke(_m_policy.Ensure_Allowed_Label_Kinds_Request(
             subject=content_type.CONTENT_TYPE_IDENTIFIER,
             project=project,
         ))
@@ -127,7 +127,7 @@ def post_text(timeline: str, kind: str, content_file: str | None, author: str | 
             word=word,
             project=project,
         )
-        response, error = resolve_service.Do(request)
+        response, error = resolve_service.Invoke(request)
         if error is not None:
             fail(str(error))
         return str(response.GetLabel())
