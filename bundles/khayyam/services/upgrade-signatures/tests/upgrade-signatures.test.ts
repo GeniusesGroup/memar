@@ -35,10 +35,23 @@ test("upgrades duration inputs and outputs without replacing the abstraction", (
   const source = duration + '\ntp Start mt (Timer) (d Duration) (err)\n' +
     'tp Tick mt (Ticker) (first Duration, interval Duration) (remaining Duration)\n';
   const result = upgradeSignatures(source);
-  assert.equal(result.rewrites, 4);
+  assert.equal(result.rewrites, 1);
   assert.ok(result.source.includes('tp duration in "modules/time/duration/primitive/duration.kh"'));
-  assert.ok(result.source.includes('(duration, duration) (duration)'));
+  assert.ok(result.source.includes('(first Duration, interval Duration) (remaining Duration)'));
   assert.equal(upgradeSignatures(result.source).rewrites, 0);
+});
+
+test("preserves distinct roles when a primitive name would collide", () => {
+  const duration = 'tp Duration in "modules/time/duration/protocol/duration.kh"';
+  const source = duration + '\ntp Tick mt (Ticker) (duration, d Duration) ()\n';
+  assert.equal(upgradeSignatures(source).source, source);
+});
+
+test("preserves names shared across input and output groups", () => {
+  const source = imported + '\n' + 'tp F mt (X) (time_point Other) (t Time_Point)\n';
+  assert.equal(upgradeSignatures(source).source, source);
+  const repeated = imported + '\n' + 'tp F mt (X) (start Time_Point) (end Time_Point)\n';
+  assert.equal(upgradeSignatures(repeated).source, repeated);
 });
 
 test("keeps an import used outside the changed signatures", () => {

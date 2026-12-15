@@ -110,14 +110,26 @@ export function upgradeSignatures(source: string, mappings: readonly ValueMappin
     const hasBody = matches(tokens[bodyStart], "punct", "{");
     const bodyEnd = hasBody ? group(tokens, bodyStart, "{", "}") : undefined;
     if (hasBody && bodyEnd === undefined) continue;
-    for (const [start, end] of [[owner + 2, input], [input + 2, output]]) {
+    const groups = [[owner + 2, input], [input + 2, output]];
+    const parameters = new Map<string, number>();
+    const types = new Map<string, number>();
+    for (const [start, end] of groups) {
+      for (let n = start!; n < end!; n++) {
+        const name = tokens[n], type = tokens[n + 1];
+        if (name?.kind !== "ident" || (n !== start && !matches(tokens[n - 1], "punct", ","))) continue;
+        parameters.set(name.text, (parameters.get(name.text) ?? 0) + 1);
+        if (type?.kind === "ident" && (n + 2 === end || matches(tokens[n + 2], "punct", ",")))
+          types.set(type.text, (types.get(type.text) ?? 0) + 1);
+      }
+    }
+    for (const [start, end] of groups) {
       for (let n = start!; n + 1 < end!; n++) {
         const name = tokens[n], type = tokens[n + 1];
         if (name?.kind !== "ident" || type?.kind !== "ident") continue;
         if (n !== start && !matches(tokens[n - 1], "punct", ",")) continue;
         if (n + 2 !== end && !matches(tokens[n + 2], "punct", ",")) continue;
         const mapping = mappings.find(m => m.type === type.text);
-        if (!mapping) continue;
+        if (!mapping || (types.get(type.text) ?? 0) > 1 || parameters.has(mapping.primitive)) continue;
         const a = position(name), b = position(type) + type.text.length;
         if (!/^[\p{L}_][\p{L}\p{Nd}_-]*[ \t]+[\p{L}_][\p{L}\p{Nd}_-]*$/u.test(source.slice(a, b))) continue;
         if (bodyEnd !== undefined && tokens.slice(bodyStart + 1, bodyEnd).some(t => t.kind === "ident" && t.text === name.text)) continue;
