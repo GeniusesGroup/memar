@@ -86,7 +86,7 @@ class _Face:
         self._operation_id = operation_id
         self.calls = 0
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self) -> str:
         return self._operation_id
 
     def GetTypeIdentifier(self):

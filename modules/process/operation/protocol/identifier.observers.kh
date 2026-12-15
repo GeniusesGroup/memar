@@ -1,8 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Operation_ID in "modules/process/operation/protocol/id.kh"
+tp Operation_Identifier in "modules/process/operation/protocol/identifier.kh"
 
-tp Observer_OperationID ab
-// Usually easily return s.GetDataTypeID()
-// or it can return some old manual way numbering like HTTP:80, HTTPS:443, ...
-tp GetOperationID mt (self Observer_OperationID) () (i Operation_ID)
+tp Observer_Operation_Identifier ab
+tp GetOperationIdentifier mt (Observer_Operation_Identifier) () (identifier Operation_Identifier)

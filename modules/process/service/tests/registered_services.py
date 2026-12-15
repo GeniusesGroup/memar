@@ -38,7 +38,7 @@ class Registered(unittest.TestCase):
             with self.subTest(service_id=service_id):
                 held = registry.get_by_id(service_id)
                 self.assertIsNotNone(held)
-                self.assertEqual(held.operation_id(), service_id)
+                self.assertEqual(held.GetServiceIdentifier(), service_id)
 
     def test_every_one_of_them_takes_the_thing_and_the_project(self) -> None:
         registry = composition.process_services()

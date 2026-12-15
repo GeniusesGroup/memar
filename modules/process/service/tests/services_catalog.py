@@ -26,7 +26,7 @@ class _Face:
         self._summary = summary
         self.calls: list[dict] = []
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self) -> str:
         return self._operation_id
 
     def summary(self) -> str:
@@ -45,8 +45,22 @@ class RegistryTests(unittest.TestCase):
         two = _Face('20471210-T044436.494606882Z-2222222222222222', 'second')
         pool.register(one)
         pool.register(two)
-        self.assertIs(pool.get_by_id(two.operation_id()), two)
+        self.assertIs(pool.get_by_id(two.GetServiceIdentifier()), two)
         self.assertEqual(pool.services(), [one, two])
+
+    def test_registration_requires_the_service_identifier_observer(self) -> None:
+        class TypeOnly:
+            service_identifier = 'field'
+            operation_id = 'legacy'
+
+            def GetTypeIdentifier(self):
+                return 'type'
+
+        pool = Registry()
+        with self.assertRaises(ValueError):
+            pool.register(TypeOnly())
+        self.assertIsNone(pool.get_by_id('type'))
+        self.assertIsNone(pool.get_by_id('field'))
 
     def test_get_by_id_miss_is_none(self) -> None:
         pool = Registry()
@@ -68,7 +82,7 @@ class RegistryTests(unittest.TestCase):
         face = _Face('23590914-T234302.759369932Z-DDDDEEEEEEEEEEEE')
         pool.register(face)
         pool.delete(face)
-        self.assertIsNone(pool.get_by_id(face.operation_id()))
+        self.assertIsNone(pool.get_by_id(face.GetServiceIdentifier()))
         self.assertEqual(pool.services(), [])
 
 

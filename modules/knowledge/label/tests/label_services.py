@@ -86,8 +86,8 @@ class Registered(Fixture):
     def test_both_services_are_registered_under_their_identifiers(self) -> None:
         self.assertEqual(attach_service.SERVICE_IDENTIFIER, ATTACH)
         self.assertEqual(read_service.SERVICE_IDENTIFIER, READ)
-        self.assertEqual(self.services.get_by_id(ATTACH).operation_id(), ATTACH)
-        self.assertEqual(self.services.get_by_id(READ).operation_id(), READ)
+        self.assertEqual(self.services.get_by_id(ATTACH).GetServiceIdentifier(), ATTACH)
+        self.assertEqual(self.services.get_by_id(READ).GetServiceIdentifier(), READ)
 
     def test_service_identifiers_carry_the_day_the_service_file_was_committed(self) -> None:
         from modules.identity.identifier.readable import encode_readable

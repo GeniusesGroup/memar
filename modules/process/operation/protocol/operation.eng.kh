@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Operation in "./operation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Operation) () (str) {
+	CharacterRun_From.FromCharacterRun("process/operation")(str, VoidError)
+}
+
+tp Name mt (Operation) () (str) {
+	CharacterRun_From.FromCharacterRun("operation")(str, VoidError)
+}
+
+tp Summary mt (Operation) () (str) {
+	CharacterRun_From.FromCharacterRun("provides the shared Type identity for callable behavior faces; Operation_Identifier names that same Type identity")(str, VoidError)
+}
+
+tp Overview mt (Operation) () (str) {
+	CharacterRun_From.FromCharacterRun("Operation_Identifier is a semantic Type_Identifier contract over the same Identifier; it does not allocate or store an Operation-specific identity. Service and UI Command are distinct invocation faces that compose Operation and keep their own request and delivery contracts. Operation does not declare a static relation to the Type of a thing an invocation may affect; each invocation carries its subject Identifier in its Request. Authorization, scheduling, and lifecycle facets remain separate and are composed only by the face that needs them.")(str, VoidError)
+}

@@ -34,7 +34,7 @@ class Service:
         self.identifier = identifier
         self.do_calls = 0
 
-    def operation_id(self):
+    def GetServiceIdentifier(self):
         return self.identifier
 
     def GetTypeIdentifier(self):

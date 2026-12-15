@@ -49,18 +49,14 @@ class Registry:
     def register(self, service_or_metadata: object, service: object | None = None) -> None:
         if service is not None:
             return self.register_typed(service_or_metadata, service)
-        identifier = _operation_id(service_or_metadata)
+        identifier = _service_identity(service_or_metadata)
         if not identifier:
-            raise ValueError('service does not provide an operation id')
+            raise ValueError('service does not provide GetServiceIdentifier')
         self._add(_RegisteredService(service_or_metadata, None, identifier))
 
     def register_typed(self, metadata: object, service: object) -> None:
-        values = tuple(_metadata_value(metadata, getter, field) for getter, field in (
-            ('GetServiceIdentifier', 'service_identifier'),
-            ('GetActionType', 'action_type'),
-            ('GetRequestType', 'request_type'),
-            ('GetResponseType', 'response_type'),
-            ('GetErrorType', 'error_type'),
+        values = tuple(_metadata_value(metadata, getter) for getter in (
+            'GetServiceIdentifier', 'GetActionType', 'GetRequestType', 'GetResponseType', 'GetErrorType',
         ))
         if any(value is None for value in values):
             raise ValueError('Service_Registration metadata must be complete')
@@ -144,33 +140,18 @@ class _Registration_View:
         return None
 
 
-def _operation_id(service: object):
-    value = getattr(service, 'operation_id', None)
-    value = value() if callable(value) else value
-    return value if isinstance(value, (str, bytes)) else str(value) if value is not None else ''
-
-
 def _service_identity(service: object):
-    getter = getattr(service, 'GetTypeIdentifier', None)
-    if callable(getter):
-        return getter()
-    return _operation_id(service) or None
+    getter = getattr(service, 'GetServiceIdentifier', None)
+    return getter() if callable(getter) else None
 
 
 def _service_action(service: object):
-    getter = getattr(service, 'GetActionType', None)
-    if callable(getter):
-        return getter()
-    value = getattr(service, 'action_type', None)
-    return value() if callable(value) else value
+    return _metadata_value(service, 'GetActionType')
 
 
-def _metadata_value(metadata: object | None, getter_name: str, attribute_name: str):
+def _metadata_value(metadata: object | None, getter_name: str):
     getter = getattr(metadata, getter_name, None)
-    if callable(getter):
-        return getter()
-    value = getattr(metadata, attribute_name, None)
-    return value() if callable(value) else value
+    return getter() if callable(getter) else None
 
 
 def _identifier_value(value: object):

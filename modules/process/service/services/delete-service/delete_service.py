@@ -48,8 +48,11 @@ class Delete_Service:
         self.response_codec = response_codec
         self.response_fields = response_fields
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'Delete Service'

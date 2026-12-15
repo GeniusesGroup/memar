@@ -34,8 +34,14 @@ class _Registered_Graph_Service:
         self.__handler = handler
         self.__registration = registration
 
+    def GetServiceIdentifier(self):
+        return self.__registration.GetServiceIdentifier()
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
     def GetTypeIdentifier(self):
-        return _metadata_value(self.__registration, 'GetServiceIdentifier', 'service_identifier')
+        return self.GetServiceIdentifier()
 
     def GetActionType(self):
         return _metadata_value(self.__registration, 'GetActionType', 'action_type')

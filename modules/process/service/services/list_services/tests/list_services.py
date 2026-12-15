@@ -21,7 +21,7 @@ class ListServices(unittest.TestCase):
             def __init__(self, identifier):
                 self.identifier = identifier
 
-            def operation_id(self):
+            def GetServiceIdentifier(self):
                 return self.identifier
 
         for identifier in ('a', 'b', 'c'):

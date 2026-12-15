@@ -100,7 +100,7 @@ class Registered(Fixture):
 
     def test_the_service_is_registered_under_its_identifier(self) -> None:
         self.assertEqual(detach_service.SERVICE_IDENTIFIER, DETACH)
-        self.assertEqual(self.services.get_by_id(DETACH).operation_id(), DETACH)
+        self.assertEqual(self.services.get_by_id(DETACH).GetServiceIdentifier(), DETACH)
 
     def test_the_identifier_carries_the_day_the_service_file_was_committed(self) -> None:
         from modules.identity.identifier.readable import encode_readable
@@ -109,7 +109,7 @@ class Registered(Fixture):
     def test_the_default_composition_registers_it(self) -> None:
         services = Registry()
         composition.register_defaults(services)
-        self.assertEqual(services.get_by_id(DETACH).operation_id(), DETACH)
+        self.assertEqual(services.get_by_id(DETACH).GetServiceIdentifier(), DETACH)
 
 
 class Detach(Fixture):

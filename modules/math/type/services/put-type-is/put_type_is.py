@@ -71,8 +71,11 @@ class Put_Type_Is:
     def __init__(self, graph_runtime: Any=None) -> None:
         self.graph_runtime = graph_runtime
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'Put Type_Is'

@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Type in "modules/math/type/protocol/type.kh"
+tp Observer_Operation_Identifier in "modules/process/operation/protocol/identifier.observers.kh"
+
+// Operation is the shared Type identity of callable behavior. Service and UI Command are distinct invocation faces.
+tp Operation ab {
+	Type
+	Observer_Operation_Identifier
+}

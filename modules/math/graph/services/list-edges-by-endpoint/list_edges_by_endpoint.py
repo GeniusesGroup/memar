@@ -76,8 +76,14 @@ class List_Edges_By_Endpoint:
         self.graph = graph
         self.graph_runtime = graph_runtime
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return self.SERVICE_IDENTIFIER
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
+    def GetTypeIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'List Edges by Endpoint'

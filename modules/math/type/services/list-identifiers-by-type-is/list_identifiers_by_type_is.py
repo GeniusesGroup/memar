@@ -102,8 +102,14 @@ class List_Identifiers_By_Type_Is:
         self.graph = graph
         self.graph_opener = graph_opener
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
+    def GetTypeIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'List Identifiers by Type_Is'

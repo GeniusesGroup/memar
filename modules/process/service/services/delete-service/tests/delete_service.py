@@ -14,7 +14,7 @@ Delete_Service = import_module('modules.process.service.services.delete-service.
 
 
 class Service:
-    def operation_id(self):
+    def GetServiceIdentifier(self):
         return 'target'
 
 

@@ -2,6 +2,7 @@
 
 tp Handlers in "modules/process/service/protocol/handlers.kh"
 tp Operation in "modules/process/operation/protocol/operation.kh"
+tp Observer_Service_Identifier in "modules/process/service/protocol/identifier.observers.kh"
 tp Observer_ActionType in "modules/process/operation/protocol/action.observers.kh"
 tp Importance in "modules/process/operation/protocol/importance.kh"
 tp Capsule_LifeCycle in "modules/math/type-capsule/protocol/life_cycle.kh"
@@ -9,6 +10,7 @@ tp Capsule_LifeCycle in "modules/math/type-capsule/protocol/life_cycle.kh"
 tp Service ab {
     Handlers
     Operation
+    Observer_Service_Identifier
     Observer_ActionType
     Importance
     Capsule_LifeCycle
