@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+TIER = 'unit'
 import sys
 import unittest
 from importlib import import_module
@@ -51,7 +52,6 @@ class RegistryTests(unittest.TestCase):
     def test_registration_requires_the_service_identifier_observer(self) -> None:
         class TypeOnly:
             service_identifier = 'field'
-            service_identifier = 'legacy'
 
             def GetTypeIdentifier(self):
                 return 'type'

@@ -17,7 +17,7 @@ sys.dont_write_bytecode = True
 from modules.knowledge.label.primitive.declared_label import DeclaredLabel
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
 _m_graph = import_module('modules-plugable.math.graph.graph')
-_m_services = import_module('modules.process.service.primitive.registry')
+_m_services = import_module('modules.process.service.services.register-service.registry')
 attach_service = import_module('modules-plugable.knowledge.label.services.attach-label-service.attach_label_service')
 read_service = import_module('modules-plugable.knowledge.label.services.read-labels-service.read_labels_service')
 faces = import_module('modules-plugable.knowledge.label.services.register_services')

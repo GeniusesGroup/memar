@@ -10,6 +10,11 @@ List_Edges_By_Endpoint = _graph_service_module.List_Edges_By_Endpoint
 List_Edges_By_Endpoint_Request = _graph_service_module.List_Edges_By_Endpoint_Request
 List_Edges_By_Endpoint_Response = _graph_service_module.List_Edges_By_Endpoint_Response
 
+_listing = import_module('modules.math.graph.services.list-graphs.list_graphs')
+List_Graphs = _listing.List_Graphs
+List_Graphs_Request = _listing.List_Graphs_Request
+List_Graphs_Response = _listing.List_Graphs_Response
+
 
 class _Typed_Graph_Response:
     __slots__ = ('__value', '__type_identifier')
@@ -28,11 +33,13 @@ class _Typed_Graph_Response:
 class _Registered_Graph_Service:
     """Bind the explicit Khayyam registration metadata to the Graph handler."""
 
-    __slots__ = ('__handler', '__registration')
+    __slots__ = ('__handler', '__registration', '__request_type', '__response_type')
 
-    def __init__(self, handler: object, registration: object) -> None:
+    def __init__(self, handler: object, registration: object, request_type: type, response_type: type) -> None:
         self.__handler = handler
         self.__registration = registration
+        self.__request_type = request_type
+        self.__response_type = response_type
 
     def GetServiceIdentifier(self):
         return self.__registration.GetServiceIdentifier()
@@ -48,13 +55,13 @@ class _Registered_Graph_Service:
 
     def Do(self, request: object):
         value = getattr(request, 'value', request)
-        if not isinstance(value, List_Edges_By_Endpoint_Request):
-            return None, TypeError('Graph Request does not realize List_Edges_By_Endpoint_Request')
+        if not isinstance(value, self.__request_type):
+            return None, TypeError(f'Graph Request does not realize {self.__request_type.__name__}')
         response, error = self.__handler.Do(value)
         if error is not None:
             return None, error
-        if not isinstance(response, List_Edges_By_Endpoint_Response):
-            return None, TypeError('Graph handler returned an invalid List_Edges_By_Endpoint_Response')
+        if not isinstance(response, self.__response_type):
+            return None, TypeError(f'Graph handler returned an invalid {self.__response_type.__name__}')
         response_type = _metadata_value(self.__registration, 'GetResponseType', 'response_type')
         return _Typed_Graph_Response(response, _type_identifier(response_type)), None
 
@@ -72,7 +79,24 @@ def register_graph_services(service_registrar: Any, graph_runtime: Any, registra
     if registration is None:
         raise ValueError('an explicit Process Service_Registration is required')
     handler = List_Edges_By_Endpoint(graph_runtime=graph_runtime)
-    service = _Registered_Graph_Service(handler, registration)
+    service = _Registered_Graph_Service(handler, registration, List_Edges_By_Endpoint_Request, List_Edges_By_Endpoint_Response)
+    refusal = service_registrar.register(registration, service)
+    if refusal is not None:
+        if isinstance(refusal, BaseException):
+            raise refusal
+        raise RuntimeError(f'Graph Service registration was refused: {refusal}')
+    return service
+
+
+def register_graph_listing(service_registrar: Any, identities: Any, scope: bytes, registration: Any) -> _Registered_Graph_Service:
+    """Register listing for an explicitly authorized Graph identity set."""
+    if service_registrar is None or not callable(getattr(service_registrar, 'register', None)):
+        raise TypeError('a Process registration capability is required')
+    if identities is None or type(scope) is not bytes or not scope:
+        raise ValueError('an authorized Graph identity set and scope are required')
+    if registration is None:
+        raise ValueError('an explicit Process Service_Registration is required')
+    service = _Registered_Graph_Service(List_Graphs(identities, scope), registration, List_Graphs_Request, List_Graphs_Response)
     refusal = service_registrar.register(registration, service)
     if refusal is not None:
         if isinstance(refusal, BaseException):

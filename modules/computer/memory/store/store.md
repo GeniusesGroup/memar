@@ -15,4 +15,4 @@ This document records the retirement decision and migration boundary for existin
 Move each retained behavior to the service and persistence contract owned by the concern that needs it. Preserve required data or record its verified disposition before removing the last implementation. Retire Store only after no consumer depends on its protocol or runtime. This document does not prescribe one replacement contract for every consumer.
 
 ## Resource lifetime
-An adapter's external resource is acquired and released inside the owning service or composition boundary. Domain callers use the owner's request/response service and do not receive adapter or Graph implementation handles to close. The shared service shape is defined by [Service Contract](../../../process/service/rules/service-contract.md#the-rule).
+An adapter's external resource is acquired and released inside the owning service or composition boundary. Domain callers use the owner's request/response service and do not receive adapter or Graph implementation handles to close. The shared service shape is defined by [Service Contract](../../../process/service/rules/service-contract/service-contract.md#the-rule).

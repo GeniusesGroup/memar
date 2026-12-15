@@ -4,12 +4,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import struct
+import uuid
 from typing import Any
 
 _graph = __import__('modules.math.graph.graph', fromlist=['Graph_Error'])
 Graph_Error = _graph.Graph_Error
-_CLASSIFIES = __import__('modules.identity.identifier.spelling', fromlist=['parse']).parse(
-    __import__('modules.math.type.labels.classifies', fromlist=['Label_Classifies']).Label_Classifies.id)
+_CLASSIFIES = uuid.UUID(
+    __import__('modules.math.type.labels.classifies', fromlist=['Label_Classifies']).Label_Classifies.id
+).bytes
 _CURSOR_MAGIC = b'TIP1'
 _CURSOR_HEADER = struct.Struct('>4s16sI')
 _CURSOR_CHECKSUM_LENGTH = 16
