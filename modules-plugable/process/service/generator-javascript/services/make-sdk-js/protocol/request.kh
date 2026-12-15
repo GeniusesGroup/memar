@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp req in "modules/process/request/primitive/req.kh"
+tp Observer_File in "modules-plugable/computer/memory/filesystem/file/protocol/file.observers.kh"
+
+tp Make_Service_SDK_JS_Request ab {
+	req
+	Observer_File
+}

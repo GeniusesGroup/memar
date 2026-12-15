@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp req in "modules/process/request/primitive/req.kh"
+tp Observer_File in "modules-plugable/computer/memory/filesystem/file/protocol/file.observers.kh"
+
+tp Update_Service_File_Request ab {
+	req
+	Observer_File
+}

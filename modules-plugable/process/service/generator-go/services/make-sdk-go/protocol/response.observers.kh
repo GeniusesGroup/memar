@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Make_Service_SDK_Go_Response in "modules-plugable/process/service/generator-go/services/make-sdk-go/protocol/response.kh"
+
+tp Observer_Response_Make_Service_SDK_Go ab
+tp GetResponse mt (Observer_Response_Make_Service_SDK_Go) () (value Make_Service_SDK_Go_Response)

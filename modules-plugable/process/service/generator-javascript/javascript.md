@@ -6,7 +6,7 @@ Labels: Draft
 
 ## Boundary
 
-This pluggable module owns JavaScript-targeted tools that transform Process Service declarations into JavaScript SDK artifacts. JavaScript syntax and generated-client behavior live here. The Process Service module remains the owner of the Service contract and runtime behavior; these tools consume that contract.
+This pluggable module owns JavaScript-targeted tools that transform Process Service declarations into JavaScript SDK artifacts. JavaScript syntax and generated-client behavior live here. Process Service owns the shared Service contract. Each service owns its behavior, and these tools generate the corresponding language-specific client artifacts.
 
 ## Services
 

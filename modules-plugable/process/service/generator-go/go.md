@@ -6,7 +6,7 @@ Labels: Draft
 
 ## Boundary
 
-This pluggable module owns Go-targeted tools that transform Process Service declarations or source into Go service and SDK artifacts. Go syntax, Go HTTP adaptation, and Go-file transformations live here. The Process Service module remains the owner of the Service contract and runtime behavior; these tools consume that contract.
+This pluggable module owns Go-targeted tools that transform Process Service declarations or source into Go service and SDK artifacts. Go syntax, Go HTTP adaptation, and Go-file transformations live here. Process Service owns the shared Service contract. Each service owns its behavior, and these tools generate the corresponding language-specific client artifacts.
 
 ## Services
 

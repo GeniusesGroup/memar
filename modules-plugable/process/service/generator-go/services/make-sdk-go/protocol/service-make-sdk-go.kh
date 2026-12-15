@@ -1,16 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Service in "modules/process/service/protocol/service.kh"
-tp File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
-tp err in "modules/process/error/primitive/err.kh"
+tp Observer_Request_Make_Service_SDK_Go in "modules-plugable/process/service/generator-go/services/make-sdk-go/protocol/request.observers.kh"
+tp Observer_Response_Make_Service_SDK_Go in "modules-plugable/process/service/generator-go/services/make-sdk-go/protocol/response.observers.kh"
 
-// Makes a Go SDK from a service file that has enough documentation.
-// Live errors: Error_Service_InvalidServiceFile, Error_Service_FieldType.
 tp Make_Service_SDK_Go ab {
 	Service
+	Observer_Request_Make_Service_SDK_Go
+	Observer_Response_Make_Service_SDK_Go
 }
-
-tp Do mt (Make_Service_SDK_Go) (file File) (goSDK File, err)
 
 // TODO(go-migrate): generator body not yet ported.
 /*

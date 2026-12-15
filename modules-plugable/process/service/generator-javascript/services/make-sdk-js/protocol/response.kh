@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp res in "modules/process/response/primitive/res.kh"
+tp Observer_Make_Service_SDK_JS_JavaScriptSDK in "modules-plugable/process/service/generator-javascript/services/make-sdk-js/protocol/javascriptsdk-sdk.observers.kh"
+tp Observer_Make_Service_SDK_JS_JSONSDK in "modules-plugable/process/service/generator-javascript/services/make-sdk-js/protocol/jsonsdk-sdk.observers.kh"
+
+tp Make_Service_SDK_JS_Response ab {
+	res
+	Observer_Make_Service_SDK_JS_JavaScriptSDK
+	Observer_Make_Service_SDK_JS_JSONSDK
+}

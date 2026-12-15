@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp res in "modules/process/response/primitive/res.kh"
+tp Observer_Make_Service_SDK_Go_GoSDK in "modules-plugable/process/service/generator-go/services/make-sdk-go/protocol/gosdk-sdk.observers.kh"
+
+tp Make_Service_SDK_Go_Response ab {
+	res
+	Observer_Make_Service_SDK_Go_GoSDK
+}

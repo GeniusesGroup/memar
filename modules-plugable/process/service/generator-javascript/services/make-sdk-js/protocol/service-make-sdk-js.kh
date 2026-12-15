@@ -1,16 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Make_Service_SDK_JS in "modules-plugable/process/service/generator-javascript/services/make-sdk-js/protocol/request.observers.kh"
+tp Observer_Response_Make_Service_SDK_JS in "modules-plugable/process/service/generator-javascript/services/make-sdk-js/protocol/response.observers.kh"
 
-tp File in "modules-plugable/computer/memory/filesystem/file/protocol/file.kh"
-tp err in "modules/process/error/primitive/err.kh"
-
-// Makes a JavaScript SDK (and JSON companion) from a service file that has enough documentation.
 tp Make_Service_SDK_JS ab {
 	Service
+	Observer_Request_Make_Service_SDK_JS
+	Observer_Response_Make_Service_SDK_JS
 }
-
-tp Do mt (Make_Service_SDK_JS) (file File) (jsSDK File, jsonSDK File, err)
 
 // TODO(go-migrate): generator body not yet ported.
 /*
