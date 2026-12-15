@@ -14,8 +14,14 @@ class Detach_Label:
     def __init__(self, opener) -> None:
         self.opener = opener
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return SERVICE_UUID
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
+    def GetTypeIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'Detach Label'

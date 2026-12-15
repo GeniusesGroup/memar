@@ -18,8 +18,14 @@ class Set_Priority:
     def __init__(self, opener=None) -> None:
         self.opener = opener or wired_opener
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return SET_UUID
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
+    def GetTypeIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'Set Priority'
@@ -40,8 +46,14 @@ class Read_Priority:
     def __init__(self, opener=None) -> None:
         self.opener = opener or wired_opener
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return READ_UUID
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
+    def GetTypeIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'Read Priority'

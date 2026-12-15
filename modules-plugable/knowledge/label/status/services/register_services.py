@@ -37,8 +37,14 @@ class Set_Status:
     def __init__(self, opener=None) -> None:
         self.opener = opener or wired_opener
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return set_status_service.SERVICE_SET
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
+    def GetTypeIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'Set Status'
@@ -58,8 +64,14 @@ class Read_Status:
     def __init__(self, opener=None) -> None:
         self.opener = opener or wired_opener
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return read_status_service.SERVICE_READ
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
+    def GetTypeIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'Read Status'

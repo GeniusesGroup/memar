@@ -203,8 +203,14 @@ class Migrate_Status:
     def __init__(self, registry=None) -> None:
         self.registry = registry
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
+    def GetTypeIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'Migrate Status'

@@ -187,8 +187,14 @@ def update_python_service_source(source: str, class_name: str, method_declaratio
 class Update_Python_Service:
     """Pure source transformer; callers own source persistence."""
 
-    def operation_id(self) -> str:
+    def GetServiceIdentifier(self):
         return SERVICE_IDENTIFIER
+
+    def GetOperationIdentifier(self):
+        return self.GetServiceIdentifier()
+
+    def GetTypeIdentifier(self):
+        return self.GetServiceIdentifier()
 
     def summary(self) -> str:
         return 'Update Python Service methods from the required declarations'
