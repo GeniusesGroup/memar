@@ -4,19 +4,19 @@ tp AccountInternalID in "modules-plugable/identity/uri/edges/account-internal-id
 tp AccountInternalIDDataModel in "modules-plugable/identity/uri/edges/account-internal-id/protocol/data_model.kh"
 tp Account_Identifier in "modules/economics/account/protocol/identifier.kh"
 tp Account_Identifiers in "modules/economics/account/protocol/identifiers.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+tp err in "modules/process/error/primitive/err.kh"
 tp NumberOfVersion in "modules/computer/memory/version/protocol/version.kh"
 tp VersionOffset in "modules/computer/memory/version/protocol/version.kh"
 
 tp AccountInternalIDStorage ab
 
-tp Save mt (self AccountInternalIDStorage) (dm AccountInternalIDDataModel) (n NumberOfVersion, e Error)
+tp Save mt (self AccountInternalIDStorage) (dm AccountInternalIDDataModel) (n NumberOfVersion, err)
 
-tp Count mt (self AccountInternalIDStorage) (accountID Account_Identifier) (n NumberOfVersion, e Error)
+tp Count mt (self AccountInternalIDStorage) (accountID Account_Identifier) (n NumberOfVersion, err)
 
-tp Get mt (self AccountInternalIDStorage) (accountID Account_Identifier, vo VersionOffset) (dm AccountInternalIDDataModel, n NumberOfVersion, e Error)
+tp Get mt (self AccountInternalIDStorage) (accountID Account_Identifier, vo VersionOffset) (dm AccountInternalIDDataModel, n NumberOfVersion, err)
 
-tp FIND_AccountIDs_BY_ID mt (self AccountInternalIDStorage) (i AccountInternalID) (accountIDs Account_Identifiers, e Error)
+tp FIND_AccountIDs_BY_ID mt (self AccountInternalIDStorage) (i AccountInternalID) (accountIDs Account_Identifiers, err)
 
 // TODO(go-migrate):
 /*

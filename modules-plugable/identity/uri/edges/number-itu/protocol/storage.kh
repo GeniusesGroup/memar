@@ -4,7 +4,7 @@ tp Organization_Identifier in "modules/identity/organization/protocol/identifier
 tp User_Identifiers in "modules/identity/user/protocol/identifiers.kh"
 tp Container_Limit in "modules/computer/adt/container/protocol/pagination.kh"
 tp Container_Offset in "modules/computer/adt/container/protocol/pagination.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+tp err in "modules/process/error/primitive/err.kh"
 tp Number in "modules-plugable/identity/uri/edges/number-itu/protocol/dt-number.kh"
 tp NumberDataModel in "modules-plugable/identity/uri/edges/number-itu/protocol/data_model.kh"
 tp NumberOfVersion in "modules/computer/memory/version/protocol/version.kh"
@@ -13,13 +13,13 @@ tp VersionOffset in "modules/computer/memory/version/protocol/version.kh"
 
 tp NumberStorage ab
 
-tp Save mt (self NumberStorage) (dm NumberDataModel) (n NumberOfVersion, e Error)
+tp Save mt (self NumberStorage) (dm NumberDataModel) (n NumberOfVersion, err)
 
-tp Count mt (self NumberStorage) (userID User_Identifier, orgID Organization_Identifier) (n NumberOfVersion, e Error)
+tp Count mt (self NumberStorage) (userID User_Identifier, orgID Organization_Identifier) (n NumberOfVersion, err)
 
-tp Get mt (self NumberStorage) (userID User_Identifier, orgID Organization_Identifier, vo VersionOffset) (dm NumberDataModel, n NumberOfVersion, e Error)
+tp Get mt (self NumberStorage) (userID User_Identifier, orgID Organization_Identifier, vo VersionOffset) (dm NumberDataModel, n NumberOfVersion, err)
 
-tp FindByNumber mt (self NumberStorage) (number Number, offset Container_Offset, limit Container_Limit) (userIDs User_Identifiers, n NumberOfVersion, e Error)
+tp FindByNumber mt (self NumberStorage) (number Number, offset Container_Offset, limit Container_Limit) (userIDs User_Identifiers, n NumberOfVersion, err)
 
 // TODO(go-migrate):
 /*

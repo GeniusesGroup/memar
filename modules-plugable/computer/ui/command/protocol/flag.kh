@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Error in "modules/process/error/protocol/error.kh"
+tp err in "modules/process/error/primitive/err.kh"
 tp String in "modules/computer/codec/string/protocol/string.kh"
 
 // optional interface to indicate boolean flags that can be
@@ -39,7 +39,7 @@ tp float64Value ab
 tp Value ab
 tp Value_String mt (self Value) () (s String)
 
-tp Set mt (self Value) (s String) (e Error)
+tp Set mt (self Value) (s String) (err)
 
 // Getter is an interface that allows the contents of a Value to be retrieved.
 // It wraps the Value interface, rather than being part of it, because it
