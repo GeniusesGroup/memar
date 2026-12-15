@@ -18,5 +18,5 @@ tp Summary mt (Operation) () (str) {
 }
 
 tp Overview mt (Operation) () (str) {
-	CharacterRun_From.FromCharacterRun("Operation_Identifier is a semantic Type_Identifier contract over the same Identifier; it does not allocate or store an Operation-specific identity. Service and UI Command are distinct invocation faces that compose Operation and keep their own request and delivery contracts. Operation does not declare a static relation to the Type of a thing an invocation may affect; each invocation carries its subject Identifier in its Request. Authorization, scheduling, and lifecycle facets remain separate and are composed only by the face that needs them.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Operation_Identifier is a semantic Type_Identifier contract over the same Identifier; it does not allocate or store an Operation-specific identity. Service and UI Command compose Operation and keep their own request and delivery contracts. A UI Command may also describe an entry that cannot run. Operation does not declare a static relation to the Type of a thing an invocation may affect; each invocation carries its subject Identifier in its Request. Authorization, scheduling, and lifecycle facets remain separate and are composed only by the face that needs them.")(str, VoidError)
 }

@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Scope in "modules/math/type-scope/protocol/scope.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
+// Runs the scope only when the completed invocation failed. The returned error reports failure of the scope itself.
+// Compose this facet into a receiver only when its contract supplies the condition.
+tp OnFailure ab
+
+tp OnFailure mt (OnFailure) (Scope) (Error)

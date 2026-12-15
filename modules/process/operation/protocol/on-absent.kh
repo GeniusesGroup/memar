@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Scope in "modules/math/type-scope/protocol/scope.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
+// Runs the scope only when the optional value is absent. The receiver owns presence.
+// Compose this facet into a receiver only when its contract supplies the condition.
+tp OnAbsent ab
+
+tp OnAbsent mt (OnAbsent) (Scope) (Error)
