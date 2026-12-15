@@ -86,7 +86,7 @@ class Put_Type_Is:
     def GetActionType(self) -> str:
         return ACTION_TYPE
 
-    def Do(self, request: Put_Type_Is_Request):
+    def Invoke(self, request: Put_Type_Is_Request):
         graph = None
         acquired = False
         response = None
@@ -128,9 +128,9 @@ class Put_Type_Is:
                     response = None
         return response, failure
 
-    def Process(self, socket: object, request: Put_Type_Is_Request):
+    def HandleIncoming(self, socket: object, request: Put_Type_Is_Request):
         del socket
-        return self.Do(request)
+        return self.Invoke(request)
 
 
 def invoke_put_type_is(node_identifier: bytes, type_identifier: bytes, graph_runtime: Any):
@@ -142,4 +142,4 @@ def invoke_put_type_is(node_identifier: bytes, type_identifier: bytes, graph_run
     service = scope.registry.get_by_id(SERVICE_IDENTIFIER)
     if service is None:
         return None, LookupError(f'Type Service {SERVICE_IDENTIFIER!r} is not registered')
-    return service.Do(Put_Type_Is_Request(None, node_identifier, type_identifier))
+    return service.Invoke(Put_Type_Is_Request(None, node_identifier, type_identifier))

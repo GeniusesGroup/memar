@@ -71,7 +71,7 @@ class Get_Service:
     def GetActionType(self) -> str:
         return 'read'
 
-    def Do(self, request: object):
+    def Invoke(self, request: object):
         if self.response_type is None or self.response_codec is None or not callable(self.response_fields):
             return None, ValueError('Get_Service requires its Response Type, Codec, and Fields composition')
         service_identifier, error = _request_value(request, 'GetServiceIdentifier')
@@ -86,9 +86,9 @@ class Get_Service:
         except (LookupError, TypeError, ValueError) as failure:
             return None, failure
 
-    def Process(self, socket: object, request: object):
+    def HandleIncoming(self, socket: object, request: object):
         del socket
-        return self.Do(request)
+        return self.Invoke(request)
 
 
 def _request_value(request: object, getter_name: str):

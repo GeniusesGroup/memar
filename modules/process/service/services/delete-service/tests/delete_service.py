@@ -31,15 +31,15 @@ class DeleteServiceTests(unittest.TestCase):
 
     def test_process_removes_the_selected_service(self):
         service = Delete_Service(self.registry, 'response-type', 'codec', lambda: {})
-        response, error = service.Process(object(), Request())
+        response, error = service.HandleIncoming(object(), Request())
         self.assertIsNone(error)
         self.assertEqual(response.GetType(), 'response-type')
         self.assertIsNone(self.registry.get_by_id('target'))
-        self.assertIsInstance(service.Do(Request())[1], LookupError)
+        self.assertIsInstance(service.Invoke(Request())[1], LookupError)
 
     def test_missing_composition_does_not_remove_service(self):
         service = Delete_Service(self.registry)
-        self.assertIsInstance(service.Do(Request())[1], ValueError)
+        self.assertIsInstance(service.Invoke(Request())[1], ValueError)
         self.assertIs(self.registry.get_by_id('target'), self.target)
 
 

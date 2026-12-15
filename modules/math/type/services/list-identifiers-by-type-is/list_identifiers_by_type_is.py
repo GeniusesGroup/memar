@@ -116,7 +116,7 @@ class List_Identifiers_By_Type_Is:
     def summary(self) -> str:
         return 'List Identifiers by Type_Is'
 
-    def Do(self, request: List_Identifiers_By_Type_Is_Request) -> tuple[List_Identifiers_By_Type_Is_Response | None, Exception | None]:
+    def Invoke(self, request: List_Identifiers_By_Type_Is_Request) -> tuple[List_Identifiers_By_Type_Is_Response | None, Exception | None]:
         graph = None
         opened_here = False
         response = None
@@ -171,7 +171,7 @@ class List_Identifiers_By_Type_Is:
                         response = None
         return response, handler_error
 
-    def Process(self, socket: Any, request: List_Identifiers_By_Type_Is_Request) -> tuple[List_Identifiers_By_Type_Is_Response | None, Exception | None]:
+    def HandleIncoming(self, socket: Any, request: List_Identifiers_By_Type_Is_Request) -> tuple[List_Identifiers_By_Type_Is_Response | None, Exception | None]:
         del socket
-        return self.Do(request)
+        return self.Invoke(request)
 

@@ -43,7 +43,7 @@ class Service:
     def GetActionType(self):
         return 'read'
 
-    def Do(self, request):
+    def Invoke(self, request):
         self.do_calls += 1
         return request, None
 
@@ -71,7 +71,7 @@ class GetServiceTests(unittest.TestCase):
         self.api = Get_Service(self.registry, self.response_type, self.codec, lambda service, registration: (service, registration))
 
     def test_returns_service_and_matching_metadata_from_one_registration(self):
-        result, error = self.api.Do(Request(self.identifier))
+        result, error = self.api.Invoke(Request(self.identifier))
         self.assertIsNone(error)
         self.assertIs(result.GetType(), self.response_type)
         self.assertIs(result.GetCodec(), self.codec)
@@ -87,17 +87,17 @@ class GetServiceTests(unittest.TestCase):
 
     def test_service_returns_typed_response_and_error_channel(self):
         service = self.api
-        response, error = service.Do(Request(self.identifier))
+        response, error = service.Invoke(Request(self.identifier))
 
         self.assertIsNone(error)
         self.assertIs(response.GetService(), self.service)
         self.assertIs(response.GetServiceRegistration(), get_service_module.get_service(
             self.identifier, registry=self.registry)[1])
-        processed, error = service.Process(object(), Request(self.identifier))
+        processed, error = service.HandleIncoming(object(), Request(self.identifier))
         self.assertIsNone(error)
         self.assertIs(processed.GetService(), self.service)
 
-        response, error = service.Do(Request(b'X' * 16))
+        response, error = service.Invoke(Request(b'X' * 16))
         self.assertIsNone(response)
         self.assertIsInstance(error, LookupError)
 
@@ -111,12 +111,12 @@ class GetServiceTests(unittest.TestCase):
 
     def test_missing_identifier_and_malformed_request_fail_through_error_channel(self):
         service = self.api
-        response, error = service.Do(Request(''))
+        response, error = service.Invoke(Request(''))
 
         self.assertIsNone(response)
         self.assertIsInstance(error, ValueError)
 
-        response, error = service.Do(object())
+        response, error = service.Invoke(object())
         self.assertIsNone(response)
         self.assertIsInstance(error, TypeError)
 

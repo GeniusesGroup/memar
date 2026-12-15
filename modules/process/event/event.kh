@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Type in "modules/math/type/protocol/type.kh"
-tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
+tp time_point in "modules/time/time_point/primitive/time-point.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 
 tp type vr { Type }
@@ -22,11 +22,11 @@ tp Event cp {
 tp GetType mt (self Event) () (d Type) {}
 
 //memar:impl memar/time/time_point/protocol.Observer_Time_Point
-tp GetTime mt (self Event) () (t Time_Point) {}
+tp GetTime mt (self Event) () (time_point) {}
 
 // Initialization is the capsule's own behavior carrying its own domain arguments, which is what
 // `Capsule_LifeCycle` states when it declines to name an `Init` of its own.
-tp Init mt (self Event) (type Type, time Time_Point) () {}
+tp Init mt (self Event) (type Type, time_point) () {}
 
 //memar:impl memar/math/logic/protocol.Equivalence
 tp Equivalence mt (self Event) (with Event) (b Boolean) { return self.GetType() == with.DataType() }

@@ -100,7 +100,7 @@ class InvocationComposition(unittest.TestCase):
             value = _graph_service.List_Edges_By_Endpoint_Request(
                 graph.GetGraphIdentifier(), b'n' * 16, None, False, 8)
             request = TypedRequest(request_type.type_id, value)
-            return service.Process(object(), request) if graph is second_graph else service.Do(request)
+            return service.HandleIncoming(object(), request) if graph is second_graph else service.Invoke(request)
 
         with ThreadPoolExecutor(max_workers=2) as workers:
             first_future = workers.submit(invoke, first_scope, first_graph)

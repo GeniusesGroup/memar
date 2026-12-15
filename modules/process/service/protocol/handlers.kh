@@ -9,14 +9,14 @@ tp err in "modules/process/error/primitive/err.kh"
 // implement both methods. Do not use Handlers as a parameter or result type.
 tp Handlers ab
 
-// Do is the entry point for ordinary service callers, including local callers.
+// Invoke is the entry point for ordinary service callers, including local callers.
 // The SDK may delegate execution through its chosen protocol when the work can
 // be delegated. Many operations require local execution. If unsure which method
-// to call, always use Do.
-tp Do mt (Handlers) (req) (res, err)
+// to call, always use Invoke.
+tp Invoke mt (Handlers) (req) (res, err)
 
 // Only designated services that execute incoming calls, such as sRPC, may
-// call Process on the service implementation. Other services must call Do, even when
+// call HandleIncoming on the service implementation. Other services must call Invoke, even when
 // the implementation is available locally. Pass the socket when processing
 // needs the connection, and nil when it does not.
-tp Process mt (Handlers) (socket, req) (res, err)
+tp HandleIncoming mt (Handlers) (socket, req) (res, err)

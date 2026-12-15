@@ -1,8 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Scope in "modules/math/type-scope/protocol/scope.kh"
-tp err in "modules/process/error/primitive/err.kh"
-
-tp OnFailure ab
-
-tp OnFailure mt (OnFailure) (Scope) (err)

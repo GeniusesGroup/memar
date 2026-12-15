@@ -42,11 +42,11 @@ class ListEdgesByEndpoint(unittest.TestCase):
 
     def test_pages_are_bounded_and_follow_deterministic_edge_identifier_order(self) -> None:
         request = _service.List_Edges_By_Endpoint_Request(b'g' * 16, b'n' * 16, None, False, 2)
-        first, error = self.service.Do(request)
+        first, error = self.service.Invoke(request)
         self.assertIsNone(error)
         self.assertEqual(tuple(record.edge.GetGraphEdgeIdentifier() for record in first.records), (b'b' * 16, b'a' * 16))
         self.assertIsNotNone(first.next_cursor)
-        second, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        second, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 2, first.next_cursor))
         self.assertIsNone(error)
         self.assertEqual(tuple(record.edge.GetGraphEdgeIdentifier() for record in second.records), (b'c' * 16,))
@@ -54,27 +54,27 @@ class ListEdgesByEndpoint(unittest.TestCase):
         self.assertEqual(first.revision, second.revision)
 
     def test_absent_graph_selection_uses_the_invocation_bound_graph(self) -> None:
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             None, b'n' * 16, None, False, 2))
         self.assertIsNone(error)
         self.assertEqual(tuple(record.edge.GetGraphEdgeIdentifier() for record in response.records),
                          (b'b' * 16, b'a' * 16))
 
     def test_explicit_graph_selection_must_match_the_invocation_binding(self) -> None:
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'x' * 16, b'n' * 16, None, False, 2))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryUnavailable')
 
     def test_malformed_explicit_graph_selection_is_invalid_identifier(self) -> None:
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'x' * 8, b'n' * 16, None, False, 2))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'InvalidIdentifier')
 
     def test_trailing_tombstones_do_not_advertise_a_next_cursor(self) -> None:
         self.assertIsNone(self.graph.RemoveEdge(b'c' * 16))
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 2))
         self.assertIsNone(error)
         self.assertEqual(tuple(record.edge.GetGraphEdgeIdentifier() for record in response.records),
@@ -99,13 +99,13 @@ class ListEdgesByEndpoint(unittest.TestCase):
                 return b'x' * 8
 
         self.runtime.resolve_type = lambda identifier: MalformedType()
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 1))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryUnavailable')
 
     def test_malformed_endpoint_precedes_invocation_binding_mismatch(self) -> None:
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'x' * 16, b'n' * 8, None, False, 1))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'InvalidIdentifier')
@@ -113,21 +113,21 @@ class ListEdgesByEndpoint(unittest.TestCase):
     def test_malformed_request_endpoint_and_type_remain_invalid_identifier(self) -> None:
         for endpoint, edge_type in ((b'n' * 8, None), (b'n' * 16, b't' * 8)):
             with self.subTest(endpoint_length=len(endpoint), type_length=None if edge_type is None else len(edge_type)):
-                response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+                response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
                     b'g' * 16, endpoint, edge_type, False, 1))
                 self.assertIsNone(response)
                 self.assertEqual(error.reason.code, 'InvalidIdentifier')
 
     def test_active_incidence_rejects_record_with_different_endpoint(self) -> None:
         self._corrupt_edge_record(b'a' * 16, 'source_identifier', (b'm' * 16).hex())
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 3))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryUnavailable')
 
     def test_active_incidence_rejects_record_with_different_type(self) -> None:
         self._corrupt_edge_record(b'a' * 16, 'type_identifier', self.types[0].identifier.hex())
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, self.types[1].identifier, False, 3))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryUnavailable')
@@ -142,12 +142,12 @@ class ListEdgesByEndpoint(unittest.TestCase):
         for identifier in identifiers[:4]:
             self.assertIsNone(self.graph.RemoveEdge(identifier))
 
-        first, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        first, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, self.types[0].identifier, False, 1))
         self.assertIsNone(error)
         self.assertEqual(tuple(record.edge.GetGraphEdgeIdentifier() for record in first.records), (identifiers[4],))
         self.assertIsNotNone(first.next_cursor)
-        second, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        second, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, self.types[0].identifier, False, 1, first.next_cursor))
         self.assertIsNone(error)
         self.assertEqual(tuple(record.edge.GetGraphEdgeIdentifier() for record in second.records), (identifiers[5],))
@@ -159,17 +159,17 @@ class ListEdgesByEndpoint(unittest.TestCase):
                 def fail_index(*args, **kwargs):
                     raise _graph.Graph_Error(code, 'index failure')
                 self.graph._store.list = fail_index
-                response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+                response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
                     b'g' * 16, b'n' * 16, None, False, 2))
                 self.assertIsNone(response)
                 self.assertEqual(error.reason.code, 'QueryUnavailable')
 
     def test_edge_type_and_direction_restrict_the_index_query(self) -> None:
-        outgoing, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        outgoing, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, self.types[1].identifier, False, 10))
         self.assertIsNone(error)
         self.assertEqual(tuple(record.edge.GetGraphEdgeIdentifier() for record in outgoing.records), (b'a' * 16, b'c' * 16))
-        incoming, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        incoming, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'o' * 16, None, True, 10))
         self.assertIsNone(error)
         self.assertEqual(tuple(record.edge.GetGraphEdgeIdentifier() for record in incoming.records), (b'b' * 16, b'c' * 16))
@@ -179,7 +179,7 @@ class ListEdgesByEndpoint(unittest.TestCase):
         wrong_endpoint_key = b'O' + b'z' * 16 + b't' * 16 + b'a' * 16
         cursor = _graph.Graph_Store._cursor(
             b'g' * 16, b'n' * 16, False, None, revision, wrong_endpoint_key)
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 2, cursor))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryStale')
@@ -189,7 +189,7 @@ class ListEdgesByEndpoint(unittest.TestCase):
         wrong_direction_key = b'I' + b'n' * 16 + b't' * 16 + b'a' * 16
         cursor = _graph.Graph_Store._cursor(
             b'g' * 16, b'n' * 16, False, None, revision, wrong_direction_key)
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 2, cursor))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryStale')
@@ -199,7 +199,7 @@ class ListEdgesByEndpoint(unittest.TestCase):
         wrong_type_key = b'O' + b'n' * 16 + self.types[0].identifier + b'a' * 16
         cursor = _graph.Graph_Store._cursor(
             b'g' * 16, b'n' * 16, False, self.types[1].identifier, revision, wrong_type_key)
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, self.types[1].identifier, False, 2, cursor))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryStale')
@@ -209,31 +209,31 @@ class ListEdgesByEndpoint(unittest.TestCase):
         absent_key = b'O' + b'n' * 16 + b'z' * 16 + b'?' * 16
         cursor = _graph.Graph_Store._cursor(
             b'g' * 16, b'n' * 16, False, None, revision, absent_key)
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 2, cursor))
         self.assertIsNone(error)
         self.assertEqual(response.records, ())
         self.assertIsNone(response.next_cursor)
 
     def test_stale_continuation_is_refused_after_a_graph_mutation(self) -> None:
-        first, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        first, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 1))
         self.assertIsNone(error)
         extra = _graph.Graph_Edge(self.types[1], b'z' * 16, ())
         self.assertIsNone(self.graph.AddEdge(_graph.Graph_Slice(self.source, extra, self.target)))
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 1, first.next_cursor))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryStale')
 
     def test_stale_continuation_wins_over_missing_endpoint_after_node_removal(self) -> None:
-        first, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        first, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 1))
         self.assertIsNone(error)
         for identifier in (b'a' * 16, b'b' * 16, b'c' * 16):
             self.assertIsNone(self.graph.RemoveEdge(identifier))
         self.assertIsNone(self.graph.RemoveNode(b'n' * 16))
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 1, first.next_cursor))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryStale')
@@ -252,20 +252,20 @@ class ListEdgesByEndpoint(unittest.TestCase):
             return result
 
         self.graph._store.list = mutate_after_list
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 2))
         self.assertIsNone(response)
         self.assertIsInstance(error, _service.List_Edges_By_Endpoint_Handler_Error)
         self.assertEqual(error.reason.code, 'QueryStale')
 
     def test_invalid_limit_uses_the_error_channel(self) -> None:
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'n' * 16, None, False, 0))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryLimitInvalid')
 
     def test_missing_endpoint_uses_the_error_channel(self) -> None:
-        response, error = self.service.Do(_service.List_Edges_By_Endpoint_Request(
+        response, error = self.service.Invoke(_service.List_Edges_By_Endpoint_Request(
             b'g' * 16, b'?' * 16, None, False, 10))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'NodeNotFound')

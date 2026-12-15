@@ -66,7 +66,7 @@ class Register_Service:
     def GetActionType(self) -> str:
         return 'write'
 
-    def Do(self, request: object):
+    def Invoke(self, request: object):
         service, service_error = _request_value(request, 'GetService')
         registration, registration_error = _request_value(request, 'GetServiceRegistration')
         if service_error is not None:
@@ -86,9 +86,9 @@ class Register_Service:
         fields = self.response_fields(service_identifier)
         return Register_Service_Response(self.response_type, self.response_codec, fields, service_identifier), None
 
-    def Process(self, socket: object, request: object):
+    def HandleIncoming(self, socket: object, request: object):
         del socket
-        return self.Do(request)
+        return self.Invoke(request)
 
 
 def _request_value(request: object, getter_name: str):

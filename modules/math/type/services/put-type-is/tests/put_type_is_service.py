@@ -82,7 +82,7 @@ class PutTypeIsService(unittest.TestCase):
         runtime = Runtime(graph)
         service = service_module.Put_Type_Is(runtime)
 
-        response, error = service.Do(service_module.Put_Type_Is_Request(b'g' * 16, b'n' * 16, b't' * 16))
+        response, error = service.Invoke(service_module.Put_Type_Is_Request(b'g' * 16, b'n' * 16, b't' * 16))
 
         self.assertIsNone(error)
         self.assertIsInstance(response, service_module.Put_Type_Is_Response)
@@ -91,7 +91,7 @@ class PutTypeIsService(unittest.TestCase):
         self.assertEqual(len(graph.writes), 1)
 
     def test_unbound_service_fails_closed(self) -> None:
-        response, error = service_module.Put_Type_Is().Do(
+        response, error = service_module.Put_Type_Is().Invoke(
             service_module.Put_Type_Is_Request(None, b'n' * 16, b't' * 16))
 
         self.assertIsNone(response)
@@ -115,7 +115,7 @@ class PutTypeIsService(unittest.TestCase):
             if service is None:
                 return None, LookupError('Type Service was not registered in this scope')
             request = service_module.Put_Type_Is_Request(graph.GetGraphIdentifier(), b'n' * 16, b't' * 16)
-            return service.Do(request)
+            return service.Invoke(request)
 
         with ThreadPoolExecutor(max_workers=2) as workers:
             first = workers.submit(invoke, first_scope, first_graph)

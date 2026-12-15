@@ -9,4 +9,4 @@ tp Find_Rules ab {
 	Service
 }
 
-tp Do mt (self Find_Rules) (req Find_Rules_Request) (res Find_Rules_Response, err Error)
+tp Invoke mt (self Find_Rules) (req Find_Rules_Request) (res Find_Rules_Response, err Error)

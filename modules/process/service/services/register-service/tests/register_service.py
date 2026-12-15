@@ -95,7 +95,7 @@ class _Face:
     def GetActionType(self):
         return 'read'
 
-    def Do(self, request):
+    def Invoke(self, request):
         self.calls += 1
         return type('Response', (), {'GetTypeIdentifier': lambda _self: b'P' * 16})(), None
 
@@ -124,7 +124,7 @@ class Faces(unittest.TestCase):
 
         response_type = TypeValue(b'R' * 16)
         registrar, codec = configured_register_service(store, response_type)
-        response, error = registrar.Do(
+        response, error = registrar.Invoke(
             RegisterRequest(service, metadata))
 
         self.assertIsNone(error)
@@ -147,7 +147,7 @@ class Faces(unittest.TestCase):
         response_type = metadata.GetResponseType()
 
         registrar, _ = configured_register_service(store)
-        response, error = registrar.Do(
+        response, error = registrar.Invoke(
             RegisterRequest(service, metadata))
         self.assertIsNone(error)
         selected = store.get_registration_by_id(service_id)
@@ -167,14 +167,14 @@ class Faces(unittest.TestCase):
 
     def test_register_service_rejects_missing_registration_metadata(self) -> None:
         store = Registry()
-        _, error = Register_Service(registry=store).Do(RegisterRequest(_Face('missing-registration'), None))
+        _, error = Register_Service(registry=store).Invoke(RegisterRequest(_Face('missing-registration'), None))
         self.assertIsNotNone(error)
         self.assertIsNone(store.get_by_id('missing-registration'))
 
     def test_registration_service_requires_its_response_type_at_composition(self) -> None:
         store = Registry()
         service_id = b'S' * 16
-        _, error = Register_Service(registry=store).Do(
+        _, error = Register_Service(registry=store).Invoke(
             RegisterRequest(_Face(service_id), Registration(service_id)))
         self.assertIsInstance(error, ValueError)
         self.assertIsNone(store.get_by_id(service_id))
@@ -187,10 +187,10 @@ class Faces(unittest.TestCase):
         metadata = Registration(service_id)
 
         registrar, _ = configured_register_service(store)
-        _, error = registrar.Do(RegisterRequest(first, metadata))
+        _, error = registrar.Invoke(RegisterRequest(first, metadata))
         self.assertIsNone(error)
         registrar, _ = configured_register_service(store)
-        _, error = registrar.Do(RegisterRequest(second, metadata))
+        _, error = registrar.Invoke(RegisterRequest(second, metadata))
 
         self.assertIsNotNone(error)
         self.assertIs(store.get_by_id(service_id), first)

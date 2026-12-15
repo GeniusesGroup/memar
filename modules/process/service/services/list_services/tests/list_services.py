@@ -27,15 +27,15 @@ class ListServices(unittest.TestCase):
         for identifier in ('a', 'b', 'c'):
             registry.register(Service(identifier))
         service = _m.List_Services(registry, 'response-type', 'codec', lambda ids, offset: (ids, offset))
-        page, error = service.Do(_m.ListServicesRequest(2, 0))
+        page, error = service.Invoke(_m.ListServicesRequest(2, 0))
         self.assertIsNone(error)
         self.assertEqual(page.GetFields(), (('a', 'b'), 2))
-        page, error = service.Process(object(), _m.ListServicesRequest(2, 2))
+        page, error = service.HandleIncoming(object(), _m.ListServicesRequest(2, 2))
         self.assertIsNone(error)
         self.assertEqual(page.GetFields(), (('c',), None))
         self.assertEqual(page.GetType(), 'response-type')
         self.assertEqual(page.GetCodec(), 'codec')
-        self.assertIsInstance(service.Do(_m.ListServicesRequest(0, 0))[1], ValueError)
+        self.assertIsInstance(service.Invoke(_m.ListServicesRequest(0, 0))[1], ValueError)
 
     def test_pages(self) -> None:
         page = _m.list_services(('a', 'b', 'c'), _m.ListServicesRequest(limit=2, offset=0))

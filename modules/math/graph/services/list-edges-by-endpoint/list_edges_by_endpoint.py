@@ -88,7 +88,7 @@ class List_Edges_By_Endpoint:
     def summary(self) -> str:
         return 'List Edges by Endpoint'
 
-    def Do(self, request: List_Edges_By_Endpoint_Request) -> tuple[List_Edges_By_Endpoint_Response | None, Exception | None]:
+    def Invoke(self, request: List_Edges_By_Endpoint_Request) -> tuple[List_Edges_By_Endpoint_Response | None, Exception | None]:
         request_identifiers_valid = False
         graph = self.graph
         acquired = False
@@ -139,6 +139,6 @@ class List_Edges_By_Endpoint:
                     response = None
         return response, handler_error
 
-    def Process(self, socket: Any, request: List_Edges_By_Endpoint_Request) -> tuple[List_Edges_By_Endpoint_Response | None, Exception | None]:
+    def HandleIncoming(self, socket: Any, request: List_Edges_By_Endpoint_Request) -> tuple[List_Edges_By_Endpoint_Response | None, Exception | None]:
         del socket
-        return self.Do(request)
+        return self.Invoke(request)

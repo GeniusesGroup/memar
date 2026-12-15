@@ -86,7 +86,7 @@ class ListEdgesInvocationRuntime(unittest.TestCase):
 
     def test_acquires_selected_graph_queries_and_releases_once(self) -> None:
         request = self.request()
-        response, error = self.service.Do(request)
+        response, error = self.service.Invoke(request)
         self.assertIsNone(error)
         self.assertEqual(len(response.records), 1)
         self.assertEqual(
@@ -95,40 +95,40 @@ class ListEdgesInvocationRuntime(unittest.TestCase):
         self.assertEqual(self.runtime.released, [self.graph])
 
     def test_omitted_graph_selection_uses_the_bound_graph(self) -> None:
-        response, error = self.service.Do(self.request(graph_identifier=None))
+        response, error = self.service.Invoke(self.request(graph_identifier=None))
         self.assertIsNone(error)
         self.assertEqual(len(response.records), 1)
         self.assertEqual(self.runtime.released, [self.graph])
 
     def test_selection_mismatch_refuses_before_using_or_releasing_a_graph(self) -> None:
-        response, error = self.service.Do(self.request(graph_identifier=b'z' * 16))
+        response, error = self.service.Invoke(self.request(graph_identifier=b'z' * 16))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryUnavailable')
         self.assertEqual(self.runtime.released, [])
 
     def test_releases_graph_after_query_error(self) -> None:
-        response, error = self.service.Do(self.request(endpoint_identifier=b'x' * 16))
+        response, error = self.service.Invoke(self.request(endpoint_identifier=b'x' * 16))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'NodeNotFound')
         self.assertEqual(self.runtime.released, [self.graph])
 
     def test_release_failure_prevents_success_response(self) -> None:
         self.runtime.release_error = _graph.Graph_Error('QueryUnavailable', 'release failed')
-        response, error = self.service.Do(self.request())
+        response, error = self.service.Invoke(self.request())
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryUnavailable')
         self.assertEqual(self.runtime.released, [self.graph])
 
     def test_release_failure_takes_precedence_after_query_failure(self) -> None:
         self.runtime.release_error = _graph.Graph_Error('QueryUnavailable', 'release failed')
-        response, error = self.service.Do(self.request(endpoint_identifier=b'x' * 16))
+        response, error = self.service.Invoke(self.request(endpoint_identifier=b'x' * 16))
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryUnavailable')
         self.assertEqual(self.runtime.released, [self.graph])
 
     def test_acquire_failure_does_not_release_or_return_partial_response(self) -> None:
         self.runtime.acquire_error = _graph.Graph_Error('QueryUnavailable', 'no invocation Graph')
-        response, error = self.service.Do(self.request())
+        response, error = self.service.Invoke(self.request())
         self.assertIsNone(response)
         self.assertEqual(error.reason.code, 'QueryUnavailable')
         self.assertEqual(self.runtime.released, [])
@@ -147,7 +147,7 @@ class ListEdgesInvocationRuntime(unittest.TestCase):
         registered = scope.registry.get_by_id(service_id)
         self.assertIs(registered, service)
 
-        response, error = registered.Do(TypedRequest(request_type.type_id, self.request()))
+        response, error = registered.Invoke(TypedRequest(request_type.type_id, self.request()))
 
         self.assertIsNone(error)
         self.assertEqual(response.GetTypeIdentifier(), response_type.type_id)

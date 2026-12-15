@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
+tp time_point in "modules/time/time_point/primitive/time-point.kh"
 tp Type in "modules/math/type/protocol/type.kh"
 
 tp Observer_Time_Asked ab {
     Type
 }
-tp Get__AskedAt mt (self Observer_Time_Asked) () (t Time_Point)
+tp Get__AskedAt mt (self Observer_Time_Asked) () (time_point)

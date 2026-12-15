@@ -5,7 +5,7 @@ tp Type in "modules/math/type/protocol/type.kh"
 tp Stringer in "modules\computer\codec\string\protocol\stringer.kh"
 tp Duration in "modules/time/duration/protocol/duration.kh"
 tp Error in "modules/process/error/protocol/error.kh"
-tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
+tp time_point in "modules/time/time_point/primitive/time-point.kh"
 tp TimerListener in "modules/time/timer/protocol/listener.kh"
 tp Timer_Status in "modules/time/timer/protocol/timer-status.kh"
 
@@ -23,6 +23,6 @@ tp Reset mt (self Timer) (d Duration) (err Error)
 
 tp Stop mt (self Timer) () (err Error)
 
-tp When mt (self Timer) () (t Time_Point)
+tp When mt (self Timer) () (time_point)
 
 tp Status mt (self Timer) () (s Timer_Status)

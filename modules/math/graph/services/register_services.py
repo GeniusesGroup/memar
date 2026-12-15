@@ -53,11 +53,11 @@ class _Registered_Graph_Service:
     def GetActionType(self):
         return _metadata_value(self.__registration, 'GetActionType', 'action_type')
 
-    def Do(self, request: object):
+    def Invoke(self, request: object):
         value = getattr(request, 'value', request)
         if not isinstance(value, self.__request_type):
             return None, TypeError(f'Graph Request does not realize {self.__request_type.__name__}')
-        response, error = self.__handler.Do(value)
+        response, error = self.__handler.Invoke(value)
         if error is not None:
             return None, error
         if not isinstance(response, self.__response_type):
@@ -65,9 +65,9 @@ class _Registered_Graph_Service:
         response_type = _metadata_value(self.__registration, 'GetResponseType', 'response_type')
         return _Typed_Graph_Response(response, _type_identifier(response_type)), None
 
-    def Process(self, socket: object, request: object):
+    def HandleIncoming(self, socket: object, request: object):
         del socket
-        return self.Do(request)
+        return self.Invoke(request)
 
 
 def register_graph_services(service_registrar: Any, graph_runtime: Any, registration: Any) -> _Registered_Graph_Service:

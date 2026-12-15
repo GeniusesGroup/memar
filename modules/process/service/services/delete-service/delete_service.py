@@ -63,7 +63,7 @@ class Delete_Service:
     def GetActionType(self) -> str:
         return 'write'
 
-    def Do(self, request: object):
+    def Invoke(self, request: object):
         if self.response_type is None or self.response_codec is None or not callable(self.response_fields):
             return None, ValueError('Delete_Service requires its Response Type, Codec, and Fields composition')
         getter = getattr(request, 'GetServiceIdentifier', None)
@@ -83,6 +83,6 @@ class Delete_Service:
         except (LookupError, TypeError, ValueError) as failure:
             return None, failure
 
-    def Process(self, socket: object, request: object):
+    def HandleIncoming(self, socket: object, request: object):
         del socket
-        return self.Do(request)
+        return self.Invoke(request)

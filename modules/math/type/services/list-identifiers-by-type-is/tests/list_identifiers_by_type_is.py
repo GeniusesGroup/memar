@@ -67,40 +67,40 @@ class ListIdentifiersByTypeIs(unittest.TestCase):
         return _service.List_Identifiers_By_Type_Is_Request(self.graph.GetGraphIdentifier(), type_id, limit, cursor)
 
     def test_pages_only_identifiers_in_stable_classifies_index_order(self) -> None:
-        first, error = self.service.Do(self._request(self.type_id, 2))
+        first, error = self.service.Invoke(self._request(self.type_id, 2))
         self.assertIsNone(error)
         self.assertEqual(first.identifiers, self.subjects[:2])
         self.assertIsNotNone(first.next_cursor)
-        second, error = self.service.Do(self._request(self.type_id, 2, first.next_cursor))
+        second, error = self.service.Invoke(self._request(self.type_id, 2, first.next_cursor))
         self.assertIsNone(error)
         self.assertEqual(second.identifiers, (self.subjects[2],))
         self.assertIsNone(second.next_cursor)
         self.assertNotIn('edge', first.__dict__)
 
     def test_type_identifier_restricts_the_query(self) -> None:
-        page, error = self.service.Do(self._request(self.other_type_id, 10))
+        page, error = self.service.Invoke(self._request(self.other_type_id, 10))
         self.assertIsNone(error)
         self.assertEqual(page.identifiers, (b'd' * 16,))
 
     def test_cursor_is_bound_to_the_type_query(self) -> None:
-        first, error = self.service.Do(self._request(self.type_id, 1))
+        first, error = self.service.Invoke(self._request(self.type_id, 1))
         self.assertIsNone(error)
-        page, error = self.service.Do(self._request(self.other_type_id, 1, first.next_cursor))
+        page, error = self.service.Invoke(self._request(self.other_type_id, 1, first.next_cursor))
         self.assertIsNone(page)
         self.assertEqual(error.code, 'QueryStale')
 
     def test_graph_identifier_restricts_the_relation_scope(self) -> None:
         request = _service.List_Identifiers_By_Type_Is_Request(b'h' * 16, self.type_id, 1)
-        page, error = self.service.Do(request)
+        page, error = self.service.Invoke(request)
         self.assertIsNone(page)
         self.assertEqual(error.code, 'QueryStale')
 
     def test_stale_continuation_is_refused_after_graph_mutation(self) -> None:
-        first, error = self.service.Do(self._request(self.type_id, 1))
+        first, error = self.service.Invoke(self._request(self.type_id, 1))
         self.assertIsNone(error)
         self._add_node(b'z' * 16)
         self._put_type_is(b'z' * 16, b'z' * 16, self.type_id)
-        page, error = self.service.Do(self._request(self.type_id, 1, first.next_cursor))
+        page, error = self.service.Invoke(self._request(self.type_id, 1, first.next_cursor))
         self.assertIsNone(page)
         self.assertEqual(error.code, 'QueryStale')
 
@@ -117,24 +117,24 @@ class ListIdentifiersByTypeIs(unittest.TestCase):
             return result
 
         self.graph._store.list = mutate_after_list
-        page, error = self.service.Do(self._request(self.type_id, 2))
+        page, error = self.service.Invoke(self._request(self.type_id, 2))
         self.assertIsNone(page)
         self.assertEqual(error.code, 'QueryStale')
 
     def test_absent_type_endpoint_returns_empty_terminal_first_page(self) -> None:
-        page, error = self.service.Do(self._request(b'?' * 16, 10))
+        page, error = self.service.Invoke(self._request(b'?' * 16, 10))
         self.assertIsNone(error)
         self.assertEqual(page.identifiers, ())
         self.assertIsNone(page.next_cursor)
 
     def test_invalid_limit_uses_type_error_channel(self) -> None:
-        page, error = self.service.Do(self._request(self.type_id, 257))
+        page, error = self.service.Invoke(self._request(self.type_id, 257))
         self.assertIsNone(page)
         self.assertEqual(error.code, 'QueryLimitInvalid')
 
     def test_invalid_identifiers_use_type_error_channel(self) -> None:
         request = _service.List_Identifiers_By_Type_Is_Request(self.graph.GetGraphIdentifier(), b'bad', 1)
-        page, error = self.service.Do(request)
+        page, error = self.service.Invoke(request)
         self.assertIsNone(page)
         self.assertEqual(error.code, 'QueryInvalid')
 
@@ -149,7 +149,7 @@ class ListIdentifiersByTypeIs(unittest.TestCase):
             registry = composition.process_services(graph_opener=lambda graph_identifier: self.graph)
         service = registry.get_by_id(_service.SERVICE_IDENTIFIER)
         self.assertIsInstance(service, _service.List_Identifiers_By_Type_Is)
-        page, error = service.Do(self._request(self.type_id, 2))
+        page, error = service.Invoke(self._request(self.type_id, 2))
         self.assertIsNone(error)
         self.assertEqual(page.identifiers, self.subjects[:2])
         self.assertEqual(close_calls, [True])
@@ -160,7 +160,7 @@ class ListIdentifiersByTypeIs(unittest.TestCase):
                 raise _graph.Graph_Error('StoreUnavailable', 'test failure')
 
         service = _service.List_Identifiers_By_Type_Is(FailedGraph())
-        page, error = service.Do(self._request(self.type_id, 1))
+        page, error = service.Invoke(self._request(self.type_id, 1))
         self.assertIsNone(page)
         self.assertEqual(error.code, 'QueryUnavailable')
 
