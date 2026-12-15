@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Observer_Memory_Page_Slot_Scan in "modules/computer/memory/page/protocol/memory-page-slot-scan.observers.kh"
-
-tp Memory_Page_Slot_Scan ab {
-    Observer_Memory_Page_Slot_Scan
-}

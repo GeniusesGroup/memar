@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Volume in "modules-plugable/computer/memory/volume/protocol/volume.observers.kh"
+
+tp Volume ab {
+	Observer_Volume
+}

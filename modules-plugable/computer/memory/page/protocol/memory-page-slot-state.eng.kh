@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Slot_State in "modules-plugable/computer/memory/page/protocol/memory-page-slot-state.kh"
+
+tp Domain mt (Memory_Page_Slot_State) () (String) {
+    CharacterRun_From.FromCharacterRun("The classification of one software Memory Page slot.")(String, VoidError)
+}
+tp Overview mt (Memory_Page_Slot_State) () (String) {
+    CharacterRun_From.FromCharacterRun("Exactly one of IsUnused, IsSupported, IsUnsupported, IsMalformed, and IsUnreadable is true. IsUnused means the complete slot extent was read and matched the selected format revision's explicitly defined empty-slot encoding, including any validation required by that encoding. IsSupported means its complete contents were read, validated, and recognized by the selected Memory_Page_Format revision, including valid key-byte framing and integrity; this does not assert that a domain's identifier codec will accept those bytes. IsUnsupported means its complete contents were read and validated as a slot format the reader does not support. IsMalformed means the complete contents were read but fail the selected format's declared encoding or validation. IsUnreadable means the complete slot extent could not be read. An unrecognized or damaged slot is never classified as Unused.")(String, VoidError)
+}
+tp DevActionNote mt (Memory_Page_Slot_State) () (String) {
+    CharacterRun_From.FromCharacterRun("The direct owner methods describe predicate properties and need no separate Observer abstraction. Khayyam cannot machine-enforce the exactly-one invariant; implementations and focused tests must check it.")(String, VoidError)
+}

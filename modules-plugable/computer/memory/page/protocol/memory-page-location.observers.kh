@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Volume_Byte_Addressable in "modules-plugable/computer/memory/volume/protocol/byte-addressable.kh"
+tp Memory_Page_Format in "modules-plugable/computer/memory/page/protocol/memory-page-format.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+
+tp Observer_Memory_Page_Location ab
+tp Get__Volume_Byte_Addressable mt (Observer_Memory_Page_Location) () (Volume_Byte_Addressable)
+tp Get__Format mt (Observer_Memory_Page_Location) () (Memory_Page_Format)
+tp Get__Page_Index mt (Observer_Memory_Page_Location) () (ElementIndex)

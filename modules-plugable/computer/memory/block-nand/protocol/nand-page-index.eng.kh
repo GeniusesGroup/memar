@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Nand_Page_Index in "modules-plugable/computer/memory/block-nand/protocol/nand-page-index.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+tp Domain mt (Nand_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("Computer memory")(String, VoidError)
+}
+tp Summary mt (Nand_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("Zero-based physical NAND Page index local to one Nand_Erase_Block.")(String, VoidError)
+}
+tp Overview mt (Nand_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("The index is valid from zero through one less than the containing Nand_Erase_Block's Page_Count. It is not a global physical page address.")(String, VoidError)
+}
+tp UserActionNote mt (Nand_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+tp DevActionNote mt (Nand_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("Resolve this index only through the containing provider-bound Nand_Erase_Block.")(String, VoidError)
+}

@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Observer_Memory_Block_Geometry in "modules/computer/memory/block/protocol/memory-block-geometry.observers.kh"
-
-tp Memory_Block_Geometry ab {
-    Observer_Memory_Block_Geometry
-}

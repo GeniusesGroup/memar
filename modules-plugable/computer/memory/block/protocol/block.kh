@@ -1,23 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Memory_Clear in "modules/computer/memory/memory/protocol/clear.kh"
-tp Container_AvailableNumberOfElement in "modules/math/container/protocol/available.kh"
-tp Container_Capacity in "modules/math/container/protocol/capacity.kh"
-tp FiniteContainer_NumberOfElement in "modules/math/container/protocol/cardinality.kh"
-tp Observer_PageNumber in "modules-plugable/computer/memory/page/protocol/page.observers.kh"
-tp NonVolatile in "modules-plugable/computer/memory/nonvolatile/protocol/nonvolatile.kh"
+tp Memory_Block_Geometry in "modules-plugable/computer/memory/block/protocol/memory-block-geometry.kh"
+tp Memory_Block_IO in "modules-plugable/computer/memory/block/protocol/memory-block-io.kh"
 
-tp Storage_Block ab {
-    Observer_PageNumber
-    Memory_Clear
-    Container_Capacity
-    FiniteContainer_NumberOfElement
-    Container_AvailableNumberOfElement
-    NonVolatile
-    Clone_Storage_Block
-    Copy_Storage_Block
+tp Memory_Block ab {
+    Memory_Block_Geometry
+    Memory_Block_IO
 }
-
-tp BlockNumber ab
-
-tp BlockIndex ab

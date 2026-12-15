@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Read_Page_Response in "./response.kh"
+
+tp Observer_Response_Read_Page ab
+tp GetResponse mt (Observer_Response_Read_Page) () (value Read_Page_Response)

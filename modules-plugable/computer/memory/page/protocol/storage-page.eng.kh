@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Storage_Page in "./storage-page.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Storage_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("Paged storage")(str, VoidError)
+}
+tp Overview mt (Storage_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("This legacy optional capability exposes a lockable nonvolatile storage window addressed in PageIndex units. Read, write, copy and move operate on the window. It does not define the software Memory_Page frame, its format, geometry or captured Volume binding. The software Page services do not depend on this capability.")(str, VoidError)
+}
+

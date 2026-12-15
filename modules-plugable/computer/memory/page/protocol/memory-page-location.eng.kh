@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Location in "./memory-page-location.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Memory_Page_Location) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory Page")(str, VoidError)
+}
+tp Overview mt (Memory_Page_Location) () (str) {
+    CharacterRun_From.FromCharacterRun("A location captures one Volume_Byte_Addressable, one selected Memory_Page_Format and a zero-based Page index. The index is relative to the captured region origin, in units of the selected fixed Page size. The complete frame must fit within the exclusive region end. Check all arithmetic without wrap and validate alignment against the captured geometry before use. The location carries the captured allocation incarnation and geometry revision through its Volume binding. It does not refresh or open a Volume.")(str, VoidError)
+}

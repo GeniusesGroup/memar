@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Memory_Page_Scan in "modules-plugable/computer/memory/page/protocol/memory-page-scan.observers.kh"
+
+tp Memory_Page_Scan ab {
+    Observer_Memory_Page_Scan
+}

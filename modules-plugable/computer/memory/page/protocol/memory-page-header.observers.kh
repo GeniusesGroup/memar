@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memory_Page_Identifier in "modules-plugable/computer/memory/page/protocol/memory-page-identifier.kh"
+tp Observer_Memory_Page_Format_Identifier in "modules-plugable/computer/memory/page/protocol/memory-page-format-identifier.observers.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Memory_Page_Geometry in "modules-plugable/computer/memory/page/protocol/memory-page-geometry.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+
+tp Observer_Memory_Page_Header ab {
+    Observer_Memory_Page_Format_Identifier
+}
+tp Get__Memory_Page_Identifier mt (Observer_Memory_Page_Header) () (identifier Memory_Page_Identifier, given Boolean)
+tp Get__Format_Revision mt (Observer_Memory_Page_Header) () (NumberOfElement)
+tp Get__Geometry mt (Observer_Memory_Page_Header) () (Memory_Page_Geometry)

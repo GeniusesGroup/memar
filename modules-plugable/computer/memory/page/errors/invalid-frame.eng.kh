@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Error_Invalid_Frame in "./invalid-frame.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Memory_Page_Error_Invalid_Frame) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory Page")(str, VoidError)
+}
+tp Summary mt (Memory_Page_Error_Invalid_Frame) () (str) {
+    CharacterRun_From.FromCharacterRun("The supplied Page frame is invalid")(str, VoidError)
+}
+tp Overview mt (Memory_Page_Error_Invalid_Frame) () (str) {
+    CharacterRun_From.FromCharacterRun("The supplied bytes do not form exactly one complete supported or canonical unused frame in the selected format. The operation performs no write.")(str, VoidError)
+}

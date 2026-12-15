@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Memory_Page_Header in "modules-plugable/computer/memory/page/protocol/memory-page-header.observers.kh"
+
+tp Memory_Page_Header ab {
+    Observer_Memory_Page_Header
+}

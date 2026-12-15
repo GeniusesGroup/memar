@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Nand_Page in "modules-plugable/computer/memory/page-nand/protocol/nand-page.kh"
+tp Nand_Page_Index in "modules-plugable/computer/memory/block-nand/protocol/nand-page-index.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
+tp Observer_Nand_Erase_Block_Pages ab
+// Returns the contained provider-bound Page at i. An invalid index returns the module's
+// Error_Nand_Erase_Block_Invalid_Page_Index without resolving a provider resource.
+tp Get__Page_At_Index mt (Observer_Nand_Erase_Block_Pages) (i Nand_Page_Index) (page Nand_Page, err Error)

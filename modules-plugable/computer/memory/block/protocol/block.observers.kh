@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp BlockNumber in "modules-plugable/computer/memory/block/protocol/block.kh"
+tp BlockNumber in "./storage-block.kh"
 
 tp Observer_BlockNumber ab
 tp GetBlockNumber mt (Observer_BlockNumber) () (b BlockNumber)

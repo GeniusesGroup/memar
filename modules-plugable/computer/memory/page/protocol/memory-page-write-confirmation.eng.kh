@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Write_Confirmation in "./memory-page-write-confirmation.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Memory_Page_Write_Confirmation) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory Page")(str, VoidError)
+}
+tp Overview mt (Memory_Page_Write_Confirmation) () (str) {
+    CharacterRun_From.FromCharacterRun("Exactly one predicate is true. ProviderAcknowledged means the provider acknowledged the complete frame write. Durable additionally requires the provider to confirm survival of power loss within its declared persistence and failure model. Composition must establish that model before accepting Durable. Neither level promises replication or atomic frame replacement.")(str, VoidError)
+}

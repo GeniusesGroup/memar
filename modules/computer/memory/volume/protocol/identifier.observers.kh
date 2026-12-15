@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Volume_Identifier in "modules/computer/memory/volume/protocol/identifier.kh"
-
-tp Observer_Volume_Identifier ab
-
-tp Get__Volume_Identifier mt (Observer_Volume_Identifier) () (Volume_Identifier)

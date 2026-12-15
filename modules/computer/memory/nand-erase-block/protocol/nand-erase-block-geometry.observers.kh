@@ -1,8 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
-tp Nand_Page_Geometry in "modules/computer/memory/nand-page/protocol/nand-page-geometry.kh"
-
-tp Observer_Nand_Erase_Block_Geometry ab
-tp Get__Page_Geometry mt (Observer_Nand_Erase_Block_Geometry) () (Nand_Page_Geometry)
-tp Get__Page_Count mt (Observer_Nand_Erase_Block_Geometry) () (NumberOfElement)

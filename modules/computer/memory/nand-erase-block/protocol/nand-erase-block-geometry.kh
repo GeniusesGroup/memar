@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Observer_Nand_Erase_Block_Geometry in "modules/computer/memory/nand-erase-block/protocol/nand-erase-block-geometry.observers.kh"
-
-tp Nand_Erase_Block_Geometry ab {
-    Observer_Nand_Erase_Block_Geometry
-}

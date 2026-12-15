@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Nand_Erase_Block in "modules-plugable/computer/memory/block-nand/protocol/nand-erase-block.observers.kh"
+tp Nand_Erase_Block_Geometry in "modules-plugable/computer/memory/block-nand/protocol/nand-erase-block-geometry.kh"
+tp Observer_Nand_Erase_Block_Pages in "modules-plugable/computer/memory/block-nand/protocol/nand-erase-block-pages.observers.kh"
+tp Mutator_Nand_Erase_Block in "modules-plugable/computer/memory/block-nand/protocol/nand-erase-block.mutators.kh"
+
+tp Nand_Erase_Block ab {
+    Observer_Nand_Erase_Block
+    Nand_Erase_Block_Geometry
+    Observer_Nand_Erase_Block_Pages
+    Mutator_Nand_Erase_Block
+}

@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Scan in "modules-plugable/computer/memory/page/protocol/memory-page-scan.kh"
+
+tp Domain mt (Memory_Page_Scan) () (String) {
+    CharacterRun_From.FromCharacterRun("An ordered scan of fixed Memory Page frames in one captured Volume region using one explicitly selected format.")(String, VoidError)
+}
+tp Overview mt (Memory_Page_Scan) () (String) {
+    CharacterRun_From.FromCharacterRun("Page indices are derived from the captured region origin and selected fixed Page size; the scan needs no upper content index. Coverage_Complete is true exactly when every complete Page frame in the region was attempted. An Unreadable frame counts as attempted. Index_Rebuild_Inputs_Complete is true only when coverage is complete, every Page is Unused or Supported, and every supported Page has complete slot coverage with only Unused or Supported slots. It means that all structurally supported entry-key and optional chunk-key byte sequences needed as input to a domain-owned index are present in the scan result. Page does not decode those bytes into a domain Identifier, compare semantic keys, or claim a complete domain index or key-to-current-value-location mapping. The owning domain decodes keys with its own identifier codec and determines semantic uniqueness and current locations. Unsupported, Malformed, or Unreadable Pages and slots do not stop later indices but make the inputs incomplete. If scanning stops early, Interruption_Error is given=true and coverage is false; otherwise it is given=false.")(String, VoidError)
+}
+tp DevActionNote mt (Memory_Page_Scan) () (String) {
+    CharacterRun_From.FromCharacterRun("This is a scan result value, not an I/O service. A provider-facing reader contract and Page header decoding/validation remain required before runtime implementation.")(String, VoidError)
+}

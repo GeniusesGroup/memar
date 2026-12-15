@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Block in "./block.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Memory_Block) () (str) {
+    CharacterRun_From.FromCharacterRun("Logical block")(str, VoidError)
+}
+tp Overview mt (Memory_Block) () (str) {
+    CharacterRun_From.FromCharacterRun("The geometry and IO capability describe the same provider-bound logical address space. A call must interpret LBA and capacity using the geometry of that binding. A changed or stale binding must be refused before access or explicitly rebound by composition. The Block does not select a Volume mapping or persistence policy.")(str, VoidError)
+}

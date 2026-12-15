@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Slot_Inspection in "modules-plugable/computer/memory/page/protocol/memory-page-slot-inspection.kh"
+
+tp Domain mt (Memory_Page_Slot_Inspection) () (String) {
+    CharacterRun_From.FromCharacterRun("The state and opaque encoded key bytes observed for one fixed Memory Page slot.")(String, VoidError)
+}
+tp Overview mt (Memory_Page_Slot_Inspection) () (String) {
+    CharacterRun_From.FromCharacterRun("A Supported slot has one complete encoded Entry_Key byte sequence. It may also have one encoded Chunk_Key byte sequence when the owning domain independently identifies chunks; Page does not require chunking. Get__Entry_Key_Bytes and Get__Chunk_Key_Bytes each return a fresh source_Buffer backed by independent Computer_Buffer storage when given=true. On success, it contains the complete encoded bytes, has readIndex=0 and writeIndex equal to the byte count, so it can be passed directly to the owning domain's Codec.Decode. For a state other than IsSupported, both getters return given=false with no err and no byte value; the caller ignores bytes and owns no buffer. For IsSupported, Entry-key bytes are present: when their copy succeeds the Entry getter returns given=true with no err, and when copying fails it returns given=false with err. Chunk-key bytes may be absent; absent bytes return given=false with no err and no byte value, while present bytes return given=true on copy success or given=false with err on copy failure. If copying any present key fails, the Page operation releases any partial buffer before returning, and the caller owns no buffer. Given=true is the only case that transfers ownership of a returned buffer to the caller, who manages its inherited Computer_Buffer Capsule_LifeCycle, including Deinit. Changing or releasing one returned buffer cannot change the inspection or another returned copy. Page treats the byte sequences as opaque encoded domain keys: it neither mints nor decodes identifiers, compares semantic keys, adds a namespace, nor treats bytes as addresses. The owning domain decodes the bytes with its own identifier codec and determines semantic uniqueness and value locations. The Page index and slot index, interpreted with the selected fixed geometry and captured Volume binding, identify the slot's storage position, not the value's current location. The slot index and fixed Page geometry determine the slot's byte extent; the inspection carries no variable offset or size.")(String, VoidError)
+}
+tp DevActionNote mt (Memory_Page_Slot_Inspection) () (String) {
+    CharacterRun_From.FromCharacterRun("The encoded entry and optional chunk key byte sequences are opaque to Page. The selected Page format validates only their byte framing and integrity; the owning domain's identifier codec decodes and validates semantic identity. A slot can be Supported by the Page format even when a domain later refuses its key bytes.")(String, VoidError)
+}

@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp Observer_Memory_Page_Location in "modules-plugable/computer/memory/page/protocol/memory-page-location.observers.kh"
+tp Memory_Page_Write_Confirmation in "modules-plugable/computer/memory/page/protocol/memory-page-write-confirmation.kh"
+
+tp Write_Page_Response ab {
+    Process_Response
+    Observer_Memory_Page_Location
+}
+
+tp Get__Confirmed_Confirmation mt (Write_Page_Response) () (Memory_Page_Write_Confirmation)

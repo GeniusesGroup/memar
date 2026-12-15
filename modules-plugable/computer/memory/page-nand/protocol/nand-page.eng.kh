@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Nand_Page in "./nand-page.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Nand_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("Physical NAND Page")(str, VoidError)
+}
+tp Overview mt (Nand_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("Geometry and IO refer to the same provider-bound physical Page. Page_Octet_Count describes the main data area transferred by that IO capability. A provider replacement or geometry change requires a new binding before further access. Program limits, OOB and ECC require separately selected capabilities.")(str, VoidError)
+}

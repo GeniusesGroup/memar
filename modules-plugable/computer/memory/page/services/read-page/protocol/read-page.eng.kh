@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Read_Page in "./read-page.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Read_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory Page")(str, VoidError)
+}
+tp Summary mt (Read_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("Reads one software Page at the supplied captured Volume, format and zero-based Page index.")(str, VoidError)
+}
+tp Overview mt (Read_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("The zero-based index selects a fixed frame relative to the captured Volume origin using the selected format stride. Validate positive geometry, alignment, checked multiplication and addition, and exclusive bounds before I/O. The provider must fence the captured allocation incarnation and geometry revision during access. Return the same location and an inspection with the same Page index and selected profile. Unused, Unsupported, Malformed and Unreadable are inspection outcomes under the format rules. An incomplete required read is Unreadable at the affected level. Memory_Page_Error_Invalid_Location, Memory_Page_Error_Stale_Binding and Memory_Page_Error_Provider_Unavailable refuse through the handler error channel. Concurrent writes may produce a header and slots from different writes. A coherent snapshot is not promised.")(str, VoidError)
+}

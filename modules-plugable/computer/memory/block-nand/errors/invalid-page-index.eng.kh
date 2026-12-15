@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Nand_Erase_Block_Invalid_Page_Index in "modules-plugable/computer/memory/block-nand/errors/invalid-page-index.kh"
+tp String in "modules/computer/codec/string/protocol/string.kh"
+
+tp Domain mt (Error_Nand_Erase_Block_Invalid_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("Computer memory")(String, VoidError)
+}
+tp Summary mt (Error_Nand_Erase_Block_Invalid_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("The Page index is outside the containing NAND erase block.")(String, VoidError)
+}
+tp Overview mt (Error_Nand_Erase_Block_Invalid_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("No Nand_Page capability was returned and no provider page resource was resolved. Valid indices begin at zero and are less than the containing Nand_Erase_Block's provider-reported Page_Count.")(String, VoidError)
+}
+tp UserActionNote mt (Error_Nand_Erase_Block_Invalid_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("Select a Page index within the containing erase block's reported Page_Count.")(String, VoidError)
+}
+tp DevActionNote mt (Error_Nand_Erase_Block_Invalid_Page_Index) () (String) {
+    CharacterRun_From.FromCharacterRun("Check the local index against the same selected erase-block instance before resolving the Page capability.")(String, VoidError)
+}

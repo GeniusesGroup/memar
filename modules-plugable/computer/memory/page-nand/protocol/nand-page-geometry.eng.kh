@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/computer/codec/string/protocol/string.kh"
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Nand_Page_Geometry in "modules-plugable/computer/memory/page-nand/protocol/nand-page-geometry.kh"
+
+tp Domain mt (Nand_Page_Geometry) () (String) {
+    CharacterRun_From.FromCharacterRun("Computer memory")(String, VoidError)
+}
+tp Summary mt (Nand_Page_Geometry) () (String) {
+    CharacterRun_From.FromCharacterRun("Provider-reported size of one physical NAND Page main data area.")(String, VoidError)
+}
+tp Overview mt (Nand_Page_Geometry) () (String) {
+    CharacterRun_From.FromCharacterRun("Page_Octet_Count is positive and counts main data octets only. It excludes spare or OOB data. No universal page size, ECC layout, program count, or bad-block policy is implied.")(String, VoidError)
+}
+tp UserActionNote mt (Nand_Page_Geometry) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+tp DevActionNote mt (Nand_Page_Geometry) () (String) {
+    CharacterRun_From.FromCharacterRun("The selected hardware provider reports its own geometry and any additional page, OOB, ECC, and programming capabilities.")(String, VoidError)
+}

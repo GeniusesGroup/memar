@@ -1,9 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Volume in "modules/computer/memory/volume/protocol/volume.kh"
-tp Observer_Volume_Byte_Addressable in "modules/computer/memory/volume/protocol/byte-addressable.observers.kh"
-
-tp Volume_Byte_Addressable ab {
-	Volume
-	Observer_Volume_Byte_Addressable
-}

@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Write_Page in "./write-page.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Write_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory Page")(str, VoidError)
+}
+tp Summary mt (Write_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("Writes one complete encoded software Page at the supplied captured Volume, format and zero-based Page index.")(str, VoidError)
+}
+tp Overview mt (Write_Page) () (str) {
+    CharacterRun_From.FromCharacterRun("The request supplies exactly one complete frame in the selected format and an explicit required confirmation. Get__Frame_Bytes transfers an independent buffer on success and returns an Error with given=true on failure, transferring no buffer. Validate the frame, geometry, bounds and alignment before writing. The provider must fence the captured allocation incarnation and geometry revision during access. Refuse an unsupported confirmation before writing. Success returns the same location and the confirmed level, which must meet the requested level. Memory_Page_Error_Invalid_Location, Memory_Page_Error_Stale_Binding, Memory_Page_Error_Provider_Unavailable, Memory_Page_Error_Invalid_Frame and Memory_Page_Error_Unsupported_Confirmation refuse before writing. Buffer-copy errors propagate through the handler. Memory_Page_Error_Write_Indeterminate means partial or uncertain modification and requires outcome inspection before retry. Durable requires the provider's declared persistence and failure model. Neither confirmation promises atomic replacement or replication.")(str, VoidError)
+}

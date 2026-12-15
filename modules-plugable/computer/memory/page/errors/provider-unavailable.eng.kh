@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Error_Provider_Unavailable in "./provider-unavailable.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Memory_Page_Error_Provider_Unavailable) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory Page")(str, VoidError)
+}
+tp Summary mt (Memory_Page_Error_Provider_Unavailable) () (str) {
+    CharacterRun_From.FromCharacterRun("The required fenced Page I/O is unavailable")(str, VoidError)
+}
+tp Overview mt (Memory_Page_Error_Provider_Unavailable) () (str) {
+    CharacterRun_From.FromCharacterRun("The selected provider cannot establish the required bounded, allocation-fenced operation. The service refuses before writing.")(str, VoidError)
+}

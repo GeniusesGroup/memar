@@ -1,0 +1,7 @@
+# NAND Erase Block
+[Nand_Erase_Block](/modules-plugable/computer/memory/block-nand/protocol/nand-erase-block.kh) is one provider-bound physical NAND erase unit. [Nand_Erase_Block_Geometry](/modules-plugable/computer/memory/block-nand/protocol/nand-erase-block-geometry.kh) composes the geometry of the physical [NAND Page](/modules-plugable/computer/memory/page-nand/protocol/nand-page.kh) units it contains and reports a positive count. [Nand_Page_Index](/modules-plugable/computer/memory/block-nand/protocol/nand-page-index.kh) is zero-based and local to its containing erase block. [Observer_Nand_Erase_Block_Pages](/modules-plugable/computer/memory/block-nand/protocol/nand-erase-block-pages.observers.kh) resolves a valid index to that provider-bound Page capability; its lifetime does not exceed the containing provider resource. An invalid index returns [Error_Nand_Erase_Block_Invalid_Page_Index](/modules-plugable/computer/memory/block-nand/errors/invalid-page-index.kh).
+
+The Erase Block owns Erase. Success means the selected provider reports completion; failure returns its concrete Error and leaves the resulting contents unspecified unless that provider declares a stronger recovery contract. No global linear address, command sequence, universal erase size, replication, or persistence guarantee is implied.
+
+## Changelog
+- 2026-12-11: A fresh independent review approved local Page containment, capability lifetime, index errors, and erase outcomes.

@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Memory_Page_Error_Write_Indeterminate in "./write-indeterminate.kh"
+tp str in "modules/computer/codec/string/primitive/str.kh"
+
+tp Domain mt (Memory_Page_Error_Write_Indeterminate) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory Page")(str, VoidError)
+}
+tp Summary mt (Memory_Page_Error_Write_Indeterminate) () (str) {
+    CharacterRun_From.FromCharacterRun("The Page write was partial or its outcome is unknown")(str, VoidError)
+}
+tp Overview mt (Memory_Page_Error_Write_Indeterminate) () (str) {
+    CharacterRun_From.FromCharacterRun("The provider may have changed some or all frame bytes. The caller cannot infer rollback or durability and must establish the outcome before deciding whether to retry.")(str, VoidError)
+}
