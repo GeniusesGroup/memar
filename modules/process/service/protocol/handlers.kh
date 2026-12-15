@@ -9,13 +9,14 @@ tp err in "modules/process/error/primitive/err.kh"
 // implement both methods. Do not use Handlers as a parameter or result type.
 tp Handlers ab
 
-// Do is the consumer's call. An SDK may delegate execution to the serving side
-// through the protocol it selects when the work can be delegated. Many operations
-// cannot be delegated, including those requiring state or authority available only
-// to the local caller. Such operations must execute locally.
+// Do is the entry point for ordinary service callers, including local callers.
+// The SDK may delegate execution through its chosen protocol when the work can
+// be delegated. Many operations require local execution. If unsure which method
+// to call, always use Do.
 tp Do mt (Handlers) (req) (res, err)
 
-// Process is the local call made by importing the service implementation.
-// Supply the socket when processing needs the connection. When it does not,
-// pass nil. The request remains the request in either case.
+// Only designated services that execute incoming calls, such as sRPC, may
+// call Process on the service implementation. Other services must call Do, even when
+// the implementation is available locally. Pass the socket when processing
+// needs the connection, and nil when it does not.
 tp Process mt (Handlers) (socket, req) (res, err)

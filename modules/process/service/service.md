@@ -3,7 +3,7 @@
 - `(thing)-[:service_is]->(service)` — owned on thing as [service_is](../../identity/thing/edges/service_is/service_is.md); reverse `(service)-[:offers]->(thing)`
 
 ## Calling a Service
-A Service composes [Handlers](protocol/handlers.kh). Consumers call Do through the Service or its SDK. An SDK can delegate work when the process permits delegation. A local caller imports the implementation and calls Process with a socket when needed, or nil when no connection is needed. Both methods return the response and error separately. Registration and retrieval retain the Service and its metadata. Admission rules run in the processing path before invocation, outside the Service.
+A Service composes [Handlers](protocol/handlers.kh). Consumers call Do through the Service or its SDK. An SDK can delegate work when the process permits delegation. Designated execution adapters such as sRPC call Process with a socket when needed, or nil when no connection is needed. Ordinary callers use Do, including for local calls and whenever the choice is uncertain. Both methods return the response and error separately. Registration and retrieval retain the Service and its metadata. Admission rules run in the processing path before invocation, outside the Service.
 
 ## Changelog
 - 2026-12-14: Get_Service returns its executable Service and immutable Service_Registration from one atomic registry lookup; Dispatch owns face codecs and invocation.
