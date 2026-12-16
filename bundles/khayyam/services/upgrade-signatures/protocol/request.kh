@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Process_Request in "modules/process/request/protocol/request.kh"
-tp str in "modules/computer/codec/string/primitive/str.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
 tp Upgrade_Signatures_Request ab { Process_Request }
 tp GetSource mt (Upgrade_Signatures_Request) () (str)

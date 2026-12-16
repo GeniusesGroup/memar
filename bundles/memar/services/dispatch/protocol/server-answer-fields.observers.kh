@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Signed in "modules/math/number/protocol/signed.kh"
-tp String in "modules/computer/codec/string/protocol/string.kh"
+tp String in "modules/mind/language/string/protocol/string.kh"
 
 tp Observer_Invocation_Status ab
 tp GetStatus mt (Observer_Invocation_Status) () (Signed)

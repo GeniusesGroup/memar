@@ -7,7 +7,7 @@ import { analyse, semanticRoles } from "../src/semantic.ts";
 
 // What a reader is given for a document the frontend could not read in full: the roles of
 // the part that was read, and the faults that say what the rest cost. The recovery is per
-// declaration and at the line break that ends one (modules/computer/khayyam/khayyam.md → Declaration
+// declaration and at the line break that ends one (modules-plugable/mind/language/programming/khayyam/khayyam.md → Declaration
 // separator), so one unreadable line costs the file that line and nothing else — and a
 // fault that follows another says so, because repairing the first is what takes the
 // second away.
@@ -41,7 +41,7 @@ test("a lexical fault does not take the display of everything before it with it"
 
 /** The shape of the owner's scratch file at the repository root: a method body
  *  holding statements the grammar has no form for. `goto` is not a keyword and the
- *  grammar admits no operator (modules/computer/khayyam/khayyam.md → Scope, and → Method
+ *  grammar admits no operator (modules-plugable/mind/language/programming/khayyam/khayyam.md → Scope, and → Method
  *  Invocation Rules), so the line is refused at the `>`. */
 const UNREADABLE = [
   'tp Error in ""',
@@ -59,7 +59,7 @@ const UNREADABLE = [
 
 test("a file the frontend could not read in full is read for the rest of it", () => {
   // Recovery is per declaration and at the line break that ends one
-  // (modules/computer/khayyam/khayyam.md → Declaration separator), so the unreadable line costs the
+  // (modules-plugable/mind/language/programming/khayyam/khayyam.md → Declaration separator), so the unreadable line costs the
   // file that line and nothing else. A reader is not left looking at a file the
   // toolchain cannot account for.
   const { roles, faults } = analyse(UNREADABLE);

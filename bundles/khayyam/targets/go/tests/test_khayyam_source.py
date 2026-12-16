@@ -76,7 +76,7 @@ class TypeDeclarations(unittest.TestCase):
             self.refuse('tp in "modules/a/b.kh"\n'), "page.kh:1: expected a name"
         )
         # A declaration occupies one line and the line's break ends it
-        # (`modules/computer/khayyam/khayyam.md`, Declaration separator), so nothing may
+        # (`modules-plugable/mind/language/programming/khayyam/khayyam.md`, Declaration separator), so nothing may
         # follow the address on that line.
         self.assertEqual(
             self.refuse('tp cwd in "modules/lib/process/command/path.kh" extra\n'),

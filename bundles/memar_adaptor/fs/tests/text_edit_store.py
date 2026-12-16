@@ -17,7 +17,7 @@ def held(path: Path):
 
 def text_errors():
     from importlib import import_module
-    return import_module('modules.knowledge.text.errors.edit')
+    return import_module('modules.mind.language.text.errors.edit')
 
 
 class Exists(ScratchFolder):

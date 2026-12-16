@@ -8,7 +8,7 @@ import sys
 import time
 from importlib import import_module
 from pathlib import Path
-_m_edit = import_module('modules.knowledge.text.errors.edit')
+_m_edit = import_module('modules.mind.language.text.errors.edit')
 _m_fs_lock = import_module('bundles.memar_adaptor.fs.services.fs_lock')
 _m_memar_location = import_module('bundles.memar.services.location.memar_location')
 EDIT_LOCK_DIR_NAME = 'memar-edit-locks'

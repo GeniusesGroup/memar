@@ -153,7 +153,7 @@ const PRINT_ARTIFACT = [
   "",
   "// A body-less method's implementation is supplied when the program is linked and",
   "// run: the body-less method is the language's own signal that the implementation",
-  "// comes from the link phase (modules/computer/khayyam/khayyam.md → Method).",
+  "// comes from the link phase (modules-plugable/mind/language/programming/khayyam/khayyam.md → Method).",
   "export function supply(implementations) {",
   "    Object.assign($supplied, implementations);",
   "}",

@@ -7,7 +7,7 @@
 //
 // What lives here and not in the service is Khayyam's: `scan` says what a token is - so
 // a `//` comment, a `/* */` block, and a string literal are not tokens, and an identifier
-// is a whole token rather than a run of characters (`modules/computer/khayyam/khayyam.md`,
+// is a whole token rather than a run of characters (`modules-plugable/mind/language/programming/khayyam/khayyam.md`,
 // Identifiers) - `readUnit` says what a unit declares, `referencePlaces`
 // (`core/src/references.ts`) says where inside a declaration each name it references
 // stands, and `visibleNames` (`core/src/frontend.ts`) says which names a file sees. The
@@ -131,7 +131,7 @@ function lineOf(offsets: number[], at: number): number {
 
 /** One file read: its tokens, its declarations, and where every token stands. A
  *  declaration occupies the lines from its own line to the line before the next
- *  declaration's (`modules/computer/khayyam/khayyam.md`, Declaration separator). */
+ *  declaration's (`modules-plugable/mind/language/programming/khayyam/khayyam.md`, Declaration separator). */
 interface Reading {
   path: string;
   source: string;
@@ -203,13 +203,13 @@ function roleOf(declaration: Declaration): Role {
     default:
       // The forms that reach no place of a type, and are answered before a role is asked
       // for: an `in` routes a name and a scope's block is opaque text to the reader
-      // (`modules/computer/khayyam/khayyam.md`, Scope).
+      // (`modules-plugable/mind/language/programming/khayyam/khayyam.md`, Scope).
       return "inclusion";
   }
 }
 
 /** The token a method's body begins at: the one after the `)` that closes its third group,
- *  which is where its signature ends (`modules/computer/khayyam/khayyam.md`, Method). The places stop
+ *  which is where its signature ends (`modules-plugable/mind/language/programming/khayyam/khayyam.md`, Method). The places stop
  *  at the groups — a body is opaque text to the reader, so no name in one is a reference
  *  the reader counted — and this is the one place their answer does not reach, and the
  *  whole of what tells a body token apart from a direct Type reference in the signature. Negative
@@ -245,7 +245,7 @@ function signatureEnd(tokens: Token[]): number {
  *
  *  A refusal arrives beside the set rather than in place of it, and the set is the whole
  *  of what is read here: an `in` whose URI does not resolve, a name the file behind it
- *  does not declare, or a kind that does not match (`modules/computer/khayyam/khayyam.md`, Import
+ *  does not declare, or a kind that does not match (`modules-plugable/mind/language/programming/khayyam/khayyam.md`, Import
  *  Mechanism (`in`)) each stop it at the name that refused, so the names after it were
  *  never laid over this file at all. A name the set does not hold is therefore a name
  *  whose home this run cannot establish, and it stays unbound — the outcome a file with
@@ -361,7 +361,7 @@ function occurrences(
       `${sameName.length} declarations are named \`${name}\`, so the name does not say which one this run is about: ` +
         sameName.map((place) => `${place.path}:${place.line} (${place.form})`).join(", ") +
         ". The language calls a collision an architecture error rather than a disambiguation problem" +
-        " (`modules/computer/khayyam/khayyam.md`, Type Inclusion (`in`)), so none of them is picked silently; pass" +
+        " (`modules-plugable/mind/language/programming/khayyam/khayyam.md`, Type Inclusion (`in`)), so none of them is picked silently; pass" +
         " --declaration to name the one this run is about.",
     );
   }
@@ -428,7 +428,7 @@ function occurrences(
 
         // A routed name is the declaration's own name and not a use of a type: an `in`
         // declares the name here and binds it in the file behind it
-        // (`modules/computer/khayyam/khayyam.md`, Type Inclusion (`in`)), so the one place its line
+        // (`modules-plugable/mind/language/programming/khayyam/khayyam.md`, Type Inclusion (`in`)), so the one place its line
         // holds is the place the name is declared, reported above.
         for (const place of places) {
           if (isInclusion) continue;

@@ -106,7 +106,7 @@ test("a scope is a command holding the commands in it (khayyam.md → Scope)", (
 
 test("a word that would end a method early is refused: the grammar has no such command", () => {
   // Nothing in a body ends an execution; what does is an operation a library
-  // supplies (modules/computer/khayyam/khayyam.md → Scope). A body carrying the word is read
+  // supplies (modules-plugable/mind/language/programming/khayyam/khayyam.md → Scope). A body carrying the word is read
   // as the invocation it starts like, and what follows the word is not a form
   // that takes one, so the fault stands where reading stopped.
   const fault = refuses("return\n", "declaration-form");
@@ -141,7 +141,7 @@ test("an empty body is no commands", () => {
 test("a body whose only lines are blank is the empty body, not an absent one", () => {
   // What the frontend carries for `{}` is the opening brace alone, so an empty
   // body arrives as this text and reads as no commands. An absent body arrives
-  // as nothing at all and never reaches this reader (modules/computer/khayyam/khayyam.md →
+  // as nothing at all and never reaches this reader (modules-plugable/mind/language/programming/khayyam/khayyam.md →
   // Method, Body-less Methods).
   assert.deepEqual(reads("{ \n \n"), []);
 });

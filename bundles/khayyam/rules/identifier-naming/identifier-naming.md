@@ -5,7 +5,7 @@ Start Date: 2026-09-26
 ID: "497336"
 ---
 # Identifier Naming
-This is the rule for the convention an organization holds its identifiers to — which script, which transliteration, which casing, and how names carry domain meaning. It is a rule of an organization, stated here because the grammar leaves the choice open: [Khayyam → Language Keyword in a Glance](../../../../modules/computer/khayyam/khayyam.md) states what an identifier is and stops there.
+This is the rule for the convention an organization holds its identifiers to — which script, which transliteration, which casing, and how names carry domain meaning. It is a rule of an organization, stated here because the grammar leaves the choice open: [Khayyam → Language Keyword in a Glance](../../../../modules-plugable/mind/language/programming/khayyam/khayyam.md) states what an identifier is and stops there.
 
 ## The rule
 Choose names that communicate the domain concept in context. Casing and separator patterns can carry meaning in a domain. Memar accepts any casing for Type names, including short names such as `err` and `str` where their meaning is clear.

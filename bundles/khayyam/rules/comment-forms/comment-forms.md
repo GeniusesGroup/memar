@@ -5,7 +5,7 @@ Start Date: 2026-09-26
 ID: "497328"
 ---
 # Comment Forms
-This is the rule for the comment forms this repository's toolchain recognizes. It is a rule of a tool, not a statement of the language: [Khayyam → Language Keyword in a Glance](../../../../modules/computer/khayyam/khayyam.md) fixes the declarations a program may contain, and how a tool reads the prose between them is the tool's own condition over the characters it is given.
+This is the rule for the comment forms this repository's toolchain recognizes. It is a rule of a tool, not a statement of the language: [Khayyam → Language Keyword in a Glance](../../../../modules-plugable/mind/language/programming/khayyam/khayyam.md) fixes the declarations a program may contain, and how a tool reads the prose between them is the tool's own condition over the characters it is given.
 
 ## The rule
 - `//` runs to the end of the line.

@@ -6,7 +6,7 @@
 // where the name before the opening parenthesis is a
 // Method called here — and that knowledge is the scope this is given. The language
 // states that a declaration occupies one line and the line's break terminates it
-// (modules/computer/khayyam/khayyam.md, Declaration separator), so a line that is not a declaration
+// (modules-plugable/mind/language/programming/khayyam/khayyam.md, Declaration separator), so a line that is not a declaration
 // declares nothing: two words standing side by side are not the shape of a `vr`
 // declaration, and reading them as one told a reader that a word this file never declared
 // was a variable of its own.

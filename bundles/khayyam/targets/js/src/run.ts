@@ -72,7 +72,7 @@ export async function run(request: EntryRequest, load: Loader): Promise<RunAnswe
   if (typeof entry !== "function") {
     throw new Error(`${request.uri} declares no method named ${request.method}`);
   }
-  // Every variable of a call is a slot (modules/computer/khayyam/khayyam.md → Method), and
+  // Every variable of a call is a slot (modules-plugable/mind/language/programming/khayyam/khayyam.md → Method), and
   // the entry is a call the host makes on the program's own method: the host
   // hands over values and this is where each becomes the slot the artifact's
   // methods hand to one another.

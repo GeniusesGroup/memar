@@ -12,7 +12,7 @@ export interface ReadResult {
 /** Reads what of a unit it can, and reports every fault met while reading it. This
  *  is for a reader, not a gate: a diagnostic is owed for each fault, and the rest
  *  of the file still has meaning to show. The recovery is per declaration, at the
- *  line break that ends one (modules/computer/khayyam/khayyam.md, Declaration separator) - the
+ *  line break that ends one (modules-plugable/mind/language/programming/khayyam/khayyam.md, Declaration separator) - the
  *  language's own unit - so one unreadable declaration costs the file that
  *  declaration, and the inclusion form is no different: a `tp … in "…"` is one
  *  line, so a bad path costs its own line and not the inclusions beside it. The

@@ -17,7 +17,7 @@ from _scratch import ScratchFolder, bundle
 
 
 def text_errors():
-    return import_module('modules.knowledge.text.errors.edit')
+    return import_module('modules.mind.language.text.errors.edit')
 
 
 class Limits:

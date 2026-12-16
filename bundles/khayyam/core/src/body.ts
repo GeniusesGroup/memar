@@ -7,7 +7,7 @@ export type CallArgument = string | { form: "quoted"; text: string };
 
 /** One command of a method body, as the semantic representation carries it. The
  *  language states that each command ends with a new line
- *  (modules/computer/khayyam/khayyam.md → Scope) and that the grammar ships no control-flow
+ *  (modules-plugable/mind/language/programming/khayyam/khayyam.md → Scope) and that the grammar ships no control-flow
  *  keyword, no operator, and no literal of its own, so the set of forms below is
  *  the whole of what a body may contain: a Variable Type declaration, a scope, and a
  *  method invocation. Anything else is a fault, so a body is never read past a
@@ -104,7 +104,7 @@ class CommandReader {
   }
 
   /** A type reference as the declarations write one: a name, then any further
-   *  names the dot operator joins (modules/computer/khayyam/khayyam.md → Type). */
+   *  names the dot operator joins (modules-plugable/mind/language/programming/khayyam/khayyam.md → Type). */
   private readTypeReference(): string {
     let text = this.expectName();
     while (this.isPunct(".")) {
@@ -114,7 +114,7 @@ class CommandReader {
     return text;
   }
 
-  /** A command ends with a newline (modules/computer/khayyam/khayyam.md → Scope), so what
+  /** A command ends with a newline (modules-plugable/mind/language/programming/khayyam/khayyam.md → Scope), so what
    *  stands where the line should end is a form this command does not take. */
   private atEndOfCommand(): boolean {
     const token = this.at();
@@ -147,7 +147,7 @@ class CommandReader {
   }
 
   /** A call is a receiver, a dot, the method's name, and both call groups — the
-   *  one invocation form the language has (modules/computer/khayyam/khayyam.md → Method
+   *  one invocation form the language has (modules-plugable/mind/language/programming/khayyam/khayyam.md → Method
    *  Invocation Rules). The name the first opening parenthesis follows is the
    *  method and whatever the dots join before it is the receiver, which is why a
    *  qualified receiver is read the same way as a bare one. */

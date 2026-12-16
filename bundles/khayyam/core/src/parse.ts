@@ -112,7 +112,7 @@ export class Parser {
    *  A closing brace refused where a declaration was expected is not a form the author
    *  wrote there: the file's blocks no longer pair up, so this one is the leftover of a
    *  block an earlier fault unbalanced. The language terminates what a line carries with
-   *  that line's break (modules/computer/khayyam/khayyam.md, Declaration separator), so a fault that
+   *  that line's break (modules-plugable/mind/language/programming/khayyam/khayyam.md, Declaration separator), so a fault that
    *  stopped reading — a character the scanner had no form for, a declaration the parser
    *  could not read — is exactly a fault that can have taken a brace with it. The last
    *  such fault standing before this brace is the one that did: it is the most recent
@@ -383,7 +383,7 @@ export class Parser {
 
   /** Where reading goes on after a declaration could not be read: the line break
    *  that ends it. The language states that a declaration occupies one line and
-   *  the line's break terminates it (modules/computer/khayyam/khayyam.md, Declaration
+   *  the line's break terminates it (modules-plugable/mind/language/programming/khayyam/khayyam.md, Declaration
    *  separator), and that a statement inside a method body is terminated the same
    *  way, so a declaration is the unit of recovery - not the file, and not the
    *  single unreadable word. A declaration that opened a block ends at the break

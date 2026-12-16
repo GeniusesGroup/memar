@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp MCP_Resident_Gateway in "./mcp-gateway.kh"
-tp str in "modules/computer/codec/string/primitive/str.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
 mt Domain (MCP_Resident_Gateway) () (str) {
     CharacterRun_From.FromCharacterRun("Memar MCP Resident Gateway")(str, VoidError)

@@ -23,7 +23,7 @@ test("a reader reports every fault, not the first one it met", () => {
 
 test("reading goes on past a fault, at the line break that ends the declaration", () => {
   // Recovery is per declaration and at that line break
-  // (modules/computer/khayyam/khayyam.md → Declaration separator), so the three readable declarations
+  // (modules-plugable/mind/language/programming/khayyam/khayyam.md → Declaration separator), so the three readable declarations
   // stand in the unit and each carries the line it was read on — the line is what pairs a
   // recovered declaration with the place a fault was reported.
   const read = readUnit("main.kh", "tp A ab\ntp in vr { W16 }\ntp B ab;\ntp C ab\n");

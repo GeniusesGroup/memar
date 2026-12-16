@@ -313,7 +313,7 @@ class Builder {
     const ownerType = owner.type;
     const key = methodKey(ownerType, declaration.name);
     // A body-less method is the language's contract form on an abstraction and
-    // its link form on a concrete capsule (modules/computer/khayyam/khayyam.md → Method). A
+    // its link form on a concrete capsule (modules-plugable/mind/language/programming/khayyam/khayyam.md → Method). A
     // contract is a statement about an implementing capsule rather than a
     // request for an implementation, so it is neither written into an artifact
     // nor waited on at run time; calling one is the question the backend has no

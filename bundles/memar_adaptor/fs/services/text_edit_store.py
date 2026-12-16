@@ -5,7 +5,7 @@ import hashlib
 from importlib import import_module
 from pathlib import Path
 from .storage import Storage_File
-_m_edit = import_module('modules.knowledge.text.errors.edit')
+_m_edit = import_module('modules.mind.language.text.errors.edit')
 
 
 def snapshot(path: Path) -> dict:

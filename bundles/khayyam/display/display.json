@@ -4,9 +4,9 @@
   "status": "Proposed",
   "scope": "How a Khayyam source is displayed to whoever reads it. A reader may be a person in an editor, a person on a code-hosting page, or a person reading a rendered document; the same contract governs all three, and nothing here is a setting of any one tool. It does not govern the language's syntax, semantics, or governance - it governs only the reading of what the language already states.",
   "authority": {
-    "language": "modules/computer/khayyam/khayyam.md (Source units; Type roles)",
+    "language": "modules-plugable/mind/language/programming/khayyam/khayyam.md (Source units; Type roles)",
     "categories": "modules/math/type/type.md (Categories of Type); modules/math/type-variable/type-variable.md; modules/math/type-capsule/type-capsule.md; modules/math/type-method/type-method.md; modules/math/type-abstraction/type-abstraction.md; modules/math/type-scope/type-scope.md - Capsule, Abstraction, Method, Scope and Variable Type are categories of one concept, Type, and the subtype keyword names the category",
-    "compositionBlock": "modules/computer/khayyam/khayyam.md (Capsule declarations) - a Capsule bodies list separately declared Variable Type names; composition entries are Type references",
+    "compositionBlock": "modules-plugable/mind/language/programming/khayyam/khayyam.md (Capsule declarations) - a Capsule bodies list separately declared Variable Type names; composition entries are Type references",
     "identityVocabulary": "bundles/khayyam/core/src/sr.ts - the toolchain's semantic representation already names these identities (CapsuleDecl, AbstractionDecl, MethodDecl, ScopeDecl, TypeInclude, VariableTypeDecl, Param, Subtype); a role name is the display name of one of them"
   },
   "consumers": [
@@ -151,7 +151,7 @@
       },
       "origin": "owner",
       "identity": "The subtype keyword that names a Type's category, or routes an inclusion.",
-      "appliesTo": "`in`, `vr`, `cp`, `mt`, `ab`, `sc` - the six Type role keywords (modules/computer/khayyam/khayyam.md, Type roles).",
+      "appliesTo": "`in`, `vr`, `cp`, `mt`, `ab`, `sc` - the six Type role keywords (modules-plugable/mind/language/programming/khayyam/khayyam.md, Type roles).",
       "implementedBy": "grammar-scope",
       "scopes": ["keyword.control.subtype.khayyam"],
       "attributes": { "color": "khayyam.subtype.color", "fontStyle": "khayyam.subtype.fontStyle" },
@@ -246,7 +246,7 @@
       },
       "origin": "proposed",
       "identity": "A Type named in a type position, whose category and origin this file does not state.",
-      "appliesTo": "The parent Type of a Variable Type declaration and a Type name in a Capsule or Abstraction composition (modules/computer/khayyam/khayyam.md, Capsule declarations).",
+      "appliesTo": "The parent Type of a Variable Type declaration and a Type name in a Capsule or Abstraction composition (modules-plugable/mind/language/programming/khayyam/khayyam.md, Capsule declarations).",
       "implementedBy": "grammar-scope",
       "scopes": ["entity.name.type.khayyam"],
       "attributes": { "color": "khayyam.type-reference.color", "fontStyle": "khayyam.type-reference.fontStyle" }
@@ -329,7 +329,7 @@
       },
       "origin": "proposed",
       "identity": "A quoted literal that is not an inclusion's file URI.",
-      "appliesTo": "No form in the current grammar. The language has no string literal - human-facing text is a value a method writes into an influenced variable (modules/computer/khayyam/khayyam.md, Self-Documenting Code and Naming). The role exists so a quoted form has no unstyled fallback if one is added.",
+      "appliesTo": "No form in the current grammar. The language has no string literal - human-facing text is a value a method writes into an influenced variable (modules-plugable/mind/language/programming/khayyam/khayyam.md, Self-Documenting Code and Naming). The role exists so a quoted form has no unstyled fallback if one is added.",
       "implementedBy": "grammar-scope",
       "scopes": ["string.quoted.double.khayyam"],
       "attributes": { "color": "khayyam.string.color", "fontStyle": "khayyam.string.fontStyle" },
@@ -343,7 +343,7 @@
         "statement": "A form the language does not admit. This language's own root, and one of the two roles the warm band belongs to."
       },
       "origin": "proposed",
-      "identity": "A bare number, which the language does not admit: values are wrapped in named Capsules and a magic number is refused (modules/computer/khayyam/khayyam.md, No primitive types).",
+      "identity": "A bare number, which the language does not admit: values are wrapped in named Capsules and a magic number is refused (modules-plugable/mind/language/programming/khayyam/khayyam.md, No primitive types).",
       "appliesTo": "A numeric literal standing where no Type names it.",
       "implementedBy": "grammar-scope",
       "scopes": ["invalid.illegal.numeric.khayyam"],
