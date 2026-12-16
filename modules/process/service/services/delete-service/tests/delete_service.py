@@ -6,9 +6,13 @@ import unittest
 from importlib import import_module
 from pathlib import Path
 
+BUDGET_SECONDS = 10
+
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'modules').is_dir())
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
+from modules.process.scheduler.primitive.weight import Weight_Normal
+
 Registry = import_module('modules.process.service.services.register-service.registry').Registry
 Delete_Service = import_module('modules.process.service.services.delete-service.delete_service').Delete_Service
 
@@ -16,6 +20,9 @@ Delete_Service = import_module('modules.process.service.services.delete-service.
 class Service:
     def GetServiceIdentifier(self):
         return 'target'
+
+    def GetWeight(self):
+        return Weight_Normal
 
 
 class Request:
