@@ -7,7 +7,7 @@ TOP = next(path for path in Path(__file__).resolve().parents if (path / 'modules
 sys.path.insert(0, str(TOP))
 from importlib import import_module
 
-from modules.process.scheduler.primitive.invocation import current_weight, invoke_service
+from modules.process.scheduler.invocation import current_weight, invoke_service
 from modules.process.scheduler.primitive.weight import Weight_Normal, Weight_Low
 
 Registry = import_module("modules.process.service.services.register-service.registry").Registry

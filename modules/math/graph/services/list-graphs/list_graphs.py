@@ -2,7 +2,7 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 
-from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.invocation import service_invocation
 from modules.process.scheduler.primitive.weight import Weight_Normal
 from dataclasses import dataclass
 import hashlib

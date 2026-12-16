@@ -26,7 +26,7 @@ def instrument_importance(source: str, class_name: str) -> str:
     imports = {(node.module, alias.name) for node in tree.body if isinstance(node, ast.ImportFrom)
                for alias in node.names if alias.asname is None}
     needed = [
-        ("modules.process.scheduler.primitive.invocation", "service_invocation"),
+        ("modules.process.scheduler.invocation", "service_invocation"),
         ("modules.process.scheduler.primitive.weight", "Weight_Normal"),
     ]
     additions = [f"from {module} import {name}{newline}" for module, name in needed

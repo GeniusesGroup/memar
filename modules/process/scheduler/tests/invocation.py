@@ -8,9 +8,9 @@ sys.path.insert(0, str(TOP))
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier, Event, Thread
 
-from modules.process.scheduler.primitive.priority_scheduler import PriorityScheduler
+from modules.process.scheduler.priority_scheduler import PriorityScheduler
 
-from modules.process.scheduler.primitive.invocation import current_weight, invoke_service, service_invocation, use_scheduler
+from modules.process.scheduler.invocation import current_weight, invoke_service, service_invocation, use_scheduler
 from modules.process.scheduler.primitive.weight import Weight_Normal, Weight_TimeSensitive, Weight_Low
 
 

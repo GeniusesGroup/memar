@@ -2,7 +2,7 @@
 from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import wraps
-from modules.process.scheduler.primitive.priority_scheduler import PriorityScheduler
+from modules.process.scheduler.priority_scheduler import PriorityScheduler
 
 from modules.process.scheduler.primitive.weight import checked_weight
 
