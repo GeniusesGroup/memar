@@ -167,5 +167,24 @@ class UpdatePythonService(unittest.TestCase):
         self.assertEqual(error.code, 'InvalidTarget')
 
 
+    def test_service_invocation_preserves_importance_and_is_idempotent(self):
+        source = "from __future__ import annotations\n\nclass Example:\n    def Invoke(self, request):\n        return request\n"
+        first, error = self.update(source, ())
+        self.assertIsNone(error)
+        updated = first.GetUpdatedPythonSource()
+        self.assertIn("def GetWeight(self):", updated)
+        self.assertIn("@service_invocation", updated)
+        self.assertIn("return Weight_Normal", updated)
+        second, error = self.update(updated, ())
+        self.assertIsNone(error)
+        self.assertEqual(second.GetUpdatedPythonSource(), updated)
+
+    def test_service_preserves_custom_weight(self):
+        source = "class Example:\n    def GetWeight(self):\n        return 9\n    def Invoke(self, request):\n        return request\n"
+        response, error = self.update(source, ())
+        self.assertIsNone(error)
+        self.assertIn("return 9", response.GetUpdatedPythonSource())
+        self.assertNotIn("return Weight_Normal", response.GetUpdatedPythonSource())
+
 if __name__ == '__main__':
     unittest.main()

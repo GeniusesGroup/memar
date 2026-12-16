@@ -4,6 +4,9 @@
 
 from __future__ import annotations
 
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
+
 from dataclasses import dataclass
 from importlib import import_module
 
@@ -60,6 +63,10 @@ class Delete_Service:
     def GetActionType(self) -> str:
         return 'write'
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, request: object):
         if self.response_type is None or self.response_codec is None or not callable(self.response_fields):
             return None, ValueError('Delete_Service requires its Response Type, Codec, and Fields composition')

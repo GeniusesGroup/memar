@@ -2,6 +2,9 @@
 # For license and copyright information please see the LEGAL file in the code repository
 """Register_Service — enroll one Service into the process registry store."""
 from __future__ import annotations
+
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
 from importlib import import_module
 from dataclasses import dataclass
 
@@ -63,6 +66,10 @@ class Register_Service:
     def GetActionType(self) -> str:
         return 'write'
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, request: object):
         service, service_error = _request_value(request, 'GetService')
         registration, registration_error = _request_value(request, 'GetServiceRegistration')

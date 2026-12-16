@@ -2,11 +2,18 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
+
 class Label_Overlap_Score:
 
     def __init__(self, to_labels) -> None:
         self._to_labels = to_labels
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, scope, text, preds, store, excluded, limit: int):
         query = {label.id: label for label in self._to_labels.to_labels(text)}
         if not query or limit <= 0:

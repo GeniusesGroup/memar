@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+
 import io
 import json
 import os
@@ -21,6 +22,7 @@ if str(TOP) not in sys.path:
 SERVICES = TOP / 'bundles' / 'memar' / 'services'
 if str(SERVICES) not in sys.path:
     sys.path.insert(0, str(SERVICES))
+from modules.process.scheduler.primitive.weight import Weight_Normal
 
 
 def _probe_run(args) -> int:
@@ -172,6 +174,9 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
         self.invocations = []
 
         class RegisteredService:
+            def GetWeight(inner_self):
+                return Weight_Normal
+
             def Invoke(inner_self, request):
                 self.invocations.append(request)
                 return 'response', None
@@ -181,6 +186,9 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
         class Registration:
             def GetServiceIdentifier(inner_self):
                 return b'S' * 16
+
+            def GetWeight(inner_self):
+                return Weight_Normal
 
             def GetActionType(inner_self):
                 return 'write'
@@ -199,6 +207,9 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
                 return True
 
         class Gate:
+            def GetWeight(inner_self):
+                return Weight_Normal
+
             def __init__(inner_self, response=None, error=None):
                 inner_self.response = response
                 inner_self.error = error
@@ -242,6 +253,9 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
             def GetTypeIdentifier(inner_self):
                 return inner_self.GetServiceIdentifier()
 
+            def GetWeight(inner_self):
+                return Weight_Normal
+
             def GetActionType(inner_self):
                 return 'write'
 
@@ -257,6 +271,9 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
         self.assertIsNone(error)
 
         class ReplacingGate:
+            def GetWeight(inner_self):
+                return Weight_Normal
+
             def Invoke(inner_self, request):
                 registry.delete(first)
                 registry.register_typed(metadata, replacement)
@@ -269,6 +286,48 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
         self.assertEqual(answer, 'first')
         self.assertEqual(calls, [('first', self.request)])
         self.assertIs(registry.get_by_id(identifier), replacement)
+
+    def test_admission_and_selected_service_use_their_own_registered_weights(self):
+        from modules.process.scheduler.primitive.invocation import current_weight, use_scheduler
+        from modules.process.scheduler.primitive.weight import Weight_TimeSensitive
+
+        seen = []
+
+        class Registration:
+            def GetServiceIdentifier(inner):
+                return b'S' * 16
+
+            def GetActionType(inner):
+                return 'write'
+
+            def GetWeight(inner):
+                return Weight_TimeSensitive
+
+        class Service:
+            def GetWeight(inner):
+                return Weight_TimeSensitive
+
+            def Invoke(inner, request):
+                self.assertEqual(current_weight(), Weight_TimeSensitive)
+                return 'response', None
+
+        class Selection:
+            def GetServiceRegistration(inner):
+                return Registration()
+
+            def GetService(inner):
+                return Service()
+
+        def schedule(weight, operation):
+            seen.append(weight)
+            return operation()
+
+        with use_scheduler(schedule):
+            answer, error = self.dispatch.invoke_admitted_registration(
+                Selection(), self.request, self.identity,
+                admission_request=lambda *values: values, admission_service=self.gate)
+        self.assertEqual((answer, error), ('response', None))
+        self.assertEqual(seen, [Weight_Normal, Weight_TimeSensitive])
 
     def test_denial_and_admission_error_do_not_invoke_the_selected_service(self) -> None:
         class Denied:

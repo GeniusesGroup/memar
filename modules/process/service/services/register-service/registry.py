@@ -7,6 +7,9 @@ from copy import deepcopy
 from dataclasses import dataclass
 from threading import RLock
 
+from modules.process.scheduler.primitive.invocation import service_weight
+from modules.process.scheduler.primitive.weight import checked_weight
+
 
 @dataclass
 class _RegisteredService:
@@ -22,6 +25,7 @@ class _Registration_Metadata:
     request_type: object
     response_type: object
     error_type: object
+    weight: object
 
     def GetServiceIdentifier(self):
         return deepcopy(self.service_identifier)
@@ -34,6 +38,9 @@ class _Registration_Metadata:
 
     def GetResponseType(self):
         return deepcopy(self.response_type)
+
+    def GetWeight(self):
+        return deepcopy(self.weight)
 
     def GetErrorType(self):
         return deepcopy(self.error_type)
@@ -52,11 +59,12 @@ class Registry:
         identifier = _service_identity(service_or_metadata)
         if not identifier:
             raise ValueError('service does not provide GetServiceIdentifier')
+        service_weight(service_or_metadata)
         self._add(_RegisteredService(service_or_metadata, None, identifier))
 
     def register_typed(self, metadata: object, service: object) -> None:
         values = tuple(_metadata_value(metadata, getter) for getter in (
-            'GetServiceIdentifier', 'GetActionType', 'GetRequestType', 'GetResponseType', 'GetErrorType',
+            'GetServiceIdentifier', 'GetActionType', 'GetRequestType', 'GetResponseType', 'GetErrorType', 'GetWeight',
         ))
         if any(value is None for value in values):
             raise ValueError('Service_Registration metadata must be complete')
@@ -70,6 +78,8 @@ class Registry:
         service_action = _service_action(service)
         if service_action is None or not _actions_match(snapshot.action_type, service_action):
             raise ValueError('registered ActionType must match the Service')
+        if checked_weight(snapshot.weight) != service_weight(service):
+            raise ValueError('registered weight must match the Service')
         self._add(_RegisteredService(service, snapshot, snapshot.service_identifier))
 
     def _add(self, entry: _RegisteredService) -> None:

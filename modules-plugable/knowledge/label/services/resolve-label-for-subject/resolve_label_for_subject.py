@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from importlib import import_module
@@ -67,6 +70,10 @@ class Resolve_Label_For_Subject:
     def summary(self) -> str:
         return 'Resolve Label for Subject'
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, request: Label_Resolve_For_Subject_Request) -> tuple[Label_Resolve_For_Subject_Response | None, Exception | None]:
         try:
             subject = request.GetSubjectIdentifier()

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
 from importlib import import_module
 from machine.console import fail
 set_priority = import_module('modules-plugable.identity.thing.priority.services.set-priority.set_priority').set_priority
@@ -27,6 +30,10 @@ class Set_Priority:
     def summary(self) -> str:
         return 'Set Priority'
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         if not thing or word is None:
             fail(f'service {SET_IDENTIFIER} needs thing and word')
@@ -52,6 +59,10 @@ class Read_Priority:
     def summary(self) -> str:
         return 'Read Priority'
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         if not thing:
             fail(f'service {READ_IDENTIFIER} needs thing')

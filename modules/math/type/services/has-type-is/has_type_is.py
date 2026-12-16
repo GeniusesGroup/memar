@@ -2,6 +2,9 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
+
 from dataclasses import dataclass
 from importlib import import_module
 from typing import Any
@@ -49,6 +52,10 @@ class Has_Type_Is:
     def __init__(self, graph: Any) -> None:
         self.graph = graph
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, request: Has_Type_Is_Request) -> tuple[Has_Type_Is_Response | None, Exception | None]:
         try:
             identifier = request.GetIdentifier()

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
 from dataclasses import dataclass
 from typing import Any
 from importlib import import_module
@@ -85,6 +88,10 @@ class List_Edges_By_Endpoint:
     def summary(self) -> str:
         return 'List Edges by Endpoint'
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, request: List_Edges_By_Endpoint_Request) -> tuple[List_Edges_By_Endpoint_Response | None, Exception | None]:
         request_identifiers_valid = False
         graph = self.graph

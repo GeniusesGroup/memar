@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from modules.process.scheduler.primitive.weight import Weight_Normal
+
 
 @dataclass(frozen=True)
 class Service_Registration:
@@ -15,6 +17,7 @@ class Service_Registration:
     request_type: Any
     response_type: Any
     error_type: Any
+    weight: Any = Weight_Normal
 
     def GetServiceIdentifier(self):
         return self.service_identifier
@@ -27,6 +30,9 @@ class Service_Registration:
 
     def GetResponseType(self):
         return self.response_type
+
+    def GetWeight(self):
+        return self.weight
 
     def GetErrorType(self):
         return self.error_type

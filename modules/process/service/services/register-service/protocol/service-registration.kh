@@ -3,10 +3,12 @@
 tp Observer_Service_Identifier in "modules/process/service/protocol/identifier.observers.kh"
 tp Observer_ActionType in "modules/process/service/protocol/action.observers.kh"
 tp Type in "modules/math/type/protocol/type.kh"
+tp Observer_Weight in "modules/process/scheduler/protocol/weight.observers.kh"
 
 tp Service_Registration ab {
     Observer_Service_Identifier
     Observer_ActionType
+    Observer_Weight
 }
 
 tp GetRequestType mt (Service_Registration) () (Type)

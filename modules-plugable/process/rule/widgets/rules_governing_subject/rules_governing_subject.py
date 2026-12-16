@@ -2,6 +2,9 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
+
 from dataclasses import dataclass
 from importlib import import_module
 from typing import Any
@@ -175,6 +178,10 @@ class Rules_Governing_Subject:
         except Exception as refused:
             return None, Rules_Governing_Subject_Handler_Error(refused)
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(
         self,
         request: List_Rule_Identifiers_Governing_Subject_Request,

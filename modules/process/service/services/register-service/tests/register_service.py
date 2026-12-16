@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+
 TIER = 'unit'
 BUDGET_SECONDS = 60
 import sys
@@ -10,6 +11,7 @@ from pathlib import Path
 
 TOP = next(p for p in Path(__file__).resolve().parents if (p / 'modules').is_dir())
 sys.path.insert(0, str(TOP))
+from modules.process.scheduler.primitive.weight import Weight_Normal
 sys.dont_write_bytecode = True
 
 Registry = import_module('modules.process.service.services.register-service.registry').Registry
@@ -55,6 +57,9 @@ class Registration:
     def GetServiceIdentifier(self):
         return self.service_identifier
 
+    def GetWeight(self):
+        return Weight_Normal
+
     def GetActionType(self):
         return self.action_type
 
@@ -91,6 +96,9 @@ class _Face:
 
     def GetTypeIdentifier(self):
         return self._service_identifier
+
+    def GetWeight(self):
+        return Weight_Normal
 
     def GetActionType(self):
         return 'read'

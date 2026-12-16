@@ -14,7 +14,7 @@ tp Summary mt (Service) () (str) {
 }
 
 tp Overview mt (Service) () (str) {
-    CharacterRun_From.FromCharacterRun("A Service exposes its Type_Identifier as Service_Identifier and composes handlers, action type, importance, and lifecycle. Process may invoke the same Service concurrently; every Service realization must be safe for overlapping calls, and synchronization of shared state is part of that realization.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A Service exposes its Type_Identifier as Service_Identifier and composes handlers, action type, importance, and lifecycle. The Service's Weight applies to invocation regardless of execution location. Process may invoke the same Service concurrently; every Service realization must be safe for overlapping calls, and synchronization of shared state is part of that realization.")(str, VoidError)
 }
 
 tp UserActionNote mt (Service) () (str) {

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
 from importlib import import_module
 from typing import Any
 
@@ -50,6 +53,10 @@ class _Registered_Graph_Service:
     def GetActionType(self):
         return _metadata_value(self.__registration, 'GetActionType', 'action_type')
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, request: object):
         value = getattr(request, 'value', request)
         if not isinstance(value, self.__request_type):

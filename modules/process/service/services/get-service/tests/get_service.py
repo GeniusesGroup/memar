@@ -2,6 +2,7 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 
+
 import sys
 import unittest
 from importlib import import_module
@@ -10,6 +11,7 @@ from pathlib import Path
 
 TOP = next(path for path in Path(__file__).resolve().parents if (path / 'modules').is_dir())
 sys.path.insert(0, str(TOP))
+from modules.process.scheduler.primitive.weight import Weight_Normal
 sys.dont_write_bytecode = True
 
 Registry = import_module('modules.process.service.services.register-service.registry').Registry
@@ -39,6 +41,9 @@ class Service:
 
     def GetTypeIdentifier(self):
         return self.identifier
+
+    def GetWeight(self):
+        return Weight_Normal
 
     def GetActionType(self):
         return 'read'

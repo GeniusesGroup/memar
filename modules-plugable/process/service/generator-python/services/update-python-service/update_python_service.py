@@ -2,6 +2,9 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
+
 import ast
 import textwrap
 from dataclasses import dataclass
@@ -95,12 +98,21 @@ def _method_signature(method: ast.FunctionDef) -> tuple[str, str | None]:
 
 
 def _existing_method_matches(existing: ast.stmt, required: ast.FunctionDef) -> bool:
-    if not isinstance(existing, ast.FunctionDef) or existing.decorator_list:
+    if not isinstance(existing, ast.FunctionDef):
+        return False
+    if existing.decorator_list and not (existing.name == 'Invoke' and len(existing.decorator_list) == 1
+                                        and isinstance(existing.decorator_list[0], ast.Name)
+                                        and existing.decorator_list[0].id == 'service_invocation'):
         return False
     positional = (*existing.args.posonlyargs, *existing.args.args)
     if not positional or positional[0].arg != 'self':
         return False
     return _method_signature(existing) == _method_signature(required)
+
+
+_instrument_importance = import_module(
+    'modules-plugable.process.service.generator-python.services.update-python-service.importance'
+).instrument_importance
 
 
 def update_python_service_source(source: str, class_name: str, method_declarations: tuple[str, ...]) -> str:
@@ -139,7 +151,7 @@ def update_python_service_source(source: str, class_name: str, method_declaratio
                 f'existing method {method.name!r} is not a matching plain instance method')
 
     if not missing:
-        return source
+        return _instrument_importance(source, class_name)
 
     lines = source.splitlines(keepends=True)
     newline = '\r\n' if '\r\n' in source else '\n'
@@ -181,7 +193,7 @@ def update_python_service_source(source: str, class_name: str, method_declaratio
         ast.parse(updated)
     except (SyntaxError, ValueError) as error:
         raise Error_Python_Service_InvalidMethodDeclaration(f'generated method declarations are not valid in the target class: {error}') from error
-    return updated
+    return _instrument_importance(updated, class_name)
 
 
 class Update_Python_Service:
@@ -196,6 +208,10 @@ class Update_Python_Service:
     def summary(self) -> str:
         return 'Update Python Service methods from the required declarations'
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, request: object):
         try:
             source = _read_text(request.GetPythonSource(), 'Python source')

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+
+from modules.process.scheduler.primitive.invocation import service_invocation
+from modules.process.scheduler.primitive.weight import Weight_Normal
 from modules.identity.identifier.spelling import parse
 from importlib import import_module
 from machine.console import fail
@@ -46,6 +49,10 @@ class Set_Status:
     def summary(self) -> str:
         return 'Set Status'
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         if word is None:
             fail(f'service {set_status_service.SERVICE_SET} needs thing and word')
@@ -70,6 +77,10 @@ class Read_Status:
     def summary(self) -> str:
         return 'Read Status'
 
+    def GetWeight(self):
+        return Weight_Normal
+
+    @service_invocation
     def Invoke(self, *, thing=None, word=None, project=None, only_from=None):
         store = _store_for(thing, project, self.opener, read_status_service.SERVICE_READ)
         try:

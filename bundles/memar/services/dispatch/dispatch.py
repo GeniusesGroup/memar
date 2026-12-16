@@ -11,6 +11,9 @@ from types import MappingProxyType
 from types import SimpleNamespace
 from typing import Any
 
+from modules.process.scheduler.primitive.invocation import invoke_service, service_weight
+from modules.process.scheduler.primitive.weight import checked_weight
+
 FIELDS = 'fields'
 RUNS = 'runs'
 CWD = 'cwd'
@@ -146,12 +149,18 @@ def invoke_admitted_registration(selected, request, identity, *, admission_reque
     service = _selected_value(selected, 'GetService')
     if service_identifier is None or action_type is None:
         raise Refused('the selected registration lacks its Service identifier or action')
+    weight = _selected_value(registration, 'GetWeight')
+    try:
+        if checked_weight(weight) != service_weight(service):
+            raise ValueError('registered weight must match the Service')
+    except (TypeError, ValueError) as error:
+        raise Refused(f'invalid Service importance: {error}') from error
     invoke = getattr(service, 'Invoke', None)
     if not callable(invoke):
         raise Refused('the selected Process Service does not provide Invoke')
 
     gate_request = admission_request(request, identity, service_identifier, action_type)
-    gate_response, gate_error = _service_result(admission_service.Invoke(gate_request), 'admission')
+    gate_response, gate_error = _service_result(invoke_service(admission_service, gate_request), 'admission')
     if gate_error is not None:
         return None, gate_error
     admitted = _selected_value(gate_response, 'IsAdmitted')
@@ -159,7 +168,7 @@ def invoke_admitted_registration(selected, request, identity, *, admission_reque
         return None, Refused('Process Rule admission did not admit this service call')
 
     # Invoke the same Service object whose registration facts formed the gate request.
-    return _service_result(invoke(request), 'registered Service')
+    return _service_result(invoke_service(service, request, weight=weight), 'registered Service')
 
 
 def _selected_value(value, name):
