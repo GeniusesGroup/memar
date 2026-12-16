@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Get_Postings in "modules-plugable/knowledge/text/likeness/services/postings/protocol/postings.kh"
+tp Get_Postings in "modules-plugable/mind/language/text/likeness/services/postings/protocol/postings.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Get_Postings) () (s String) {
-    CharacterRun_From.FromCharacterRun("Text")(s, VoidError)
+tp Domain mt (Get_Postings) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
 }
 
-tp Summary mt (self Get_Postings) () (s String) {
-    CharacterRun_From.FromCharacterRun("Lists the postings of one word")(s, VoidError)
+tp Summary mt (Get_Postings) () (str) {
+    CharacterRun_From.FromCharacterRun("Lists the postings of one word")(str, VoidError)
 }
 
-tp Overview mt (self Get_Postings) () (s String) {
-    CharacterRun_From.FromCharacterRun("Lists the postings of one label in one scope, each with its text, holder, and weight.")(s, VoidError)
+tp Overview mt (Get_Postings) () (str) {
+    CharacterRun_From.FromCharacterRun("Lists the postings of one label in one scope, each with its text, holder, and weight.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Get_Postings) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Get_Postings) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Get_Postings) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp DevActionNote mt (Get_Postings) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Begin_Renewal in "modules-plugable/knowledge/text/likeness/services/begin-renewal/protocol/begin-renewal.kh"
+tp Begin_Renewal in "modules-plugable/mind/language/text/likeness/services/begin-renewal/protocol/begin-renewal.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Begin_Renewal) () (s String) {
-    CharacterRun_From.FromCharacterRun("Text")(s, VoidError)
+tp Domain mt (Begin_Renewal) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
 }
 
-tp Summary mt (self Begin_Renewal) () (s String) {
-    CharacterRun_From.FromCharacterRun("Freezes one scope's counts for a renewal")(s, VoidError)
+tp Summary mt (Begin_Renewal) () (str) {
+    CharacterRun_From.FromCharacterRun("Freezes one scope's counts for a renewal")(str, VoidError)
 }
 
-tp Overview mt (self Begin_Renewal) () (s String) {
-    CharacterRun_From.FromCharacterRun("Takes the snapshot of one scope's counts that the signing of that pass uses, and freezes them so later keeps do not re-enter renewal.")(s, VoidError)
+tp Overview mt (Begin_Renewal) () (str) {
+    CharacterRun_From.FromCharacterRun("Takes the snapshot of one scope's counts that the signing of that pass uses, and freezes them so later keeps do not re-enter renewal.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Begin_Renewal) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Begin_Renewal) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Begin_Renewal) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp DevActionNote mt (Begin_Renewal) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

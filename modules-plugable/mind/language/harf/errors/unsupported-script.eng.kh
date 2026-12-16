@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Error_Harf_UnsupportedScript in "modules/computer/codec/harf/errors/unsupported-script.kh"
-tp str in "modules/computer/codec/string/primitive/str.kh"
+tp Error_Harf_UnsupportedScript in "modules-plugable/mind/language/harf/errors/unsupported-script.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
 tp Domain mt (Error_Harf_UnsupportedScript) () (str) {
     CharacterRun_From.FromCharacterRun("Harf")(str, VoidError)

@@ -2,7 +2,7 @@
 
 tp sequence in "modules/math/sequence/primitive/sequence.kh"
 tp Observer_Response in "modules/process/response/protocol/response.observers.kh"
-tp Observer_Response_Entry_Matches in "modules-plugable/knowledge/text/retrieval/services/entry-matches/protocol/response.observers.kh"
+tp Observer_Response_Entry_Matches in "modules-plugable/mind/language/text/retrieval/services/entry-matches/protocol/response.observers.kh"
 
 tp DeclaredAbstractions mt (Observer_Response_Entry_Matches) () (sequence) {
 	sequence.Append(Observer_Response)(sequence)

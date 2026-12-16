@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Has_Signature in "modules-plugable/knowledge/text/likeness/services/has-signature/protocol/has-signature.kh"
+tp Has_Signature in "modules-plugable/mind/language/text/likeness/services/has-signature/protocol/has-signature.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Has_Signature) () (s String) {
-    CharacterRun_From.FromCharacterRun("Text")(s, VoidError)
+tp Domain mt (Has_Signature) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
 }
 
-tp Summary mt (self Has_Signature) () (s String) {
-    CharacterRun_From.FromCharacterRun("Reports whether a scope keeps one signature")(s, VoidError)
+tp Summary mt (Has_Signature) () (str) {
+    CharacterRun_From.FromCharacterRun("Reports whether a scope keeps one signature")(str, VoidError)
 }
 
-tp Overview mt (self Has_Signature) () (s String) {
-    CharacterRun_From.FromCharacterRun("Reads one signature of one holder in one scope. The answer says whether that signature is kept.")(s, VoidError)
+tp Overview mt (Has_Signature) () (str) {
+    CharacterRun_From.FromCharacterRun("Reads one signature of one holder in one scope. The answer says whether that signature is kept.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Has_Signature) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Has_Signature) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Has_Signature) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp DevActionNote mt (Has_Signature) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }

@@ -2,7 +2,7 @@
 
 tp sequence in "modules/math/sequence/primitive/sequence.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
-tp Observer_Request_Get_Counts in "modules-plugable/knowledge/text/likeness/services/get-counts/protocol/request.observers.kh"
+tp Observer_Request_Get_Counts in "modules-plugable/mind/language/text/likeness/services/get-counts/protocol/request.observers.kh"
 
 tp DeclaredAbstractions mt (Observer_Request_Get_Counts) () (sequence) {
 	sequence.Append(Observer_Request)(sequence)

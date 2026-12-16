@@ -2,7 +2,7 @@
 
 tp sequence in "modules/math/sequence/primitive/sequence.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
-tp Observer_Request_Has_Signature in "modules-plugable/knowledge/text/likeness/services/has-signature/protocol/request.observers.kh"
+tp Observer_Request_Has_Signature in "modules-plugable/mind/language/text/likeness/services/has-signature/protocol/request.observers.kh"
 
 tp DeclaredAbstractions mt (Observer_Request_Has_Signature) () (sequence) {
 	sequence.Append(Observer_Request)(sequence)

@@ -11,7 +11,7 @@ TOP = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p 
 sys.dont_write_bytecode = True
 
 def _load():
-    path = TOP / 'modules-plugable' / 'knowledge' / 'text' / 'likeness' / 'services' / 'intern-term' / 'intern-term.py'
+    path = TOP / 'modules-plugable' / 'mind' / 'language' / 'text' / 'likeness' / 'services' / 'intern-term' / 'intern-term.py'
     spec = importlib.util.spec_from_file_location('term_intern', path)
     mod = importlib.util.module_from_spec(spec)
     assert spec.loader is not None

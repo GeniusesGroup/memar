@@ -19,15 +19,14 @@ def _load(path: Path, name: str):
     return mod
 
 class Terms_From_Text(unittest.TestCase):
-    """Process: Terms_From_Text — Fold, Lex_Source, Term_Intern."""
+    """Terms_From_Text folds text, selects retrieval candidates and interns them."""
 
     @classmethod
     def setUpClass(cls) -> None:
-        ir = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'lexical-models' / 'ir-words' / 'ir-words.py', 'ir_for_terms')
-        intern = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'likeness' / 'services' / 'intern-term' / 'intern-term.py', 'intern_for_terms')
-        widget = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'likeness' / 'widgets' / 'terms-from-text' / 'terms-from-text.py', 'terms_from_text_widget')
+        intern = _load(TOP / 'modules-plugable' / 'mind' / 'language' / 'text' / 'likeness' / 'services' / 'intern-term' / 'intern-term.py', 'intern_for_terms')
+        widget = _load(TOP / 'modules-plugable' / 'mind' / 'language' / 'text' / 'likeness' / 'widgets' / 'terms-from-text' / 'terms-from-text.py', 'terms_from_text_widget')
         cls.NoTerms = widget.NoTerms
-        cls.widget = widget.TermsFromText(ir.IRWordsModel(), intern.Intern())
+        cls.widget = widget.TermsFromText(intern.Intern())
 
     def test_persian_and_latin_surfaces_become_terms(self) -> None:
         terms = self.widget.from_text('Hello ساختار')
@@ -45,6 +44,18 @@ class Terms_From_Text(unittest.TestCase):
     def test_duplicate_surfaces_once(self) -> None:
         terms = self.widget.from_text('one one')
         self.assertEqual([term.surface for term in terms], ['one'])
+
+    def test_paired_script_surfaces_overlap(self) -> None:
+        terms = self.widget.from_text('甲乙丙 甲乙')
+        self.assertEqual([term.surface for term in terms], ['甲乙', '乙丙'])
+
+    def test_mixed_script_runs(self) -> None:
+        terms = self.widget.from_text('ab世界你 世界你ab')
+        self.assertEqual([term.surface for term in terms], ['ab世界你', '世界', '界你', 'ab'])
+
+    def test_length_policy(self) -> None:
+        terms = self.widget.from_text('a ' + 'b' * 40 + ' ' + 'c' * 41)
+        self.assertEqual([term.surface for term in terms], ['b' * 40])
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -2,17 +2,18 @@
 
 tp Type_Identifier in "modules/math/type/protocol/identifier.kh"
 tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Error in "modules/process/error/protocol/error.kh"
-tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
-tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Text_Field_Pred ab
 
-tp GetKey mt (self Text_Field_Pred) () (key Type_Identifier)
+tp GetKey mt (Text_Field_Pred) () (key Type_Identifier)
 
-tp GetExclude mt (self Text_Field_Pred) () (exclude Boolean)
+tp GetExclude mt (Text_Field_Pred) () (bool)
 
-tp GetValueCount mt (self Text_Field_Pred) () (count NumberOfElement)
+tp GetValueCount mt (Text_Field_Pred) () (count NumberOfElement)
 
-tp GetValueAt mt (self Text_Field_Pred) (position Container_ElementIndex) (value Identifier, err Error)
+tp GetValueAt mt (Text_Field_Pred) (position ElementIndex) (value Identifier, err)

@@ -23,18 +23,17 @@ class Likeness_Ranker(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        ir = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'lexical-models' / 'ir-words' / 'ir-words.py', 'ir_lr')
-        intern = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'likeness' / 'services' / 'intern-term' / 'intern-term.py', 'intern_lr')
-        to_labels = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'likeness' / 'widgets' / 'terms-from-text' / 'terms-from-text.py', 'ttl_lr')
-        sign = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'likeness' / 'services' / 'sign-text' / 'sign-text.py', 'sign_lr')
-        rank = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'likeness' / 'services' / 'rank-likeness' / 'rank-likeness.py', 'rank_lr')
-        store_mod = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'likeness' / 'services' / 'likeness_memory_store.py', 'store_lr')
-        ranker_mod = _load(TOP / 'modules-plugable' / 'knowledge' / 'text' / 'likeness' / 'widgets' / 'likeness-ranker' / 'likeness-ranker.py', 'ranker_lr')
+        intern = _load(TOP / 'modules-plugable' / 'mind' / 'language' / 'text' / 'likeness' / 'services' / 'intern-term' / 'intern-term.py', 'intern_lr')
+        to_labels = _load(TOP / 'modules-plugable' / 'mind' / 'language' / 'text' / 'likeness' / 'widgets' / 'terms-from-text' / 'terms-from-text.py', 'ttl_lr')
+        sign = _load(TOP / 'modules-plugable' / 'mind' / 'language' / 'text' / 'likeness' / 'services' / 'sign-text' / 'sign-text.py', 'sign_lr')
+        rank = _load(TOP / 'modules-plugable' / 'mind' / 'language' / 'text' / 'likeness' / 'services' / 'rank-likeness' / 'rank-likeness.py', 'rank_lr')
+        store_mod = _load(TOP / 'modules-plugable' / 'mind' / 'language' / 'text' / 'likeness' / 'services' / 'likeness_memory_store.py', 'store_lr')
+        ranker_mod = _load(TOP / 'modules-plugable' / 'mind' / 'language' / 'text' / 'likeness' / 'widgets' / 'likeness-ranker' / 'likeness-ranker.py', 'ranker_lr')
         cls.store = store_mod.Likeness_Memory_Store()
         cls.store.put('scope', 'h1', 't1', ['shared', 'word'])
         cls.store.put('scope', 'h2', 't2', ['other'])
         cls.ranker = ranker_mod.Likeness_Ranker(
-            to_labels.TermsFromText(ir.IRWordsModel(), intern.Intern()),
+            to_labels.TermsFromText(intern.Intern()),
             sign.sign,
             rank.Likeness_Rank(),
             counts=cls.store,

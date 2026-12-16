@@ -2,8 +2,8 @@
 
 tp Service in "modules/process/service/protocol/service.kh"
 tp EventListener in "modules/process/event/protocol/event-listener.kh"
-tp Observer_Request_Likeness_Compact in "modules-plugable/knowledge/text/likeness/services/compact-likeness/protocol/request.observers.kh"
-tp Observer_Response_Likeness_Compact in "modules-plugable/knowledge/text/likeness/services/compact-likeness/protocol/response.observers.kh"
+tp Observer_Request_Likeness_Compact in "modules-plugable/mind/language/text/likeness/services/compact-likeness/protocol/request.observers.kh"
+tp Observer_Response_Likeness_Compact in "modules-plugable/mind/language/text/likeness/services/compact-likeness/protocol/response.observers.kh"
 
 tp Likeness_Compact ab {
 	Service
