@@ -1,3 +1,4 @@
+// Develop Khayyam Language.Lexical in modules-plugable/mind/language/programming/khayyam/ and keep this toolchain scanner aligned with it.
 import type { Fault, RefusalReason } from "./sr.ts";
 
 /** The sole keyword that opens a Type declaration. */
@@ -69,7 +70,7 @@ export function scan(source: string): ScanResult {
   /** A fault that ends with its own line: it is reported, and the scan resumes at
    *  the next line. The language terminates every construct a line carries with
    *  that line's break - a declaration, and a statement inside a method body the
-   *  same way (modules/computer/khayyam/khayyam.md, Declaration separator) - so the rest of
+   *  same way (modules-plugable/mind/language/programming/khayyam/khayyam.md, Declaration separator) - so the rest of
    *  that line is part of what was not understood, and the next line is the first
    *  place reading can go on. */
   const faultOnLine = (reason: RefusalReason, at: number, text: string): void => {

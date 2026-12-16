@@ -16,6 +16,7 @@ modules:
   - bundles.memar.services.machine.resident_startup
   - bundles.memar.services.memory.errors.errors
   - bundles.memar.services.memory.memory
+  - bundles.memar.services.view.materialize
   - bundles.memar.services.resident.resident
   - bundles.memar.services.resident.services.serve
   - bundles.memar.services.resident.services.gateway
@@ -45,8 +46,7 @@ modules:
   - bundles.memar_adaptor.cli.call_names
   - bundles.memar_adaptor.cli.handler
   - bundles.memar_adaptor.cli.router
-  - modules.process.service.primitive.call_name
-  - modules.process.service.errors.call_name
+  - bundles.memar.services.dispatch.call_names
   - bundles.memar_adaptor.cli.services.khayyam_inspect
   - bundles.memar_adaptor.cli.services.khayyam_validate
   - bundles.memar_adaptor.fs.errors.errors
@@ -69,6 +69,7 @@ modules:
   - bundles.memar_adaptor.git.services._git_records
   - bundles.memar_adaptor.git.services._index
   - bundles.memar_adaptor.git.services._lock
+  - bundles.memar_adaptor.git.services._objects
   - bundles.memar_adaptor.git.services._record
   - bundles.memar_adaptor.git.services._run
   - bundles.memar_adaptor.git.services._staged
@@ -130,11 +131,16 @@ modules:
   - modules-plugable.math.graph.address
   - modules-plugable.math.graph.errors.errors
   - modules-plugable.math.graph.graph
+  - modules.math.graph.catalog
+  - modules.math.graph._entries
+  - modules.math.graph.graph
+  - modules.math.graph.services.list-edges-by-endpoint.list_edges_by_endpoint
+  - modules.math.graph.services.list-graphs.list_graphs
+  - modules.math.graph.services.register_services
   - modules-plugable.math.graph.scoped_store
   - modules-plugable.math.graph.side_structural
-  - modules-plugable.computer.memory.lockable.lockable
-  - modules-plugable.computer.memory.lockable.protocol.lockable
   - modules-plugable.computer.memory.record.errors.errors
+  - modules-plugable.computer.memory.record._entries
   - modules-plugable.computer.memory.record.record
   - modules-plugable.computer.memory.view.errors.errors
   - modules-plugable.computer.memory.view.view
@@ -227,7 +233,6 @@ modules:
   - modules-plugable.knowledge.label.status.services.status_of_thing
   - modules-plugable.knowledge.label.status.widgets.status.status
   - modules-plugable.knowledge.module-skeleton.services.module_ensure_folders
-  - modules-plugable.knowledge.text.lexical-models.ir-words.ir-words
   - modules-plugable.knowledge.text.likeness.services.likeness_memory_store
   - modules-plugable.knowledge.text.likeness.services.rank-likeness.rank-likeness
   - modules-plugable.knowledge.text.likeness.widgets.likeness-keeper.likeness-keeper
@@ -288,10 +293,7 @@ modules:
   - modules-plugable.management.timeline.widgets.conversation.conversation
   - modules-plugable.management.timeline.widgets.conversation.services.latest
   - modules-plugable.management.timeline.widgets.conversation.services.post
-  - modules.computer.lexer.services.lex-source.lex-source
-  - modules.computer.memory.conformance.conformance
-  - modules.computer.memory.store.errors.errors
-  - modules.computer.memory.store.protocol.store
+  - modules.mind.language.services.lexer.lexer
   - modules.computer.memory.volatile.volatile
   - modules.computer.software.edges.manifest.services.bundle_modules
   - modules.computer.software.edges.manifest.services.preferences
@@ -333,25 +335,25 @@ modules:
   - modules.knowledge.label.services.detach-label.detach_label
   - modules.knowledge.label.services.nearest-labels.nearest_labels
   - modules.knowledge.label.widgets.resolve-label.resolve_label
-  - modules.knowledge.text.errors.bytes
-  - modules.knowledge.text.errors.edit
-  - modules.knowledge.text.errors.structure
-  - modules.knowledge.text.primitive.corpus_source
-  - modules.knowledge.text.primitive.section
-  - modules.knowledge.text.primitive.word
-  - modules.knowledge.text.services.text_find
-  - modules.knowledge.text.services.text_search
-  - modules.knowledge.text.services.text_write
-  - modules.knowledge.text.services.corpus
-  - modules.knowledge.text.services.file_text
-  - modules.knowledge.text.services.fold-text.fold-text
-  - modules.knowledge.text.services.header_text
-  - modules.knowledge.text.services.index
-  - modules.knowledge.text.services.text_bytes_check
-  - modules.knowledge.text.services.text-check.text_check
-  - modules.knowledge.text.services.text-distance.text_distance
-  - modules.knowledge.text.services.text_edit
-  - modules.knowledge.text.services.text_line_ending_rule
+  - modules.mind.language.text.errors.bytes
+  - modules.mind.language.text.errors.edit
+  - modules.mind.language.text.errors.structure
+  - modules.mind.language.text.primitive.corpus_source
+  - modules.mind.language.text.primitive.section
+  - modules.mind.language.text.primitive.word
+  - modules.mind.language.text.services.text_find
+  - modules.mind.language.text.services.text_search
+  - modules.mind.language.text.services.text_write
+  - modules.mind.language.text.services.corpus
+  - modules.mind.language.text.services.file_text
+  - modules.mind.language.text.services.fold-text.fold-text
+  - modules.mind.language.text.services.header_text
+  - modules.mind.language.text.services.index
+  - modules.mind.language.text.services.text_bytes_check
+  - modules.mind.language.text.services.text-check.text_check
+  - modules.mind.language.text.services.text-distance.text_distance
+  - modules.mind.language.text.services.text_edit
+  - modules.mind.language.text.services.text_line_ending_rule
   - modules-plugable.knowledge.text.likeness.widgets.terms-from-text.terms-from-text
   - modules.management
   - modules-plugable.management.task.labels.acts.Answer
@@ -366,12 +368,16 @@ modules:
   - modules.management.timeline.services.timeline_files
   - modules.management.timeline.services.timeline-place.timeline_place
   - modules.process.rule.services.find-rules.find_rules
-  - modules.process.service.primitive.declaration
-  - modules.process.service.service
+  - bundles.memar_adaptor.cli.legacy.declaration
+  - bundles.memar_adaptor.cli.service
   - modules.process.error.labels.software_error
   - modules.process.error.labels.error_raised_by
-  - modules.process.service.composition
-  - modules.process.service.primitive.registry
+  - modules.process.service.services.register-service.composition
+  - modules.process.service.services.register-service.registration
+  - modules.process.service.services.register-service.register_service
+  - modules.process.service.services.register-service.registry
+  - modules-plugable.process.service.generator-python.errors.errors
+  - modules-plugable.process.service.generator-python.services.update-python-service.update_python_service
   - modules.process.test.services.test_scratch
   - resident.services.serve
   - bundles.memar_adaptor.git.services._blob_cache
@@ -399,6 +405,18 @@ modules:
   - modules.identity.identifier.spelling
   - modules.knowledge.label.labels.Label
   - modules.knowledge.label.labels.label_of
+  - modules.mind.system.labels.OpenSystem
+  - modules.mind.system.labels.ClosedSystem
+  - modules.mind.system.labels.IsolatedSystem
+  - modules.mind.system.labels.GoalSeekingSystem
+  - modules.mind.system.labels.PurposefulSystem
+  - modules.mind.modeling.labels.OpenLoopModel
+  - modules.mind.modeling.labels.ClosedLoopModel
+  - modules.mind.modeling.labels.StateVariable
+  - modules.mind.modeling.labels.RateVariable
+  - modules.mind.modeling.labels.AuxiliaryVariable
+  - modules.mind.modeling.labels.AcquiredData
+  - modules.mind.modeling.labels.ExploratoryData
   - modules-plugable.management.task.labels.acts.Act
   - modules.management.task
   - modules.management.task.edges.task.relation
@@ -407,8 +425,8 @@ modules:
   - modules.knowledge.content.services.provenance.graph_types
   - modules.knowledge.content.services.provenance.provenance
   - modules.knowledge.label.edges.label-allowed.relation
-  - modules.knowledge.text.primitive.text_item
-  - modules.knowledge.text.primitive.text_link
-  - modules.knowledge.text.primitive.text_section
-  - modules.knowledge.text.primitive.text_span
+  - modules.mind.language.text.primitive.text_item
+  - modules.mind.language.text.primitive.text_link
+  - modules.mind.language.text.primitive.text_section
+  - modules.mind.language.text.primitive.text_span
   - modules.management.timeline.services.timeline_types
