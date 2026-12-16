@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Scope in "modules/math/type-scope/protocol/scope.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp Flow_Context in "modules/process/control-flow/protocol/flow-context.kh"
+
+tp Flow_Scope ab {
+    Scope
+}
+// Invokes the scope in the supplied execution. An inactive or foreign
+// context returns an error without invoking the scope.
+tp RunScope mt (Flow_Scope) (Flow_Context) (Error)

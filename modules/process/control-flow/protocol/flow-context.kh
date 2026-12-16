@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Flow_ExecutionID in "modules/process/control-flow/protocol/flow-execution-id.kh"
+
+tp Flow_Context ab
+tp GetFlowExecutionID mt (Flow_Context) () (Flow_ExecutionID)

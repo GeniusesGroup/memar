@@ -1,5 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp RuntimePanicRecovery cp {
+tp Error in "modules/process/error/protocol/error.kh"
+tp Flow_Context in "modules/process/control-flow/protocol/flow-context.kh"
 
-}
+tp Panic_Recovery ab
+tp Recover mt (Panic_Recovery) (Flow_Context, Error) (Error)

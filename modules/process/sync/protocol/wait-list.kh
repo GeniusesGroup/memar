@@ -2,11 +2,10 @@
 
 tp Error in "modules/process/error/protocol/error.kh"
 tp Signed in "modules/math/number/protocol/signed.kh"
-tp err in "modules/process/error/primitive/err.kh"
 
 tp Wait_List ab
-tp AddToWaitList mt (Wait_List) (Signed) (err)
+tp AddToWaitList mt (Wait_List) (Signed) (Error)
 
-tp NotifyWaitList mt (Wait_List) (Signed) (err)
+tp NotifyWaitList mt (Wait_List) (Signed) (Error)
 
 tp Wait mt (Wait_List) () (Signed, Error)

@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp Flow_Scope in "modules/process/control-flow/protocol/flow-scope.kh"
+tp Flow_Context in "modules/process/control-flow/protocol/flow-context.kh"
+tp Panic_Recovery in "modules/process/control-flow/protocol/panic-recovery.kh"
+
+// Installs the boundary for this execution. An inactive or foreign context
+// returns an error without invoking the scope or installing a boundary.
+tp WithPanicRecovery mt (Flow_Context) (Flow_Scope, Panic_Recovery) (Error)

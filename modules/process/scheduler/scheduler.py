@@ -8,9 +8,12 @@ from threading import Condition, RLock, Thread, current_thread
 from time import monotonic
 from types import GeneratorType
 from weakref import WeakSet
+from importlib import import_module
 
 from modules.process.scheduler.primitive.execution_state import Execution_State
 from modules.process.scheduler.primitive.weight import checked_weight
+
+flow = import_module("modules.process.control-flow.flow")
 
 Execution_Ready = Execution_State.Ready
 Execution_Assigned = Execution_State.Assigned
@@ -397,6 +400,7 @@ class Generator_Execution(Execution):
         super().__init__()
         self._iterator = iterator
         self._result = None
+        self._flow_context = flow.Flow_Context()
 
     def GetResult(self):
         return self._result
@@ -419,7 +423,8 @@ class Generator_Worker:
         start = self._clock()
         try:
             while True:
-                yielded = next(execution._iterator)
+                with flow._activate(execution._flow_context):
+                    yielded = next(execution._iterator)
                 if yielded is not None:
                     if not callable(getattr(yielded, "IsReady", None)):
                         raise TypeError("A yield must be a wait condition or a safe point")
@@ -430,6 +435,16 @@ class Generator_Worker:
         except StopIteration as finished:
             execution._result = finished.value
             return Execution_Completed, None
+        except flow._Panic as panic:
+            if panic.context is not execution._flow_context:
+                raise
+            execution._failure = panic.cause
+            return Execution_Failed, None
+        except flow._Halt as halt:
+            if halt.context is not execution._flow_context:
+                raise
+            execution._failure = flow.HaltedExecution("Execution halted")
+            return Execution_Failed, None
         except Exception as error:
             execution._failure = error
             return Execution_Failed, None

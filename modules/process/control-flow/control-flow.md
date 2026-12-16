@@ -43,6 +43,19 @@ A realization must preserve the observable dependency between the decision and i
 ### Halt
 A halt ends the enclosing execution without its ordinary continuation. It is a flow decision. An error occurrence alone does not require a halt. Which errors justify termination and which observations or recovery are available depend on the execution and runtime contracts. A runtime may expose diagnostics without making them the definition of a halt.
 
+### Panic and recovery
+[Panic](protocol/panic.kh) transfers a declared error to the nearest dynamically enclosing [recovery boundary](protocol/panic-boundary.kh) in the same execution. A successful transfer never returns to the panic site. The error result of the operation can report failure to initiate the transfer. Without a boundary the execution terminates with the panic cause.
+
+The [Flow_Scope](protocol/flow-scope.kh) exposes invocation through RunScope. The boundary drives it with the same [Flow_Context](protocol/flow-context.kh) that identifies the current execution's dynamic chain. Ordinary completion and ordinary errors leave through the boundary unchanged. On panic, the boundary is removed before it invokes [Recover](protocol/panic-recovery.kh) with the context and cause. Successful recovery continues after the boundary. An error returned by the handler propagates as an ordinary error. A panic in the handler reaches the next enclosing boundary. A direct Halt bypasses recovery and cannot resume the halted execution.
+
+The context belongs to one execution and cannot be used concurrently by another. Its Flow_ExecutionID identifies that execution across suspension. The runtime binds the context to the live continuation and validates that binding against the current execution on invocation. An observed ID alone grants no authority to use a context. RunScope, WithPanicRecovery, Panic and Halt reject an inactive or foreign context as an ordinary invocation error before changing control flow. A successful panic transfer never returns. A separately submitted execution receives its own context.
+
+The boundary follows the execution across suspension and reassignment. It cannot catch a panic from another execution sharing a Worker or from an asynchronously submitted child. Recovery neither retries work nor reverses its effects. A realization must distinguish an observed terminal cause from a worker whose stop cannot be confirmed.
+
+The historical Flow note questioned implicit exception transfer when explicit error results suffice. Ordinary fallible operations retain explicit error paths. A panic boundary is an explicit opt-in for abnormal transfer, with its scope and handler visible at the call site. The performance concern remains a measurement question for each realization.
+
+The [Python realization](flow.py) drives generator scopes and handlers. The scheduler activates the context only while advancing its execution. A generator can suspend within a boundary and resume on another worker. Ordinary Python exceptions are not caught by the panic boundary. Other execution substrates must supply their own binding and transfer mechanism.
+
 ### Repetition
 Repetition combines a body with decisions to continue or leave it. A collection owns the meaning and order of traversal. Its iteration contract determines when a reported error stops traversal. Other forms of repetition can supply their own conditions and targets.
 
@@ -66,7 +79,7 @@ Use Scope for the body, Boolean for a truth value and a domain-specific name for
 
 Material implication belongs to [Boolean](../../math/boolean/protocol/implies.kh). It relates truth values and does not drive execution. Use Iteration for collection traversal and Halt for abrupt termination. A jump target and a scope are distinct concepts, even when a realization uses a jump to enter a scope.
 
-Branch, Block and CodeBlock introduce competing names for that boundary, while Label suggests a jump target. Use Error for the error occurrence. A runtime's panic or recovery mechanism needs its own contract before it can be treated as a general flow operation.
+Branch, Block and CodeBlock introduce competing names for that boundary, while Label suggests a jump target. Use Error for the error occurrence. Panic and Recover name the scoped transfer and handling contracts described above. Halt ends the execution without entering a recovery boundary.
 
 ## The Relations
 A decision drives a scope. A conditional pair relates two decisions over one condition. The receiver supplies the condition for domain-specific branches. A halt ends the execution within which the other decisions operate.
@@ -74,4 +87,4 @@ A decision drives a scope. A conditional pair relates two decisions over one con
 Event delivery addresses listeners. Delivery changes the recipient's behavior under its own contract and does not by itself transfer the caller's continuation. Blocking and waiting are described by their execution and synchronization contracts. [Process Scheduler](../scheduler/scheduler.md) owns assignment and resumption.
 
 ## Topics to Be Developed Here
-The consequences of an abrupt halt for observation and recovery require a runtime contract. The choice of error capabilities that justify termination remains open. The library does not prescribe a universal recovery operation.
+The choice of error capabilities that justify termination and the diagnostics available after a halt remain open. Recovery applies to scoped panic transfer. It does not restart a halted execution.

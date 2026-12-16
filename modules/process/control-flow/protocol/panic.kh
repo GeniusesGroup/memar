@@ -1,1 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Error in "modules/process/error/protocol/error.kh"
+tp Flow_Context in "modules/process/control-flow/protocol/flow-context.kh"
+
+// Transfers the cause to the nearest boundary. Returns an error only when
+// the context is inactive or belongs to another execution.
+tp Panic mt (Flow_Context) (Error) (Error)

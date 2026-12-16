@@ -65,7 +65,7 @@ An available synchronization primitive for excluding other activities from a sha
 **Node.** It has an independent lifecycle and failure cases (contention, timeout, expiry, release), and supplies a synchronization primitive that multiple domains can use. It is a mechanism, not a default concurrency policy; that distinction keeps its ownership in `sync` while leaving the decision to use it with Process.
 
 #### Concurrency
-Not a concept of this module, and already owned. [Concurrency Realization](../../computer/concurrency/concurrency.md) at `:11` names its own boundary in the first sentence of its abstract: "The *concept* — concurrency as a property of how a process's activities progress relative to each other, the escalating decision chain before any synchronization, the Worker/core distinction — is defined in [Process → Concurrency](../process.md#concurrency) and is not repeated here."
+Concurrency is a relationship among process activities, described in [Process → Concurrency](../process.md#concurrency). [Scheduling and Concurrency](../scheduler/concurrency.md) describes execution capacity and its relationship to this module's synchronization guarantees.
 
 **Node.** Refused: an equivalent concept exists, is defined elsewhere, and this module's reach begins after that concept's decision chain has been walked.
 
@@ -103,7 +103,7 @@ Three concerns a reader will expect here are owned elsewhere and this module doe
 
 **Keep `Lock`, `Locker`, and `ReadLocker` under `sync` as the concepts' intended home.** The present declarations are legacy residue and do not yet provide the generic keyed lock contract: a caller must identify protected state by both `Type_Identifier` and its `Identifier`, and acquire/release must be separate Process services with request and response protocols. The filesystem task consumes that shared contract; it does not define a private lock abstraction.
 
-**Refuse `Concurrency` as this module's name**, on [Concurrency Realization](../../computer/concurrency/concurrency.md)'s own statement at `:11` that the concept belongs to Process.
+Use Synchronization for this module's guarantees. [Process → Concurrency](../process.md#concurrency) describes the broader relationship among activities, including cases with no shared mutable state.
 
 **Refuse `Visibility`, `Publication`, and `Memory Order`.** `Visibility` is already two other things in this repository — behavioural visibility in Khayyam's naming discussion ([Khayyam](../../computer/khayyam/khayyam.md)). `Publication` is the research-publication sense at [`protocol.md:65`](../../knowledge/protocol/protocol.md) and [`protocol.md:143`](../../knowledge/protocol/protocol.md). `Memory Order` is one ecosystem's term for a strength this repository has never ruled on, and adopting the word would import the question of strength as though it were answered.
 
@@ -125,18 +125,18 @@ The module supplies points 2 and 3 as guarantees the method obtains, and **owns 
 ### What the documents already state
 Seven things are stated, and each is usable without extending the grammar.
 
-1. **The language has no dedicated concurrency keyword or scheduler declaration.** [Computer Concurrency](../../computer/concurrency/concurrency.md) provides the Async Type contracts. [Process Scheduler](../scheduler/scheduler.md) owns work assignment, and this module owns synchronization guarantees.
+1. **The language has no dedicated concurrency keyword or scheduler declaration.** [Scheduling and Concurrency](../scheduler/concurrency.md) provides the Async Type contracts. [Process Scheduler](../scheduler/scheduler.md) owns work assignment, and this module owns synchronization guarantees.
 2. **Concurrency safety requires a specified contract and a checking mechanism.** This module defines its synchronization guarantees; process-specific policy and tooling supply any additional safety analysis.
 3. **A Method declaration does not by itself bind to the Async Type.** The Async contracts do not by themselves establish a relation to a Method or scheduler. Any stronger execution promise needs an applicable contract.
 4. **A body-less method on a concrete capsule asks for an externally provided implementation.** [Khayyam → Body-bearing and body-less declarations](../../computer/khayyam/khayyam.md#body-bearing-and-body-less-declarations) at `:91` and [Type Method → Definition, call, and execution](../../computer/type-method/type-method.md#definition-call-and-execution) at `:80`. **This is the whole of what this module can express today.**
 5. **The language does not establish a cross-target by-reference convention for call positions.** The JavaScript target passes influencing positions as current values and influenced positions as cells ([The artifact of one unit](../../../bundles/khayyam/targets/js/target.md#the-artifact-of-one-unit)). Synchronization assumptions must come from the applicable runtime and memory contracts.
 6. **A method's contract includes the memory semantics of its inputs and outputs, and the term must be written.** [Memory](../../computer/memory/memory.md#copy-and-ownership-semantics-are-contract-members) at `:100`–`:102`, quoted above. This is the obligation that forces points 3 and 4 above to be stated rather than assumed.
-7. **The framework's own concurrency mechanics are libraries the runtime loads.** [Computer Concurrency](../../computer/concurrency/concurrency.md) owns the software substrate and [Process Scheduler](../scheduler/scheduler.md) owns assignment. So the realization of this module is the runtime's to supply, and a module that had to invent one would be inventing the runtime's subject.
+7. **The framework's concurrency mechanics are hosted by the execution environment.** [Scheduling and Concurrency](../scheduler/concurrency.md) describes the software substrate. [Process Scheduler](../scheduler/scheduler.md) owns assignment, and this module owns synchronization guarantees.
 
 ### What neither states, and what this module is therefore blocked on
 Four gaps, and the first one blocks the module's own protocol surface.
 
-**Which document states an indivisible, ordered step and its guarantee.** [Concurrency Realization](../../computer/concurrency/concurrency.md) at `:11` states that the substrate exposes synchronization primitives, while `sync` owns their contracts. Its current `Locker` declarations are too weak to specify a generic resource key or a lease lifecycle. The active task fills that gap in `sync`; the runtime realizes the resulting contract.
+**Which document states an indivisible, ordered step and its guarantee.** This module owns synchronization guarantees. [Scheduling and Concurrency](../scheduler/concurrency.md) describes the substrate that realizes them. The current Locker declarations still need a generic resource key and lease lifecycle.
 
 **Whether indivisibility and order may be stated on the same declaration, and whether an ordered step may be declared at all.** Nothing states that a provision carries contract terms. [Control Flow → Error Propagation](../control-flow/control-flow.md#error-propagation) requires every fallible operation to expose its error path as an ordinary named part of the call contract, and [Disregarded Error](../error/rules/disregarded-error/disregarded-error.md) requires that a failure be accounted for where the operation can see it, while prescribing no form of carriage at all; neither speaks to ordering, and both are protocols' requirements over a library rather than a grammar obligation ([Khayyam → The Grammar Refuses Protocol Semantics](../../computer/khayyam/khayyam.md)).
 
