@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Text_Tokens_By_Relation in "./text-tokens-by.kh"
-tp str in "modules/computer/codec/string/primitive/str.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
 tp Domain mt (Text_Tokens_By_Relation) () (str) {
     CharacterRun_From.FromCharacterRun("Text tokenization relation")(str, VoidError)
 }
 
 tp Summary mt (Text_Tokens_By_Relation) () (str) {
-    CharacterRun_From.FromCharacterRun("A relation connecting a source Text to token occurrences produced for a lexical model and source version")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A relation connecting a source Text to token occurrences for a concrete Lexer service and source version")(str, VoidError)
 }
 
 tp Overview mt (Text_Tokens_By_Relation) () (str) {
-    CharacterRun_From.FromCharacterRun("The relation preserves the source Text identity, source version, lexical model identity and ordered token occurrences. Each occurrence points to the exact-spelling Text identity and carries its own token ordinals, character start positions and retained legacy metrics.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The relation preserves the source Text identity, source version, concrete Lexer service identity and ordered token occurrences. Each occurrence points to the exact-spelling Text identity and carries its own token ordinals, character start positions and retained legacy metrics.")(str, VoidError)
 }
 
 tp UserActionNote mt (Text_Tokens_By_Relation) () (str) {
-    CharacterRun_From.FromCharacterRun("Different lexical models or source versions can have separate tokenization results for the same Text identity.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Different concrete Lexers or source versions can have separate tokenization results for the same Text identity.")(str, VoidError)
 }
 
 tp DevActionNote mt (Text_Tokens_By_Relation) () (str) {
-    CharacterRun_From.FromCharacterRun("This abstraction states the relation data only. It does not tokenize text, resolve a tokenizer, or compute token metrics.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The concrete Lexer identity and source version must determine the complete token-producing behavior, including preprocessing. A change affecting tokens requires a new service identity for this relation. This relation does not tokenize text or compute metrics.")(str, VoidError)
 }

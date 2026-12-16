@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Token_Identifier in "modules/mind/token/protocol/identifier.kh"
+tp Token_Identifier in "modules/mind/language/token/protocol/identifier.kh"
 
 tp Observer_Token_Identifier ab
 

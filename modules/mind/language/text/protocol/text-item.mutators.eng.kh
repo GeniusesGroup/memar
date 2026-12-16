@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Mutator_Text_Item in "modules/mind/language/text/protocol/text-item.mutators.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Mutator_Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Mutator_Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("Changes of an item: its name, its value, its links, and through Mutator_Text_Items its sub-items")(str, VoidError)
+}
+
+tp Overview mt (Mutator_Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("A change leaves every other node as it was, so that an encoding keeps the bytes of the nodes that did not change. A position out of range returns Text_Error_Structure_Position and changes nothing; an append cannot be out of range. Insert accepts the positions 0 to the count, replace and remove 0 to the count less one. The item at a position is the same node whether it is read by GetItemAt or reached by GetEditableItemAt. Setting the value of an item clears its links unless they are set again.")(str, VoidError)
+}
+
+tp UserActionNote mt (Mutator_Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Mutator_Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

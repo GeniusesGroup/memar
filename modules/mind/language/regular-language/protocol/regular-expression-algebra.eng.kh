@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Regular_Expression_Algebra in "./regular-expression-algebra.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Regular_Expression_Algebra) () (str) {
+    CharacterRun_From.FromCharacterRun("A constructor algebra over one finite ordinal alphabet [0,m), whose symbols can represent any chosen finite symbol domain. It creates the classical formal regular-expression terms EmptyLanguage, Epsilon, Literal, Union, Concatenate, and KleeneStar, each with a denotation over the same alphabet. CreateLiteral returns err for a symbol outside [0,m). Union and Concatenate return err when either operand's alphabet cardinality differs from m. KleeneStar returns err when its operand's alphabet cardinality differs from m. A resource-related err means construction could not be completed, not that the mathematical result is undefined. The mathematical constructor is total on compatible inputs; no numeric resource ceiling is defined here.")(str, VoidError)
+}
+tp Summary mt (Regular_Expression_Algebra) () (str) {
+    CharacterRun_From.FromCharacterRun("Constructs classical regular expressions over one finite ordinal alphabet.")(str, VoidError)
+}
+tp Overview mt (Regular_Expression_Algebra) () (str) {
+    CharacterRun_From.FromCharacterRun("Constructors preserve the requested finite acyclic term, including operand order and repeated operands. All operands and results use the same alphabet mapping. Cardinality mismatches return err; equal cardinality cannot establish that the caller used the same mapping. The empty alphabet is allowed: EmptyLanguage and Epsilon remain defined, while CreateLiteral cannot receive an in-range symbol. There is no text parser, escaping, range constructor, complement constructor, or engine-specific extension. A range over any finite alphabet is expressed as a finite union of Literal expressions.")(str, VoidError)
+}
+tp UserActionNote mt (Regular_Expression_Algebra) () (str) {
+    CharacterRun_From.FromCharacterRun("Use the same alphabet mapping for every operand and the resulting expression.")(str, VoidError)
+}
+tp DevActionNote mt (Regular_Expression_Algebra) () (str) {
+    CharacterRun_From.FromCharacterRun("No parse, compilation, or matching algorithm is required by this mathematical construction contract.")(str, VoidError)
+}

@@ -1,0 +1,20 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Regular_Language in "./regular-language.kh"
+tp Regular_Language_Symbol in "../primitive/regular-language-symbol.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Regular_Expression ab {
+    Regular_Language
+}
+
+tp IsEmptyLanguageTerm mt (Regular_Expression) () (bool)
+tp IsEpsilonTerm mt (Regular_Expression) () (bool)
+tp IsLiteralTerm mt (Regular_Expression) () (bool)
+tp IsUnionTerm mt (Regular_Expression) () (bool)
+tp IsConcatenationTerm mt (Regular_Expression) () (bool)
+tp IsKleeneStarTerm mt (Regular_Expression) () (bool)
+tp GetOperandAt mt (Regular_Expression) (position NumberOfElement) (Regular_Expression, err)
+tp GetLiteral mt (Regular_Expression) () (Regular_Language_Symbol, err)

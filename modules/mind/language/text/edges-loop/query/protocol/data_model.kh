@@ -1,13 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Observer_Text in "modules/knowledge/text/protocol/text.observers.kh"
+tp Observer_Text in "modules/mind/language/text/protocol/text.observers.kh"
+tp Observer_Query_Text in "modules/mind/language/text/edges-loop/query/protocol/query-text.observers.kh"
 tp Observer_User_Identifier in "modules/identity/user/protocol/identifier.observers.kh"
 tp Observer_Request_Identifier in "modules/process/request/protocol/identifier.observers.kh"
 tp Observer_Time_Request in "modules/process/time/protocol/request.observers.kh"
 
 tp TextQueryDataModel ab {
 	Observer_User_Identifier
-	Observer_Text
+	Observer_Query_Text
 	Observer_Request_Identifier
 	Observer_Time_Request
 }
@@ -22,7 +23,7 @@ import (
 
 	user_p "org/modules/identity/user/protocol"
 	// bm_p "modules/knowledge/modularity/protocol"
-	text_p "org/modules/knowledge/text/protocol"
+	text_p "org/modules/mind/language/text/protocol"
 )
 
 // TODO::: Is it a text or comment edge??

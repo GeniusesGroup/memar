@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Unresolved_Source_Spans in "./unresolved-source-spans.kh"
+
+tp Observer_Unresolved_Source_Spans ab
+
+tp Get__Unresolved_Source_Spans mt (Observer_Unresolved_Source_Spans) () (Unresolved_Source_Spans)

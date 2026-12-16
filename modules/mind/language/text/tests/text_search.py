@@ -14,8 +14,8 @@ import tempfile
 import unittest
 import unittest.mock
 
-search = import_module('modules.knowledge.text.services.text_search')
-find = import_module('modules.knowledge.text.services.text_find')
+search = import_module('modules.mind.language.text.services.text_search')
+find = import_module('modules.mind.language.text.services.text_find')
 reference = import_module('modules.knowledge.content.services.reference')
 project_find = import_module('modules.computer.software.services.project_find')
 

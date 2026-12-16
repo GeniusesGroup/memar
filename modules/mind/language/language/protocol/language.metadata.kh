@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Language in "modules/mind/language/language/protocol/language.kh"
+tp labels in "modules/knowledge/label/primitive/labels.kh"
+tp Label_Model in "modules/mind/modeling/labels/Model.kh"
+
+tp GetLabels mt (Language) () (labels) {
+    labels.WithLabel(Label_Model)(labels)
+}

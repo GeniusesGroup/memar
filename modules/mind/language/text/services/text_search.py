@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules/knowledge/text/services/text_search.py — `memar text_search`: where in the checkout's content a term occurs.
+"""modules/mind/language/text/services/text_search.py — `memar text_search`: where in the checkout's content a term occurs.
 
 The corpus is the one `content_corpus` names — the whole checkout, less the
 companions a reader is not sent into and the folders the project does not own —
@@ -21,11 +21,11 @@ import argparse
 import re
 import sys
 from pathlib import Path
-from modules.knowledge.text.services.corpus import content_files
+from modules.mind.language.text.services.corpus import content_files
 from modules.knowledge.content.services.reference import content_root, read_text
 
 def describe(verbs):
-    from modules.knowledge.text.primitive.corpus_source import CorpusSource
+    from modules.mind.language.text.primitive.corpus_source import CorpusSource
     from modules.computer.software.services.project_find import add_project_flags
     parser = verbs.add_parser('search', help='regex search the content of the checkout', description="Print where in the content each PATTERN, a regular expression matched in any case, occurs.\nOne pattern prints each matching line as path:line:text; several print each file that\nholds all of them as path:all-matched. A path that begins with the records branch, or that\nlies in a task folder, is a task's record: what that task wrote, never a ruling.\nWhat is read is chosen with --from; what of the tasks could not be read is said on\nstandard error. To rank sections by how alike they are to a text, use `memar text_find`.", formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('patterns', nargs='+')
@@ -34,7 +34,7 @@ def describe(verbs):
     return run
 
 def run(args: argparse.Namespace) -> None:
-    from modules.knowledge.text.primitive.corpus_source import CorpusSource
+    from modules.mind.language.text.primitive.corpus_source import CorpusSource
     from modules.computer.software.services.project_find import project_from_args
     project = project_from_args(args)
     context = getattr(args, 'context', None)
@@ -44,7 +44,7 @@ def run(args: argparse.Namespace) -> None:
                stderr=sys.stderr if context is None else context.stderr)
 
 def cmd_search(args: argparse.Namespace, root: Path, sources=None, *, stdout=None, stderr=None) -> None:
-    from modules.knowledge.text.primitive.corpus_source import CorpusSource
+    from modules.mind.language.text.primitive.corpus_source import CorpusSource
     stdout = sys.stdout if stdout is None else stdout
     stderr = sys.stderr if stderr is None else stderr
     chosen = CorpusSource.default() if sources is None else tuple(sources)

@@ -12,7 +12,7 @@ for _folder in (TOP, TOP / 'bundles' / 'memar', TOP / 'bundles' / 'memar' / 'ser
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 sys.dont_write_bytecode = True
-rule_module = import_module('modules.knowledge.text.services.text_line_ending_rule')
+rule_module = import_module('modules.mind.language.text.services.text_line_ending_rule')
 
 
 class LineEnding:

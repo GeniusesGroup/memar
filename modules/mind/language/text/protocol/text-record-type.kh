@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Text_Record_Type_Identifier in "./text-record-type-identifier.kh"
+
+tp Text_Record_Type ab {}
+
+tp GetIdentifier mt (Text_Record_Type) () (identifier Text_Record_Type_Identifier)

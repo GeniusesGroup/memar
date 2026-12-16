@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Observer_Unresolved_Source_Spans in "./unresolved-source-spans.observers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Observer_Unresolved_Source_Spans) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language / Lexer")(str, VoidError)
+}
+
+tp Summary mt (Observer_Unresolved_Source_Spans) () (str) {
+    CharacterRun_From.FromCharacterRun("Observes unresolved source intervals")(str, VoidError)
+}
+
+tp Overview mt (Observer_Unresolved_Source_Spans) () (str) {
+    CharacterRun_From.FromCharacterRun("Returns the ordered intervals not recognized as existing Signs. Their positions use the request source's CharacterRun coordinates; this observer returns no source text.")(str, VoidError)
+}

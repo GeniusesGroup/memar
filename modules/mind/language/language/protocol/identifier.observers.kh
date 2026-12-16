@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Language_Identifier in "modules/mind/language/protocol/identifier.kh"
+tp Language_Identifier in "modules/mind/language/language/protocol/identifier.kh"
 
 tp Observer_Language_Identifier ab
 
-tp GetLanguageIdentifier mt (Observer_Language_Identifier) () (Language_Identifier)
+tp Get__Language_Identifier mt (Observer_Language_Identifier) () (Language_Identifier)

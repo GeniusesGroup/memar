@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Character_Sign_Occurrences in "modules/mind/language/language/protocol/character-sign-occurrences.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Character_Sign_Occurrences) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language")(str, VoidError)
+}
+
+tp Summary mt (Character_Sign_Occurrences) () (str) {
+    CharacterRun_From.FromCharacterRun("An ordered collection of Sign occurrence results")(str, VoidError)
+}
+
+tp Overview mt (Character_Sign_Occurrences) () (str) {
+    CharacterRun_From.FromCharacterRun("GetOccurrenceAt returns the occurrence at a zero-based position in source order, or err for an out-of-range position. GetNumberOfElement returns the number of occurrences, including zero.")(str, VoidError)
+}

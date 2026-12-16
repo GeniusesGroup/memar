@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp Languages in "./languages.kh"
+
+tp Domain mt (Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language")(str, VoidError)
+}
+
+tp Summary mt (Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("An ordered collection of callable Language values")(str, VoidError)
+}
+
+tp Overview mt (Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("Get__Language_At returns the Language at a zero-based element index. An invalid index returns err. Order supplies the tie preference for identical Sign claims.")(str, VoidError)
+}
+
+tp UserActionNote mt (Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

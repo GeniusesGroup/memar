@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Character_Sign_Occurrence in "modules/mind/language/language/protocol/character-sign-occurrence.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Character_Sign_Occurrence) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language")(str, VoidError)
+}
+
+tp Summary mt (Character_Sign_Occurrence) () (str) {
+    CharacterRun_From.FromCharacterRun("One occurrence of an existing Sign in a source range")(str, VoidError)
+}
+
+tp Overview mt (Character_Sign_Occurrence) () (str) {
+    CharacterRun_From.FromCharacterRun("This result item carries an existing Sign_Identifier, a licensing Language_Identifier, the source and a start-inclusive, end-exclusive range in its CharacterRun. Repeated occurrences of one Sign remain separate collection elements. It has no independent identifier and does not duplicate the source surface. Recognition is implicit in the Lexer's response; `Recognized_Sign_Occurrence` would add no separate identity or property. A durable occurrence associated with an expression uses Expression_Sign_Occurrence. “Token” may be used informally for a processing unit, but a unit is a Sign occurrence here only when the Language profile recognizes it as an existing Sign; arbitrary model-internal chunks do not become Signs.")(str, VoidError)
+}

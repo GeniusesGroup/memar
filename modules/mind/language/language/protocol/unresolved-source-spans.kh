@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp FiniteContainer_NumberOfElement in "modules/math/container/protocol/cardinality.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp Unresolved_Source_Span in "./unresolved-source-span.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Unresolved_Source_Spans ab {
+    FiniteContainer_NumberOfElement
+}
+
+tp GetSpanAt mt (Unresolved_Source_Spans) (position NumberOfElement) (Unresolved_Source_Span, err)

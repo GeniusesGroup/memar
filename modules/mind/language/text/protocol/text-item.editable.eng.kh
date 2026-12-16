@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Item_Editable in "modules/mind/language/text/protocol/text-item.editable.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Item_Editable) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Item_Editable) () (str) {
+    CharacterRun_From.FromCharacterRun("An item that can be read and changed")(str, VoidError)
+}
+
+tp Overview mt (Text_Item_Editable) () (str) {
+    CharacterRun_From.FromCharacterRun("The item together with the mutators that change it; its sub-items are reached as editable items through GetEditableItemAt, so a change is reachable from the root a codec returns.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Item_Editable) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Item_Editable) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -1,14 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Error in "modules/process/error/protocol/error.kh"
-tp TextDurationDataModel in "modules/knowledge/text/edges/duration/protocol/data_model.kh"
-tp Text_Identifier in "modules/knowledge/text/protocol/identifier.kh"
+tp TextDurationDataModel in "modules/mind/language/text/edges/duration/protocol/data_model.kh"
+tp Text_Identifier in "modules/mind/language/text/protocol/identifier.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 tp TextDurationStorage ab
 
-tp Save mt (self TextDurationStorage) (dm TextDurationDataModel) (err Error)
+tp Save mt (TextDurationStorage) (dm TextDurationDataModel) (err)
 
-tp Get mt (self TextDurationStorage) (textID Text_Identifier) (dm TextDurationDataModel, err Error)
+tp Get mt (TextDurationStorage) (textID Text_Identifier) (dm TextDurationDataModel, err)
 
 // TODO(go-migrate):
 /*
@@ -17,7 +17,7 @@ package cdp
 import (
 	error_p "memar/process/error/protocol"
 
-	text_p "org/modules/knowledge/text/protocol"
+	text_p "org/modules/mind/language/text/protocol"
 )
 
 type StorageServices interface {

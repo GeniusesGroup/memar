@@ -1,11 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Contain_String_Character in "modules/computer/codec/string/protocol/contain-string-character.kh"
-tp Count_String_Character in "modules/computer/codec/string/protocol/count-string-character.kh"
-tp GetElement_String_Character in "modules/computer/codec/string/protocol/get-element-string-character.kh"
-tp Index_String_Character in "modules/computer/codec/string/protocol/index-string-character.kh"
-tp Iteration_String_Character in "modules/computer/codec/string/protocol/iteration-string-character.kh"
-tp Peek_String_Character in "modules/computer/codec/string/protocol/peek-string-character.kh"
+tp Contain_String_Character in "modules/mind/language/string/protocol/contain-string-character.kh"
+tp Count_String_Character in "modules/mind/language/string/protocol/count-string-character.kh"
+tp GetElement_String_Character in "modules/mind/language/string/protocol/get-element-string-character.kh"
+tp Index_String_Character in "modules/mind/language/string/protocol/index-string-character.kh"
+tp Iteration_String_Character in "modules/mind/language/string/protocol/iteration-string-character.kh"
+tp Peek_String_Character in "modules/mind/language/string/protocol/peek-string-character.kh"
 
 tp Accessor_String_Character ab {
     GetElement_String_Character

@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Observer_Response_Lexer in "modules/mind/language/lexer/protocol/response.observers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Observer_Response_Lexer) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language / Lexer")(str, VoidError)
+}
+
+tp Summary mt (Observer_Response_Lexer) () (str) {
+    CharacterRun_From.FromCharacterRun("Observes the Lexer Service response")(str, VoidError)
+}
+
+tp Overview mt (Observer_Response_Lexer) () (str) {
+    CharacterRun_From.FromCharacterRun("Its service-contract method is GetResponse and returns the complete Lexer_Response. Payload fields are observed on Lexer_Response, not through this service observer.")(str, VoidError)
+}

@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Text in "modules/mind/language/text/protocol/dt-text.kh"
+
+// A query is Text carried by the Text query edge; consumers reuse this Text-owned value.
+tp Query_Text ab {
+	Text
+}

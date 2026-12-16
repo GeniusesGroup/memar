@@ -8,8 +8,8 @@ import (
 	request_p "memar/process/request/protocol"
 	audit_time_p "memar/process/time/protocol"
 
-	language_p "org/modules/knowledge/language/protocol"
-	text_p "org/modules/knowledge/text/protocol"
+	language_p "org/modules/mind/language/protocol"
+	text_p "org/modules/mind/language/text/protocol"
 )
 
 // DataModel indicate the domain record data fields.

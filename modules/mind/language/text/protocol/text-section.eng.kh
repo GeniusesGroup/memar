@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Section in "modules/mind/language/text/protocol/text-section.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Section) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Section) () (str) {
+    CharacterRun_From.FromCharacterRun("A titled part of a text at a level, holding items and sub-sections")(str, VoidError)
+}
+
+tp Overview mt (Text_Section) () (str) {
+    CharacterRun_From.FromCharacterRun("Level 0 is the whole text and has no title; it is the root a codec returns, and is held only as the root. Its items are what comes before the first titled section. A section holds only sub-sections of a greater level, and a skipped level is allowed and kept as decoded; a section whose children break this is refused by the codec with Text_Error_Structure_NotEncodable.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Section) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Section) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Text_Identifier in "modules/knowledge/text/protocol/identifier.kh"
+tp Text_Identifier in "modules/mind/language/text/protocol/identifier.kh"
 tp W64 in "modules/math/number/primitive/w64.kh"
 
 tp BS_TextCitationNumber_Request ab
@@ -16,7 +16,7 @@ tp GetBackLinksNumber mt (BS_TextCitationNumber_Response) () (W64)
 package qrq_p
 
 import (
-	text_p "org/modules/knowledge/text/protocol"
+	text_p "org/modules/mind/language/text/protocol"
 )
 
 type BS_CitationsNumbers_Request interface {

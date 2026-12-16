@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Write_Text in "modules/knowledge/text/services/write-text/protocol/write-text.kh"
+tp Write_Text in "modules/mind/language/text/services/write-text/protocol/write-text.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Write_Text) () (s String) {
-    CharacterRun_From.FromCharacterRun("Text")(s, VoidError)
+tp Domain mt (Write_Text) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
 }
 
-tp Summary mt (self Write_Text) () (s String) {
-    CharacterRun_From.FromCharacterRun("Writes a whole text into a held text without damaging it")(s, VoidError)
+tp Summary mt (Write_Text) () (str) {
+    CharacterRun_From.FromCharacterRun("Writes a whole text into a held text without damaging it")(str, VoidError)
 }
 
-tp Overview mt (self Write_Text) () (s String) {
-    CharacterRun_From.FromCharacterRun("Writes the named text under the lock of the held text. Refuses with Text_Error_Edit_CreateNotAsked when the held text is absent and create was not asked, Text_Error_Edit_EmptyText, or Text_Error_Edit_NotUtf8. The answer is the size written and the identifier of the text written. Nothing is written on a refusal.")(s, VoidError)
+tp Overview mt (Write_Text) () (str) {
+    CharacterRun_From.FromCharacterRun("Writes the named text under the lock of the held text. Refuses with Text_Error_Edit_CreateNotAsked when the held text is absent and create was not asked, Text_Error_Edit_EmptyText, or Text_Error_Edit_NotUtf8. The answer is the size written and the identifier of the text written. Nothing is written on a refusal.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Write_Text) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Write_Text) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Write_Text) () (s String) {
-    CharacterRun_From.FromCharacterRun("Task 20261122-T164311Z-15448. The response carries Text_Identifier, the same observer Add_Has_Text takes.")(s, VoidError)
+tp DevActionNote mt (Write_Text) () (str) {
+    CharacterRun_From.FromCharacterRun("Task 20261122-T164311Z-15448. The response carries Text_Identifier, the same observer Add_Has_Text takes.")(str, VoidError)
 }

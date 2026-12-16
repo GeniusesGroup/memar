@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Regular_Language_Sequence in "./regular-language-sequence.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Regular_Language_Sequence) () (str) {
+    CharacterRun_From.FromCharacterRun("A finite sequence of ordinal symbols. GetNumberOfElement returns its length. GetSymbolAt returns the symbol at each position from zero to length minus one. A consuming language supplies the alphabet bound.")(str, VoidError)
+}
+tp Summary mt (Regular_Language_Sequence) () (str) {
+    CharacterRun_From.FromCharacterRun("A finite sequence over one ordinal alphabet.")(str, VoidError)
+}
+tp Overview mt (Regular_Language_Sequence) () (str) {
+    CharacterRun_From.FromCharacterRun("The empty sequence is valid and has length zero. GetSymbolAt returns err when position is outside the sequence. A sequence over an alphabet of size zero can only be empty.")(str, VoidError)
+}
+tp UserActionNote mt (Regular_Language_Sequence) () (str) {
+    CharacterRun_From.FromCharacterRun("Use one consistent mapping from your symbols to the ordinal alphabet.")(str, VoidError)
+}
+tp DevActionNote mt (Regular_Language_Sequence) () (str) {
+    CharacterRun_From.FromCharacterRun("This is a mathematical sequence value, independent of textual presentation, encoding, or storage representation.")(str, VoidError)
+}

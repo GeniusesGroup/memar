@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Module_Type_Identifier in "modules/knowledge/modularity/protocol/type-identifier.kh"
+tp Module_Identifier in "modules/knowledge/modularity/protocol/identifier.kh"
+
+tp Text_Record_Type_Identifier ab {
+    Module_Type_Identifier
+    Module_Identifier
+}

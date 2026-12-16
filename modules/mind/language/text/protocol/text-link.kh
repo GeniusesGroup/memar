@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp URI in "modules-plugable/net/uri/protocol/uri.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
+
+tp Text_Link ab {
+	Details
+}
+
+tp GetLocator mt (Text_Link) () (locator URI)

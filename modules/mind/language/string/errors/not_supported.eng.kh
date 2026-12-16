@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Stringer_Error_NotSupported in "modules/computer/codec/string/errors/not_supported.kh"
+tp Stringer_Error_NotSupported in "modules/mind/language/string/errors/not_supported.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Stringer_Error_NotSupported) () (s String) {
-    CharacterRun_From.FromCharacterRun("Stringer")(s, VoidError)
+tp Domain mt (Stringer_Error_NotSupported) () (str) {
+    CharacterRun_From.FromCharacterRun("Stringer")(str, VoidError)
 }
 
-tp Summary mt (self Stringer_Error_NotSupported) () (s String) {
-    CharacterRun_From.FromCharacterRun("Requested string conversion is not supported")(s, VoidError)
+tp Summary mt (Stringer_Error_NotSupported) () (str) {
+    CharacterRun_From.FromCharacterRun("Requested string conversion is not supported")(str, VoidError)
 }
 
-tp Overview mt (self Stringer_Error_NotSupported) () (s String) {
-    CharacterRun_From.FromCharacterRun("The realizing capsule exposes the Stringer method but does not provide the requested conversion or bound format. Return this refusal explicitly and preserve the retained value; do not return a successful empty or guessed result.")(s, VoidError)
+tp Overview mt (Stringer_Error_NotSupported) () (str) {
+    CharacterRun_From.FromCharacterRun("The realizing capsule exposes the Stringer method but does not provide the requested conversion or bound format. Return this refusal explicitly and preserve the retained value; do not return a successful empty or guessed result.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Stringer_Error_NotSupported) () (s String) {
-    CharacterRun_From.FromCharacterRun("Use a supported conversion binding or handle the refusal.")(s, VoidError)
+tp UserActionNote mt (Stringer_Error_NotSupported) () (str) {
+    CharacterRun_From.FromCharacterRun("Use a supported conversion binding or handle the refusal.")(str, VoidError)
 }
 
-tp DevActionNote mt (self Stringer_Error_NotSupported) () (s String) {
-    CharacterRun_From.FromCharacterRun("ToString and FromString can be supported independently. Presence of the method does not establish successful conversion for a particular format, calendar or option. This refusal is distinct from a supported parser refusing malformed input.")(s, VoidError)
+tp DevActionNote mt (Stringer_Error_NotSupported) () (str) {
+    CharacterRun_From.FromCharacterRun("ToString and FromString can be supported independently. Presence of the method does not establish successful conversion for a particular format, calendar or option. This refusal is distinct from a supported parser refusing malformed input.")(str, VoidError)
 }

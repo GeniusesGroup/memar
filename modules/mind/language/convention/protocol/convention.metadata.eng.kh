@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Convention in "modules/mind/language/convention/protocol/convention.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Convention) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language")(str, VoidError)
+}
+
+tp Summary mt (Convention) () (str) {
+    CharacterRun_From.FromCharacterRun("A repeatable regularity used by a Language profile")(str, VoidError)
+}
+
+tp Overview mt (Convention) () (str) {
+    CharacterRun_From.FromCharacterRun("A Convention identifies a repeatable regularity applicable to a Language, including sign recognition, expression structure, validity or interpretation. It may be explicit or tacit. Rule modules may govern a Convention through Rule_Governs_Subject. A concrete Lexer may apply recognition conventions.")(str, VoidError)
+}

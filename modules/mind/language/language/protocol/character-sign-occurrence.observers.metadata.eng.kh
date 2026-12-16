@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Observer_Character_Sign_Occurrence in "modules/mind/language/language/protocol/character-sign-occurrence.observers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Observer_Character_Sign_Occurrence) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language")(str, VoidError)
+}
+
+tp Summary mt (Observer_Character_Sign_Occurrence) () (str) {
+    CharacterRun_From.FromCharacterRun("Observes the source extent of a Sign occurrence")(str, VoidError)
+}
+
+tp Overview mt (Observer_Character_Sign_Occurrence) () (str) {
+    CharacterRun_From.FromCharacterRun("Provides start-inclusive and end-exclusive CharacterRun positions for the occurrence. The coordinates are relative to the source of the request that returned it.")(str, VoidError)
+}

@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
+tp Text_Item in "modules/mind/language/text/protocol/text-item.kh"
+
+tp Observer_Text_Items ab {
+	Details
+}
+
+tp GetItemCount mt (Observer_Text_Items) () (count NumberOfElement)
+
+tp GetItemAt mt (Observer_Text_Items) (position ElementIndex) (item Text_Item)

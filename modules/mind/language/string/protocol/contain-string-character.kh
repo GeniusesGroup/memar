@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Character in "modules/computer/codec/character/protocol/character.kh"
+tp Character in "modules/mind/language/character/protocol/character.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Contain_String_Character ab

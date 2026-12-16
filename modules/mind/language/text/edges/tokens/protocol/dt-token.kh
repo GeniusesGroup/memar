@@ -1,34 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Field_TextID in "modules/knowledge/text/protocol/dt-uuid.kh"
-tp W64 in "modules/math/number/primitive/w64.kh"
-
-tp Token ab {
-	Field_TextID
-}
-
-tp GetTokenOffsetInSentence mt (Token) () (W64)
-
-tp GetTokenOffsetInText mt (Token) () (W64)
-
-tp GetOffsetInSentence mt (Token) () (W64)
-
-tp GetOffsetInText mt (Token) () (W64)
-
-tp GetWeight mt (Token) () (W64)
-
-tp GetScoreInSentence mt (Token) () (W64)
-
-tp GetScoreInText mt (Token) () (W64)
-
-tp GetRankingScore mt (Token) () (W64)
+// Legacy Go migration note only. The active Text_Token elevation is token.kh;
+// the shared Token identity is owned by modules/mind/language/token.
 
 // TODO(go-migrate):
 /*
 package tokens_p
 
 import (
-	text_p "org/modules/knowledge/text/protocol"
+	text_p "org/modules/mind/language/text/protocol"
 )
 
 // Token store detail about a token in the text to index

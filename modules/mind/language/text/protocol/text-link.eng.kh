@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Link in "modules/mind/language/text/protocol/text-link.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Link) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Link) () (str) {
+    CharacterRun_From.FromCharacterRun("A reference inside a text to something that can be located")(str, VoidError)
+}
+
+tp Overview mt (Text_Link) () (str) {
+    CharacterRun_From.FromCharacterRun("A link has a locator, a URI, which names the thing referred to and, in its fragment, a part of it in the way that thing states. The words shown for it are the part of the item value between the start and the end that the item gives for the link; the link keeps no second copy of them. Reference and locator are not collapsed: a link is the locator of a reference. Two links are equal when their locators are equal by the comparison the URI domain offers, and their starts and ends are equal.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Link) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Link) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

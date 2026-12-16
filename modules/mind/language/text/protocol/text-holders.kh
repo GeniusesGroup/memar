@@ -1,12 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Error in "modules/process/error/protocol/error.kh"
-tp Text_Identifier in "modules/knowledge/text/protocol/identifier.kh"
-tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
-tp Container_ElementIndex in "modules/computer/adt/container/protocol/index.kh"
+tp Text_Identifier in "modules/mind/language/text/protocol/identifier.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 tp Text_Holders ab
 
-tp GetHolder mt (self Text_Holders) (position Container_ElementIndex) (id Text_Identifier, err Error)
+tp GetHolder mt (Text_Holders) (position ElementIndex) (id Text_Identifier, err)
 
-tp GetCount mt (self Text_Holders) () (count NumberOfElement)
+tp GetCount mt (Text_Holders) () (count NumberOfElement)

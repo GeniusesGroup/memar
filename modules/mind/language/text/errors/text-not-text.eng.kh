@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Error_NotText in "modules/mind/language/text/errors/text-not-text.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Error_NotText) () (str) {
+	CharacterRun_From.FromCharacterRun("knowledge/text")(str, VoidError)
+}
+
+tp Summary mt (Text_Error_NotText) () (str) {
+	CharacterRun_From.FromCharacterRun("the supplied Identifier is not a Text record")(str, VoidError)
+}
+
+tp Overview mt (Text_Error_NotText) () (str) {
+	CharacterRun_From.FromCharacterRun("The Resolve_Text_Identifier Widget method cannot return a typed Text_Identifier because the supplied generic Identifier is not classified by the canonical Text_Record_Type identity. The method does not read the Text value or modify the node.")(str, VoidError)
+}

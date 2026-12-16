@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Lexer in "modules/mind/language/lexer/protocol/lexer.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Lexer) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language")(str, VoidError)
+}
+
+tp Summary mt (Lexer) () (str) {
+    CharacterRun_From.FromCharacterRun("Recognizes Language Signs in character source")(str, VoidError)
+}
+
+tp Overview mt (Lexer) () (str) {
+    CharacterRun_From.FromCharacterRun("The request supplies callable Language profiles, a CharacterRun_Extent, Offset and Limit. The concrete Lexer reconciles their reported occurrences in source order before paging. Errors leave the result unusable. Changes to reconciliation behavior require a new service identity.")(str, VoidError)
+}

@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Regular_Language_Symbol in "./regular-language-symbol.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Regular_Language_Symbol) () (str) {
+    CharacterRun_From.FromCharacterRun("A formal ordinal symbol. A consuming language, expression or automaton supplies the alphabet bound m and requires the value to be in [0,m).")(str, VoidError)
+}
+tp Summary mt (Regular_Language_Symbol) () (str) {
+    CharacterRun_From.FromCharacterRun("An ordinal value representing one symbol of a finite alphabet.")(str, VoidError)
+}
+tp Overview mt (Regular_Language_Symbol) () (str) {
+    CharacterRun_From.FromCharacterRun("The ordinal has meaning only under the chosen alphabet mapping; it does not retain the identity or presentation of the source-domain symbol.")(str, VoidError)
+}
+tp UserActionNote mt (Regular_Language_Symbol) () (str) {
+    CharacterRun_From.FromCharacterRun("Map every element of the chosen finite alphabet bijectively to one ordinal and use that mapping consistently.")(str, VoidError)
+}
+tp DevActionNote mt (Regular_Language_Symbol) () (str) {
+    CharacterRun_From.FromCharacterRun("Every sequence, regular language, expression, and automaton over this alphabet must use the same bijection.")(str, VoidError)
+}

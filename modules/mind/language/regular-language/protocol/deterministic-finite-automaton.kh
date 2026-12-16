@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp Regular_Language in "./regular-language.kh"
+tp Regular_Language_Symbol in "../primitive/regular-language-symbol.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+tp Automaton_State in "../primitive/automaton-state.kh"
+
+tp Deterministic_Finite_Automaton ab {
+    Regular_Language
+}
+
+tp GetStateCount mt (Deterministic_Finite_Automaton) () (NumberOfElement)
+tp GetInitialState mt (Deterministic_Finite_Automaton) () (Automaton_State)
+tp IsAccepting mt (Deterministic_Finite_Automaton) (state Automaton_State) (bool)
+tp GetNextState mt (Deterministic_Finite_Automaton) (state Automaton_State, symbol Regular_Language_Symbol) (Automaton_State)

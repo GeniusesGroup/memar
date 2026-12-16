@@ -9,7 +9,7 @@ import (
 	audit_time_p "memar/process/time/protocol"
 
 	language_p "org/modules/mind/language/protocol"
-	text_p "org/modules/knowledge/text/protocol"
+	text_p "org/modules/mind/language/text/protocol"
 )
 
 // DataModel indicate the domain record data fields.

@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp FiniteContainer_NumberOfElement in "modules/math/container/protocol/cardinality.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp Character_Sign_Occurrence in "./character-sign-occurrence.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Character_Sign_Occurrences ab {
+    FiniteContainer_NumberOfElement
+}
+
+tp GetOccurrenceAt mt (Character_Sign_Occurrences) (position NumberOfElement) (Character_Sign_Occurrence, err)

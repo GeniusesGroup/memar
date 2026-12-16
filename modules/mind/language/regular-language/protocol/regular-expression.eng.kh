@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Regular_Expression in "./regular-expression.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Regular_Expression) () (str) {
+    CharacterRun_From.FromCharacterRun("A finite classical formal term over one finite ordinal alphabet. Its grammar is EmptyLanguage | Epsilon | Literal(a) | Union(r,s) | Concatenate(r,s) | KleeneStar(r), where a is one alphabet symbol. Its composed Regular_Language is the recursive denotation: empty set, singleton empty sequence, singleton one-symbol sequence, set union, sequence concatenation, and union of all finite repetitions including zero repetitions, respectively.")(str, VoidError)
+}
+tp Summary mt (Regular_Expression) () (str) {
+    CharacterRun_From.FromCharacterRun("A finite formal term denoting a regular formal language.")(str, VoidError)
+}
+tp Overview mt (Regular_Expression) () (str) {
+    CharacterRun_From.FromCharacterRun("Exactly one constructor predicate is true. GetOperandAt returns ordered children, with arities zero for empty language, epsilon and literal, two for union and concatenation, and one for star. An invalid position returns err. GetLiteral returns err for nonliteral terms. Algebra construction preserves the requested syntax even when terms denote the same language. Membership is inherited from Regular_Language.")(str, VoidError)
+}
+tp UserActionNote mt (Regular_Expression) () (str) {
+    CharacterRun_From.FromCharacterRun("Build expressions with the Regular_Expression_Algebra over one fixed finite alphabet.")(str, VoidError)
+}
+tp DevActionNote mt (Regular_Expression) () (str) {
+    CharacterRun_From.FromCharacterRun("Expression membership is whole-sequence membership inherited from Regular_Language.")(str, VoidError)
+}

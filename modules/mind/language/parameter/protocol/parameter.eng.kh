@@ -1,12 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Parameter in "modules/mind/learning/protocol/parameter.kh"
-tp str in "modules/computer/codec/string/primitive/str.kh"
+tp Parameter in "modules/mind/language/parameter/protocol/parameter.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
 tp Domain mt (Parameter) () (str) {
-	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("mind/language/parameter")(str, VoidError)
 }
 
 tp Name mt (Parameter) () (str) {
@@ -18,7 +18,7 @@ tp Summary mt (Parameter) () (str) {
 }
 
 tp Overview mt (Parameter) () (str) {
-	CharacterRun_From.FromCharacterRun("A Parameter is a special kind of Token elevated with membership in a Learning_Model_State. Black-box opacity is a limitation of particular neural implementations rather than an intrinsic property of Parameter: by principled modeling, a Parameter remains addressable via its Token_Identifier and structurally ready for transparent relation observation with zero runtime cost until observed.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("A Parameter is a special kind of Token elevated with membership in a Learning_Model_State. Black-box opacity is a limitation of particular neural implementations rather than an intrinsic property of Parameter: by principled modeling, a Parameter remains addressable via its Token_Identifier and may participate in explicit relation observation. An observer call has a cost when made; no claim is made here about the storage or maintenance cost of the modeled relations.")(str, VoidError)
 }
 
 tp UserActionNote mt (Parameter) () (str) {

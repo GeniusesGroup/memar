@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for `memar text_find` and the index it ranks, in `modules/knowledge/text/services/text_find.py` and `modules/knowledge/text/services/index.py`.
+"""Tests for `memar text_find` and the index it ranks, in `modules/mind/language/text/services/text_find.py` and `modules/mind/language/text/services/index.py`.
 
-    python modules/knowledge/text/tests/text_find.py
+    python modules/mind/language/text/tests/text_find.py
 
 The subject is the retrieval of proposal v3, sections 10.1 to 10.4: sections of the checkout's
 content ranked by word similarity to a query, for what no normative-references list reaches.
@@ -56,8 +56,8 @@ SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
-from modules.knowledge.text.services.text_find import INFORMATIVE, find_lines
-from modules.knowledge.text.services.index import build
+from modules.mind.language.text.services.text_find import INFORMATIVE, find_lines
+from modules.mind.language.text.services.index import build
 _m_content_section = plugable_load('computer.codec.markdown.services.content_section')
 by_anchor = _m_content_section.by_anchor
 section_hash = _m_content_section.section_hash
@@ -197,7 +197,7 @@ class Command(unittest.TestCase):
 class Index(unittest.TestCase):
 
     def test_the_index_is_built_in_memory_and_its_docstring_carries_the_todo(self) -> None:
-        text = (SCRIPTS.parent.parent / 'modules' / 'knowledge' / 'text' / 'services' / 'index.py').read_text(encoding='utf-8')
+        text = (SCRIPTS.parent.parent / 'modules' / 'mind' / 'language' / 'text' / 'services' / 'index.py').read_text(encoding='utf-8')
         self.assertIn('TODO(when the Memar server exists)', text)
         self.assertIn('20261016-T135247Z-15464', text)
         self.assertNotIn('pickle', text)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""modules/knowledge/text/services/index.py — the index `memar text_find` ranks: the sections of the checkout's content, scored by word similarity.
+"""modules/mind/language/text/services/index.py — the index `memar text_find` ranks: the sections of the checkout's content, scored by word similarity.
 
 **The corpus is the one `content_corpus` names**, the same as `search`'s, so no verb sees a narrower
 or a wider world than the verb beside it. Its units are each Markdown section, from its heading to
@@ -49,7 +49,7 @@ import time
 from collections import Counter
 from pathlib import Path, PurePath, PurePosixPath
 from typing import NamedTuple
-from modules.knowledge.text.services.corpus import content_files
+from modules.mind.language.text.services.corpus import content_files
 from modules.knowledge.content.services.reference import read_text
 _m_content_get_section = plugable_load('computer.codec.markdown.services.content_get_section')
 outline = _m_content_get_section.outline
@@ -246,7 +246,7 @@ def _task_reads(root: Path, kept: dict[str, Kept] | None) -> tuple[list[tuple[st
 
 def build(root: Path, sources=None) -> Index:
     """The index of the corpus of the checkout at ROOT, of the SOURCES named (`CorpusSource`; the default ones without), read now, or checked now against what `keep()` kept."""
-    from modules.knowledge.text.primitive.corpus_source import CorpusSource
+    from modules.mind.language.text.primitive.corpus_source import CorpusSource
     chosen = CorpusSource.default() if sources is None else tuple(sources)
     kept = None if _kept is None else _kept.setdefault(root.resolve(), {})
     units: list[Unit] = []

@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Regular_Language in "./regular-language.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Regular_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("A regular formal language is a regular set of finite symbol sequences over one finite ordinal alphabet [0,m). A Regular_Language value denotes exactly a set accepted by a deterministic finite automaton. GetAlphabetSize returns m. Contains tests the entire supplied sequence and returns err for a symbol outside [0,m) or when membership cannot be computed.")(str, VoidError)
+}
+tp Summary mt (Regular_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("A regular set of finite sequences over one ordinal alphabet.")(str, VoidError)
+}
+tp Overview mt (Regular_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("Every member is a whole finite sequence, not a substring or prefix match. The alphabet symbols need not be characters or text units, and the abstraction makes no encoding or normalization choice. A formal language may be empty, finite, or infinite.")(str, VoidError)
+}
+tp UserActionNote mt (Regular_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("Use a finite sequence over the same ordinal alphabet.")(str, VoidError)
+}
+tp DevActionNote mt (Regular_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("The implementation must denote a regular formal language; the abstraction exposes no storage format and prescribes no membership algorithm or numeric resource ceiling.")(str, VoidError)
+}

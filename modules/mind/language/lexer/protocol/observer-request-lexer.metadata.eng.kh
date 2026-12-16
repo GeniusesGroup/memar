@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Observer_Request_Lexer in "modules/mind/language/lexer/protocol/request.observers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Observer_Request_Lexer) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language / Lexer")(str, VoidError)
+}
+
+tp Summary mt (Observer_Request_Lexer) () (str) {
+    CharacterRun_From.FromCharacterRun("Observes the Lexer service's request")(str, VoidError)
+}
+
+tp Overview mt (Observer_Request_Lexer) () (str) {
+    CharacterRun_From.FromCharacterRun("Returns the Lexer_Request containing the source extent, selected callable Languages, Offset and Limit.")(str, VoidError)
+}

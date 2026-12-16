@@ -4,8 +4,8 @@ tp duration in "modules/time/duration/primitive/duration.kh"
 
 tp Text_Edit_Lock_Limits ab
 
-tp GetWait mt (self Text_Edit_Lock_Limits) () (duration)
+tp GetWait mt (Text_Edit_Lock_Limits) () (duration)
 
-tp GetStale mt (self Text_Edit_Lock_Limits) () (duration)
+tp GetStale mt (Text_Edit_Lock_Limits) () (duration)
 
-tp GetPoll mt (self Text_Edit_Lock_Limits) () (duration)
+tp GetPoll mt (Text_Edit_Lock_Limits) () (duration)

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp Observer_Languages in "./languages.observers.kh"
+
+tp Domain mt (Observer_Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language")(str, VoidError)
+}
+
+tp Summary mt (Observer_Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("Observes an ordered collection of callable Languages")(str, VoidError)
+}
+
+tp Overview mt (Observer_Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("Get__Languages returns the caller-selected Language values. Each value must be bound to a callable realization.")(str, VoidError)
+}
+
+tp UserActionNote mt (Observer_Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Observer_Languages) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

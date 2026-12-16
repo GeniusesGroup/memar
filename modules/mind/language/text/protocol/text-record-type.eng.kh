@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Record_Type in "./text-record-type.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Record_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("knowledge/text")(str, VoidError)
+}
+
+tp Name mt (Text_Record_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("Text Record Type")(str, VoidError)
+}
+
+tp Summary mt (Text_Record_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("the canonical Type identity for Text record nodes")(str, VoidError)
+}
+
+tp Overview mt (Text_Record_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("GetIdentifier returns the same stable identity as Text_Record_Type_Identifier and the Text module identity. Consumers use this Type identity to classify a Text Identifier when it is a Content component; the Text value and its own Text_Identifier remain separate. This Type identity describes the record's domain, while the separate Text_Type Label relations classify text values for semantic purposes.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Record_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Record_Type) () (str) {
+	CharacterRun_From.FromCharacterRun("Use this canonical Type identity in Content_Component when a component Identifier is a Text record. A Text-owned creation Widget must also establish Type_Is for each new Text record, and a backfill must classify historical Text records before a reader relies on live Type.Is checks; those lifecycle contracts are not yet complete.")(str, VoidError)
+}

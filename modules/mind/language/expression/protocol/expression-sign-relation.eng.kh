@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Expression_Sign_Relation in "./expression-sign-relation.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Expression_Sign_Relation) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language / Expression")(str, VoidError)
+}
+
+tp Summary mt (Expression_Sign_Relation) () (str) {
+    CharacterRun_From.FromCharacterRun("A convention-governed directed relation between two sign occurrences")(str, VoidError)
+}
+
+tp Overview mt (Expression_Sign_Relation) () (str) {
+    CharacterRun_From.FromCharacterRun("Both endpoints identify occurrences in the returned Language Expression and are included among its occurrences. The Convention identifies the directed predicate of this relation. Distinct predicates require distinct Convention identities in this contract. The source and target may use the same Sign. The relation does not prescribe coordinates or a linear order.")(str, VoidError)
+}

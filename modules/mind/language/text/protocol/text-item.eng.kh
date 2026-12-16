@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Item in "modules/mind/language/text/protocol/text-item.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("One entry of a text: an optional name, a value, links placed in the value, and sub-entries")(str, VoidError)
+}
+
+tp Overview mt (Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("A field is an item that has a name; a paragraph or a plain entry is an item that has none. A link states where its words lie in the value as a start and an end, in characters of the value, the end excluded; the unit is Tentative until the Character abstraction fixes it. A link whose start is after its end, or whose end is after the length of the value, is refused with Text_Error_Structure_Position.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Item) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

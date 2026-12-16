@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Language_Expression in "modules/mind/language/expression/protocol/language-expression.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Language_Expression) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language")(str, VoidError)
+}
+
+tp Summary mt (Language_Expression) () (str) {
+    CharacterRun_From.FromCharacterRun("An expression under a Language with its Sign occurrences and Conventions")(str, VoidError)
+}
+
+tp Overview mt (Language_Expression) () (str) {
+    CharacterRun_From.FromCharacterRun("Carries one Language identity, expression identity, ordered Sign occurrences, and applicable Conventions. The occurrence relation preserves the distinction between a stable Sign and its use in an expression.")(str, VoidError)
+}

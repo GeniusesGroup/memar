@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Language in "modules/mind/language/language/protocol/language.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Language) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language")(str, VoidError)
+}
+
+tp Summary mt (Language) () (str) {
+    CharacterRun_From.FromCharacterRun("A convention-governed system of signs and expressions")(str, VoidError)
+}
+
+tp Overview mt (Language) () (str) {
+    CharacterRun_From.FromCharacterRun("Language identifies a particular convention-governed profile. Language_Has_Sign and Language_Uses_Convention describe membership. Lexical recognizes written Signs under the selected Language and returns an ordinal page of occurrences and unresolved spans. A Language without written recognition reports unsupported capability.")(str, VoidError)
+}
+
+tp UserActionNote mt (Language) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Language) () (str) {
+    CharacterRun_From.FromCharacterRun("A name such as Persian or English need not identify one global instance; orthographic or convention profiles may have distinct Language_Identifiers.")(str, VoidError)
+}

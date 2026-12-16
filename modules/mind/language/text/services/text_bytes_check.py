@@ -3,9 +3,9 @@
 
 from __future__ import annotations
 from importlib import import_module
-_m_errors = import_module('modules.knowledge.text.errors.bytes')
-_m_structure = import_module('modules.knowledge.text.errors.structure')
-_m_text_check = import_module('modules.knowledge.text.services.text_check')
+_m_errors = import_module('modules.mind.language.text.errors.bytes')
+_m_structure = import_module('modules.mind.language.text.errors.structure')
+_m_text_check = import_module('modules.mind.language.text.services.text-check.text_check')
 
 
 def decode_text(raw: bytes) -> str:

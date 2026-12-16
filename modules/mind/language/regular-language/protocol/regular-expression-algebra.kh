@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp Regular_Expression in "./regular-expression.kh"
+tp Regular_Language_Symbol in "../primitive/regular-language-symbol.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Regular_Expression_Algebra ab
+
+tp GetAlphabetSize mt (Regular_Expression_Algebra) () (NumberOfElement)
+tp CreateEmptyLanguage mt (Regular_Expression_Algebra) () (value Regular_Expression, err)
+tp CreateEpsilon mt (Regular_Expression_Algebra) () (value Regular_Expression, err)
+tp CreateLiteral mt (Regular_Expression_Algebra) (symbol Regular_Language_Symbol) (value Regular_Expression, err)
+tp Union mt (Regular_Expression_Algebra) (left value Regular_Expression, right value Regular_Expression) (value Regular_Expression, err)
+tp Concatenate mt (Regular_Expression_Algebra) (left value Regular_Expression, right value Regular_Expression) (value Regular_Expression, err)
+tp KleeneStar mt (Regular_Expression_Algebra) (expression value Regular_Expression) (value Regular_Expression, err)

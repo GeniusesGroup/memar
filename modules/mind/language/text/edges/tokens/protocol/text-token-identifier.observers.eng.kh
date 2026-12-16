@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Text_Token_Identifier in "./text-token-identifier.observers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Observer_Text_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("knowledge/text/tokens")(str, VoidError)
+}
+
+tp Name mt (Observer_Text_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("observer_text_token_identifier")(str, VoidError)
+}
+
+tp Summary mt (Observer_Text_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("identifies a Text_Token occurrence through its existing Token identity")(str, VoidError)
+}
+
+tp Overview mt (Observer_Text_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("GetTextTokenIdentifier returns the same Token_Identifier already carried by Mind Token. It introduces no second identifier; its observer type distinguishes the Text-owned token occurrence from non-text Tokens at the contract boundary.")(str, VoidError)
+}
+
+tp UserActionNote mt (Observer_Text_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("Use only for a token occurrence produced under the Text tokenization contract.")(str, VoidError)
+}
+
+tp DevActionNote mt (Observer_Text_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("This observer is a typed view of the existing Token_Identifier, not a new identity kind.")(str, VoidError)
+}

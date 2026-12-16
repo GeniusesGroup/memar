@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Error_Lexical_Token_NotFound in "modules/mind/language/text/errors/lexical-token-not-found.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Error_Lexical_Token_NotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Error_Lexical_Token_NotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("No lexical token exists for the exact supplied Text value")(str, VoidError)
+}
+
+tp Overview mt (Text_Error_Lexical_Token_NotFound) () (str) {
+    CharacterRun_From.FromCharacterRun("Resolve_Lexical_Token cannot return a Text_Identifier because the exact value is absent from the lexical-token identity index. The service does not create a Text on this refusal.")(str, VoidError)
+}

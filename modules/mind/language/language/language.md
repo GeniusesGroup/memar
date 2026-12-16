@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A **language** is a shared, repeatable system of signs and conventions through which structured expressions can be formed and interpreted. The system can outlast any one expression; an expression is one use of it. A language is therefore neither a particular sentence, score, diagram, or gesture nor the physical or digital carrier on which one appears.
+A **language** is a repeatable system of signs and conventions shared within a bounded practice, through which structured expressions can be formed and interpreted. The practice may be social, institutional, or computational; its conventions need not be public or human-readable. The system can outlast any one expression; an expression is one use of it. A language is therefore neither a particular sentence, score, diagram, or gesture nor the physical or digital carrier on which one appears. A Language_Identifier names a particular convention-governed system or profile, not every practice called by the same natural-language name; Persian or English may each have several distinct language identities for dialects, orthographies, historical forms, or other convention sets. Language belongs in Mind as an abstraction for signs, language-governed lexical distinctions, conventions, and expression structures used and interpreted in cognitive processes; it is not a mandatory processing stage for every Mind. A Language owns the conventions that determine which distinctions count as Signs and how they participate in expressions; its Lexical operation recognizes written Signs under the selected profile. Modality owners supply carrier values and their coordinate systems.
 
 ## Motivation
 
@@ -14,19 +14,23 @@ Recognizing this shared structure does not make these practices interchangeable.
 
 ### Sign
 
-A **sign** is a distinguishable unit that a language treats as significant. Its identity is not the same as one particular appearance, sound, gesture, or mark. The same sign may have several realizations, and similar realizations may stand for different signs under different conventions.
+A **sign** is a distinguishable unit that a language treats as significant. Its identity is not the same as one particular appearance, sound, gesture, or mark. The same sign may have several realizations, and similar realizations may stand for different signs under different conventions. A language can use signs and expressions of another language to carry its own signs. A written sign may use several marks, and a visual sign may use a spatial arrangement of pixels. Pixels become signs at a level where conventions give their distinctions a role. Physical light carries the image without automatically forming a language of photons.
 
-An occurrence of a sign is one use of it in an expression. The distinction matters: a sign can be reused in many expressions, and the same sign can occur more than once in one expression. A written sign can take several marks to represent it; some signs have no written form at all.
+An occurrence of a sign is one use of it in an expression. The distinction matters: a sign can be reused in many expressions, and the same sign can occur more than once in one expression. A written sign can take several marks to represent it; some signs have no written form at all. Sign is independently identified; language membership is a relation between one Language identity and one Sign identity, represented by the Language_Has_Sign edge. The Language Type identifies its profile, while sign membership is read as bounded Graph edge pages; this lets a Language have a very large sign set without enlarging its identity value or each request.
 
-A sign is not a synonym for every discrete unit produced by processing. A Token may be non-linguistic and need not belong to any Language. A Token becomes relevant to this module only when an interpretation establishes that it participates as a sign under a particular Language's conventions. Modality owners may read and segment text, images, audio, or other material differently; this module models the language-governed signs and expressions those processes establish, not a universal tokenizer or media reader.
+A unit produced by a segmentation or encoding process is not automatically a Sign. It is a Sign when a particular Language's conventions use it as a distinguishable unit in forming or interpreting expressions. This applies to written marks, spoken spans, internal codes, and byte groups: their being countable, assigned an identifier, or useful to a processor does not establish sign status. A code interpreted under a convention-governed instruction system may be a Sign; an arbitrary fixed-size byte block is not one merely because a processor groups it. Language-governed recognition applies the selected Language's conventions to source supplied by the modality owner, preserving that owner's coordinate system. Carrier-specific reading and segmentation do not create a second Language concept. If no Sign mapping is established, the source may remain unresolved.
 
-A sign occurrence and its realization in a carrier are distinct identities. For example, a Language occurrence may be realized by one or more Text Tokens, written marks, sound spans, or another owner-defined structure; token boundaries do not by themselves establish which sign was used. The carrier-independent Language occurrence contract records the Language Expression and Sign identities. The pluggable Written Form capability now models one text-specific link from a sign occurrence to a Text Token occurrence; it does not claim mappings for other carriers.
+A Sign identity and one occurrence of it are distinct. One Sign may occur many times in an expression and may have different realizations in different carriers. An Expression_Sign_Occurrence has its own identity and records the Language Expression and Sign identities. Expression_Sign_Relation connects two occurrences under a Convention, preserving their roles even when they use the same Sign. A carrier-specific relation can record a source span, sound interval, gesture region, or other evidence. The optional Written Form capability models one text-specific relation and does not define the general Sign identity. Relations may be many-to-many and depend on context.
 
 ### Convention
 
 A **convention** is a repeatable regularity that participants use to recognize signs, combine them, distinguish acceptable from unacceptable forms, or interpret an expression. Conventions may be formal and explicit, as in a programming language specification, or learned through shared practice. They need not settle every possible interpretation.
 
 A language can contain several kinds of convention at once: which forms count as signs, how signs may be arranged, what an arrangement denotes, and how context changes its force. The conventions are part of the system; they are not the same thing as the people, machines, or procedures that apply them.
+
+### Written recognition
+
+Language.Lexical recognizes written Signs within a checked source extent under the concrete Language's recognition conventions. It returns an ordinal page of occurrences and unresolved spans. Offset and Limit count occurrences, including repeated Signs. A Language without written recognition reports unsupported capability. Lexer coordinates the caller's selected callable Languages and reconciles their claims before paging. Convention describes a regularity that may govern recognition, expression structure or interpretation. Language_Uses_Convention identifies applicable conventions. Rule modules may govern a Convention through Rule_Governs_Subject.
 
 ### Expression
 
@@ -45,6 +49,10 @@ Language is a means for making thought or information available in a shareable f
 Calling language a *medium* is understandable in everyday speech, but it blurs two roles. Language is the conventional system that organizes signs and expressions; a carrier or channel is what bears a particular realization. The same language can be realized through different carriers, and the same carrier can contain expressions from different languages.
 
 ## Language and its realization
+
+### Written forms and character representations
+
+[Written Form](/modules-plugable/mind/language/written-form/README.md) relates a Language and Sign to a CharacterRun. [Lexer](/modules/mind/language/lexer/lexer.md) coordinates recognition under the selected Languages. These contracts use [Character](/modules/mind/language/character/character.md) and its run and position contracts. [String](/modules/mind/language/string/protocol/string.kh) provides operations on sequences of characters. [Harf](/modules-plugable/mind/language/harf/harf.md) defines one encoding of characters. These representations can also carry material whose Signs have yet to be identified.
 
 A written sequence, a spoken signal, a signed movement, and a spatial arrangement can each realize an expression. None is automatically a language by itself. A written passage is an expression when some language's conventions organize it; an arbitrary sequence of marks does not become a language merely because it can be stored or transmitted.
 

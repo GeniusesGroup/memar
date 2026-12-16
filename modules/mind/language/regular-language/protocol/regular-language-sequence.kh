@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp FiniteContainer_NumberOfElement in "modules/math/container/protocol/cardinality.kh"
+tp Regular_Language_Symbol in "../primitive/regular-language-symbol.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Regular_Language_Sequence ab {
+    FiniteContainer_NumberOfElement
+}
+
+tp GetSymbolAt mt (Regular_Language_Sequence) (position NumberOfElement) (Regular_Language_Symbol, err)

@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Text_LineEnding_Choice in "modules/knowledge/text/services/edit-text/protocol/text-line-ending-choice.kh"
+tp Text_LineEnding_Choice in "modules/mind/language/text/services/edit-text/protocol/text-line-ending-choice.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Text_LineEnding_Choice) () (s String) {
-    CharacterRun_From.FromCharacterRun("Text")(s, VoidError)
+tp Domain mt (Text_LineEnding_Choice) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
 }
 
-tp Summary mt (self Text_LineEnding_Choice) () (s String) {
-    CharacterRun_From.FromCharacterRun("The line ending a caller asked for, or none")(s, VoidError)
+tp Summary mt (Text_LineEnding_Choice) () (str) {
+    CharacterRun_From.FromCharacterRun("The line ending a caller asked for, or none")(str, VoidError)
 }
 
-tp Overview mt (self Text_LineEnding_Choice) () (s String) {
-    CharacterRun_From.FromCharacterRun("The line ending a caller asked for, or none.")(s, VoidError)
+tp Overview mt (Text_LineEnding_Choice) () (str) {
+    CharacterRun_From.FromCharacterRun("The line ending a caller asked for, or none.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Text_LineEnding_Choice) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Text_LineEnding_Choice) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Text_LineEnding_Choice) () (s String) {
-    CharacterRun_From.FromCharacterRun("When none is given the line ending the held text already has is kept, and lf is used for a text that holds none yet.")(s, VoidError)
+tp DevActionNote mt (Text_LineEnding_Choice) () (str) {
+    CharacterRun_From.FromCharacterRun("When none is given the line ending the held text already has is kept, and lf is used for a text that holds none yet.")(str, VoidError)
 }

@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Lexer_Response in "modules/mind/language/lexer/protocol/response.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Lexer_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language / Lexer")(str, VoidError)
+}
+
+tp Summary mt (Lexer_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Sign occurrences with source positions and unresolved spans")(str, VoidError)
+}
+
+tp Overview mt (Lexer_Response) () (str) {
+    CharacterRun_From.FromCharacterRun("Returns ordered Sign occurrences, unresolved spans and optional total cardinality. A gap before a Sign belongs to that Sign's page; the trailing gap belongs to the last page. A wholly unresolved source is returned at offset zero with positive limit and total zero. Zero limit and offsets past the end return no spans.")(str, VoidError)
+}

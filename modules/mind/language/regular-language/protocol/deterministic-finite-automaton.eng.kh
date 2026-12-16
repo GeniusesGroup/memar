@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Deterministic_Finite_Automaton in "./deterministic-finite-automaton.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Deterministic_Finite_Automaton) () (str) {
+    CharacterRun_From.FromCharacterRun("A total deterministic finite automaton for one Regular_Language. GetStateCount is n >= 1 and the states are exactly the NumberOfElement ordinals 0 through n-1. The initial state is in this range. The alphabet size is m as reported by Regular_Language; its symbols are exactly 0 through m-1. For every state and every alphabet symbol, GetNextState returns exactly one in-range state. IsAccepting is defined for every state. For a whole sequence of symbols in [0,m), start at GetInitialState, apply GetNextState to every symbol in order, and accept exactly if the final state is accepting. The inherited Regular_Language.Contains(sequence) result must equal this run's acceptance result. An out-of-alphabet symbol returns err. The empty sequence is accepted iff the initial state is accepting.")(str, VoidError)
+}
+tp Summary mt (Deterministic_Finite_Automaton) () (str) {
+    CharacterRun_From.FromCharacterRun("A total DFA that denotes a regular formal language over a finite ordinal alphabet.")(str, VoidError)
+}
+tp Overview mt (Deterministic_Finite_Automaton) () (str) {
+    CharacterRun_From.FromCharacterRun("The alphabet may be empty; then a valid sequence has length zero and the transition condition is vacuous. DFA completeness and determinism are semantic contract requirements. No state numbering, compilation, minimization, or matching algorithm is prescribed.")(str, VoidError)
+}
+tp UserActionNote mt (Deterministic_Finite_Automaton) () (str) {
+    CharacterRun_From.FromCharacterRun("Use an in-range state ordinal and symbol ordinal for every query.")(str, VoidError)
+}
+tp DevActionNote mt (Deterministic_Finite_Automaton) () (str) {
+    CharacterRun_From.FromCharacterRun("The mathematical transition function is total on the stated product; a sparse or nondeterministic provider representation is an implementation choice.")(str, VoidError)
+}

@@ -1,16 +1,10 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-// TODO(go-migrate):
-/*
-package text_query_p
+/* For license and copyright information please see the LEGAL file in the code repository */
 
-import (
-	thing_p "org/modules/identity/thing/protocol"
-	label_p "org/modules/knowledge/label/protocol"
-)
+tp TextQueryDataModel in "modules/mind/language/text/edges-loop/query/protocol/data_model.kh"
 
-type Model interface {
-	thing_p.Model
-	label_p.Model
+// The edge stores an explicitly typed Text query and its requesting event identities.
+tp Text_Query ab {
+	TextQueryDataModel
 }
-*/

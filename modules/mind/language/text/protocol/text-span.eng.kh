@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Span in "modules/mind/language/text/protocol/text-span.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Span) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Span) () (str) {
+    CharacterRun_From.FromCharacterRun("The part of a decoded encoding a node came from")(str, VoidError)
+}
+
+tp Overview mt (Text_Span) () (str) {
+    CharacterRun_From.FromCharacterRun("A start and an end position in bytes of the encoded form a structure was decoded from, the start included and the end excluded, and whether the node was decoded at all. It is a span of the encoding, not of the plain characters of a text. A node made after decoding has no part of the encoding. The span of the level 0 section covers all of it. A span is meaningful only for the node at the place it was decoded.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Span) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Span) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

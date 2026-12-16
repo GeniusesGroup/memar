@@ -3,9 +3,9 @@
 
 from __future__ import annotations
 from importlib import import_module
-_span = import_module('modules.knowledge.text.primitive.text_span')
-_item = import_module('modules.knowledge.text.primitive.text_item')
-_errors = import_module('modules.knowledge.text.errors.structure')
+_span = import_module('modules.mind.language.text.primitive.text_span')
+_item = import_module('modules.mind.language.text.primitive.text_item')
+_errors = import_module('modules.mind.language.text.errors.structure')
 Observer_Text_Span = _span.Observer_Text_Span
 Observer_Text_Items = _item.Observer_Text_Items
 Mutator_Text_Items = _item.Mutator_Text_Items

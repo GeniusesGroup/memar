@@ -2,8 +2,8 @@
 
 tp Container_Count in "modules/math/container/protocol/count.kh"
 tp Container_GetElement in "modules/math/container/protocol/get-element.kh"
-tp Observer_Text_Scope in "modules/knowledge/text/protocol/scope.observers.kh"
-tp Observer_Text_Identifier in "modules/knowledge/text/protocol/identifier.observers.kh"
+tp Observer_Text_Scope in "modules/mind/language/text/protocol/scope.observers.kh"
+tp Observer_Text_Identifier in "modules/mind/language/text/protocol/identifier.observers.kh"
 
 tp Text_Holders_Of_Text ab {
 	Container_GetElement

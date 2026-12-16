@@ -1,9 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Observer_Sign_Identifier in "modules/mind/language/protocol/sign-identifier.observers.kh"
-tp Observer_Labels in "modules/knowledge/label/protocol/labels.observers.kh"
+tp Observer_Sign_Identifier in "modules/mind/language/sign/protocol/sign-identifier.observers.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
-tp Sign_Model ab {
+tp Sign ab {
     Observer_Sign_Identifier
-    Observer_Labels
 }
+
+tp Equivalence mt (Sign) (Sign) (bool, err)

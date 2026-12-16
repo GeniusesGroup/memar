@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for the byte check of a text, `modules/knowledge/text/services/text_bytes_check.py`.
+"""Tests for the byte check of a text, `modules/mind/language/text/services/text_bytes_check.py`.
 
-    python modules/knowledge/text/tests/text_bytes_check.py
+    python modules/mind/language/text/tests/text_bytes_check.py
 
 The subject is `Text_Check` (`services/text-check/protocol/text-check.kh`) and its refusals in `errors/bytes.kh`: the
 first fault of the bytes of a text that holds for every text is a refusal of its own.
@@ -18,9 +18,9 @@ SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
-check = import_module('modules.knowledge.text.services.text_bytes_check')
-errors = import_module('modules.knowledge.text.errors.bytes')
-structure = import_module('modules.knowledge.text.errors.structure')
+check = import_module('modules.mind.language.text.services.text_bytes_check')
+errors = import_module('modules.mind.language.text.errors.bytes')
+structure = import_module('modules.mind.language.text.errors.structure')
 
 
 class Check(unittest.TestCase):

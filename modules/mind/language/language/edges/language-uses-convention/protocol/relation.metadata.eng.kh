@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Language_Uses_Convention_Relation in "modules/mind/language/language/edges/language-uses-convention/protocol/relation.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Language_Uses_Convention_Relation) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language / Language–Convention relation")(str, VoidError)
+}
+
+tp Summary mt (Language_Uses_Convention_Relation) () (str) {
+    CharacterRun_From.FromCharacterRun("Associates one Language identity with one independent Convention identity")(str, VoidError)
+}
+
+tp Overview mt (Language_Uses_Convention_Relation) () (str) {
+    CharacterRun_From.FromCharacterRun("The relation says that one Convention applies within one Language. Convention remains independently identified. Read large relation sets through Graph's bounded edge-list service; they are not embedded in Language values.")(str, VoidError)
+}

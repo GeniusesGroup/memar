@@ -2,7 +2,7 @@
 
 tp Offset in "modules/math/pagination/protocol/offset.kh"
 tp Limit in "modules/math/pagination/protocol/limit.kh"
-tp String in "modules/computer/codec/string/protocol/string.kh"
+tp String in "modules/mind/language/string/protocol/string.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Split_Offset_String_String_Character ab

@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Automaton_State in "./automaton-state.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Automaton_State) () (str) {
+    CharacterRun_From.FromCharacterRun("A state ordinal in the finite state set of a deterministic finite automaton. Its NumberOfElement value is less than that automaton's state count.")(str, VoidError)
+}
+tp Summary mt (Automaton_State) () (str) {
+    CharacterRun_From.FromCharacterRun("An ordinal state value for a deterministic finite automaton.")(str, VoidError)
+}
+tp Overview mt (Automaton_State) () (str) {
+    CharacterRun_From.FromCharacterRun("The state set belongs to the automaton that supplies its state count. State ordinals range from zero through the state count minus one; a valid DFA has at least one state.")(str, VoidError)
+}
+tp UserActionNote mt (Automaton_State) () (str) {
+    CharacterRun_From.FromCharacterRun("Use a state ordinal within the range of the DFA being queried.")(str, VoidError)
+}
+tp DevActionNote mt (Automaton_State) () (str) {
+    CharacterRun_From.FromCharacterRun("The state value is a NumberOfElement wrapper; this primitive does not prescribe state numbering beyond the finite ordinal range.")(str, VoidError)
+}

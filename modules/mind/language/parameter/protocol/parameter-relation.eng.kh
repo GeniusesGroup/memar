@@ -1,12 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Parameter_Relation in "modules/mind/learning/protocol/parameter-relation.kh"
-tp str in "modules/computer/codec/string/primitive/str.kh"
+tp Parameter_Relation in "modules/mind/language/parameter/protocol/parameter-relation.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
 tp Domain mt (Parameter_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("mind/learning")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("mind/language/parameter")(str, VoidError)
 }
 
 tp Name mt (Parameter_Relation) () (str) {
@@ -18,7 +18,7 @@ tp Summary mt (Parameter_Relation) () (str) {
 }
 
 tp Overview mt (Parameter_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("Represents one directed relational connection between two Parameter Tokens in a model graph. Being modeled for observability imposes zero execution cost while unobserved; only active observation incurs inspection cost.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("Represents one directed relational connection between two Parameter Tokens in a Learning_Model_State. The abstraction exposes source and target Token identifiers; it does not define a weight, relation value, or storage-cost guarantee.")(str, VoidError)
 }
 
 tp UserActionNote mt (Parameter_Relation) () (str) {

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 
-"""Tests for the checkout's corpus in `modules/knowledge/text/services/corpus.py`.
+"""Tests for the checkout's corpus in `modules/mind/language/text/services/corpus.py`.
 
-    python modules/knowledge/text/tests/corpus.py
+    python modules/mind/language/text/tests/corpus.py
 
 The subject is which files of a checkout are its content,
 named for the file that holds it per
@@ -40,7 +40,7 @@ SCRIPTS = next(p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(1, str(SCRIPTS.parent.parent))
 sys.dont_write_bytecode = True
-import modules.knowledge.text.services.corpus as content_corpus
+import modules.mind.language.text.services.corpus as content_corpus
 
 class CorpusIsTheCheckout(unittest.TestCase):
     """The corpus is the whole checkout, so the tool's name is not narrower than its reach.
@@ -90,10 +90,10 @@ class CorpusIsTheCheckout(unittest.TestCase):
 
     def test_a_tasks_folder_under_agents_is_no_longer_left_out(self) -> None:
         root = self.a_checkout()
-        self.write('.agents/tasks/s-3/report.md', '# Report\n')
+        self.write('.agents/tasks/s-3/content.00001.md', '# Report\n')
         self.write('.agents/skills/memar/SKILL.md', '# Skill\n')
         found = {path.relative_to(root).as_posix() for path in content_corpus.content_files(root)}
-        self.assertIn('.agents/tasks/s-3/report.md', found)
+        self.assertIn('.agents/tasks/s-3/content.00001.md', found)
         self.assertIn('.agents/skills/memar/SKILL.md', found)
 
     def test_a_folder_holding_none_of_the_content_folders_is_refused(self) -> None:

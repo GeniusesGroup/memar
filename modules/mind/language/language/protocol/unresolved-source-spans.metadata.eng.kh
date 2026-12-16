@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Unresolved_Source_Spans in "modules/mind/language/language/protocol/unresolved-source-spans.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Unresolved_Source_Spans) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language / Lexer")(str, VoidError)
+}
+
+tp Summary mt (Unresolved_Source_Spans) () (str) {
+    CharacterRun_From.FromCharacterRun("Ordered source spans not mapped to existing Signs")(str, VoidError)
+}
+
+tp Overview mt (Unresolved_Source_Spans) () (str) {
+    CharacterRun_From.FromCharacterRun("GetSpanAt returns the span at a zero-based position in source order, or err for an out-of-range position. GetNumberOfElement returns the number of spans, including zero. Each span uses the source owner's coordinate system.")(str, VoidError)
+}

@@ -1,0 +1,24 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
+tp Text_Link in "modules/mind/language/text/protocol/text-link.kh"
+tp Mutator_Text_Items in "modules/mind/language/text/protocol/text-items.mutators.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Mutator_Text_Item ab {
+	Details
+	Mutator_Text_Items
+}
+
+tp SetItemName mt (Mutator_Text_Item) (name String) ()
+
+tp ClearItemName mt (Mutator_Text_Item) () ()
+
+tp SetValue mt (Mutator_Text_Item) (value String) ()
+
+tp AppendLink mt (Mutator_Text_Item) (link Text_Link, start ElementIndex, end ElementIndex) (err)
+
+tp RemoveLink mt (Mutator_Text_Item) (position ElementIndex) (err)
