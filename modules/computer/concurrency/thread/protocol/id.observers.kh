@@ -3,4 +3,4 @@
 tp ThreadID in "modules/computer/concurrency/thread/protocol/id.kh"
 
 tp Observer_ThreadID ab
-tp GetThreadID mt (self Observer_ThreadID) () (t ThreadID)
+tp GetThreadID mt (Observer_ThreadID) () (ThreadID)

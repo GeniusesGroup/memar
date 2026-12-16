@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Duration in "modules/time/duration/protocol/duration.kh"
-tp Observer_ThreadID in "./id.observers.kh"
+tp Observer_ThreadID in "modules/computer/concurrency/thread/protocol/id.observers.kh"
 
 // A software thread maintains an execution context in a concurrency substrate.
 // It may run on different hardware logical processors.

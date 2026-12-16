@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Work_Unit in "./work-unit.kh"
-tp Deadline_Bound in "./deadline-bound.kh"
+tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
+tp Deadline_Bound in "modules/process/scheduler/protocol/deadline-bound.kh"
 
 // Work with an explicitly stated deadline.
 tp Deadline_Work_Unit ab {

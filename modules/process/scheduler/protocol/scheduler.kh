@@ -1,23 +1,23 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Work_Unit in "./work-unit.kh"
-tp Execution in "./execution.kh"
-tp Worker in "./worker.kh"
-tp Preemptive_Worker in "./preemptive-worker.kh"
-tp Time_Slice in "./time-slice.kh"
-tp Weight in "./weight.kh"
+tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
+tp Execution in "modules/process/scheduler/protocol/execution.kh"
+tp Worker in "modules/process/scheduler/protocol/worker.kh"
+tp Preemptive_Worker in "modules/process/scheduler/protocol/preemptive-worker.kh"
+tp Time_Slice in "modules/process/scheduler/protocol/time-slice.kh"
+tp Weight in "modules/process/scheduler/protocol/weight.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Scheduler ab
 // Create one fresh execution per submission and queue it once.
-tp SubmitWork mt (Scheduler) (work Work_Unit, weight Weight) (execution Execution, err Error)
+tp SubmitWork mt (Scheduler) (Work_Unit, Weight) (Execution, Error)
 // Run one ready execution on a worker capable of bounded suspension.
-tp RunNext mt (Scheduler) (worker Preemptive_Worker, slice Time_Slice) (ran Boolean, err Error)
+tp RunNext mt (Scheduler) (Preemptive_Worker, Time_Slice) (Boolean, Error)
 // Cooperative execution can exceed the slice until a safe point.
-tp RunNextCooperatively mt (Scheduler) (worker Worker, slice Time_Slice) (ran Boolean, err Error)
+tp RunNextCooperatively mt (Scheduler) (Worker, Time_Slice) (Boolean, Error)
 // While active, the scheduler observes all waiting conditions by notification
 // or periodic rechecking, even when no work is ready. Atomically make a
 // waiting execution ready and enqueue it once its latched signal is observed.
 // Repeated or concurrent calls have no effect after the first transition.
-tp ReconsiderExecution mt (Scheduler) (Execution) (err Error)
+tp ReconsiderExecution mt (Scheduler) (Execution) (Error)

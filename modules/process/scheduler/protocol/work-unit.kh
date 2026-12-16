@@ -1,8 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Execution in "./execution.kh"
+tp Execution in "modules/process/scheduler/protocol/execution.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 // A reusable description of work that can create independent executions.
 tp Work_Unit ab
-tp CreateExecution mt (Work_Unit) () (execution Execution, err Error)
+tp CreateExecution mt (Work_Unit) () (Execution, Error)
