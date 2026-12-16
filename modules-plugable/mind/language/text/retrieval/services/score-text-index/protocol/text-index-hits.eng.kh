@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Index_Hits in "modules-plugable/mind/language/text/retrieval/services/score-text-index/protocol/text-index-hits.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Index_Hits) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Index_Hits) () (str) {
+    CharacterRun_From.FromCharacterRun("Indexed list of text-index hits from one Score call")(str, VoidError)
+}
+
+tp Overview mt (Text_Index_Hits) () (str) {
+    CharacterRun_From.FromCharacterRun("Tentative. Subject uniqueness and score order are obligations of the Text_Index_Score_Service that produced the list; this type only exposes GetCount and GetAt.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Index_Hits) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Index_Hits) () (str) {
+    CharacterRun_From.FromCharacterRun("Research task 20261103-T100549Z-14796; not final.")(str, VoidError)
+}

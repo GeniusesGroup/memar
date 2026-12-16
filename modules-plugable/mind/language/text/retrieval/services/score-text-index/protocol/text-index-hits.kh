@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Text_Index_Hit in "modules-plugable/mind/language/text/retrieval/services/score-text-index/protocol/text-index-hit.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Text_Index_Hits ab
+
+tp GetCount mt (Text_Index_Hits) () (count NumberOfElement)
+
+tp GetAt mt (Text_Index_Hits) (position ElementIndex) (hit Text_Index_Hit, err)

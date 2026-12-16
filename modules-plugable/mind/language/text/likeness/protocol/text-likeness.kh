@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp Text_Likeness ab
+
+tp Before mt (Text_Likeness) (other Text_Likeness) (bool)
+
+// Unit ratio below/of in [0,1]: below <= of, of > 0. Agents set floors without Float capsules.
+tp FromUnitParts mt (Text_Likeness) (below NumberOfElement, of NumberOfElement) (likeness Text_Likeness, err)

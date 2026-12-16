@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Likeness in "modules-plugable/mind/language/text/likeness/protocol/text-likeness.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Likeness) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Likeness) () (str) {
+    CharacterRun_From.FromCharacterRun("How alike two texts are on [0,1]; no numeric capsule in the protocol")(str, VoidError)
+}
+
+tp Overview mt (Text_Likeness) () (str) {
+    CharacterRun_From.FromCharacterRun("Conceptually the cosine of two unit signatures. Before orders values. FromUnitParts(below, of) builds a floor agents can pass (below/of in [0,1]) without F32 in the abstraction. Realization may hold any numeric width. Research 20261103-T100549Z-14796.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Likeness) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Likeness) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

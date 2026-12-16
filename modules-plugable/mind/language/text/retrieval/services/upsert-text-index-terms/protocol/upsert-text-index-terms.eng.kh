@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Index_Upsert_Terms in "./upsert-text-index-terms.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Index_Upsert_Terms) () (str) {
+	CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Index_Upsert_Terms) () (str) {
+	CharacterRun_From.FromCharacterRun("Replaces derived lexical postings for one Text component and its Content holder")(str, VoidError)
+}
+
+tp Overview mt (Text_Index_Upsert_Terms) () (str) {
+	CharacterRun_From.FromCharacterRun("Consumes Terms produced by the Text retrieval composition and writes only the retrieval index relation. It does not read Text, create Labels, or mutate Content membership.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Index_Upsert_Terms) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Index_Upsert_Terms) () (str) {
+	CharacterRun_From.FromCharacterRun("Abstraction only; runtime migration and old Label-posting retirement remain gated on validation.")(str, VoidError)
+}

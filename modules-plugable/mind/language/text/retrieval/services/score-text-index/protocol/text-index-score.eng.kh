@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Index_Score in "modules-plugable/mind/language/text/retrieval/services/score-text-index/protocol/text-index-score.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Index_Score) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Index_Score) () (str) {
+    CharacterRun_From.FromCharacterRun("Opaque ordinal of one bound Text_Index_Score_Service; no numeric capsule in the protocol")(str, VoidError)
+}
+
+tp Overview mt (Text_Index_Score) () (str) {
+    CharacterRun_From.FromCharacterRun("Not Text_Likeness. No F32 or other numeric capsule on this abstraction (Khayyam: abstraction signatures name abstractions only). Before orders two scores of the same bind; list order from Text_Index_Score_Service.Do is the usual read. A realization may hold any numeric width internally. Owner 2026-11-06.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Index_Score) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Index_Score) () (str) {
+    CharacterRun_From.FromCharacterRun("Research task 20261103-T100549Z-14796; not final.")(str, VoidError)
+}

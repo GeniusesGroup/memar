@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Likeness_Source in "modules-plugable/mind/language/text/likeness/widgets/likeness-renewer/protocol/likeness-source.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Likeness_Source) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Likeness_Source) () (str) {
+    CharacterRun_From.FromCharacterRun("Where the texts of a scope are read again from")(str, VoidError)
+}
+
+tp Overview mt (Likeness_Source) () (str) {
+    CharacterRun_From.FromCharacterRun("What a renewal reads to sign every text of a scope again; the text domain holds the texts, this is its view of them.")(str, VoidError)
+}
+
+tp UserActionNote mt (Likeness_Source) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Likeness_Source) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

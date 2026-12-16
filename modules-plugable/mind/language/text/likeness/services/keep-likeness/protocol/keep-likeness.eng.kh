@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Likeness_Keep in "modules-plugable/mind/language/text/likeness/services/keep-likeness/protocol/keep-likeness.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Likeness_Keep) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Likeness_Keep) () (str) {
+    CharacterRun_From.FromCharacterRun("Puts a signature in the store or retires one")(str, VoidError)
+}
+
+tp Overview mt (Likeness_Keep) () (str) {
+    CharacterRun_From.FromCharacterRun("Counts the entry. GetRequestEvents and GetResponseEvents are this service's EventTargets: after Keep or Forget the response face carries renewal_due and compaction_due when a scope has doubled or more than half its entries are retired — not parallel Likeness_RenewalDue types. renewal_due is suppressed while BeginRenewal has frozen the scope's counts, so a renewer's Keep calls do not re-enter renewal.")(str, VoidError)
+}
+
+tp UserActionNote mt (Likeness_Keep) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Likeness_Keep) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

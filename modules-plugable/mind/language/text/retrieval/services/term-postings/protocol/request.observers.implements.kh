@@ -2,8 +2,8 @@
 
 tp sequence in "modules/math/sequence/primitive/sequence.kh"
 tp Observer_Request in "modules/process/request/protocol/request.observers.kh"
-tp Observer_Text_Scope in "modules/knowledge/text/protocol/scope.observers.kh"
-tp Observer_Retrieval_Term in "modules-plugable/knowledge/text/retrieval/edges/term-posting/protocol/retrieval-term.observers.kh"
+tp Observer_Text_Scope in "modules/mind/language/text/protocol/scope.observers.kh"
+tp Observer_Retrieval_Term in "modules-plugable/mind/language/text/retrieval/edges/term-posting/protocol/retrieval-term.observers.kh"
 tp Observer_After_Term_Posting in "./after-term-posting.observers.kh"
 tp Observer_Request_Get_Term_Postings in "./request.observers.kh"
 

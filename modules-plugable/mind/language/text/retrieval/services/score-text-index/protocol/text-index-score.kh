@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp Text_Index_Score ab
+
+tp Before mt (Text_Index_Score) (other Text_Index_Score) (bool)

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Find_Holders in "modules-plugable/mind/language/text/retrieval/widgets/text-find-holders/protocol/text-find-holders.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Find_Holders) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Find_Holders) () (str) {
+	CharacterRun_From.FromCharacterRun("Finds bounded current Content identities related to a query Content under retrieval-owned policy")(str, VoidError)
+}
+
+tp Overview mt (Text_Find_Holders) () (str) {
+	CharacterRun_From.FromCharacterRun("Find takes a query Content Identifier and already-selected Content identities. It reads the query's Text component through Content.Get_Has_Text and Text.Read_Text; non-Text components remain with their owners. The resident index is fixed to the canonical root-Module corpus, not a caller-supplied Text scope. The capability chooses its own derived signals, scan bounds, ranking, deduplication and output bound. It returns current Content identities only; matched Text identities and scores remain internal. If Text_Index_Keeper is not Ready, Find refuses with Text_Error_Index_NotReady. It does not read Label catalogs or stored candidate Text bodies and exposes no rank, scope, or limit knobs.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Find_Holders) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Find_Holders) () (str) {
+	CharacterRun_From.FromCharacterRun("Text retrieval consumes a Content identity, reads the Text component only through Text.Read_Text, and resolves hit identifiers to the current Content line before returning.")(str, VoidError)
+}

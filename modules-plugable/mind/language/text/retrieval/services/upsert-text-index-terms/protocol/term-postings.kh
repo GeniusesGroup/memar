@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Text_Identifier in "modules/mind/language/text/protocol/identifier.kh"
+tp Content_Identifier in "modules/knowledge/content/protocol/identifier.kh"
+tp Terms in "modules-plugable/mind/language/text/likeness/protocol/terms.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+// Replaces derived lexical postings for one text component within one scope.
+tp Text_Index_Term_Postings ab
+
+tp Replace mt (Text_Index_Term_Postings) (scope Text_Identifier, holder Content_Identifier, id Text_Identifier, terms Terms) (err)

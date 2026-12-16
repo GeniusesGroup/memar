@@ -1,17 +1,23 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Error in "modules/process/error/protocol/error.kh"
-tp Text in "modules/knowledge/text/protocol/dt-text.kh"
-tp Text_Field_Preds in "modules-plugable/knowledge/text/retrieval/protocol/text-field-preds.kh"
-tp Text_Index_Hits in "modules-plugable/knowledge/text/retrieval/services/score-text-index/protocol/text-index-hits.kh"
-tp Text_Index_Score_Service in "modules-plugable/knowledge/text/retrieval/services/score-text-index/protocol/score-text-index.kh"
-tp Observer_Text_Scope in "modules/knowledge/text/protocol/scope.observers.kh"
-tp Text_Holders in "modules/knowledge/text/protocol/text-holders.kh"
-tp NumberOfElement in "modules/computer/adt/container/protocol/length.kh"
+tp Widget in "modules/computer/ui/widget/protocol/widget.kh"
+tp Content_Identifier in "modules/knowledge/content/protocol/identifier.kh"
+tp Content_Identifiers in "modules/knowledge/content/protocol/identifiers.kh"
+tp Get_Has_Text in "modules/knowledge/content/services/get-has-text/protocol/get-has-text.kh"
+tp Resolve_Content_Line in "modules/knowledge/content/services/resolve-content-line/protocol/resolve-content-line.kh"
+tp Read_Text in "modules/mind/language/text/services/read-text/protocol/read-text.kh"
+tp Text_Index_Keeper in "modules-plugable/mind/language/text/retrieval/widgets/text-index-keeper/protocol/text-index-keeper.kh"
+tp Likeness_Ranker in "modules-plugable/mind/language/text/likeness/widgets/likeness-ranker/protocol/likeness-ranker.kh"
+tp Text_Error_Index_NotReady in "modules-plugable/mind/language/text/retrieval/errors/index-not-ready.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 tp Text_Find_Holders ab {
-	Text_Index_Score_Service
-	Observer_Text_Scope
+	Widget
+	Get_Has_Text
+	Resolve_Content_Line
+	Read_Text
+	Text_Index_Keeper
+	Likeness_Ranker
 }
 
-tp Find mt (self Text_Find_Holders) (text Text, preds Text_Field_Preds, excluded Text_Holders, limit NumberOfElement) (hits Text_Index_Hits, err Error)
+tp Find mt (Text_Find_Holders) (query Content_Identifier, excluded Content_Identifiers) (holders Content_Identifiers, err)

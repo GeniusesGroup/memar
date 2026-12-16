@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Index_Fields in "modules-plugable/mind/language/text/retrieval/services/upsert-text-index-fields/protocol/text-index-fields.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Index_Fields) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Index_Fields) () (str) {
+    CharacterRun_From.FromCharacterRun("Multimap of Type_Identifier keys to values on one index entry")(str, VoidError)
+}
+
+tp Overview mt (Text_Index_Fields) () (str) {
+    CharacterRun_From.FromCharacterRun("Tentative. Several Text_Index_Field pairs; the same Type_Identifier may appear more than once. Replace-all on Upsert_Fields is the v1 write policy unless a later ruling chooses per-key merge.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Index_Fields) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Index_Fields) () (str) {
+    CharacterRun_From.FromCharacterRun("Research task 20261103-T100549Z-14796; not final.")(str, VoidError)
+}

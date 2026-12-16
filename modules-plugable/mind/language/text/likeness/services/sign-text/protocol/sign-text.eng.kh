@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Likeness_Sign in "modules-plugable/mind/language/text/likeness/services/sign-text/protocol/sign-text.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Likeness_Sign) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Likeness_Sign) () (str) {
+    CharacterRun_From.FromCharacterRun("Weighs the words of a text and keeps the highest")(str, VoidError)
+}
+
+tp Overview mt (Likeness_Sign) () (str) {
+    CharacterRun_From.FromCharacterRun("Weight is one plus the logarithm of the frequency in the text, times the rarity in the scope, the text counted among the scope; the highest weights are kept and taken to unit length.")(str, VoidError)
+}
+
+tp UserActionNote mt (Likeness_Sign) () (str) {
+    CharacterRun_From.FromCharacterRun("A text with no word is refused.")(str, VoidError)
+}
+
+tp DevActionNote mt (Likeness_Sign) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

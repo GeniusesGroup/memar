@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Likeness_Keeper in "modules-plugable/mind/language/text/likeness/widgets/likeness-keeper/protocol/likeness-keeper.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Likeness_Keeper) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Likeness_Keeper) () (str) {
+    CharacterRun_From.FromCharacterRun("Keeps the likeness store true to text events")(str, VoidError)
+}
+
+tp Overview mt (Likeness_Keeper) () (str) {
+    CharacterRun_From.FromCharacterRun("EventHandler on Text_Place response face (WriteText / remove): Content.List_Has_Text_Incoming, Terms_From_Text, Likeness_Sign, Likeness_Keep.Keep or ForgetText. Text owns the stored Text; Content owns the relation from Text to Content identities. Listens to the writer's own response, not a parallel Text_Made type. Holds no scoring rule. Terms_From_Text selects and interns retrieval surfaces.")(str, VoidError)
+}
+
+tp UserActionNote mt (Likeness_Keeper) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Likeness_Keeper) () (str) {
+    CharacterRun_From.FromCharacterRun("Task 20261103-T100549Z-14796.")(str, VoidError)
+}

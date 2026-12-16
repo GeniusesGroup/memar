@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Text_Index_Keeper in "modules-plugable/knowledge/text/retrieval/widgets/text-index-keeper/protocol/text-index-keeper.kh"
+tp Text_Index_Keeper in "modules-plugable/mind/language/text/retrieval/widgets/text-index-keeper/protocol/text-index-keeper.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Text_Index_Keeper) () (s String) {
-    CharacterRun_From.FromCharacterRun("Text")(s, VoidError)
+tp Domain mt (Text_Index_Keeper) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
 }
 
-tp Summary mt (self Text_Index_Keeper) () (s String) {
-	CharacterRun_From.FromCharacterRun("Maintains a root-Module Text index and exposes whether its synchronized view is ready for retrieval")(s, VoidError)
+tp Summary mt (Text_Index_Keeper) () (str) {
+	CharacterRun_From.FromCharacterRun("Maintains a root-Module Text index and exposes whether its synchronized view is ready for retrieval")(str, VoidError)
 }
 
-tp Overview mt (self Text_Index_Keeper) () (s String) {
-	CharacterRun_From.FromCharacterRun("The resident starts NotReady, subscribes to all owner events before accepting requests, and rebuilds from the canonical root Module closure. Text value, Content component, Type_Is, Module membership/dependency, and Content supersedes changes dirty the affected anchor or invalidate the structural generation. One synchronized readiness state stays false through rebuild, event reconciliation, or any callback failure; it becomes true only after the full rescan and dirty generation reconcile under the keeper lock. Text_Find_Holders checks IsReady and refuses with Text_Error_Index_NotReady while false. The index contains derived terms and current Content identities only; it never becomes a second content store and never reads Label catalogs.")(s, VoidError)
+tp Overview mt (Text_Index_Keeper) () (str) {
+	CharacterRun_From.FromCharacterRun("The resident starts NotReady, subscribes to all owner events before accepting requests, and rebuilds from the canonical root Module closure. Text value, Content component, Type_Is, Module membership/dependency, and Content supersedes changes dirty the affected anchor or invalidate the structural generation. One synchronized readiness state stays false through rebuild, event reconciliation, or any callback failure; it becomes true only after the full rescan and dirty generation reconcile under the keeper lock. Text_Find_Holders checks IsReady and refuses with Text_Error_Index_NotReady while false. The index contains derived terms and current Content identities only; it never becomes a second content store and never reads Label catalogs.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Text_Index_Keeper) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Text_Index_Keeper) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Text_Index_Keeper) () (s String) {
-    CharacterRun_From.FromCharacterRun("Task 20261103-T100549Z-14796.")(s, VoidError)
+tp DevActionNote mt (Text_Index_Keeper) () (str) {
+    CharacterRun_From.FromCharacterRun("Task 20261103-T100549Z-14796.")(str, VoidError)
 }

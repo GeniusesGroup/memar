@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Get_Term_Postings in "./get-term-postings.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Get_Term_Postings) () (str) {
+	CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Get_Term_Postings) () (str) {
+	CharacterRun_From.FromCharacterRun("Lists Content and Text identities indexed for one retrieval Term")(str, VoidError)
+}
+
+tp Overview mt (Get_Term_Postings) () (str) {
+	CharacterRun_From.FromCharacterRun("Reads only derived retrieval postings for a Text scope and Term. Results are ordered by Text_Identifier then Content_Identifier and returned in fixed-size pages. The optional after-posting cursor is exclusive; the response supplies the last posting and whether more remain. A concurrent index change may affect later pages, so a complete rebuild must finish with a full canonical rescan before acceptance. This service does not read stored Text or access Label-domain records.")(str, VoidError)
+}
+
+tp UserActionNote mt (Get_Term_Postings) () (str) {
+	CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Get_Term_Postings) () (str) {
+	CharacterRun_From.FromCharacterRun("Abstraction only; legacy Label postings retire after validated migration.")(str, VoidError)
+}

@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Rebuild_Text_Index in "./rebuild-text-index.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Rebuild_Text_Index) () (str) {
+	CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Rebuild_Text_Index) () (str) {
+	CharacterRun_From.FromCharacterRun("Rebuilds the derived Text term index asynchronously from canonical Module and Content relations")(str, VoidError)
+}
+
+tp Overview mt (Rebuild_Text_Index) () (str) {
+	CharacterRun_From.FromCharacterRun("Start is called by the resident on startup and returns while the in-process rebuild continues. It resets only the volatile term index, subscribes the Text_Index_Keeper to concurrent canonical writes before scanning, walks the root Module's direct required Modules and their paged Content membership, resolves each membership anchor to current Content, reads each Text value through Text.Read_Text, derives Terms and replaces its postings. It deduplicates Content shared by multiple Modules. At completion it performs a full canonical rescan and accepts readiness only when no source change was missed; changes observed during the scan are reconciled by the keeper and the scan restarts when needed. Progress is process-local and may restart from the beginning after interruption; no sidecar checkpoint or durable duplicate index is created. Until IsReady is true, Text.Find_Holders returns Text_Error_Index_NotReady; callers do not fall back to Label postings. The transitional release keeps its old context reader connected until this rebuild and its acceptance check pass; a later release removes that reader and all old Label-index readers.")(str, VoidError)
+}
+
+tp UserActionNote mt (Rebuild_Text_Index) () (str) {
+	CharacterRun_From.FromCharacterRun("Context retrieval is ready only after IsReady reports true.")(str, VoidError)
+}
+
+tp DevActionNote mt (Rebuild_Text_Index) () (str) {
+	CharacterRun_From.FromCharacterRun("The worker shares the resident's process-local term store. It performs no filesystem enumeration and stores no migration cursor outside the volatile index.")(str, VoidError)
+}

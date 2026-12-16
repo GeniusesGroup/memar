@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Text_Index_Upsert_Terms_Response in "./response.kh"
+
+tp Observer_Response_Text_Index_Upsert_Terms ab
+tp GetResponse mt (Observer_Response_Text_Index_Upsert_Terms) () (value Text_Index_Upsert_Terms_Response)

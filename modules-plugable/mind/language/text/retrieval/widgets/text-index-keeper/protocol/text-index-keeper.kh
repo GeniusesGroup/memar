@@ -1,17 +1,21 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp EventListener in "modules/process/event/protocol/event-listener.kh"
-tp Text_Holders_Of_Text in "modules/knowledge/text/protocol/text-holders-of-text.kh"
-tp Terms_From_Text in "modules-plugable/knowledge/text/likeness/widgets/terms-from-text/protocol/terms-from-text.kh"
-tp Text_Index_Upsert_Labels in "modules-plugable/knowledge/text/retrieval/services/upsert-text-index-labels/protocol/upsert-text-index-labels.kh"
-tp Text_Index_Label_Postings in "modules-plugable/knowledge/text/retrieval/services/upsert-text-index-labels/protocol/label-postings.kh"
-tp Retire_Text in "modules-plugable/knowledge/text/retrieval/services/retire-text/protocol/retire-text.kh"
+tp List_Has_Text_Incoming in "modules/knowledge/content/services/list-has-text-incoming/protocol/list-has-text-incoming.kh"
+tp Terms_From_Text in "modules-plugable/mind/language/text/likeness/widgets/terms-from-text/protocol/terms-from-text.kh"
+tp Text_Index_Upsert_Terms in "modules-plugable/mind/language/text/retrieval/services/upsert-text-index-terms/protocol/upsert-text-index-terms.kh"
+tp Text_Index_Term_Postings in "modules-plugable/mind/language/text/retrieval/services/upsert-text-index-terms/protocol/term-postings.kh"
+tp Retire_Text in "modules-plugable/mind/language/text/retrieval/services/retire-text/protocol/retire-text.kh"
+
+tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Text_Index_Keeper ab {
 	EventListener
-	Text_Holders_Of_Text
+	List_Has_Text_Incoming
 	Terms_From_Text
-	Text_Index_Upsert_Labels
-	Text_Index_Label_Postings
+	Text_Index_Upsert_Terms
+	Text_Index_Term_Postings
 	Retire_Text
 }
+
+tp IsReady mt (Text_Index_Keeper) () (bool)

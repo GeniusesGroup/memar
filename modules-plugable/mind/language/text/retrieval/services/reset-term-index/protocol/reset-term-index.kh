@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Reset_Term_Index ab {
+	Service
+}
+
+// Resets only the derived, process-local term index and its readiness marker.
+tp Reset mt (Reset_Term_Index) () (err)
