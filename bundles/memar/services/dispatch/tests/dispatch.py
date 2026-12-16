@@ -288,7 +288,7 @@ class AdmittedRegistrationInvocation(unittest.TestCase):
         self.assertIs(registry.get_by_id(identifier), replacement)
 
     def test_admission_and_selected_service_use_their_own_registered_weights(self):
-        from modules.process.scheduler.invocation import current_weight, use_scheduler
+        from modules.process.service.invocation import current_weight, use_scheduler
         from modules.process.scheduler.primitive.weight import Weight_TimeSensitive
 
         seen = []

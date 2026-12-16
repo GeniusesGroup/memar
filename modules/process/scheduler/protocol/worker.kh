@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Execution in "./execution.kh"
+tp Execution_Assignment in "./execution-assignment.kh"
+tp Execution_State in "./execution-state.kh"
+tp Time_Slice in "./time-slice.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
+// A logical execution resource. It may run different executions over time.
+tp Worker ab
+tp CanExecute mt (Worker) (Execution) (Boolean)
+// Consume a claim bound to this worker exactly once. Return Ready on slice
+// expiry, Waiting on a wait, or a terminal state. Error describes a worker
+// failure. Release the claim only after confirming the execution stopped.
+// If stopping cannot be confirmed, retain ownership and mark Indeterminate.
+tp RunSlice mt (Worker) (assignment Execution_Assignment, slice Time_Slice) (state Execution_State, err Error)

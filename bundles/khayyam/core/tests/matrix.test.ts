@@ -32,8 +32,8 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
 > = [
   ["modules/computer/memory/reference/weak.kh", "refuse", "keyword-as-identifier"],
   ["modules/process/control-flow/protocol/if.kh", "refuse"],
-  ["modules/computer/runtime/protocol/concurrency.kh", "accept"],
-  ["modules/computer/runtime/protocol/blocking.kh", "refuse", "capsule-in-abstraction-signature"],
+  ["modules/computer/concurrency/protocol/async.kh", "accept"],
+  ["modules/process/scheduler/protocol/blocking.kh", "refuse", "capsule-in-abstraction-signature"],
   ["modules/math/type-capsule/protocol/life_cycle.kh", "accept"],
   ["modules/process/control-flow/protocol/panic-recovery.kh", "accept"],
   ["modules/time/duration/nano-in-second.kh", "accept"],

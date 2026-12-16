@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// A hardware-visible execution context. A physical core may expose several
+// logical processors. Software workers and threads can migrate between them.
+tp Logical_Processor ab

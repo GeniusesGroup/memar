@@ -8,9 +8,9 @@ sys.path.insert(0, str(TOP))
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier, Event, Thread
 
-from modules.process.scheduler.priority_scheduler import PriorityScheduler
+from modules.process.scheduler.synchronous_admission import Synchronous_Admission
 
-from modules.process.scheduler.invocation import current_weight, invoke_service, service_invocation, use_scheduler
+from modules.process.service.invocation import current_weight, invoke_service, service_invocation, use_scheduler
 from modules.process.scheduler.primitive.weight import Weight_Normal, Weight_TimeSensitive, Weight_Low
 
 
@@ -76,7 +76,7 @@ class InvocationTests(unittest.TestCase):
         self.assertEqual(seen, [Weight_Low, Weight_TimeSensitive, Weight_Normal])
 
     def test_waiting_calls_are_admitted_by_weight_and_equal_weights_are_fifo(self):
-        scheduler = PriorityScheduler(max_concurrent=1)
+        scheduler = Synchronous_Admission(max_concurrent=1)
         entered, release = Event(), Event()
         order = []
 
@@ -104,7 +104,7 @@ class InvocationTests(unittest.TestCase):
         self.assertEqual(order, [1, 2, 0])
 
     def test_nested_calls_share_the_slot_without_deadlock(self):
-        scheduler = PriorityScheduler(max_concurrent=1)
+        scheduler = Synchronous_Admission(max_concurrent=1)
         with use_scheduler(scheduler):
             answer = Service(Weight_Normal).Invoke(
                 lambda: Service(Weight_TimeSensitive).Invoke(current_weight))

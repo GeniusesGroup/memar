@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// Ready work may be assigned. Waiting work requires a ready condition.
+// Assigned and running work have one owner. Completed and Failed are terminal.
+// Indeterminate work cannot be reassigned until the prior owner is known to have stopped.
+tp Execution_State ab
+tp Execution_Ready vr { Execution_State }
+tp Execution_Assigned vr { Execution_State }
+tp Execution_Running vr { Execution_State }
+tp Execution_Waiting vr { Execution_State }
+tp Execution_Completed vr { Execution_State }
+tp Execution_Failed vr { Execution_State }
+tp Execution_Indeterminate vr { Execution_State }

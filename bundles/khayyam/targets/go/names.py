@@ -69,8 +69,8 @@ KNOWN_GO_INTERFACES = {
 # declare a name the archive already owns.
 PRE_EXISTING_KHAYYAM: tuple[str, ...] = (
     "modules/math/type-capsule/protocol/life_cycle.kh",
-    "modules/computer/runtime/protocol/blocking.kh",
-    "modules/computer/runtime/protocol/concurrency.kh",
+    "modules/process/scheduler/protocol/blocking.kh",
+    "modules/computer/concurrency/protocol/async.kh",
     "modules/process/control-flow/protocol/break.kh",
     "modules/process/control-flow/protocol/case.kh",
     "modules/process/control-flow/protocol/continue.kh",

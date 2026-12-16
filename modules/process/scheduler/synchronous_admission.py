@@ -7,7 +7,7 @@ from threading import Condition, local
 from modules.process.scheduler.primitive.weight import checked_weight
 
 
-class PriorityScheduler:
+class Synchronous_Admission:
     """Admit waiting invocations by weight, preserving arrival order for equal weights.
 
     Nested calls on the executing thread share its slot to avoid deadlock.

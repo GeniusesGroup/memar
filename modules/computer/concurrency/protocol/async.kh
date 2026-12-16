@@ -2,8 +2,7 @@
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 
-// Async or Asynchronous indicate any method need to run in a new thread,
-// due to have blocking mechanism in its logic.
+// Async describes an operation whose completion need not precede the caller's return.
 tp Async ab
 
 tp IsAsync mt (self Async) () (async Boolean)

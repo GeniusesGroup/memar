@@ -11,7 +11,7 @@ from types import MappingProxyType
 from types import SimpleNamespace
 from typing import Any
 
-from modules.process.scheduler.invocation import invoke_service, service_weight
+from modules.process.service.invocation import invoke_service, service_weight
 from modules.process.scheduler.primitive.weight import checked_weight
 
 FIELDS = 'fields'

@@ -2,8 +2,8 @@
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 
-tp Existence ab
-tp Heap mt (self Existence) () (b Boolean)
+tp Heap_Residency ab
+tp IsOnHeap mt (Heap_Residency) () (b Boolean)
 
 // TODO(js-idea): archived memar-js source, not Khayyam and not a migration
 // Unverified idea from the retired memar-js repository (archive commit 27e013d, last pushed 2026-01-06). Kept as a thought only: the architect has moved on since, so this may contradict the current design.

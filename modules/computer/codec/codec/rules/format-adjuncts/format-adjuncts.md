@@ -55,7 +55,7 @@ A format may offer a **runtime-generic** path (JSON’s historical point: decode
 - **Value form:** `format=mode` pairs, comma-separated; `mode` is `runtime` ([Config_Codec_Adjunct_Mode_Runtime_Generic](../../config/config-codec-adjunct-mode-runtime-generic.kh)) or `adjunct` ([Config_Codec_Adjunct_Mode_Adjunct_Required](../../config/config-codec-adjunct-mode-adjunct-required.kh)).
 - **Example:** `codec-format-policy: json=runtime,syllab=adjunct,argv=adjunct`
 - **Default:** a format not listed is **Config_Codec_Adjunct_Mode_Adjunct_Required**.
-- Agents do not load the manifest; the compiler and Memar tools read it (same discipline as other `memar:` keys). The setting is part of the composed artifact ([immutable infrastructure](../../../../runtime/immutable_infrastructure/immutable_infrastructure.md)).
+- Agents do not load the manifest; the compiler and Memar tools read it (same discipline as other `memar:` keys). The setting is part of the composed artifact ([immutable infrastructure](../../../../software/immutable_infrastructure/immutable_infrastructure.md)).
 
 If the type lacks `.codec.<format>.kh`, a consumer needs that format, and the mode is **Config_Codec_Adjunct_Mode_Adjunct_Required** → **compile error**. If the mode is **Config_Codec_Adjunct_Mode_Runtime_Generic** → the format’s runtime path may run; services still must not embed face-specific parse as a substitute.
 

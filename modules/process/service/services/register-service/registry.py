@@ -7,7 +7,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from threading import RLock
 
-from modules.process.scheduler.invocation import service_weight
+from modules.process.service.invocation import service_weight
 from modules.process.scheduler.primitive.weight import checked_weight
 
 

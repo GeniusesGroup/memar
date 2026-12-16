@@ -1,0 +1,19 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp err in "modules/process/error/primitive/err.kh"
+tp time_point in "modules/time/time_point/primitive/time-point.kh"
+
+// Deadline is the interface to show how an operation must implement deadline e.g. network socket, ...
+tp Network_Deadline ab {
+    Deadline_Read
+    Deadline_Write
+}
+// SetDeadline sets the read and write deadlines associated with the connection.
+// It is equivalent to calling both SetReadDeadline and SetWriteDeadline.
+tp SetDeadline mt (Network_Deadline) (time_point) (err)
+
+tp Deadline_Read ab
+tp SetReadDeadline mt (Deadline_Read) (time_point) (err)
+
+tp Deadline_Write ab
+tp SetWriteDeadline mt (Deadline_Write) (time_point) (err)

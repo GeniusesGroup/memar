@@ -2,12 +2,12 @@
 from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import wraps
-from modules.process.scheduler.priority_scheduler import PriorityScheduler
+from modules.process.scheduler.synchronous_admission import Synchronous_Admission
 
 from modules.process.scheduler.primitive.weight import checked_weight
 
 _weight = ContextVar("service_invocation_weight", default=None)
-_default_scheduler = PriorityScheduler()
+_default_scheduler = Synchronous_Admission()
 _scheduler = ContextVar("service_scheduler", default=_default_scheduler)
 
 

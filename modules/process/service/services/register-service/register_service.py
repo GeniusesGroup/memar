@@ -3,7 +3,7 @@
 """Register_Service — enroll one Service into the process registry store."""
 from __future__ import annotations
 
-from modules.process.scheduler.invocation import service_invocation
+from modules.process.service.invocation import service_invocation
 from modules.process.scheduler.primitive.weight import Weight_Normal
 from importlib import import_module
 from dataclasses import dataclass
