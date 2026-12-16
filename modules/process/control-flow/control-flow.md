@@ -54,6 +54,8 @@ A replaceable flow library must preserve the dependencies of the bodies it drive
 ## Error Propagation
 A fallible operation exposes its error path in its call contract. The caller handles or routes that path. Tooling can check that it remains visible and is accounted for. [Error](../error/error.md) owns the meaning of an error occurrence.
 
+A language need not introduce implicit exception transfer to express a fallible iteration. The traversal contract can expose the failure and the caller can decide how to route it. The performance of a particular exception or explicit-result implementation depends on its realization and requires measurement.
+
 Propagation changes the ordinary execution path when the caller routes a failure. Handling an error, stopping a traversal and halting an execution have different consequences. The contract that owns each decision specifies its effect.
 
 ## Mechanism Summary
@@ -69,7 +71,7 @@ Branch, Block and CodeBlock introduce competing names for that boundary, while L
 ## The Relations
 A decision drives a scope. A conditional pair relates two decisions over one condition. The receiver supplies the condition for domain-specific branches. A halt ends the execution within which the other decisions operate.
 
-Event delivery addresses listeners. Delivery changes the recipient's behavior under its own contract and does not by itself transfer the caller's continuation. Blocking, waiting and scheduling belong to the runtime and concurrency contracts.
+Event delivery addresses listeners. Delivery changes the recipient's behavior under its own contract and does not by itself transfer the caller's continuation. Blocking and waiting are described by their execution and synchronization contracts. [Process Scheduler](../scheduler/scheduler.md) owns assignment and resumption.
 
 ## Topics to Be Developed Here
 The consequences of an abrupt halt for observation and recovery require a runtime contract. The choice of error capabilities that justify termination remains open. The library does not prescribe a universal recovery operation.

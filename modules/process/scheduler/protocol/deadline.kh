@@ -1,6 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+tp Error in "modules/process/error/protocol/error.kh"
 
-// A target completion instant. Missing it does not by itself cancel work.
-tp Deadline vr { Time_Point }
+// A configurable completion target. An unset deadline is permitted.
+tp Deadline ab
+// The time point is meaningful only when the presence flag is true.
+tp GetDeadline mt (Deadline) () (Time_Point, bool)
+tp SetDeadline mt (Deadline) (Time_Point) (Error)
+tp ClearDeadline mt (Deadline) () ()

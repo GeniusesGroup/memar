@@ -1,6 +1,17 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp ThreadStatus ab
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+// A software thread's status. Atomic access is a separate synchronization guarantee.
+tp Thread_Status ab
+tp IsUnset mt (Thread_Status) () (bool)
+tp IsReady mt (Thread_Status) () (bool)
+tp IsRunning mt (Thread_Status) () (bool)
+tp IsWaiting mt (Thread_Status) () (bool)
+tp IsSleeping mt (Thread_Status) () (bool)
+tp IsBlocked mt (Thread_Status) () (bool)
+tp IsTerminated mt (Thread_Status) () (bool)
+tp IsDead mt (Thread_Status) () (bool)
 
 // TODO(go-migrate):
 /*

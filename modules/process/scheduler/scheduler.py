@@ -1,5 +1,6 @@
 # For license and copyright information please see the LEGAL file in the code repository
 """Python realization of the Process Scheduler contracts."""
+from datetime import datetime, timedelta, timezone
 from heapq import heapify, heappush
 from itertools import count
 from math import isfinite
@@ -8,15 +9,16 @@ from time import monotonic
 from types import GeneratorType
 from weakref import WeakSet
 
+from modules.process.scheduler.primitive.execution_state import Execution_State
 from modules.process.scheduler.primitive.weight import checked_weight
 
-Execution_Ready = "ready"
-Execution_Assigned = "assigned"
-Execution_Running = "running"
-Execution_Waiting = "waiting"
-Execution_Completed = "completed"
-Execution_Failed = "failed"
-Execution_Indeterminate = "indeterminate"
+Execution_Ready = Execution_State.Ready
+Execution_Assigned = Execution_State.Assigned
+Execution_Running = Execution_State.Running
+Execution_Waiting = Execution_State.Waiting
+Execution_Completed = Execution_State.Completed
+Execution_Failed = Execution_State.Failed
+Execution_Indeterminate = Execution_State.Indeterminate
 
 _generators = WeakSet()
 _generators_lock = RLock()
@@ -26,6 +28,22 @@ def _slice_seconds(value):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value <= 0:
         raise ValueError("A time slice must be a positive finite duration")
     return value
+
+
+def _deadline(value):
+    if not isinstance(value, datetime) or value.utcoffset() is None:
+        raise ValueError("A deadline must be a timezone-aware time point")
+    return value
+
+
+def _timeout(value):
+    if not isinstance(value, timedelta) or value < timedelta(0):
+        raise ValueError("A timeout must be a nonnegative duration")
+    return value
+
+
+def _utc_now():
+    return datetime.now(timezone.utc)
 
 
 class Execution:
@@ -39,6 +57,9 @@ class Execution:
         self._claim = None
         self._wait = None
         self._failure = None
+        self._deadline = None
+        self._timeout = None
+        self._started = None
 
     def GetExecutionState(self):
         with self._lock:
@@ -123,7 +144,9 @@ class Work_Queue:
 class Scheduler:
     """Queue and assign independent executions, observing waiting conditions while idle."""
 
-    def __init__(self):
+    def __init__(self, clock=monotonic, wall_clock=_utc_now):
+        self._clock = clock
+        self._wall_clock = wall_clock
         self._condition = Condition(RLock())
         self._queue = Work_Queue(self._condition)
         self._weights = {}
@@ -135,6 +158,12 @@ class Scheduler:
     def SubmitWork(self, work, weight):
         try:
             weight = checked_weight(weight)
+            deadline, has_deadline = work.GetDeadline()
+            timeout, has_timeout = work.GetTimeout()
+            if not isinstance(has_deadline, bool) or not isinstance(has_timeout, bool):
+                raise TypeError("Bound presence must be boolean")
+            deadline = _deadline(deadline) if has_deadline else None
+            timeout = _timeout(timeout) if has_timeout else None
             execution, error = work.CreateExecution()
             if error is not None:
                 return None, error
@@ -146,6 +175,8 @@ class Scheduler:
                 if execution._owner is not None or execution._state != Execution_Ready:
                     raise ValueError("Each submission must create a fresh ready execution")
                 execution._owner = self
+                execution._deadline = deadline
+                execution._timeout = timeout
                 error = self._queue.EnqueueExecution(execution, weight)
                 if error is not None:
                     execution._owner = None
@@ -156,6 +187,23 @@ class Scheduler:
         except Exception as error:
             return None, error
 
+    def _remaining(self, execution):
+        limits = []
+        if execution._deadline is not None:
+            limits.append((execution._deadline - self._wall_clock()).total_seconds())
+        if execution._timeout is not None and execution._started is not None:
+            limits.append(execution._timeout.total_seconds() - (self._clock() - execution._started))
+        return min(limits) if limits else None
+
+    def _expire(self, execution):
+        execution._claim = None
+        execution._wait = None
+        execution._state = Execution_Failed
+        execution._failure = TimeoutError("Execution time bound expired")
+        self._waiting.pop(execution, None)
+        self._weights.pop(execution, None)
+        self._condition.notify_all()
+
     def ReconsiderExecution(self, execution):
         try:
             with self._condition, execution._lock:
@@ -164,6 +212,10 @@ class Scheduler:
                 if execution._owner is not self:
                     raise ValueError("Execution belongs to another scheduler")
                 if execution._state != Execution_Waiting:
+                    return None
+                remaining = self._remaining(execution)
+                if remaining is not None and remaining <= 0:
+                    self._expire(execution)
                     return None
                 condition = self._waiting[execution]
                 if not condition.IsReady():
@@ -224,7 +276,16 @@ class Scheduler:
                 assignment, found, error = self._queue.TakeExecution(worker)
                 if error is not None or not found:
                     return False, error
-            execution = assignment.GetExecution()
+                execution = assignment.GetExecution()
+                with execution._lock:
+                    if execution._started is None:
+                        execution._started = self._clock()
+                    remaining = self._remaining(execution)
+                    if remaining is not None and remaining <= 0:
+                        self._expire(execution)
+                        return True, None
+                    if remaining is not None:
+                        slice = min(slice, remaining)
             try:
                 state, error = worker.RunSlice(assignment, slice)
                 with self._condition, execution._lock:
@@ -238,6 +299,10 @@ class Scheduler:
                         raise ValueError("Waiting execution must provide a latched condition")
                     execution._claim = None
                     execution._state = state
+                    remaining = self._remaining(execution)
+                    if state in (Execution_Ready, Execution_Waiting) and remaining is not None and remaining <= 0:
+                        self._expire(execution)
+                        return True, None
                     if state == Execution_Ready:
                         error = self._queue.EnqueueExecution(execution, self._weights[execution])
                         if error is not None:
@@ -275,6 +340,43 @@ class Generator_Work_Unit:
 
     def __init__(self, factory):
         self._factory = factory
+        self._bounds_lock = RLock()
+        self._deadline = None
+        self._timeout = None
+
+    def GetDeadline(self):
+        with self._bounds_lock:
+            return self._deadline, self._deadline is not None
+
+    def SetDeadline(self, value):
+        try:
+            value = _deadline(value)
+            with self._bounds_lock:
+                self._deadline = value
+            return None
+        except (TypeError, ValueError) as error:
+            return error
+
+    def ClearDeadline(self):
+        with self._bounds_lock:
+            self._deadline = None
+
+    def GetTimeout(self):
+        with self._bounds_lock:
+            return self._timeout, self._timeout is not None
+
+    def SetTimeout(self, value):
+        try:
+            value = _timeout(value)
+            with self._bounds_lock:
+                self._timeout = value
+            return None
+        except (TypeError, ValueError) as error:
+            return error
+
+    def ClearTimeout(self):
+        with self._bounds_lock:
+            self._timeout = None
 
     def CreateExecution(self):
         try:

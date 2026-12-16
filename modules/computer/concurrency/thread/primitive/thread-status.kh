@@ -1,0 +1,5 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Thread_Status in "modules/computer/concurrency/thread/protocol/thread-status.kh"
+
+tp thread_status vr { Thread_Status }

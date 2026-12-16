@@ -2,6 +2,7 @@
 
 tp Duration in "modules/time/duration/protocol/duration.kh"
 tp Observer_ThreadID in "modules/computer/concurrency/thread/protocol/id.observers.kh"
+tp Thread_Status in "modules/computer/concurrency/thread/protocol/thread-status.kh"
 
 // A software thread maintains an execution context in a concurrency substrate.
 // It may run on different hardware logical processors.
@@ -9,6 +10,7 @@ tp Thread ab {
     Observer_ThreadID
 }
 
+tp GetThreadStatus mt (Thread) () (Thread_Status)
 tp Sleep mt (Thread) (Duration) ()
 
 // TODO(go-migrate):
