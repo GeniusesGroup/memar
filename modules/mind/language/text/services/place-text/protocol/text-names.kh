@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp Details in "modules/math/type/protocol/detail.kh"
+
+tp Text_Names ab {
+	Details
+}
+
+tp GetCount mt (Text_Names) () (count NumberOfElement)
+
+tp GetNameAt mt (Text_Names) (position ElementIndex) (name String)

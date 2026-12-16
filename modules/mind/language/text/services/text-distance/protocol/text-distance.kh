@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp Service in "modules/process/service/protocol/service.kh"
+tp Text in "modules/mind/language/text/protocol/dt-text.kh"
+
+tp Text_Distance ab {
+	Service
+}
+
+tp Distance mt (Text_Distance) (one Text, two Text) (edits NumberOfElement)

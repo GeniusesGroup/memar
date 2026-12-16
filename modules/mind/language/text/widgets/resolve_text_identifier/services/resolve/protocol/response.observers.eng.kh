@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Response_Resolve_Text_Identifier in "./response.observers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Observer_Response_Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("knowledge/text/widgets/resolve_text_identifier")(str, VoidError)
+}
+
+tp Summary mt (Observer_Response_Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("the successful Text identity refinement result")(str, VoidError)
+}
+
+tp Overview mt (Observer_Response_Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("GetResponse exposes the successful typed Text_Identifier returned by the local Widget method. A negative classification exits through Text_Error_NotText rather than a successful response with a missing identifier.")(str, VoidError)
+}

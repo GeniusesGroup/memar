@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Resolve_Text_Identifier_Response in "./response.kh"
+
+tp Observer_Response_Resolve_Text_Identifier ab
+tp GetResponse mt (Observer_Response_Resolve_Text_Identifier) () (value Resolve_Text_Identifier_Response)

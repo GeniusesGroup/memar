@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Resolve_Text_Identifier_Response in "./response.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Resolve_Text_Identifier_Response) () (str) {
+	CharacterRun_From.FromCharacterRun("knowledge/text")(str, VoidError)
+}
+
+tp Summary mt (Resolve_Text_Identifier_Response) () (str) {
+	CharacterRun_From.FromCharacterRun("the same input identity as a Text_Identifier")(str, VoidError)
+}
+
+tp Overview mt (Resolve_Text_Identifier_Response) () (str) {
+	CharacterRun_From.FromCharacterRun("A successful response is possible only when the input Identifier has the canonical Text_Record_Type classification. It returns that same identity through Observer_Text_Identifier and does not read or modify the Text value. If Type_Is is absent, the method returns Text_Error_NotText.")(str, VoidError)
+}

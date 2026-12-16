@@ -1,0 +1,16 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp W32 in "modules/math/number/primitive/w32.kh"
+tp Service in "modules/process/service/protocol/service.kh"
+tp Text_Item_Editable in "modules/mind/language/text/protocol/text-item.editable.kh"
+tp Text_Section_Editable in "modules/mind/language/text/protocol/text-section.editable.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp Text_Nodes ab {
+	Service
+}
+
+tp MakeItem mt (Text_Nodes) (name String, bool, value String) (item Text_Item_Editable)
+
+tp MakeSection mt (Text_Nodes) (level W32, title String, bool) (section Text_Section_Editable)

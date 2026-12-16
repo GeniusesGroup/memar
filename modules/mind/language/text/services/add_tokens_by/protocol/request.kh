@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Request in "modules/process/request/protocol/request.kh"
+tp Text_Tokens_By_Relation in "modules/mind/language/text/edges/tokens/protocol/text-tokens-by.kh"
+
+tp Add_Tokens_By_Request ab {
+    Process_Request
+    Text_Tokens_By_Relation
+}

@@ -1,0 +1,14 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp Text_Section_Editable in "modules/mind/language/text/protocol/text-section.editable.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Text_Structure_Codec ab {
+	Service
+}
+
+tp DecodeStructure mt (Text_Structure_Codec) (encoded String) (root Text_Section_Editable, err)
+
+tp EncodeStructure mt (Text_Structure_Codec) (before String, root Text_Section_Editable) (encoded String, err)

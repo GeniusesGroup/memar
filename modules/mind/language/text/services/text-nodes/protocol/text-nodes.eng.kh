@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Nodes in "modules/mind/language/text/services/text-nodes/protocol/text-nodes.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("Makes new nodes of a structure")(str, VoidError)
+}
+
+tp Overview mt (Text_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("An item is made with an optional name and a value and no links or sub-items; a section with a level and an optional title and no items or sub-sections. A made node has no span, so its IsDecoded is false.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Nodes) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Request_Resolve_Text_Identifier in "./request.observers.kh"
+tp Resolve_Text_Identifier_Request in "./request.kh"
+
+tp DeclaredAbstractions mt (Observer_Request_Resolve_Text_Identifier) () (sequence abstractions) {
+	Resolve_Text_Identifier_Request
+}

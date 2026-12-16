@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Text_Version in "modules/mind/language/text/protocol/text-version.kh"
+
+tp Observer_Text_Version ab
+
+tp GetTextVersion mt (Observer_Text_Version) () (version Text_Version)

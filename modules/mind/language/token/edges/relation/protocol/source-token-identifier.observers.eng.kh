@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Source_Token_Identifier in "modules/mind/language/token/edges/relation/protocol/source-token-identifier.observers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Observer_Source_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/token")(str, VoidError)
+}
+
+tp Name mt (Observer_Source_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("observer_source_token_identifier")(str, VoidError)
+}
+
+tp Summary mt (Observer_Source_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("identifies the directed relation's source Token")(str, VoidError)
+}
+
+tp Overview mt (Observer_Source_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("GetSourceTokenIdentifier returns the Token identity from which this relation is directed.")(str, VoidError)
+}
+
+tp UserActionNote mt (Observer_Source_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("The source Token may be a stable unit identity or a context-specific Token occurrence.")(str, VoidError)
+}
+
+tp DevActionNote mt (Observer_Source_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("Direction is explicit; no inverse or symmetry is inferred.")(str, VoidError)
+}

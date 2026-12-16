@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Structure_Codec in "modules/mind/language/text/services/structure-codec/protocol/text-structure-codec.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Structure_Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Structure_Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Reads an encoded form into the root of a structure and writes the root back into an encoded form")(str, VoidError)
+}
+
+tp Overview mt (Text_Structure_Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("DecodeStructure takes an encoded value, a String written in some language, and returns the level 0 section as an editable root whose nodes carry their spans. EncodeStructure takes the encoded value the root was decoded from and returns it with only the nodes that changed written again. A node is unchanged when its own name, value, links, title and level equal those of the node DecodeStructure of before gives at its span; its children are judged on their own, so a change deep in the tree does not rewrite its ancestors. A node is identified by its span alone, and counts as moved only when its order among its decoded neighbours changed. An unchanged node and the gaps between nodes keep the bytes of before, line endings included; a removed node takes its own bytes and the gap before it. The own bytes of a section are its span less the spans of its children. A node under another parent than the one it was decoded under counts as moved. Two links are equal as Text_Link says. Text_Error_Structure_Foreign is a best effort for spans out of range or out of order, not a proof that the root was decoded from before. A node that differs, moved, or made after decoding is written anew in the line ending found in before. It returns Text_Error_Structure_Malformed when the encoded value is not in the form the codec reads, Text_Error_Structure_Foreign when the root was not decoded from before, and Text_Error_Structure_NotEncodable when the root holds what the form cannot write.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Structure_Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Structure_Codec) () (str) {
+    CharacterRun_From.FromCharacterRun("Never find a node by its content; the span identifies it, and two sections may share a title.")(str, VoidError)
+}

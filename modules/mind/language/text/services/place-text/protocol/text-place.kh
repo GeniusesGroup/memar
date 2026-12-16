@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp EventTarget in "modules/process/event/protocol/event-target.kh"
+tp Service in "modules/process/service/protocol/service.kh"
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp Text in "modules/mind/language/text/protocol/dt-text.kh"
+tp Text_Names in "modules/mind/language/text/services/place-text/protocol/text-names.kh"
+tp Text_Version in "modules/mind/language/text/protocol/text-version.kh"
+tp err in "modules/process/error/primitive/err.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+// Text_Place exposes EventTarget twice: once for its request face and once for its
+// response face. Listeners receive this service's own FindText / WriteText / RemoveText
+// request or response values (composing Event), not a parallel Text_Made DTO.
+// Modularity → Event as a Module Capability.
+tp Text_Place ab {
+	Service
+}
+
+tp GetRequestEvents mt (Text_Place) () (target EventTarget)
+
+tp GetResponseEvents mt (Text_Place) () (target EventTarget)
+
+tp FindText mt (Text_Place) (name String) (text Text, version Text_Version, bool, err)
+
+tp WriteText mt (Text_Place) (name String, text Text, expected Text_Version, bool) (version Text_Version, err)
+
+tp RemoveText mt (Text_Place) (name String) (err)
+
+tp ListTextNames mt (Text_Place) (prefix String) (names Text_Names, err)

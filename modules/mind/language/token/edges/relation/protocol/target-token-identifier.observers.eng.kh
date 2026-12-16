@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Target_Token_Identifier in "modules/mind/language/token/edges/relation/protocol/target-token-identifier.observers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Observer_Target_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/token")(str, VoidError)
+}
+
+tp Name mt (Observer_Target_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("observer_target_token_identifier")(str, VoidError)
+}
+
+tp Summary mt (Observer_Target_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("identifies the relation's target Token")(str, VoidError)
+}
+
+tp Overview mt (Observer_Target_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("GetTargetTokenIdentifier returns an owner-produced Token identity. The target is a representation unit created by its owner, not the raw Content or the Content's Identifier.")(str, VoidError)
+}
+
+tp UserActionNote mt (Observer_Target_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("For cross-modal relations, relate Tokens produced by each modality owner after their respective representation processes have run.")(str, VoidError)
+}
+
+tp DevActionNote mt (Observer_Target_Token_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("A Token_Relation does not create its target Token or interpret a raw modality. Resolve and produce the target Token through its owning domain before recording this relation.")(str, VoidError)
+}

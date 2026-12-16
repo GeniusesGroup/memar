@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Check in "modules/mind/language/text/services/text-check/protocol/text-check.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Check) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Check) () (str) {
+    CharacterRun_From.FromCharacterRun("Checks the bytes of a text")(str, VoidError)
+}
+
+tp Overview mt (Text_Check) () (str) {
+    CharacterRun_From.FromCharacterRun("Reports the first fault of the bytes of a text that holds for every text whatever it is for: a byte-order mark, bytes that are not UTF-8, a replacement character, the marks of mojibake, mixed line endings, a missing final newline. Each fault is a refusal of the text module's errors. It checks no template and changes nothing; the caller decides what a fault costs.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Check) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Check) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

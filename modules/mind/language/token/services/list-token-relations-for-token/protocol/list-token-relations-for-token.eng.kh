@@ -1,0 +1,20 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Token_NotFound in "modules/mind/language/token/errors/error-token-not-found.kh"
+tp Error_Token_Relation_QueryStale in "modules/mind/language/token/errors/error-token-relation-query-stale.kh"
+tp List_Token_Relations_For_Token in "./list-token-relations-for-token.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (List_Token_Relations_For_Token) () (str) {
+	CharacterRun_From.FromCharacterRun("Mind/Token")(str, VoidError)
+}
+
+tp Summary mt (List_Token_Relations_For_Token) () (str) {
+	CharacterRun_From.FromCharacterRun("Lists a bounded page of Token_Relation identifiers incident to one Token")(str, VoidError)
+}
+
+tp Overview mt (List_Token_Relations_For_Token) () (str) {
+	CharacterRun_From.FromCharacterRun("The request identifies one Token and a Pagination_Cursor_Request. The response contains only Token_Relation_Identifiers and the next cursor. It lists each relation once when the requested Token is either its source or target; a self-relation appears once. Results are ordered by Token_Relation_Identifier.Precedes. The opaque cursor is bound to the Token and this ordering, and continues the same relation-set view; if that view changed or the cursor belongs to another query, the service refuses Error_Token_Relation_QueryStale. An identifier that does not resolve to a Token instance is refused with Error_Token_NotFound. Limit zero returns an empty page and, when relations remain, the same continuation position so a later positive limit can advance; if no relations remain, the next cursor is absent. The service does not hydrate relation records, other endpoint Tokens, Content evidence, or interpretations, and performs no semantic ranking or top-k filtering.")(str, VoidError)
+}

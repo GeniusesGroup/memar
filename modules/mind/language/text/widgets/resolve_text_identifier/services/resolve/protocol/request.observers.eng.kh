@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Observer_Request_Resolve_Text_Identifier in "./request.observers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Observer_Request_Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("knowledge/text/widgets/resolve_text_identifier")(str, VoidError)
+}
+
+tp Summary mt (Observer_Request_Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("the request projection for Text identity refinement")(str, VoidError)
+}
+
+tp Overview mt (Observer_Request_Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("GetRequest exposes the caller's generic Identifier and invocation identity to the local Text Widget method. The method asks Type.Has_Type_Is using the canonical Text_Record_Type identifier; callers cannot supply or override the target Type.")(str, VoidError)
+}

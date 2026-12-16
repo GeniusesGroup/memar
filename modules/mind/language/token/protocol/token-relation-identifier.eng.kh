@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Token_Relation_Identifier in "modules/mind/language/token/protocol/token-relation-identifier.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Token_Relation_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/token")(str, VoidError)
+}
+
+tp Name mt (Token_Relation_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("token_relation_identifier")(str, VoidError)
+}
+
+tp Summary mt (Token_Relation_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("the identifier of one Token_Relation record")(str, VoidError)
+}
+
+tp Overview mt (Token_Relation_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("This is a typed view of the structural relation record's stable Identifier, not a second identity. Distinct relation records have distinct Token_Relation_Identifiers even when their endpoints match.")(str, VoidError)
+}
+
+tp UserActionNote mt (Token_Relation_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("Use this identity to retrieve or refer to one exact relation record.")(str, VoidError)
+}
+
+tp DevActionNote mt (Token_Relation_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("Do not derive this identity solely from source and target Token identifiers.")(str, VoidError)
+}

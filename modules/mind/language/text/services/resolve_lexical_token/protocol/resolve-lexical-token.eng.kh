@@ -1,0 +1,23 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Resolve_Lexical_Token in "./resolve-lexical-token.kh"
+tp Text_Error_Lexical_Token_NotFound in "modules/mind/language/text/errors/lexical-token-not-found.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Resolve_Lexical_Token) () (str) {
+    CharacterRun_From.FromCharacterRun("knowledge/text")(str, VoidError)
+}
+
+tp Name mt (Resolve_Lexical_Token) () (str) {
+    CharacterRun_From.FromCharacterRun("resolve_lexical_token")(str, VoidError)
+}
+
+tp Summary mt (Resolve_Lexical_Token) () (str) {
+    CharacterRun_From.FromCharacterRun("resolves the exact value of one lexical-token Text to its Text_Identifier")(str, VoidError)
+}
+
+tp Overview mt (Resolve_Lexical_Token) () (str) {
+    CharacterRun_From.FromCharacterRun("The Request supplies one exact Text value. The service resolves that value to its globally unique lexical-token Text_Identifier using exact value equality. It returns only the identifier, never the Text body. A missing lexical token returns Text_Error_Lexical_Token_NotFound. The service does not create or edit Text, tokenize a source Text, rank approximate matches, or read tokenization relations.")(str, VoidError)
+}

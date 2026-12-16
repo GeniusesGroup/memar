@@ -1,0 +1,23 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Get_Tokens_By in "./get-tokens-by.kh"
+tp Text_Error_Tokens_By_NotFound in "modules/mind/language/text/errors/tokens-by-not-found.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Get_Tokens_By) () (str) {
+    CharacterRun_From.FromCharacterRun("knowledge/text")(str, VoidError)
+}
+
+tp Name mt (Get_Tokens_By) () (str) {
+    CharacterRun_From.FromCharacterRun("get_tokens_by")(str, VoidError)
+}
+
+tp Summary mt (Get_Tokens_By) () (str) {
+    CharacterRun_From.FromCharacterRun("reads one tokens_by relation by Text, concrete Lexer service, and Text_Version")(str, VoidError)
+}
+
+tp Overview mt (Get_Tokens_By) () (str) {
+    CharacterRun_From.FromCharacterRun("The Request names one exact Text identity, one concrete Lexer service identity, and one source Text_Version. The service returns the matching tokens_by relation record, including ordered Token Text identities and occurrence data, or Text_Error_Tokens_By_NotFound. It performs one relation lookup only; it does not read Text bodies, invoke a concrete Lexer service, resolve lexical values, or combine other relations.")(str, VoidError)
+}

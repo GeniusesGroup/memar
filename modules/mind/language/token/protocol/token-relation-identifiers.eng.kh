@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Token_Relation_Identifiers in "modules/mind/language/token/protocol/token-relation-identifiers.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Token_Relation_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/token")(str, VoidError)
+}
+
+tp Name mt (Token_Relation_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("token_relation_identifiers")(str, VoidError)
+}
+
+tp Summary mt (Token_Relation_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("a page collection of Token_Relation identifiers incident to one Token")(str, VoidError)
+}
+
+tp Overview mt (Token_Relation_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("The collection contains only relation identities where the requested Token is either source or target. A relation is included once even when both endpoints are the same Token. Generic Container_Count and Container_GetElement provide page access; relation values and endpoint details are not joined into this collection. The list service orders the full enumeration by Token_Relation_Identifier.Precedes and returns a cursor for continuation.")(str, VoidError)
+}
+
+tp UserActionNote mt (Token_Relation_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("Read each relation record separately when its typed meaning and endpoint details are needed.")(str, VoidError)
+}
+
+tp DevActionNote mt (Token_Relation_Identifiers) () (str) {
+	CharacterRun_From.FromCharacterRun("This is one page, not necessarily the complete incident relation set. Use the next cursor from the list service when present.")(str, VoidError)
+}

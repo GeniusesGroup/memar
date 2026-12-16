@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Token_NotFound in "./error-token-not-found.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Error_Token_NotFound) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/token")(str, VoidError)
+}
+
+tp Summary mt (Error_Token_NotFound) () (str) {
+	CharacterRun_From.FromCharacterRun("the requested Identifier does not resolve to a Token instance")(str, VoidError)
+}
+
+tp Overview mt (Error_Token_NotFound) () (str) {
+	CharacterRun_From.FromCharacterRun("A Token service refuses this error when its Token_Identifier is uninitialized, absent, or does not identify a node carrying the Token Type facet. The error makes no statement about other domain facets on that node.")(str, VoidError)
+}

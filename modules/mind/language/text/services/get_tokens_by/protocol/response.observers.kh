@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Get_Tokens_By_Response in "./response.kh"
+
+tp Observer_Response_Get_Tokens_By ab
+
+tp GetResponse mt (Observer_Response_Get_Tokens_By) () (value Get_Tokens_By_Response)

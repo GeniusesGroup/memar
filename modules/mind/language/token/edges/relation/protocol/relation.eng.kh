@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Token_Relation in "./relation.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Token_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/token")(str, VoidError)
+}
+
+tp Name mt (Token_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("token_relation")(str, VoidError)
+}
+
+tp Summary mt (Token_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("a typed, directed structural relation between two owner-produced Token identities")(str, VoidError)
+}
+
+tp Overview mt (Token_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Each Token_Relation has its own Identifier and may carry Type_Is facets that identify its structural meaning. Its source and target are Token identities already produced by their respective representation owners. This relation connects Token representations; it neither points to raw modality Content nor creates either endpoint Token. Direction, symmetry, and transitivity are determined by the relation Type's own definition. A score or evidence-based interpretation is a separate assessment owned by the cognitive module that makes that judgment; no weight is required for every structural relation.")(str, VoidError)
+}
+
+tp UserActionNote mt (Token_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Use separate Token identities for distinct occurrences or interpretations. A stable lexical identity and an occurrence Token identity are different roles. For cross-modal association, each modality owner first produces its Token representation; a relation then connects those Token identities under its own structural Type.")(str, VoidError)
+}
+
+tp DevActionNote mt (Token_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("The relation identifier is not derived from its endpoints. Do not merge records solely because source and target match; distinct relation Type facets or contextual interpretations may require distinct relation identities.")(str, VoidError)
+}

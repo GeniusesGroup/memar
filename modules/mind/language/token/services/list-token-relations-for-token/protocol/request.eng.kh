@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp List_Token_Relations_For_Token_Request in "./request.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (List_Token_Relations_For_Token_Request) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/token")(str, VoidError)
+}
+
+tp Name mt (List_Token_Relations_For_Token_Request) () (str) {
+	CharacterRun_From.FromCharacterRun("list_token_relations_for_token_request")(str, VoidError)
+}
+
+tp Summary mt (List_Token_Relations_For_Token_Request) () (str) {
+	CharacterRun_From.FromCharacterRun("one Token identifier and a bounded continuation request")(str, VoidError)
+}
+
+tp Overview mt (List_Token_Relations_For_Token_Request) () (str) {
+	CharacterRun_From.FromCharacterRun("GetTokenIdentifier selects the Token whose incident relations are enumerated. Pagination_Cursor_Request supplies the shared page limit and optional continuation cursor. The service lists incoming and outgoing structural Token_Relation identifiers, each relation once; it does not ask for semantic relevance ranking or endpoint hydration.")(str, VoidError)
+}

@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Read_Text in "./read-text.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Read_Text) () (str) {
+	CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Read_Text) () (str) {
+	CharacterRun_From.FromCharacterRun("Reads one Text value and its Text_Version by its Text_Identifier")(str, VoidError)
+}
+
+tp Overview mt (Read_Text) () (str) {
+	CharacterRun_From.FromCharacterRun("Given a Text_Identifier, returns exactly that Text value and the Text_Version belonging to the same read snapshot from the bound Text store, or Text_Error_NotFound when the identity is absent. It does not read Content, Timeline, or Label relations and does not edit the Text.")(str, VoidError)
+}

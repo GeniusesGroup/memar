@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Version in "modules/mind/language/text/protocol/text-version.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Version) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Version) () (str) {
+    CharacterRun_From.FromCharacterRun("The version of a named text")(str, VoidError)
+}
+
+tp Overview mt (Text_Version) () (str) {
+    CharacterRun_From.FromCharacterRun("The token a store gives to the bytes of the text, the same in every store. A write that expects a version is refused when the text has another one.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Version) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Version) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}

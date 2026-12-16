@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Resolve_Text_Identifier in "./resolve-text-identifier.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("knowledge/text/widgets/resolve_text_identifier")(str, VoidError)
+}
+
+tp Name mt (Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("resolve_text_identifier")(str, VoidError)
+}
+
+tp Summary mt (Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("refines a generic Identifier to Text_Identifier through Text classification")(str, VoidError)
+}
+
+tp Overview mt (Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("This Text-owned Widget method receives a generic Identifier, obtains Text_Record_Type.GetIdentifier and asks the Type owner's Has_Type_Is service whether that Identifier has the classification. On success it returns the same identity through Observer_Text_Identifier; when the classification is absent it returns Text_Error_NotText. It reads no Text value and changes no relation. The captured type on a Content_Component is a dispatch hint, not a substitute for this live check. This Widget composes owner services; it is not a Process Service that reaches across domains. The method is safe only when Text creation guarantees Type_Is and historical Text records have been backfilled, which are still open owner contracts.")(str, VoidError)
+}
+
+tp UserActionNote mt (Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("Use this method to refine identity only. Read the Text value with Text.Read_Text.")(str, VoidError)
+}
+
+tp DevActionNote mt (Resolve_Text_Identifier) () (str) {
+	CharacterRun_From.FromCharacterRun("Type membership is read through the Type owner; Text owns the Text identity and the refusal.")(str, VoidError)
+}

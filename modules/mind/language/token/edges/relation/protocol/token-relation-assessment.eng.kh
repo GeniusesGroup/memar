@@ -1,0 +1,30 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Token_Relation_Assessment in "./token-relation-assessment.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Token_Relation_Assessment) () (str) {
+	CharacterRun_From.FromCharacterRun("mind/token")(str, VoidError)
+}
+
+tp Name mt (Token_Relation_Assessment) () (str) {
+	CharacterRun_From.FromCharacterRun("token_relation_assessment")(str, VoidError)
+}
+
+tp Summary mt (Token_Relation_Assessment) () (str) {
+	CharacterRun_From.FromCharacterRun("one independently identified fuzzy assessment of a Token_Relation")(str, VoidError)
+}
+
+tp Overview mt (Token_Relation_Assessment) () (str) {
+	CharacterRun_From.FromCharacterRun("Get__Token_Relation_Assessment_Identifier identifies this assessment; GetTokenRelationIdentifier identifies the structural relation being assessed. Get__Assessed_Relation_Predicate_Type_Identifier names the exact relation predicate whose fuzzy set is assessed and must be one Type_Is facet of that relation. The predicate Type's Details define the fuzzy set and what degree of membership means. Get__Fuzzy_Set_Membership_Degree returns a value in [0,1] describing how strongly that predicate applies to the relation's endpoint pair under the supplied evidence; it is not probability, calibrated confidence, a global similarity, or an intrinsic Token property. Get__Evidence_Content_Identifiers records Content used as evidence, not as a relation endpoint. Get__Evaluator_Module_Identifier identifies the evaluator module; this record does not execute it. Each distinct assessment is a distinct Token_Relation_Assessment_Identifier and may refer to the same Token_Relation_Identifier as other assessments. The abstraction does not pin Content or evaluator versions, so it makes no replayability or cross-assessment comparability claim.")(str, VoidError)
+}
+
+tp UserActionNote mt (Token_Relation_Assessment) () (str) {
+	CharacterRun_From.FromCharacterRun("Read the relation identifier, predicate Type, evidence identifiers and evaluator identity with the membership degree. For a photo, first obtain a Token produced by the image owner; the photo's Content Identifier is evidence and cannot replace a Token endpoint.")(str, VoidError)
+}
+
+tp DevActionNote mt (Token_Relation_Assessment) () (str) {
+	CharacterRun_From.FromCharacterRun("This assessment is a separate record, not a Token_Relation facet. It preserves multiple judgments over one structural relation without duplicating its endpoints. Reuse Fuzzy_Set_Membership_Degree only when the assessment explicitly means membership in the predicate's named fuzzy set. A shared numeric range does not itself establish a reusable Weight concept; other quantitative meanings require their own owner and governing criterion.")(str, VoidError)
+}

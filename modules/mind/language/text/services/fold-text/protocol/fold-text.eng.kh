@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Text_Fold in "modules/mind/language/text/services/fold-text/protocol/fold-text.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Text_Fold) () (str) {
+    CharacterRun_From.FromCharacterRun("Text")(str, VoidError)
+}
+
+tp Summary mt (Text_Fold) () (str) {
+    CharacterRun_From.FromCharacterRun("Folds characters so words of one language compare equal")(str, VoidError)
+}
+
+tp Overview mt (Text_Fold) () (str) {
+    CharacterRun_From.FromCharacterRun("Compatibility form, one case, the Arabic and Persian variants of one letter written as one, diacritics dropped, digits of any script written as the Latin ones, the zero-width non-joiner a separator. Normalization before Lexer — not a Lexer responsibility.")(str, VoidError)
+}
+
+tp UserActionNote mt (Text_Fold) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Text_Fold) () (str) {
+    CharacterRun_From.FromCharacterRun("Moved from likeness; task 20261103-T100549Z-14796.")(str, VoidError)
+}
