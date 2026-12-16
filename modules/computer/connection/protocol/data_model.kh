@@ -5,7 +5,7 @@
 package connection_p
 
 import (
-	scheduling_p "memar/process/scheduling/protocol"
+	scheduling_p "memar/process/scheduler/protocol"
 	request_p "memar/process/request/protocol"
 	audit_time_p "memar/process/time/protocol"
 

@@ -3,8 +3,8 @@
 tp Handlers in "modules/process/service/protocol/handlers.kh"
 tp Type in "modules/math/type/protocol/type.kh"
 tp Observer_Service_Identifier in "modules/process/service/protocol/identifier.observers.kh"
-tp Observer_ActionType in "modules/process/action/protocol/action.observers.kh"
-tp Importance in "modules/process/scheduling/protocol/importance.kh"
+tp Observer_ActionType in "modules/process/service/protocol/action.observers.kh"
+tp Importance in "modules/process/scheduler/protocol/importance.kh"
 tp Capsule_LifeCycle in "modules/math/type-capsule/protocol/life_cycle.kh"
 
 tp Service ab {

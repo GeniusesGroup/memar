@@ -1,5 +1,5 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp ActionType in "modules/process/action/protocol/action.kh"
+tp ActionType in "modules/process/service/protocol/action.kh"
 
 tp ActionType_Update vr { ActionType }

@@ -2,7 +2,7 @@
 
 tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp ActionType in "modules/process/action/protocol/action.kh"
+tp ActionType in "modules/process/service/protocol/action.kh"
 tp str in "modules/computer/codec/string/primitive/str.kh"
 
 tp Domain mt (ActionType) () (str) {

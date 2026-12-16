@@ -7,7 +7,7 @@ package tcp
 import (
 	error_p "memar/process/error/protocol"
 	net_p "memar/net/protocol"
-	scheduling_p "memar/process/scheduling/protocol"
+	scheduling_p "memar/process/scheduler/protocol"
 	"memar/time/duration"
 	"memar/time/monotonic"
 )

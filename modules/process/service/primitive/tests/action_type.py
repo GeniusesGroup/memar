@@ -2,7 +2,7 @@
 import unittest
 from importlib import import_module
 
-actions = import_module('modules.process.action.primitive.action_type')
+actions = import_module('modules.process.service.primitive.action_type')
 
 
 class ActionTypeTests(unittest.TestCase):

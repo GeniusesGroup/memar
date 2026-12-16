@@ -9,7 +9,7 @@ import (
 	"memar/json"
 	"memar/net/http"
 	"memar/net/srpc"
-	action_p "memar/process/action/protocol"
+	action_p "memar/process/service/protocol"
 	"memar/process/service"
 	"memar/protocol"
 	"memar/syllab"

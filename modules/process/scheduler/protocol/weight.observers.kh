@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Weight in "modules/process/scheduling/protocol/weight.kh"
+tp Weight in "modules/process/scheduler/protocol/weight.kh"
 
 tp Observer_Weight ab
 // Use to queue requests by weight among peers that share one Thing Priority_Rank

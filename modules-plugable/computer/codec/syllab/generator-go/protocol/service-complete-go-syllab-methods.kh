@@ -13,7 +13,7 @@ import (
 	error_p "memar/process/error/protocol"
 	"memar/file"
 	lang_p "memar/language/protocol"
-	action_p "memar/process/action/protocol"
+	action_p "memar/process/service/protocol"
 	"memar/process/service"
 	"memar/protocol"
 	directory_p "memar/storage/directory/protocol"

@@ -12,7 +12,7 @@ import (
 	"libgo/srpc"
 	"libgo/syllab"
 	error_p "memar/process/error/protocol"
-	action_p "memar/process/action/protocol"
+	action_p "memar/process/service/protocol"
 )
 
 var HashDeleteKeyHistoryService = hashDeleteKeyHistoryService{

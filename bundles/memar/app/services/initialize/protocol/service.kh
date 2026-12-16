@@ -9,8 +9,8 @@ import (
 	error_p "memar/process/error/protocol"
 	cmd "memar/process/command"
 	command_p "memar/process/command/protocol"
-	action_p "memar/process/action/protocol"
-	scheduling_p "memar/process/scheduling/protocol"
+	action_p "memar/process/service/protocol"
+	scheduling_p "memar/process/scheduler/protocol"
 	"memar/process/service"
 	"memar/protocol"
 )

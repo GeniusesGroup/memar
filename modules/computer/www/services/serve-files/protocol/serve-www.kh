@@ -10,8 +10,8 @@ import (
 	"memar/net/http"
 	http_p "memar/net/http/protocol"
 	net_p "memar/net/protocol"
-	action_p "memar/process/action/protocol"
-	scheduling_p "memar/process/scheduling/protocol"
+	action_p "memar/process/service/protocol"
+	scheduling_p "memar/process/scheduler/protocol"
 	ser "memar/process/service"
 	error_p "memar/process/error/protocol"
 

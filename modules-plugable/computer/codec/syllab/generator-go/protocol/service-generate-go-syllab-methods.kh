@@ -14,7 +14,7 @@ import (
 	"strings"
 
 	datatype_p "memar/computer/datatype/protocol"
-	action_p "memar/process/action/protocol"
+	action_p "memar/process/service/protocol"
 	"memar/process/service"
 	"memar/protocol"
 	user_p "memar/user/protocol"
