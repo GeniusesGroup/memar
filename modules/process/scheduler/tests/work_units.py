@@ -9,22 +9,14 @@ BUDGET_SECONDS = 10
 TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
 sys.path.insert(0, str(TOP))
 
-from modules.process.scheduler.tests.support import requirements
 
-from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
+from modules.process.scheduler.tests.support import Manual_Scheduler, Signal, register, dispatch, refresh
 
 from modules.process.scheduler.scheduler import (
     Scheduler, Work_Unit, Generator_Work_Unit, Cooperative_Worker,
-    Work_State, Work_Unit_Wait,
+    Work_State,
 )
 
-
-class Signal:
-    def __init__(self):
-        self.event = Event()
-
-    def IsReady(self):
-        return self.event.is_set()
 
 
 class WorkTests(unittest.TestCase):
@@ -60,99 +52,13 @@ class WorkTests(unittest.TestCase):
         unit = Generator_Work_Unit(work, 4)
         self.scheduler.RegisterWork(unit)
         dispatch(self.scheduler, self.cpu, 1)
-        self.assertEqual(unit.GetWorkState(), Work_State.Waiting)
+        self.assertEqual(unit.GetWorkState(), Work_State.Ready)
         refresh(self.scheduler, unit.GetWorkUnitIdentifier())
         refresh(self.scheduler, unit.GetWorkUnitIdentifier())
         dispatch(self.scheduler, self.other, 1)
         self.assertEqual(seen, [1, 2])
         self.assertEqual(unit.GetResult(), 42)
         self.assertFalse(dispatch(self.scheduler, self.cpu, 1))
-
-    def test_key_exclusion_and_optional_order_across_waits(self):
-        signal = Signal()
-        seen = []
-
-        def work(name, wait=False):
-            seen.append(name)
-            if wait:
-                yield signal
-            return name
-
-        first = Generator_Work_Unit(lambda: work("first", True), 4)
-        second = Generator_Work_Unit(lambda: work("second"), 4)
-        third = Generator_Work_Unit(lambda: work("third"), 4)
-        register(self.scheduler, first, requirements(key="sender", ordered=True))
-        register(self.scheduler, second, requirements(key="sender", ordered=True))
-        register(self.scheduler, third, requirements(key="other", worker_id="gpu-0"))
-        dispatch(self.scheduler, self.cpu, 1)
-        self.assertFalse(dispatch(self.scheduler, self.cpu, 1))
-        dispatch(self.scheduler, self.other, 1)
-        self.assertEqual(seen, ["first", "third"])
-        signal.event.set()
-        refresh(self.scheduler, first.GetWorkUnitIdentifier())
-        dispatch(self.scheduler, self.cpu, 1)
-        dispatch(self.scheduler, self.cpu, 1)
-        self.assertEqual(seen, ["first", "third", "second"])
-
-    def test_live_key_cannot_be_removed_or_interrupted(self):
-        entered, release = Event(), Event()
-
-        def work():
-            entered.set()
-            release.wait(2)
-            yield
-            return "finished"
-
-        first = Generator_Work_Unit(work, 5)
-        second = Generator_Work_Unit(lambda: iter([]), 4)
-        policy = requirements(key="sender")
-        register(self.scheduler, first, policy)
-        register(self.scheduler, second, policy)
-        thread = Thread(target=lambda: dispatch(self.scheduler, self.cpu, 1))
-        thread.start()
-        try:
-            self.assertTrue(entered.wait(2))
-            with self.assertRaises(ValueError):
-                self.scheduler.UnregisterWork(first.GetWorkUnitIdentifier())
-            self.scheduler.Close()
-            self.assertFalse(dispatch(self.scheduler, self.other, 1))
-        finally:
-            release.set()
-            thread.join(2)
-        self.assertEqual(first.GetWorkState(), Work_State.Completed)
-        self.assertEqual(first.GetResult(), "finished")
-        self.assertTrue(dispatch(self.scheduler, self.other, 1))
-
-    def test_in_flight_keeps_resource_until_confirmed(self):
-        signal = Signal()
-
-        class DeviceWork(Work_Unit):
-            def __init__(self):
-                super().__init__(5)
-                self.started = False
-
-            def _resume(self):
-                if not self.started:
-                    self.started = True
-                    self._wait = signal
-                    return Work_State.InFlight
-                return Work_State.Completed
-
-        unit = DeviceWork()
-        register(self.scheduler, unit, requirements(key="device"))
-        dispatch(self.scheduler, self.other, 1)
-        self.assertEqual(unit.GetWorkState(), Work_State.InFlight)
-        with self.assertRaises(ValueError):
-            self.scheduler.UnregisterWork(unit.GetWorkUnitIdentifier())
-        other = Generator_Work_Unit(lambda: iter([]), 4)
-        register(self.scheduler, other, requirements(key="device"))
-        self.assertFalse(dispatch(self.scheduler, self.cpu, 1))
-        signal.event.set()
-        refresh(self.scheduler, unit.GetWorkUnitIdentifier())
-        self.assertEqual(unit.GetWorkState(), Work_State.Ready)
-        dispatch(self.scheduler, self.other, 1)
-        self.assertEqual(unit.GetWorkState(), Work_State.Completed)
-        self.assertTrue(dispatch(self.scheduler, self.cpu, 1))
 
     def test_observation_is_bounded_and_stale_cursors_are_rejected(self):
         units = [Generator_Work_Unit(lambda: iter([]), 4) for _ in range(3)]
@@ -178,25 +84,6 @@ class WorkTests(unittest.TestCase):
         self.assertEqual(unit.GetWorkState(), Work_State.Failed)
         self.assertIsInstance(unit._failure, ValueError)
 
-    def test_explicit_placement_rejects_unknown_or_unsupported_worker(self):
-        class Unsupported(Cooperative_Worker):
-            def _supports_work(self, unit):
-                return False
-
-        self.scheduler.RegisterWorker(Unsupported("unsupported"))
-        for identity in ("missing", "unsupported"):
-            unit = Generator_Work_Unit(lambda: iter([]), 4)
-            with self.assertRaises(ValueError):
-                register(self.scheduler, unit, requirements(worker_id=identity))
-
-    def test_pinned_worker_cannot_be_removed_with_pending_work(self):
-        unit = Generator_Work_Unit(lambda: iter([]), 4)
-        register(self.scheduler, unit, requirements(worker_id="cpu-0"))
-        with self.assertRaises(ValueError):
-            self.scheduler.UnregisterWorker("cpu-0")
-        dispatch(self.scheduler, self.cpu, 1)
-        self.scheduler.UnregisterWorker("cpu-0")
-
     def test_weight_orders_eligible_work(self):
         first = Generator_Work_Unit(lambda: iter([]), 255)
         second = Generator_Work_Unit(lambda: iter([]), 1)
@@ -205,28 +92,6 @@ class WorkTests(unittest.TestCase):
         dispatch(self.scheduler, self.cpu, 1)
         self.assertEqual(first.GetWorkState(), Work_State.Completed)
         self.assertEqual(second.GetWorkState(), Work_State.Ready)
-
-    def test_ordered_key_dependency_cycle_fails_and_closes_continuation(self):
-        closed = []
-        second = Generator_Work_Unit(lambda: iter([]), 4)
-
-        def first_work():
-            try:
-                yield Work_Unit_Wait(second)
-            finally:
-                closed.append(True)
-
-        first = Generator_Work_Unit(first_work, 5)
-        policy = requirements(key="sender", ordered=True)
-        register(self.scheduler, first, policy)
-        register(self.scheduler, second, policy)
-        dispatch(self.scheduler, self.cpu, 1)
-        dispatch(self.scheduler, self.cpu, 1)
-        self.assertEqual(first.GetWorkState(), Work_State.Failed)
-        self.assertIsInstance(first._failure, ValueError)
-        self.assertEqual(closed, [True])
-        dispatch(self.scheduler, self.cpu, 1)
-        self.assertEqual(second.GetWorkState(), Work_State.Completed)
 
 
 if __name__ == "__main__":

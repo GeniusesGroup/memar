@@ -4,6 +4,7 @@ BUDGET_SECONDS = 15
 import unittest
 from threading import Event
 
+from modules.process.scheduler.tests.support import Signal
 from modules.process.scheduler.scheduler import Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State
 from modules.process.scheduler.services.observations import Get_Work_Unit, Get_Work_Unit_Request
 
@@ -14,13 +15,6 @@ class Manual_Scheduler(Scheduler):
     def _notify(self, record=None):
         pass
 
-
-class Signal:
-    def __init__(self):
-        self.event = Event()
-
-    def IsReady(self):
-        return self.event.is_set()
 
 
 class Ownership(unittest.TestCase):

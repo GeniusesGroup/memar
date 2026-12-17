@@ -1,6 +1,8 @@
 # For license and copyright information please see the LEGAL file in the code repository
-"""Deterministic access to scheduler internals for unit tests."""
-from modules.process.scheduler.scheduler import Scheduler
+"""Deterministic scheduler and a latched resource notification for tests."""
+from threading import Event, RLock
+
+from modules.process.scheduler.scheduler import Scheduler, Work_State
 
 
 class Manual_Scheduler(Scheduler):
@@ -8,27 +10,44 @@ class Manual_Scheduler(Scheduler):
         pass
 
 
-def requirements(*, key=None, worker_id=None, hardware_id=None, ordered=False):
-    result = dict(exclusive_id=key, worker_id=worker_id, hardware_id=hardware_id)
-    if ordered:
-        result["ordered"] = True
-    return result
+class _Signal_Event(Event):
+    def __init__(self, signal):
+        super().__init__()
+        self.signal = signal
+
+    def set(self):
+        with self.signal.lock:
+            super().set()
+            listeners, self.signal.listeners = self.signal.listeners, []
+        for assigner in listeners:
+            try:
+                assigner.Assign__Work_State(Work_State.Ready)
+            except ValueError:
+                pass
 
 
-def register(scheduler, unit, policy=None, deadline=None, timeout=None):
-    if policy is not None or deadline is not None or timeout is not None:
-        if unit._owner is not None:
-            raise ValueError("Test requirements must be set before registration")
-        if policy is not None:
-            unit._exclusive_id = policy["exclusive_id"]
-            unit._worker_id = policy["worker_id"]
-            unit._hardware_id = policy["hardware_id"]
-            if policy.get("ordered", False):
-                scheduler._preserve_resource_order = True
-        if deadline is not None:
-            unit._deadline = deadline
-        if timeout is not None:
-            unit._timeout = timeout
+class Signal:
+    def __init__(self):
+        self.lock = RLock()
+        self.listeners = []
+        self.event = self.ready = _Signal_Event(self)
+
+    def __call__(self, assigner):
+        with self.lock:
+            ready = self.event.is_set()
+            if not ready:
+                self.listeners.append(assigner)
+        if ready:
+            assigner.Assign__Work_State(Work_State.Ready)
+
+
+def register(scheduler, unit, deadline=None, timeout=None):
+    if unit._owner is not None:
+        raise ValueError("Test bounds must be set before registration")
+    if deadline is not None:
+        unit._deadline = deadline
+    if timeout is not None:
+        unit._timeout = timeout
     return scheduler.RegisterWork(unit)
 
 

@@ -10,7 +10,7 @@ BUDGET_SECONDS = 10
 TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
 sys.path.insert(0, str(TOP))
 
-from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
+from modules.process.scheduler.tests.support import Manual_Scheduler, Signal, register, dispatch, refresh
 
 from modules.process.scheduler.scheduler import (
     Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
@@ -27,13 +27,6 @@ class Clock:
     def advance(self, duration):
         self.now += duration
 
-
-class Signal:
-    def __init__(self):
-        self.ready = Event()
-
-    def IsReady(self):
-        return self.ready.is_set()
 
 
 class SchedulerTests(unittest.TestCase):
@@ -78,7 +71,7 @@ class SchedulerTests(unittest.TestCase):
             unit = Generator_Work_Unit(work, 4)
             self.scheduler.RegisterWork(unit)
             dispatch(self.scheduler, self.worker, 1)
-            self.assertEqual(unit.GetWorkState(), Work_State.Waiting)
+            self.assertEqual(unit.GetWorkState(), Work_State.Ready if early else Work_State.Waiting)
             signal.ready.set()
             with ThreadPoolExecutor(max_workers=4) as pool:
                 list(pool.map(lambda _: refresh(self.scheduler, unit.GetWorkUnitIdentifier()), range(8)))
@@ -99,7 +92,7 @@ class SchedulerTests(unittest.TestCase):
 
     def test_worker_failure_quarantines_claim(self):
         class BrokenWorker(Cooperative_Worker):
-            def Dispatch(self, unit):
+            def Dispatch(self, unit, assigner=None):
                 raise RuntimeError("worker lost")
 
         worker = BrokenWorker("broken")

@@ -11,7 +11,7 @@ from threading import Event
 TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
 sys.path.insert(0, str(TOP))
 
-from modules.process.scheduler.tests.support import requirements
+from modules.process.scheduler.tests.support import Signal
 
 from modules.process.scheduler.scheduler import (
     Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
@@ -23,12 +23,6 @@ class Manual_Scheduler(Scheduler):
         pass
 
 
-class Signal:
-    def __init__(self):
-        self.event = Event()
-
-    def IsReady(self):
-        return self.event.is_set()
 
 
 def unit(**requirements):
@@ -41,15 +35,16 @@ def unit(**requirements):
 class RegistrationTests(unittest.TestCase):
     def setUp(self):
         self.scheduler = Manual_Scheduler()
-        self.worker = Cooperative_Worker("slot", hardware_identifier="device")
+        self.worker = Cooperative_Worker("slot")
         self.scheduler.RegisterWorker(self.worker)
 
     def test_registration_refusal_is_atomic(self):
-        work = unit(**requirements(worker_id="missing"))
+        work = unit()
+        empty = Manual_Scheduler()
         with self.assertRaises(ValueError):
-            self.scheduler.RegisterWork(work)
+            empty.RegisterWork(work)
         self.assertEqual(work.GetWorkState(), Work_State.Ready)
-        self.assertEqual(self.scheduler._list_work_units_by_state(Work_State.Ready, 10).ids, ())
+        self.assertEqual(empty._list_work_units_by_state(Work_State.Ready, 10).ids, ())
         other = Manual_Scheduler()
         other.RegisterWorker(Cooperative_Worker("missing"))
         other.RegisterWork(work)
@@ -90,11 +85,11 @@ class RegistrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.scheduler.UnregisterWorker("slot")
 
-    def test_minimum_and_placement_are_validated(self):
+    def test_minimum_and_capacity_are_validated(self):
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(unit(minimum=timedelta(seconds=2)))
         with self.assertRaises(ValueError):
-            self.scheduler.RegisterWork(unit(**requirements(worker_id="missing")))
+            Manual_Scheduler().RegisterWork(unit())
 
     def test_history_and_endpoint_references(self):
         work = unit(identifier="work")
@@ -109,26 +104,10 @@ class RegistrationTests(unittest.TestCase):
     def test_same_subject_reuses_identity_without_a_self_edge(self):
         work = unit(identifier="request")
         self.scheduler.RegisterWork(work)
-        worker = Cooperative_Worker("hardware", hardware_identifier="hardware")
+        worker = Cooperative_Worker("hardware")
         self.scheduler.RegisterWorker(worker)
-        self.assertEqual(worker.GetWorkerIdentifier(), worker._hardware_identifier)
+        self.assertEqual(worker.GetWorkerIdentifier(), "hardware")
         self.assertEqual(self.scheduler._histories["request"], [])
-
-    def test_hardware_placement_requires_a_guarantee(self):
-        work = unit(**requirements(hardware_id="device"))
-        with self.assertRaises(ValueError):
-            self.scheduler.RegisterWork(work)
-
-    def test_supported_hardware_placement_is_checked(self):
-        class Device_Worker(Cooperative_Worker):
-            def _supports_placement(self, hardware_id):
-                return hardware_id == "device"
-
-        self.scheduler.RegisterWorker(Device_Worker("device-slot", hardware_identifier="device"))
-        work = unit(**requirements(hardware_id="device"))
-        self.scheduler.RegisterWork(work)
-        self.assertFalse(self.scheduler._dispatch(self.worker))
-        self.assertTrue(self.scheduler._dispatch(self.scheduler._workers["device-slot"]))
 
     def test_unregistered_wait_keeps_continuation_and_invalidates_old_generation(self):
         signal = Signal()
@@ -149,13 +128,6 @@ class RegistrationTests(unittest.TestCase):
         self.scheduler._dispatch(self.worker)
         self.assertEqual(seen, ["start", "finish"])
         self.assertEqual(work.GetResult(), 3)
-
-    def test_requirements_have_no_public_mutator(self):
-        work = unit(**requirements(worker_id="slot"))
-        self.scheduler.RegisterWork(work)
-        self.assertFalse(hasattr(work, "ConfigureRequirements"))
-        self.scheduler.UnregisterWork(work.GetWorkUnitIdentifier())
-        self.assertEqual(work.Get__RequiredWorkerIdentifier()[0], "slot")
 
     def test_public_dispatch_methods_are_absent(self):
         for name in ("RunNext", "SubmitWork", "SubmitWithPolicy", "SubmitBoundedWork", "ReconsiderWork"):

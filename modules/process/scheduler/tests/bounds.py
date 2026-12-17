@@ -10,7 +10,7 @@ BUDGET_SECONDS = 10
 TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
 sys.path.insert(0, str(TOP))
 
-from modules.process.scheduler.tests.support import requirements
+from modules.process.scheduler.tests.support import Signal
 
 from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
 
@@ -34,13 +34,6 @@ class Clock:
     def advance(self, seconds):
         self.elapsed += seconds
 
-
-class Signal:
-    def __init__(self):
-        self.event = Event()
-
-    def IsReady(self):
-        return self.event.is_set()
 
 
 class BoundsTests(unittest.TestCase):
@@ -84,7 +77,7 @@ class BoundsTests(unittest.TestCase):
             yield
 
         unit = Generator_Work_Unit(work, 4)
-        register(self.scheduler, unit, requirements(), self.clock.now() + timedelta(seconds=2), None)
+        register(self.scheduler, unit, self.clock.now() + timedelta(seconds=2), None)
         self.clock.advance(3)
         self.assertTrue(dispatch(self.scheduler, self.worker, 1))
         self.assertEqual(unit.GetWorkState(), Work_State.Failed)
@@ -99,7 +92,7 @@ class BoundsTests(unittest.TestCase):
             yield
 
         unit = Generator_Work_Unit(work, 4)
-        register(self.scheduler, unit, requirements(), None, timedelta(seconds=3))
+        register(self.scheduler, unit, None, timedelta(seconds=3))
         self.clock.advance(20)
         dispatch(self.scheduler, self.worker, 1)
         self.clock.advance(3)
@@ -111,7 +104,7 @@ class BoundsTests(unittest.TestCase):
     def test_invalid_bounds_do_not_register_work(self):
         unit = Generator_Work_Unit(lambda: iter([]), 4)
         with self.assertRaises(ValueError):
-            register(self.scheduler, unit, requirements(), self.clock.now(), timedelta(seconds=-1))
+            register(self.scheduler, unit, self.clock.now(), timedelta(seconds=-1))
         unit = Generator_Work_Unit(lambda: iter([]), 4)
         self.scheduler.RegisterWork(unit)
         for value in (0, -1, True, float("inf")):

@@ -38,10 +38,9 @@ class ServiceWorkUnit(unittest.TestCase):
         scheduler = Caller_Scheduler()
         worker = Cooperative_Worker()
         scheduler.RegisterWorker(worker)
-        unit = Callable_Work_Unit(lambda: 42, 3, worker_id=worker.GetWorkerIdentifier(),
-                                  identifier="request-node")
+        unit = Callable_Work_Unit(lambda: 42, 3, identifier="request-node")
         self.assertEqual(unit.GetWorkUnitIdentifier(), "request-node")
-        scheduler.RegisterWork(unit)
+        scheduler._register_on_caller(unit, worker)
         self.assertEqual(unit.GetWorkState(), Work_State.Completed)
         self.assertEqual(unit.GetResult(), 42)
 
@@ -53,11 +52,11 @@ class ServiceWorkUnit(unittest.TestCase):
         def fail():
             raise ValueError("refused")
 
-        unit = Callable_Work_Unit(fail, 3, worker_id=worker.GetWorkerIdentifier())
-        scheduler.RegisterWork(unit)
+        unit = Callable_Work_Unit(fail, 3)
+        scheduler._register_on_caller(unit, worker)
         state = unit.GetWorkState()
         self.assertEqual(state, Work_State.Failed)
-        self.assertEqual(state.Get__Failure()[0].message, "refused")
+        self.assertEqual(str(unit._local_failure()), "refused")
 
 
 if __name__ == "__main__":

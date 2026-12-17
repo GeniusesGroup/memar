@@ -22,49 +22,24 @@ class ContractOwnership(unittest.TestCase):
         self.assertFalse(hasattr(unit, "SetDeadline"))
         self.assertFalse(hasattr(unit, "GetSchedulingPolicy"))
 
-    def test_worker_validates_placement_and_scheduler_owns_exclusion(self):
-        scheduler = Manual_Scheduler()
-        worker = Cooperative_Worker("cpu")
-        scheduler.RegisterWorker(worker)
-        unit = Generator_Work_Unit(lambda: iter(()), 3, worker_id="cpu", exclusive_id="flow")
-        worker.ValidateWork(unit)
-        self.assertEqual(unit.Get__ExclusiveResourceIdentifier(), ("flow", True))
-        scheduler.RegisterWork(unit)
-        self.assertTrue(scheduler._dispatch(worker))
-        self.assertEqual(unit.GetWorkState(), Work_State.Completed)
-        other = Generator_Work_Unit(lambda: iter(()), 3, worker_id="other")
+    def test_worker_can_refuse_unsupported_work(self):
+        class Unsupported(Cooperative_Worker):
+            def _supports_work(self, unit):
+                return False
+        unit = Generator_Work_Unit(lambda: iter(()), 3)
         with self.assertRaises(ValueError):
-            worker.ValidateWork(other)
+            Unsupported().ValidateWork(unit)
 
-    def test_identifiers_must_have_stable_values(self):
+    def test_identifier_requires_an_immutable_value(self):
         class MutableIdentity:
             def __hash__(self):
                 return 1
-
         with self.assertRaises(TypeError):
-            Generator_Work_Unit(lambda: iter(()), 3, exclusive_id=MutableIdentity())
+            Generator_Work_Unit(lambda: iter(()), 3, identifier=MutableIdentity())
 
-    def test_failure_belongs_to_the_observed_state(self):
-        scheduler = Manual_Scheduler()
-        worker = Cooperative_Worker("cpu")
-        scheduler.RegisterWorker(worker)
-
-        def fail():
-            raise ValueError("failed")
-            yield
-
-        unit = Generator_Work_Unit(fail, 3)
-        scheduler.RegisterWork(unit)
-        scheduler._dispatch(worker)
-        state = unit.GetWorkState()
-        self.assertEqual(state, Work_State.Failed)
-        error, present = state.Get__Failure()
-        self.assertTrue(present)
-        self.assertEqual(error.type_name, "ValueError")
-        self.assertEqual(error.message, "failed")
-        self.assertFalse(hasattr(unit, "GetWorkFailure"))
-        self.assertFalse(Work_State.Failed.Get__Failure()[1])
-
+    def test_state_only_describes_phase(self):
+        self.assertFalse(hasattr(Work_State.Failed, "Get__Failure"))
+        self.assertEqual(Work_State.Failed, Work_State("Failed"))
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,6 +5,3 @@ MAX_TIME_SLICE = 1.0
 UNFINISHED_QUEUE_POLICY = "tail"
 
 SELECTION_POLICY = "weight"
-
-# Preserve registration order across waits for work sharing an exclusive resource.
-PRESERVE_RESOURCE_ORDER = False

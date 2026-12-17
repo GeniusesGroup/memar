@@ -5,18 +5,14 @@ tp Observer_Work_Unit_Identifier in "modules/process/scheduler/protocol/work-uni
 tp Observer_Work_State in "modules/process/scheduler/protocol/work-state.observers.kh"
 tp Observer_Deadline in "modules/process/scheduler/protocol/deadline.observers.kh"
 tp Observer_Timeout in "modules/process/scheduler/protocol/timeout.observers.kh"
-tp Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.kh"
-tp Hardware_Identifier in "modules/computer/hardware/protocol/identifier.kh"
-tp Identifier in "modules/identity/identifier/protocol/identifier.kh"
+tp Assigner_Work_State in "modules/process/scheduler/protocol/work-state.assigners.kh"
 tp Duration in "modules/time/duration/protocol/duration.kh"
 tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
-tp Wait_Condition in "modules/process/scheduler/protocol/wait-condition.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
-// Requirements remain stable while registered. The owner may request placement
-// or identify a resource requiring scheduler-local exclusion. An absent value
-// imposes no such requirement.
+// Bounds remain stable while registered. Placement and resource coordination
+// belong to their respective owners.
 tp Work_Unit ab {
     Importance
     Observer_Work_Unit_Identifier
@@ -25,12 +21,9 @@ tp Work_Unit ab {
     Observer_Timeout
 }
 
-tp Get__RequiredWorkerIdentifier mt (Work_Unit) () (Worker_Identifier, bool)
-tp Get__RequiredHardwareIdentifier mt (Work_Unit) () (Hardware_Identifier, bool)
-tp Get__ExclusiveResourceIdentifier mt (Work_Unit) () (Identifier, bool)
 tp GetMinimumProcessingTime mt (Work_Unit) () (Duration)
 
-// Execute advances the continuation under the current worker authority.
-// InFlight requires a dispatch-bound release condition before returning.
-tp Execute mt (Work_Unit) () (Work_State, Error)
-tp GetWaitCondition mt (Work_Unit) () (Wait_Condition, Error)
+// Execute advances the continuation. Retain the scoped assigner while waiting
+// and report Ready after publishing the resource state. InFlight requires the
+// worker to confirm physical release before reporting Ready.
+tp Execute mt (Work_Unit) (Assigner_Work_State) (Work_State, Error)

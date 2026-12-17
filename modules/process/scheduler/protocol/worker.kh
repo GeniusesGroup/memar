@@ -4,6 +4,7 @@ tp Observer_Worker_Identifier in "modules/process/scheduler/protocol/worker-iden
 tp Observer_Worker_State in "modules/process/scheduler/protocol/worker-state.observers.kh"
 tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
 tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
+tp Assigner_Work_State in "modules/process/scheduler/protocol/work-state.assigners.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Worker ab {
@@ -11,11 +12,10 @@ tp Worker ab {
     Observer_Worker_State
 }
 
-// ValidateWork promptly checks capability and required placement without
-// blocking or reserving capacity. Dispatch must establish placement for the
-// entire live access.
+// ValidateWork checks the worker's capability without reserving capacity.
+// The worker adapter establishes placement for the entire live access.
 tp ValidateWork mt (Worker) (Work_Unit) (Error)
 
 // Dispatch uses worker authority to advance the work and relays its state.
 // Uncertain physical access must remain owned until release is confirmed.
-tp Dispatch mt (Worker) (Work_Unit) (Work_State, Error)
+tp Dispatch mt (Worker) (Work_Unit, Assigner_Work_State) (Work_State, Error)

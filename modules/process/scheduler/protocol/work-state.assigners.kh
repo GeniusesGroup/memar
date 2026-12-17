@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
+// The scheduler supplies an assigner scoped to one dispatch. Ready requests
+// another turn after the resource is published. An early request is retained.
+// Stale, duplicate and illegal assignments are refused. For InFlight, only
+// the worker confirming physical release may request Ready.
+tp Assigner_Work_State ab
+tp Assign__Work_State mt (Assigner_Work_State) (Work_State) (Error)

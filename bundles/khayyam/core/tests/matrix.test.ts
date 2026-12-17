@@ -38,13 +38,11 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
   ["modules/process/scheduler/protocol/scheduler.kh", "accept"],
   ["modules/process/scheduler/primitive/time-slice.kh", "accept"],
   ["modules/process/scheduler/protocol/timeout.kh", "accept"],
-  ["modules/process/scheduler/protocol/wait-condition.kh", "accept"],
   ["modules/process/scheduler/protocol/weight.kh", "accept"],
   ["modules/process/scheduler/protocol/weight.observers.kh", "accept"],
   ["modules/process/scheduler/protocol/work-unit.kh", "accept"],
   ["modules/process/scheduler/protocol/deadline.observers.kh", "accept"],
   ["modules/process/scheduler/protocol/timeout.observers.kh", "accept"],
-  ["modules/process/scheduler/config/config-scheduler-resource-order.kh", "accept"],
   ["modules/net/srpc/protocol/incoming-call.kh", "accept"],
   ["modules/process/scheduler/protocol/work-unit.eng.kh", "accept"],
   ["modules/process/scheduler/protocol/worker.eng.kh", "accept"],
@@ -69,7 +67,7 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
   ["modules/net/protocol/network-timeout.kh", "accept"],
   ["modules/computer/memory/protocol/heap-residency.kh", "accept"],
   ["modules/process/diagnostics/protocol/stack-trace.kh", "accept"],
-  ["modules/process/scheduler/protocol/work-unit-wait.kh", "accept"],
+  ["modules/process/scheduler/protocol/work-state.assigners.kh", "accept"],
   ["modules/process/scheduler/protocol/work-state.kh", "accept"],
   ["modules/process/scheduler/protocol/worker-identifier.kh", "accept"],
   ["modules/process/scheduler/protocol/work-unit-identifier.kh", "accept"],
@@ -167,6 +165,9 @@ test("scheduler and service retired declarations are absent", options, () => {
     "modules/process/service/protocol/service-work-unit.kh",
     "modules/process/scheduler/protocol/scheduling-policy.kh",
     "modules/process/scheduler/protocol/scheduling-key.kh",
+    "modules/process/scheduler/protocol/wait-condition.kh",
+    "modules/process/scheduler/protocol/work-unit-wait.kh",
+    "modules/process/scheduler/config/config-scheduler-resource-order.kh",
   ]) {
     assert.equal(existsSync(new URL(path, REPOSITORY)), false, path);
   }

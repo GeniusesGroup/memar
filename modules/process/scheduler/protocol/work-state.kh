@@ -1,10 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp bool in "modules/math/boolean/primitive/bool.kh"
-tp Error in "modules/process/error/protocol/error.kh"
 
-// An observation of one unit's state. Failure details are subject to the
-// observer's authorization and remain absent when unavailable.
+// The phase of a unit. Execution errors are returned by Execute.
 tp Work_State ab
 tp IsReady mt (Work_State) () (bool)
 tp IsRunning mt (Work_State) () (bool)
@@ -14,4 +12,3 @@ tp IsCompleted mt (Work_State) () (bool)
 tp IsFailed mt (Work_State) () (bool)
 tp IsCancelled mt (Work_State) () (bool)
 tp IsIndeterminate mt (Work_State) () (bool)
-tp Get__Failure mt (Work_State) () (Error, bool)

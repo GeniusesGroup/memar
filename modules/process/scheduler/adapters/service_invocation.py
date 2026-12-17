@@ -63,7 +63,7 @@ class Service_Driver:
             unit = make_unit(worker.GetWorkerIdentifier())
 
             def execute():
-                self.scheduler.RegisterWork(unit)
+                self.scheduler._register_on_caller(unit, worker)
                 state = unit.GetWorkState()
                 if state == Work_State.Failed:
                     error = unit._local_failure()
@@ -97,7 +97,7 @@ _management_driver = Service_Driver()
 
 def schedule_service_call(service, request, operation, *, incoming=False, driver=None, identifier=None):
     """Bind a caller-owned operation to generic work for this invocation."""
-    def make_unit(worker_id):
+    def make_unit(_worker_id):
         def run():
             weight_token = _weight.set(service_weight(service))
             incoming_token = _incoming.set([service, request, True] if incoming else None)
@@ -110,7 +110,7 @@ def schedule_service_call(service, request, operation, *, incoming=False, driver
                 _incoming.reset(incoming_token)
                 _weight.reset(weight_token)
 
-        return Callable_Work_Unit(run, service_weight(service), worker_id=worker_id, identifier=identifier)
+        return Callable_Work_Unit(run, service_weight(service), identifier=identifier)
 
     return (driver or _default_driver).Run(make_unit)
 
