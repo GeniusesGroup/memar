@@ -45,32 +45,57 @@ def service_weight(service):
     return checked_weight(getter())
 
 
-class Bound_Service(Work_Unit):
-    """A request-bound Service. The prototype and ingress socket remain retained."""
-    def __init__(self, service, request, socket, incoming, operation):
-        request_identifier = getattr(request, "GetRequestIdentifier", None)
-        source = request_identifier() if callable(request_identifier) else None
-        super().__init__(service_weight(service), request_identifier=source)
-        self.service = service
-        self.request = request
-        self.socket = socket
-        self.incoming = incoming
-        self._operation = operation
+class Service_Work_Unit(Work_Unit):
+    """One invocation bound separately from the reusable Service."""
+    def __init__(self, *, identifier=None):
+        self._bound = False
+        self._subject_identifier = identifier
+        self._lock = self._binding_lock = RLock()
+        self._owner = None
 
-    def _resume(self, assignment, worker_id):
+    def GetWorkUnitIdentifier(self):
+        if not self._bound:
+            raise ValueError("Service work unit is not bound")
+        return super().GetWorkUnitIdentifier()
+
+    def Bind__Service(self, service, request, policy):
+        invoke = service.Invoke
+        raw = getattr(invoke, "__service_raw__", None)
+        operation = (lambda: raw(service, request)) if raw is not None else (lambda: invoke(request))
+        self._bind(service, request, policy, operation, False)
+
+    def _bind(self, service, request, policy, operation, incoming):
+        with self._binding_lock:
+            if self._bound:
+                raise ValueError("A service work unit can only be bound once")
+            super().__init__(service_weight(service), policy=policy, identifier=self._subject_identifier)
+            self.service, self.request = service, request
+            self._operation, self._incoming_call = operation, incoming
+            self._bound = True
+
+    def Get__Response(self):
+        if not self._bound or self.GetWorkState() != Work_State.Completed:
+            return None, False
+        result = self.GetResult()
+        if isinstance(result, tuple) and len(result) == 2 and result[1] is None:
+            result = result[0]
+        return result, True
+
+    def _resume(self):
         weight_token = _weight.set(self.GetWeight())
-        incoming_token = _incoming.set([self.service, self.request, True] if self.incoming else None)
+        incoming_token = _incoming.set([self.service, self.request, True] if self._incoming_call else None)
         try:
             self._result = self._operation()
+            if (isinstance(self._result, tuple) and len(self._result) == 2
+                    and isinstance(self._result[1], BaseException)):
+                self._failure = self._result[1]
+                return Work_State.Failed
             return Work_State.Completed
         except Exception as error:
             self._failure = error
             return Work_State.Failed
         finally:
-            self._operation = None
-            self.service = None
-            self.request = None
-            self.socket = None
+            self._operation = self.service = self.request = None
             _incoming.reset(incoming_token)
             _weight.reset(weight_token)
 
@@ -87,32 +112,40 @@ class Service_Driver:
         self._history = deque()
         self._history_lock = RLock()
 
-    def Run(self, unit):
+    def Run(self, make_unit):
         worker = Cooperative_Worker()
         self.scheduler.RegisterWorker(worker)
-        unit.ConfigureRequirements(Scheduling_Policy(worker_id=worker.GetWorkerIdentifier()))
-
-        def execute():
-            self.scheduler.RegisterWork(unit)
-            state = unit.GetWorkState()
-            if state == Work_State.Failed:
-                raise unit.GetWorkFailure()
-            if state != Work_State.Completed:
-                raise RuntimeError("Synchronous service did not complete")
-            return unit.GetResult()
-
+        unit = None
         try:
+            policy = Scheduling_Policy(worker_id=worker.GetWorkerIdentifier())
+            unit = make_unit(policy)
+
+            def execute():
+                self.scheduler.RegisterWork(unit)
+                state = unit.GetWorkState()
+                if state == Work_State.Failed:
+                    result = unit._result
+                    if isinstance(result, tuple) and len(result) == 2 and result[1] is unit.GetWorkFailure():
+                        return result
+                    raise unit.GetWorkFailure()
+                if state != Work_State.Completed:
+                    raise RuntimeError("Synchronous service did not complete")
+                result, present = unit.Get__Response()
+                if not present:
+                    raise RuntimeError("Service response is unavailable")
+                return unit.GetResult()
+
             admission = self.admission if self is _management_driver else (_policy.get() or self.admission)
             return admission(unit.GetWeight(), execute)
         except BaseException:
-            if unit.GetWorkState() not in (Work_State.Unregistered, Work_State.Completed,
-                                            Work_State.Failed, Work_State.Cancelled):
-                self.scheduler.RequestCancellation(unit.GetWorkUnitIdentifier())
+            if unit is not None and unit._owner is self.scheduler and unit.GetWorkState() in (
+                    Work_State.Ready, Work_State.Waiting):
+                self.scheduler.UnregisterWork(unit.GetWorkUnitIdentifier())
             raise
         finally:
-            if self.scheduler.GetWorker(worker.GetWorkerIdentifier()).state == "Idle":
+            if worker.GetWorkerState() == "Idle":
                 self.scheduler.UnregisterWorker(worker.GetWorkerIdentifier())
-            if unit.GetWorkState() in (Work_State.Completed, Work_State.Cancelled, Work_State.Failed):
+            if unit is not None and unit.GetWorkState() in (Work_State.Completed, Work_State.Cancelled, Work_State.Failed):
                 with self._history_lock:
                     self._history.append(unit.GetWorkUnitIdentifier())
                     while len(self._history) > 256:
@@ -124,7 +157,16 @@ _management_driver = Service_Driver()
 
 
 def _schedule(service, request, socket, incoming, operation, driver=None):
-    return (driver or _default_driver).Run(Bound_Service(service, request, socket, incoming, operation))
+    def make_unit(policy):
+        unit = Service_Work_Unit()
+        if incoming:
+            # Only the designated ingress path calls this private binding.
+            unit._bind(service, request, policy, operation, True)
+        else:
+            unit._bind(service, request, policy, operation, False)
+        return unit
+
+    return (driver or _default_driver).Run(make_unit)
 
 
 def invoke_service(service, request, *, weight=None):
@@ -160,6 +202,7 @@ def _service_invocation(invoke, driver=None):
             finally:
                 _incoming.reset(token)
         return _schedule(service, request, None, False, lambda: invoke(service, *args, **kwargs), driver)
+    wrapped.__service_raw__ = invoke
     wrapped.__service_invocation__ = True
     wrapped.__service_driver__ = driver
     return wrapped

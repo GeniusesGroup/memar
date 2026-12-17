@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Work_Unit_Worker in "modules/process/scheduler/edges/work-unit-worker/protocol/work-unit-worker.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Work_Unit_Worker) () (str) {
+    CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
+}
+
+tp Summary mt (Work_Unit_Worker) () (str) {
+    CharacterRun_From.FromCharacterRun("One worker access interval")(str, VoidError)
+}
+
+tp Overview mt (Work_Unit_Worker) () (str) {
+    CharacterRun_From.FromCharacterRun("The source is the work unit and the target is the worker. Each dispatch has its own edge identifier. End and outcome are absent until access is released. Uncertain access remains live.")(str, VoidError)
+}
+
+tp UserActionNote mt (Work_Unit_Worker) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Work_Unit_Worker) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+

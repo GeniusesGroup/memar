@@ -12,6 +12,17 @@ from modules.process.service.invocation import (
     current_weight, invoke_incoming, service_invocation, service_scheduler,
 )
 from modules.process.scheduler.scheduler import Work_State
+from modules.process.scheduler.services.observations import (
+    List_Work_Units_By_State, List_Work_Units_By_State_Request,
+)
+
+
+def running_ids(scheduler):
+    service = List_Work_Units_By_State(scheduler, lambda *_: True)
+    response, error = service.Invoke(List_Work_Units_By_State_Request(Work_State.Running, 256))
+    if error is not None:
+        raise error
+    return response.GetWorkUnitIdentifiers()
 
 
 class Service:
@@ -42,8 +53,8 @@ class BindingTests(unittest.TestCase):
 
         def request():
             scheduler = service_scheduler()
-            page = scheduler.ListWorkUnitsByState(Work_State.Running, 256)
-            seen.append((page.ids, current_weight()))
+            page = running_ids(scheduler)
+            seen.append((page, current_weight()))
             return 42
 
         self.assertEqual(invoke_incoming(service, socket, request), (socket, 42))
@@ -55,8 +66,8 @@ class BindingTests(unittest.TestCase):
         counts = []
 
         def request():
-            page = service_scheduler().ListWorkUnitsByState(Work_State.Running, 256)
-            counts.append(len(page.ids))
+            page = running_ids(service_scheduler())
+            counts.append(len(page))
             if len(counts) == 1:
                 return service.Invoke(request)
             return "done"

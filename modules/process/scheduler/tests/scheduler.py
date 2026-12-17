@@ -13,7 +13,7 @@ sys.path.insert(0, str(TOP))
 from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
 
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_Assignment, Work_State,
+    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
 )
 
 
@@ -86,18 +86,20 @@ class SchedulerTests(unittest.TestCase):
             self.assertEqual(unit.GetResult(), "done")
             self.assertFalse(dispatch(self.scheduler, self.worker, 1))
 
-    def test_assignment_cannot_be_forged_or_reused(self):
+    def test_execution_cannot_be_entered_or_reused(self):
         unit = Generator_Work_Unit(lambda: iter([]), 4)
         self.scheduler.RegisterWork(unit)
         with self.assertRaises(ValueError):
-            unit.Resume(Work_Assignment(unit, "cpu"), "cpu")
+            unit.Execute()
+        with self.assertRaises(ValueError):
+            self.worker.ExecuteWork(unit)
         dispatch(self.scheduler, self.worker, 1)
         with self.assertRaises(ValueError):
-            unit.Resume(Work_Assignment(unit, "cpu"), "cpu")
+            unit.Execute()
 
     def test_worker_failure_quarantines_claim(self):
         class BrokenWorker(Cooperative_Worker):
-            def ExecuteWork(self, unit, assignment):
+            def ExecuteWork(self, unit):
                 raise RuntimeError("worker lost")
 
         worker = BrokenWorker("broken")

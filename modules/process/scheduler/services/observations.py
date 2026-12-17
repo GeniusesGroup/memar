@@ -77,40 +77,58 @@ class List_Workers_By_State_Request:
 
 @dataclass(frozen=True)
 class Get_Work_Unit_Response:
-    snapshot: object
+    work_id: object
+    state: object
+    weight: object
 
-    def GetWorkSnapshot(self):
-        return self.snapshot
+    def GetWorkUnitIdentifier(self):
+        return self.work_id
+
+    def GetWorkState(self):
+        return self.state
+
+    def GetWeight(self):
+        return self.weight
 
 
 @dataclass(frozen=True)
 class Get_Worker_Response:
-    snapshot: object
+    worker_id: object
+    state: object
 
-    def GetWorkerSnapshot(self):
-        return self.snapshot
+    def GetWorkerIdentifier(self):
+        return self.worker_id
+
+    def GetWorkerState(self):
+        return self.state
 
 
 @dataclass(frozen=True)
 class List_Work_Units_By_State_Response:
-    page: object
+    ids: tuple
+    cursor: object
 
     def GetWorkUnitIdentifiers(self):
-        return self.page.ids
+        return self.ids
 
-    def GetNextCursor(self):
-        return self.page.cursor
+    def Get__Next_Cursor(self):
+        return self.cursor, self.cursor is not None
 
 
 @dataclass(frozen=True)
 class List_Workers_By_State_Response:
-    page: object
+    ids: tuple
+    cursor: object
 
     def GetWorkerIdentifiers(self):
-        return self.page.ids
+        return self.ids
 
-    def GetNextCursor(self):
-        return self.page.cursor
+    def Get__Next_Cursor(self):
+        return self.cursor, self.cursor is not None
+
+
+def _page_values(page):
+    return page.ids, page.cursor
 
 
 class Observation_Service:
@@ -149,7 +167,7 @@ class Get_Work_Unit(Observation_Service):
     @management_invocation
     def Invoke(self, request):
         return self._read(request, Get_Work_Unit_Request, lambda:
-            Get_Work_Unit_Response(self.scheduler.GetWorkUnit(request.GetWorkUnitIdentifier())))
+            Get_Work_Unit_Response(*self.scheduler._read_work(request.GetWorkUnitIdentifier())))
 
     def HandleIncoming(self, socket, request):
         return self.Invoke(request)
@@ -161,7 +179,7 @@ class Get_Worker(Observation_Service):
     @management_invocation
     def Invoke(self, request):
         return self._read(request, Get_Worker_Request, lambda:
-            Get_Worker_Response(self.scheduler.GetWorker(request.GetWorkerIdentifier())))
+            Get_Worker_Response(*self.scheduler._read_worker(request.GetWorkerIdentifier())))
 
     def HandleIncoming(self, socket, request):
         return self.Invoke(request)
@@ -173,8 +191,8 @@ class List_Work_Units_By_State(Observation_Service):
     @management_invocation
     def Invoke(self, request):
         return self._read(request, List_Work_Units_By_State_Request, lambda:
-            List_Work_Units_By_State_Response(self.scheduler.ListWorkUnitsByState(
-                request.GetWorkState(), request.GetLimit(), request.GetCursor())))
+            List_Work_Units_By_State_Response(*_page_values(self.scheduler._list_work_units_by_state(
+                request.GetWorkState(), request.GetLimit(), request.GetCursor()))))
 
     def HandleIncoming(self, socket, request):
         return self.Invoke(request)
@@ -186,8 +204,8 @@ class List_Workers_By_State(Observation_Service):
     @management_invocation
     def Invoke(self, request):
         return self._read(request, List_Workers_By_State_Request, lambda:
-            List_Workers_By_State_Response(self.scheduler.ListWorkersByState(
-                request.GetWorkerState(), request.GetLimit(), request.GetCursor())))
+            List_Workers_By_State_Response(*_page_values(self.scheduler._list_workers_by_state(
+                request.GetWorkerState(), request.GetLimit(), request.GetCursor()))))
 
     def HandleIncoming(self, socket, request):
         return self.Invoke(request)

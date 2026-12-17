@@ -36,7 +36,7 @@ class WorkTests(unittest.TestCase):
     def test_registration_is_single_owner_and_submission_is_single_use(self):
         unit = Generator_Work_Unit(lambda: iter([None]), 5)
         self.scheduler.RegisterWork(unit)
-        self.assertEqual(self.scheduler.GetWorkUnit(unit.GetWorkUnitIdentifier()).state, Work_State.Ready)
+        self.assertEqual(unit.GetWorkState(), Work_State.Ready)
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(unit)
         with self.assertRaises(ValueError):
@@ -92,13 +92,14 @@ class WorkTests(unittest.TestCase):
         dispatch(self.scheduler, self.cpu, 1)
         self.assertEqual(seen, ["first", "third", "second"])
 
-    def test_live_key_excludes_other_workers_and_cancellation_does_not_release_it(self):
+    def test_live_key_cannot_be_removed_or_interrupted(self):
         entered, release = Event(), Event()
 
         def work():
             entered.set()
             release.wait(2)
             yield
+            return "finished"
 
         first = Generator_Work_Unit(work, 5)
         second = Generator_Work_Unit(lambda: iter([]), 4)
@@ -109,26 +110,37 @@ class WorkTests(unittest.TestCase):
         thread.start()
         try:
             self.assertTrue(entered.wait(2))
-            self.scheduler.RequestCancellation(first.GetWorkUnitIdentifier())
+            with self.assertRaises(ValueError):
+                self.scheduler.UnregisterWork(first.GetWorkUnitIdentifier())
+            self.scheduler.Close()
             self.assertFalse(dispatch(self.scheduler, self.other, 1))
         finally:
             release.set()
             thread.join(2)
-        self.assertEqual(first.GetWorkState(), Work_State.Cancelled)
+        self.assertEqual(first.GetWorkState(), Work_State.Completed)
+        self.assertEqual(first.GetResult(), "finished")
         self.assertTrue(dispatch(self.scheduler, self.other, 1))
 
     def test_in_flight_keeps_resource_until_confirmed(self):
         signal = Signal()
 
         class DeviceWork(Work_Unit):
-            def _resume(self, assignment, worker_id):
-                return In_Flight(signal)
+            def __init__(self):
+                super().__init__(5)
+                self.started = False
 
-        unit = DeviceWork(5)
+            def _resume(self):
+                if not self.started:
+                    self.started = True
+                    return In_Flight(signal)
+                return Work_State.Completed
+
+        unit = DeviceWork()
         register(self.scheduler, unit, Scheduling_Policy(key="device"))
         dispatch(self.scheduler, self.other, 1)
         self.assertEqual(unit.GetWorkState(), Work_State.InFlight)
-        self.scheduler.RequestCancellation(unit.GetWorkUnitIdentifier())
+        with self.assertRaises(ValueError):
+            self.scheduler.UnregisterWork(unit.GetWorkUnitIdentifier())
         other = Generator_Work_Unit(lambda: iter([]), 4)
         register(self.scheduler, other, Scheduling_Policy(key="device"))
         self.assertFalse(dispatch(self.scheduler, self.cpu, 1))
@@ -136,21 +148,21 @@ class WorkTests(unittest.TestCase):
         refresh(self.scheduler, unit.GetWorkUnitIdentifier())
         self.assertEqual(unit.GetWorkState(), Work_State.Ready)
         dispatch(self.scheduler, self.other, 1)
-        self.assertEqual(unit.GetWorkState(), Work_State.Cancelled)
+        self.assertEqual(unit.GetWorkState(), Work_State.Completed)
         self.assertTrue(dispatch(self.scheduler, self.cpu, 1))
 
     def test_observation_is_bounded_and_stale_cursors_are_rejected(self):
         units = [Generator_Work_Unit(lambda: iter([]), 4) for _ in range(3)]
         for unit in units:
             self.scheduler.RegisterWork(unit)
-        page = self.scheduler.ListWorkUnitsByState(Work_State.Ready, 2)
+        page = self.scheduler._list_work_units_by_state(Work_State.Ready, 2)
         self.assertEqual(len(page.ids), 2)
         self.assertIsNotNone(page.cursor)
         dispatch(self.scheduler, self.cpu, 1)
         with self.assertRaises(ValueError):
-            self.scheduler.ListWorkUnitsByState(Work_State.Ready, 2, page.cursor)
-        self.assertEqual(self.scheduler.GetWorker("cpu-0").id, "cpu-0")
-        self.assertEqual(len(self.scheduler.ListWorkersByState("Idle", 2).ids), 2)
+            self.scheduler._list_work_units_by_state(Work_State.Ready, 2, page.cursor)
+        self.assertEqual(self.scheduler._read_worker("cpu-0")[0], "cpu-0")
+        self.assertEqual(len(self.scheduler._list_workers_by_state("Idle", 2).ids), 2)
 
     def test_failure_is_observable(self):
         def work():
@@ -165,8 +177,8 @@ class WorkTests(unittest.TestCase):
 
     def test_explicit_placement_rejects_unknown_or_unsupported_worker(self):
         class Unsupported(Cooperative_Worker):
-            def GetWorkerCapabilities(self):
-                return type("UnsupportedCapabilities", (), {"SupportsWork": lambda self, unit: False})()
+            def _supports_work(self, unit):
+                return False
 
         self.scheduler.RegisterWorker(Unsupported("unsupported"))
         for identity in ("missing", "unsupported"):

@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Service_Work_Unit in "modules/process/service/protocol/service-work-unit.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Service_Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
+}
+
+tp Summary mt (Service_Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("One invocation of a reusable Service")(str, VoidError)
+}
+
+tp Overview mt (Service_Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("Bind the Service and request once before registration. The unit owns the invocation and exposes the successful response after completion. Only designated ingress may bind an incoming handler and its socket.")(str, VoidError)
+}
+
+tp UserActionNote mt (Service_Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Service_Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+

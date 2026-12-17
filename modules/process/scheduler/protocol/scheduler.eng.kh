@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Scheduler in "modules/process/scheduler/protocol/scheduler.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Scheduler) () (str) {
+    CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
+}
+
+tp Summary mt (Scheduler) () (str) {
+    CharacterRun_From.FromCharacterRun("Admission and scheduling of work")(str, VoidError)
+}
+
+tp Overview mt (Scheduler) () (str) {
+    CharacterRun_From.FromCharacterRun("A Scheduler admits work and workers, selects compatible capacity and preserves exclusive access. UnregisterWork removes only quiescent work. Observation is offered through the scheduler's query services.")(str, VoidError)
+}
+
+tp UserActionNote mt (Scheduler) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Scheduler) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+

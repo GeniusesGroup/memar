@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("Process")(str, VoidError)
+}
+
+tp Summary mt (Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("A unit of resumable work")(str, VoidError)
+}
+
+tp Overview mt (Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("A Work_Unit owns its continuation, scheduling requirements, safe points and outcome. Requirements remain fixed during registration. Execute is entered only under the scheduler's current worker authority. Work decides how to handle its own bounds and changed intent.")(str, VoidError)
+}
+
+tp UserActionNote mt (Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Work_Unit) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+

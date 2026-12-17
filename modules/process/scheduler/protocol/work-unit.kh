@@ -6,8 +6,6 @@ tp Scheduling_Policy in "modules/process/scheduler/protocol/scheduling-policy.kh
 tp Deadline in "modules/process/scheduler/protocol/deadline.kh"
 tp Timeout in "modules/process/scheduler/protocol/timeout.kh"
 tp Duration in "modules/time/duration/protocol/duration.kh"
-tp Work_Assignment in "modules/process/scheduler/protocol/work-assignment.kh"
-tp Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.kh"
 tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
 tp Wait_Condition in "modules/process/scheduler/protocol/wait-condition.kh"
 tp Error in "modules/process/error/protocol/error.kh"
@@ -21,8 +19,6 @@ tp GetSchedulingPolicy mt (Work_Unit) () (Scheduling_Policy)
 tp GetMinimumProcessingTime mt (Work_Unit) () (Duration)
 tp GetDeadline mt (Work_Unit) () (Deadline)
 tp GetTimeout mt (Work_Unit) () (Timeout)
-tp Resume mt (Work_Unit) (Work_Assignment, Worker_Identifier) (Work_State, Error)
+tp Execute mt (Work_Unit) () (Work_State, Error)
 tp GetWaitCondition mt (Work_Unit) () (Wait_Condition, Error)
 tp GetWorkFailure mt (Work_Unit) () (Error)
-
-tp ConfigureRequirements mt (Work_Unit) (Importance, Scheduling_Policy, Duration, Deadline, Timeout) (Error)

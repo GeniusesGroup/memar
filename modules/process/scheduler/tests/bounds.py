@@ -110,7 +110,7 @@ class BoundsTests(unittest.TestCase):
         unit = Generator_Work_Unit(lambda: iter([]), 4)
         with self.assertRaises(ValueError):
             register(self.scheduler, unit, Scheduling_Policy(), self.clock.now(), timedelta(seconds=-1))
-        unit.ConfigureRequirements(Scheduling_Policy())
+        unit = Generator_Work_Unit(lambda: iter([]), 4)
         self.scheduler.RegisterWork(unit)
         for value in (0, -1, True, float("inf")):
             with self.assertRaises(ValueError):

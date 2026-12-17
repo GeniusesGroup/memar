@@ -10,8 +10,14 @@ class Manual_Scheduler(Scheduler):
 
 def register(scheduler, unit, policy=None, deadline=None, timeout=None):
     if policy is not None or deadline is not None or timeout is not None:
-        from modules.process.scheduler.scheduler import Scheduling_Policy
-        unit.ConfigureRequirements(policy or Scheduling_Policy(), deadline=deadline, timeout=timeout)
+        if unit._owner is not None:
+            raise ValueError("Test requirements must be set before registration")
+        if policy is not None:
+            unit._policy = policy
+        if deadline is not None:
+            unit._deadline = deadline
+        if timeout is not None:
+            unit._timeout = timeout
     return scheduler.RegisterWork(unit)
 
 

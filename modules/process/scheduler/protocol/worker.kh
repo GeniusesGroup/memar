@@ -2,9 +2,7 @@
 
 tp Observer_Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.observers.kh"
 tp Observer_Worker_State in "modules/process/scheduler/protocol/worker-state.observers.kh"
-tp Worker_Capabilities in "modules/process/scheduler/protocol/worker-capabilities.kh"
 tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
-tp Work_Assignment in "modules/process/scheduler/protocol/work-assignment.kh"
 tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
@@ -13,5 +11,4 @@ tp Worker ab {
     Observer_Worker_State
 }
 
-tp GetWorkerCapabilities mt (Worker) () (Worker_Capabilities)
-tp ExecuteWork mt (Worker) (Work_Unit, Work_Assignment) (Work_State, Error)
+tp ExecuteWork mt (Worker) (Work_Unit) (Work_State, Error)

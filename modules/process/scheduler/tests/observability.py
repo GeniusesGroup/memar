@@ -30,12 +30,12 @@ class ObservationTests(unittest.TestCase):
         get = observations.Get_Work_Unit(self.scheduler, lambda action, request: True)
         response, error = get.Invoke(observations.Get_Work_Unit_Request(self.unit.GetWorkUnitIdentifier()))
         self.assertIsNone(error)
-        self.assertEqual(response.GetWorkSnapshot().state, Work_State.Ready)
+        self.assertEqual(response.GetWorkState(), Work_State.Ready)
         listing = observations.List_Work_Units_By_State(self.scheduler, lambda action, request: True)
         page, error = listing.Invoke(observations.List_Work_Units_By_State_Request(Work_State.Ready, 1))
         self.assertIsNone(error)
         self.assertEqual(page.GetWorkUnitIdentifiers(), (self.unit.GetWorkUnitIdentifier(),))
-        self.assertEqual(response.GetWorkSnapshot().GetWorkUnitIdentifier(), self.unit.GetWorkUnitIdentifier())
+        self.assertEqual(response.GetWorkUnitIdentifier(), self.unit.GetWorkUnitIdentifier())
 
     def test_each_query_is_authorized(self):
         seen = []
@@ -55,7 +55,7 @@ class ObservationTests(unittest.TestCase):
         service = observations.Get_Worker(self.scheduler, lambda action, request: True)
         response, error = service.Invoke(observations.Get_Worker_Request("gpu"))
         self.assertIsNone(error)
-        self.assertEqual(response.GetWorkerSnapshot().id, "gpu")
+        self.assertEqual(response.GetWorkerIdentifier(), "gpu")
         listing = observations.List_Workers_By_State(self.scheduler, lambda action, request: True)
         page, error = listing.Invoke(observations.List_Workers_By_State_Request("Idle", 1))
         self.assertIsNone(error)
@@ -73,7 +73,7 @@ class ObservationTests(unittest.TestCase):
         with observations.observation_access(lambda action, req: action == "get-work-unit"):
             response, error = service.Invoke(request)
             self.assertIsNone(error)
-            self.assertEqual(response.GetWorkSnapshot().id, self.unit.GetWorkUnitIdentifier())
+            self.assertEqual(response.GetWorkUnitIdentifier(), self.unit.GetWorkUnitIdentifier())
         self.assertEqual(metadata.GetActionType(), "read")
 
     def test_default_registry_exposes_management_services(self):

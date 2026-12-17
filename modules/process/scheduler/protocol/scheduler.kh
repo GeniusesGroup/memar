@@ -7,16 +7,6 @@ tp Worker in "modules/process/scheduler/protocol/worker.kh"
 tp Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
-tp Work_Snapshot in "modules/process/scheduler/protocol/work-snapshot.kh"
-tp Worker_Snapshot in "modules/process/scheduler/protocol/worker-snapshot.kh"
-tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
-tp Worker_State in "modules/process/scheduler/protocol/worker-state.kh"
-tp Work_Unit_Page in "modules/process/scheduler/protocol/work-unit-page.kh"
-tp Worker_Page in "modules/process/scheduler/protocol/worker-page.kh"
-tp Limit in "modules/math/pagination/protocol/limit.kh"
-tp Cursor in "modules/math/pagination/protocol/cursor.kh"
-tp bool in "modules/math/boolean/primitive/bool.kh"
-
 tp Scheduler ab {
     Observer_Scheduler_Identifier
 }
@@ -25,10 +15,3 @@ tp RegisterWorker mt (Scheduler) (Worker) (Error)
 tp UnregisterWorker mt (Scheduler) (Worker_Identifier) (Error)
 tp RegisterWork mt (Scheduler) (Work_Unit) (Work_Unit_Identifier, Error)
 tp UnregisterWork mt (Scheduler) (Work_Unit_Identifier) (Error)
-tp RequestCancellation mt (Scheduler) (Work_Unit_Identifier) (Error)
-
-
-tp GetWorkUnit mt (Scheduler) (Work_Unit_Identifier) (Work_Snapshot, Error)
-tp GetWorker mt (Scheduler) (Worker_Identifier) (Worker_Snapshot, Error)
-tp ListWorkUnitsByState mt (Scheduler) (Work_State, Limit, Cursor, bool) (Work_Unit_Page, Error)
-tp ListWorkersByState mt (Scheduler) (Worker_State, Limit, Cursor, bool) (Worker_Page, Error)

@@ -1,5 +1,6 @@
 # For license and copyright information please see the LEGAL file in the code repository
 """Unit expectations for scheduler admission, ownership and graph history."""
+BUDGET_SECONDS = 10
 import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -11,7 +12,7 @@ TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules
 sys.path.insert(0, str(TOP))
 
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Generator_Work_Unit, Scheduler, Scheduling_Policy, Work_State, Worker_Capabilities,
+    Cooperative_Worker, Generator_Work_Unit, Scheduler, Scheduling_Policy, Work_State,
 )
 
 
@@ -45,8 +46,8 @@ class RegistrationTests(unittest.TestCase):
         work = unit(policy=Scheduling_Policy(worker_id="missing"))
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(work)
-        self.assertEqual(work.GetWorkState(), Work_State.Unregistered)
-        self.assertEqual(self.scheduler.ListWorkUnitsByState(Work_State.Ready, 10).ids, ())
+        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.assertEqual(self.scheduler._list_work_units_by_state(Work_State.Ready, 10).ids, ())
         other = Manual_Scheduler()
         other.RegisterWorker(Cooperative_Worker("missing"))
         other.RegisterWork(work)
@@ -73,9 +74,12 @@ class RegistrationTests(unittest.TestCase):
         self.scheduler._dispatch(self.worker)
         self.scheduler._dispatch(self.worker)
         self.assertEqual(work.GetResult(), "done")
-        records = self.scheduler.GetWorkUnit(work.GetWorkUnitIdentifier()).GetWorkRegistrationRecords()
-        self.assertEqual([r.reason for r in records], [Work_State.Unregistered, Work_State.Completed])
+        records = self.scheduler._registrations[work.GetWorkUnitIdentifier()]
+        self.assertEqual(len(records), 2)
+        self.assertNotEqual(records[0].GetEdgeIdentifier(), records[1].GetEdgeIdentifier())
         self.assertTrue(all(r.ended is not None for r in records))
+        self.assertEqual(records[0].Get__End_State(), (Work_State.Ready, True))
+        self.assertEqual(records[1].Get__End_State(), (Work_State.Completed, True))
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(work)
 
@@ -91,27 +95,22 @@ class RegistrationTests(unittest.TestCase):
             self.scheduler.RegisterWork(unit(policy=Scheduling_Policy(worker_id="missing")))
 
     def test_history_and_endpoint_references(self):
-        work = unit(identifier="work", request_identifier="request")
+        work = unit(identifier="work")
         self.scheduler.RegisterWork(work)
         self.scheduler._dispatch(self.worker)
-        snapshot = self.scheduler.GetWorkUnit(work.GetWorkUnitIdentifier())
-        self.assertEqual(snapshot.request.work_id, "work")
-        self.assertEqual(snapshot.request.request_id, "request")
-        self.assertEqual(snapshot.assignments[0].worker_id, "slot")
-        self.assertIsNotNone(snapshot.assignments[0].ended)
-        self.assertEqual(self.scheduler.GetWorker("slot").hardware.hardware_id, "device")
+        edge = self.scheduler._histories["work"][0]
+        self.assertEqual(edge.GetWorkUnitIdentifier(), "work")
+        self.assertEqual(edge.GetWorkerIdentifier(), "slot")
+        self.assertTrue(edge.Get__End()[1])
+        self.assertNotEqual(edge.GetEdgeIdentifier(), self.scheduler._registrations["work"][0].GetEdgeIdentifier())
 
     def test_same_subject_reuses_identity_without_a_self_edge(self):
-        work = unit(identifier="request", request_identifier="request")
+        work = unit(identifier="request")
         self.scheduler.RegisterWork(work)
-        snapshot = self.scheduler.GetWorkUnit(work.GetWorkUnitIdentifier())
-        self.assertIsNone(snapshot.request)
-        self.assertEqual(snapshot.GetAssociatedRequestIdentifier(), ("request", True))
         worker = Cooperative_Worker("hardware", hardware_identifier="hardware")
         self.scheduler.RegisterWorker(worker)
-        snapshot = self.scheduler.GetWorker("hardware")
-        self.assertIsNone(snapshot.hardware)
-        self.assertEqual(snapshot.GetAssociatedHardwareIdentifier(), ("hardware", True))
+        self.assertEqual(worker.GetWorkerIdentifier(), worker._hardware_identifier)
+        self.assertEqual(self.scheduler._histories["request"], [])
 
     def test_hardware_placement_requires_a_guarantee(self):
         work = unit(policy=Scheduling_Policy(hardware_id="device"))
@@ -119,13 +118,9 @@ class RegistrationTests(unittest.TestCase):
             self.scheduler.RegisterWork(work)
 
     def test_supported_hardware_placement_is_checked(self):
-        class Capabilities(Worker_Capabilities):
-            def SupportsPlacement(self, hardware_id):
-                return hardware_id == "device"
-
         class Device_Worker(Cooperative_Worker):
-            def GetWorkerCapabilities(self):
-                return Capabilities()
+            def _supports_placement(self, hardware_id):
+                return hardware_id == "device"
 
         self.scheduler.RegisterWorker(Device_Worker("device-slot", hardware_identifier="device"))
         work = unit(policy=Scheduling_Policy(hardware_id="device"))
@@ -153,15 +148,12 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(seen, ["start", "finish"])
         self.assertEqual(work.GetResult(), 3)
 
-    def test_requirements_can_only_change_after_unregister(self):
-        work = unit()
+    def test_requirements_have_no_public_mutator(self):
+        work = unit(policy=Scheduling_Policy(worker_id="slot"))
         self.scheduler.RegisterWork(work)
-        with self.assertRaises(ValueError):
-            work.ConfigureRequirements(Scheduling_Policy(worker_id="slot"))
+        self.assertFalse(hasattr(work, "ConfigureRequirements"))
         self.scheduler.UnregisterWork(work.GetWorkUnitIdentifier())
-        work.ConfigureRequirements(Scheduling_Policy(worker_id="slot"))
-        self.scheduler.RegisterWork(work)
-        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.assertEqual(work.GetSchedulingPolicy().worker_id, "slot")
 
     def test_public_dispatch_methods_are_absent(self):
         for name in ("RunNext", "SubmitWork", "SubmitWithPolicy", "SubmitBoundedWork", "ReconsiderWork"):
