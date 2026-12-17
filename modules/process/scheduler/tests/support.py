@@ -1,0 +1,29 @@
+# For license and copyright information please see the LEGAL file in the code repository
+"""Deterministic access to scheduler internals for unit tests."""
+from modules.process.scheduler.scheduler import Scheduler
+
+
+class Manual_Scheduler(Scheduler):
+    def _notify(self, record=None):
+        pass
+
+
+def register(scheduler, unit, policy=None, deadline=None, timeout=None):
+    if policy is not None or deadline is not None or timeout is not None:
+        from modules.process.scheduler.scheduler import Scheduling_Policy
+        unit.ConfigureRequirements(policy or Scheduling_Policy(), deadline=deadline, timeout=timeout)
+    return scheduler.RegisterWork(unit)
+
+
+def dispatch(scheduler, worker, budget):
+    from modules.process.scheduler.config.scheduler import MAX_TIME_SLICE
+    if type(budget) not in (int, float) or budget != MAX_TIME_SLICE:
+        raise ValueError("Tests use the configured assignment budget")
+    return scheduler._dispatch(worker)
+
+
+def refresh(scheduler, identity):
+    with scheduler._lock:
+        if identity not in scheduler._work:
+            raise KeyError(identity)
+        scheduler._refresh()

@@ -38,7 +38,7 @@ The execution environment hosts [Scheduling and Concurrency](../../process/sched
 
 ### Asynchronous execution
 
-The [Process Scheduler](/modules/process/scheduler/scheduler.md) accepts a bound Work_Unit through SubmitWork and returns its identifier. Completion can precede observation of the work. The environment supplies execution capacity without requiring a dedicated thread for each submission.
+The [Process Scheduler](/modules/process/scheduler/scheduler.md) accepts a bound Work_Unit through RegisterWork and returns its identifier. Completion can precede observation of the work. The environment supplies execution capacity without requiring a dedicated thread for each submission.
 
 ### Mutating a running artifact is `unsafe`
 A runtime may offer a way to add or remove modules' binary code while the system is running. The capability MUST be tagged `unsafe`. This opt-in escape hatch from [Structure Is Fixed by Definition](../../math/type/type.md#structure-is-fixed-by-definition) requires audit and is excluded from normal capability evolution. [Immutable infrastructure](../config/immutable-infrastructure.md) governs deployments that require capabilities to be present in the built artifact.

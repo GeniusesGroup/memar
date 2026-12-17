@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Scheduler_Identifier in "modules/process/scheduler/protocol/scheduler-identifier.kh"
+
+tp Observer_Scheduler_Identifier ab
+
+tp GetSchedulerIdentifier mt (Observer_Scheduler_Identifier) () (identifier Scheduler_Identifier)

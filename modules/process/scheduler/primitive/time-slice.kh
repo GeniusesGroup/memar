@@ -2,6 +2,4 @@
 
 tp Duration in "modules/time/duration/protocol/duration.kh"
 
-// A positive budget of monotonic elapsed time while an assignment is held.
-// Blocking during an assignment consumes the budget until the worker yields.
 tp Time_Slice vr { Duration }

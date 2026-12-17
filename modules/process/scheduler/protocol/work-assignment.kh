@@ -1,18 +1,18 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Work_Unit_ID in "modules/process/scheduler/protocol/work-unit-id.kh"
-tp Worker_ID in "modules/process/scheduler/protocol/worker-id.kh"
-tp Observer_Work_UnitID in "modules/process/scheduler/protocol/work-unit-id.observers.kh"
-tp Observer_Worker_ID in "modules/process/scheduler/protocol/worker-id.observers.kh"
+tp Work_Unit_Identifier in "modules/process/scheduler/protocol/work-unit-identifier.kh"
+tp Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.kh"
+tp Observer_Work_Unit_Identifier in "modules/process/scheduler/protocol/work-unit-identifier.observers.kh"
+tp Observer_Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.observers.kh"
+tp Time_Slice in "modules/process/scheduler/primitive/time-slice.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
 
-// Exclusive, single-use permission to resume one unit on one worker.
 tp Work_Assignment ab {
-    Observer_Work_UnitID
-    Observer_Worker_ID
+    Observer_Work_Unit_Identifier
+    Observer_Worker_Identifier
 }
-// Resume consumes the claim atomically. Wrong identities and repeated use
-// return an error without changing the claim.
-tp ConsumeAssignment mt (Work_Assignment) (Work_Unit_ID, Worker_ID) (Error)
+
+tp GetTimeSlice mt (Work_Assignment) () (Time_Slice)
+tp ConsumeAssignment mt (Work_Assignment) (Work_Unit_Identifier, Worker_Identifier) (Error)
 tp IsCancellationRequested mt (Work_Assignment) () (bool)

@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Config_Scheduler_Selection_Policy in "modules/process/scheduler/config/config-scheduler-selection-policy.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Config_Scheduler_Selection_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("Scheduler Selection Policy")(str, VoidError)
+}
+tp Summary mt (Config_Scheduler_Selection_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("Compile-time configuration of ready work ordering")(str, VoidError)
+}
+tp Overview mt (Config_Scheduler_Selection_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("Selects weight-first or arrival-first ordering among eligible work. Placement and exclusion requirements apply to either ordering.")(str, VoidError)
+}
+tp UserActionNote mt (Config_Scheduler_Selection_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+tp DevActionNote mt (Config_Scheduler_Selection_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("Changing this configuration requires rebuilding the artifact.")(str, VoidError)
+}

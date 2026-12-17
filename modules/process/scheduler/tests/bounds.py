@@ -10,6 +10,8 @@ BUDGET_SECONDS = 10
 TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
 sys.path.insert(0, str(TOP))
 
+from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
+
 from modules.process.scheduler.primitive.weight import Weight, checked_weight
 from modules.process.scheduler.scheduler import (
     Cooperative_Worker, Generator_Work_Unit, Scheduler, Scheduling_Policy, Work_State,
@@ -42,7 +44,7 @@ class Signal:
 class BoundsTests(unittest.TestCase):
     def setUp(self):
         self.clock = Clock()
-        self.scheduler = Scheduler(clock=self.clock.monotonic, wall_clock=self.clock.now)
+        self.scheduler = Manual_Scheduler(clock=self.clock.monotonic, wall_clock=self.clock.now)
         self.worker = Cooperative_Worker("cpu")
         self.scheduler.RegisterWorker(self.worker)
 
@@ -67,9 +69,9 @@ class BoundsTests(unittest.TestCase):
         weight = Weight(1)
         first = Generator_Work_Unit(lambda: work("first"), weight)
         weight.SetHighest()
-        self.scheduler.SubmitWork(first)
-        self.scheduler.SubmitWork(Generator_Work_Unit(lambda: work("second"), 2))
-        self.scheduler.RunNext(self.worker, 1)
+        self.scheduler.RegisterWork(first)
+        self.scheduler.RegisterWork(Generator_Work_Unit(lambda: work("second"), 2))
+        dispatch(self.scheduler, self.worker, 1)
         self.assertEqual(seen, ["second"])
 
     def test_deadline_expires_before_assignment(self):
@@ -80,9 +82,9 @@ class BoundsTests(unittest.TestCase):
             yield
 
         unit = Generator_Work_Unit(work, 4)
-        self.scheduler.SubmitBoundedWork(unit, Scheduling_Policy(), self.clock.now() + timedelta(seconds=2), None)
+        register(self.scheduler, unit, Scheduling_Policy(), self.clock.now() + timedelta(seconds=2), None)
         self.clock.advance(3)
-        self.assertTrue(self.scheduler.RunNext(self.worker, 1))
+        self.assertTrue(dispatch(self.scheduler, self.worker, 1))
         self.assertEqual(unit.GetWorkState(), Work_State.Failed)
         self.assertIsInstance(unit.GetWorkFailure(), TimeoutError)
         self.assertEqual(seen, [])
@@ -95,23 +97,24 @@ class BoundsTests(unittest.TestCase):
             yield
 
         unit = Generator_Work_Unit(work, 4)
-        self.scheduler.SubmitBoundedWork(unit, Scheduling_Policy(), None, timedelta(seconds=3))
+        register(self.scheduler, unit, Scheduling_Policy(), None, timedelta(seconds=3))
         self.clock.advance(20)
-        self.scheduler.RunNext(self.worker, 1)
+        dispatch(self.scheduler, self.worker, 1)
         self.clock.advance(3)
-        self.scheduler.ReconsiderWork(unit.GetWorkUnitID())
-        self.scheduler.RunNext(self.worker, 1)
+        refresh(self.scheduler, unit.GetWorkUnitIdentifier())
+        dispatch(self.scheduler, self.worker, 1)
         self.assertEqual(unit.GetWorkState(), Work_State.Failed)
         self.assertIsInstance(unit.GetWorkFailure(), TimeoutError)
 
     def test_invalid_bounds_do_not_register_work(self):
         unit = Generator_Work_Unit(lambda: iter([]), 4)
         with self.assertRaises(ValueError):
-            self.scheduler.SubmitBoundedWork(unit, Scheduling_Policy(), self.clock.now(), timedelta(seconds=-1))
-        self.scheduler.SubmitWork(unit)
+            register(self.scheduler, unit, Scheduling_Policy(), self.clock.now(), timedelta(seconds=-1))
+        unit.ConfigureRequirements(Scheduling_Policy())
+        self.scheduler.RegisterWork(unit)
         for value in (0, -1, True, float("inf")):
             with self.assertRaises(ValueError):
-                self.scheduler.RunNext(self.worker, value)
+                dispatch(self.scheduler, self.worker, value)
 
 
 if __name__ == "__main__":

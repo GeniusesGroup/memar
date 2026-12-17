@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Wait_Condition in "modules/process/scheduler/protocol/wait-condition.kh"
-tp Work_Unit_ID in "modules/process/scheduler/protocol/work-unit-id.kh"
+tp Work_Unit_Identifier in "modules/process/scheduler/protocol/work-unit-identifier.kh"
 
 // An optional wait on another unit's confirmed Completed, Failed or Cancelled
 // state. Indeterminate does not signal readiness. The scheduler checks cycles
@@ -10,4 +10,4 @@ tp Work_Unit_ID in "modules/process/scheduler/protocol/work-unit-id.kh"
 tp Work_Unit_Wait ab {
     Wait_Condition
 }
-tp GetDependencyWorkUnitID mt (Work_Unit_Wait) () (Work_Unit_ID)
+tp GetDependencyWorkUnitIdentifier mt (Work_Unit_Wait) () (Work_Unit_Identifier)

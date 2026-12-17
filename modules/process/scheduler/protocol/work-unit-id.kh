@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-// Issued once by the work provider. Unique across schedulers and never reused
-// during the provider's identity lifetime.
-tp bool in "modules/math/boolean/primitive/bool.kh"
-tp Work_Unit_ID ab
-tp IsSameWorkUnitID mt (Work_Unit_ID) (Work_Unit_ID) (bool)

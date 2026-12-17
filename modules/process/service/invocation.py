@@ -5,11 +5,10 @@ from contextvars import ContextVar
 from collections import deque
 from functools import wraps
 from threading import RLock
-from uuid import uuid4
 
 from modules.process.scheduler.primitive.weight import checked_weight
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Scheduler, Scheduling_Policy, Work_State, Work_Unit,
+    Caller_Scheduler, Cooperative_Worker, Scheduling_Policy, Work_State, Work_Unit,
 )
 from modules.process.scheduler.synchronous_admission import Synchronous_Admission
 
@@ -49,7 +48,9 @@ def service_weight(service):
 class Bound_Service(Work_Unit):
     """A request-bound Service. The prototype and ingress socket remain retained."""
     def __init__(self, service, request, socket, incoming, operation):
-        super().__init__(service_weight(service))
+        request_identifier = getattr(request, "GetRequestIdentifier", None)
+        source = request_identifier() if callable(request_identifier) else None
+        super().__init__(service_weight(service), request_identifier=source)
         self.service = service
         self.request = request
         self.socket = socket
@@ -81,19 +82,18 @@ class Service_Driver:
     slot. Other adapters can choose different scheduling and placement policies.
     """
     def __init__(self):
-        self.scheduler = Scheduler()
+        self.scheduler = Caller_Scheduler()
         self.admission = Synchronous_Admission()
         self._history = deque()
         self._history_lock = RLock()
 
     def Run(self, unit):
-        worker = Cooperative_Worker("service-caller-" + str(uuid4()))
+        worker = Cooperative_Worker()
         self.scheduler.RegisterWorker(worker)
+        unit.ConfigureRequirements(Scheduling_Policy(worker_id=worker.GetWorkerIdentifier()))
 
         def execute():
-            while unit.GetWorkState() == Work_State.Ready:
-                if not self.scheduler.RunNext(worker, 1):
-                    raise RuntimeError("Service work is not eligible")
+            self.scheduler.RegisterWork(unit)
             state = unit.GetWorkState()
             if state == Work_State.Failed:
                 raise unit.GetWorkFailure()
@@ -101,22 +101,20 @@ class Service_Driver:
                 raise RuntimeError("Synchronous service did not complete")
             return unit.GetResult()
 
-        # Reserve a distinct logical slot for this synchronous invocation.
-        # The placement is supplied by this adapter alone.
         try:
-            self.scheduler.SubmitWithPolicy(unit, Scheduling_Policy(worker_id=worker.GetWorkerID()))
             admission = self.admission if self is _management_driver else (_policy.get() or self.admission)
             return admission(unit.GetWeight(), execute)
         except BaseException:
-            if unit.GetWorkState() != Work_State.Registered:
-                self.scheduler.RequestCancellation(unit.GetWorkUnitID())
+            if unit.GetWorkState() not in (Work_State.Unregistered, Work_State.Completed,
+                                            Work_State.Failed, Work_State.Cancelled):
+                self.scheduler.RequestCancellation(unit.GetWorkUnitIdentifier())
             raise
         finally:
-            if self.scheduler.GetWorker(worker.GetWorkerID()).state == "Idle":
-                self.scheduler.UnregisterWorker(worker.GetWorkerID())
+            if self.scheduler.GetWorker(worker.GetWorkerIdentifier()).state == "Idle":
+                self.scheduler.UnregisterWorker(worker.GetWorkerIdentifier())
             if unit.GetWorkState() in (Work_State.Completed, Work_State.Cancelled, Work_State.Failed):
                 with self._history_lock:
-                    self._history.append(unit.GetWorkUnitID())
+                    self._history.append(unit.GetWorkUnitIdentifier())
                     while len(self._history) > 256:
                         self.scheduler._forget(self._history.popleft())
 

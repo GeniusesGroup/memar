@@ -8,6 +8,8 @@ from pathlib import Path
 BUDGET_SECONDS = 10
 TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
 sys.path.insert(0, str(TOP))
+
+from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
 flow = importlib.import_module("modules.process.control-flow.flow")
 from modules.process.scheduler.scheduler import (
     Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
@@ -32,20 +34,20 @@ class Handler:
 
 class FlowTests(unittest.TestCase):
     def setUp(self):
-        self.scheduler = Scheduler()
+        self.scheduler = Manual_Scheduler()
         self.addCleanup(self.scheduler.Close)
         self.worker = Cooperative_Worker("first")
         self.scheduler.RegisterWorker(self.worker)
 
     def submit(self, body):
         unit = Generator_Work_Unit(body, 4, iter(range(1000)).__next__)
-        self.scheduler.SubmitWork(unit)
+        self.scheduler.RegisterWork(unit)
         return unit
 
     def step(self, worker=None):
         if worker is not None:
             self.scheduler.RegisterWorker(worker)
-        return self.scheduler.RunNext(worker or self.worker, 1)
+        return dispatch(self.scheduler, worker or self.worker, 1)
 
     def test_recovery_continues_after_boundary(self):
         seen = []

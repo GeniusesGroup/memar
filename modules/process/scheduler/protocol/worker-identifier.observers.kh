@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.kh"
+
+tp Observer_Worker_Identifier ab
+
+tp GetWorkerIdentifier mt (Observer_Worker_Identifier) () (identifier Worker_Identifier)

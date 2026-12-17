@@ -31,7 +31,7 @@ def authorize_observation(action, request):
 class Get_Work_Unit_Request:
     work_id: str
 
-    def GetWorkUnitID(self):
+    def GetWorkUnitIdentifier(self):
         return self.work_id
 
 
@@ -39,7 +39,7 @@ class Get_Work_Unit_Request:
 class Get_Worker_Request:
     worker_id: str
 
-    def GetWorkerID(self):
+    def GetWorkerIdentifier(self):
         return self.worker_id
 
 
@@ -95,7 +95,7 @@ class Get_Worker_Response:
 class List_Work_Units_By_State_Response:
     page: object
 
-    def GetWorkUnitIDs(self):
+    def GetWorkUnitIdentifiers(self):
         return self.page.ids
 
     def GetNextCursor(self):
@@ -106,7 +106,7 @@ class List_Work_Units_By_State_Response:
 class List_Workers_By_State_Response:
     page: object
 
-    def GetWorkerIDs(self):
+    def GetWorkerIdentifiers(self):
         return self.page.ids
 
     def GetNextCursor(self):
@@ -149,7 +149,7 @@ class Get_Work_Unit(Observation_Service):
     @management_invocation
     def Invoke(self, request):
         return self._read(request, Get_Work_Unit_Request, lambda:
-            Get_Work_Unit_Response(self.scheduler.GetWorkUnit(request.GetWorkUnitID())))
+            Get_Work_Unit_Response(self.scheduler.GetWorkUnit(request.GetWorkUnitIdentifier())))
 
     def HandleIncoming(self, socket, request):
         return self.Invoke(request)
@@ -161,7 +161,7 @@ class Get_Worker(Observation_Service):
     @management_invocation
     def Invoke(self, request):
         return self._read(request, Get_Worker_Request, lambda:
-            Get_Worker_Response(self.scheduler.GetWorker(request.GetWorkerID())))
+            Get_Worker_Response(self.scheduler.GetWorker(request.GetWorkerIdentifier())))
 
     def HandleIncoming(self, socket, request):
         return self.Invoke(request)

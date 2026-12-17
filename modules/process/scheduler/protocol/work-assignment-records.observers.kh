@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Work_Assignment_Records in "modules/process/scheduler/protocol/work-assignment-records.kh"
+
+tp Observer_Work_Assignment_Records ab
+
+tp GetWorkAssignmentRecords mt (Observer_Work_Assignment_Records) () (Work_Assignment_Records)

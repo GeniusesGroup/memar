@@ -1,9 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+tp Observer_Hardware_Identifier in "modules/computer/hardware/protocol/identifier.observers.kh"
 
 // A hardware-visible execution context. A physical core may expose several
 // logical processors. Software workers and threads can migrate between them.
-tp Logical_Processor ab
+tp Logical_Processor ab {
+    Observer_Hardware_Identifier
+}
 // Logical processors may share a physical core.
 tp IsOnSameCore mt (Logical_Processor) (Logical_Processor) (Boolean)

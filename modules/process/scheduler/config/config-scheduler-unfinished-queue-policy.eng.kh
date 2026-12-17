@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Config_Scheduler_Unfinished_Queue_Policy in "modules/process/scheduler/config/config-scheduler-unfinished-queue-policy.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Config_Scheduler_Unfinished_Queue_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("Scheduler Unfinished Queue Policy")(str, VoidError)
+}
+tp Summary mt (Config_Scheduler_Unfinished_Queue_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("Compile-time configuration for scheduler unfinished queue policy")(str, VoidError)
+}
+tp Overview mt (Config_Scheduler_Unfinished_Queue_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("Selects the ready queue tail or the deferred queue for unfinished runnable work.")(str, VoidError)
+}
+tp UserActionNote mt (Config_Scheduler_Unfinished_Queue_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+tp DevActionNote mt (Config_Scheduler_Unfinished_Queue_Policy) () (str) {
+    CharacterRun_From.FromCharacterRun("Changing this configuration requires rebuilding the artifact.")(str, VoidError)
+}

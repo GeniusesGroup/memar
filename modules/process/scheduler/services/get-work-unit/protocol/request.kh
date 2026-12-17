@@ -1,9 +1,9 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Process_Request in "modules/process/request/protocol/request.kh"
-tp Observer_Work_UnitID in "modules/process/scheduler/protocol/work-unit-id.observers.kh"
+tp Observer_Work_Unit_Identifier in "modules/process/scheduler/protocol/work-unit-identifier.observers.kh"
 
 tp Get_Work_Unit_Request ab {
     Process_Request
-    Observer_Work_UnitID
+    Observer_Work_Unit_Identifier
 }

@@ -3,7 +3,7 @@
 tp Container_Count in "modules/math/container/protocol/count.kh"
 tp Container_GetElement in "modules/math/container/protocol/get-element.kh"
 
-tp Worker_IDs ab {
-    Container_Count
+tp Work_Unit_Identifiers ab {
     Container_GetElement
+    Container_Count
 }

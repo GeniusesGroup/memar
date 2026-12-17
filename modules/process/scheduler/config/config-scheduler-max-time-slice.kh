@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Time_Slice in "modules/process/scheduler/primitive/time-slice.kh"
+
+tp Config_Scheduler_Max_Time_Slice ab
+
+tp GetTime_Slice mt (Config_Scheduler_Max_Time_Slice) () (Time_Slice)
