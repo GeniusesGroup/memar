@@ -10,7 +10,7 @@ The relation's Convention states its criterion and scope. GetSemanticWeight retu
 
 The semantic predicate identifier names the predicate being asserted. The synonymy, antonymy, broader and part-of contracts have distinct predicate identities even when their method signatures coincide. A relation must report the identifier of its asserted predicate. Structural satisfaction alone does not establish that predicate.
 
-`Sign` and `Sign_Sense` both compose `Graph_Node`. A graph slice supplies the source, target and edge. For a semantic relation its endpoints must be Signs or Sign Senses, and its edge must carry the semantic relation role. Graph node identifiers are graph-scoped and remain distinct from domain identifiers. A sense is needed when a particular interpretation must be distinguished.
+`Sign` and `Sign_Sense` both compose `Graph_Node`. A graph slice supplies the source, target and edge. For a semantic relation its endpoints must be Signs or Sign Senses, and its edge must carry the semantic relation role. Node identifiers are unique within a Graph. A sense is needed when a particular interpretation must be distinguished.
 
 An identified use is a `Sign_Occurrence`. Repeated uses retain distinct occurrence identities even when they refer to the same Sign and sense. A Language Expression contains occurrences and relates them under Conventions. In «همه امید ما به امید حکایتی هست» the two uses of «امید» can be evaluated independently in their respective positions. Carrier coordinates remain with the carrier, and transient recognition results need not allocate an identified occurrence.
 
@@ -20,7 +20,7 @@ For a profile in which each Sign has one meaning, a separate sense is unnecessar
 
 ### Graph identity
 
-`Sign` and `Sign_Sense` compose `Graph_Node`, which includes `Type` and the graph-node identifier observer. Their own identifiers remain separately observable. A realization used as a graph node supplies both contracts and keeps node identifiers unique within each graph. The contracts do not imply that the two identifier values are interchangeable.
+`Sign` and `Sign_Sense` compose `Graph_Node`, which includes `Type` and the graph-node identifier observer. When the same retained subject serves as the node, its domain and graph-node identifier contracts expose the same identity value. Each remains typed by its own identifier abstraction. A separate node representing that subject has its own identity and requires an explicit association. Node identifiers must be unique within each graph.
 
 The semantic relations record predicates and optional weights under a Convention. A learned vector or neural coefficient can be derived from these records for candidate retrieval or prediction. The graph retains the asserted relations and their identities. A prediction requires independent evaluation before it is accepted as a new assertion.
 
