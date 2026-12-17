@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Record_Unavailable in "modules-plugable/computer/memory/record/errors/error-record-unavailable.kh"
+
+tp Domain mt (Error_Record_Unavailable) () (String) {
+    CharacterRun_From.FromCharacterRun("Memory Record")(String, VoidError)
+}
+
+tp Summary mt (Error_Record_Unavailable) () (String) {
+    CharacterRun_From.FromCharacterRun("A complete current value could not be returned, or its presence could not be determined.")(String, VoidError)
+}
+
+tp Overview mt (Error_Record_Unavailable) () (String) {
+    CharacterRun_From.FromCharacterRun("The requested service could not determine the Record's presence, or could not provide its complete value, including any decode required by its selected representation. This does not assert whether a value exists or whether a mutation took effect.")(String, VoidError)
+}
+
+tp UserActionNote mt (Error_Record_Unavailable) () (String) {
+    CharacterRun_From.FromCharacterRun("Retry or use a composition that can provide the complete value.")(String, VoidError)
+}
+
+tp DevActionNote mt (Error_Record_Unavailable) () (String) {
+    CharacterRun_From.FromCharacterRun("Do not report absence unless it is determined. A mutation failure may be indeterminate unless the service establishes otherwise.")(String, VoidError)
+}

@@ -17,12 +17,11 @@ sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
 _m_graph = import_module('modules-plugable.math.graph.graph')
-_m_services = import_module('modules.process.service.primitive.registry')
+_m_services = import_module('modules.process.service.services.register-service.registry')
 faces = import_module('modules-plugable.knowledge.label.status.services.register_services')
 SET = import_module('modules-plugable.knowledge.label.status.services.set-status.set_status').SERVICE_SET
 READ = import_module('modules-plugable.knowledge.label.status.services.read-status.read_status').SERVICE_READ
 Volatile = _m_volatile.Volatile
-Graph_Store = _m_graph.Graph_Store
 LAYOUT_COMPACT = _m_graph.LAYOUT_COMPACT
 GraphWiring = import_module('modules-plugable.knowledge.label.services.graph-wiring.graph_wiring').GraphWiring
 Registry = _m_services.Registry
@@ -41,17 +40,19 @@ class Counting(Volatile):
     def __init__(self) -> None:
         super().__init__()
         self.batches = 0
+        commit = self._memory.commit
 
-    def batch(self, expect, write):
-        self.batches += 1
-        return super().batch(expect, write)
+        def counted(snapshot, writes):
+            self.batches += 1
+            return commit(snapshot, writes)
+        self._memory.commit = counted
 
 
 class Fixture(unittest.TestCase):
 
     def setUp(self) -> None:
         self.volatile = Counting()
-        self.graph = Graph_Store(self.volatile, LAYOUT_COMPACT)
+        self.graph = self.volatile.open_legacy_graph(LAYOUT_COMPACT)
         self.opened = []
 
         def open_graph(project, needs):

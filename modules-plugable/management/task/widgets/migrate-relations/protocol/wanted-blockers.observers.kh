@@ -4,4 +4,4 @@ tp Task_Identifiers in "modules/management/task/protocol/identifiers.kh"
 
 tp Observer_Wanted_Blockers ab
 
-tp GetWantedBlockers mt (self Observer_Wanted_Blockers) () (identifiers Task_Identifiers)
+tp GetWantedBlockers mt (Observer_Wanted_Blockers) () (identifiers Task_Identifiers)

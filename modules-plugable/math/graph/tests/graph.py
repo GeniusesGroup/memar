@@ -18,7 +18,7 @@ TESTS = Path(__file__).resolve().parent
 TOP = next((p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()))
 sys.path.insert(0, str(TOP))
 sys.dont_write_bytecode = True
-_m_store = import_module('modules.computer.memory.store.protocol.store')
+_m_store = import_module('modules.math.graph._entries')
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
 _m_graph = import_module('modules-plugable.math.graph.graph')
 _m_errors = import_module('modules-plugable.math.graph.errors.errors')
@@ -58,7 +58,7 @@ FIELD = text(specimen(0xf1))
 MISSING = specimen(0xc1)
 
 def opened(layout: int=LAYOUT_COMPACT) -> Any:
-    return Graph_Store(Volatile(), layout)
+    return Volatile().open_legacy_graph(layout)
 
 def fields_of(value) -> bytes:
     return json.dumps({FIELD: value}, separators=(',', ':')).encode('utf-8')
@@ -160,9 +160,9 @@ class Adjacency(unittest.TestCase):
 
     def test_layout_mix_on_same_relation_refused(self) -> None:
         mem = Volatile()
-        compact = Graph_Store(mem, LAYOUT_COMPACT)
+        compact = mem.open_legacy_graph(LAYOUT_COMPACT)
         self.assertIsInstance(compact.put_edge(edge(LAYOUT_COMPACT, b'a', REL, b'b', REV)), bytes)
-        other = Graph_Store(mem, LAYOUT_PER_EDGE)
+        other = mem.open_legacy_graph(LAYOUT_PER_EDGE)
         answer = other.put_edge(edge(LAYOUT_PER_EDGE, b'a', REL, b'c', REV))
         self.assertEqual(answer, Refused(Refusal.MALFORMED))
         self.assertEqual(answer.detail, _m_errors.Bad.LAYOUT.summary())
@@ -263,15 +263,17 @@ class Forms(unittest.TestCase):
 
     def test_store_seam_is_forwarded(self) -> None:
         mem = Volatile()
-        g = Graph_Store(mem, LAYOUT_COMPACT)
-        self.assertEqual(g.batch([], [(b'raw', b'v')]), Committed())
-        self.assertEqual(g.get([b'raw']), [Found(b'v', token(b'v'))])
-        self.assertIn(b'raw', g.list())
-        self.assertEqual(g.state(), mem.state())
+        g = mem.open_legacy_graph(LAYOUT_COMPACT)
+        ref = g.put_edge(edge(LAYOUT_COMPACT, b'a', REL, b'b', REV))
+        reopened = mem.open().open_legacy_graph(LAYOUT_COMPACT)
+        self.assertTrue(reopened.get_side(Graph_GetSideQuery(b'a', REL, b'b')).Found)
+        self.assertEqual(g.state(), reopened.state())
 
-    def test_not_layable_over_fixed_address_length(self) -> None:
-        with self.assertRaises(_m_errors.NotLayable):
-            Graph_Store(Volatile(Parameters(address_length=4)), LAYOUT_COMPACT)
+    def test_not_layable_without_atomic_writes(self) -> None:
+        class NonAtomic:
+            capabilities = frozenset()
+        with self.assertRaises(ValueError):
+            Graph_Store.from_engine(NonAtomic(), LAYOUT_COMPACT)
 
     def test_put_edge_layout_must_match_laid(self) -> None:
         g = opened(LAYOUT_COMPACT)

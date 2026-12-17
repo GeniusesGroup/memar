@@ -4,4 +4,4 @@ tp Task_Identifiers in "modules/management/task/protocol/identifiers.kh"
 
 tp Observer_Asymmetric_Parents ab
 
-tp GetAsymmetricParents mt (self Observer_Asymmetric_Parents) () (identifiers Task_Identifiers)
+tp GetAsymmetricParents mt (Observer_Asymmetric_Parents) () (identifiers Task_Identifiers)

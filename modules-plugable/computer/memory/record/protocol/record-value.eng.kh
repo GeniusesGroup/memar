@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Record_Value in "modules-plugable/computer/memory/record/protocol/record-value.kh"
+
+tp Domain mt (Record_Value) () (String) {
+    CharacterRun_From.FromCharacterRun("Memory Record")(String, VoidError)
+}
+
+tp Summary mt (Record_Value) () (String) {
+    CharacterRun_From.FromCharacterRun("A complete, non-empty typed value paired with a Record_Identifier.")(String, VoidError)
+}
+
+tp Overview mt (Record_Value) () (String) {
+    CharacterRun_From.FromCharacterRun("Record_Value is the full typed value associated with one stable Record_Identifier. It composes Codec as an encoding capability; the caller supplies a complete, non-empty typed value, and Record does not require eager encoding or infer typed emptiness from encoded bytes. The typed value is a value snapshot, not a mutable buffer or live view; changes are submitted as Set under the same identifier. Composition chooses a format only when encoding is required by the selected implementation. This module selects no format or storage location.")(String, VoidError)
+}
+
+tp UserActionNote mt (Record_Value) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Record_Value) () (String) {
+    CharacterRun_From.FromCharacterRun("Codec declares an encoding capability; it does not imply that the value is mutable, grant a caller-owned mutable buffer, or require eager serialization. Buffer reuse and capacity are implementation choices outside this contract.")(String, VoidError)
+}

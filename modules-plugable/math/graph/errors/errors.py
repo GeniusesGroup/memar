@@ -2,10 +2,14 @@
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
 import enum
-from importlib import import_module
-_m_errors = import_module('modules.computer.memory.store.errors.errors')
-Raised = _m_errors.Raised
-Refusal = _m_errors.Refusal
+from modules.math.graph._entries import Refusal
+
+
+class Raised(Exception):
+    def __init__(self, reason: Refusal, detail: str='') -> None:
+        super().__init__(reason.value, detail)
+        self.reason = reason
+        self.detail = detail
 
 class Bad(enum.Enum):
     LAYOUT = 'BadLayout'

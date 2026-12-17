@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp View_Entry in "modules-plugable/computer/memory/view/protocol/view-entry.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self View_Entry) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memory View")(s, VoidError)
+tp Domain mt (View_Entry) () (str) {
+    CharacterRun_From.FromCharacterRun("Memory View")(str, VoidError)
 }
 
-tp Summary mt (self View_Entry) () (s String) {
-    CharacterRun_From.FromCharacterRun("A file the builder wrote with the token of its bytes")(s, VoidError)
+tp Summary mt (View_Entry) () (str) {
+    CharacterRun_From.FromCharacterRun("One presentation output entry containing a relative URI_Path and its complete content bytes")(str, VoidError)
 }
 
-tp Overview mt (self View_Entry) () (s String) {
-    CharacterRun_From.FromCharacterRun("A file the builder wrote with the token of its bytes.")(s, VoidError)
+tp Overview mt (View_Entry) () (str) {
+    CharacterRun_From.FromCharacterRun("One presentation output entry containing a relative URI_Path and its complete content bytes.")(str, VoidError)
 }
 
-tp UserActionNote mt (self View_Entry) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (View_Entry) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self View_Entry) () (s String) {
-    CharacterRun_From.FromCharacterRun("The token is the SHA-256 of the bytes, the one the store gives a part.")(s, VoidError)
+tp DevActionNote mt (View_Entry) () (str) {
+    CharacterRun_From.FromCharacterRun("Each GetContent call returns a fresh caller-owned Computer_Buffer; the caller is responsible for Deinit. The entry and presentation retain no reference to the returned buffer.")(str, VoidError)
 }

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from modules.identity.identifier.spelling import parse
 TIER = 'unit'
 BUDGET_SECONDS = 60
 import json
 import sys
 import unittest
-import uuid
 from importlib import import_module
 from pathlib import Path
 TESTS = Path(__file__).resolve().parent
@@ -16,9 +16,9 @@ sys.path.insert(1, str(TOP / 'bundles' / 'memar'))
 sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
 _m_label = import_module('modules.knowledge.label.primitive.label')
-_m_store = import_module('modules.computer.memory.store.protocol.store')
+_m_store = import_module('modules.math.graph._entries')
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
-_m_graph = import_module('modules-plugable.computer.memory.store.graph.graph')
+_m_graph = import_module('modules-plugable.math.graph.graph')
 _m_rank = import_module('modules-plugable.identity.thing.priority.primitive.rank')
 _m_priority_label = import_module('modules-plugable.identity.thing.priority.labels.Priority')
 _m_primitive = import_module('modules-plugable.identity.thing.priority.services.graph_priority_ops')
@@ -30,9 +30,7 @@ Conflict = _m_store.Conflict
 Refused = _m_store.Refused
 Unavailable = _m_store.Unavailable
 Refusal = _m_store.Refusal
-Unavailability = _m_store.Unavailability
 Volatile = _m_volatile.Volatile
-Graph_Store = _m_graph.Graph_Store
 Graph_ListSidesQuery = _m_graph.Graph_ListSidesQuery
 LAYOUT_COMPACT = _m_graph.LAYOUT_COMPACT
 Priority_Rank = _m_rank.Priority_Rank
@@ -45,9 +43,9 @@ GraphRank_Error_Changed = _m_errors.GraphRank_Error_Changed
 GraphRank_Error_Refused = _m_errors.GraphRank_Error_Refused
 labels_on_graph = _m_label_ops.labels_on_graph
 LABEL = _m_label_ops.LABEL
-THING = uuid.UUID('01900000-0000-7000-8000-0000000000e1').bytes
-OTHER = uuid.UUID('01900000-0000-7000-8000-0000000000e2').bytes
-ID_A = '01900000-0000-7000-8000-0000000000a1'
+THING = parse('19730727-T025950.684291072Z-80000000000000E1')
+OTHER = parse('19730727-T025950.684291072Z-80000000000000E2')
+ID_A = '19730727-T025950.684291072Z-80000000000000A1'
 A = Label('Alpha', ID_A)
 
 
@@ -55,57 +53,68 @@ def title_of(label_id: str) -> str | None:
     return {ID_A: 'Alpha'}.get(label_id)
 
 
-class Counting(Volatile):
+class ObservedVolatile(Volatile):
+    def open_legacy_graph(self, layout, identifier=None):
+        graph = super().open_legacy_graph(layout, identifier)
+        batch = graph.store.batch
+        graph.store.batch = lambda expect, write: self.batch(batch, expect, write)
+        return graph
+
+    def batch(self, batch, expect, write):
+        return batch(expect, write)
+
+
+class Counting(ObservedVolatile):
 
     def __init__(self) -> None:
         super().__init__()
         self.batches = 0
 
-    def batch(self, expect, write):
+    def batch(self, batch, expect, write):
         self.batches += 1
-        return super().batch(expect, write)
+        return super().batch(batch, expect, write)
 
 
-class Interfering(Volatile):
+class Interfering(ObservedVolatile):
 
     def __init__(self) -> None:
         super().__init__()
         self.competing = None
 
-    def batch(self, expect, write):
+    def batch(self, batch, expect, write):
         competing, self.competing = (self.competing, None)
         if competing is not None:
             competing()
-        return super().batch(expect, write)
+        return super().batch(batch, expect, write)
 
 
-class Conflicting(Volatile):
+class Conflicting(ObservedVolatile):
 
     def __init__(self) -> None:
         super().__init__()
         self.conflicting = False
 
-    def batch(self, expect, write):
+    def batch(self, batch, expect, write):
         if self.conflicting:
             return Conflict(0)
-        return super().batch(expect, write)
+        return super().batch(batch, expect, write)
 
 
-class Answering(Volatile):
+class Answering(ObservedVolatile):
 
     def __init__(self) -> None:
         super().__init__()
         self.answer = None
 
-    def batch(self, expect, write):
+    def batch(self, batch, expect, write):
         if self.answer is not None:
             return self.answer
-        return super().batch(expect, write)
+        return super().batch(batch, expect, write)
 
 
 def ranked(volatile=None) -> tuple:
     volatile = volatile if volatile is not None else Volatile()
-    graph = Graph_Store(volatile, LAYOUT_COMPACT)
+    graph = volatile.open_legacy_graph(LAYOUT_COMPACT)
     return (priority_on_graph(graph), graph, volatile)
 
 
@@ -145,8 +154,8 @@ class GraphPriorityOpsTests(unittest.TestCase):
         store.put_rank(THING, Priority_Rank(7))
         held = sides(graph, THING, PRIORITY)
         self.assertEqual([side.To for side in held], [VERTEX])
-        self.assertEqual(VERTEX, uuid.UUID(Label_Priority.id).bytes)
-        self.assertEqual(json.loads(held[0].Fields), {Priority_Rank.TYPE_UUID: 7})
+        self.assertEqual(VERTEX, parse(Label_Priority.id))
+        self.assertEqual(json.loads(held[0].Fields), {Priority_Rank.FIELD_IDENTIFIER: 7})
         self.assertEqual([side.To for side in sides(graph, VERTEX, PRIORITY_OF)], [THING])
 
     def test_an_equal_rank_writes_nothing(self) -> None:
@@ -179,11 +188,11 @@ class GraphPriorityOpsTests(unittest.TestCase):
         interfering = Interfering()
         store, _, _ = ranked(interfering)
         store.put_rank(THING, Priority_Rank(3))
-        rival = Graph_Store(interfering, LAYOUT_COMPACT)
+        rival = interfering.open_legacy_graph(LAYOUT_COMPACT)
 
         def compete() -> None:
             held = sides(rival, THING, PRIORITY)[0]
-            rival.set_side_fields(held.Ref, json.dumps({Priority_Rank.TYPE_UUID: 9}).encode('utf-8'), held.Token)
+            rival.set_side_fields(held.Ref, json.dumps({Priority_Rank.FIELD_IDENTIFIER: 9}).encode('utf-8'), held.Token)
         interfering.competing = compete
         store.put_rank(THING, Priority_Rank(5))
         self.assertEqual(int(store.get_rank(THING)), 5)
@@ -209,7 +218,7 @@ class GraphPriorityOpsTests(unittest.TestCase):
         self.assertIsNone(store.get_rank(THING))
 
     def test_refused_and_unavailable_raise_the_refusal_error(self) -> None:
-        for answer in (Refused(Refusal.MALFORMED), Unavailable(Unavailability.FAILED)):
+        for answer in (Refused(Refusal.MALFORMED), Unavailable('failed')):
             with self.subTest(answer=answer):
                 answering = Answering()
                 store, _, _ = ranked(answering)

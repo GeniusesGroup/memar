@@ -16,7 +16,7 @@ sys.path.insert(2, str(TOP))
 sys.dont_write_bytecode = True
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
 _m_graph = import_module('modules-plugable.math.graph.graph')
-_m_services = import_module('modules.process.service.primitive.registry')
+_m_services = import_module('modules.process.service.services.register-service.registry')
 _m_rank_ops = import_module('modules-plugable.identity.thing.priority.services.graph_priority_ops')
 _m_label_ops = import_module('modules-plugable.knowledge.label.services.graph_label_ops')
 GraphWiring = import_module('modules-plugable.knowledge.label.services.graph-wiring.graph_wiring').GraphWiring
@@ -26,7 +26,6 @@ _m_memory = import_module('modules.knowledge.label.tests.memory_labels')
 _m_ranks = import_module('modules-plugable.identity.thing.priority.services.rank_store')
 faces = import_module('modules-plugable.identity.thing.priority.services.register_services')
 Volatile = _m_volatile.Volatile
-Graph_Store = _m_graph.Graph_Store
 LAYOUT_COMPACT = _m_graph.LAYOUT_COMPACT
 priority_on_graph = _m_rank_ops.priority_on_graph
 labels_on_graph = _m_label_ops.labels_on_graph
@@ -46,7 +45,7 @@ PROJECT = 'p'
 class Fixture(unittest.TestCase):
 
     def setUp(self) -> None:
-        self.graph = Graph_Store(Volatile(), LAYOUT_COMPACT)
+        self.graph = Volatile().open_legacy_graph(LAYOUT_COMPACT)
         self.opened = []
 
         def open_graph(project, needs):

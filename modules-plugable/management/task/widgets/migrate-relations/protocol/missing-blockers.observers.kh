@@ -4,4 +4,4 @@ tp Task_Identifiers in "modules/management/task/protocol/identifiers.kh"
 
 tp Observer_Missing_Blockers ab
 
-tp GetMissingBlockers mt (self Observer_Missing_Blockers) () (identifiers Task_Identifiers)
+tp GetMissingBlockers mt (Observer_Missing_Blockers) () (identifiers Task_Identifiers)

@@ -14,7 +14,7 @@ TESTS = Path(__file__).resolve().parent
 TOP = next((p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()))
 sys.path.insert(0, str(TOP))
 sys.dont_write_bytecode = True
-_m_store = import_module('modules.computer.memory.store.protocol.store')
+_m_store = import_module('modules.math.graph._entries')
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
 _m_graph = import_module('modules-plugable.math.graph.graph')
 _m_types = import_module('modules.math.type.types')
@@ -57,7 +57,7 @@ def bound(layout: int) -> Graph_Store:
     types = Type_Catalog()
     types.register(Number())
     types.register(Unordered())
-    g = Graph_Store(Volatile(), layout).bind_types(types)
+    g = Volatile().open_legacy_graph(layout).bind_types(types)
     for to, value in ((b'c', 10), (b'a', 2), (b'b', 33)):
         assert isinstance(g.put_edge(Graph_PutEdge(layout, b'v', REL, to, REV, fields_of(NUMBER, value))), bytes)
     assert isinstance(g.put_edge(Graph_PutEdge(layout, b'v', REL, b'd', REV, fields_of(UNORDERED, 'x'))), bytes)
@@ -107,7 +107,7 @@ class OrderByField(unittest.TestCase):
         self.assertIsInstance(answer, Refused)
 
     def test_an_order_without_a_bound_registry_is_refused(self) -> None:
-        g = Graph_Store(Volatile(), _m_graph.LAYOUT_COMPACT)
+        g = Volatile().open_legacy_graph(_m_graph.LAYOUT_COMPACT)
         g.put_edge(Graph_PutEdge(_m_graph.LAYOUT_COMPACT, b'v', REL, b'a', REV, fields_of(NUMBER, 1)))
         self.assertIsInstance(g.list_sides(Graph_ListSidesQuery(b'v', REL, OrderField=NUMBER)), Refused)
 

@@ -13,7 +13,7 @@ TESTS = Path(__file__).resolve().parent
 TOP = next((p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()))
 sys.path.insert(0, str(TOP))
 sys.dont_write_bytecode = True
-_m_store = import_module('modules.computer.memory.store.protocol.store')
+_m_store = import_module('modules.math.graph._entries')
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
 _m_graph = import_module('modules-plugable.math.graph.graph')
 _m_errors = import_module('modules-plugable.math.graph.errors.errors')
@@ -34,14 +34,14 @@ TO = specimen(0xbb)
 class RefuseNonGraph(unittest.TestCase):
 
     def test_ascii_relation_is_refused(self) -> None:
-        g = Graph_Store(_m_volatile.Volatile(), LAYOUT_COMPACT)
+        g = _m_volatile.Volatile().open_legacy_graph(LAYOUT_COMPACT)
         answer = g.put_edge(Graph_PutEdge(LAYOUT_COMPACT, FROM, b'knows', TO, b'known-by', b''))
         self.assertIsInstance(answer, Refused)
         self.assertEqual(answer.reason, Refusal.MALFORMED)
         self.assertEqual(answer.detail, Bad.RELATION.summary())
 
     def test_typed_fields_payload_is_stored_opaquely(self) -> None:
-        g = Graph_Store(_m_volatile.Volatile(), LAYOUT_COMPACT)
+        g = _m_volatile.Volatile().open_legacy_graph(LAYOUT_COMPACT)
         fields = json.dumps([{
             'type_identifier': text(specimen(0xb1)),
             'format': 'utf-8',
@@ -54,13 +54,13 @@ class RefuseNonGraph(unittest.TestCase):
         self.assertEqual(stored.Fields, fields)
 
     def test_non_bytes_fields_are_refused(self) -> None:
-        g = Graph_Store(_m_volatile.Volatile(), LAYOUT_COMPACT)
+        g = _m_volatile.Volatile().open_legacy_graph(LAYOUT_COMPACT)
         answer = g.put_edge(Graph_PutEdge(LAYOUT_COMPACT, FROM, REL, TO, REV, 'not bytes'))
         self.assertIsInstance(answer, Refused)
         self.assertEqual(answer.detail, Bad.FIELDS.summary())
 
     def test_identifier_relation_and_identifier_fields_commit(self) -> None:
-        g = Graph_Store(_m_volatile.Volatile(), LAYOUT_COMPACT)
+        g = _m_volatile.Volatile().open_legacy_graph(LAYOUT_COMPACT)
         fields = json.dumps({FIELD: 9}, separators=(',', ':')).encode('utf-8')
         answer = g.put_edge(Graph_PutEdge(LAYOUT_COMPACT, FROM, REL, TO, REV, fields))
         self.assertIsInstance(answer, bytes)

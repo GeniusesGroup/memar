@@ -15,7 +15,7 @@ TOP = next((p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p
 sys.path.insert(0, str(TOP))
 sys.dont_write_bytecode = True
 from modules.identity.identifier.spelling import specimen, text
-_m_store = import_module('modules.computer.memory.store.protocol.store')
+_m_store = import_module('modules.math.graph._entries')
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
 _m_graph = import_module('modules-plugable.math.graph.graph')
 _m_types = import_module('modules.math.type.types')
@@ -93,7 +93,7 @@ def system(formats: tuple[str, ...] = ('utf-8', 'utf-16-le')):
                 lambda id_=target_id: String_Value(id_), String_Codec(name),
             )
     store = Volatile()
-    graph = Graph_Store(store, _m_graph.LAYOUT_COMPACT)
+    graph = store.open_legacy_graph(_m_graph.LAYOUT_COMPACT)
     return graph, codecs, types, store
 
 
@@ -108,7 +108,7 @@ class TypedFieldsPersistence(unittest.TestCase):
         self.assertEqual(payload[0]['type_identifier'], text(NAME_TYPE))
         ref = graph.put_edge(Graph_PutEdge(_m_graph.LAYOUT_COMPACT, FROM, REL, TO, REV, fields))
         self.assertIsInstance(ref, bytes)
-        reopened_graph = Graph_Store(store, _m_graph.LAYOUT_COMPACT)
+        reopened_graph = store.open_legacy_graph(_m_graph.LAYOUT_COMPACT)
         stored = reopened_graph.get_side(Graph_GetSideQuery(FROM, REL, TO))
         self.assertTrue(stored.Found)
         restored = codecs.decode_fields(stored.Fields)

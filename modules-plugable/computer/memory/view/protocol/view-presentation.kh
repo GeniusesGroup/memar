@@ -1,8 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp View_Node in "modules-plugable/computer/memory/view/protocol/view-node.kh"
-tp View_Files in "modules-plugable/computer/memory/view/protocol/view-files.kh"
+tp Record in "modules-plugable/computer/memory/record/protocol/record.kh"
+tp View_Listing in "modules-plugable/computer/memory/view/protocol/view-listing.kh"
 
 tp View_Presentation ab
 
-tp Show mt (self View_Presentation) (node View_Node) (files View_Files)
+tp Show mt (View_Presentation) (record Record) (listing View_Listing)

@@ -4,4 +4,4 @@ tp Task_Identifiers in "modules/management/task/protocol/identifiers.kh"
 
 tp Observer_Extra_Parents ab
 
-tp GetExtraParents mt (self Observer_Extra_Parents) () (identifiers Task_Identifiers)
+tp GetExtraParents mt (Observer_Extra_Parents) () (identifiers Task_Identifiers)

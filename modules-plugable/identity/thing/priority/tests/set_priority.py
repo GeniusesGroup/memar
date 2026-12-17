@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from modules.identity.identifier.spelling import parse
 import sys
 import unittest
 from importlib import import_module
@@ -19,11 +20,11 @@ Memory = import_module('modules.knowledge.label.tests.memory_labels').Memory
 MemoryRankStore = import_module('modules-plugable.identity.thing.priority.services.rank_store').MemoryRankStore
 Label_Priority = import_module('modules-plugable.identity.thing.priority.labels.Priority').Label_Priority
 Priority_Rank = import_module('modules-plugable.identity.thing.priority.primitive.rank').Priority_Rank
-set_priority = import_module('modules-plugable.identity.thing.priority.services.set_priority').set_priority
-read_priority = import_module('modules-plugable.identity.thing.priority.services.read_priority').read_priority
-rank = import_module('modules-plugable.identity.thing.priority.services.read_priority').rank
-set_mod = import_module('modules-plugable.identity.thing.priority.services.set_priority')
-read_mod = import_module('modules-plugable.identity.thing.priority.services.read_priority')
+set_priority = import_module('modules-plugable.identity.thing.priority.services.set-priority.set_priority').set_priority
+read_priority = import_module('modules-plugable.identity.thing.priority.services.read-priority.read_priority').read_priority
+rank = import_module('modules-plugable.identity.thing.priority.services.read-priority.read_priority').rank
+set_mod = import_module('modules-plugable.identity.thing.priority.services.set-priority.set_priority')
+read_mod = import_module('modules-plugable.identity.thing.priority.services.read-priority.read_priority')
 
 
 class SetPriority(unittest.TestCase):
@@ -54,8 +55,10 @@ class SetPriority(unittest.TestCase):
         self.assertGreater(rank(labels, ranks, 'B'), rank(labels, ranks, 'A'))
 
     def test_service_uuid_is_on_the_services_not_the_label(self) -> None:
-        self.assertEqual(set_mod.SERVICE_UUID, 'f28f2eba-6923-5e6c-814d-92ca70b4d97e')
-        self.assertEqual(read_mod.SERVICE_UUID, '70cd58f2-61bc-5813-8ec3-4cde61e0a53b')
+        from modules.identity.identifier.readable import encode_readable
+        self.assertTrue(encode_readable(parse(set_mod.SERVICE_IDENTIFIER)).startswith('20261112-T131513.'))
+        self.assertTrue(encode_readable(parse(read_mod.SERVICE_IDENTIFIER)).startswith('20261112-T131513.'))
+        self.assertNotEqual(set_mod.SERVICE_IDENTIFIER, read_mod.SERVICE_IDENTIFIER)
         self.assertFalse(hasattr(Label_Priority, 'SERVICE_SET'))
         self.assertFalse(hasattr(Label_Priority, 'members'))
 

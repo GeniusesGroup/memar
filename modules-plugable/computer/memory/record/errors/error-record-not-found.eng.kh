@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Record_NotFound in "modules-plugable/computer/memory/record/errors/error-record-not-found.kh"
+
+tp Domain mt (Error_Record_NotFound) () (String) {
+    CharacterRun_From.FromCharacterRun("Memory Record")(String, VoidError)
+}
+
+tp Summary mt (Error_Record_NotFound) () (String) {
+    CharacterRun_From.FromCharacterRun("No value exists for the requested Record_Identifier.")(String, VoidError)
+}
+
+tp Overview mt (Error_Record_NotFound) () (String) {
+    CharacterRun_From.FromCharacterRun("A Get or Set operation determined that no Record exists for the supplied stable identifier. Add uses Error_Record_AlreadyExists for the opposite presence conflict.")(String, VoidError)
+}
+
+tp UserActionNote mt (Error_Record_NotFound) () (String) {
+    CharacterRun_From.FromCharacterRun("Use a Record_Identifier that names an existing Record.")(String, VoidError)
+}
+
+tp DevActionNote mt (Error_Record_NotFound) () (String) {
+    CharacterRun_From.FromCharacterRun("Return this error only after absence is determined; use Error_Record_Unavailable when presence cannot be determined.")(String, VoidError)
+}

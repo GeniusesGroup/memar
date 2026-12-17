@@ -71,7 +71,7 @@ class MigrationLabelPolicy(unittest.TestCase):
 
         class PolicyService:
             def Invoke(self, request):
-                events.append(("policy", request.GetSubjectIdentifier(), request.GetProjectPath()))
+                events.append(("policy", request.GetSubjectIdentifier(), request.GetProject()))
                 return policy.Ensure_Allowed_Label_Kinds_Response(), None
 
         class Base:

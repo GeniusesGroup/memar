@@ -37,7 +37,7 @@ def current_by_kind(contents) -> tuple:
 
 def _imports():
     return {
-        "services": import_module("modules.process.service.composition").process_services(),
+        "services": import_module("modules.process.service.services.register-service.composition").process_services(),
         "timeline": import_module("modules.management.timeline.services.timeline_files"),
         "branch": import_module("modules-plugable.management.timeline.widgets.conversation.branch_timeline"),
         "conversation": import_module("modules-plugable.management.timeline.widgets.conversation.conversation"),
@@ -46,13 +46,12 @@ def _imports():
         "decoder": import_module("modules-plugable.management.task.widgets.migrate-content-labels.legacy_content_labels"),
         "state": import_module("modules-plugable.management.task.widgets.migrate-content-labels.migration_state"),
         "content_type": import_module("modules.knowledge.content.content_type"),
-        "type_put": import_module("modules.math.type.services.put-type-is.put_type_is"),
         "act": import_module("modules-plugable.management.task.labels.acts.Act"),
         "declared": import_module("modules.knowledge.label.primitive.declared_label").DeclaredLabel,
         "label": import_module("modules.knowledge.label.primitive.label"),
         "supersedes": import_module("modules.identity.thing.services.put-supersedes.put_supersedes"),
         "graph": import_module("modules-plugable.math.graph.graph"),
-        "store": import_module("modules.computer.memory.store.protocol.store"),
+        "store": import_module("modules-plugable.math.graph.graph"),
     }
 
 
@@ -98,12 +97,11 @@ def _stable_content_id(task: str, source: str, version: str) -> str:
 class MigrationTimeline:
     """Task Timeline adapter that gives a replay the same Content identity."""
 
-    def __init__(self, base, source: str, registry, project: Path, type_service, content_type) -> None:
+    def __init__(self, base, source: str, registry, project: Path, content_type) -> None:
         self.base = base
         self.source = source
         self.registry = registry
         self.project = project
-        self.type_service = type_service
         self.content_type = content_type
         self.pending = base.pending
         self.timeline = base.timeline
@@ -114,14 +112,10 @@ class MigrationTimeline:
 
     def add_content(self, kind: str, text_value: str) -> str:
         content = _stable_content_id(self.timeline, self.source, VERSION)
-        type_module = import_module("modules.math.type.services.put-type-is.put_type_is")
-        response, error = self.type_service.Invoke(type_module.Put_Type_Is_Request(
-            content, self.content_type.CONTENT_TYPE_IDENTIFIER, self.project,
-        ))
-        if error is not None:
-            raise RuntimeError(f"Type Put Type_Is refused migration Content classification: {error}")
-        if response is None:
-            raise RuntimeError("Type Put Type_Is returned neither a response nor an error")
+        memory = import_module("bundles.memar.services.memory.memory")
+        self.content_type.classify(
+            content, graph_runtime=memory.legacy_graph_invocation_runtime(self.project),
+        )
         policy_module = import_module(
             "modules-plugable.knowledge.label.widgets.ensure-allowed-label-kinds.ensure_allowed_label_kinds"
         )
@@ -159,7 +153,7 @@ class MigrationTimeline:
 
     @staticmethod
     def store_module():
-        return import_module("modules.computer.memory.store.protocol.store")
+        return import_module("modules-plugable.math.graph.graph")
 
     @staticmethod
     def supersedes_module():
@@ -175,7 +169,6 @@ def _migrate_task(project: Path, task: str, registry, deps) -> int:
     timeline = deps["timeline"]
     source_contents = timeline.read_contents(Path(task), project=project)
     latest = current_by_kind(source_contents)
-    type_service = _service(registry, deps["type_put"], "Type")
     converted = 0
     for source in latest:
         old_id = str(source.header.get("content", "")).strip()
@@ -189,7 +182,7 @@ def _migrate_task(project: Path, task: str, registry, deps) -> int:
             continue
         base = deps["conversation"].file_timeline(task, project=project)
         migration_timeline = MigrationTimeline(
-            base, old_id, registry, project, type_service, deps["content_type"],
+            base, old_id, registry, project, deps["content_type"],
         )
         conversation = deps["conversation"].Conversation()
         resolve_exact = lambda label: label

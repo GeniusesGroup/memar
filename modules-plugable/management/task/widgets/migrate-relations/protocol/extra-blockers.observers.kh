@@ -4,4 +4,4 @@ tp Task_Identifiers in "modules/management/task/protocol/identifiers.kh"
 
 tp Observer_Extra_Blockers ab
 
-tp GetExtraBlockers mt (self Observer_Extra_Blockers) () (identifiers Task_Identifiers)
+tp GetExtraBlockers mt (Observer_Extra_Blockers) () (identifiers Task_Identifiers)

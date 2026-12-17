@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Record_Identifiers in "modules-plugable/computer/memory/record/protocol/identifiers.kh"
+
+tp Domain mt (Record_Identifiers) () (String) {
+    CharacterRun_From.FromCharacterRun("Memory Record")(String, VoidError)
+}
+
+tp Summary mt (Record_Identifiers) () (String) {
+    CharacterRun_From.FromCharacterRun("A collection of Record_Identifier values.")(String, VoidError)
+}
+
+tp Overview mt (Record_Identifiers) () (String) {
+    CharacterRun_From.FromCharacterRun("Record_Identifiers is a collection of Record_Identifier values. It exposes the generic container element-retrieval and count contracts. Ordering, persistence, filtering, and replication are not specified by this collection type.")(String, VoidError)
+}
+
+tp UserActionNote mt (Record_Identifiers) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Record_Identifiers) () (String) {
+    CharacterRun_From.FromCharacterRun("This public collection contract is retained for Record consumers; the module's current services do not select a list or scan policy.")(String, VoidError)
+}

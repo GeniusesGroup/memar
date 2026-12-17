@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from importlib import import_module
 from typing import Any, Callable, Sequence
 from modules.identity.identifier.errors.value import Identifier_Error_InvalidBytes
-_m_store = import_module('modules.computer.memory.store.protocol.store')
+_m_store = import_module('modules.math.graph._entries')
 _m_errors = import_module('modules-plugable.math.graph.errors.errors')
 _m_layout_value = import_module('modules-plugable.math.graph.layout_value')
 _m_address = import_module('modules-plugable.math.graph.address')
@@ -178,6 +178,16 @@ class Graph_Binding:
 
 class Graph_Store:
 
+    @classmethod
+    def from_engine(cls, engine: Any, layout: int, identifier: Any=None) -> Graph_Store:
+        if identifier is None:
+            accepts = lambda key: _m_address.parse_adj(key) is not None
+            entries = _m_store.Graph_Entries(engine, b'', accepts)
+        else:
+            prefix = _m_address.graph_address_prefix(identifier)
+            entries = _m_store.Graph_Entries(engine, prefix)
+        return cls(entries, layout, identifier)
+
     def __init__(self, store: Any, layout: int, identifier: Any=None) -> None:
         if not layable(store):
             raise NotLayable(NotLayable().summary())
@@ -253,7 +263,7 @@ class Graph_Store:
 
     def _read(self, key: bytes) -> Any:
         answer = self.store.get([key])
-        if isinstance(answer, Refused):
+        if isinstance(answer, (Refused, Unavailable)):
             return answer
         return answer[0]
 
@@ -373,19 +383,52 @@ class Graph_Store:
         return refs
 
     def _put_edges_per_edge(self, edges: Sequence[Graph_PutEdge]) -> Any:
-        markers: dict[bytes, bytes] = {}
+        guards: dict[bytes, tuple[Any, int]] = {}
         expect: list = []
         write: list = []
         refs: list[bytes] = []
         used: dict[tuple[int, bytes, bytes], int] = {}
+        added: set[tuple[bytes, bytes]] = set()
+
+        def guard(frm: bytes, relation: bytes) -> Any:
+            key = self._layout_key(frm, relation)
+            if key in guards:
+                return None
+            held = self._read(key)
+            if isinstance(held, (Refused, Unavailable)):
+                return held
+            if isinstance(held, Absent):
+                guards[key] = (ABSENT, 0)
+            elif held.value[:1] != bytes([LAYOUT_PER_EDGE]) or len(held.value) not in (1, 9):
+                return Refused(Refusal.MALFORMED, Bad.LAYOUT.summary())
+            else:
+                guards[key] = (held.token, int.from_bytes(held.value[1:], 'big'))
+            return None
+
+        def check_expected(frm: bytes, relation: bytes, expected: Any) -> Any:
+            if not expected:
+                return None
+            sides = self.list_sides(Graph_ListSidesQuery(frm, relation))
+            if isinstance(sides, (Refused, Unavailable)):
+                return sides
+            if expected == ABSENT:
+                return Conflict(0) if sides or (frm, relation) in added else None
+            return None if any(side.Token == expected for side in sides) else Conflict(0)
+
         for each in edges:
             pairs = [(each.From, each.Relation), (each.To, each.Relation)]
             if each.ReverseRelation:
                 pairs.append((each.To, each.ReverseRelation))
             for frm, relation in pairs:
-                err = self._check_layout(frm, relation, LAYOUT_PER_EDGE, markers)
+                err = guard(frm, relation)
                 if err is not None:
                     return err
+            for frm, relation, expected in ((each.From, each.Relation, each.ExpectFrom),
+                                            (each.To, each.ReverseRelation, each.ExpectTo)):
+                if relation:
+                    err = check_expected(frm, relation, expected)
+                    if err is not None:
+                        return err
 
             def take(tag: int, frm: bytes, relation: bytes) -> int | Any:
                 pair = (tag, frm, relation)
@@ -411,18 +454,20 @@ class Graph_Store:
                 if not isinstance(rev_slot, int):
                     return rev_slot
                 reverse_ref = self._per_edge_key(_TAG_PER_EDGE, each.To, each.ReverseRelation, rev_slot)
-                expect.append((reverse_ref, each.ExpectTo if each.ExpectTo else ABSENT))
+                expect.append((reverse_ref, ABSENT))
                 write.append((reverse_ref, _LAYOUT_VALUES.pack_per_edge(Stored_Edge_Value(each.From, each.Fields, False, out_ref, b''))))
-            expect.append((out_ref, each.ExpectFrom if each.ExpectFrom else ABSENT))
+                added.add((each.To, each.ReverseRelation))
+            expect.append((out_ref, ABSENT))
             write.append((out_ref, _LAYOUT_VALUES.pack_per_edge(Stored_Edge_Value(each.To, each.Fields, False, reverse_ref, in_ref))))
+            added.add((each.From, each.Relation))
             expect.append((in_ref, ABSENT))
             write.append((in_ref, _LAYOUT_VALUES.pack_per_edge(Stored_Edge_Value(each.From, each.Fields, False, out_ref, b''))))
             refs.append(out_ref)
-        for key, value in markers.items():
-            held = self._read(key)
-            if isinstance(held, Absent):
-                expect.append((key, ABSENT))
-                write.append((key, value))
+        for key, (expected, revision) in guards.items():
+            if revision == (1 << 64) - 1:
+                return Refused(Refusal.TOO_LARGE, 'Graph adjacency revision is exhausted')
+            expect.append((key, expected))
+            write.append((key, bytes([LAYOUT_PER_EDGE]) + (revision + 1).to_bytes(8, 'big')))
         answer = self.store.batch(expect, write)
         if answer != Committed():
             return answer

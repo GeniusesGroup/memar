@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Record_Identifier in "modules-plugable/computer/memory/record/protocol/identifier.kh"
+
+tp Domain mt (Record_Identifier) () (String) {
+    CharacterRun_From.FromCharacterRun("Memory Record")(String, VoidError)
+}
+
+tp Summary mt (Record_Identifier) () (String) {
+    CharacterRun_From.FromCharacterRun("The stable identity of one Record.")(String, VoidError)
+}
+
+tp Overview mt (Record_Identifier) () (String) {
+    CharacterRun_From.FromCharacterRun("Record_Identifier identifies one Record independently from its value, storage location, and organizational or table namespace. Replacing the complete Record_Value or relocating the Record leaves its identity unchanged. It composes Identifier as its identity type and Container_Element for use in identifier collections.")(String, VoidError)
+}
+
+tp UserActionNote mt (Record_Identifier) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Record_Identifier) () (String) {
+    CharacterRun_From.FromCharacterRun("Do not encode storage location or organizational/table scope into Record_Identifier.")(String, VoidError)
+}

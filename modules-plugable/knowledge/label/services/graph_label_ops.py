@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
-import uuid
+from modules.identity.identifier.spelling import parse, text
 from importlib import import_module
 from typing import Callable
 from modules.knowledge.label.edges.label.relation import LABEL, LABEL_OF, id_bytes
 from modules.knowledge.label.primitive.label import Label, Labels
-_m_graph = import_module('modules-plugable.computer.memory.store.graph.graph')
-_m_store = import_module('modules.computer.memory.store.protocol.store')
+_m_graph = import_module('modules-plugable.math.graph.graph')
 _m_errors = import_module('modules-plugable.knowledge.label.services.graph_errors')
-_m_graph_errors = import_module('modules-plugable.computer.memory.store.graph.errors.errors')
+_m_graph_errors = import_module('modules-plugable.math.graph.errors.errors')
 Graph_PutEdge = _m_graph.Graph_PutEdge
 Graph_ListSidesQuery = _m_graph.Graph_ListSidesQuery
 Graph_ReconcileSides = _m_graph.Graph_ReconcileSides
@@ -17,19 +16,21 @@ Graph_Error_Changed = _m_graph_errors.Graph_Error_Changed
 Graph_Error_Refused = _m_graph_errors.Graph_Error_Refused
 GraphLabel_Error_Changed = _m_errors.GraphLabel_Error_Changed
 GraphLabel_Error_Refused = _m_errors.GraphLabel_Error_Refused
-Conflict = _m_store.Conflict
+Conflict = _m_graph.Conflict
 
 
 def put_label(graph, thing: bytes, label: Label) -> bytes:
     result = graph.put_edge(Graph_PutEdge(graph.layout, thing, LABEL, id_bytes(label), LABEL_OF, b'', b''))
-    if isinstance(result, (_m_store.Refused, _m_store.Unavailable, _m_store.Conflict)):
-        raise RuntimeError(f'label edge refused: {result!r}')
+    if isinstance(result, _m_graph.Conflict):
+        raise GraphLabel_Error_Changed()
+    if isinstance(result, (_m_graph.Refused, _m_graph.Unavailable)):
+        raise GraphLabel_Error_Refused(result)
     return result if isinstance(result, bytes) else result[0]
 
 
 def list_label_ids(graph, thing: bytes) -> list[bytes]:
     listed = graph.list_sides(Graph_ListSidesQuery(thing, LABEL))
-    if isinstance(listed, (_m_store.Refused, _m_store.Unavailable)):
+    if isinstance(listed, (_m_graph.Refused, _m_graph.Unavailable)):
         raise RuntimeError(listed)
     return [side.To for side in listed]
 
@@ -62,19 +63,19 @@ class _LabelsOnGraph:
 
     def _sides(self, thing: bytes) -> tuple:
         listed = self.graph.list_sides(Graph_ListSidesQuery(thing, LABEL))
-        if isinstance(listed, (_m_store.Refused, _m_store.Unavailable)):
+        if isinstance(listed, (_m_graph.Refused, _m_graph.Unavailable)):
             raise GraphLabel_Error_Refused(listed)
         return tuple(listed)
 
     def _title(self, id_bytes: bytes) -> str | None:
-        return self.title_of(str(uuid.UUID(bytes=id_bytes)))
+        return self.title_of(text(id_bytes))
 
     def _labels(self, sides: tuple) -> Labels:
         found = []
         for side in sides:
             title = self._title(side.To)
             if title is not None:
-                label = Label(title, str(uuid.UUID(bytes=side.To)))
+                label = Label(title, text(side.To))
                 if label not in found:
                     found.append(label)
         return Labels(tuple(found))
@@ -82,7 +83,7 @@ class _LabelsOnGraph:
     def _wanted_ids(self, wanted: Labels) -> list[bytes]:
         ordered: list[bytes] = []
         for label in wanted:
-            each = uuid.UUID(label.id).bytes
+            each = parse(label.id)
             if each not in ordered:
                 ordered.append(each)
         return ordered

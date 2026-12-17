@@ -14,7 +14,6 @@ _label_service = import_module('modules-plugable.knowledge.label.services.attach
 
 _relation = import_module('modules.knowledge.label.edges.label-allowed.relation')
 _graph = import_module('modules-plugable.math.graph.graph')
-_store = import_module('modules.computer.memory.store.protocol.store')
 _errors = import_module('modules-plugable.knowledge.label.services.graph_errors')
 SERVICE_IDENTIFIER = '20261126-T155614.586000501Z-B70371F5A8F2B0E5'
 
@@ -22,9 +21,9 @@ SERVICE_IDENTIFIER = '20261126-T155614.586000501Z-B70371F5A8F2B0E5'
 def allow(graph, label: bytes, subject: bytes) -> None:
     edge = _graph.Graph_PutEdge(graph.layout, label, _relation.LABEL_ALLOWED_IN, subject, _relation.ALLOWED_LABEL_IS, b'')
     result = graph.put_edge(edge)
-    if isinstance(result, _store.Conflict):
+    if isinstance(result, _graph.Conflict):
         raise _errors.GraphLabel_Error_Changed()
-    if isinstance(result, (_store.Refused, _store.Unavailable)):
+    if isinstance(result, (_graph.Refused, _graph.Unavailable)):
         raise _errors.GraphLabel_Error_Refused(result)
 
 

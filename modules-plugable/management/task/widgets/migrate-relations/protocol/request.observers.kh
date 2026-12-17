@@ -4,4 +4,4 @@ tp Task_MigrateRelations_Request in "modules-plugable/management/task/widgets/mi
 
 tp Observer_Request_Task_MigrateRelations ab
 
-tp GetRequest mt (self Observer_Request_Task_MigrateRelations) () (value Task_MigrateRelations_Request)
+tp GetRequest mt (Observer_Request_Task_MigrateRelations) () (value Task_MigrateRelations_Request)

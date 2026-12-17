@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp String in "modules/mind/language/string/protocol/string.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Error_Record_AlreadyExists in "modules-plugable/computer/memory/record/errors/error-record-already-exists.kh"
+
+tp Domain mt (Error_Record_AlreadyExists) () (String) {
+    CharacterRun_From.FromCharacterRun("Memory Record")(String, VoidError)
+}
+
+tp Summary mt (Error_Record_AlreadyExists) () (String) {
+    CharacterRun_From.FromCharacterRun("A Record already exists for the supplied Record_Identifier.")(String, VoidError)
+}
+
+tp Overview mt (Error_Record_AlreadyExists) () (String) {
+    CharacterRun_From.FromCharacterRun("Add refused because the supplied stable identifier already names a Record. Existing contents are not replaced.")(String, VoidError)
+}
+
+tp UserActionNote mt (Error_Record_AlreadyExists) () (String) {
+    CharacterRun_From.FromCharacterRun("Use a new identifier to create a different Record, or call Set for the existing Record.")(String, VoidError)
+}
+
+tp DevActionNote mt (Error_Record_AlreadyExists) () (String) {
+    CharacterRun_From.FromCharacterRun("Return this only when the identifier conflict is determined.")(String, VoidError)
+}

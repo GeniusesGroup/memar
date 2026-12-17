@@ -42,6 +42,120 @@ class _Graph_Typed_Fields_Codecs:
         self._bindings: dict[tuple[bytes, str], _Binding] = {}
         self._legacy_bindings: dict[tuple[bytes, bytes, str], _Legacy_Binding] = {}
 
+    @staticmethod
+    def _binding_method(bindings: Any, snake_name: str, khayyam_name: str) -> Callable[..., Any]:
+        method = getattr(bindings, snake_name, None) or getattr(bindings, khayyam_name, None)
+        if not callable(method):
+            raise ValueError(Bad.FIELDS.summary())
+        return method
+
+    @staticmethod
+    def _successful_value(value: Any) -> Any:
+        if isinstance(value, tuple):
+            if len(value) == 2 and value[1] is None:
+                return value[0]
+            if len(value) == 3 and value[2] is None:
+                return value[0], value[1]
+            raise ValueError(Bad.FIELDS.summary())
+        return value
+
+    @classmethod
+    def encode_bound_fields(cls, fields: Any, bindings: Any) -> bytes | Refused:
+        """Frame Field Variables using the Codec for each Field's parent value Type."""
+        encoded: list[dict[str, str]] = []
+        get_write_codec = cls._binding_method(bindings, 'get_write_codec', 'GetWriteCodec')
+        for field in fields:
+            try:
+                field_type_id = cls._type_id_of(field)
+                get_parent = getattr(field, 'Get__ParentTypeIdentifier', None) or getattr(field, 'get_parent_type_identifier', None)
+                get_value = getattr(field, 'Get', None) or getattr(field, 'get', None)
+                if not callable(get_parent) or not callable(get_value):
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                parent_type_id = get_parent()
+                value = get_value()
+                if type(parent_type_id) is not bytes or len(parent_type_id) != 16 or cls._type_id_of(value) != parent_type_id:
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                try:
+                    field_spelling = text(field_type_id)
+                except (ValueError, Identifier_Error_InvalidBytes, Identifier_Error_InvalidValue, TypeError):
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                selected = get_write_codec(field)
+                if isinstance(selected, tuple) and len(selected) == 3 and selected[2] is None:
+                    selected = selected[:2]
+                if not isinstance(selected, tuple) or len(selected) != 2:
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                format_name, codec = selected
+                if not isinstance(format_name, str) or not format_name:
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                encoder = getattr(codec, 'encode', None) or getattr(codec, 'EncodeValue', None)
+                if not callable(encoder):
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                value_bytes = encoder(value)
+                if type(value_bytes) is not bytes:
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+            except Exception:
+                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+            encoded.append({
+                'variable_type_identifier': field_spelling,
+                'format': format_name,
+                'encoded': base64.b64encode(value_bytes).decode('ascii'),
+            })
+        return json.dumps(encoded, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode('utf-8')
+
+    @classmethod
+    def decode_bound_fields(cls, payload: bytes, bindings: Any) -> list[Any] | Refused:
+        """Restore fresh Field Variables and decode into each Field's exposed value."""
+        try:
+            records = json.loads(payload)
+        except (json.JSONDecodeError, UnicodeDecodeError, TypeError):
+            return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+        if not isinstance(records, list):
+            return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+
+        resolve_type = cls._binding_method(bindings, 'resolve_type', 'ResolveType')
+        new_field = cls._binding_method(bindings, 'new_field', 'NewField')
+        get_read_codec = cls._binding_method(bindings, 'get_read_codec', 'GetReadCodec')
+        restored: list[Any] = []
+        for record in records:
+            if not isinstance(record, dict) or set(record) != {'variable_type_identifier', 'format', 'encoded'}:
+                legacy_codecs = getattr(bindings, 'legacy_codecs', None) or getattr(bindings, 'codecs', None)
+                legacy_decoder = getattr(legacy_codecs, 'decode_fields', None)
+                if callable(legacy_decoder):
+                    return legacy_decoder(payload)
+                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+            try:
+                field_type_id = parse(record['variable_type_identifier'])
+            except (ValueError, Identifier_Error_InvalidBytes, Identifier_Error_InvalidValue, TypeError):
+                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+            format_name, encoded = record['format'], record['encoded']
+            if not isinstance(format_name, str) or not format_name or not isinstance(encoded, str):
+                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+            try:
+                field_type = cls._successful_value(resolve_type(field_type_id))
+                field = cls._successful_value(new_field(field_type))
+                if cls._type_id_of(field) != field_type_id:
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                get_parent = getattr(field, 'Get__ParentTypeIdentifier', None) or getattr(field, 'get_parent_type_identifier', None)
+                get_value = getattr(field, 'Get', None) or getattr(field, 'get', None)
+                if not callable(get_parent) or not callable(get_value):
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                parent_type_id = get_parent()
+                value = get_value()
+                if type(parent_type_id) is not bytes or len(parent_type_id) != 16 or cls._type_id_of(value) != parent_type_id:
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                codec = cls._successful_value(get_read_codec(field, format_name))
+                source = base64.b64decode(encoded, validate=True)
+                decoder = getattr(codec, 'decode', None) or getattr(codec, 'DecodeValue', None)
+                if not callable(decoder):
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+                result = decoder(value, source)
+                if result is not None:
+                    return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+            except Exception:
+                return Refused(Refusal.MALFORMED, Bad.FIELDS.summary())
+            restored.append(field)
+        return restored
+
     def _registered_type(self, type_id: bytes) -> bool:
         return not isinstance(self._types.get_by_id(type_id), (Unknown, Identifier_Error_InvalidBytes))
 

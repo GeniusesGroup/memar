@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from importlib import import_module
 from typing import Any, Sequence
-_m_store = import_module('modules.computer.memory.store.protocol.store')
+_m_store = import_module('modules-plugable.computer.memory.record._entries')
 _m_errors = import_module('modules-plugable.computer.memory.record.errors.errors')
 ABSENT = _m_store.ABSENT
 Absent = _m_store.Absent
@@ -68,7 +68,9 @@ class Needs:
     limits: Limits = field(default_factory=Limits)
 
     def unmet(self, store: Any) -> list[str]:
-        missing = [f'the capability `{each.value}`' for each in sorted(self.capabilities - store.capabilities, key=lambda c: c.value)]
+        available = {getattr(each, 'value', each) for each in store.capabilities}
+        required = {getattr(each, 'value', each) for each in self.capabilities}
+        missing = [f'the capability `{each}`' for each in sorted(required - available)]
         for name in ('writes_per_batch', 'bytes_per_batch', 'bytes_per_value'):
             needed, declared = (getattr(self.limits, name), getattr(store.limits, name))
             if needed is not None and declared is not None and (declared < needed):
@@ -122,6 +124,17 @@ class Record:
         self.capabilities = store.capabilities
         self._index: _Index | None = None
 
+    @classmethod
+    def from_engine(cls, engine: Any, needs: Needs | None=None) -> Record:
+        entries = _m_store.Record_Entries(engine, is_key)
+        if Capability.ATOMIC_BATCH not in entries.capabilities:
+            raise ValueError('Record persistence requires atomic writes')
+        if needs is not None:
+            missing = needs.unmet(entries)
+            if missing:
+                raise ValueError('Record persistence needs ' + '; '.join(missing))
+        return cls(entries)
+
     def get(self, keys: Sequence[bytes]) -> Any:
         if not all((is_key(each) for each in keys)):
             return Refused(Refusal.MALFORMED, Bad.KEY.summary())
@@ -166,14 +179,13 @@ class Record:
         return self.store.stats()
 
     def at_commit_point(self, hook: Any) -> None:
-        self.store.at_commit_point(hook)
+        raise NotImplementedError('the bound Record provider does not expose commit hooks')
 
     def drop_derived_structures(self) -> None:
         self._index = None
-        self.store.drop_derived_structures()
 
     def opener(self) -> Any:
-        return self.store.opener()
+        raise NotImplementedError('open a new Record through its bound provider')
 
     def close(self) -> None:
         close = getattr(self.store, 'close', None)

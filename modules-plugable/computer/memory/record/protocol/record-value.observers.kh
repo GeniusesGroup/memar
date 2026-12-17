@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Record_Value in "modules-plugable/computer/memory/record/protocol/record-value.kh"
+
+tp Observer_Record_Value ab
+
+tp GetRecordValue mt (Observer_Record_Value) () (value Record_Value)

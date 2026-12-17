@@ -4,4 +4,4 @@ tp Task_MigrateRelations_Response in "modules-plugable/management/task/widgets/m
 
 tp Observer_Response_Task_MigrateRelations ab
 
-tp GetResponse mt (self Observer_Response_Task_MigrateRelations) () (value Task_MigrateRelations_Response)
+tp GetResponse mt (Observer_Response_Task_MigrateRelations) () (value Task_MigrateRelations_Response)

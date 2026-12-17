@@ -1,20 +1,20 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Record in "modules-plugable/computer/memory/record/protocol/record.kh"
-tp str in "modules/computer/codec/string/primitive/str.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
 tp Domain mt (Record) () (str) {
     CharacterRun_From.FromCharacterRun("Memory Record")(str, VoidError)
 }
 
 tp Summary mt (Record) () (str) {
-    CharacterRun_From.FromCharacterRun("The capsule of nodes, parts and labels laid over any store of the contract")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("One complete value identified by a stable Record_Identifier")(str, VoidError)
 }
 
 tp Overview mt (Record) () (str) {
-    CharacterRun_From.FromCharacterRun("The capsule of nodes, parts and labels laid over any store of the contract.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A Record combines one stable Record_Identifier and one complete, non-empty typed Record_Value. The value is supplied as its domain type; its own type defines completeness and non-emptiness. Its Codec is an encoding capability, not a requirement to encode eagerly or to judge value emptiness from encoded bytes. Record does not inspect the value's domain meaning or schema.")(str, VoidError)
 }
 
 tp UserActionNote mt (Record) () (str) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (Record) () (str) {
 }
 
 tp DevActionNote mt (Record) () (str) {
-    CharacterRun_From.FromCharacterRun("A store of the contract whose address is a key. Get, List, Batch, State and Changes are the contract over keys, with the refusals added of a key not of the form, a labels part not in the form, and a write that would leave an id with no present non-label part; Parts, Nodes and Scan are its own. A present non-label part counts as content even when its value is zero bytes. Labels alone never create an addressable Record. Content and labels supplied together are delegated in one Store batch. Visibility together follows the Store atomic-batch capability; without it, partial mutation is possible and no atomicity is promised. A labels-only new write is checked and refused before Store mutation. It keeps the parameters of the store but compare and write, the limits and the capabilities, mints no id, stamps no time, removes nothing and enforces no access.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Record is a value abstraction, not a storage handle. Independent services own caller operations. Record_Identifier remains stable when a storage engine relocates the value.")(str, VoidError)
 }

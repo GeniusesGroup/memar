@@ -4,4 +4,4 @@ tp Task_Identifiers in "modules/management/task/protocol/identifiers.kh"
 
 tp Observer_Wanted_Parents ab
 
-tp GetWantedParents mt (self Observer_Wanted_Parents) () (identifiers Task_Identifiers)
+tp GetWantedParents mt (Observer_Wanted_Parents) () (identifiers Task_Identifiers)

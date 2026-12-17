@@ -13,7 +13,7 @@ TESTS = Path(__file__).resolve().parent
 TOP = next((p for p in TESTS.parents if (p / 'modules-plugable').is_dir() and (p / 'bundles').is_dir()))
 sys.path.insert(0, str(TOP))
 sys.dont_write_bytecode = True
-_m_store = import_module('modules.computer.memory.store.protocol.store')
+_m_store = import_module('modules.math.graph._entries')
 _m_volatile = import_module('modules.computer.memory.volatile.volatile')
 _m_graph = import_module('modules-plugable.math.graph.graph')
 Refusal = _m_store.Refusal
@@ -50,7 +50,7 @@ class AbsentSide(unittest.TestCase):
     def test_a_vertex_with_no_side_of_the_relation_is_one_row_with_the_to_slot_unbound(self) -> None:
         for layout in LAYOUTS:
             with self.subTest(layout=layout):
-                g = Graph_Store(Volatile(), layout)
+                g = Volatile().open_legacy_graph(layout)
                 put(g, layout, b'has', REL, REV, b'x')
                 rows = g.match(self.pattern(True, b'none'))
                 self.assertEqual([[each.Slot for each in row] for row in rows], [[0]])
@@ -59,27 +59,27 @@ class AbsentSide(unittest.TestCase):
     def test_a_vertex_with_a_side_of_the_relation_gives_no_row(self) -> None:
         for layout in LAYOUTS:
             with self.subTest(layout=layout):
-                g = Graph_Store(Volatile(), layout)
+                g = Volatile().open_legacy_graph(layout)
                 put(g, layout, b'has', REL, REV, b'x')
                 self.assertEqual(g.match(self.pattern(True, b'has')), [])
 
     def test_a_side_that_fails_the_field_prefix_does_not_count_as_present(self) -> None:
         for layout in LAYOUTS:
             with self.subTest(layout=layout):
-                g = Graph_Store(Volatile(), layout)
+                g = Volatile().open_legacy_graph(layout)
                 put(g, layout, b'has', REL, REV, b'x', fields_of(ORDER, 1))
                 rows = g.match(self.pattern(True, b'has', b'{"nothing"', True))
                 self.assertEqual(len(rows), 1)
 
     def test_an_ended_side_does_not_count_as_present(self) -> None:
-        g = Graph_Store(Volatile(), _m_graph.LAYOUT_COMPACT)
+        g = Volatile().open_legacy_graph(_m_graph.LAYOUT_COMPACT)
         ref = g.put_edge(Graph_PutEdge(_m_graph.LAYOUT_COMPACT, b'has', REL, b'x', REV))
         self.assertEqual(len(g.match(self.pattern(True, b'has'))), 0)
         g.end_edge(ref, b'')
         self.assertEqual(len(g.match(self.pattern(True, b'has'))), 1)
 
     def test_the_present_form_is_unchanged(self) -> None:
-        g = Graph_Store(Volatile(), _m_graph.LAYOUT_COMPACT)
+        g = Volatile().open_legacy_graph(_m_graph.LAYOUT_COMPACT)
         put(g, _m_graph.LAYOUT_COMPACT, b'has', REL, REV, b'x')
         rows = g.match(self.pattern(False, b'has'))
         self.assertEqual([each.Vertex for each in rows[0]], [b'has', b'x'])

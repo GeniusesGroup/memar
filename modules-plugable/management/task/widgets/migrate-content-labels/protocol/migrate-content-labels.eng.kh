@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Task_MigrateContentLabels in "modules-plugable/management/task/widgets/migrate-content-labels/protocol/migrate-content-labels.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Task_MigrateContentLabels) () (str) {
+    CharacterRun_From.FromCharacterRun("Task")(str, VoidError)
+}
+
+tp Summary mt (Task_MigrateContentLabels) () (str) {
+    CharacterRun_From.FromCharacterRun("Moves legacy Label metadata out of current task-timeline Content text and Task act edges onto current plan Content identifiers, then verifies migration")(str, VoidError)
+}
+
+tp Overview mt (Task_MigrateContentLabels) () (str) {
+    CharacterRun_From.FromCharacterRun("Advance walks registered projects in bounded pages and scans current Content of every task Timeline template kind. It pages Task ids through the Task ids service and reads task-timeline text with Timeline's project-aware timeline_files.read_contents API. This helper reads from the project's Task Store; placement uses the existing Conversation widget and BranchTimeline adapter, so this protocol does not claim a registered Timeline service where none is currently wired. Content identity and Type_Is use Content and the registered Type service, while Label relations use registered Label services. The migration-only decoder recognizes legacy Label fields in task Content text; no ordinary reader imports it. It returns only exact declared Label identities; an unknown or ambiguous spelling stops that project's migration without minting a Label. For each current Content with legacy Label metadata, the Task migration creates one clean Content version of the same Type, relates it to its source with Thing_Supersedes, attaches the union of existing and decoded Labels to the new Content identifier through Label services, verifies the exact Label set, and appends the new version through the current Timeline widget path. Historical versions remain immutable evidence; ordinary readers never interpret their text as Label metadata. Task Act Labels are attached to the current plan Content, verified there, and then detached from the Task identifier. Task Topic and Status Labels remain governed by the Task Type_Is policy. A deterministic conversion identity and checkpoint are recorded in the same project Graph_Store that already holds Type_Is and Label relations. Timeline text remains in its existing Task Store; the migration copies no source data to another path and creates no second dataset. Graph_Store offers no transaction across content creation, Label edges, Timeline placement and checkpoint update, so interruption after any write resumes by finding the same conversion and completing only missing operations. Advance processes at most the requested page size. Verify is also paged and performs a fresh full rescan after conversion drains; it records the Graph_Store state observed at scan start and accepts only if the scan reaches the end without differences and the graph has not changed. A changed graph restarts verification. Targeted acceptance then reads migrated Content through the production Label read service and exercises the current reader path; only a successful result is durable. No error, conflict, unknown Label, partial page, changed graph, failed acceptance or missing project can mark the migration verified. The successful migration version plus unchanged graph state and targeted acceptance are the release-gate inputs. Normal reads use only Label services on Content identifiers and have no legacy fallback.")(str, VoidError)
+}
+
+tp UserActionNote mt (Task_MigrateContentLabels) () (str) {
+    CharacterRun_From.FromCharacterRun("Run bounded advances to exhaustion, complete the paged full rescan and targeted acceptance, then persist the successful gate in that project's existing graph. An exhausted conversion page is not verified.")(str, VoidError)
+}
+
+tp DevActionNote mt (Task_MigrateContentLabels) () (str) {
+    CharacterRun_From.FromCharacterRun("The newly active resident schedules one isolated asynchronous worker for each registered project through the Software project-list API, then continues serving requests. The worker runs the active release's worker role, opens each project's already-bound graph through Memory, and resumes the checkpoint recorded in that graph after restart. Conversion pages, verification pages and acceptance are separate persisted phases. A later release may remove the transitional decoder and every legacy read path only when the full rescan, unchanged graph state and targeted acceptance have passed for every registered project; any unavailable project keeps the gate closed. The worker never copies Task or Content records to an operational path.")(str, VoidError)
+}

@@ -1,21 +1,22 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Task_MigrateRelations in "modules-plugable/management/task/widgets/migrate-relations/protocol/migrate-relations.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Task_MigrateRelations) () (s String) {
-    CharacterRun_From.FromCharacterRun("Task")(s, VoidError)
+tp Domain mt (Task_MigrateRelations) () (str) {
+    CharacterRun_From.FromCharacterRun("Task")(str, VoidError)
 }
-tp Summary mt (self Task_MigrateRelations) () (s String) {
-    CharacterRun_From.FromCharacterRun("Compares task relations with a migration snapshot")(s, VoidError)
+tp Summary mt (Task_MigrateRelations) () (str) {
+    CharacterRun_From.FromCharacterRun("Compares task relations with a migration snapshot")(str, VoidError)
 }
-tp Overview mt (self Task_MigrateRelations) () (s String) {
-    CharacterRun_From.FromCharacterRun("Migration-only widget: compares both sides of the task's graph relations with the resolved task identifiers. It refuses self-relations and earlier relation identities and reports extras and asymmetry. The present Python realization uses the earlier graph side runtime and permits writes only to the volatile simulation medium; it must not be used to migrate a persistent graph. A core Graph realization and its owning migration are required before production writes. The caller supplies a stable, cycle-checked snapshot and verifies it again before cutover.")(s, VoidError)
+tp Overview mt (Task_MigrateRelations) () (str) {
+    CharacterRun_From.FromCharacterRun("Migration-only widget: compares both sides of the task's graph relations with the resolved task identifiers. It refuses self-relations and earlier relation identities and reports extras and asymmetry. The present Python realization uses the earlier graph side runtime and permits writes only to the volatile simulation medium; it must not be used to migrate a persistent graph. A core Graph realization and its owning migration are required before production writes. The caller supplies a stable, cycle-checked snapshot and verifies it again before cutover.")(str, VoidError)
 }
-tp UserActionNote mt (self Task_MigrateRelations) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Task_MigrateRelations) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
-tp DevActionNote mt (self Task_MigrateRelations) () (s String) {
-    CharacterRun_From.FromCharacterRun("Remove this migration widget and its tests after a full rescan and acceptance check verify that every Task relation has been converted and no caller still needs it.")(s, VoidError)
+tp DevActionNote mt (Task_MigrateRelations) () (str) {
+    CharacterRun_From.FromCharacterRun("Remove this migration widget and its tests after a full rescan and acceptance check verify that every Task relation has been converted and no caller still needs it.")(str, VoidError)
 }
