@@ -1,0 +1,13 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Memory_Binding in "./memory-binding.kh"
+tp Graph in "modules/math/graph/protocol/graph.kh"
+tp Graph_Identifier_Selection in "modules/math/graph/protocol/graph-identifier-selection.kh"
+tp Graph_Runtime_Bindings in "modules/math/graph/protocol/runtime-bindings.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Graph_Bound ab {
+    Memory_Binding
+}
+
+tp OpenGraph mt (Graph_Bound) (selection Graph_Identifier_Selection, bindings Graph_Runtime_Bindings) (graph Graph, err)

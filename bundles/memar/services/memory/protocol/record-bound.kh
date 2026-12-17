@@ -1,13 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Boolean in "modules/math/boolean/protocol/boolean.kh"
-tp Conformance_Adapter in "modules/computer/memory/conformance/conformance-adapter.kh"
-tp Record_Class in "modules-plugable/computer/memory/record/protocol/record-class.kh"
+tp Memory_Binding in "./memory-binding.kh"
+tp Record in "modules-plugable/computer/memory/record/protocol/record.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
 tp Record_Bound ab {
-    Conformance_Adapter
+    Memory_Binding
 }
 
-tp GetClass mt (self Record_Bound) () (class Record_Class)
-
-tp SameStore mt (self Record_Bound) (other Record_Bound) (same Boolean)
+tp OpenRecord mt (Record_Bound) () (record Record, err)

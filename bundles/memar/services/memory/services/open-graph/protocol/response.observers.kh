@@ -4,4 +4,4 @@ tp Memar_Memory_Open_Graph_Response in "bundles/memar/services/memory/services/o
 
 tp Observer_Response_Memar_Memory_Open_Graph ab
 
-tp GetResponse mt (self Observer_Response_Memar_Memory_Open_Graph) () (value Memar_Memory_Open_Graph_Response)
+tp GetResponse mt (Observer_Response_Memar_Memory_Open_Graph) () (value Memar_Memory_Open_Graph_Response)

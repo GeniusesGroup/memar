@@ -36,6 +36,7 @@ NODE_TYPE = specimen(0x92)
 EDGE_TYPE = specimen(0x93)
 NAME_TYPE = specimen(0x94)
 LABEL_TYPE = specimen(0x95)
+STRING_TYPE = specimen(0x99)
 SOURCE_ID = specimen(0x96)
 TARGET_ID = specimen(0x97)
 EDGE_ID = specimen(0x98)
@@ -43,8 +44,9 @@ EDGE_ID = specimen(0x98)
 
 class Type_Definition:
 
-    def __init__(self, identifier: bytes) -> None:
+    def __init__(self, identifier: bytes, parent_type_identifier: bytes | None = None) -> None:
         self.type_id = identifier
+        self.parent_type_identifier = parent_type_identifier
 
 
 class String_Value:
@@ -55,6 +57,23 @@ class String_Value:
 
     def get_type_identifier(self) -> bytes:
         return self.type_id
+
+
+class String_Field:
+
+    def __init__(self, identifier: bytes, parent_type_identifier: bytes, value: String_Value) -> None:
+        self.type_id = identifier
+        self.parent_type_identifier = parent_type_identifier
+        self.value = value
+
+    def get_type_identifier(self) -> bytes:
+        return self.type_id
+
+    def Get__ParentTypeIdentifier(self) -> bytes:
+        return self.parent_type_identifier
+
+    def Get(self) -> String_Value:
+        return self.value
 
 
 class String_Codec:
@@ -70,39 +89,43 @@ class Runtime_Bindings:
 
     def __init__(self) -> None:
         self.types = _catalog.Type_Catalog()
-        for identifier in (NODE_TYPE, EDGE_TYPE, NAME_TYPE, LABEL_TYPE):
-            error = self.types.register(Type_Definition(identifier))
+        definitions = (
+            Type_Definition(NODE_TYPE),
+            Type_Definition(EDGE_TYPE),
+            Type_Definition(NAME_TYPE, STRING_TYPE),
+            Type_Definition(LABEL_TYPE, STRING_TYPE),
+            Type_Definition(STRING_TYPE),
+        )
+        for definition in definitions:
+            error = self.types.register(definition)
             if error is not None:
                 raise AssertionError(error)
-        self.codecs = _typed_fields._Graph_Typed_Fields_Codecs(self.types)
-        self.new_value_calls = 0
-        self.formats = {NAME_TYPE: 'utf-8', LABEL_TYPE: 'utf-8'}
-        for identifier in self.formats:
-            value_type = self.types.get_by_id(identifier)
-            self.codecs.register(identifier, 'utf-8', lambda type_=value_type: self.new_value(type_), String_Codec())
+        self.new_field_calls = 0
+        self.codec = String_Codec()
 
     def resolve_type(self, identifier: bytes):
         return self.types.get_by_id(identifier)
 
-    def new_value(self, value_type: Type_Definition) -> String_Value:
-        if not isinstance(value_type, Type_Definition):
-            raise TypeError('NewValue requires the resolved Type definition')
-        if self.types.get_by_id(value_type.type_id) is not value_type:
-            raise TypeError('NewValue requires the canonical registered Type definition')
-        self.new_value_calls += 1
-        return String_Value(value_type.type_id)
+    def new_field(self, variable_type: Type_Definition) -> String_Field:
+        if not isinstance(variable_type, Type_Definition):
+            raise TypeError('NewField requires the resolved Variable Type')
+        if self.types.get_by_id(variable_type.type_id) is not variable_type:
+            raise TypeError('NewField requires the canonical Variable Type definition')
+        if variable_type.parent_type_identifier != STRING_TYPE:
+            raise TypeError('NewField requires a registered String Variable Type')
+        self.new_field_calls += 1
+        value = String_Value(variable_type.parent_type_identifier)
+        return String_Field(variable_type.type_id, variable_type.parent_type_identifier, value)
 
-    def encode_fields(self, fields) -> bytes:
-        encoded = self.codecs.encode_fields(fields, self.formats)
-        if isinstance(encoded, _typed_fields.Refused):
-            raise ValueError(encoded)
-        return encoded
+    def get_write_codec(self, field: String_Field):
+        if field.Get__ParentTypeIdentifier() != STRING_TYPE:
+            raise TypeError('Field does not declare String as its parent Type')
+        return 'utf-8', self.codec
 
-    def decode_fields(self, encoded: bytes):
-        decoded = self.codecs.decode_fields(encoded)
-        if isinstance(decoded, _typed_fields.Refused):
-            raise ValueError(decoded)
-        return decoded
+    def get_read_codec(self, field: String_Field, format_name: str):
+        if field.Get__ParentTypeIdentifier() != STRING_TYPE or format_name != 'utf-8':
+            raise TypeError('No Codec is bound for this Field and format')
+        return self.codec
 
 
 class DurableGraphFields(unittest.TestCase):
@@ -110,8 +133,6 @@ class DurableGraphFields(unittest.TestCase):
     def setUp(self) -> None:
         self.scratch = tempfile.TemporaryDirectory(dir=_scratch.suite_scratch())
         self.addCleanup(self.scratch.cleanup)
-        self.adapters = []
-        self.addCleanup(self.close_adapters)
         self.project = Path(self.scratch.name).resolve() / 'project'
         self.project.mkdir()
         preferences_path = _preferences.preferences_path(self.project)
@@ -121,67 +142,42 @@ class DurableGraphFields(unittest.TestCase):
         )
 
     def open_graph(self, runtime: Runtime_Bindings):
-        bind = _filesystem.bind
-        opened_adapters = []
-
-        def capture_adapter(project, class_name):
-            adapter = bind(project, class_name)
-            opened_adapters.append(adapter)
-            return adapter
-
-        with unittest.mock.patch.object(_filesystem, 'bind', side_effect=capture_adapter):
-            graph = _memory.open_graph(self.project, _record.Needs(), GRAPH_ID, runtime)
-        self.assertIsInstance(graph, _graph.Graph_Store)
-        self.assertEqual(len(opened_adapters), 1)
-        adapter = opened_adapters[0]
-        self.adapters.append(adapter)
-        return graph, adapter
-
-    def close_adapters(self) -> None:
-        for adapter in self.adapters:
-            adapter.close()
-        self.adapters.clear()
-
-    def close_adapter(self, adapter) -> None:
-        if adapter in self.adapters:
-            self.adapters.remove(adapter)
-        adapter.close()
-
-    def close_graph_and_adapter(self, graph, adapter) -> None:
-        graph.close()
-        self.close_adapter(adapter)
+        graph = _memory.open_graph(self.project, _record.Needs(), GRAPH_ID, runtime)
+        self.assertNotIsInstance(graph, _memory.OpenRefused)
+        self.assertEqual(graph.GetGraphIdentifier(), GRAPH_ID)
+        return graph
 
     def test_nonempty_string_fields_survive_files_reopen_with_fresh_runtime(self) -> None:
         writer_runtime = Runtime_Bindings()
-        writer, writer_adapter = self.open_graph(writer_runtime)
+        writer = self.open_graph(writer_runtime)
         source = _graph.Graph_Node(Type_Definition(NODE_TYPE), SOURCE_ID)
         target = _graph.Graph_Node(Type_Definition(NODE_TYPE), TARGET_ID)
-        values = (String_Value(NAME_TYPE, 'report'), String_Value(LABEL_TYPE, 'persisted'))
+        values = (String_Field(NAME_TYPE, STRING_TYPE, String_Value(STRING_TYPE, 'report')), String_Field(LABEL_TYPE, STRING_TYPE, String_Value(STRING_TYPE, 'persisted')))
         edge = _graph.Graph_Edge(Type_Definition(EDGE_TYPE), EDGE_ID, values)
 
         self.assertIsNone(writer.AddNode(source))
         self.assertIsNone(writer.AddNode(target))
         self.assertIsNone(writer.AddEdge(_graph.Graph_Slice(source, edge, target)))
-        writer_medium = writer_adapter._medium
         writer.close()
-        self.close_adapter(writer_adapter)
 
         reader_runtime = Runtime_Bindings()
         self.assertIsNot(reader_runtime.types, writer_runtime.types)
-        reader, reader_adapter = self.open_graph(reader_runtime)
-        self.assertIsNot(reader_adapter._medium, writer_medium)
-        self.addCleanup(self.close_graph_and_adapter, reader, reader_adapter)
+        reader = self.open_graph(reader_runtime)
+        self.addCleanup(reader.close)
         restored_slice, error = reader.GetSliceForEdge(EDGE_ID)
 
         self.assertIsNone(error)
         restored = tuple(restored_slice.GetEdge().GetFields())
-        self.assertEqual([(value.type_id, value.value) for value in restored], [
-            (NAME_TYPE, 'report'), (LABEL_TYPE, 'persisted'),
+        self.assertEqual([(field.type_id, field.Get__ParentTypeIdentifier(), field.Get().type_id, field.Get().value) for field in restored], [
+            (NAME_TYPE, STRING_TYPE, STRING_TYPE, 'report'),
+            (LABEL_TYPE, STRING_TYPE, STRING_TYPE, 'persisted'),
         ])
         self.assertIsNot(restored[0], values[0])
         self.assertIsNot(restored[1], values[1])
-        self.assertEqual(reader_runtime.new_value_calls, 2)
-        self.assertEqual(writer_runtime.new_value_calls, 0)
+        self.assertIsNot(restored[0].Get(), values[0].Get())
+        self.assertIsNot(restored[1].Get(), values[1].Get())
+        self.assertEqual(reader_runtime.new_field_calls, 2)
+        self.assertEqual(writer_runtime.new_field_calls, 0)
 
 
 if __name__ == '__main__':

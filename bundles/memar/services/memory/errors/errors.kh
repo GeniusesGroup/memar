@@ -14,7 +14,7 @@ tp Error_Memar_Memory_LessThanNeeded ab {
     Error_Memar_Memory_Refusal
 }
 
-tp Error_Memar_Memory_SharedStore ab {
+tp Error_Memar_Memory_SharedBinding ab {
     Error_Memar_Memory_Refusal
 }
 

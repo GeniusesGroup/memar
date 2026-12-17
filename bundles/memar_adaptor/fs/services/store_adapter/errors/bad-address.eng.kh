@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp String in "modules/mind/language/string/protocol/string.kh"
+
+tp Error_Filesystem_Memory_BadAddress in "bundles/memar_adaptor/fs/services/store_adapter/errors/bad-address.kh"
+
+tp Domain mt (Error_Filesystem_Memory_BadAddress) () (String) {
+    CharacterRun_From.FromCharacterRun("Filesystem memory")(String, VoidError)
+}
+
+tp Summary mt (Error_Filesystem_Memory_BadAddress) () (String) {
+    CharacterRun_From.FromCharacterRun("An address cannot be mapped to a filesystem resource")(String, VoidError)
+}
+
+tp Overview mt (Error_Filesystem_Memory_BadAddress) () (String) {
+    CharacterRun_From.FromCharacterRun("The address cannot be represented within the bound directory.")(String, VoidError)
+}
+
+tp UserActionNote mt (Error_Filesystem_Memory_BadAddress) () (String) {
+    CharacterRun_From.FromCharacterRun("Check the bound filesystem memory configuration and data.")(String, VoidError)
+}
+
+tp DevActionNote mt (Error_Filesystem_Memory_BadAddress) () (String) {
+    CharacterRun_From.FromCharacterRun("Inspect the binding and the affected resource before retrying.")(String, VoidError)
+}

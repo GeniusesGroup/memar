@@ -17,32 +17,19 @@ import weakref
 from dataclasses import dataclass
 from importlib import import_module
 from pathlib import Path
-from typing import Any, Callable, Protocol, Sequence, runtime_checkable
+from typing import Any, Sequence
 _m_blob_cache = import_module('bundles.memar_adaptor.git.services._blob_cache')
 blob_content_cache = _m_blob_cache.blob_content_cache
-_m_store = import_module('modules.computer.memory.store.protocol.store')
-ABSENT = _m_store.ABSENT
-Absent = _m_store.Absent
-Capability = _m_store.Capability
-Committed = _m_store.Committed
-Conflict = _m_store.Conflict
-Found = _m_store.Found
-Limits = _m_store.Limits
-Parameters = _m_store.Parameters
-Refusal = _m_store.Refusal
-Refused = _m_store.Refused
-Stats = _m_store.Stats
-Unavailability = _m_store.Unavailability
-Unavailable = _m_store.Unavailable
-token = _m_store.token
 _m_errors = import_module('bundles.memar_adaptor.git.errors.errors')
+_m_git_run = import_module('bundles.memar_adaptor.git.services._run')
+_git_environment = _m_git_run._git_environment
 BadParameter = _m_errors.BadParameter
 BadReference = _m_errors.BadReference
 Lost = _m_errors.Lost
 NotFastForward = _m_errors.NotFastForward
 NotInRepository = _m_errors.NotInRepository
 ReferenceCollision = _m_errors.ReferenceCollision
-TOKEN_LENGTH = len(token(b''))
+BindingError = (BadParameter, BadReference, ReferenceCollision, NotInRepository)
 MODULE = 'bundles.memar_adaptor.git.git'
 ADAPTER = 'memar-git'
 REFERENCE_KEY = 'memar-git-reference'
@@ -65,7 +52,6 @@ COMMAND_BYTES = 3500
 COMMITTER = b'git-store <git-store@memar.invalid>'
 COMMITTER_MAIL = b'git-store@memar.invalid'
 EMPTY_TREE = {'sha1': '4b825dc642cb6eb9a060e54bf8d69288fbee4904', 'sha256': '6ef19b41225c5369f1c104d45d8d85efa9b057b53b14b4b9b939dd74decc5321'}
-EVERY_ADDRESS: tuple[tuple[bytes, bytes | None], ...] = ((b'', None),)
 MESSAGE_MOST = 70
 
 def _batch_message(write: Sequence[tuple[bytes, bytes]], prior: int=0) -> bytes:
@@ -100,23 +86,6 @@ class Lag:
         said = f'{self.batches} batch(es) ahead of the shared store, the oldest {self.oldest_age or 0:.0f} s old'
         return f'{said}; {self.refused}' if self.refused else said
 
-@runtime_checkable
-class Fallback(Protocol):
-
-    def get(self, addresses: Sequence[bytes]) -> list[Any]:
-        ...
-
-    def list(self, from_: bytes, to: bytes | None) -> Any:
-        ...
-
-class NotFound:
-
-    def get(self, addresses: Sequence[bytes]) -> list[Any]:
-        return [ABSENT for _ in addresses]
-
-    def list(self, from_: bytes, to: bytes | None) -> tuple[bytes, ...]:
-        return ()
-
 def address_path(at: bytes) -> bytes:
     digits = at.hex()
     folders = [digits[2 * i:2 * i + 2] or '__' for i in range(FAN_OUT)]
@@ -133,7 +102,7 @@ def path_address(path: bytes) -> bytes | None:
 
 def data_area() -> Path:
     location = import_module('bundles.memar.services.location.memar_location')
-    return location.memar_root() / 'temp' / 'git-store'
+    return location.workspace_location(location.URI_Path('temp/git-store'))
 
 @dataclass(frozen=True)
 class Reference:
@@ -160,36 +129,6 @@ class Reference:
 
 def published_reference(reference: str) -> str:
     return PUBLISHED_NAMESPACE + (reference.removeprefix(NAMESPACE) if reference.startswith(NAMESPACE) else reference.removeprefix('refs/'))
-
-def _page(order: Sequence[bytes], from_: bytes | None, to: bytes | None, after: bytes | None, limit: int | None, descending: bool) -> tuple[bytes, ...]:
-    low = bisect.bisect_left(order, from_) if from_ is not None else 0
-    high = bisect.bisect_left(order, to) if to is not None else len(order)
-    if descending:
-        if after is not None:
-            high = min(high, bisect.bisect_left(order, after))
-        start = low if limit is None else max(low, high - limit)
-        return tuple(reversed(order[start:high])) if start < high else ()
-    if after is not None:
-        low = max(low, bisect.bisect_right(order, after))
-    end = high if limit is None else min(high, low + limit)
-    return tuple(order[low:end]) if low < end else ()
-
-def _holds(held: Sequence[tuple[bytes, bytes | None]], at: bytes) -> bool:
-    return any((low <= at and (high is None or at < high) for low, high in held))
-
-def _gaps(held: Sequence[tuple[bytes, bytes | None]], from_: bytes, to: bytes | None) -> list[tuple[bytes, bytes | None]]:
-    gaps, at = ([], from_)
-    for low, high in sorted(held, key=lambda each: each[0]):
-        if to is not None and at >= to:
-            return gaps
-        if low > at:
-            gaps.append((at, low if to is None else min(low, to)))
-        if high is None:
-            return gaps
-        at = max(at, high)
-    if to is None or at < to:
-        gaps.append((at, to))
-    return gaps
 
 class _FairLock:
 
@@ -283,7 +222,7 @@ def _end(processes: dict[str, subprocess.Popen]) -> None:
 
 class _Medium:
 
-    def __init__(self, adapter: 'GitStoreAdapter') -> None:
+    def __init__(self, adapter: 'Git_Memory_Binding') -> None:
         self.repository = Path(adapter.repository)
         self.reference = adapter.reference
         self.published = published_reference(adapter.reference)
@@ -309,7 +248,6 @@ class _Medium:
         self.built = False
         self.blobs: dict[bytes, str] = {}
         self.order: list[bytes] = []
-        self.tokens: dict[str, bytes] = {}
         self.unsaved = 0
         self.batches_since_count = 0
         self.tip_writes = 0
@@ -323,13 +261,13 @@ class _Medium:
     def run(self, args: list[str], cwd: Path | None=None, data: bytes | None=None, env: dict | None=None) -> subprocess.CompletedProcess[bytes]:
         self.processes_started += 1
         where = cwd or self.repository
-        return subprocess.run([self.git, *(['--git-dir', str(self.git_dir)] if cwd is None else []), *args], cwd=str(where), input=data, capture_output=True, env=env, stdin=None if data is not None else subprocess.DEVNULL)
+        return subprocess.run([self.git, *(['--git-dir', str(self.git_dir)] if cwd is None else []), *args], cwd=str(where), input=data, capture_output=True, env=_git_environment(env), stdin=None if data is not None else subprocess.DEVNULL)
 
     def _long_lived(self, name: str, args: list[str], errors: Any=subprocess.DEVNULL) -> subprocess.Popen:
         process = self.processes.get(name)
         if process is None or process.poll() is not None:
             self.processes_started += 1
-            process = subprocess.Popen([self.git, '--git-dir', str(self.git_dir), *args], cwd=str(self.repository), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors)
+            process = subprocess.Popen([self.git, '--git-dir', str(self.git_dir), *args], cwd=str(self.repository), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors, env=_git_environment())
             self.processes[name] = process
         return process
 
@@ -417,7 +355,7 @@ class _Medium:
 
     def drop_index(self) -> None:
         with self.reading:
-            self.blobs, self.order, self.tip_indexed, self.built, self.tokens, self.unsaved = ({}, [], None, False, {}, 0)
+            self.blobs, self.order, self.tip_indexed, self.built, self.unsaved = ({}, [], None, False, 0)
             try:
                 self.index_file.unlink()
             except OSError:
@@ -472,30 +410,6 @@ class _Medium:
         self.tip_indexed, self.built = (tip, True)
         if self.unsaved >= INDEX_SAVED_AFTER:
             self.save_index()
-
-    def read(self, addresses: Sequence[bytes]) -> dict[bytes, Any]:
-        oids = {at: self.blobs.get(at) for at in addresses}
-        wanted = sorted({oid for oid in oids.values() if oid is not None})
-        def load(missing: list[str]) -> dict[str, bytes]:
-            return {oid: data for oid, data in zip(missing, self.contents(missing)) if data is not None}
-        values = blob_content_cache.read(self.repository, wanted, load)
-        answers: dict[bytes, Any] = {}
-        for at, oid in oids.items():
-            if oid is None:
-                answers[at] = ABSENT
-            elif values.get(oid) is None:
-                raise Lost('cat-file')
-            else:
-                data = values[oid]
-                if oid not in self.tokens:
-                    self.tokens[oid] = token(data)
-                answers[at] = Found(data, self.tokens[oid])
-        return answers
-
-    def tokens_of(self, addresses: Sequence[bytes]) -> dict[bytes, Any]:
-        unknown = [at for at in addresses if at in self.blobs and self.blobs[at] not in self.tokens]
-        self.read(unknown)
-        return {at: self.tokens[self.blobs[at]] if at in self.blobs else ABSENT for at in addresses}
 
     def blob_id(self, data: bytes) -> str:
         return hashlib.new(self.object_format, b'blob %d\x00' % len(data) + data).hexdigest()
@@ -664,203 +578,7 @@ class _Publisher(threading.Thread):
     def poke(self) -> None:
         self.wake.set()
 
-class GitStore:
-    parameters = Parameters()
-    limits = Limits()
-
-    def __init__(self, medium: _Medium, adapter: 'GitStoreAdapter') -> None:
-        self._medium = medium
-        self._held = tuple(adapter.held)
-        self._fallback: Any = adapter.fallback or NotFound()
-        self._publish = Publish(adapter.publish)
-        self._hook: Callable[[], None] | None = None
-        kinds = {Capability.ATOMIC_BATCH, Capability.DURABLE, Capability.SHARED_BETWEEN_PROCESSES, Capability.FALLBACK, Capability.LEAVES_WORKING_TREE_UNTOUCHED}
-        self.capabilities = frozenset(kinds | ({Capability.REPLICATED} if medium.shared else set()))
-
-    def _current(self) -> None:
-        self._medium.bring_up_to_date(self._medium.tip())
-
-    def get(self, addresses: Sequence[bytes]) -> Any:
-        if not all((isinstance(at, bytes) for at in addresses)):
-            return Refused(Refusal.MALFORMED, 'an address that is not bytes')
-        held = [at for at in addresses if _holds(self._held, at)]
-        others = [at for at in addresses if not _holds(self._held, at)]
-        try:
-            with self._medium.reading:
-                self._current()
-                found = self._medium.read(held)
-        except Lost:
-            return [Unavailable(Unavailability.FAILED) for _ in addresses]
-        if others:
-            found.update(zip(others, self._fallback.get(others)))
-        return [found[at] for at in addresses]
-
-    def list(self, from_: bytes | None=None, to: bytes | None=None, after: bytes | None=None, limit: int | None=None, descending: bool=False) -> Any:
-        if limit is not None and limit < 1:
-            return Refused(Refusal.MALFORMED, 'a limit below one')
-        if from_ is not None and to is not None and (from_ > to):
-            return Refused(Refusal.MALFORMED, 'a from after a to')
-        gaps = _gaps(self._held, from_ or b'', to)
-        asked: list[bytes] = []
-        for low, high in gaps:
-            answer = self._fallback.list(low, high)
-            if isinstance(answer, Unavailable):
-                return Unavailable(Unavailability.UNREACHABLE)
-            asked += answer
-        try:
-            with self._medium.reading:
-                self._current()
-                if not asked:
-                    return _page(self._medium.order, from_, to, after, limit, descending)
-                order = sorted(set(_page(self._medium.order, from_, to, None, None, False)).union(asked))
-        except Lost:
-            return Unavailable(Unavailability.FAILED)
-        return _page(order, from_, to, after, limit, descending)
-
-    def _refusal(self, expect: Sequence, write: Sequence) -> Refused | None:
-        if not write:
-            return Refused(Refusal.MALFORMED, 'a batch with no write')
-        written = [at for at, _ in write]
-        expected = [at for at, _ in expect]
-        if len(set(written)) != len(written) or len(set(expected)) != len(expected):
-            return Refused(Refusal.MALFORMED, 'an address written twice or expected twice')
-        if not all((isinstance(at, bytes) for at in written + expected)):
-            return Refused(Refusal.MALFORMED, 'an address that is not bytes')
-        if not all((isinstance(data, bytes) for _, data in write)):
-            return Refused(Refusal.MALFORMED, 'a value that is not bytes')
-        if not all((isinstance(e, Absent) or (isinstance(e, bytes) and len(e) == TOKEN_LENGTH) for _, e in expect)):
-            return Refused(Refusal.MALFORMED, 'an expectation that is neither a token nor absent')
-        return None
-
-    def _decide(self, expect: Sequence, write: Sequence) -> Any:
-        if any((not _holds(self._held, at) for at, _ in write)) or any((not _holds(self._held, at) and (not isinstance(e, Absent)) for at, e in expect)):
-            return Unavailable(Unavailability.NOT_HELD)
-        outside = [at for at, _ in expect if not _holds(self._held, at)]
-        current: dict[bytes, Any] = {}
-        if outside:
-            asked = self._fallback.get(outside)
-            if any((isinstance(each, Unavailable) for each in asked)):
-                return Unavailable(Unavailability.UNREACHABLE)
-            current.update({at: ABSENT if isinstance(each, Absent) else each.token for at, each in zip(outside, asked)})
-        current.update(self._medium.tokens_of([at for at, _ in expect if _holds(self._held, at)]))
-        for index, (at, expectation) in enumerate(expect):
-            if isinstance(expectation, Absent) != isinstance(current[at], Absent) or (not isinstance(expectation, Absent) and current[at] != expectation):
-                return Conflict(index)
-        return None
-
-    def batch(self, expect: Sequence, write: Sequence) -> Any:
-        refused = self._refusal(expect, write)
-        if refused:
-            return refused
-        medium = self._medium
-        with medium.writer:
-            while True:
-                push = medium.publisher.pushing if medium.publisher is not None else None
-                if push is not None:
-                    push.acquire()
-                try:
-                    try:
-                        with medium.reading:
-                            tip = medium.tip()
-                            medium.bring_up_to_date(tip)
-                            answer = self._decide(expect, write)
-                            if answer is None and all((medium.blobs.get(at) == medium.blob_id(data) for at, data in write)):
-                                return Committed()
-                    except Lost:
-                        return Unavailable(Unavailability.FAILED)
-                    if answer is not None:
-                        return answer
-                    if self._hook is not None:
-                        try:
-                            self._hook()
-                        except Exception:
-                            return Unavailable(Unavailability.FAILED)
-                    when, prior, amend_parent = (None, 0, ...)
-                    if tip is not None:
-                        try:
-                            with medium.reading:
-                                parent, when, ours = medium._commit_fields(tip)
-                                acknowledged = medium.object_id(medium.published) if medium.publisher is not None else None
-                        except Lost:
-                            return Unavailable(Unavailability.FAILED)
-                        if ours and (medium.publisher is None or tip != acknowledged):
-                            prior, amend_parent = (medium.tip_writes, parent)
-                        else:
-                            when = None
-                    try:
-                        commit = medium.write_objects(tip, write, _batch_message(write, prior), when, amend_parent=amend_parent)
-                    except Lost:
-                        return Unavailable(Unavailability.FAILED)
-                    swapped = medium.swap(commit, tip)
-                finally:
-                    if push is not None:
-                        push.release()
-                if swapped == 'ok':
-                    medium.tip_writes = prior + len(write)
-                    break
-                if swapped is None:
-                    return Unavailable(Unavailability.FAILED)
-            with medium.reading:
-                if medium.built and medium.tip_indexed == tip:
-                    changed = {}
-                    for at, data in write:
-                        oid = medium.blob_id(data)
-                        medium.tokens[oid] = token(data)
-                        changed[at] = oid
-                    medium._apply(changed)
-                    medium.tip_indexed = commit
-                    if medium.unsaved >= INDEX_SAVED_AFTER:
-                        medium.save_index()
-            medium.maintain()
-        if medium.publisher is not None:
-            if self._publish is Publish.NOW:
-                medium.publisher.push_once()
-            else:
-                medium.publisher.poke()
-        return Committed()
-
-    def state(self) -> bytes:
-        with self._medium.reading:
-            tip = self._medium.tip()
-        return bytes.fromhex(tip) if tip else bytes(self._medium.oid_length)
-
-    def changes(self, since: bytes) -> Any:
-        medium = self._medium
-        if not isinstance(since, bytes) or len(since) != medium.oid_length:
-            return Refused(Refusal.MALFORMED, 'a state this store never answered')
-        with medium.reading:
-            tip = medium.tip()
-            empty = since == bytes(medium.oid_length)
-            if not empty and medium.object_kind(since.hex()) != 'commit':
-                return Refused(Refusal.MALFORMED, 'a state this store never answered')
-        if since.hex() == tip or (empty and tip is None):
-            return ()
-        if tip is None:
-            return Refused(Refusal.MALFORMED, 'a state this store never answered')
-        found = medium.diff(medium.empty_tree if empty else since.hex(), tip)
-        if found is None:
-            return Refused(Refusal.MALFORMED, 'a state this store never answered')
-        return tuple(sorted({at for at, _ in found}))
-
-    def stats(self) -> Stats:
-        return Stats(processes_started=self._medium.processes_started, files_opened=self._medium.files_opened)
-
-    def at_commit_point(self, hook: Callable[[], None] | None) -> None:
-        self._hook = hook
-
-    def drop_derived_structures(self) -> None:
-        self._medium.drop_index()
-
-    def lag(self) -> Lag:
-        return self._medium.lag()
-
-    def opener(self) -> tuple[str, str, dict]:
-        return self._adapter_opener
-
-    def close(self) -> None:
-        self._medium.close()
-
-class GitStoreAdapter:
+class Git_Memory_Binding:
 
     def __init__(self, repository: str, reference: str, data_area: str | None=None, shared: str | None=None, publish: str=Publish.SOON.value) -> None:
         reference = Reference.named(reference).name
@@ -872,9 +590,6 @@ class GitStoreAdapter:
             self.publish = Publish(publish).value
         except ValueError as unknown:
             raise BadParameter(f'{publish!r} is not a value of `{PUBLISH_KEY}`: {", ".join((each.value for each in Publish))}') from unknown
-        self.store = (os.path.normcase(self.repository), reference)
-        self.held: tuple[tuple[bytes, bytes | None], ...] = EVERY_ADDRESS
-        self.fallback: Any = None
         self.reachable = True
         self._medium: _Medium | None = None
 
@@ -883,10 +598,45 @@ class GitStoreAdapter:
             self._medium = _Medium(self)
         return self._medium
 
-    def open(self) -> GitStore:
-        handle = GitStore(self._medium_of(), self)
-        handle._adapter_opener = self.opener()
-        return handle
+    def _objects(self):
+        return import_module('bundles.memar_adaptor.git.services._objects').GitObjects(self)
+
+    def open_record(self, needs):
+        record = import_module('modules-plugable.computer.memory.record.record')
+        try:
+            return record.Record.from_engine(self._objects(), needs)
+        except (ValueError, Lost, NotInRepository) as error:
+            self.close()
+            return _opening_refused(str(error))
+
+    def open_legacy_graph(self, needs, layout):
+        graph = import_module('modules-plugable.math.graph.graph')
+        try:
+            engine = self._objects()
+            if needs is not None:
+                record = import_module('modules-plugable.computer.memory.record.record')
+                record.Record.from_engine(engine, needs)
+            return graph.Graph_Store.from_engine(engine, layout, identifier=None)
+        except (ValueError, Lost, NotInRepository) as error:
+            self.close()
+            return _opening_refused(str(error))
+
+    def open_graph(self, needs, identifier, runtime_bindings, layout=None):
+        graph = import_module('modules.math.graph.graph')
+        catalog = import_module('modules.math.graph.catalog')
+        if identifier is None or runtime_bindings is None:
+            return _opening_refused('a Graph identifier and runtime bindings are required')
+        try:
+            engine = self._objects()
+            if needs is not None:
+                record = import_module('modules-plugable.computer.memory.record.record')
+                record.Record.from_engine(engine, needs)
+            opened = graph.Graph_Store.from_engine(engine, identifier, runtime_bindings)
+            catalog.Graph_Catalog.from_engine(engine).register_graph(identifier)
+            return opened
+        except (ValueError, Lost, NotInRepository, graph.Graph_Error, catalog.CatalogError) as error:
+            self.close()
+            return _opening_refused(str(error))
 
     def opener(self) -> tuple[str, str, dict]:
         return (MODULE, type(self).__name__, {'repository': self.repository, 'reference': self.reference, 'data_area': self.data_area, 'shared': self.shared, 'publish': self.publish})
@@ -896,9 +646,15 @@ class GitStoreAdapter:
             self._medium.close()
             self._medium = None
 
-    def fall_back(self, fallback: Any, held: Sequence[tuple[bytes, bytes | None]]) -> None:
-        self.fallback = fallback
-        self.held = tuple(held)
+    def _binding_directory(self) -> str:
+        found = subprocess.run(['git', '-C', self.repository, 'rev-parse', '--git-common-dir'], capture_output=True, stdin=subprocess.DEVNULL, env=_git_environment())
+        if found.returncode != 0:
+            raise NotInRepository(f'{self.repository} is not in a git repository')
+        common = found.stdout.decode('utf-8').strip()
+        return os.path.normcase(str((Path(self.repository) / common).resolve()))
+
+    def same_binding(self, other: object) -> bool:
+        return isinstance(other, Git_Memory_Binding) and self.reference == other.reference and self._binding_directory() == other._binding_directory()
 
     def working_tree(self) -> Path | None:
         return Path(self.repository) if (Path(self.repository) / '.git').exists() else None
@@ -912,17 +668,21 @@ class GitStoreAdapter:
     def shared_state(self) -> bytes | None:
         if not self.shared:
             return None
-        listed = subprocess.run(['git', 'ls-remote', self.shared, self.reference], cwd=self.repository, capture_output=True, stdin=subprocess.DEVNULL)
+        listed = subprocess.run(['git', 'ls-remote', self.shared, self.reference], cwd=self.repository, capture_output=True, stdin=subprocess.DEVNULL, env=_git_environment())
         line = listed.stdout.split()
         return bytes.fromhex(line[0].decode('ascii')) if listed.returncode == 0 and line else None
 
-    def sibling(self) -> 'GitStoreAdapter':
+    def sibling(self) -> 'Git_Memory_Binding':
         folder = Path(self.repository).parent / f'sibling-{token_hex(4)}'
         (folder / 'data').mkdir(parents=True)
-        subprocess.run(['git', 'init', '-q', str(folder / 'project')], check=True, capture_output=True, stdin=subprocess.DEVNULL)
-        return GitStoreAdapter(str(folder / 'project'), self.reference, data_area=str(folder / 'data'), shared=self.shared, publish=self.publish)
+        subprocess.run(['git', 'init', '-q', str(folder / 'project')], check=True, capture_output=True, stdin=subprocess.DEVNULL, env=_git_environment())
+        return Git_Memory_Binding(str(folder / 'project'), self.reference, data_area=str(folder / 'data'), shared=self.shared, publish=self.publish)
 
-def bind(project: Path, class_name: str) -> GitStoreAdapter:
+def _opening_refused(detail: str):
+    errors = import_module('bundles.memar.services.memory.errors.errors')
+    return errors.OpenRefused(errors.OpeningRefusal.LESS_THAN_NEEDED, detail)
+
+def bind(project: Path, class_name: str) -> Git_Memory_Binding:
     preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
     found: dict[str, dict[str, str]] = {}
     for key in (REFERENCE_KEY, SHARED_KEY, PUBLISH_KEY):
@@ -944,7 +704,7 @@ def bind(project: Path, class_name: str) -> GitStoreAdapter:
         if chosen.is_folder_of(theirs) or theirs.is_folder_of(chosen):
             raise ReferenceCollision(f'the reference of `{class_name}`, {chosen.name}, and that of `{other}`, {theirs.name}, are folders of each other: git cannot hold both')
     publish = found[PUBLISH_KEY].get(class_name, Publish.SOON.value)
-    return GitStoreAdapter(str(project), reference, shared=found[SHARED_KEY].get(class_name), publish=publish)
+    return Git_Memory_Binding(str(project), reference, shared=found[SHARED_KEY].get(class_name), publish=publish)
 
 GIT_COMMAND = 'git'
 
@@ -955,13 +715,13 @@ def unignored(folder: Path) -> str | None:
     probe = folder
     while not probe.exists():
         probe = probe.parent
-    top = subprocess.run(['git', '-C', str(probe), 'rev-parse', '--show-toplevel'], capture_output=True, text=True)
+    top = subprocess.run(['git', '-C', str(probe), 'rev-parse', '--show-toplevel'], capture_output=True, text=True, env=_git_environment())
     if top.returncode != 0:
         return None
     relative = os.path.relpath(folder, Path(top.stdout.strip()))
     if relative == '.' or relative.startswith('..'):
         return f'{folder} is the top of a working tree' if relative == '.' else None
-    ignored = subprocess.run(['git', '-C', top.stdout.strip(), 'check-ignore', '-q', Path(relative).as_posix() + '/'], capture_output=True)
+    ignored = subprocess.run(['git', '-C', top.stdout.strip(), 'check-ignore', '-q', Path(relative).as_posix() + '/'], capture_output=True, env=_git_environment())
     return None if ignored.returncode == 0 else f'{folder} is in the working tree {top.stdout.strip()}, which does not ignore it; add it to the ignore list first'
 
 def main(argv: Sequence[str] | None=None) -> int:
@@ -973,8 +733,7 @@ def main(argv: Sequence[str] | None=None) -> int:
     given = parser.parse_args(argv)
     adapter = bind(given.project, given.class_name)
     try:
-        store = adapter.open()
-        print(store.lag().summary() if Capability.REPLICATED in store.capabilities else 'the class names no shared store')
+        print(adapter._medium_of().lag().summary() if adapter.shared else 'the class names no shared store')
     finally:
         adapter.close()
     return 0

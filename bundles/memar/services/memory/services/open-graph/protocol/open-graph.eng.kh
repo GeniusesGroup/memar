@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Memar_Memory_Open_Graph in "bundles/memar/services/memory/services/open-graph/protocol/open-graph.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Memar_Memory_Open_Graph) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memar Memory")(s, VoidError)
+tp Domain mt (Memar_Memory_Open_Graph) () (str) {
+    CharacterRun_From.FromCharacterRun("Memar Memory")(str, VoidError)
 }
 
-tp Summary mt (self Memar_Memory_Open_Graph) () (s String) {
-    CharacterRun_From.FromCharacterRun("Opens one identified Graph through its bound memory capability.")(s, VoidError)
+tp Summary mt (Memar_Memory_Open_Graph) () (str) {
+    CharacterRun_From.FromCharacterRun("Opens one identified Graph through its bound memory capability.")(str, VoidError)
 }
 
-tp Overview mt (self Memar_Memory_Open_Graph) () (s String) {
-    CharacterRun_From.FromCharacterRun("The request identifies the Graph and declares the lower-memory capabilities required. The successful response provides the core Graph abstraction. The Handler may refuse with Error_Memar_Memory_NotBound when no Graph realization is bound, Error_Memar_Memory_LessThanNeeded when the bound adapter cannot meet the declared needs, Error_Memar_Memory_SharedStore when another class shares its Store, or Error_Memar_Memory_Malformed when the memory binding is invalid or names no available adapter. The service does not expose a Graph_Store, storage address, or layout. The bound memory capability determines the realization; the returned Graph follows the core Graph contract.")(s, VoidError)
+tp Overview mt (Memar_Memory_Open_Graph) () (str) {
+    CharacterRun_From.FromCharacterRun("The request selects the Graph to open. The service composition supplies Graph_Runtime_Bindings to resolve canonical Type values and round-trip dereferenceable Fields; these bindings are not request data. The successful response provides the core Graph abstraction. The Handler may refuse with Error_Memar_Memory_NotBound when no Graph realization or runtime binding is configured, Error_Memar_Memory_LessThanNeeded when the bound provider cannot supply the requested Graph, Error_Memar_Memory_SharedBinding when another class shares its authority, or Error_Memar_Memory_Malformed when the memory binding is invalid or names no available adapter. The service does not expose a Graph_Store, storage address, or layout. The bound memory capability determines the realization; the returned Graph follows the core Graph contract.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Memar_Memory_Open_Graph) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Memar_Memory_Open_Graph) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Memar_Memory_Open_Graph) () (s String) {
-    CharacterRun_From.FromCharacterRun("The former OpenGraph action method on the service abstraction is replaced by separate Request and Response types. The Python realization remains migration code until it preserves Graph, Node, and Edge identities and implements the core Graph operations.")(s, VoidError)
+tp DevActionNote mt (Memar_Memory_Open_Graph) () (str) {
+    CharacterRun_From.FromCharacterRun("The former OpenGraph action method on the service abstraction is replaced by separate Request and Response types. The Python realization remains migration code until it preserves Graph, Node, and Edge identities and implements the core Graph operations.")(str, VoidError)
 }

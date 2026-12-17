@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Record_Class in "./record-class.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp Memory_Binding ab
+
+tp GetClass mt (Memory_Binding) () (class Record_Class)
+
+tp SameBinding mt (Memory_Binding) (other Memory_Binding) (bool)

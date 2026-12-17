@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Record_Bound in "bundles/memar/services/memory/protocol/record-bound.kh"
+tp Graph_Bound in "bundles/memar/services/memory/protocol/graph-bound.kh"
+tp Directory in "modules-plugable/computer/memory/filesystem/file-formats/directory/protocol/directory.kh"
+tp Memory_Parts_Format in "modules-plugable/computer/memory/parts/formats/protocol/memory-parts-format.kh"
+tp W64 in "modules/math/number/primitive/w64.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp Filesystem_Memory_Binding ab {
+    Record_Bound
+    Graph_Bound
+}
+
+tp GetMemoryRoot mt (Filesystem_Memory_Binding) () (root Directory)
+
+tp GetPartsFormat mt (Filesystem_Memory_Binding) () (format Memory_Parts_Format)
+
+tp GetShardThreshold mt (Filesystem_Memory_Binding) () (count W64, bool)
+
+tp GetShardPrefixLength mt (Filesystem_Memory_Binding) () (length NumberOfElement)

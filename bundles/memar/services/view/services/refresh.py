@@ -16,13 +16,12 @@ def refresh(project):
     errors = import_module('bundles.memar.services.view.errors.errors')
     if project is None:
         return errors.RefreshRefused(errors.RefreshRefusal.NO_PROJECT, 'name the project with --project or --project-path')
-    view = import_module('modules-plugable.computer.memory.view.view')
-    view_errors = import_module('modules-plugable.computer.memory.view.errors.errors')
+    view = import_module('bundles.memar.services.view.materialize')
     preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
     where = preferences.preferences_path(project)
     chosen = view.view_preference(project)
     if chosen is None:
-        return view_errors.BadPreference(f'`{view.VIEW_KEY}` in {where}')
+        return errors.BadPreference(f'`{view.VIEW_KEY}` in {where}')
     if not chosen:
         return errors.RefreshRefused(errors.RefreshRefusal.NO_VIEW, f'put `{view.VIEW_KEY}: <class>=<folder>` in the `{preferences.BLOCK_KEY}:` block of {where}')
     (class_name, folder), = chosen.items()
@@ -37,7 +36,7 @@ def refresh(project):
     try:
         guard = import_module('bundles.memar_adaptor.git.git').unignored
         destination = host_path_at(Host_Path(project), URI_Path(folder))
-        return view.build(opened, shown, destination, guard=guard)
+        return view.build(opened, shown, destination, guard=guard, record_factory=view.record_factory(class_name))
     finally:
         opened.close()
 
@@ -52,7 +51,7 @@ def _refuse(args: argparse.Namespace, said: str) -> int:
 
 def run(args: argparse.Namespace) -> int:
     find = import_module('modules.computer.software.services.project_find')
-    view = import_module('modules-plugable.computer.memory.view.view')
+    view = import_module('bundles.memar.services.view.materialize')
     memory = import_module('bundles.memar.services.memory.memory')
     project = find.project_from_args(args)
     answer = refresh(project)

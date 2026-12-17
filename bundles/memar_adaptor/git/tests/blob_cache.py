@@ -130,13 +130,12 @@ class RecordReads(unittest.TestCase):
         self.assertEqual(changed, {relative: b'second'})
         self.assertIn('cat-file', changed_commands)
 
-    def test_git_store_reads_repeated_blob_bytes_once(self) -> None:
-        medium = object.__new__(git_adapter._Medium)
-        medium.git_dir = Path(f'objects-{token_hex(16)}')
-        medium.repository = Path(f'repository-{token_hex(16)}')
+    def test_git_snapshot_reads_repeated_blob_bytes_once(self) -> None:
+        objects = import_module('bundles.memar_adaptor.git.services._objects')
         blob_id = 'c' * 40
-        medium.blobs = {b'address': blob_id}
-        medium.tokens = {}
+        medium = object.__new__(git_adapter._Medium)
+        medium.repository = Path(f'repository-{token_hex(16)}')
+        medium.reading = git_adapter._FairLock()
         reads = []
 
         def contents(ids):
@@ -144,18 +143,10 @@ class RecordReads(unittest.TestCase):
             return [b'content' for _ in ids]
 
         medium.contents = contents
-        token_calls = []
-        original_token = git_adapter.token
-        git_adapter.token = lambda data: (token_calls.append(data), b'token')[1]
-        try:
-            first = medium.read([b'address'])
-            second = medium.read([b'address'])
-        finally:
-            git_adapter.token = original_token
-
-        self.assertEqual(first, second)
+        snapshot = objects.Snapshot(medium, 'revision', {b'address': blob_id})
+        self.assertEqual(snapshot.get([b'address']), (b'content',))
+        self.assertEqual(snapshot.get([b'address']), (b'content',))
         self.assertEqual(reads, [(blob_id,)])
-        self.assertEqual(token_calls, [b'content'])
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

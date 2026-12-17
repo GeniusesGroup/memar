@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp String in "modules/mind/language/string/protocol/string.kh"
+
+tp Error_Filesystem_Memory_BadParameter in "bundles/memar_adaptor/fs/services/store_adapter/errors/bad-parameter.kh"
+
+tp Domain mt (Error_Filesystem_Memory_BadParameter) () (String) {
+    CharacterRun_From.FromCharacterRun("Filesystem memory")(String, VoidError)
+}
+
+tp Summary mt (Error_Filesystem_Memory_BadParameter) () (String) {
+    CharacterRun_From.FromCharacterRun("An invalid filesystem memory parameter")(String, VoidError)
+}
+
+tp Overview mt (Error_Filesystem_Memory_BadParameter) () (String) {
+    CharacterRun_From.FromCharacterRun("The binding cannot interpret a configured parameter.")(String, VoidError)
+}
+
+tp UserActionNote mt (Error_Filesystem_Memory_BadParameter) () (String) {
+    CharacterRun_From.FromCharacterRun("Check the bound filesystem memory configuration and data.")(String, VoidError)
+}
+
+tp DevActionNote mt (Error_Filesystem_Memory_BadParameter) () (String) {
+    CharacterRun_From.FromCharacterRun("Inspect the binding and the affected resource before retrying.")(String, VoidError)
+}

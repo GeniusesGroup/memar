@@ -1,8 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Error in "modules/process/error/protocol/error.kh"
-tp Error_Store_Malformed in "modules/computer/memory/store/errors/errors.kh"
-tp Error_Store_Failed in "modules/computer/memory/store/errors/errors.kh"
 
 tp Error_Memar_Git_Refusal ab {
     Error
@@ -117,19 +115,17 @@ tp Error_Memar_Git_MoveFailed ab {
 }
 
 tp Sweep_Error_NotMoved cp {
-	Error
 }
 
 tp Sweep_Error_LimitTooShort cp {
-	Error
 }
 
 tp Error_GitStore_BadReference ab {
-    Error_Store_Malformed
+    Error
 }
 
 tp Error_GitStore_ReferenceCollision ab {
-    Error_Store_Malformed
+    Error
 }
 
 tp Error_GitStore_NotInRepository ab {
@@ -141,7 +137,7 @@ tp Error_GitStore_BadParameter ab {
 }
 
 tp Error_GitStore_Lost ab {
-    Error_Store_Failed
+    Error
 }
 
 tp Error_GitStore_NotFastForward ab {

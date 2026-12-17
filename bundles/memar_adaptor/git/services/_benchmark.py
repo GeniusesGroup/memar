@@ -118,19 +118,17 @@ def worker(o: argparse.Namespace) -> int:
             sys.path.insert(0, str(each))
     from importlib import import_module
     git_store = import_module('bundles.memar_adaptor.git.git')
-    record = import_module('modules-plugable.computer.memory.record.record')
-    committed = import_module('modules.computer.memory.store.protocol.store').Committed()
     started = time.perf_counter()
-    adapter = git_store.GitStoreAdapter(o.repository, REFERENCE, data_area=o.data)
-    store = record.RecordAdapter(adapter).open()
+    adapter = git_store.Git_Memory_Binding(o.repository, REFERENCE, data_area=o.data)
+    objects = adapter._objects()
     most_packs, done = (0, 0)
     progress = open(o.progress, 'a', encoding='utf-8') if o.progress else None
     try:
         for first in range(o.start, o.start + o.count, o.batch):
             last = min(first + o.batch, o.start + o.count)
-            answer = store.batch([], [(node_key(i), node_value(i, o.edited)) for i in range(first, last)])
-            if answer != committed:
-                print(json.dumps({'error': repr(answer), 'at': first}))
+            writes = [(node_key(i), node_value(i, o.edited)) for i in range(first, last)]
+            if not objects.commit(objects.snapshot(), writes):
+                print(json.dumps({'error': 'reference moved', 'at': first}))
                 return 1
             done += 1
             if o.sample and done % o.sample == 0:
@@ -138,7 +136,7 @@ def worker(o: argparse.Namespace) -> int:
                 most_packs = max(most_packs, count)
                 progress.write(json.dumps({'batches': done, 'elapsed_s': round(time.perf_counter() - started, 3), 'packs': count}) + '\n')
                 progress.flush()
-        stats = store.stats()
+        stats = adapter._medium_of()
     finally:
         adapter.close()
         if progress:

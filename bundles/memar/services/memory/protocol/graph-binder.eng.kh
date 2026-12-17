@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Graph_Binder in "bundles/memar/services/memory/protocol/graph-binder.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Graph_Binder) () (str) {
+    CharacterRun_From.FromCharacterRun("Memar Memory")(str, VoidError)
+}
+
+tp Summary mt (Graph_Binder) () (str) {
+    CharacterRun_From.FromCharacterRun("Binds a class to a Graph provider")(str, VoidError)
+}
+
+tp Overview mt (Graph_Binder) () (str) {
+    CharacterRun_From.FromCharacterRun("Bind selects the provider authority for a class without opening its Graph.")(str, VoidError)
+}
+
+tp UserActionNote mt (Graph_Binder) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Graph_Binder) () (str) {
+    CharacterRun_From.FromCharacterRun("Bind selects the provider authority for a class without opening its Graph.")(str, VoidError)
+}

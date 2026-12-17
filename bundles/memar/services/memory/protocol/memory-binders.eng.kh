@@ -1,26 +1,26 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp String in "modules/computer/codec/string/protocol/string.kh"
-tp CharacterRun_From in "modules/computer/codec/string/protocol/character-run-from.kh"
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
 tp Memar_Memory_Binders in "bundles/memar/services/memory/protocol/memory-binders.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (self Memar_Memory_Binders) () (s String) {
-    CharacterRun_From.FromCharacterRun("Memar Memory")(s, VoidError)
+tp Domain mt (Memar_Memory_Binders) () (str) {
+    CharacterRun_From.FromCharacterRun("Memar Memory")(str, VoidError)
 }
 
-tp Summary mt (self Memar_Memory_Binders) () (s String) {
-    CharacterRun_From.FromCharacterRun("The binders of the adapter modules, found by the capability name of an adapter")(s, VoidError)
+tp Summary mt (Memar_Memory_Binders) () (str) {
+    CharacterRun_From.FromCharacterRun("The binders of the adapter modules, found by the capability name of an adapter")(str, VoidError)
 }
 
-tp Overview mt (self Memar_Memory_Binders) () (s String) {
-    CharacterRun_From.FromCharacterRun("The binders of the adapter modules, found by the capability name of an adapter.")(s, VoidError)
+tp Overview mt (Memar_Memory_Binders) () (str) {
+    CharacterRun_From.FromCharacterRun("The binders of the adapter modules, found by the capability name of an adapter.")(str, VoidError)
 }
 
-tp UserActionNote mt (self Memar_Memory_Binders) () (s String) {
-    CharacterRun_From.FromCharacterRun("")(s, VoidError)
+tp UserActionNote mt (Memar_Memory_Binders) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
 }
 
-tp DevActionNote mt (self Memar_Memory_Binders) () (s String) {
-    CharacterRun_From.FromCharacterRun("The name is lowercase letters and digits in groups joined by single hyphens and is the name of a module among the pluggable store modules; a module that offers no binder is not found. Nothing heavy is loaded until a class is opened.")(s, VoidError)
+tp DevActionNote mt (Memar_Memory_Binders) () (str) {
+    CharacterRun_From.FromCharacterRun("The name is lowercase letters and digits in groups joined by single hyphens and is the name of a provider module; a module that offers no binder is not found. Nothing heavy is loaded until a class is opened.")(str, VoidError)
 }

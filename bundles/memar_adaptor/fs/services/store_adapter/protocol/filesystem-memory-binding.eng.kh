@@ -1,0 +1,27 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp String in "modules/mind/language/string/protocol/string.kh"
+
+tp Filesystem_Memory_Binding in "bundles/memar_adaptor/fs/services/store_adapter/protocol/filesystem-memory-binding.kh"
+
+tp Domain mt (Filesystem_Memory_Binding) () (String) {
+    CharacterRun_From.FromCharacterRun("Memory composition")(String, VoidError)
+}
+
+tp Summary mt (Filesystem_Memory_Binding) () (String) {
+    CharacterRun_From.FromCharacterRun("A filesystem realization of a Record and a Graph binding")(String, VoidError)
+}
+
+tp Overview mt (Filesystem_Memory_Binding) () (String) {
+    CharacterRun_From.FromCharacterRun("The binding owns the mapping from domain data to filesystem resources and the lifetime of each opened capability.")(String, VoidError)
+}
+
+tp UserActionNote mt (Filesystem_Memory_Binding) () (String) {
+    CharacterRun_From.FromCharacterRun("")(String, VoidError)
+}
+
+tp DevActionNote mt (Filesystem_Memory_Binding) () (String) {
+    CharacterRun_From.FromCharacterRun("Select the memory root and parts format in the project configuration.")(String, VoidError)
+}

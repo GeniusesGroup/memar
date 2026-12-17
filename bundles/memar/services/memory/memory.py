@@ -6,7 +6,7 @@ from importlib import import_module
 from pathlib import Path
 from types import ModuleType
 from typing import Any
-STORE_CAPSULES = 'modules-plugable.computer.memory'
+PROVIDER_MODULES = 'modules-plugable.computer.memory'
 BIND = 'bind'
 BUNDLE_MEDIA = {
     'memar-git': 'bundles.memar_adaptor.git.git',
@@ -14,7 +14,6 @@ BUNDLE_MEDIA = {
     'filesystem': 'bundles.memar_adaptor.fs.services.store_adapter.filesystem',
 }
 _m_errors = import_module('bundles.memar.services.memory.errors.errors')
-_m_store_errors = import_module('modules.computer.memory.store.errors.errors')
 OpeningRefusal = _m_errors.OpeningRefusal
 OpenRefused = _m_errors.OpenRefused
 CAPABILITY_NAME = re.compile('[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -23,23 +22,24 @@ def adapter_module(name: str) -> ModuleType | None:
     if not CAPABILITY_NAME.fullmatch(name):
         return None
     try:
-        module = import_module(BUNDLE_MEDIA.get(name) or f'{STORE_CAPSULES}.{name}.{name}')
+        module = import_module(BUNDLE_MEDIA.get(name) or f'{PROVIDER_MODULES}.{name}.{name}')
     except ImportError:
         return None
     return module if callable(getattr(module, BIND, None)) else None
 
-def _close(store: Any) -> None:
-    close = getattr(store, 'close', None)
-    if callable(close):
-        close()
+def _bind(module: ModuleType, project: Path, class_name: str) -> Any:
+    try:
+        return module.bind(project, class_name)
+    except getattr(module, 'BindingError', ()) as error:
+        return OpenRefused(OpeningRefusal.MALFORMED, f'the class `{class_name}` cannot be bound: {error}')
+
 
 def _shares(module: ModuleType, project: Path, other: str, adapter: Any) -> bool:
-    try:
-        return module.bind(project, other).store == adapter.store
-    except _m_store_errors.Raised:
-        return False
+    peer = _bind(module, project, other)
+    return not isinstance(peer, OpenRefused) and adapter.same_binding(peer)
 
-def _bound_store(project: Path, class_name: str, needs: Any, layable: Any) -> Any:
+
+def _select_adapter(project: Path, class_name: str) -> Any:
     preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
     where = preferences.preferences_path(project)
     bindings = preferences.memory_preference(project)
@@ -51,62 +51,89 @@ def _bound_store(project: Path, class_name: str, needs: Any, layable: Any) -> An
     name = bindings[class_name]
     module = adapter_module(name)
     if module is None:
-        return OpenRefused(OpeningRefusal.MALFORMED, f'the class `{class_name}` is bound to `{name}` in {where}, and no module at {STORE_CAPSULES} of that name offers `{BIND}`')
-    adapter = module.bind(project, class_name)
-    others = sorted((other for other, bound in bindings.items() if other != class_name and bound == name and _shares(module, project, other, adapter)))
+        return OpenRefused(OpeningRefusal.MALFORMED, f'the class `{class_name}` is bound to `{name}` in {where}, and no module at {PROVIDER_MODULES} of that name offers `{BIND}`')
+    adapter = _bind(module, project, class_name)
+    if isinstance(adapter, OpenRefused):
+        return adapter
+    others = sorted(
+        other for other, bound in bindings.items()
+        if other != class_name and adapter_module(bound) is module and _shares(module, project, other, adapter)
+    )
     if others:
-        return OpenRefused(OpeningRefusal.SHARED_STORE, f'the class `{class_name}` and {", ".join((f"`{other}`" for other in others))} are bound to one store of `{name}` in {where}')
-    store = adapter.open()
-    if not layable(store):
-        _close(store)
-        return OpenRefused(OpeningRefusal.LESS_THAN_NEEDED, f'the class `{class_name}` is bound to `{name}`, whose store is not a sparse store of any address and value length')
-    unmet = needs.unmet(store)
-    if unmet:
-        _close(store)
-        return OpenRefused(OpeningRefusal.LESS_THAN_NEEDED, f'the class `{class_name}` needs of `{name}` ' + '; '.join(unmet))
-    catalog = import_module('modules.computer.memory.store.catalog')
-    try:
-        return catalog.Store_Catalog(store)
-    except catalog.CatalogError as error:
-        _close(store)
-        return OpenRefused(OpeningRefusal.LESS_THAN_NEEDED, f'the class `{class_name}` needs a Store with stable identity metadata: {error}')
+        return OpenRefused(OpeningRefusal.SHARED_BINDING, f'the class `{class_name}` and {", ".join((f"`{other}`" for other in others))} are bound to the same authority of `{name}` in {where}')
+    return adapter
 
 def open(project: Path, class_name: str, needs: Any) -> Any:
-    record = import_module(f'{STORE_CAPSULES}.record.record')
-    store = _bound_store(project, class_name, needs, record.layable)
-    return store if isinstance(store, OpenRefused) else record.Record(store)
+    adapter = _select_adapter(project, class_name)
+    if isinstance(adapter, OpenRefused):
+        return adapter
+    return adapter.open_record(needs)
+
 
 def open_graph(project: Path, needs: Any, identifier: Any=None, runtime_bindings: Any=None) -> Any:
-    class_name = 'graph'
+    if (identifier is None) != (runtime_bindings is None):
+        return OpenRefused(OpeningRefusal.NOT_BOUND, 'an explicit Graph identifier and Graph_Runtime_Bindings must be supplied together')
+    if identifier is not None and (type(identifier) is not bytes or len(identifier) != 16):
+        return OpenRefused(OpeningRefusal.MALFORMED, 'the Graph identifier must be 16 bytes')
     layout = None
     if identifier is None:
         graph = import_module('modules-plugable.math.graph.graph')
-        graph_layable = graph.layable
         preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
-    else:
-        graph = import_module('modules.math.graph.graph')
-        graph_layable = graph.layable
-    if identifier is not None and runtime_bindings is None:
-        return OpenRefused(OpeningRefusal.NOT_BOUND, 'Graph_Runtime_Bindings are not configured in Memory composition')
-    if identifier is None:
         layout, detail = graph.layout_of(project)
         if layout is None:
-            return OpenRefused(OpeningRefusal.MALFORMED, f'{detail} in {preferences.preferences_path(project)}, so `{class_name}` cannot be opened')
-    store = _bound_store(project, class_name, needs, graph_layable)
-    if isinstance(store, OpenRefused):
-        return store
-    if identifier is not None:
-        catalog = import_module('modules.computer.memory.store.catalog')
-        try:
-            opened_graph = graph.Graph_Store(store, identifier, runtime_bindings)
-        except graph.Graph_Error as error:
-            _close(store)
-            return OpenRefused(OpeningRefusal.LESS_THAN_NEEDED, f'the bound Store cannot open the core Graph: {error}')
-        try:
-            store.register_graph(identifier)
-        except catalog.CatalogError as error:
-            opened_graph.close()
-            reason = OpeningRefusal.MALFORMED if isinstance(error, catalog.CatalogMalformed) else OpeningRefusal.LESS_THAN_NEEDED
-            return OpenRefused(reason, f'the Graph identifier cannot be registered in its Store catalog: {error}')
-        return opened_graph
-    return graph.Graph_Store(store, layout, None)
+            return OpenRefused(OpeningRefusal.MALFORMED, f'{detail} in {preferences.preferences_path(project)}, so `graph` cannot be opened')
+    adapter = _select_adapter(project, 'graph')
+    if isinstance(adapter, OpenRefused):
+        return adapter
+    if identifier is None:
+        return adapter.open_legacy_graph(needs, layout)
+    return adapter.open_graph(needs, identifier, runtime_bindings, None)
+
+
+class _Graph_Invocation_Runtime:
+    def __init__(self, opener, default_identifier=None, legacy_opener=None) -> None:
+        self._opener = opener
+        self._default_identifier = default_identifier
+        self._legacy_opener = legacy_opener
+
+    def AcquireGraph(self, selection):
+        identifier, given = selection.Get__Graph_Identifier_Selection()
+        selected = identifier if given else self._default_identifier
+        if selected is None:
+            if self._legacy_opener is None:
+                raise RuntimeError('no Graph is bound to this invocation')
+            graph = self._legacy_opener()
+        else:
+            graph = self._opener(selected)
+        if isinstance(graph, OpenRefused):
+            raise RuntimeError(f'Memory could not bind the invocation Graph: {graph.detail}')
+        if selected is not None and graph.GetGraphIdentifier() != selected:
+            graph.close()
+            raise RuntimeError('the selected Graph differs from the invocation binding')
+        return graph
+
+    def ReleaseGraph(self, graph):
+        graph.close()
+        return None
+
+
+def graph_invocation_runtime(project: Path, needs: Any=None, runtime_bindings: Any=None, default_identifier: Any=None):
+    if needs is None:
+        needs = import_module('modules-plugable.computer.memory.record.record').Needs()
+    return _Graph_Invocation_Runtime(
+        lambda identifier: open_graph(project, needs, identifier, runtime_bindings),
+        default_identifier,
+    )
+
+
+def legacy_graph_invocation_runtime(project: Path, needs: Any=None):
+    """Bind historical relation-side callers to their configured legacy Graph."""
+    if needs is None:
+        needs = import_module('modules-plugable.computer.memory.record.record').Needs()
+
+    def no_core_graph(identifier):
+        raise RuntimeError('this legacy invocation has no core Graph runtime bindings')
+
+    return _Graph_Invocation_Runtime(
+        no_core_graph, legacy_opener=lambda: open_graph(project, needs),
+    )

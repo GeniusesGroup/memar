@@ -1,48 +1,34 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
+from contextlib import contextmanager
+from dataclasses import dataclass
+from types import MappingProxyType
+from typing import Mapping
 from secrets import token_hex
 from modules.identity.identifier.errors.value import Identifier_Error_InvalidBytes
 from modules.identity.identifier.errors.invalid_value import Identifier_Error_InvalidValue
 from modules.identity.identifier.spelling import parse, text
-import bisect
 import json
+import hashlib
 import threading
-import weakref
+import re
 from importlib import import_module
 from pathlib import Path
-from typing import Any, Callable, Sequence
+from typing import Any, Sequence
 ADAPTER_NAME = 'filesystem'
-_m_store = import_module('modules.computer.memory.store.protocol.store')
 _m_errors = import_module('bundles.memar_adaptor.fs.services.store_adapter.errors.errors')
 _m_storage = import_module('bundles.memar_adaptor.fs.services.storage')
 _m_codecs = import_module('modules-plugable.computer.memory.parts.formats.registry')
 _m_graph_files = import_module('bundles.memar_adaptor.fs.services.store_adapter.graph_correspondence')
-ABSENT = _m_store.ABSENT
-Absent = _m_store.Absent
-Capability = _m_store.Capability
-Committed = _m_store.Committed
-Conflict = _m_store.Conflict
-Found = _m_store.Found
-Limits = _m_store.Limits
-Parameters = _m_store.Parameters
-Refusal = _m_store.Refusal
-Refused = _m_store.Refused
-Stats = _m_store.Stats
-Unavailability = _m_store.Unavailability
-Unavailable = _m_store.Unavailable
-token = _m_store.token
 BadAddress = _m_errors.BadAddress
 BadParameter = _m_errors.BadParameter
 BadPartsFormat = _m_errors.BadPartsFormat
-Lost = _m_errors.Lost
 RootCollision = _m_errors.RootCollision
 URI_Path = _m_storage.URI_Path
 Storage_Directory = _m_storage.Storage_Directory
 Storage_File = _m_storage.Storage_File
 directory_at = _m_storage.directory_at
-TOKEN_LENGTH = len(token(b''))
-MODULE = 'bundles.memar_adaptor.fs.services.store_adapter.filesystem'
 MEMORY_ROOT_KEY = 'filesystem-memory-root'
 PARTS_FORMAT_KEY = 'memory-parts-format'
 SHARD_THRESHOLD_KEY = 'filesystem-shard-threshold'
@@ -59,8 +45,6 @@ DEFAULT_SHARD_PREFIX = 4
 META_FOLDER = '.files-store'
 RECORD_ID_LENGTH = 16
 SWAP_WAITS_AT_MOST = 60.0
-_OPEN: weakref.WeakValueDictionary[str, '_Medium'] = weakref.WeakValueDictionary()
-_OPEN_GUARD = threading.Lock()
 
 def _id_segment(identity: bytes) -> str:
     try:
@@ -88,15 +72,13 @@ def _resolve_parts_format(name: str) -> Any:
 def is_record_key(address: object) -> bool:
     if not isinstance(address, bytes) or not RECORD_ID_LENGTH < len(address) <= RECORD_ID_LENGTH + 64:
         return False
+    if address.startswith((b'\x01graph/core/v1/', b'\x00memar/')):
+        return False
     if _m_graph_files.parse_graph_address(address) is not None:
         return False
-    try:
-        address[RECORD_ID_LENGTH:].decode('ascii')
-    except UnicodeDecodeError:
-        return False
-    return True
+    return re.fullmatch(rb'[a-z0-9]+(?:-[a-z0-9]+)*', address[RECORD_ID_LENGTH:]) is not None
 
-class Store_Filesystem_Path:
+class Filesystem_Memory_Path:
 
     def relative_path(self, address: bytes, shard_prefix_length: int=0, shard_enabled: bool=False) -> URI_Path:
         if not isinstance(address, bytes):
@@ -108,7 +90,7 @@ class Store_Filesystem_Path:
                 return URI_Path(f'{identity.hex()[:shard_prefix_length]}/{leaf}')
             return URI_Path(leaf)
         graph = _m_graph_files.parse_graph_address(address)
-        if graph is not None:
+        if graph is not None and graph[0] in (_m_graph_files.TAG_COMPACT, _m_graph_files.TAG_IN_COMPACT):
             _tag, frm, _relation = graph
             leaf = _id_segment(frm)
             if shard_enabled and shard_prefix_length > 0:
@@ -173,9 +155,29 @@ class _FairLock:
                 self._serving += 1
                 self._guard.notify_all()
 
-class _Medium:
+@dataclass(frozen=True)
+class _Snapshot:
+    revision: bytes
+    _medium: '_Medium'
+    _values: Mapping[bytes, bytes]
 
-    def __init__(self, adapter: 'Store_Filesystem_Adapter') -> None:
+    def keys(self) -> tuple[bytes, ...]:
+        return tuple(self._values)
+
+    def get(self, keys: Sequence[bytes]) -> tuple[bytes | None, ...]:
+        return tuple(self._values.get(key) for key in keys)
+
+@dataclass(frozen=True)
+class _Limits:
+    writes_per_batch: int | None = None
+    bytes_per_batch: int | None = None
+    bytes_per_value: int | None = None
+
+class _Medium:
+    capabilities = frozenset({'atomic_batch', 'durable', 'shared_between_processes'})
+    limits = _Limits()
+
+    def __init__(self, adapter: 'Filesystem_Memory_Binding') -> None:
         self.root = adapter.memory_root
         self.root.ensure()
         self.meta = self.root.directory(META_FOLDER).ensure()
@@ -185,25 +187,28 @@ class _Medium:
         self.shard_prefix_length = adapter.shard_prefix_length
         self.writer = self.meta.file('lock').lock(SWAP_WAITS_AT_MOST)
         self.reading = _FairLock()
-        self.order: list[bytes] = []
         self.values: dict[bytes, bytes] = {}
-        self.commits: list[tuple[bytes, ...]] = []
         self.name = bytes.fromhex(token_hex(8))
         self.generation = 0
-        self.files_opened = 0
-        self._load()
+        try:
+            with self.writer:
+                self._load()
+        except BaseException:
+            self.writer.close()
+            raise
 
     def _state_file(self) -> Storage_File:
         return self.meta.file('state')
 
     def _load(self) -> None:
         state = self._state_file()
+        self.generation = 0
         if state.exists():
-            held = state.get_file_data()
-            if len(held) >= 16:
-                self.name = held[:8]
-                self.generation = int.from_bytes(held[8:16], 'big')
-        order: list[bytes] = []
+            held = state.get_fresh_file_data()
+            if len(held) != 16:
+                raise ValueError('the filesystem memory state is malformed')
+            self.name = held[:8]
+            self.generation = int.from_bytes(held[8:16], 'big')
         values: dict[bytes, bytes] = {}
         for relative, file in self.root.iter_files():
             text = str(relative)
@@ -213,34 +218,83 @@ class _Medium:
             if parsed is None:
                 continue
             identity, is_node = parsed
-            body = file.get_file_data()
-            self.files_opened += 1
+            body = file.get_fresh_file_data()
             if is_node:
                 parts = self.codec.unpack(body)
                 if parts is None:
-                    continue
+                    raise _m_errors.BadBody(f'invalid node body at {text}')
                 for at, value in _m_graph_files.restore_from_parts(identity, parts).items():
                     values[at] = value
             else:
                 values[identity] = body
         _m_graph_files.apply_derived_graph(values)
+        exact_graph = set()
+        pending = set()
+        journal = self._journal_file()
+        if journal.exists():
+            generation, pairs = self._decode_journal(journal.get_fresh_file_data())
+            if generation > self.generation:
+                pending = {at for at, _data in pairs}
+        links = self.meta.directory('graph-entries')
+        if links.exists():
+            for name, file in links.iter_files():
+                entry = json.loads(file.get_fresh_file_data().decode('ascii'))
+                address, value = bytes.fromhex(entry['address']), bytes.fromhex(entry['value'])
+                parsed = _m_graph_files.parse_graph_address(address)
+                if (str(name) != hashlib.sha256(address).hexdigest() or parsed is None
+                        or parsed[0] != _m_graph_files.TAG_COMPACT):
+                    raise ValueError('the filesystem Graph entry metadata is malformed')
+                previous = values.get(address)
+                if previous is None or _m_graph_files.sides_to_json_bytes(previous) != _m_graph_files.sides_to_json_bytes(value):
+                    if address in pending:
+                        continue
+                    raise ValueError('the filesystem Graph entry differs from its link metadata')
+                values[address] = value
+                exact_graph.add(address)
+            _m_graph_files.apply_derived_graph(values, exact_graph)
+        self._exact_graph = exact_graph
         self.values = values
-        self.order = sorted(values.keys())
         self._recover_journal()
+
+    def snapshot(self) -> _Snapshot:
+        with self.current():
+            revision = self.name + self.generation.to_bytes(8, 'big')
+            return _Snapshot(revision, self, MappingProxyType(dict(sorted(self.values.items()))))
+
+    def commit(self, snapshot: _Snapshot, writes: Sequence[tuple[bytes, bytes]]) -> bool:
+        if snapshot._medium is not self:
+            raise ValueError('a snapshot belongs to a different filesystem medium')
+        pairs = tuple(writes)
+        if not pairs or any(not isinstance(key, bytes) or not isinstance(value, bytes) for key, value in pairs):
+            raise ValueError('a filesystem commit requires byte keys and values')
+        if len({key for key, _ in pairs}) != len(pairs):
+            raise ValueError('a filesystem commit writes a key twice')
+        with self.current():
+            if snapshot.revision != self.name + self.generation.to_bytes(8, 'big'):
+                return False
+            self.write(pairs)
+            return True
+
+    @contextmanager
+    def current(self):
+        with self.writer:
+            with self.reading:
+                self.bring_up_to_date()
+                yield
 
     def bring_up_to_date(self) -> None:
         state = self._state_file()
         if not state.exists():
-            if self.generation == 0 and not self.values:
+            if self.generation == 0 and not self.values and not self._journal_file().exists():
                 return
             self._load()
             return
-        held = state.get_file_data()
-        if len(held) < 16:
-            return
+        held = state.get_fresh_file_data()
+        if len(held) != 16:
+            raise ValueError('the filesystem memory state is malformed')
         name = held[:8]
         generation = int.from_bytes(held[8:16], 'big')
-        if name == self.name and generation == self.generation:
+        if name == self.name and generation == self.generation and not self._journal_file().exists():
             return
         self._load()
 
@@ -274,23 +328,6 @@ class _Medium:
         sharded = self.root.get_file_by_path(self.path.relative_path(address, length, True))
         return sharded if enabled else unsharded
 
-    def read(self, addresses: Sequence[bytes]) -> list[Any]:
-        answers = []
-        for at in addresses:
-            held = self.values.get(at)
-            if held is None:
-                answers.append(ABSENT)
-            else:
-                answers.append(Found(held, token(held)))
-        return answers
-
-    def tokens_of(self, addresses: Sequence[bytes]) -> dict[bytes, Any]:
-        found = {}
-        for at in addresses:
-            held = self.values.get(at)
-            found[at] = ABSENT if held is None else token(held)
-        return found
-
     def _journal_file(self) -> Storage_File:
         return self.meta.file('journal')
 
@@ -302,15 +339,13 @@ class _Medium:
         return (int(body['generation']), [(bytes.fromhex(at), bytes.fromhex(data)) for at, data in body['pairs']])
 
     def _set_value(self, at: bytes, data: bytes) -> None:
-        if at not in self.values:
-            bisect.insort(self.order, at)
         self.values[at] = bytes(data)
 
     def _apply_pairs(self, pairs: Sequence[tuple[bytes, bytes]]) -> None:
         by_file: dict[tuple[bytes, bool], list[tuple[bytes, bytes]]] = {}
         for at, data in pairs:
             graph = _m_graph_files.parse_graph_address(at)
-            if graph is not None:
+            if graph is not None and graph[0] in (_m_graph_files.TAG_COMPACT, _m_graph_files.TAG_IN_COMPACT):
                 _tag, frm, _relation = graph
                 key = (frm, True)
             elif is_record_key(at):
@@ -328,157 +363,64 @@ class _Medium:
                 parts = _m_graph_files.collect_node_parts(working, identity, is_record_key)
                 body, stored = self.codec.pack(parts)
                 target.replace_bytes(body)
-                self.files_opened += 1
                 for at, raw in _m_graph_files.restore_from_parts(identity, stored).items():
-                    self._set_value(at, raw)
+                    if at not in self._exact_graph:
+                        self._set_value(at, raw)
+                for at, data in group:
+                    parsed = _m_graph_files.parse_graph_address(at)
+                    if parsed is not None and parsed[0] == _m_graph_files.TAG_COMPACT:
+                        links = self.meta.directory('graph-entries').ensure()
+                        name = hashlib.sha256(at).hexdigest()
+                        links.file(name).replace_bytes(json.dumps(
+                            {'address': at.hex(), 'value': data.hex()}, separators=(',', ':')
+                        ).encode('ascii'))
+                        self._set_value(at, data)
+                        self._exact_graph.add(at)
             else:
                 data = bytes(group[-1][1])
                 target.replace_bytes(data)
-                self.files_opened += 1
                 self._set_value(identity, data)
-        _m_graph_files.apply_derived_graph(self.values)
-        self.order = sorted(self.values.keys())
+        _m_graph_files.apply_derived_graph(self.values, self._exact_graph)
 
     def _recover_journal(self) -> None:
         journal = self._journal_file()
         if not journal.exists():
             return
-        generation, pairs = self._decode_journal(journal.get_file_data())
+        generation, pairs = self._decode_journal(journal.get_fresh_file_data())
         if self.generation < generation:
             self._apply_pairs(pairs)
             self.generation = generation
-            self.commits.append(tuple(sorted({at for at, _ in pairs})))
             self._save_state()
         journal.delete()
 
     def write(self, pairs: Sequence[tuple[bytes, bytes]]) -> None:
+        working = dict(self.values)
+        working.update(pairs)
+        identities = set()
+        for key, _ in pairs:
+            graph = _m_graph_files.parse_graph_address(key)
+            if graph is not None and graph[0] in (_m_graph_files.TAG_COMPACT, _m_graph_files.TAG_IN_COMPACT):
+                identities.add(graph[1])
+            elif is_record_key(key):
+                identities.add(key[:RECORD_ID_LENGTH])
+        for identity in identities:
+            parts = _m_graph_files.collect_node_parts(working, identity, is_record_key)
+            self.codec.pack(parts)
         generation = self.generation + 1
         journal = self._journal_file()
         journal.replace_bytes(self._encode_journal(generation, pairs))
         self._apply_pairs(pairs)
         self.generation = generation
-        self.commits.append(tuple(sorted({at for at, _ in pairs})))
         self._save_state()
         journal.delete()
 
     def close(self) -> None:
         self.writer.close()
 
-class Store_Filesystem:
+class Filesystem_Memory_Binding:
 
-    parameters = Parameters()
-    limits = Limits()
-
-    def __init__(self, medium: _Medium) -> None:
-        self._medium = medium
-        self.capabilities = frozenset({Capability.ATOMIC_BATCH, Capability.DURABLE})
-        self._hook: Callable[[], None] | None = None
-
-    def get(self, addresses: Sequence[bytes]) -> Any:
-        if not all((isinstance(at, bytes) for at in addresses)):
-            return Refused(Refusal.MALFORMED, 'an address that is not bytes')
-        try:
-            with self._medium.reading:
-                self._medium.bring_up_to_date()
-                return self._medium.read(addresses)
-        except (Lost, TimeoutError):
-            return [Unavailable(Unavailability.FAILED) for _ in addresses]
-
-    def list(self, from_: bytes | None=None, to: bytes | None=None, after: bytes | None=None, limit: int | None=None, descending: bool=False) -> Any:
-        if limit is not None and limit < 1:
-            return Refused(Refusal.MALFORMED, 'a limit below one')
-        if from_ is not None and to is not None and (from_ > to):
-            return Refused(Refusal.MALFORMED, 'a from after a to')
-        try:
-            with self._medium.reading:
-                self._medium.bring_up_to_date()
-                order = self._medium.order
-                low = bisect.bisect_left(order, from_) if from_ is not None else 0
-                high = bisect.bisect_left(order, to) if to is not None else len(order)
-                if descending:
-                    if after is not None:
-                        high = min(high, bisect.bisect_left(order, after))
-                    start = low if limit is None else max(low, high - limit)
-                    return tuple(reversed(order[start:high])) if start < high else ()
-                if after is not None:
-                    low = max(low, bisect.bisect_right(order, after))
-                end = high if limit is None else min(high, low + limit)
-                return tuple(order[low:end]) if low < end else ()
-        except Lost:
-            return Unavailable(Unavailability.FAILED)
-
-    def _refusal(self, expect: Sequence, write: Sequence) -> Refused | None:
-        if not write:
-            return Refused(Refusal.MALFORMED, 'a batch with no write')
-        written = [at for at, _ in write]
-        expected = [at for at, _ in expect]
-        if len(set(written)) != len(written) or len(set(expected)) != len(expected):
-            return Refused(Refusal.MALFORMED, 'an address written twice or expected twice')
-        if not all((isinstance(at, bytes) for at in written + expected)):
-            return Refused(Refusal.MALFORMED, 'an address that is not bytes')
-        if not all((isinstance(data, bytes) for _, data in write)):
-            return Refused(Refusal.MALFORMED, 'a value that is not bytes')
-        if not all((isinstance(e, Absent) or (isinstance(e, bytes) and len(e) == TOKEN_LENGTH) for _, e in expect)):
-            return Refused(Refusal.MALFORMED, 'an expectation that is neither a token nor absent')
-        return None
-
-    def batch(self, expect: Sequence, write: Sequence) -> Any:
-        refused = self._refusal(expect, write)
-        if refused:
-            return refused
-        medium = self._medium
-        try:
-            with medium.writer:
-                with medium.reading:
-                    medium.bring_up_to_date()
-                    current = medium.tokens_of([at for at, _ in expect])
-                    for index, (at, expectation) in enumerate(expect):
-                        holds = isinstance(current[at], Absent) if isinstance(expectation, Absent) else current[at] == expectation
-                        if not holds:
-                            return Conflict(index)
-                    if self._hook is not None:
-                        try:
-                            self._hook()
-                        except Exception:
-                            return Unavailable(Unavailability.FAILED)
-                    medium.write(write)
-        except Lost:
-            return Unavailable(Unavailability.FAILED)
-        return Committed()
-
-    def state(self) -> bytes:
-        with self._medium.reading:
-            self._medium.bring_up_to_date()
-            return self._medium.name + self._medium.generation.to_bytes(8, 'big')
-
-    def changes(self, since: bytes) -> Any:
-        medium = self._medium
-        with medium.reading:
-            medium.bring_up_to_date()
-            count = int.from_bytes(since[8:], 'big') if isinstance(since, bytes) and len(since) == 16 and since[:8] == medium.name else -1
-            if not 0 <= count <= medium.generation:
-                return Refused(Refusal.MALFORMED, 'a state this store never answered')
-            if count == medium.generation:
-                return ()
-            if len(medium.commits) == medium.generation:
-                return tuple(sorted({at for commit in medium.commits[count:] for at in commit}))
-            return tuple(medium.order)
-
-    def stats(self) -> Stats:
-        return Stats(files_opened=self._medium.files_opened)
-
-    def at_commit_point(self, hook: Callable[[], None] | None) -> None:
-        self._hook = hook
-
-    def drop_derived_structures(self) -> None:
-        pass
-
-    def close(self) -> None:
-        self._medium.close()
-
-class Store_Filesystem_Adapter:
-
-    def __init__(self, project: str | Path, memory_root: str | Path | Storage_Directory | None=None, shard_threshold: int | None=None, shard_prefix_length: int=DEFAULT_SHARD_PREFIX, parts_format: Any | None=None) -> None:
+    def __init__(self, project: str | Path, memory_root: str | Path | Storage_Directory | None=None, shard_threshold: int | None=None, shard_prefix_length: int=DEFAULT_SHARD_PREFIX, parts_format: Any | None=None, class_name: str='') -> None:
+        self.class_name = class_name
         self.project = Path(project).resolve()
         if isinstance(memory_root, Storage_Directory):
             self.memory_root = memory_root
@@ -494,14 +436,17 @@ class Store_Filesystem_Adapter:
             self.parts_format = parts_format
         else:
             self.parts_format = _resolve_parts_format(DEFAULT_PARTS_FORMAT)
-        self.path = Store_Filesystem_Path()
-        self.store = self.memory_root.resource_key()
+        self.path = Filesystem_Memory_Path()
+        self.resource_key = self.memory_root.resource_key()
         self._medium: _Medium | None = None
+
+    def get_class(self) -> str:
+        return self.class_name
 
     def get_memory_root(self) -> Storage_Directory:
         return self.memory_root
 
-    def get_path(self) -> Store_Filesystem_Path:
+    def get_path(self) -> Filesystem_Memory_Path:
         return self.path
 
     def get_shard_threshold(self) -> tuple[int | None, bool]:
@@ -519,52 +464,78 @@ class Store_Filesystem_Adapter:
     def file_at(self, address: bytes) -> Storage_File:
         return self._medium_of().file_for(address)
 
-    def same_store(self, other: 'Store_Filesystem_Adapter') -> bool:
-        return self.store == other.store
+    def same_binding(self, other: 'Filesystem_Memory_Binding') -> bool:
+        return isinstance(other, Filesystem_Memory_Binding) and self.resource_key == other.resource_key
 
     def _medium_of(self) -> _Medium:
         if self._medium is None:
-            key = self.store
-            with _OPEN_GUARD:
-                held = _OPEN.get(key)
-                if held is not None:
-                    self._medium = held
-                else:
-                    self._medium = _Medium(self)
-                    _OPEN[key] = self._medium
+            self._medium = _Medium(self)
         return self._medium
 
-    def open(self) -> Store_Filesystem:
-        handle = Store_Filesystem(self._medium_of())
-        handle._adapter_opener = self.opener()
-        return handle
+    def open_record(self, needs: Any) -> Any:
+        record = import_module('modules-plugable.computer.memory.record.record')
+        engine = None
+        try:
+            engine = _Medium(self)
+            return record.Record.from_engine(engine, needs)
+        except (ValueError, OSError, _m_errors.BadBody) as error:
+            if engine is not None:
+                engine.close()
+            return _open_refused(error)
 
-    def opener(self) -> tuple[str, str, dict]:
-        return (MODULE, type(self).__name__, {'project': str(self.project), 'memory_root': self.memory_root.resource_key(), 'shard_threshold': self.shard_threshold, 'shard_prefix_length': self.shard_prefix_length, 'parts_format': self.parts_format.get_name()})
+    def open_legacy_graph(self, needs: Any, layout: int) -> Any:
+        graph = import_module('modules-plugable.math.graph.graph')
+        engine = None
+        try:
+            engine = _Medium(self)
+            _require_needs(engine, needs)
+            return graph.Graph_Store.from_engine(engine, layout, identifier=None)
+        except (ValueError, OSError, _m_errors.BadBody, graph.NotLayable, graph.Graph_Error_Refused, graph.Graph_Error_Changed) as error:
+            if engine is not None:
+                engine.close()
+            return _open_refused(error)
+
+    def open_graph(self, needs: Any, identifier: Any, runtime_bindings: Any, layout: Any = None) -> Any:
+        if identifier is None or runtime_bindings is None:
+            return _open_refused('a Graph identifier and runtime bindings are required')
+        graph = import_module('modules.math.graph.graph')
+        catalog = import_module('modules.math.graph.catalog')
+        engine = None
+        try:
+            engine = _Medium(self)
+            _require_needs(engine, needs)
+            opened = graph.Graph_Store.from_engine(engine, identifier, runtime_bindings)
+            catalog.Graph_Catalog.from_engine(engine).register_graph(identifier)
+            return opened
+        except (ValueError, OSError, _m_errors.BadBody, graph.Graph_Error, catalog.CatalogError) as error:
+            if engine is not None:
+                engine.close()
+            return _open_refused(error)
 
     def close(self) -> None:
         if self._medium is not None:
-            key = self.store
-            with _OPEN_GUARD:
-                if _OPEN.get(key) is self._medium:
-                    _OPEN.pop(key, None)
             self._medium.close()
             self._medium = None
 
-    def working_tree(self) -> Path | None:
-        return self.project
+BindingError = (BadParameter, RootCollision)
 
-    def sibling(self) -> 'Store_Filesystem_Adapter':
-        parent = directory_at(self.project.parent)
-        folder = parent.create_unique_directory('sibling')
-        root = folder.get_directory_by_path(URI_Path(DEFAULT_MEMORY_ROOT)).ensure()
-        return Store_Filesystem_Adapter(folder.resource_key(), memory_root=root, shard_threshold=self.shard_threshold, shard_prefix_length=self.shard_prefix_length, parts_format=self.parts_format)
+def _require_needs(engine: _Medium, needs: Any) -> None:
+    if needs is None:
+        return
+    entries = import_module('modules-plugable.computer.memory.record._entries')
+    missing = needs.unmet(entries.Record_Entries(engine, is_record_key))
+    if missing:
+        raise ValueError('filesystem persistence needs ' + '; '.join(missing))
+
+def _open_refused(error: object) -> Any:
+    errors = import_module('bundles.memar.services.memory.errors.errors')
+    return errors.OpenRefused(errors.OpeningRefusal.LESS_THAN_NEEDED, str(error))
 
 def _resolve_root(project: Path, value: str) -> Path:
     path = Path(value)
     return path if path.is_absolute() else (project / path).resolve()
 
-def bind(project: Path, class_name: str) -> Store_Filesystem_Adapter:
+def bind(project: Path, class_name: str) -> Filesystem_Memory_Binding:
     preferences = import_module('modules.computer.software.edges.manifest.services.preferences')
     found: dict[str, dict[str, str]] = {}
     for key in (MEMORY_ROOT_KEY, SHARD_THRESHOLD_KEY, SHARD_PREFIX_KEY):
@@ -620,4 +591,4 @@ def bind(project: Path, class_name: str) -> Store_Filesystem_Adapter:
             return one != under
         if _nests(root, theirs) or _nests(theirs, root):
             raise RootCollision(f'the memory root of `{class_name}`, {root}, and that of `{other}`, {theirs}, nest')
-    return Store_Filesystem_Adapter(Path(project), memory_root=root, shard_threshold=threshold, shard_prefix_length=prefix, parts_format=parts_format)
+    return Filesystem_Memory_Binding(Path(project), memory_root=root, shard_threshold=threshold, shard_prefix_length=prefix, parts_format=parts_format, class_name=class_name)

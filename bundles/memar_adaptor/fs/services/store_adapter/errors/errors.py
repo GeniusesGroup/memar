@@ -1,58 +1,29 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
-from importlib import import_module
-_m_errors = import_module('modules.computer.memory.store.errors.errors')
-Raised = _m_errors.Raised
-Refusal = _m_errors.Refusal
-Unavailability = _m_errors.Unavailability
 
-class BadParameter(Exception):
-
-    def __init__(self, detail: str='') -> None:
-        super().__init__(detail)
-        self.detail = detail
-
+class Error_Filesystem_Memory_BadParameter(Exception):
     def summary(self) -> str:
-        return 'A files adapter parameter the manifest must not carry'
+        return 'A filesystem memory parameter is invalid'
 
-class BadAddress(Raised):
-
-    def __init__(self, detail: str='') -> None:
-        super().__init__(Refusal.MALFORMED, detail)
-
+class Error_Filesystem_Memory_BadAddress(Exception):
     def summary(self) -> str:
-        return 'An address the files path encoding cannot map'
+        return 'An address cannot be mapped to a filesystem resource'
 
-class RootCollision(Raised):
-
-    def __init__(self, detail: str='') -> None:
-        super().__init__(Refusal.MALFORMED, detail)
-
+class Error_Filesystem_Memory_RootCollision(Exception):
     def summary(self) -> str:
-        return 'A memory root that nests inside another class\'s memory root'
+        return 'One memory root contains another memory root'
 
-class Lost(Raised):
-
-    def __init__(self, detail: str='') -> None:
-        super().__init__(Unavailability.FAILED, detail)
-
+class Error_Filesystem_Memory_BadBody(Exception):
     def summary(self) -> str:
-        return 'The files medium lost a committed batch the adapter expected to hold'
+        return 'A node file contains an invalid part'
 
-class BadBody(Raised):
-
-    def __init__(self, detail: str='') -> None:
-        super().__init__(Refusal.MALFORMED, detail)
-
+class Error_Filesystem_Memory_BadPartsFormat(Error_Filesystem_Memory_BadParameter):
     def summary(self) -> str:
-        return 'A node file body the bound codec cannot unpack'
+        return 'The memory parts format is not registered'
 
-class BadPartsFormat(BadParameter):
-
-    def __init__(self, name: str='') -> None:
-        super().__init__(name)
-
-    def summary(self) -> str:
-        return 'A memory-parts-format name that is not registered'
-
+BadParameter = Error_Filesystem_Memory_BadParameter
+BadAddress = Error_Filesystem_Memory_BadAddress
+RootCollision = Error_Filesystem_Memory_RootCollision
+BadBody = Error_Filesystem_Memory_BadBody
+BadPartsFormat = Error_Filesystem_Memory_BadPartsFormat

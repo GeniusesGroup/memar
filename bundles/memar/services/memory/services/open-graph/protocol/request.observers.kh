@@ -4,4 +4,4 @@ tp Memar_Memory_Open_Graph_Request in "bundles/memar/services/memory/services/op
 
 tp Observer_Request_Memar_Memory_Open_Graph ab
 
-tp GetRequest mt (self Observer_Request_Memar_Memory_Open_Graph) () (value Memar_Memory_Open_Graph_Request)
+tp GetRequest mt (Observer_Request_Memar_Memory_Open_Graph) () (value Memar_Memory_Open_Graph_Request)

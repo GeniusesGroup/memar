@@ -25,10 +25,20 @@ for _each in (TOP / 'bundles' / 'memar' / 'services', TOP):
 sys.dont_write_bytecode = True
 _m_scratch = import_module('modules.process.test.services.test_scratch')
 _m_record = import_module('modules-plugable.computer.memory.record.record')
-_m_view = import_module('modules-plugable.computer.memory.view.view')
+_m_view = import_module('bundles.memar.services.view.materialize')
 _m_memory = import_module('bundles.memar.services.memory.memory')
 _m_refresh = import_module('bundles.memar.services.view.services.refresh')
-_m_view_tests = import_module('modules-plugable.computer.memory.view.tests.view')
+def present(node):
+    return {f'{node.id.hex()}/{name}.txt': value for name, value in node.parts.items()}
+
+
+def scratch_repository():
+    import subprocess
+    folder = _m_scratch.suite_scratch() / f'view-{token_hex(6)}'
+    folder.mkdir(parents=True)
+    subprocess.run(['git', 'init', '-q', str(folder)], check=True, capture_output=True)
+    (folder / '.gitignore').write_bytes(b'view/\nother-view/\n')
+    return folder
 NODE = bytes.fromhex('0190000000007000800000000000000a')
 
 def parse(*words: str) -> tuple[argparse.Namespace, object]:
@@ -43,7 +53,7 @@ class Refresh(unittest.TestCase):
         self.folder.mkdir()
         self.saved = {name: os.environ.get(name) for name in ('LOCALAPPDATA', 'XDG_DATA_HOME')}
         os.environ['LOCALAPPDATA'] = os.environ['XDG_DATA_HOME'] = str(self.folder / 'data')
-        self.project = _m_view_tests.scratch_repository()
+        self.project = scratch_repository()
         self.opened: list = []
 
     def tearDown(self) -> None:
@@ -69,7 +79,7 @@ class Refresh(unittest.TestCase):
 
     def test_builds_the_class_the_key_names_with_its_presentation(self) -> None:
         self.with_block('memar:\n  memory: notes=memar-git\n  view: notes=view\n')
-        _m_view.register('notes', _m_view_tests.present)
+        _m_view.register('notes', present)
         opened = _m_memory.open(self.project, 'notes', _m_record.Needs())
         self.opened.append(opened)
         self.assertEqual(opened.batch([], [(_m_record.key(NODE, 'alpha'), b'alpha\n')]).__class__.__name__, 'Committed')
@@ -97,7 +107,7 @@ class Refresh(unittest.TestCase):
 
     def test_a_class_open_refuses_is_refused(self) -> None:
         self.with_block('memar:\n  view: notes=view\n')
-        _m_view.register('notes', _m_view_tests.present)
+        _m_view.register('notes', present)
         status, said = self.run_verb()
         self.assertEqual(status, 1)
         self.assertIn('bound to no adapter', said)
@@ -152,12 +162,12 @@ class Answers(unittest.TestCase):
         answer = _m_refresh.refresh(self.project)
         self.assertEqual((type(answer), answer.reason), (errors.RefreshRefused, errors.RefreshRefusal.NO_PRESENTATION))
         self.with_block('memar:\n  view: notes=view\n')
-        _m_view.register('notes', _m_view_tests.present)
+        _m_view.register('notes', present)
         self.assertIsInstance(_m_refresh.refresh(self.project), memory_errors.OpenRefused)
 
     def test_a_refresh_that_builds_answers_built(self) -> None:
         self.with_block('memar:\n  memory: notes=memar-git\n  view: notes=view\n')
-        _m_view.register('notes', _m_view_tests.present)
+        _m_view.register('notes', present)
         opened = _m_memory.open(self.project, 'notes', _m_record.Needs())
         self.opened.append(opened)
         opened.batch([], [(_m_record.key(NODE, 'alpha'), b'alpha\n')])
@@ -175,14 +185,14 @@ class Closes(unittest.TestCase):
 
     def test_a_refresh_closes_the_class_it_opened(self) -> None:
         self.with_block('memar:\n  memory: notes=memar-git\n  view: notes=view\n')
-        _m_view.register('notes', _m_view_tests.present)
+        _m_view.register('notes', present)
         with self.closing() as closed:
             self.assertIsInstance(_m_refresh.refresh(self.project), _m_view.Built)
         self.assertEqual(closed.call_count, 1)
 
     def test_a_refused_build_closes_it_too(self) -> None:
         self.with_block('memar:\n  memory: notes=memar-git\n  view: notes=view\n')
-        _m_view.register('notes', _m_view_tests.present)
+        _m_view.register('notes', present)
         (self.project / 'view').mkdir()
         (self.project / 'view' / 'foreign.txt').write_bytes(b'mine')
         with self.closing() as closed:
