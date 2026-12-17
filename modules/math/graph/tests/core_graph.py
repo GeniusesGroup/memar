@@ -14,9 +14,8 @@ TOP = next(p for p in TESTS.parents if p.name == 'memar')
 if str(TOP) not in sys.path:
     sys.path.insert(0, str(TOP))
 _volatile = import_module('modules.computer.memory.volatile.volatile')
-_store_catalog = import_module('modules.computer.memory.store.catalog')
 _graph = import_module('modules.math.graph.graph')
-_store = import_module('modules.computer.memory.store.protocol.store')
+_store = import_module('modules.math.graph._entries')
 
 class Type_Value:
 
@@ -114,7 +113,6 @@ class Runtime_Bindings:
 
 def graph_fixture(*, graph_identifier: bytes=b'g' * 16, raw=None, type_values=None):
     raw = raw or _volatile.Volatile()
-    store = _store_catalog.Store_Catalog(raw)
     types = type_values or (
         Type_Value(b't' * 16),
         Type_Value(b'u' * 16),
@@ -122,7 +120,7 @@ def graph_fixture(*, graph_identifier: bytes=b'g' * 16, raw=None, type_values=No
         Type_Value(b'v' * 16),
     )
     runtime = Runtime_Bindings(*types)
-    return _graph.Graph_Store(store, graph_identifier, runtime), raw, types, runtime
+    return raw.open_graph(graph_identifier, runtime), raw, types, runtime
 
 class CoreGraph(unittest.TestCase):
 
@@ -143,8 +141,7 @@ class CoreGraph(unittest.TestCase):
         self.assertIsNone(self.graph.AddNode(self.target))
         self.assertIsNone(self.graph.AddEdge(_graph.Graph_Slice(self.source, edge, self.target)))
         reopened_runtime = Runtime_Bindings(*self.types)
-        reopened = _graph.Graph_Store(_store_catalog.Store_Catalog(self.raw.open()),
-                                      self.graph.GetGraphIdentifier(), reopened_runtime)
+        reopened = self.raw.open().open_graph(self.graph.GetGraphIdentifier(), reopened_runtime)
         self.assertEqual(reopened.GetGraphIdentifier(), self.graph.GetGraphIdentifier())
         slice_, error = reopened.GetSliceForEdge(b'e' * 16)
         self.assertIsNone(error)
@@ -177,8 +174,7 @@ class CoreGraph(unittest.TestCase):
         self.assertIsNone(self.graph.AddEdge(_graph.Graph_Slice(self.source, edge, self.target)))
 
         reopened_runtime = Runtime_Bindings(*self.types)
-        reopened = _graph.Graph_Store(_store_catalog.Store_Catalog(self.raw.open()),
-                                      self.graph.GetGraphIdentifier(), reopened_runtime)
+        reopened = self.raw.open().open_graph(self.graph.GetGraphIdentifier(), reopened_runtime)
         restored_slice, error = reopened.GetSliceForEdge(b'i' * 16)
         self.assertIsNone(error)
         restored = tuple(restored_slice.GetEdge().GetFields())
@@ -261,7 +257,7 @@ class CoreGraph(unittest.TestCase):
         self.assertFalse(self.graph.GetGraphEdges().ContainsEdge(b'r' * 16))
 
     def test_node_and_edge_reads_return_store_errors_through_error_channels(self) -> None:
-        self.graph._store.get = lambda addresses: _store.Unavailable(_store.Unavailability.FAILED)
+        self.graph._store.get = lambda addresses: _store.Unavailable('Failed')
         node, node_error = self.graph.GetGraphNodes().GetNode(b'n' * 16)
         edge, edge_error = self.graph.GetGraphEdges().GetEdge(b'e' * 16)
         self.assertIsNone(node)

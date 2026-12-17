@@ -1,146 +1,68 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
-TIER = 'unit'
-BUDGET_SECONDS = 60
 import sys
 import unittest
 from importlib import import_module
 from pathlib import Path
-TESTS = Path(__file__).resolve().parent
-TOP = next(p for p in TESTS.parents if p.name == 'memar')
+
+TIER = 'unit'
+BUDGET_SECONDS = 60
+TOP = next(p for p in Path(__file__).resolve().parents if p.name == 'memar')
 if str(TOP) not in sys.path:
     sys.path.insert(0, str(TOP))
-store = import_module('modules.computer.memory.store.protocol.store')
 volatile = import_module('modules.computer.memory.volatile.volatile')
-catalog_module = import_module('modules.computer.memory.store.catalog')
-Store_Catalog = catalog_module.Store_Catalog
-CatalogLimitInvalid = catalog_module.CatalogLimitInvalid
-CatalogStale = catalog_module.CatalogStale
+catalog = import_module('modules.math.graph.catalog')
+listing = import_module('modules.math.graph.services.list-graphs.list_graphs')
 
-class Adapter_Without_Store_Identity:
 
-    def __init__(self, inner) -> None:
-        self._inner = inner
-        self.parameters = inner.parameters
-        self.limits = inner.limits
-        self.capabilities = inner.capabilities
-
-    def get(self, addresses):
-        return self._inner.get(addresses)
-
-    def list(self, *args, **kwargs):
-        return self._inner.list(*args, **kwargs)
-
-    def batch(self, *args, **kwargs):
-        return self._inner.batch(*args, **kwargs)
-
-    def state(self):
-        return self._inner.state()
-
-    def changes(self, since):
-        return self._inner.changes(since)
-
-    def stats(self):
-        return self._inner.stats()
-
-class StoreIdentity(unittest.TestCase):
-
-    def test_identifier_is_assigned_once_and_recovered_by_an_open_of_the_same_store(self) -> None:
+class GraphCatalogPagination(unittest.TestCase):
+    def test_identity_is_persisted_across_reopened_bindings(self) -> None:
         raw = volatile.Volatile()
-        first = Store_Catalog(Adapter_Without_Store_Identity(raw))
-        reopened = Store_Catalog(Adapter_Without_Store_Identity(raw.open()))
-        self.assertEqual(first.get_store_identifier(), reopened.get_store_identifier())
-        self.assertEqual(len(first.get_store_identifier()), 16)
+        first = catalog.Graph_Catalog.from_engine(raw._memory)
+        reopened = catalog.Graph_Catalog.from_engine(raw.open()._memory)
+        self.assertEqual(first.source_identifier(), reopened.source_identifier())
+        self.assertEqual(len(first.source_identifier()), 16)
 
-    def test_new_volatile_store_gets_its_own_identifier(self) -> None:
-        first = Store_Catalog(volatile.Volatile())
-        second = Store_Catalog(volatile.Volatile())
-        self.assertNotEqual(first.get_store_identifier(), second.get_store_identifier())
-
-    def test_volatile_store_exposes_identity_stable_across_its_open_views(self) -> None:
+    def test_changes_during_page_assembly_discard_the_page(self) -> None:
         raw = volatile.Volatile()
-        self.assertEqual(raw.get_store_identifier(), raw.open().get_store_identifier())
-        self.assertNotEqual(raw.get_store_identifier(), volatile.Volatile().get_store_identifier())
+        held = catalog.Graph_Catalog.from_engine(raw._memory)
+        held.register_graph(b'a' * 16)
+        original = held._store.list
 
-    def test_reserved_metadata_addresses_are_not_caller_accessible(self) -> None:
-        catalog = Store_Catalog(volatile.Volatile())
-        address = b'\x00memar/application-value'
-        self.assertIsInstance(catalog.get((address,)), store.Refused)
-        self.assertIsInstance(catalog.batch((), ((address, b'value'),)), store.Refused)
-
-    def test_reserved_metadata_is_hidden_from_caller_list_and_changes(self) -> None:
-        catalog = Store_Catalog(volatile.Volatile())
-        state = catalog.state()
-        graph_id = bytes([0x2a]) * 16
-        catalog.register_graph(graph_id)
-        self.assertEqual(catalog.list(), ())
-        self.assertEqual(catalog.changes(state), ())
-
-class GraphCatalog(unittest.TestCase):
-
-    def setUp(self) -> None:
-        self.catalog = Store_Catalog(volatile.Volatile())
-        self.store_id = self.catalog.get_store_identifier()
-        self.graph_ids = tuple(bytes([0x20 + i]) * 16 for i in range(5))
-
-    def test_graph_identifiers_are_sorted_and_page_without_overlap(self) -> None:
-        for identifier in reversed(self.graph_ids):
-            self.catalog.register_graph(identifier)
-        first = self.catalog.list_graphs_by_store(self.store_id, 2)
-        second = self.catalog.list_graphs_by_store(self.store_id, 2, first.next_cursor)
-        third = self.catalog.list_graphs_by_store(self.store_id, 2, second.next_cursor)
-        self.assertEqual(first.graph_identifiers, self.graph_ids[:2])
-        self.assertEqual(second.graph_identifiers, self.graph_ids[2:4])
-        self.assertEqual(third.graph_identifiers, self.graph_ids[4:])
-        self.assertIsNone(third.next_cursor)
-        self.assertEqual(first.revision, second.revision)
-
-    def test_catalog_change_rejects_a_continuation(self) -> None:
-        for identifier in self.graph_ids[:3]:
-            self.catalog.register_graph(identifier)
-        first = self.catalog.list_graphs_by_store(self.store_id, 1)
-        self.catalog.register_graph(self.graph_ids[3])
-        with self.assertRaises(CatalogStale):
-            self.catalog.list_graphs_by_store(self.store_id, 1, first.next_cursor)
-
-    def test_catalog_change_during_page_assembly_discards_the_page(self) -> None:
-        self.catalog.register_graph(self.graph_ids[0])
-        raw = self.catalog._store
-        original_list = raw.list
-
-        def mutate_after_list(*args, **kwargs):
-            result = original_list(*args, **kwargs)
-            self.catalog.register_graph(self.graph_ids[1])
+        def change(*args, **kwargs):
+            result = original(*args, **kwargs)
+            held.register_graph(b'b' * 16)
             return result
 
-        raw.list = mutate_after_list
-        with self.assertRaises(CatalogStale):
-            self.catalog.list_graphs_by_store(self.store_id, 1)
+        held._store.list = change
+        page, error = listing.List_Graphs(held, b'scope').Invoke(listing.List_Graphs_Request(1))
+        self.assertIsNone(page)
+        self.assertEqual(error.reason.code, 'QueryStale')
 
-    def test_cursor_cannot_be_reused_for_a_different_store(self) -> None:
-        for identifier in self.graph_ids[:2]:
-            self.catalog.register_graph(identifier)
-        first = self.catalog.list_graphs_by_store(self.store_id, 1)
-        other = Store_Catalog(volatile.Volatile())
-        with self.assertRaises(CatalogStale):
-            other.list_graphs_by_store(other.get_store_identifier(), 1, first.next_cursor)
+    def test_cursor_cannot_be_reused_for_another_source(self) -> None:
+        first = catalog.Graph_Catalog.from_engine(volatile.Volatile()._memory)
+        first.register_graph(b'a' * 16)
+        first.register_graph(b'b' * 16)
+        page, error = listing.List_Graphs(first, b'scope').Invoke(listing.List_Graphs_Request(1))
+        self.assertIsNone(error)
+        other = catalog.Graph_Catalog.from_engine(volatile.Volatile()._memory)
+        response, error = listing.List_Graphs(other, b'scope').Invoke(listing.List_Graphs_Request(1, page.next_cursor))
+        self.assertIsNone(response)
+        self.assertEqual(error.reason.code, 'QueryStale')
 
-    def test_page_limit_is_bounded(self) -> None:
-        for limit in (0, 257):
-            with self.subTest(limit=limit), self.assertRaises(CatalogLimitInvalid):
-                self.catalog.list_graphs_by_store(self.store_id, limit)
-
-    def test_graph_identifier_with_ff_prefix_is_not_excluded_by_the_range_bound(self) -> None:
+    def test_high_identifier_is_included(self) -> None:
+        held = catalog.Graph_Catalog.from_engine(volatile.Volatile()._memory)
         identifier = b'\xff' + bytes(15)
-        self.catalog.register_graph(identifier)
-        page = self.catalog.list_graphs_by_store(self.store_id, 1)
-        self.assertEqual(page.graph_identifiers, (identifier,))
+        held.register_graph(identifier)
+        self.assertEqual(held.identifiers_after(None, 1), (identifier,))
 
-    def test_registration_refuses_a_store_without_atomic_batches(self) -> None:
-        non_atomic = Store_Catalog(volatile.Volatile(atomic_batch=False))
-        with self.assertRaises(catalog_module.CatalogUnavailable):
-            non_atomic.register_graph(self.graph_ids[0])
+    def test_registration_requires_atomic_batches(self) -> None:
+        class NonAtomic:
+            capabilities = frozenset()
+        with self.assertRaises(ValueError):
+            catalog.Graph_Catalog.from_engine(NonAtomic())
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -8,7 +8,7 @@ import struct
 from typing import Any, Iterable
 from importlib import import_module
 
-_store = import_module('modules.computer.memory.store.protocol.store')
+_store = import_module('modules.math.graph._entries')
 ABSENT = _store.ABSENT
 Committed = _store.Committed
 Conflict = _store.Conflict
@@ -128,13 +128,19 @@ class Graph_Store:
         if runtime_bindings is None or not all((callable(getattr(runtime_bindings, name, None)) or callable(getattr(runtime_bindings, alt, None))
                                                  for name, alt in (('resolve_type', 'ResolveType'), ('new_field', 'NewField'), ('get_write_codec', 'GetWriteCodec'), ('get_read_codec', 'GetReadCodec')))):
             raise Graph_Error('RuntimeBindingsUnavailable')
-        if _store.Capability.ATOMIC_BATCH not in store.capabilities or not store.parameters.compare_and_write:
-            raise Graph_Error('StoreNeedsAtomicBatch')
+        if not isinstance(store, _store.Graph_Entries):
+            raise Graph_Error('GraphPersistenceUnavailable', 'a bound Graph persistence is required')
         self._store = store
         self._graph_identifier = graph_identifier
         self._runtime = runtime_bindings
         self._prefix = _GRAPH_ADDRESS_PREFIX + graph_identifier + b'/'
         self._upper = _successor(self._prefix)
+
+    @classmethod
+    def from_engine(cls, engine: Any, graph_identifier: bytes, runtime_bindings: Any) -> Graph_Store:
+        cls._check_identifier(graph_identifier, 'Graph_Identifier')
+        entries = _store.Graph_Entries(engine, _GRAPH_ADDRESS_PREFIX + graph_identifier + b'/')
+        return cls(entries, graph_identifier, runtime_bindings)
 
     @staticmethod
     def _check_identifier(identifier: bytes, name: str) -> None:
@@ -256,8 +262,6 @@ class Graph_Store:
 
     def _commit(self, extra_expect: Iterable[tuple[bytes, Any]], writes: Iterable[tuple[bytes, bytes]],
                 expected_revision: bytes | None | object=_MISSING) -> Graph_Error | None:
-        if _store.Capability.ATOMIC_BATCH not in self._store.capabilities:
-            return Graph_Error('StoreNeedsAtomicBatch')
         extra = dict(extra_expect)
         write_values = tuple(writes)
         revision, current_revision_value = self._revision()

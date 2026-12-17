@@ -5,6 +5,7 @@ TIER = 'unit'
 BUDGET_SECONDS = 60
 import sys
 import unittest
+import uuid
 from unittest import mock
 from importlib import import_module
 from pathlib import Path
@@ -14,15 +15,14 @@ if str(TOP) not in sys.path:
     sys.path.insert(0, str(TOP))
 _graph_tests = import_module('modules.math.graph.tests.core_graph')
 _graph = import_module('modules.math.graph.graph')
-_store_catalog = import_module('modules.computer.memory.store.catalog')
 _volatile = import_module('modules.computer.memory.volatile.volatile')
 _spelling = import_module('modules.identity.identifier.spelling')
 _type_is = import_module('modules.math.type.labels.type_is')
 _classifies = import_module('modules.math.type.labels.classifies')
 _service = import_module('modules.math.type.services.list-identifiers-by-type-is.list_identifiers_by_type_is')
 
-TYPE_IS = _spelling.parse(_type_is.Label_Type_Is.id)
-CLASSIFIES = _spelling.parse(_classifies.Label_Classifies.id)
+TYPE_IS = uuid.UUID(_type_is.Label_Type_Is.id).bytes
+CLASSIFIES = uuid.UUID(_classifies.Label_Classifies.id).bytes
 
 
 class ListIdentifiersByTypeIs(unittest.TestCase):
@@ -32,8 +32,8 @@ class ListIdentifiersByTypeIs(unittest.TestCase):
         self.type_is_type = _graph_tests.Type_Value(TYPE_IS)
         self.classifies_type = _graph_tests.Type_Value(CLASSIFIES)
         raw = _volatile.Volatile()
-        self.graph = _graph.Graph_Store(
-            _store_catalog.Store_Catalog(raw), b'g' * 16,
+        self.graph = raw.open_graph(
+            b'g' * 16,
             _graph_tests.Runtime_Bindings(self.node_type, self.type_is_type, self.classifies_type),
         )
         self.nodes = {}
@@ -141,12 +141,10 @@ class ListIdentifiersByTypeIs(unittest.TestCase):
     def test_type_service_is_registered_with_a_graph_opener(self) -> None:
         close_calls = []
         self.graph.close = lambda: close_calls.append(True)
-        composition = import_module('modules.process.service.composition')
-        composition.reset_for_tests()
-        self.addCleanup(composition.reset_for_tests)
+        composition = import_module('modules.process.service.services.register-service.composition')
+        registry = composition.Registry()
         register_type = import_module('modules.math.type.services.register_services').register_services
-        with mock.patch.object(composition, 'register_defaults', side_effect=lambda services, graph_opener: register_type(services, graph_opener)):
-            registry = composition.process_services(graph_opener=lambda graph_identifier: self.graph)
+        register_type(registry, graph_opener=lambda graph_identifier: self.graph)
         service = registry.get_by_id(_service.SERVICE_IDENTIFIER)
         self.assertIsInstance(service, _service.List_Identifiers_By_Type_Is)
         page, error = service.Invoke(self._request(self.type_id, 2))

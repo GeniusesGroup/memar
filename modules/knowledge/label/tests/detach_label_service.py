@@ -24,7 +24,6 @@ detach_service = import_module('modules-plugable.knowledge.label.services.detach
 faces = import_module('modules-plugable.knowledge.label.services.register_services')
 composition = import_module('modules.process.service.services.register-service.composition')
 Volatile = _m_volatile.Volatile
-Graph_Store = _m_graph.Graph_Store
 Graph_PutEdge = _m_graph.Graph_PutEdge
 Graph_ListSidesQuery = _m_graph.Graph_ListSidesQuery
 LAYOUT_COMPACT = _m_graph.LAYOUT_COMPACT
@@ -53,17 +52,19 @@ class Counting(Volatile):
     def __init__(self) -> None:
         super().__init__()
         self.batches = 0
+        commit = self._memory.commit
 
-    def batch(self, expect, write):
-        self.batches += 1
-        return super().batch(expect, write)
+        def counted(snapshot, writes):
+            self.batches += 1
+            return commit(snapshot, writes)
+        self._memory.commit = counted
 
 
 class Fixture(unittest.TestCase):
 
     def setUp(self) -> None:
         self.volatile = Counting()
-        self.graph = Graph_Store(self.volatile, LAYOUT_COMPACT)
+        self.graph = self.volatile.open_legacy_graph(LAYOUT_COMPACT)
         self.opened = []
         allow = import_module('modules-plugable.knowledge.label.services.allow-label.allow-label').allow
         for label_id in (PROBE_ID, OTHER_ID):

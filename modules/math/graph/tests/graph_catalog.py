@@ -1,43 +1,57 @@
 #!/usr/bin/env python3
 # For license and copyright information please see the LEGAL file in the code repository
 from __future__ import annotations
-TIER = 'unit'
-BUDGET_SECONDS = 60
 import sys
 import unittest
 from importlib import import_module
 from pathlib import Path
-TESTS = Path(__file__).resolve().parent
-TOP = next(p for p in TESTS.parents if p.name == 'memar')
+
+TIER = 'unit'
+BUDGET_SECONDS = 60
+TOP = next(p for p in Path(__file__).resolve().parents if p.name == 'memar')
 if str(TOP) not in sys.path:
     sys.path.insert(0, str(TOP))
 _volatile = import_module('modules.computer.memory.volatile.volatile')
-_catalog = import_module('modules.computer.memory.store.catalog')
-_service = import_module('modules.computer.memory.store.services.list-graphs-by-store.list_graphs_by_store')
+_catalog = import_module('modules.math.graph.catalog')
+_listing = import_module('modules.math.graph.services.list-graphs.list_graphs')
 
-class ListGraphsByStore(unittest.TestCase):
+
+class GraphCatalog(unittest.TestCase):
 
     def setUp(self) -> None:
-        self.store = _catalog.Store_Catalog(_volatile.Volatile())
-        self.store_identifier = self.store.get_store_identifier()
-        self.graph_ids = (bytes([0x31]) * 16, bytes([0x32]) * 16, bytes([0x33]) * 16)
+        raw = _volatile.Volatile()
+        self.catalog = _catalog.Graph_Catalog.from_engine(raw._memory)
+        self.graph_ids = tuple(bytes([n]) * 16 for n in (0x31, 0x32, 0x33))
         for identifier in self.graph_ids:
-            self.store.register_graph(identifier)
-        self.service = _service.List_Graphs_By_Store(self.store)
+            self.catalog.register_graph(identifier)
+        self.service = _listing.List_Graphs(self.catalog, b'authorized-scope')
 
-    def test_do_returns_a_bounded_page_with_revision_and_next_cursor(self) -> None:
-        request = _service.List_Graphs_By_Store_Request(self.store_identifier, 2)
-        response, error = self.service.Do(request)
+    def test_listing_accepts_a_changed_limit_on_continuation(self) -> None:
+        first, error = self.service.Invoke(_listing.List_Graphs_Request(1))
         self.assertIsNone(error)
-        self.assertEqual(response.graph_identifiers, self.graph_ids[:2])
-        self.assertIsInstance(response.revision, bytes)
-        self.assertIsInstance(response.next_cursor, bytes)
+        self.assertEqual(first.graph_identifiers, self.graph_ids[:1])
+        second, error = self.service.Invoke(_listing.List_Graphs_Request(2, first.next_cursor))
+        self.assertIsNone(error)
+        self.assertEqual(second.graph_identifiers, self.graph_ids[1:])
+        self.assertIsNone(second.next_cursor)
 
-    def test_do_keeps_invalid_limit_on_the_error_channel(self) -> None:
-        request = _service.List_Graphs_By_Store_Request(self.store_identifier, 0)
-        response, error = self.service.Do(request)
-        self.assertIsNone(response)
-        self.assertIsInstance(error, _service.List_Graphs_By_Store_Handler_Error)
+    def test_listing_rejects_an_invalid_limit(self) -> None:
+        page, error = self.service.Invoke(_listing.List_Graphs_Request(0))
+        self.assertIsNone(page)
+        self.assertEqual(error.reason.code, 'QueryLimitInvalid')
+
+    def test_cursor_is_bound_to_scope_and_revision(self) -> None:
+        first, error = self.service.Invoke(_listing.List_Graphs_Request(1))
+        self.assertIsNone(error)
+        other = _listing.List_Graphs(self.catalog, b'other-scope')
+        page, error = other.Invoke(_listing.List_Graphs_Request(1, first.next_cursor))
+        self.assertIsNone(page)
+        self.assertEqual(error.reason.code, 'QueryStale')
+        self.catalog.register_graph(b'z' * 16)
+        page, error = self.service.Invoke(_listing.List_Graphs_Request(1, first.next_cursor))
+        self.assertIsNone(page)
+        self.assertEqual(error.reason.code, 'QueryStale')
+
 
 if __name__ == '__main__':
     unittest.main()

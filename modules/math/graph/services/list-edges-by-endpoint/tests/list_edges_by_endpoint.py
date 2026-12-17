@@ -13,8 +13,7 @@ TOP = next(p for p in TESTS.parents if p.name == 'memar')
 if str(TOP) not in sys.path:
     sys.path.insert(0, str(TOP))
 _volatile = import_module('modules.computer.memory.volatile.volatile')
-_store_catalog = import_module('modules.computer.memory.store.catalog')
-_store_protocol = import_module('modules.computer.memory.store.protocol.store')
+_store_protocol = import_module('modules.math.graph._entries')
 _graph = import_module('modules.math.graph.graph')
 _core_tests = import_module('modules.math.graph.tests.core_graph')
 _service = import_module('modules.math.graph.services.list-edges-by-endpoint.list_edges_by_endpoint')
@@ -25,7 +24,7 @@ class ListEdgesByEndpoint(unittest.TestCase):
         self.raw = _volatile.Volatile()
         self.types = (_core_tests.Type_Value(b't' * 16), _core_tests.Type_Value(b'u' * 16))
         self.runtime = _core_tests.Runtime_Bindings(*self.types)
-        self.graph = _graph.Graph_Store(_store_catalog.Store_Catalog(self.raw), b'g' * 16, self.runtime)
+        self.graph = self.raw.open_graph(b'g' * 16, self.runtime)
         self.source = _graph.Graph_Node(self.types[0], b'n' * 16)
         self.target = _graph.Graph_Node(self.types[0], b'm' * 16)
         self.third = _graph.Graph_Node(self.types[0], b'o' * 16)
@@ -83,11 +82,11 @@ class ListEdgesByEndpoint(unittest.TestCase):
 
     def _corrupt_edge_record(self, identifier: bytes, field: str, value: str) -> None:
         address = self.graph._edge_key(identifier)
-        held = self.raw.get((address,))[0]
+        held = self.graph._store.get((address,))[0]
         self.assertIsInstance(held, _store_protocol.Found)
         record = json.loads(held.value)
         record[field] = value
-        answer = self.raw.batch(
+        answer = self.graph._store.batch(
             ((address, _store_protocol.token(held.value)),),
             ((address, json.dumps(record, separators=(',', ':'), sort_keys=True).encode('utf-8'),),),
         )
