@@ -14,5 +14,5 @@ tp Summary mt (Language_Has_Sign_Relation) () (str) {
 }
 
 tp Overview mt (Language_Has_Sign_Relation) () (str) {
-    CharacterRun_From.FromCharacterRun("This relation records that a Sign is available under a particular Language's conventions. Sign remains independently identified and may relate to more than one Language. Read large relation sets through Graph's bounded edge-list service; they are not embedded in Language values.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("This relation records that a Sign is available under a particular Language's conventions. Sign remains independently identified and may relate to more than one Language. The relation carries domain identifiers. Graph-backed storage requires an explicit graph binding and identity mapping.")(str, VoidError)
 }

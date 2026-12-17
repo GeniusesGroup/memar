@@ -14,5 +14,5 @@ tp Summary mt (Language_Uses_Convention_Relation) () (str) {
 }
 
 tp Overview mt (Language_Uses_Convention_Relation) () (str) {
-    CharacterRun_From.FromCharacterRun("The relation says that one Convention applies within one Language. Convention remains independently identified. Read large relation sets through Graph's bounded edge-list service; they are not embedded in Language values.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("The relation says that one Convention applies within one Language. Convention remains independently identified. The relation carries domain identifiers. Graph-backed storage requires an explicit graph binding and identity mapping.")(str, VoidError)
 }
