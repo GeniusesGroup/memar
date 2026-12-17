@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Service in "modules/process/service/protocol/service.kh"
+tp Observer_Request_Get_Work_Unit in "modules/process/scheduler/services/get-work-unit/protocol/request.observers.kh"
+tp Observer_Response_Get_Work_Unit in "modules/process/scheduler/services/get-work-unit/protocol/response.observers.kh"
+
+tp Get_Work_Unit ab {
+    Service
+    Observer_Request_Get_Work_Unit
+    Observer_Response_Get_Work_Unit
+}

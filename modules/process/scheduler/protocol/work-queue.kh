@@ -1,16 +1,13 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Execution in "modules/process/scheduler/protocol/execution.kh"
-tp Execution_Assignment in "modules/process/scheduler/protocol/execution-assignment.kh"
+tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
+tp Work_Assignment in "modules/process/scheduler/protocol/work-assignment.kh"
 tp Worker in "modules/process/scheduler/protocol/worker.kh"
-tp Weight in "modules/process/scheduler/protocol/weight.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Work_Queue ab
-// Admit a ready execution once. Duplicate membership is rejected or has no effect.
-// An execution belongs to one scheduler and cannot be queued or assigned twice.
-tp EnqueueExecution mt (Work_Queue) (Execution, Weight) (Error)
-// Atomically remove a compatible ready execution and assign exclusive ownership
-// to the worker. Equal weights preserve arrival order. Found=false has no claim.
-tp TakeExecution mt (Work_Queue) (Worker) (Execution_Assignment, Boolean, Error)
+// Each unit is admitted once. Selection follows the configured policy.
+tp EnqueueWork mt (Work_Queue) (Work_Unit) (Error)
+// Atomically claim eligible work for the worker. Found=false has no claim.
+tp TakeWork mt (Work_Queue) (Worker) (Work_Assignment, Boolean, Error)

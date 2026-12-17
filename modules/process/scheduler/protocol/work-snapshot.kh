@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Observer_Work_UnitID in "modules/process/scheduler/protocol/work-unit-id.observers.kh"
+tp Observer_Work_State in "modules/process/scheduler/protocol/work-state.observers.kh"
+tp Observer_Weight in "modules/process/scheduler/protocol/weight.observers.kh"
+tp Worker_ID in "modules/process/scheduler/protocol/worker-id.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+// A coherent observation of one registered unit.
+tp Work_Snapshot ab {
+    Observer_Work_UnitID
+    Observer_Work_State
+    Observer_Weight
+}
+tp GetAssignedWorkerID mt (Work_Snapshot) () (Worker_ID, bool)

@@ -2,7 +2,7 @@
 
 tp Observer_Weight in "modules/process/scheduler/protocol/weight.observers.kh"
 
-// Importance supplies the weight used when scheduling a Service invocation.
+// Importance supplies the weight of work. Scheduling policies decide how to use it.
 tp Importance ab {
 
 	Observer_Weight

@@ -1,17 +1,19 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Duration in "modules/time/duration/protocol/duration.kh"
-tp Observer_ThreadID in "modules/process/scheduler/thread/protocol/id.observers.kh"
-tp Thread_Status in "modules/process/scheduler/thread/protocol/thread-status.kh"
-tp Thread_WaitReason in "modules/process/scheduler/thread/protocol/wait-reason.kh"
+tp Observer_ThreadID in "modules/computer/hardware/cpu/thread/protocol/id.observers.kh"
+tp Thread_Status in "modules/computer/hardware/cpu/thread/protocol/thread-status.kh"
+tp Thread_WaitReason in "modules/computer/hardware/cpu/thread/protocol/wait-reason.kh"
+tp Process in "modules/computer/hardware/cpu/process/process.kh"
 
-// A logical thread identifies an execution context across worker assignments.
-// It may run on different hardware logical processors. Its identity is not a worker ID.
+// A CPU thread belongs to a process and may move between logical processors.
+// Its identity is independent of the worker currently advancing it.
 tp Thread ab {
     Observer_ThreadID
 }
 
 tp GetThreadStatus mt (Thread) () (Thread_Status)
+tp GetProcess mt (Thread) () (Process)
 tp Sleep mt (Thread) (Duration) ()
 // Yield the active thread and retain the reason for suspension or rescheduling.
 tp Yield mt (Thread) (Thread_WaitReason) ()

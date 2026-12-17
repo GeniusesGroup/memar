@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Worker in "modules/process/scheduler/protocol/worker.kh"
+tp Scheduling_Key in "modules/process/scheduler/protocol/scheduling-key.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+// Optional policy. A missing key imposes no keyed exclusion.
+tp Scheduling_Policy ab
+tp AllowsWorker mt (Scheduling_Policy) (Worker) (Boolean)
+tp GetSchedulingKey mt (Scheduling_Policy) () (Scheduling_Key, Boolean)
+// When true, preserve submission order for the key across suspension.
+tp PreservesKeyOrder mt (Scheduling_Policy) () (Boolean)

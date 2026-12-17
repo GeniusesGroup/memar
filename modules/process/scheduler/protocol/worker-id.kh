@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// Identifies one worker within its scheduler.
+tp bool in "modules/math/boolean/primitive/bool.kh"
+tp Worker_ID ab
+tp IsSameWorkerID mt (Worker_ID) (Worker_ID) (bool)

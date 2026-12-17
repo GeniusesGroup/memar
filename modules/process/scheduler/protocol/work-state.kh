@@ -1,0 +1,17 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+// State observed by the scheduler. InFlight retains the worker and any
+// exclusion key until completion confirms that resource access has ended.
+tp Work_State ab
+tp IsRegistered mt (Work_State) () (bool)
+tp IsReady mt (Work_State) () (bool)
+tp IsAssigned mt (Work_State) () (bool)
+tp IsRunning mt (Work_State) () (bool)
+tp IsWaiting mt (Work_State) () (bool)
+tp IsInFlight mt (Work_State) () (bool)
+tp IsCompleted mt (Work_State) () (bool)
+tp IsFailed mt (Work_State) () (bool)
+tp IsCancelled mt (Work_State) () (bool)
+tp IsIndeterminate mt (Work_State) () (bool)

@@ -1,29 +1,31 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
-tp Execution in "modules/process/scheduler/protocol/execution.kh"
+tp Scheduler_ID in "modules/process/scheduler/protocol/scheduler-id.kh"
+tp Work_Unit_ID in "modules/process/scheduler/protocol/work-unit-id.kh"
+tp Scheduling_Policy in "modules/process/scheduler/protocol/scheduling-policy.kh"
 tp Worker in "modules/process/scheduler/protocol/worker.kh"
-tp Preemptive_Worker in "modules/process/scheduler/protocol/preemptive-worker.kh"
-tp Time_Slice in "modules/process/scheduler/protocol/time-slice.kh"
-tp Weight in "modules/process/scheduler/protocol/weight.kh"
+tp Worker_ID in "modules/process/scheduler/protocol/worker-id.kh"
 tp Deadline in "modules/process/scheduler/protocol/deadline.kh"
 tp Timeout in "modules/process/scheduler/protocol/timeout.kh"
+tp Time_Slice in "modules/process/scheduler/protocol/time-slice.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Scheduler ab
-// Create one fresh execution per submission and queue it once. The call
-// returns a handle without waiting for completion. No new thread is implied.
-tp SubmitWork mt (Scheduler) (Work_Unit, Weight) (Execution, Error)
-// Validate and capture the supplied bounds for this submission. Unset bounds
-// impose no limit. Later changes to the supplied values have no effect.
-tp SubmitBoundedWork mt (Scheduler) (Work_Unit, Weight, Deadline, Timeout) (Execution, Error)
-// Run one ready execution on a worker capable of bounded suspension.
-tp RunNext mt (Scheduler) (Preemptive_Worker, Time_Slice) (Boolean, Error)
-// Cooperative execution can exceed the slice until a safe point.
-tp RunNextCooperatively mt (Scheduler) (Worker, Time_Slice) (Boolean, Error)
-// While active, the scheduler observes all waiting conditions by notification
-// or periodic rechecking, even when no work is ready. Atomically make a
-// waiting execution ready and enqueue it once its latched signal is observed.
-// Repeated or concurrent calls have no effect after the first transition.
-tp ReconsiderExecution mt (Scheduler) (Execution) (Error)
+tp GetSchedulerID mt (Scheduler) () (Scheduler_ID)
+tp RegisterWorker mt (Scheduler) (Worker) (Error)
+tp UnregisterWorker mt (Scheduler) (Worker_ID) (Error)
+// Register without queuing. Submission also registers an unregistered unit.
+// A unit can be submitted only once.
+tp RegisterWork mt (Scheduler) (Work_Unit) (Work_Unit_ID, Error)
+tp SubmitWork mt (Scheduler) (Work_Unit) (Work_Unit_ID, Error)
+tp SubmitWithPolicy mt (Scheduler) (Work_Unit, Scheduling_Policy) (Work_Unit_ID, Error)
+// Bounds apply to this submission. Unset bounds impose no limit.
+tp SubmitBoundedWork mt (Scheduler) (Work_Unit, Scheduling_Policy, Deadline, Timeout) (Work_Unit_ID, Error)
+// Request cancellation. Resource ownership remains until stopping is confirmed.
+tp RequestCancellation mt (Scheduler) (Work_Unit_ID) (Error)
+// A worker can take only eligible work. Assignment and exclusion are atomic.
+tp RunNext mt (Scheduler) (Worker, Time_Slice) (Boolean, Error)
+// Reconsider a latched wait or confirmed device completion once.
+tp ReconsiderWork mt (Scheduler) (Work_Unit_ID) (Error)

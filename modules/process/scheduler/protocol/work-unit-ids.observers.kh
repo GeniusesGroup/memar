@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Work_Unit_IDs in "modules/process/scheduler/protocol/work-unit-ids.kh"
+
+tp Observer_Work_UnitIDs ab
+tp GetWorkUnitIDs mt (Observer_Work_UnitIDs) () (Work_Unit_IDs)

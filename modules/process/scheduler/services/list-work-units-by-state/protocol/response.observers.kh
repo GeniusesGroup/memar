@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp List_Work_Units_By_State_Response in "modules/process/scheduler/services/list-work-units-by-state/protocol/response.kh"
+
+tp Observer_Response_List_Work_Units_By_State ab
+tp GetResponse mt (Observer_Response_List_Work_Units_By_State) () (value List_Work_Units_By_State_Response)

@@ -1,0 +1,9 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Process_Response in "modules/process/response/protocol/response.kh"
+tp Observer_Worker_Snapshot in "modules/process/scheduler/protocol/worker-snapshot.observers.kh"
+
+tp Get_Worker_Response ab {
+    Process_Response
+    Observer_Worker_Snapshot
+}

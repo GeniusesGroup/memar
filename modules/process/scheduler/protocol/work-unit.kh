@@ -1,8 +1,30 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Execution in "modules/process/scheduler/protocol/execution.kh"
+tp Importance in "modules/process/scheduler/protocol/importance.kh"
+tp Observer_Work_UnitID in "modules/process/scheduler/protocol/work-unit-id.observers.kh"
+tp Scheduler_ID in "modules/process/scheduler/protocol/scheduler-id.kh"
+tp Worker_ID in "modules/process/scheduler/protocol/worker-id.kh"
+tp Work_Assignment in "modules/process/scheduler/protocol/work-assignment.kh"
+tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
+tp Wait_Condition in "modules/process/scheduler/protocol/wait-condition.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
-// Reusable work. Each call creates an independent execution.
-tp Work_Unit ab
-tp CreateExecution mt (Work_Unit) () (Execution, Error)
+// One invocation with its own progress. A submitted unit cannot be submitted again.
+tp Work_Unit ab {
+    Importance
+    Observer_Work_UnitID
+}
+
+// Atomically bind to one scheduler. An unbound Service prototype refuses.
+// Rebinding to another scheduler is refused. Repeating the same binding is safe.
+tp RegisterWithScheduler mt (Work_Unit) (Scheduler_ID) (Error)
+
+// The worker supplies its own ID. Resume consumes the assignment once for
+// this unit and worker. Return Ready, Waiting, InFlight, Completed, Cancelled
+// or Failed. The continuation and result belong to this unit. A rejected
+// assignment returns an error without changing the unit.
+tp Resume mt (Work_Unit) (Work_Assignment, Worker_ID) (Work_State, Error)
+// Valid in Waiting or InFlight. A signal remains observable until reconsidered.
+tp GetWaitCondition mt (Work_Unit) () (Wait_Condition, Error)
+// Valid in Failed. Worker failure is reported separately by RunSlice.
+tp GetWorkFailure mt (Work_Unit) () (Error)

@@ -2,7 +2,7 @@
 
 tp Event in "modules/process/event/protocol/event.kh"
 tp Stack_Trace in "modules/process/diagnostics/protocol/stack-trace.kh"
-tp Observer_ThreadID in "modules/process/scheduler/thread/protocol/id.observers.kh"
+tp Observer_ThreadID in "modules/computer/hardware/cpu/thread/protocol/id.observers.kh"
 
 // Event is race report event
 tp Race_Event ab {

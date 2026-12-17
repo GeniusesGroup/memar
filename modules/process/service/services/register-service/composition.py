@@ -41,6 +41,9 @@ def process_services() -> Registry:
 
 
 def register_defaults(services: Registry) -> None:
+    from modules.process.service.invocation import service_scheduler
+    observations = import_module("modules.process.scheduler.services.observations")
+    observations.register_services(services, service_scheduler(), observations.authorize_observation)
     import_module('modules.math.type.services.register_services').register_services(services)
     import_module('modules-plugable.process.rule.register_services').register_services(services)
     import_module('modules-plugable.identity.thing.priority.services.register_services').register_services(services)

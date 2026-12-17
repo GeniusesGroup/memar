@@ -1,17 +1,19 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Execution in "modules/process/scheduler/protocol/execution.kh"
-tp Execution_Assignment in "modules/process/scheduler/protocol/execution-assignment.kh"
-tp Execution_State in "modules/process/scheduler/protocol/execution-state.kh"
+tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
+tp Work_Assignment in "modules/process/scheduler/protocol/work-assignment.kh"
+tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
+tp Observer_Worker_ID in "modules/process/scheduler/protocol/worker-id.observers.kh"
 tp Time_Slice in "modules/process/scheduler/protocol/time-slice.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
-// A logical execution resource. It may run different executions over time.
-tp Worker ab
-tp CanExecute mt (Worker) (Execution) (Boolean)
-// Consume a claim bound to this worker exactly once. Return Ready on slice
-// expiry, Waiting on a wait, or a terminal state. Error describes a worker
-// failure. Release the claim only after confirming the execution stopped.
-// If stopping cannot be confirmed, retain ownership and mark Indeterminate.
-tp RunSlice mt (Worker) (Execution_Assignment, Time_Slice) (Execution_State, Error)
+// An execution resource or a schedulable slot on one. CPU and GPU adapters
+// may supply workers with different capabilities.
+tp Worker ab {
+    Observer_Worker_ID
+}
+tp CanRun mt (Worker) (Work_Unit) (Boolean)
+// Run the assigned unit until it yields, completes, or the worker cannot
+// continue. Error denotes a worker failure. An uncertain stop retains ownership.
+tp RunSlice mt (Worker) (Work_Unit, Work_Assignment, Time_Slice) (Work_State, Error)

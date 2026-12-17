@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Work_Unit_ID in "modules/process/scheduler/protocol/work-unit-id.kh"
+tp Worker_ID in "modules/process/scheduler/protocol/worker-id.kh"
+tp Observer_Work_UnitID in "modules/process/scheduler/protocol/work-unit-id.observers.kh"
+tp Observer_Worker_ID in "modules/process/scheduler/protocol/worker-id.observers.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+// Exclusive, single-use permission to resume one unit on one worker.
+tp Work_Assignment ab {
+    Observer_Work_UnitID
+    Observer_Worker_ID
+}
+// Resume consumes the claim atomically. Wrong identities and repeated use
+// return an error without changing the claim.
+tp ConsumeAssignment mt (Work_Assignment) (Work_Unit_ID, Worker_ID) (Error)
+tp IsCancellationRequested mt (Work_Assignment) () (bool)

@@ -1,0 +1,69 @@
+# For license and copyright information please see the LEGAL file in the code repository
+"""Service binding preserves distinct calls, ingress context and nested scheduling."""
+import sys
+import unittest
+from pathlib import Path
+
+BUDGET_SECONDS = 10
+TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
+sys.path.insert(0, str(TOP))
+
+from modules.process.service.invocation import (
+    current_weight, invoke_incoming, service_invocation, service_scheduler,
+)
+from modules.process.scheduler.scheduler import Work_State
+
+
+class Service:
+    def GetWeight(self):
+        return 7
+
+    @service_invocation
+    def Invoke(self, request):
+        return request()
+
+    def HandleIncoming(self, socket, request):
+        return socket, self.Invoke(request)
+
+
+class BindingTests(unittest.TestCase):
+    def test_keyword_only_service_calls_remain_supported(self):
+        class KeywordService(Service):
+            @service_invocation
+            def Invoke(self, *, value):
+                return value
+
+        self.assertEqual(KeywordService().Invoke(value=17), 17)
+
+    def test_incoming_retains_socket_and_delegates_once(self):
+        service = Service()
+        socket = object()
+        seen = []
+
+        def request():
+            scheduler = service_scheduler()
+            page = scheduler.ListWorkUnitsByState(Work_State.Running, 256)
+            seen.append((page.ids, current_weight()))
+            return 42
+
+        self.assertEqual(invoke_incoming(service, socket, request), (socket, 42))
+        self.assertEqual(len(seen[0][0]), 1)
+        self.assertEqual(seen[0][1], 7)
+
+    def test_nested_same_service_and_request_are_distinct(self):
+        service = Service()
+        counts = []
+
+        def request():
+            page = service_scheduler().ListWorkUnitsByState(Work_State.Running, 256)
+            counts.append(len(page.ids))
+            if len(counts) == 1:
+                return service.Invoke(request)
+            return "done"
+
+        self.assertEqual(invoke_incoming(service, object(), request)[1], "done")
+        self.assertEqual(counts, [1, 2])
+
+
+if __name__ == "__main__":
+    unittest.main()

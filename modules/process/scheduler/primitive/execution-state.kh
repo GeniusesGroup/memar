@@ -1,5 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Execution_State in "modules/process/scheduler/protocol/execution-state.kh"
-
-tp execution_state vr { Execution_State }

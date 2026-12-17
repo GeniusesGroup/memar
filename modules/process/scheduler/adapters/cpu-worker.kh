@@ -1,0 +1,11 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Worker in "modules/process/scheduler/protocol/worker.kh"
+tp Logical_Processor in "modules/computer/hardware/cpu/protocol/logical-processor.kh"
+
+// A worker whose platform adapter can honor placement on this logical
+// processor for the whole live assignment. Unsupported placement is refused.
+tp CPU_Worker ab {
+    Worker
+}
+tp GetLogicalProcessor mt (CPU_Worker) () (Logical_Processor)

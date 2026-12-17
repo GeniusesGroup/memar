@@ -10,7 +10,7 @@ TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules
 sys.path.insert(0, str(TOP))
 flow = importlib.import_module("modules.process.control-flow.flow")
 from modules.process.scheduler.scheduler import (
-    Execution_Completed, Execution_Failed, Generator_Work_Unit, Generator_Worker, Scheduler,
+    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
 )
 
 
@@ -34,15 +34,18 @@ class FlowTests(unittest.TestCase):
     def setUp(self):
         self.scheduler = Scheduler()
         self.addCleanup(self.scheduler.Close)
-        self.worker = Generator_Worker(clock=iter(range(1000)).__next__)
+        self.worker = Cooperative_Worker("first")
+        self.scheduler.RegisterWorker(self.worker)
 
     def submit(self, body):
-        execution, error = self.scheduler.SubmitWork(Generator_Work_Unit(body), 4)
-        self.assertIsNone(error)
-        return execution
+        unit = Generator_Work_Unit(body, 4, iter(range(1000)).__next__)
+        self.scheduler.SubmitWork(unit)
+        return unit
 
     def step(self, worker=None):
-        return self.scheduler.RunNextCooperatively(worker or self.worker, 1)
+        if worker is not None:
+            self.scheduler.RegisterWorker(worker)
+        return self.scheduler.RunNext(worker or self.worker, 1)
 
     def test_recovery_continues_after_boundary(self):
         seen = []
@@ -63,8 +66,8 @@ class FlowTests(unittest.TestCase):
             seen.append(error)
 
         execution = self.submit(work)
-        self.assertEqual(self.step(), (True, None))
-        self.assertEqual(execution.GetExecutionState(), Execution_Completed)
+        self.assertEqual(self.step(), True)
+        self.assertEqual(execution.GetWorkState(), Work_State.Completed)
         self.assertEqual(seen, [cause, None])
 
     def test_ordinary_error_and_handler_error_are_not_panics(self):
@@ -90,7 +93,7 @@ class FlowTests(unittest.TestCase):
             seen.append((yield from context.WithPanicRecovery(Scope(panic), Handler(recover))))
 
         self.submit(work)
-        self.assertEqual(self.step(), (True, None))
+        self.assertEqual(self.step(), True)
         self.assertEqual(seen, [ordinary, ordinary, handler_error])
 
     def test_handler_panic_reaches_outer_boundary(self):
@@ -118,7 +121,7 @@ class FlowTests(unittest.TestCase):
             yield from context.WithPanicRecovery(Scope(nested), Handler(outer))
 
         self.submit(work)
-        self.assertEqual(self.step(), (True, None))
+        self.assertEqual(self.step(), True)
         self.assertEqual(seen, [first, second])
 
     def test_halt_bypasses_recovery(self):
@@ -137,9 +140,9 @@ class FlowTests(unittest.TestCase):
             yield from context.WithPanicRecovery(Scope(body), Handler(recover))
 
         execution = self.submit(work)
-        self.assertEqual(self.step(), (True, None))
-        self.assertEqual(execution.GetExecutionState(), Execution_Failed)
-        self.assertIsNotNone(execution.GetExecutionFailure())
+        self.assertEqual(self.step(), True)
+        self.assertEqual(execution.GetWorkState(), Work_State.Failed)
+        self.assertIsNotNone(execution.GetWorkFailure())
         self.assertEqual(seen, [])
 
     def test_scope_and_handler_validate_context_before_invocation(self):
@@ -165,8 +168,8 @@ class FlowTests(unittest.TestCase):
             self.assertIsInstance((yield from foreign.WithPanicRecovery(scope, handler)), ValueError)
 
         execution = self.submit(work)
-        self.assertEqual(self.step(), (True, None))
-        self.assertEqual(execution.GetExecutionState(), Execution_Completed)
+        self.assertEqual(self.step(), True)
+        self.assertEqual(execution.GetWorkState(), Work_State.Completed)
         self.assertEqual(seen, [])
 
     def test_boundary_follows_execution_across_workers(self):
@@ -196,12 +199,12 @@ class FlowTests(unittest.TestCase):
 
         one = self.submit(first)
         two = self.submit(second)
-        self.assertEqual(self.step(), (True, None))
-        self.assertEqual(self.step(), (True, None))
-        self.assertEqual(self.step(Generator_Worker()), (True, None))
-        self.assertEqual(one.GetExecutionState(), Execution_Completed)
-        self.assertEqual(two.GetExecutionState(), Execution_Failed)
-        self.assertIs(two.GetExecutionFailure(), other)
+        self.assertEqual(self.step(), True)
+        self.assertEqual(self.step(), True)
+        self.assertEqual(self.step(Cooperative_Worker("second")), True)
+        self.assertEqual(one.GetWorkState(), Work_State.Completed)
+        self.assertEqual(two.GetWorkState(), Work_State.Failed)
+        self.assertIs(two.GetWorkFailure(), other)
         self.assertEqual(seen, [cause])
 
 

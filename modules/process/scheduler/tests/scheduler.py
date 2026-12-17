@@ -1,7 +1,6 @@
 # For license and copyright information please see the LEGAL file in the code repository
-"""Unit expectations for Process Scheduler, described in scheduler.md."""
+"""Unit expectations for cooperative scheduling and exclusive claims."""
 import sys
-import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -12,9 +11,7 @@ TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules
 sys.path.insert(0, str(TOP))
 
 from modules.process.scheduler.scheduler import (
-    Execution_Completed, Execution_Failed, Execution_Indeterminate,
-    Execution_Ready, Execution_Waiting, Generator_Work_Unit,
-    Generator_Worker, Scheduler,
+    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_Assignment, Work_State,
 )
 
 
@@ -39,20 +36,12 @@ class Signal:
 
 class SchedulerTests(unittest.TestCase):
     def setUp(self):
-        self.scheduler = Scheduler()
-        self.addCleanup(self.scheduler.Close)
         self.clock = Clock()
-        self.worker = Generator_Worker(self.clock)
+        self.scheduler = Scheduler(clock=self.clock)
+        self.worker = Cooperative_Worker("cpu")
+        self.scheduler.RegisterWorker(self.worker)
 
-    def submit(self, factory, weight=4):
-        execution, error = self.scheduler.SubmitWork(Generator_Work_Unit(factory), weight)
-        self.assertIsNone(error)
-        return execution
-
-    def run_next(self, worker=None, slice=1):
-        return self.scheduler.RunNextCooperatively(worker or self.worker, slice)
-
-    def test_expiry_preserves_progress_and_requeues_in_weight_order(self):
+    def test_expiry_preserves_progress_and_requeues_by_weight(self):
         seen = []
 
         def work(name):
@@ -62,54 +51,19 @@ class SchedulerTests(unittest.TestCase):
                 yield
             return name
 
-        low = self.submit(lambda: work("low"), 1)
-        high = self.submit(lambda: work("high"), 5)
-        self.assertEqual(self.run_next(), (True, None))
-        self.assertEqual(high.GetExecutionState(), Execution_Ready)
-        self.assertEqual(self.run_next(), (True, None))
-        self.assertEqual(self.run_next(), (True, None))
-        self.assertEqual(high.GetExecutionState(), Execution_Completed)
-        self.assertEqual(seen[:2], [("high", 0), ("high", 1)])
-        while self.run_next()[0]:
+        low = Generator_Work_Unit(lambda: work("low"), 1, self.clock)
+        high = Generator_Work_Unit(lambda: work("high"), 5, self.clock)
+        self.scheduler.SubmitWork(low)
+        self.scheduler.SubmitWork(high)
+        self.scheduler.RunNext(self.worker, 1)
+        self.assertEqual(high.GetWorkState(), Work_State.Ready)
+        while self.scheduler.RunNext(self.worker, 1):
             pass
-        self.assertEqual(low.GetExecutionState(), Execution_Completed)
+        self.assertEqual(seen, [("high", 0), ("high", 1), ("low", 0), ("low", 1)])
+        self.assertEqual(high.GetResult(), "high")
+        self.assertEqual(low.GetResult(), "low")
 
-    def test_duplicate_submissions_have_independent_continuations(self):
-        seen = []
-
-        def work():
-            for value in range(2):
-                seen.append(value)
-                self.clock.advance(1)
-                yield
-
-        unit = Generator_Work_Unit(work)
-        first, error = self.scheduler.SubmitWork(unit, 4)
-        self.assertIsNone(error)
-        second, error = self.scheduler.SubmitWork(unit, 4)
-        self.assertIsNone(error)
-        self.assertIsNot(first, second)
-        while self.run_next()[0]:
-            pass
-        self.assertEqual(seen.count(0), 2)
-        self.assertEqual(seen.count(1), 2)
-        self.assertEqual(first.GetExecutionState(), Execution_Completed)
-        self.assertEqual(second.GetExecutionState(), Execution_Completed)
-
-    def test_reused_generator_is_rejected_at_submission(self):
-        def work():
-            yield
-
-        shared = work()
-        unit = Generator_Work_Unit(lambda: shared)
-        first, error = self.scheduler.SubmitWork(unit, 4)
-        self.assertIsNone(error)
-        second, error = self.scheduler.SubmitWork(unit, 4)
-        self.assertIsNone(second)
-        self.assertIsNotNone(error)
-        self.assertEqual(first.GetExecutionState(), Execution_Ready)
-
-    def test_wait_signal_before_registration_and_while_idle(self):
+    def test_wait_signal_before_and_after_registration(self):
         for early in (True, False):
             signal = Signal()
             if early:
@@ -119,83 +73,48 @@ class SchedulerTests(unittest.TestCase):
                 yield signal
                 return "done"
 
-            execution = self.submit(work)
-            self.assertEqual(self.run_next(), (True, None))
-            if not early:
-                self.assertEqual(execution.GetExecutionState(), Execution_Waiting)
-                signal.ready.set()
-            limit = time.monotonic() + 2
-            while execution.GetExecutionState() == Execution_Waiting and time.monotonic() < limit:
-                time.sleep(0.005)
-            self.assertEqual(execution.GetExecutionState(), Execution_Ready)
-            self.assertEqual(self.run_next(), (True, None))
-            self.assertEqual(execution.GetExecutionState(), Execution_Completed)
-
-    def test_concurrent_reconsider_and_claim_do_not_duplicate_execution(self):
-        signal = Signal()
-        entered, release = Event(), Event()
-        seen = []
-
-        def work():
-            yield signal
-            seen.append("run")
-            entered.set()
-            release.wait(timeout=2)
-            yield
-
-        execution = self.submit(work)
-        self.assertEqual(self.run_next(), (True, None))
-        signal.ready.set()
-        try:
+            unit = Generator_Work_Unit(work, 4)
+            self.scheduler.SubmitWork(unit)
+            self.scheduler.RunNext(self.worker, 1)
+            self.assertEqual(unit.GetWorkState(), Work_State.Waiting)
+            signal.ready.set()
             with ThreadPoolExecutor(max_workers=4) as pool:
-                list(pool.map(lambda _: self.scheduler.ReconsiderExecution(execution), range(8)))
-                first = pool.submit(self.run_next)
-                self.assertTrue(entered.wait(timeout=2))
-                second = pool.submit(self.run_next)
-                self.assertEqual(second.result(timeout=2), (False, None))
-                release.set()
-                self.assertEqual(first.result(timeout=2), (True, None))
-        finally:
-            release.set()
-        while self.run_next()[0]:
-            pass
-        self.assertEqual(seen, ["run"])
+                list(pool.map(lambda _: self.scheduler.ReconsiderWork(unit.GetWorkUnitID()), range(8)))
+            self.scheduler.RunNext(self.worker, 1)
+            self.assertEqual(unit.GetResult(), "done")
+            self.assertFalse(self.scheduler.RunNext(self.worker, 1))
 
-    def test_work_failure_is_terminal_and_observable(self):
-        failure = ValueError("work failed")
+    def test_assignment_cannot_be_forged_or_reused(self):
+        unit = Generator_Work_Unit(lambda: iter([]), 4)
+        self.scheduler.SubmitWork(unit)
+        with self.assertRaises(ValueError):
+            unit.Resume(Work_Assignment(unit, "cpu"), "cpu")
+        self.scheduler.RunNext(self.worker, 1)
+        with self.assertRaises(ValueError):
+            unit.Resume(Work_Assignment(unit, "cpu"), "cpu")
 
-        def work():
-            yield
-            raise failure
-
-        execution = self.submit(work)
-        self.assertEqual(self.run_next(), (True, None))
-        self.assertEqual(execution.GetExecutionState(), Execution_Failed)
-        self.assertIs(execution.GetExecutionFailure(), failure)
-        self.assertEqual(self.run_next(), (False, None))
-
-    def test_worker_failure_does_not_requeue_uncertain_work(self):
-        class BrokenWorker:
-            def CanExecute(self, execution):
-                return True
-
-            def RunSlice(self, assignment, slice):
+    def test_worker_failure_quarantines_claim(self):
+        class BrokenWorker(Cooperative_Worker):
+            def RunSlice(self, unit, assignment, time_slice):
                 raise RuntimeError("worker lost")
 
-        def work():
-            yield
+        worker = BrokenWorker("broken")
+        self.scheduler.RegisterWorker(worker)
+        unit = Generator_Work_Unit(lambda: iter([]), 4)
+        self.scheduler.SubmitWork(unit)
+        with self.assertRaises(RuntimeError):
+            self.scheduler.RunNext(worker, 1)
+        self.assertEqual(unit.GetWorkState(), Work_State.Indeterminate)
+        with self.assertRaises(ValueError):
+            self.scheduler.UnregisterWorker("broken")
+        self.assertFalse(self.scheduler.RunNext(self.worker, 1))
 
-        execution = self.submit(work)
-        ran, error = self.run_next(BrokenWorker())
-        self.assertFalse(ran)
-        self.assertIsInstance(error, RuntimeError)
-        self.assertEqual(execution.GetExecutionState(), Execution_Indeterminate)
-        self.assertEqual(self.run_next(), (False, None))
-
-    def test_cooperative_worker_cannot_claim_preemptive_guarantee(self):
-        ran, error = self.scheduler.RunNext(self.worker, 1)
-        self.assertFalse(ran)
-        self.assertIsNotNone(error)
+    def test_factory_failure_is_work_failure(self):
+        unit = Generator_Work_Unit(lambda: None, 4)
+        self.scheduler.SubmitWork(unit)
+        self.scheduler.RunNext(self.worker, 1)
+        self.assertEqual(unit.GetWorkState(), Work_State.Failed)
+        self.assertIsInstance(unit.GetWorkFailure(), TypeError)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Worker_Snapshot in "modules/process/scheduler/protocol/worker-snapshot.kh"
+
+tp Observer_Worker_Snapshot ab
+tp GetWorkerSnapshot mt (Observer_Worker_Snapshot) () (Worker_Snapshot)

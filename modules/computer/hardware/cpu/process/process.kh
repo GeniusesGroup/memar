@@ -1,5 +1,12 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
+tp Process_Address_Space in "modules/computer/hardware/cpu/process/protocol/address-space.kh"
+
+// A CPU process groups threads sharing an execution address space.
+// Core placement belongs to a scheduling assignment and may change.
+tp Process ab
+tp GetAddressSpace mt (Process) () (Process_Address_Space)
+
 // Historical OS process sketch. The coreID records placement, which may change.
 // Address space and the other host resources are separate from CPU register state.
 // TODO(go-migrate):

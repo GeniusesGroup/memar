@@ -3,8 +3,7 @@
 tp Worker in "modules/process/scheduler/protocol/worker.kh"
 tp Duration in "modules/time/duration/protocol/duration.kh"
 
-// For supported executions, RunSlice suspends at budget expiry within the
-// declared latency, including when no cooperative safe point is reached.
+// Optional capability for supported work. Suspension has a declared latency.
 tp Preemptive_Worker ab {
     Worker
 }

@@ -3,7 +3,8 @@
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 
 tp Wait_Condition ab
-// A wake signal is latched for this execution until reconsidered. A signal
+// A wake signal is latched for this work unit until reconsidered. A signal
 // before registration remains observable. Reconsideration acknowledges the
-// signal for this execution. Resumed work rechecks its resource.
+// signal for this work. Resumed work rechecks its resource. For InFlight,
+// the signal must match the assignment generation and confirm device quiescence.
 tp IsReady mt (Wait_Condition) () (Boolean)

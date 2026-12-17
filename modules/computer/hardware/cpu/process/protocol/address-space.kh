@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp MemoryAddress in "modules/computer/memory/address/protocol/address.kh"
+tp Boolean in "modules/math/boolean/protocol/boolean.kh"
+
+// The virtual address space shared by a process's threads. The platform
+// owns its mappings and protection. Different spaces may share physical pages.
+tp Process_Address_Space ab
+// Mapping is observed at the time of the call and may subsequently change.
+tp IsMapped mt (Process_Address_Space) (MemoryAddress) (Boolean)

@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Worker_State in "modules/process/scheduler/protocol/worker-state.kh"
+
+tp Observer_Worker_State ab
+tp GetWorkerState mt (Observer_Worker_State) () (Worker_State)

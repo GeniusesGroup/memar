@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Get_Work_Unit_Response in "modules/process/scheduler/services/get-work-unit/protocol/response.kh"
+
+tp Observer_Response_Get_Work_Unit ab
+tp GetResponse mt (Observer_Response_Get_Work_Unit) () (value Get_Work_Unit_Response)
