@@ -1,13 +1,8 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Execution in "modules/process/scheduler/protocol/execution.kh"
-tp Deadline in "modules/process/scheduler/protocol/deadline.kh"
-tp Timeout in "modules/process/scheduler/protocol/timeout.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
-// Reusable work with optional time bounds. Each submission creates independent execution.
-tp Work_Unit ab {
-    Deadline
-    Timeout
-}
+// Reusable work. Each call creates an independent execution.
+tp Work_Unit ab
 tp CreateExecution mt (Work_Unit) () (Execution, Error)

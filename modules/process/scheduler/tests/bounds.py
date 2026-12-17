@@ -90,9 +90,8 @@ class BoundsTests(unittest.TestCase):
             yield
 
         unit = Generator_Work_Unit(work)
-        unit.SetDeadline(self.clock.now() + timedelta(seconds=2))
-        unit.SetTimeout(timedelta(seconds=5))
-        self.scheduler.SubmitWork(unit, 4)
+        self.scheduler.SubmitBoundedWork(
+            unit, 4, self.clock.now() + timedelta(seconds=2), timedelta(seconds=5))
         worker = RecordingWorker(self.clock.monotonic)
         self.scheduler.RunNextCooperatively(worker, 10)
         self.assertEqual(worker.slice, 2)
@@ -105,10 +104,9 @@ class BoundsTests(unittest.TestCase):
             yield
 
         unit = Generator_Work_Unit(work)
-        self.assertIsNone(unit.SetDeadline(self.clock.now() + timedelta(seconds=2)))
-        execution, error = self.scheduler.SubmitWork(unit, 4)
+        deadline = self.clock.now() + timedelta(seconds=2)
+        execution, error = self.scheduler.SubmitBoundedWork(unit, 4, deadline, None)
         self.assertIsNone(error)
-        unit.ClearDeadline()
         self.clock.advance(3)
         self.assertEqual(self.scheduler.RunNextCooperatively(self.worker, 1), (True, None))
         self.assertEqual(execution.GetExecutionState(), Execution_Failed)
@@ -123,8 +121,7 @@ class BoundsTests(unittest.TestCase):
             yield
 
         unit = Generator_Work_Unit(work)
-        self.assertIsNone(unit.SetTimeout(timedelta(seconds=3)))
-        execution, error = self.scheduler.SubmitWork(unit, 4)
+        execution, error = self.scheduler.SubmitBoundedWork(unit, 4, None, timedelta(seconds=3))
         self.assertIsNone(error)
         self.clock.advance(20)
         self.assertEqual(self.scheduler.RunNextCooperatively(self.worker, 1), (True, None))
@@ -140,15 +137,28 @@ class BoundsTests(unittest.TestCase):
 
         unit = Generator_Work_Unit(work)
         deadline = self.clock.now() + timedelta(seconds=2)
-        self.assertIsNone(unit.SetDeadline(deadline))
-        self.assertIsNone(unit.SetTimeout(timedelta(seconds=10)))
-        self.assertIsNotNone(unit.SetTimeout(timedelta(seconds=-1)))
-        self.assertEqual(unit.GetTimeout(), (timedelta(seconds=10), True))
-        execution, error = self.scheduler.SubmitWork(unit, 4)
+        rejected, error = self.scheduler.SubmitBoundedWork(unit, 4, deadline, timedelta(seconds=-1))
+        self.assertIsNone(rejected)
+        self.assertIsNotNone(error)
+        execution, error = self.scheduler.SubmitBoundedWork(unit, 4, deadline, timedelta(seconds=10))
         self.assertIsNone(error)
         self.clock.advance(2)
         self.scheduler.RunNextCooperatively(self.worker, 1)
         self.assertEqual(execution.GetExecutionState(), Execution_Failed)
+
+    def test_same_work_has_independent_submission_bounds(self):
+        def work():
+            yield
+
+        unit = Generator_Work_Unit(work)
+        expired, error = self.scheduler.SubmitBoundedWork(unit, 5, self.clock.now(), None)
+        self.assertIsNone(error)
+        unbounded, error = self.scheduler.SubmitWork(unit, 4)
+        self.assertIsNone(error)
+        self.scheduler.RunNextCooperatively(self.worker, 1)
+        self.assertEqual(expired.GetExecutionState(), Execution_Failed)
+        self.scheduler.RunNextCooperatively(self.worker, 1)
+        self.assertNotEqual(unbounded.GetExecutionState(), Execution_Failed)
 
 
 if __name__ == "__main__":

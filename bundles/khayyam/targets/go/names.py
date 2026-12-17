@@ -70,7 +70,6 @@ KNOWN_GO_INTERFACES = {
 PRE_EXISTING_KHAYYAM: tuple[str, ...] = (
     "modules/math/type-capsule/protocol/life_cycle.kh",
     "modules/process/scheduler/protocol/blocking.kh",
-    "modules/process/scheduler/protocol/async.kh",
     "modules/process/control-flow/protocol/break.kh",
     "modules/process/control-flow/protocol/case.kh",
     "modules/process/control-flow/protocol/continue.kh",

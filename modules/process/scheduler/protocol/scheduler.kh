@@ -6,12 +6,18 @@ tp Worker in "modules/process/scheduler/protocol/worker.kh"
 tp Preemptive_Worker in "modules/process/scheduler/protocol/preemptive-worker.kh"
 tp Time_Slice in "modules/process/scheduler/protocol/time-slice.kh"
 tp Weight in "modules/process/scheduler/protocol/weight.kh"
+tp Deadline in "modules/process/scheduler/protocol/deadline.kh"
+tp Timeout in "modules/process/scheduler/protocol/timeout.kh"
 tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Scheduler ab
-// Create one fresh execution per submission and queue it once.
+// Create one fresh execution per submission and queue it once. The call
+// returns a handle without waiting for completion. No new thread is implied.
 tp SubmitWork mt (Scheduler) (Work_Unit, Weight) (Execution, Error)
+// Validate and capture the supplied bounds for this submission. Unset bounds
+// impose no limit. Later changes to the supplied values have no effect.
+tp SubmitBoundedWork mt (Scheduler) (Work_Unit, Weight, Deadline, Timeout) (Execution, Error)
 // Run one ready execution on a worker capable of bounded suspension.
 tp RunNext mt (Scheduler) (Preemptive_Worker, Time_Slice) (Boolean, Error)
 // Cooperative execution can exceed the slice until a safe point.

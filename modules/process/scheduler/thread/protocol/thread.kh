@@ -3,6 +3,7 @@
 tp Duration in "modules/time/duration/protocol/duration.kh"
 tp Observer_ThreadID in "modules/process/scheduler/thread/protocol/id.observers.kh"
 tp Thread_Status in "modules/process/scheduler/thread/protocol/thread-status.kh"
+tp Thread_WaitReason in "modules/process/scheduler/thread/protocol/wait-reason.kh"
 
 // A logical thread identifies an execution context across worker assignments.
 // It may run on different hardware logical processors. Its identity is not a worker ID.
@@ -12,6 +13,8 @@ tp Thread ab {
 
 tp GetThreadStatus mt (Thread) () (Thread_Status)
 tp Sleep mt (Thread) (Duration) ()
+// Yield the active thread and retain the reason for suspension or rescheduling.
+tp Yield mt (Thread) (Thread_WaitReason) ()
 
 // TODO(go-migrate):
 /*

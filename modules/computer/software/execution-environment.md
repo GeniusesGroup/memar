@@ -36,5 +36,9 @@ How an artifact becomes running — process entry, unikernel boot, WASM `_start`
 The execution environment hosts [Scheduling and Concurrency](../../process/scheduler/concurrency.md)'s software substrate. [Process Scheduler](/modules/process/scheduler/scheduler.md) owns work assignment, suspension and resumption. Hardware execution capacity belongs to [CPU logical processor](../hardware/cpu/protocol/logical-processor.kh).
 
 
+### Asynchronous execution
+
+The [Process Scheduler](/modules/process/scheduler/scheduler.md) accepts work through SubmitWork and returns an execution handle. Completion can precede observation of the handle. The environment supplies execution capacity without requiring a dedicated thread for each submission.
+
 ### Mutating a running artifact is `unsafe`
 A runtime may offer a way to add or remove modules' binary code while the system is running. The capability MUST be tagged `unsafe`. This opt-in escape hatch from [Structure Is Fixed by Definition](../../math/type/type.md#structure-is-fixed-by-definition) requires audit and is excluded from normal capability evolution. [Immutable infrastructure](../config/immutable-infrastructure.md) governs deployments that require capabilities to be present in the built artifact.

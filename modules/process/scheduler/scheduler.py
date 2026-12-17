@@ -159,14 +159,13 @@ class Scheduler:
         self._monitor_error = None
 
     def SubmitWork(self, work, weight):
+        return self.SubmitBoundedWork(work, weight, None, None)
+
+    def SubmitBoundedWork(self, work, weight, deadline, timeout):
         try:
             weight = checked_weight(weight)
-            deadline, has_deadline = work.GetDeadline()
-            timeout, has_timeout = work.GetTimeout()
-            if not isinstance(has_deadline, bool) or not isinstance(has_timeout, bool):
-                raise TypeError("Bound presence must be boolean")
-            deadline = _deadline(deadline) if has_deadline else None
-            timeout = _timeout(timeout) if has_timeout else None
+            deadline = _deadline(deadline) if deadline is not None else None
+            timeout = _timeout(timeout) if timeout is not None else None
             execution, error = work.CreateExecution()
             if error is not None:
                 return None, error
@@ -343,43 +342,6 @@ class Generator_Work_Unit:
 
     def __init__(self, factory):
         self._factory = factory
-        self._bounds_lock = RLock()
-        self._deadline = None
-        self._timeout = None
-
-    def GetDeadline(self):
-        with self._bounds_lock:
-            return self._deadline, self._deadline is not None
-
-    def SetDeadline(self, value):
-        try:
-            value = _deadline(value)
-            with self._bounds_lock:
-                self._deadline = value
-            return None
-        except (TypeError, ValueError) as error:
-            return error
-
-    def ClearDeadline(self):
-        with self._bounds_lock:
-            self._deadline = None
-
-    def GetTimeout(self):
-        with self._bounds_lock:
-            return self._timeout, self._timeout is not None
-
-    def SetTimeout(self, value):
-        try:
-            value = _timeout(value)
-            with self._bounds_lock:
-                self._timeout = value
-            return None
-        except (TypeError, ValueError) as error:
-            return error
-
-    def ClearTimeout(self):
-        with self._bounds_lock:
-            self._timeout = None
 
     def CreateExecution(self):
         try:

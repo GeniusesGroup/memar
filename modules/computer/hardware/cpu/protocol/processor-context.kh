@@ -1,0 +1,10 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp MemoryAddress in "modules/computer/memory/address/protocol/address.kh"
+
+// Saved machine state sufficient to resume a native instruction stream.
+// Register layout and any additional architectural state depend on the CPU.
+// This context does not identify a software thread or an OS process.
+tp Processor_Context ab
+tp GetInstructionPointer mt (Processor_Context) () (MemoryAddress)
+tp GetStackPointer mt (Processor_Context) () (MemoryAddress)

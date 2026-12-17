@@ -1,8 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Execution in "modules/process/scheduler/protocol/execution.kh"
-tp Error in "modules/process/error/protocol/error.kh"
-
-// Completion may occur before or after the call returns. No dedicated thread is implied.
-tp Async_Execution ab
-tp ExecuteAsync mt (Async_Execution) () (Execution, Error)

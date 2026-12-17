@@ -1,0 +1,18 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Thread in "modules/process/scheduler/thread/protocol/thread.kh"
+tp Processor_Context in "modules/computer/hardware/cpu/protocol/processor-context.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
+tp Error in "modules/process/error/protocol/error.kh"
+
+// A logical thread backed by a native instruction stream.
+tp Native_Thread ab {
+    Thread
+}
+
+// The saved context is available while suspended. Access after resumption
+// is invalid; return an error when the thread has no suspended context.
+tp GetProcessorContext mt (Native_Thread) () (Processor_Context, Error)
+// Permission to move between physical cores, independent of availability.
+// This does not select or pin a particular core or logical processor.
+tp MayChangeCore mt (Native_Thread) () (bool)

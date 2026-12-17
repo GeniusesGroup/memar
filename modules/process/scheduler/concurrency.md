@@ -24,7 +24,7 @@ Positions were formed alongside [Memory](../../computer/memory/memory.md) and [N
 ## Explanation
 
 ### The execution substrate
-The scheduler assigns executions to Workers. A Worker can run different executions over time, and an execution may resume on another Worker. Hosted implementations can multiplex work over kernel threads. A native unikernel need not provide an OS thread layer. The substrate accounts for blocking, continuation storage and scheduling. Hardware logical processors supply capacity without defining the identity of a Worker or execution. A logical thread identity follows its execution across slices and is captured when a race event occurs.
+The scheduler assigns executions to Workers. A Worker can run different executions over time, and an execution may resume on another Worker. Hosted implementations can multiplex work over kernel threads. A native unikernel need not provide an OS thread layer. The substrate accounts for blocking, continuation storage and scheduling. Hardware logical processors supply capacity without defining the identity of a Worker or execution. Where a logical Thread is used, its identity follows the continuation across slices and is captured when a race event occurs.
 
 The requirement binds the framework's own libraries: an operation that would block a kernel thread (a socket read, a file operation, a lock wait) is either realized through the substrate's suspension mechanism or explicitly documented as substrate-hostile. A library that silently blocks its carrier can degrade the whole system while appearing locally correct. Asynchronous completion may occur inline and does not imply a dedicated thread.
 
