@@ -7,6 +7,9 @@ tp Boolean in "modules/math/boolean/protocol/boolean.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Scheduling_Policy ab
+// Validation is nonblocking. The policy uses trusted adapter evidence to
+// establish compatibility and any required placement. Unknown guarantees
+// are refused. Validation does not reserve the worker or its hardware.
 tp ValidateWorker mt (Scheduling_Policy) (Worker, Work_Unit) (Error)
 tp GetSchedulingKey mt (Scheduling_Policy) () (Scheduling_Key, Boolean)
 tp PreservesKeyOrder mt (Scheduling_Policy) () (Boolean)

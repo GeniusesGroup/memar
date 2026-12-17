@@ -32,4 +32,4 @@ def refresh(scheduler, identity):
     with scheduler._lock:
         if identity not in scheduler._work:
             raise KeyError(identity)
-        scheduler._refresh()
+    scheduler._refresh()

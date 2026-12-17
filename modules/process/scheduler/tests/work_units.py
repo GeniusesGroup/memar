@@ -13,7 +13,7 @@ from modules.process.scheduler.tests.support import Manual_Scheduler, register, 
 
 from modules.process.scheduler.scheduler import (
     Scheduler, Work_Unit, Generator_Work_Unit, Cooperative_Worker,
-    Scheduling_Policy, Work_State, In_Flight, Work_Unit_Wait,
+    Scheduling_Policy, Work_State, Work_Unit_Wait,
 )
 
 
@@ -132,7 +132,8 @@ class WorkTests(unittest.TestCase):
             def _resume(self):
                 if not self.started:
                     self.started = True
-                    return In_Flight(signal)
+                    self._wait = signal
+                    return Work_State.InFlight
                 return Work_State.Completed
 
         unit = DeviceWork()

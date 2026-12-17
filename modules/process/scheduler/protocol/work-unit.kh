@@ -15,10 +15,16 @@ tp Work_Unit ab {
     Observer_Work_Unit_Identifier
 }
 
+// Scheduling requirements and bounds remain stable throughout registration.
+// Returned mutable values must not permit changes to the registered requirements.
 tp GetSchedulingPolicy mt (Work_Unit) () (Scheduling_Policy)
 tp GetMinimumProcessingTime mt (Work_Unit) () (Duration)
 tp GetDeadline mt (Work_Unit) () (Deadline)
 tp GetTimeout mt (Work_Unit) () (Timeout)
+// Execute runs under the scheduler's current worker authority. InFlight means
+// GetWaitCondition has been published for this dispatch before Execute returns.
+// Its readiness confirms all physical access for this dispatch has ceased.
+// An error with uncertain access leaves the dispatch indeterminate.
 tp Execute mt (Work_Unit) () (Work_State, Error)
 tp GetWaitCondition mt (Work_Unit) () (Wait_Condition, Error)
 tp GetWorkFailure mt (Work_Unit) () (Error)

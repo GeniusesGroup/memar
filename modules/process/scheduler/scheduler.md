@@ -94,7 +94,23 @@ The former Async, IsAsync and DoAsync contracts and the parameterless ExecuteAsy
 
 The earlier review separated logical thread identity and reusable work from execution. The owner revised that boundary on 2026-12-17. CPU thread and process concepts live under CPU. The review identified per-call binding, device quiescence and observation under saturation as required conditions. Native context switching, hardware placement and platform address-space switching still require platform implementations. Live transport and native guarantees require platform-specific verification.
 
+## Limits and counterexamples
+
+Placement and exclusion answer different questions. Two coroutines on one core can interleave at a yield. A device can retain access after the submitting core resumes. A per-flow key prevents overlapping access only within the scheduler that owns that key, and only until the work confirms release. Cross-scheduler access requires coordination by the resource owner. Affinity can improve locality and can support a single-owner design when all access follows that design.
+
+A cooperative time target cannot force a safe point or guarantee CPU time. A high-weight unit waits behind an opaque operation already occupying its compatible worker. Weight-first selection can starve lower weights under sustained arrivals. A policy promising fairness or a latency bound needs an admission and capacity argument for its workload.
+
+A readiness probe must return promptly. For an in-flight operation its producer must bind completion to the exact dispatch and confirm that all physical access has ceased. A new wrapper around an old event cannot establish this. An uncertain outcome retains the worker, key and open execution interval. Recovery requires evidence from the adapter.
+
+A shared identifier is appropriate when both domains describe the same retained subject. Separate invocations of a reused request need distinct identities. Query responses describe the scheduler's retained facts at observation time. Their cursors expire when the relevant index changes. Graph queries require a graph containing the actual interval records.
+
+A scheduling requirement stays stable for the entire registration. Mutable deadline, timeout or identifier values must be copied or frozen by their owner. Replacing a registration requires quiescence. A worker's idle status and a successful policy check do not reserve hardware. The adapter must establish placement at execution and retain it until physical release. Unknown support is refused.
+
+The Python scheduler records the admitted weight and reports that value in queries. It polls outside its lock and checks the registration, dispatch and wait generation before applying a result or error. A failed ordinary wait resumes work for its own cleanup. A failed in-flight probe retains the claim and quarantines the worker. Unexpected unclaimed busy workers are quarantined. A transient coordinator failure is retried with a delay. Diagnostic detection of reused conditions does not establish physical completion.
+
 ## Changelog
+
+- 2026-12-17: Independent critique exposed unsafe or stalled wait paths, a mismatched in-flight return and unavailable worker alternatives. The contracts now require dispatch-bound release and nonblocking probes. Regression tests cover stale polls, uncertain access and coordinator recovery.
 
 - 2026-12-17: Independent declaration review approved the revised boundaries after checking distinct invocations, restricted ingress, stale dispatch release and retained interval identities. Runtime behavior requires separate tests.
 

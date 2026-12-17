@@ -11,4 +11,7 @@ tp Worker ab {
     Observer_Worker_State
 }
 
+// Relay the work state after execution. InFlight requires the work's
+// dispatch-bound release condition to be published before returning.
+// An uncertain outcome must retain access until release is confirmed.
 tp ExecuteWork mt (Worker) (Work_Unit) (Work_State, Error)
