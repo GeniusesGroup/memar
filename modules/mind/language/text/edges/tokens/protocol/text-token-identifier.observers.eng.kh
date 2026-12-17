@@ -14,11 +14,11 @@ tp Name mt (Observer_Text_Token_Identifier) () (str) {
 }
 
 tp Summary mt (Observer_Text_Token_Identifier) () (str) {
-	CharacterRun_From.FromCharacterRun("identifies a Text_Token occurrence through its existing Token identity")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("identifies a Text_Token occurrence")(str, VoidError)
 }
 
 tp Overview mt (Observer_Text_Token_Identifier) () (str) {
-	CharacterRun_From.FromCharacterRun("GetTextTokenIdentifier returns the same Token_Identifier already carried by Mind Token. It introduces no second identifier; its observer type distinguishes the Text-owned token occurrence from non-text Tokens at the contract boundary.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("GetTextTokenIdentifier identifies the Text-owned occurrence. Repeated uses of the same spelling can have distinct identifiers.")(str, VoidError)
 }
 
 tp UserActionNote mt (Observer_Text_Token_Identifier) () (str) {
@@ -26,5 +26,5 @@ tp UserActionNote mt (Observer_Text_Token_Identifier) () (str) {
 }
 
 tp DevActionNote mt (Observer_Text_Token_Identifier) () (str) {
-	CharacterRun_From.FromCharacterRun("This observer is a typed view of the existing Token_Identifier, not a new identity kind.")(str, VoidError)
+	CharacterRun_From.FromCharacterRun("The identifier belongs to the Text tokenization result and does not imply a recognized Sign.")(str, VoidError)
 }

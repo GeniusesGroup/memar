@@ -12,4 +12,4 @@ tp Language ab {
     Observer_Language_Identifier
 }
 
-tp Lexical mt (Language) (source CharacterRun_Extent, page Pagination_Offset_Request) (occurrences Character_Sign_Occurrences, unresolved Unresolved_Source_Spans, pagination Pagination_Offset_Response, err)
+tp Lexical mt (Language) (CharacterRun_Extent, Pagination_Offset_Request) (Character_Sign_Occurrences, Unresolved_Source_Spans, Pagination_Offset_Response, err)

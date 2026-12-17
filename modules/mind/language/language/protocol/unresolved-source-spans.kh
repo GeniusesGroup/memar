@@ -9,4 +9,4 @@ tp Unresolved_Source_Spans ab {
     FiniteContainer_NumberOfElement
 }
 
-tp GetSpanAt mt (Unresolved_Source_Spans) (position NumberOfElement) (Unresolved_Source_Span, err)
+tp GetSpanAt mt (Unresolved_Source_Spans) (NumberOfElement) (Unresolved_Source_Span, err)

@@ -4,4 +4,4 @@ tp Lexer_Request in "./request.kh"
 
 tp Observer_Request_Lexer ab
 
-tp GetRequest mt (Observer_Request_Lexer) () (value Lexer_Request)
+tp GetRequest mt (Observer_Request_Lexer) () (Lexer_Request)

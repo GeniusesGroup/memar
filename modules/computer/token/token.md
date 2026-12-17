@@ -42,12 +42,12 @@ A token is not:
 - **A term the producer's own language uses.** A token's name is the producer's name for the class, reached from the producer's own vocabulary. Whether the language itself draws that distinction, and calls it that, is a separate claim about the language and belongs to the language's own documents (display.json → `classification.authority` (`bundles/khayyam/display/display.json`) records which names in that realization are the owner's and which are the toolchain's).
 - **A claim of correctness.** No token is right because this protocol states it. See [What Conformance Means](#what-conformance-means).
 
-The word is used here for one thing only, and two other concepts in this repository carry words a reader may confuse with it. The Lexer protocol's output is a **lexical unit**, and the name for that concept is deliberately unsettled ([Lexer → Lexical Unit and naming](../lexer/lexer.md#lexical-unit-and-naming)). [Content → Lexical Token vs. Sense](../../knowledge/content/content.md#lexical-token-vs-sense--handling-ambiguity)'s **Lexical Token** is a third thing again — a unique lexical string that carries sense edges and is disambiguated by composition. Three concepts, three meanings; this document is about the first, and a reader arriving from either of the others should know they are not looking at the same thing.
+This module's Token concerns identification and authentication. The [Language Lexer](../../mind/language/language/services/lexer/lexer.md) concerns written Sign recognition. Text segmentation has its own [Text Token](../../mind/language/text/edges/tokens/protocol/token.kh) contract.
 
 ### The Boundary with the Lexer
 The two protocols answer different questions, and each rule belongs to the document whose subject it is.
 
-The [Lexer](../lexer/lexer.md) protocol owns **how a source is decomposed**: what a lexical unit is, where boundaries fall and what determines them, the lexical model that drives recognition, trivia, lexical error, delivery, the change contract, and the lifecycle capsule. Each of those is a property of a source and of the model reading it, settled without reference to any renderer, and the protocol's own boundary principles are stated on that ground.
+The [Language Lexer](../../mind/language/language/services/lexer/lexer.md) coordinates the selected Languages' recognition operations and reports occurrences and unresolved spans. Its contract is independent of this authentication Token.
 
 This protocol owns **how a classified thing reaches a reader who sees it**: what a token names, how it is identified, who decides its value, what happens when one cannot be resolved, and what a producer must publish for a consumer to work with.
 

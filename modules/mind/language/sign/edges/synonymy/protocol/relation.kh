@@ -1,0 +1,7 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Sign_Semantic_Relation in "modules/mind/language/sign/protocol/sign-semantic-relation.kh"
+
+tp Sign_Synonymy_Relation ab {
+    Sign_Semantic_Relation
+}

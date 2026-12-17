@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Token_Relation_Assessment_Identifier in "modules/mind/language/token/protocol/token-relation-assessment-identifier.kh"
-
-tp Observer_Token_Relation_Assessment_Identifier ab
-
-tp Get__Token_Relation_Assessment_Identifier mt (Observer_Token_Relation_Assessment_Identifier) () (Token_Relation_Assessment_Identifier)

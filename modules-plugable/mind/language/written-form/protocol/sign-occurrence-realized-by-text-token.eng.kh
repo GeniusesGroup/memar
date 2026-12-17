@@ -2,29 +2,29 @@
 
 tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
 tp VoidError in "modules/process/error/primitive/void-error.kh"
-tp Expression_Sign_Occurrence_Realized_By_Text_Token_Relation in "./expression-sign-occurrence-realized-by-text-token.kh"
+tp Sign_Occurrence_Realized_By_Text_Token_Relation in "./sign-occurrence-realized-by-text-token.kh"
 tp str in "modules/mind/language/string/primitive/str.kh"
 
-tp Domain mt (Expression_Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
+tp Domain mt (Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
 	CharacterRun_From.FromCharacterRun("mind/language/written_form")(str, VoidError)
 }
 
-tp Name mt (Expression_Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("expression_sign_occurrence_realized_by_text_token_relation")(str, VoidError)
+tp Name mt (Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("sign_occurrence_realized_by_text_token_relation")(str, VoidError)
 }
 
-tp Summary mt (Expression_Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
+tp Summary mt (Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
 	CharacterRun_From.FromCharacterRun("one Text Token occurrence linked as a written realization of one Language sign occurrence")(str, VoidError)
 }
 
-tp Overview mt (Expression_Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("This relation links one Expression_Sign_Occurrence identifier to one Text_Token identifier through the Text-owned Observer_Text_Token_Identifier, which returns the same underlying Token_Identifier while naming its Text-specific role. It records occurrence-level realization, not the abstract sign's spelling. The Text_Token owner supplies exact source Text identity, tokenizer/version provenance, and source offsets. Multiple relation nodes may link several Text Tokens to one sign occurrence, and one Text Token may participate in several sign-occurrence mappings when interpretation warrants it; token offsets preserve source order. The relation does not assume that one sign occurrence always equals one token, or that non-text realizations use this contract.")(str, VoidError)
+tp Overview mt (Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("This relation links a Sign_Occurrence and a Text_Token within a Language_Expression. The Text_Token identifies its exact spelling and source offsets. Several Text Tokens may realize one occurrence, and one Text Token may participate in several occurrence mappings. This relation does not apply to non-text carriers.")(str, VoidError)
 }
 
-tp UserActionNote mt (Expression_Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
+tp UserActionNote mt (Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
 	CharacterRun_From.FromCharacterRun("Create the relation only when an interpretation establishes that the Text Token realizes this sign occurrence in the specified expression. Tokenization alone does not determine sign identity.")(str, VoidError)
 }
 
-tp DevActionNote mt (Expression_Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
-	CharacterRun_From.FromCharacterRun("Do not add Text Token identity to the carrier-independent Language occurrence contract. This relation belongs to the written-text realization capability; other carriers require their own owner-specific realization relations. The Text-specific observer returns the existing Token identity; it does not mint a second ID.")(str, VoidError)
+tp DevActionNote mt (Sign_Occurrence_Realized_By_Text_Token_Relation) () (str) {
+	CharacterRun_From.FromCharacterRun("Do not add Text Token identity to the carrier-independent Language occurrence contract. This relation belongs to the written-text realization capability; other carriers require their own owner-specific realization relations. The Text-specific observer returns the Text-owned occurrence identity.")(str, VoidError)
 }

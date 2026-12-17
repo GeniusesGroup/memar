@@ -2,14 +2,14 @@
 
 tp Observer_Language_Identifier in "modules/mind/language/language/protocol/identifier.observers.kh"
 tp Observer_Language_Expression_Identifier in "modules/mind/language/expression/protocol/expression-identifier.observers.kh"
-tp Observer_Expression_Sign_Occurrences in "modules/mind/language/expression/protocol/expression-sign-occurrence-identifiers.observers.kh"
+tp Observer_Sign_Occurrences in "modules/mind/language/sign/protocol/sign-occurrence-identifiers.observers.kh"
 tp Observer_Expression_Sign_Relations in "./expression-sign-relations.observers.kh"
 tp Observer_Expression_Conventions in "modules/mind/language/expression/protocol/expression-conventions.observers.kh"
 
 tp Language_Expression ab {
     Observer_Language_Identifier
     Observer_Language_Expression_Identifier
-    Observer_Expression_Sign_Occurrences
+    Observer_Sign_Occurrences
     Observer_Expression_Sign_Relations
     Observer_Expression_Conventions
 }

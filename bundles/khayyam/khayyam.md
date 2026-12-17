@@ -44,7 +44,7 @@ Layer responsibilities:
 - **Semantic representation** is the only carrier of meaning. Both the JS backend (today) and a future WebAssembly backend must sit behind it.
 - **JS backend** translates representation to JavaScript. It must not invent semantics the representation does not state.
 - **Runtime** is configuration plus the host JS engine. Entry and lifecycle are not grammar.
-- **Lexer** (optional, deferred): if a separate lexical layer is introduced later, its language-agnostic implementation belongs under `modules/computer/lexer/`, consuming a Khayyam lexical model that lives with the Khayyam toolchain — not inside the generic lexer. The first prototype may front the source directly while this stays deferred.
+- **Lexer**: the [Language Lexer](../../modules/mind/language/language/services/lexer/lexer.md) coordinates recognition under supplied Languages. Khayyam-specific recognition remains with the Khayyam language profile.
 
 The toolchain implementation itself is TypeScript developed on Node during M1–M5; only the artifact — plain ES-module JavaScript — is part of the host contract.
 
@@ -118,13 +118,13 @@ Compiled JavaScript is a build product, never a source of truth:
 9. The language server's own vocabulary is never shaped by an outside protocol. A protocol spoken outward is realized by an adapter in the client that speaks it, and the cost of an external structure that is incomplete or awkward is that client's. [The language server answers in its own abstractions](#the-language-server-answers-in-its-own-abstractions) names the five abstractions the server answers in and states what reshaping costs; the display realization is where the rule was first needed, and what is still open about the naming and the adapter is in the handoff.
 
 ### Non-goals (this plan)
-- Implementing the generic Lexer protocol (`modules/computer/lexer/`) — deferred, not required for M0–M5.
+- Extending the Language Lexer beyond its current written recognition contract is outside M0–M5.
 - WebAssembly backend — second target behind the same semantic representation, after JS is proven.
 - Changing the repository's root `docs/` for host-specific decisions — placement rules above apply first.
 - A conformance suite for the Compiler protocol — anticipated in the repository's compiler handoff, not started here.
 
 ## Implications
 - Until M3, user programs cannot rely on library control flow; samples must stay within core grammar.
-- Any future `modules/computer/lexer/` work in this repository must not import from `modules/khayyam/`.
+- The Language Lexer does not import Khayyam toolchain code.
 - Cache layout changes are breaking for local builds only (safe to clear `build/`); they are not protocol changes.
 - Taking the order in [How work in this toolchain proceeds](#how-work-in-this-toolchain-proceeds) costs one thing and buys another: every new shape is preceded by a test that has to be argued for, and in exchange no shape in this toolchain exists without a document that owns the claim behind it and a test that owns its output.

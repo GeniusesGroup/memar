@@ -1,6 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp List_Token_Relations_For_Token_Response in "./response.kh"
-
-tp Observer_Response_List_Token_Relations_For_Token ab
-tp GetResponse mt (Observer_Response_List_Token_Relations_For_Token) () (List_Token_Relations_For_Token_Response)

@@ -10,11 +10,11 @@ tp Domain mt (Text_Token) () (str) {
 }
 
 tp Summary mt (Text_Token) () (str) {
-    CharacterRun_From.FromCharacterRun("Text elevation of Mind Token: a lexical occurrence that points to the Text identity of its exact spelling and preserves text-relative positions and legacy metrics")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A Text segmentation occurrence with exact spelling and source positions")(str, VoidError)
 }
 
 tp Overview mt (Text_Token) () (str) {
-    CharacterRun_From.FromCharacterRun("The general Token concept and Token_Identifier live under Mind. This elevation adds Observer_Text_Identifier for exact spelling and text-relative offsets, plus Observer_Text_Token_Identifier as a typed view that returns the same Token_Identifier for Text-specific relations. It does not create another identifier. Token offsets are ordinal positions in token sequences. Character start offsets are positions in the source character sequence; the two coordinate meanings remain distinct. The legacy Go model mentioned Weight, sentence score, text score and ranking score as unsigned values, but the active Text_Token abstraction does not expose them because their producer, scale and interpretation are not defined. They must be modeled by their owner before being reintroduced.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Text_Token has its own identifier, exact spelling Text identity and text-relative offsets. It need not correspond to a recognized Sign. Token offsets are ordinal positions in token sequences. Character start offsets are positions in the source character sequence. The legacy Go model mentioned Weight, sentence score, text score and ranking score as unsigned values, but the active Text_Token abstraction does not expose them because their producer, scale and interpretation are not defined. They must be modeled by their owner before being reintroduced.")(str, VoidError)
 }
 
 tp UserActionNote mt (Text_Token) () (str) {
@@ -22,5 +22,5 @@ tp UserActionNote mt (Text_Token) () (str) {
 }
 
 tp DevActionNote mt (Text_Token) () (str) {
-    CharacterRun_From.FromCharacterRun("Do not redeclare the general Token concept here. Import Mind Token and elevate. The recovered Go contract called Token a detail of text to index and mentioned a Hit List name. It proposed weighting larger or bolder tokens and left stop-word removal as an unresolved TODO. These notes do not define the metric behavior. The legacy BackLinksNumbers line was commented out and is not a declared field.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Text_Token owns its occurrence identity within Text tokenization. The recovered Go contract called Token a detail of text to index and mentioned a Hit List name. It proposed weighting larger or bolder tokens and left stop-word removal as an unresolved TODO. These notes do not define the metric behavior. The legacy BackLinksNumbers line was commented out and is not a declared field.")(str, VoidError)
 }

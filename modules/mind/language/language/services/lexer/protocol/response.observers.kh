@@ -4,4 +4,4 @@ tp Lexer_Response in "./response.kh"
 
 tp Observer_Response_Lexer ab
 
-tp GetResponse mt (Observer_Response_Lexer) () (value Lexer_Response)
+tp GetResponse mt (Observer_Response_Lexer) () (Lexer_Response)

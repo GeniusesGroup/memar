@@ -2,7 +2,7 @@
 
 tp Type in "modules/math/type/protocol/type.kh"
 tp Container_Element in "modules/math/container/protocol/element.kh"
-tp Expression_Sign_Occurrence_Identifier in "./expression-sign-occurrence-identifier.kh"
+tp Sign_Occurrence_Identifier in "modules/mind/language/sign/protocol/sign-occurrence-identifier.kh"
 tp Language_Expression_Identifier in "./expression-identifier.kh"
 tp Convention_Identifier in "modules/mind/language/convention/protocol/convention-identifier.kh"
 
@@ -13,5 +13,5 @@ tp Expression_Sign_Relation ab {
 
 tp GetLanguageExpressionIdentifier mt (Expression_Sign_Relation) () (Language_Expression_Identifier)
 tp GetConventionIdentifier mt (Expression_Sign_Relation) () (Convention_Identifier)
-tp GetSourceOccurrenceIdentifier mt (Expression_Sign_Relation) () (Expression_Sign_Occurrence_Identifier)
-tp GetTargetOccurrenceIdentifier mt (Expression_Sign_Relation) () (Expression_Sign_Occurrence_Identifier)
+tp GetSourceOccurrenceIdentifier mt (Expression_Sign_Relation) () (Sign_Occurrence_Identifier)
+tp GetTargetOccurrenceIdentifier mt (Expression_Sign_Relation) () (Sign_Occurrence_Identifier)

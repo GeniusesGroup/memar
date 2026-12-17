@@ -9,4 +9,4 @@ tp Character_Sign_Occurrences ab {
     FiniteContainer_NumberOfElement
 }
 
-tp GetOccurrenceAt mt (Character_Sign_Occurrences) (position NumberOfElement) (Character_Sign_Occurrence, err)
+tp GetOccurrenceAt mt (Character_Sign_Occurrences) (NumberOfElement) (Character_Sign_Occurrence, err)

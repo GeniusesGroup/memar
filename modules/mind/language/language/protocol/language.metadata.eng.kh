@@ -14,7 +14,7 @@ tp Summary mt (Language) () (str) {
 }
 
 tp Overview mt (Language) () (str) {
-    CharacterRun_From.FromCharacterRun("Language identifies a particular convention-governed profile. Language_Has_Sign and Language_Uses_Convention describe membership. Lexical recognizes written Signs under the selected Language and returns an ordinal page of occurrences and unresolved spans. A Language without written recognition reports unsupported capability.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Language identifies a particular convention-governed profile. Language_Has_Sign and Language_Uses_Convention describe membership. Lexical returns the complete requested slice of a deterministic source-ordered stream of nonempty, disjoint, licensed occurrences within the supplied extent. Repeated Signs count separately. Gaps precede their occurrence and the final gap belongs to the last page. A wholly unresolved extent is returned at offset zero with positive limit. Zero limit and offsets past the end return no spans. An optional total counts all occurrences. Unsupported recognition or failure to produce the complete slice reports an error and leaves outputs unusable.")(str, VoidError)
 }
 
 tp UserActionNote mt (Language) () (str) {

@@ -20,7 +20,7 @@ An occurrence of a sign is one use of it in an expression. The distinction matte
 
 A unit produced by a segmentation or encoding process is not automatically a Sign. It is a Sign when a particular Language's conventions use it as a distinguishable unit in forming or interpreting expressions. This applies to written marks, spoken spans, internal codes, and byte groups: their being countable, assigned an identifier, or useful to a processor does not establish sign status. A code interpreted under a convention-governed instruction system may be a Sign; an arbitrary fixed-size byte block is not one merely because a processor groups it. Language-governed recognition applies the selected Language's conventions to source supplied by the modality owner, preserving that owner's coordinate system. Carrier-specific reading and segmentation do not create a second Language concept. If no Sign mapping is established, the source may remain unresolved.
 
-A Sign identity and one occurrence of it are distinct. One Sign may occur many times in an expression and may have different realizations in different carriers. An Expression_Sign_Occurrence has its own identity and records the Language Expression and Sign identities. Expression_Sign_Relation connects two occurrences under a Convention, preserving their roles even when they use the same Sign. A carrier-specific relation can record a source span, sound interval, gesture region, or other evidence. The optional Written Form capability models one text-specific relation and does not define the general Sign identity. Relations may be many-to-many and depend on context.
+A Sign identity and one occurrence of it are distinct. One Sign may occur many times in an expression and may have different realizations in different carriers. A Sign_Occurrence identifies the use and its Sign. A Language_Expression contains occurrence identifiers; Expression_Sign_Relation connects two occurrences within that expression under a Convention. A carrier-specific relation can record a source span, sound interval, gesture region, or other evidence. Written Form records text-specific realization. Relations may be many-to-many and depend on context.
 
 ### Convention
 
@@ -31,6 +31,16 @@ A language can contain several kinds of convention at once: which forms count as
 ### Written recognition
 
 Language.Lexical recognizes written Signs within a checked source extent under the concrete Language's recognition conventions. It returns an ordinal page of occurrences and unresolved spans. Offset and Limit count occurrences, including repeated Signs. A Language without written recognition reports unsupported capability. Lexer coordinates the caller's selected callable Languages and reconciles their claims before paging. Convention describes a regularity that may govern recognition, expression structure or interpretation. Language_Uses_Convention identifies applicable conventions. Rule modules may govern a Convention through Rule_Governs_Subject.
+
+For one immutable source extent and profile, a successful call returns the
+requested slice of a deterministic source-ordered occurrence stream. Occurrences
+are nonempty, disjoint, within the extent and licensed by that Language.
+Repeated Signs remain separate occurrences. Unselected ambiguous material can
+remain unresolved. Gaps precede their associated occurrence and the final gap
+belongs to the last page. A wholly unresolved nonempty extent is returned at
+offset zero with positive limit. Zero limit and offsets past the end return no
+spans. The optional total counts all occurrences. A recognizer unable to return
+the complete requested slice reports an error and leaves outputs unusable.
 
 ### Expression
 
@@ -52,7 +62,7 @@ Calling language a *medium* is understandable in everyday speech, but it blurs t
 
 ### Written forms and character representations
 
-[Written Form](/modules-plugable/mind/language/written-form/README.md) relates a Language and Sign to a CharacterRun. [Lexer](/modules/mind/language/lexer/lexer.md) coordinates recognition under the selected Languages. These contracts use [Character](/modules/mind/language/character/character.md) and its run and position contracts. [String](/modules/mind/language/string/protocol/string.kh) provides operations on sequences of characters. [Harf](/modules-plugable/mind/language/harf/harf.md) defines one encoding of characters. These representations can also carry material whose Signs have yet to be identified.
+[Written Form](/modules-plugable/mind/language/written-form/README.md) relates a Language and Sign to a CharacterRun. [Lexer](/modules/mind/language/language/services/lexer/lexer.md) coordinates recognition under the selected Languages. These contracts use [Character](/modules/mind/language/character/character.md) and its run and position contracts. [String](/modules/mind/language/string/protocol/string.kh) provides operations on sequences of characters. [Harf](/modules-plugable/mind/language/harf/harf.md) defines one encoding of characters. These representations can also carry material whose Signs have yet to be identified.
 
 A written sequence, a spoken signal, a signed movement, and a spatial arrangement can each realize an expression. None is automatically a language by itself. A written passage is an expression when some language's conventions organize it; an arbitrary sequence of marks does not become a language merely because it can be stored or transmitted.
 

@@ -293,7 +293,7 @@ modules:
   - modules-plugable.management.timeline.widgets.conversation.conversation
   - modules-plugable.management.timeline.widgets.conversation.services.latest
   - modules-plugable.management.timeline.widgets.conversation.services.post
-  - modules.mind.language.services.lexer.lexer
+  - modules.mind.language.language.services.lexer.lexer
   - modules.computer.memory.volatile.volatile
   - modules.computer.software.edges.manifest.services.bundle_modules
   - modules.computer.software.edges.manifest.services.preferences

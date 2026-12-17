@@ -2,8 +2,13 @@
 
 tp Container_Count in "modules/math/container/protocol/count.kh"
 tp Container_GetElement in "modules/math/container/protocol/get-element.kh"
+tp Sign_Occurrence_Identifier in "./sign-occurrence-identifier.kh"
+tp NumberOfElement in "modules/math/container/protocol/number-of-element.kh"
+tp err in "modules/process/error/primitive/err.kh"
 
-tp Expression_Sign_Occurrence_Identifiers ab {
+tp Sign_Occurrence_Identifiers ab {
     Container_GetElement
     Container_Count
 }
+
+tp GetSignOccurrenceIdentifierAt mt (Sign_Occurrence_Identifiers) (NumberOfElement) (Sign_Occurrence_Identifier, err)

@@ -2,12 +2,14 @@
 
 tp Type in "modules/math/type/protocol/type.kh"
 tp Container_Element in "modules/math/container/protocol/element.kh"
-tp Observer_Expression_Sign_Occurrence_Identifier in "modules/mind/language/expression/protocol/expression-sign-occurrence-identifier.observers.kh"
+tp Observer_Sign_Occurrence_Identifier in "modules/mind/language/sign/protocol/sign-occurrence-identifier.observers.kh"
+tp Observer_Language_Expression_Identifier in "modules/mind/language/expression/protocol/expression-identifier.observers.kh"
 tp Observer_Text_Token_Identifier in "modules/mind/language/text/edges/tokens/protocol/text-token-identifier.observers.kh"
 
-tp Expression_Sign_Occurrence_Realized_By_Text_Token_Relation ab {
+tp Sign_Occurrence_Realized_By_Text_Token_Relation ab {
 	Type
 	Container_Element
-	Observer_Expression_Sign_Occurrence_Identifier
+	Observer_Sign_Occurrence_Identifier
+	Observer_Language_Expression_Identifier
 	Observer_Text_Token_Identifier
 }

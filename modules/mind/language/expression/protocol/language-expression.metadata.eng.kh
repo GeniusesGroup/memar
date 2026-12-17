@@ -14,5 +14,5 @@ tp Summary mt (Language_Expression) () (str) {
 }
 
 tp Overview mt (Language_Expression) () (str) {
-    CharacterRun_From.FromCharacterRun("Carries one Language identity, expression identity, ordered Sign occurrences, and applicable Conventions. The occurrence relation preserves the distinction between a stable Sign and its use in an expression.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Carries one Language identity, expression identity, Sign occurrences, their directed relations and applicable Conventions. The relations may express order, dependency or adjacency without imposing a universal linear order. An occurrence distinguishes a particular use from the Sign identity. Meaning is interpreted from the expression under a context and conventions; an occurrence alone does not establish that meaning.")(str, VoidError)
 }

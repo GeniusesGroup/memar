@@ -28,7 +28,7 @@ Equal Sign identities at equal extents may use the first accepting Language in t
 
 The same immutable source revision, extent, ordered Language profiles, recognition conventions and reconciliation policy produce the same enumeration. A change affecting results requires a distinct profile or service identity, or explicit invalidation of dependent results. Source edits can shift every later ordinal. The contract does not guarantee constant-time random access or a snapshot across changed inputs.
 
-The [Language operation](../language/protocol/language.kh) recognizes a single profile. Persistent expression occurrences use the Expression contract and a carrier-specific realization relation.
+The [Language operation](../../../language/protocol/language.kh) recognizes a single profile. Persistent expression occurrences use the Expression contract and a carrier-specific realization relation.
 
 ## Earlier design investigation
 
@@ -37,14 +37,14 @@ Lexical Model, capsule and universal tokenization boundaries describe the earlie
 investigation. The current contracts and reconciliation policy are stated above.
 Historical links and names below reflect the design at that time.
 
-This document records the concept work behind Memar's Lexer protocol — the working positions and boundaries reached in the sessions that defined it. It is a Draft: protocol files now start from a **real consumer** (Text likeness/retrieval IR cut), not from a free-floating design chat alone. See [Protocol](../../knowledge/protocol/protocol.md) for the general concept of a protocol.
+This document records the concept work behind Memar's Lexer protocol — the working positions and boundaries reached in the sessions that defined it. It is a Draft: protocol files now start from a **real consumer** (Text likeness/retrieval IR cut), not from a free-floating design chat alone. See [Protocol](/modules/knowledge/protocol/protocol.md) for the general concept of a protocol.
 
 ### Protocol status (in progress)
 First slice, driven by task `20261103-T100549Z-14796`:
-- [`protocol/lexical-model.kh`](protocol/lexical-model.kh), [`lexical-unit.kh`](protocol/lexical-unit.kh), [`lexical-units.kh`](protocol/lexical-units.kh)
-- [`services/lex-source/`](services/lex-source/protocol/lex-source.kh) — one-shot `Do` over a `CharacterRun`
-- First model: pluggable [IR words](../../../modules-plugable/knowledge/text/lexical-models/ir-words/ir-words.md) under Text
-Normalize before lex is Text’s [`Text_Fold`](../../knowledge/text/services/fold-text/protocol/fold-text.kh). Capsule, change contract, trivia, streaming, and non-IR models remain later slices of this Draft.
+- Former files `protocol/lexical-model.kh`, `lexical-unit.kh`, `lexical-units.kh`
+- Former `services/lex-source/` — one-shot `Do` over a `CharacterRun`
+- First model: pluggable IR words under Text, since retired
+Normalize before lex was Text’s [`Text_Fold`](/modules/mind/language/text/services/fold-text/protocol/fold-text.kh). Capsule, change contract, trivia, streaming, and non-IR models remained later slices of this Draft.
 
 ### Abstract
 The Lexer protocol defines a general abstraction for lexical processing: identifying lexical units in a source according to a lexical model, and delivering them to consumers under a stated contract. The abstraction is defined independently of any domain, any consumer, and any tokenization strategy — a compiler's parser, a search indexer, a syntax highlighter, a language-model tokenizer, and a URI or MIME-header parser are equally legitimate consumers, and a consumer that parses characters directly without a lexer remains a valid architectural alternative. The concept boundary reached so far: the Lexer's responsibility is lexical decomposition and nothing else (no normalization, weighting, ranking, counting, or grammatical/semantic interpretation); it must make no assumption about what constitutes a token boundary; every lexical unit it reports must be grounded in an observable extent of the source; the lexical model that drives it is immutable and identity-bearing; and the processing capsule is a protocol-level lifecycle object that reports how its output changed so consumers never re-derive changes from raw input.
@@ -225,7 +225,7 @@ How lexical results appear in Memar's graph modeling is a candidate, not a decis
 (module)-[:tokenize]->(text)
 ```
 
-Registered open points, to be settled with the general modeling discipline (see [Modeling](../../../modules/knowledge/modeling/modeling.md), in particular the attribute-or-edge test): whether `Module` is the right node for the tokenizer role or a dedicated tokenization node is needed (`Source -tokenized_by-> Tokenization -produces-> [units]`); whether `tokens_by`/`tokenize` are independent relationships or inverses of one; and whether an individual unit ever becomes a node at all. The underlying principle already settled: **tokenization is an observation/process performed on a source**, not a per-unit graph of ownership edges.
+Registered open points, to be settled with the general modeling discipline (see [Modeling](/modules/mind/modeling/modeling.md), in particular the attribute-or-edge test): whether `Module` is the right node for the tokenizer role or a dedicated tokenization node is needed (`Source -tokenized_by-> Tokenization -produces-> [units]`); whether `tokens_by`/`tokenize` are independent relationships or inverses of one; and whether an individual unit ever becomes a node at all. The underlying principle already settled: **tokenization is an observation/process performed on a source**, not a per-unit graph of ownership edges.
 
 #### Domain scope
 The Lexer is not finalized for "human language text" or "programming languages" — both are just domains admitting lexical models. The scope condition is deliberately domain-neutral: **a source that admits a lexical model capable of identifying lexical units.** Arithmetic expressions admit one; textual music notation admits one. Graphic notations raise a genuinely open question: standard musical notation lives on a five-line staff, and its natural source units are visual symbols and regions, not characters. If the protocol's Source side stays character-based (character/code point/byte), such domains are excluded — but by argument, not by assumption: whether the Source abstraction generalizes to non-character units is an open question, and no claim is made either way for standard notation.

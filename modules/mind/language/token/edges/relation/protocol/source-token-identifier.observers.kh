@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp Token_Identifier in "modules/mind/language/token/protocol/identifier.kh"
-
-tp Observer_Source_Token_Identifier ab
-
-tp GetSourceTokenIdentifier mt (Observer_Source_Token_Identifier) () (Token_Identifier)

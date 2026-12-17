@@ -9,4 +9,4 @@ tp Languages ab {
     FiniteContainer_NumberOfElement
 }
 
-tp Get__Language_At mt (Languages) (position ElementIndex) (Language, err)
+tp Get__Language_At mt (Languages) (ElementIndex) (Language, err)
