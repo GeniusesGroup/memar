@@ -2,8 +2,8 @@
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp Pagination_Offset_Response in "modules/math/pagination/protocol/pagination-offset-response.kh"
-tp Observer_Character_Sign_Occurrences in "modules/mind/language/language/protocol/character-sign-occurrences.observers.kh"
-tp Observer_Unresolved_Source_Spans in "modules/mind/language/language/protocol/unresolved-source-spans.observers.kh"
+tp Observer_Character_Sign_Occurrences in "modules-plugable/mind/language/written-form/protocol/character-sign-occurrences.observers.kh"
+tp Observer_Unresolved_Source_Spans in "modules-plugable/mind/language/written-form/protocol/unresolved-source-spans.observers.kh"
 
 tp Lexer_Response ab {
     Process_Response

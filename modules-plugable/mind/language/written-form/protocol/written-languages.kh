@@ -1,0 +1,12 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp FiniteContainer_NumberOfElement in "modules/math/container/protocol/cardinality.kh"
+tp ElementIndex in "modules/math/container/protocol/element-index.kh"
+tp Written_Language in "./written-language.kh"
+tp err in "modules/process/error/primitive/err.kh"
+
+tp Written_Languages ab {
+    FiniteContainer_NumberOfElement
+}
+
+tp GetWrittenLanguageAt mt (Written_Languages) (ElementIndex) (Written_Language, err)

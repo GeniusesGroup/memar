@@ -3,12 +3,12 @@
 tp Process_Request in "modules/process/request/protocol/request.kh"
 tp CharacterRun_Extent in "modules/mind/language/character/protocol/character-run-extent.kh"
 tp Pagination_Offset_Request in "modules/math/pagination/protocol/pagination-offset-request.kh"
-tp Observer_Languages in "modules/mind/language/language/protocol/languages.observers.kh"
+tp Observer_Written_Languages in "modules-plugable/mind/language/written-form/protocol/written-languages.observers.kh"
 
 tp Lexer_Request ab {
     Process_Request
     Pagination_Offset_Request
-    Observer_Languages
+    Observer_Written_Languages
 }
 
 tp Get__Source mt (Lexer_Request) () (CharacterRun_Extent)

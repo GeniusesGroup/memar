@@ -1,0 +1,26 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp Written_Language in "./written-language.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+
+tp Domain mt (Written_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("Mind / Language / Written Form")(str, VoidError)
+}
+
+tp Summary mt (Written_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("A Language with written recognition")(str, VoidError)
+}
+
+tp Overview mt (Written_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("Lexical recognizes Signs in a checked character extent under this Language profile. Offset and Limit count occurrences in source order. Repeated Signs count separately. Unresolved spans retain source boundaries. Failure leaves all result values unusable. The operation does not establish a Sign Sense.")(str, VoidError)
+}
+
+tp UserActionNote mt (Written_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+
+tp DevActionNote mt (Written_Language) () (str) {
+    CharacterRun_From.FromCharacterRun("Use Language for carrier-independent membership queries. Written_Language adds recognition over a CharacterRun extent.")(str, VoidError)
+}

@@ -1,15 +1,14 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 tp Observer_Language_Identifier in "modules/mind/language/language/protocol/identifier.observers.kh"
-tp CharacterRun_Extent in "modules/mind/language/character/protocol/character-run-extent.kh"
-tp Character_Sign_Occurrences in "modules/mind/language/language/protocol/character-sign-occurrences.kh"
-tp Unresolved_Source_Spans in "modules/mind/language/language/protocol/unresolved-source-spans.kh"
-tp Pagination_Offset_Request in "modules/math/pagination/protocol/pagination-offset-request.kh"
-tp Pagination_Offset_Response in "modules/math/pagination/protocol/pagination-offset-response.kh"
+tp Sign_Identifier in "modules/mind/language/sign/protocol/sign-identifier.kh"
+tp Convention_Identifier in "modules/mind/language/convention/protocol/convention-identifier.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 tp err in "modules/process/error/primitive/err.kh"
 
 tp Language ab {
     Observer_Language_Identifier
 }
 
-tp Lexical mt (Language) (CharacterRun_Extent, Pagination_Offset_Request) (Character_Sign_Occurrences, Unresolved_Source_Spans, Pagination_Offset_Response, err)
+tp HasSign mt (Language) (Sign_Identifier) (bool, err)
+tp UsesConvention mt (Language) (Convention_Identifier) (bool, err)

@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A **language** is a repeatable system of signs and conventions shared within a bounded practice, through which structured expressions can be formed and interpreted. The practice may be social, institutional, or computational; its conventions need not be public or human-readable. The system can outlast any one expression; an expression is one use of it. A language is therefore neither a particular sentence, score, diagram, or gesture nor the physical or digital carrier on which one appears. A Language_Identifier names a particular convention-governed system or profile, not every practice called by the same natural-language name; Persian or English may each have several distinct language identities for dialects, orthographies, historical forms, or other convention sets. Language belongs in Mind as an abstraction for signs, language-governed lexical distinctions, conventions, and expression structures used and interpreted in cognitive processes; it is not a mandatory processing stage for every Mind. A Language owns the conventions that determine which distinctions count as Signs and how they participate in expressions; its Lexical operation recognizes written Signs under the selected profile. Modality owners supply carrier values and their coordinate systems.
+A **language** is a repeatable system of signs and conventions shared within a bounded practice, through which structured expressions can be formed and interpreted. The practice may be social, institutional, or computational; its conventions need not be public or human-readable. The system can outlast any one expression; an expression is one use of it. A language is therefore neither a particular sentence, score, diagram, or gesture nor the physical or digital carrier on which one appears. A Language_Identifier names a particular convention-governed system or profile, not every practice called by the same natural-language name; Persian or English may each have several distinct language identities for dialects, orthographies, historical forms, or other convention sets. Language belongs in Mind as an abstraction for signs, language-governed lexical distinctions, conventions, and expression structures used and interpreted in cognitive processes; it is not a mandatory processing stage for every Mind. A Language owns the conventions that determine which distinctions count as Signs and how they participate in expressions; written recognition is supplied by the written-form capability. Modality owners supply carrier values and their coordinate systems.
 
 ## Motivation
 
@@ -28,19 +28,11 @@ A **convention** is a repeatable regularity that participants use to recognize s
 
 A language can contain several kinds of convention at once: which forms count as signs, how signs may be arranged, what an arrangement denotes, and how context changes its force. The conventions are part of the system; they are not the same thing as the people, machines, or procedures that apply them.
 
+`HasSign` and `UsesConvention` query the membership expressed by Language_Has_Sign and Language_Uses_Convention. A valid identifier absent from the profile yields false. An invalid identifier or a failed lookup returns an error, with no usable Boolean result. These queries do not recognize a source or select a sense. The written capability supplies recognition over a checked character extent.
+
 ### Written recognition
 
-Language.Lexical recognizes written Signs within a checked source extent under the concrete Language's recognition conventions. It returns an ordinal page of occurrences and unresolved spans. Offset and Limit count occurrences, including repeated Signs. A Language without written recognition reports unsupported capability. Lexer coordinates the caller's selected callable Languages and reconciles their claims before paging. Convention describes a regularity that may govern recognition, expression structure or interpretation. Language_Uses_Convention identifies applicable conventions. Rule modules may govern a Convention through Rule_Governs_Subject.
-
-For one immutable source extent and profile, a successful call returns the
-requested slice of a deterministic source-ordered occurrence stream. Occurrences
-are nonempty, disjoint, within the extent and licensed by that Language.
-Repeated Signs remain separate occurrences. Unselected ambiguous material can
-remain unresolved. Gaps precede their associated occurrence and the final gap
-belongs to the last page. A wholly unresolved nonempty extent is returned at
-offset zero with positive limit. Zero limit and offsets past the end return no
-spans. The optional total counts all occurrences. A recognizer unable to return
-the complete requested slice reports an error and leaves outputs unusable.
+[Written Language](/modules-plugable/mind/language/written-form/protocol/written-language.kh) adds recognition over a checked CharacterRun_Extent to a Language. [Written Lexer](/modules-plugable/mind/language/written-form/services/lexer/lexer.md) reconciles the selected written profiles before paging. Offset and Limit count accepted occurrences. Other carriers retain their own source coordinates and recognition contracts. A Language need not have a written form.
 
 ### Expression
 
@@ -62,7 +54,7 @@ Calling language a *medium* is understandable in everyday speech, but it blurs t
 
 ### Written forms and character representations
 
-[Written Form](/modules-plugable/mind/language/written-form/README.md) relates a Language and Sign to a CharacterRun. [Lexer](/modules/mind/language/language/services/lexer/lexer.md) coordinates recognition under the selected Languages. These contracts use [Character](/modules/mind/language/character/character.md) and its run and position contracts. [String](/modules/mind/language/string/protocol/string.kh) provides operations on sequences of characters. [Harf](/modules-plugable/mind/language/harf/harf.md) defines one encoding of characters. These representations can also carry material whose Signs have yet to be identified.
+[Written Form](/modules-plugable/mind/language/written-form/README.md) relates a Language and Sign to a CharacterRun. [Lexer](/modules-plugable/mind/language/written-form/services/lexer/lexer.md) coordinates recognition under the selected Languages. These contracts use [Character](/modules/mind/language/character/character.md) and its run and position contracts. [String](/modules/mind/language/string/protocol/string.kh) provides operations on sequences of characters. [Harf](/modules-plugable/mind/language/harf/harf.md) defines one encoding of characters. These representations can also carry material whose Signs have yet to be identified.
 
 A written sequence, a spoken signal, a signed movement, and a spatial arrangement can each realize an expression. None is automatically a language by itself. A written passage is an expression when some language's conventions organize it; an arbitrary sequence of marks does not become a language merely because it can be stored or transmitted.
 

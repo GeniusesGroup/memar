@@ -16,6 +16,14 @@ An identified use is a `Sign_Occurrence`. Repeated uses retain distinct occurren
 
 `Sign_Occurrence_Interpretation` relates an occurrence to a sense under a Convention. The occurrence and sense must identify the same Sign. Several candidate interpretations can coexist while context remains ambiguous. Accepting an interpretation is a separate claim from recognizing the Sign, and evidence can be evaluated for each occurrence independently.
 
+For a profile in which each Sign has one meaning, a separate sense is unnecessary. For an ambiguous Sign such as “book”, two interpretations of one occurrence can be recorded under their respective Conventions. A direct optional sense on the occurrence would select at most one interpretation without identifying its context. The interpretation relation carries that context and permits alternatives.
+
+### Graph identity
+
+`Sign` and `Sign_Sense` compose `Graph_Node`, which includes `Type` and the graph-node identifier observer. Their own identifiers remain separately observable. A realization used as a graph node supplies both contracts and keeps node identifiers unique within each graph. The contracts do not imply that the two identifier values are interchangeable.
+
+The semantic relations record predicates and optional weights under a Convention. A learned vector or neural coefficient can be derived from these records for candidate retrieval or prediction. The graph retains the asserted relations and their identities. A prediction requires independent evaluation before it is accepted as a new assertion.
+
 A Sign is a distinguishable unit used under a Language's conventions. Its identity can be shared across expressions and can have several realizations. A Language associates its Signs through `Language_Has_Sign`.
 
 `Equivalence` compares Sign identities. Different Signs can have similar realizations or meanings. Failure to compare returns an error.

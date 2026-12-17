@@ -8,11 +8,11 @@ ID: 496248
 
 ## Abstract
 
-Lexer coordinates written Sign recognition under the Languages supplied by the caller. Each callable Language owns its Lexical operation and recognition conventions. The service reconciles the reported occurrences and returns one page in source order. Other carriers require their own source and coordinate contracts.
+Lexer coordinates written Sign recognition under the Languages supplied by the caller. Each callable Written_Language supplies its Lexical operation under its recognition conventions. The service reconciles the reported occurrences and returns one page in source order. Other carriers require their own source and coordinate contracts.
 
 ## Request and result
 
-The request supplies a checked CharacterRun_Extent, an ordered collection of callable Languages, and a Pagination_Offset_Request. An identifier alone cannot invoke a Language. The invoking composition must bind the supplied values to their implementations. An empty scope or repeated Language identity is invalid. An unsupported written recognizer or operational failure fails the request, leaving outputs unusable. A supported recognizer may return unresolved spans.
+The request supplies a checked CharacterRun_Extent, an ordered collection of callable Written_Languages, and a Pagination_Offset_Request. An identifier alone cannot invoke a Language. The invoking composition must bind the supplied values to their implementations. An empty scope or repeated Language identity is invalid. An unsupported written recognizer or operational failure fails the request, leaving outputs unusable. A supported recognizer may return unresolved spans.
 
 Offset and Limit count accepted Sign occurrences after reconciliation. Repeated occurrences of the same Sign count separately. A gap before an occurrence belongs to its page, and the trailing gap belongs to the last occurrence's page. If no occurrence is accepted, a nonempty source is returned as unresolved once at offset zero with positive limit. Zero limit and offsets past the end return no spans. An optional total counts all accepted occurrences independently of the page.
 
@@ -28,7 +28,7 @@ Equal Sign identities at equal extents may use the first accepting Language in t
 
 The same immutable source revision, extent, ordered Language profiles, recognition conventions and reconciliation policy produce the same enumeration. A change affecting results requires a distinct profile or service identity, or explicit invalidation of dependent results. Source edits can shift every later ordinal. The contract does not guarantee constant-time random access or a snapshot across changed inputs.
 
-The [Language operation](../../../language/protocol/language.kh) recognizes a single profile. Persistent expression occurrences use the Expression contract and a carrier-specific realization relation.
+The [Written Language operation](../../protocol/written-language.kh) recognizes a single profile. Persistent expression occurrences use the Expression contract and a carrier-specific realization relation.
 
 ## Earlier design investigation
 
