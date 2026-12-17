@@ -10,11 +10,13 @@ BUDGET_SECONDS = 10
 TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
 sys.path.insert(0, str(TOP))
 
+from modules.process.scheduler.tests.support import requirements
+
 from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
 
 from modules.process.scheduler.primitive.weight import Weight, checked_weight
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Generator_Work_Unit, Scheduler, Scheduling_Policy, Work_State,
+    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
 )
 
 
@@ -82,11 +84,11 @@ class BoundsTests(unittest.TestCase):
             yield
 
         unit = Generator_Work_Unit(work, 4)
-        register(self.scheduler, unit, Scheduling_Policy(), self.clock.now() + timedelta(seconds=2), None)
+        register(self.scheduler, unit, requirements(), self.clock.now() + timedelta(seconds=2), None)
         self.clock.advance(3)
         self.assertTrue(dispatch(self.scheduler, self.worker, 1))
         self.assertEqual(unit.GetWorkState(), Work_State.Failed)
-        self.assertIsInstance(unit.GetWorkFailure(), TimeoutError)
+        self.assertIsInstance(unit._failure, TimeoutError)
         self.assertEqual(seen, [])
 
     def test_timeout_starts_at_assignment_and_includes_waits(self):
@@ -97,19 +99,19 @@ class BoundsTests(unittest.TestCase):
             yield
 
         unit = Generator_Work_Unit(work, 4)
-        register(self.scheduler, unit, Scheduling_Policy(), None, timedelta(seconds=3))
+        register(self.scheduler, unit, requirements(), None, timedelta(seconds=3))
         self.clock.advance(20)
         dispatch(self.scheduler, self.worker, 1)
         self.clock.advance(3)
         refresh(self.scheduler, unit.GetWorkUnitIdentifier())
         dispatch(self.scheduler, self.worker, 1)
         self.assertEqual(unit.GetWorkState(), Work_State.Failed)
-        self.assertIsInstance(unit.GetWorkFailure(), TimeoutError)
+        self.assertIsInstance(unit._failure, TimeoutError)
 
     def test_invalid_bounds_do_not_register_work(self):
         unit = Generator_Work_Unit(lambda: iter([]), 4)
         with self.assertRaises(ValueError):
-            register(self.scheduler, unit, Scheduling_Policy(), self.clock.now(), timedelta(seconds=-1))
+            register(self.scheduler, unit, requirements(), self.clock.now(), timedelta(seconds=-1))
         unit = Generator_Work_Unit(lambda: iter([]), 4)
         self.scheduler.RegisterWork(unit)
         for value in (0, -1, True, float("inf")):

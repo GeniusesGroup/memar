@@ -1,0 +1,8 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp bool in "modules/math/boolean/primitive/bool.kh"
+
+tp Config_Scheduler_Resource_Order ab
+
+// When true, preserve registration order across waits for the same resource.
+tp PreservesResourceOrder mt (Config_Scheduler_Resource_Order) () (bool)

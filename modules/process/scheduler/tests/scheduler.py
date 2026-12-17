@@ -92,14 +92,14 @@ class SchedulerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             unit.Execute()
         with self.assertRaises(ValueError):
-            self.worker.ExecuteWork(unit)
+            self.worker.Dispatch(unit)
         dispatch(self.scheduler, self.worker, 1)
         with self.assertRaises(ValueError):
             unit.Execute()
 
     def test_worker_failure_quarantines_claim(self):
         class BrokenWorker(Cooperative_Worker):
-            def ExecuteWork(self, unit):
+            def Dispatch(self, unit):
                 raise RuntimeError("worker lost")
 
         worker = BrokenWorker("broken")
@@ -118,7 +118,7 @@ class SchedulerTests(unittest.TestCase):
         self.scheduler.RegisterWork(unit)
         dispatch(self.scheduler, self.worker, 1)
         self.assertEqual(unit.GetWorkState(), Work_State.Failed)
-        self.assertIsInstance(unit.GetWorkFailure(), TypeError)
+        self.assertIsInstance(unit._failure, TypeError)
 
 
 if __name__ == "__main__":

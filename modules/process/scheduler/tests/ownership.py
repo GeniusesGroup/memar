@@ -32,7 +32,7 @@ class Ownership(unittest.TestCase):
     def test_only_scheduler_can_enter_work(self):
         work = Generator_Work_Unit(lambda: iter(()), 3)
         with self.assertRaises(ValueError):
-            self.worker.ExecuteWork(work)
+            self.worker.Dispatch(work)
         with self.assertRaises(ValueError):
             work.Execute()
 

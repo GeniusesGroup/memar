@@ -11,7 +11,11 @@ tp Worker ab {
     Observer_Worker_State
 }
 
-// Relay the work state after execution. InFlight requires the work's
-// dispatch-bound release condition to be published before returning.
-// An uncertain outcome must retain access until release is confirmed.
-tp ExecuteWork mt (Worker) (Work_Unit) (Work_State, Error)
+// ValidateWork promptly checks capability and required placement without
+// blocking or reserving capacity. Dispatch must establish placement for the
+// entire live access.
+tp ValidateWork mt (Worker) (Work_Unit) (Error)
+
+// Dispatch uses worker authority to advance the work and relays its state.
+// Uncertain physical access must remain owned until release is confirmed.
+tp Dispatch mt (Worker) (Work_Unit) (Work_State, Error)

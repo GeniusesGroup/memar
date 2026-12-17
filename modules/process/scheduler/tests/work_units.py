@@ -9,11 +9,13 @@ BUDGET_SECONDS = 10
 TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
 sys.path.insert(0, str(TOP))
 
+from modules.process.scheduler.tests.support import requirements
+
 from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
 
 from modules.process.scheduler.scheduler import (
     Scheduler, Work_Unit, Generator_Work_Unit, Cooperative_Worker,
-    Scheduling_Policy, Work_State, Work_Unit_Wait,
+    Work_State, Work_Unit_Wait,
 )
 
 
@@ -79,9 +81,9 @@ class WorkTests(unittest.TestCase):
         first = Generator_Work_Unit(lambda: work("first", True), 4)
         second = Generator_Work_Unit(lambda: work("second"), 4)
         third = Generator_Work_Unit(lambda: work("third"), 4)
-        register(self.scheduler, first, Scheduling_Policy(key="sender", ordered=True))
-        register(self.scheduler, second, Scheduling_Policy(key="sender", ordered=True))
-        register(self.scheduler, third, Scheduling_Policy(key="other", worker_id="gpu-0"))
+        register(self.scheduler, first, requirements(key="sender", ordered=True))
+        register(self.scheduler, second, requirements(key="sender", ordered=True))
+        register(self.scheduler, third, requirements(key="other", worker_id="gpu-0"))
         dispatch(self.scheduler, self.cpu, 1)
         self.assertFalse(dispatch(self.scheduler, self.cpu, 1))
         dispatch(self.scheduler, self.other, 1)
@@ -103,7 +105,7 @@ class WorkTests(unittest.TestCase):
 
         first = Generator_Work_Unit(work, 5)
         second = Generator_Work_Unit(lambda: iter([]), 4)
-        policy = Scheduling_Policy(key="sender")
+        policy = requirements(key="sender")
         register(self.scheduler, first, policy)
         register(self.scheduler, second, policy)
         thread = Thread(target=lambda: dispatch(self.scheduler, self.cpu, 1))
@@ -137,13 +139,13 @@ class WorkTests(unittest.TestCase):
                 return Work_State.Completed
 
         unit = DeviceWork()
-        register(self.scheduler, unit, Scheduling_Policy(key="device"))
+        register(self.scheduler, unit, requirements(key="device"))
         dispatch(self.scheduler, self.other, 1)
         self.assertEqual(unit.GetWorkState(), Work_State.InFlight)
         with self.assertRaises(ValueError):
             self.scheduler.UnregisterWork(unit.GetWorkUnitIdentifier())
         other = Generator_Work_Unit(lambda: iter([]), 4)
-        register(self.scheduler, other, Scheduling_Policy(key="device"))
+        register(self.scheduler, other, requirements(key="device"))
         self.assertFalse(dispatch(self.scheduler, self.cpu, 1))
         signal.event.set()
         refresh(self.scheduler, unit.GetWorkUnitIdentifier())
@@ -174,7 +176,7 @@ class WorkTests(unittest.TestCase):
         self.scheduler.RegisterWork(unit)
         dispatch(self.scheduler, self.cpu, 1)
         self.assertEqual(unit.GetWorkState(), Work_State.Failed)
-        self.assertIsInstance(unit.GetWorkFailure(), ValueError)
+        self.assertIsInstance(unit._failure, ValueError)
 
     def test_explicit_placement_rejects_unknown_or_unsupported_worker(self):
         class Unsupported(Cooperative_Worker):
@@ -185,11 +187,11 @@ class WorkTests(unittest.TestCase):
         for identity in ("missing", "unsupported"):
             unit = Generator_Work_Unit(lambda: iter([]), 4)
             with self.assertRaises(ValueError):
-                register(self.scheduler, unit, Scheduling_Policy(worker_id=identity))
+                register(self.scheduler, unit, requirements(worker_id=identity))
 
     def test_pinned_worker_cannot_be_removed_with_pending_work(self):
         unit = Generator_Work_Unit(lambda: iter([]), 4)
-        register(self.scheduler, unit, Scheduling_Policy(worker_id="cpu-0"))
+        register(self.scheduler, unit, requirements(worker_id="cpu-0"))
         with self.assertRaises(ValueError):
             self.scheduler.UnregisterWorker("cpu-0")
         dispatch(self.scheduler, self.cpu, 1)
@@ -215,13 +217,13 @@ class WorkTests(unittest.TestCase):
                 closed.append(True)
 
         first = Generator_Work_Unit(first_work, 5)
-        policy = Scheduling_Policy(key="sender", ordered=True)
+        policy = requirements(key="sender", ordered=True)
         register(self.scheduler, first, policy)
         register(self.scheduler, second, policy)
         dispatch(self.scheduler, self.cpu, 1)
         dispatch(self.scheduler, self.cpu, 1)
         self.assertEqual(first.GetWorkState(), Work_State.Failed)
-        self.assertIsInstance(first.GetWorkFailure(), ValueError)
+        self.assertIsInstance(first._failure, ValueError)
         self.assertEqual(closed, [True])
         dispatch(self.scheduler, self.cpu, 1)
         self.assertEqual(second.GetWorkState(), Work_State.Completed)

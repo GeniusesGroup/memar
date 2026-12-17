@@ -1,9 +1,8 @@
 # For license and copyright information please see the LEGAL file in the code repository
 """Cooperative realization of the Process Scheduler contracts."""
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from bisect import bisect_left, insort
 from datetime import datetime, timedelta, timezone
-from enum import Enum
 from importlib import import_module
 from threading import RLock, Thread, Event, current_thread
 import logging
@@ -12,7 +11,9 @@ from time import monotonic, time_ns
 from weakref import WeakSet, ref
 
 from modules.process.scheduler.primitive.weight import checked_weight
-from modules.process.scheduler.config.scheduler import MAX_TIME_SLICE, UNFINISHED_QUEUE_POLICY, SELECTION_POLICY
+from modules.process.scheduler.config.scheduler import (
+    MAX_TIME_SLICE, UNFINISHED_QUEUE_POLICY, SELECTION_POLICY, PRESERVE_RESOURCE_ORDER,
+)
 from modules.identity.identifier.generator import CandidateGenerator
 
 _identifier_generator = None
@@ -33,18 +34,38 @@ _generators = WeakSet()
 _generators_lock = RLock()
 
 
-class Work_State(Enum):
-    Ready = "Ready"
-    Running = "Running"
-    Waiting = "Waiting"
-    InFlight = "InFlight"
-    Completed = "Completed"
-    Cancelled = "Cancelled"
-    Failed = "Failed"
-    Indeterminate = "Indeterminate"
+@dataclass(frozen=True)
+class _Failure_Description:
+    type_name: str
+    message: str
+
+
+@dataclass(frozen=True)
+class Work_State:
+    phase: str
+    failure: object = field(default=None, compare=False, hash=False)
+
+    def Get__Failure(self):
+        return self.failure, self.failure is not None
+
+
+for _phase in ("Ready", "Running", "Waiting", "InFlight", "Completed",
+               "Cancelled", "Failed", "Indeterminate"):
+    setattr(Work_State, _phase, Work_State(_phase))
+Work_State.ALL = tuple(getattr(Work_State, phase) for phase in (
+    "Ready", "Running", "Waiting", "InFlight", "Completed", "Cancelled", "Failed", "Indeterminate"))
 
 
 TERMINAL = {Work_State.Completed, Work_State.Cancelled, Work_State.Failed, Work_State.Indeterminate}
+
+
+def _identifier_value(value):
+    """Accept canonical immutable identifier values in this Python adapter."""
+    if value is None or type(value) in (int, str, bytes):
+        return value
+    if type(value) is tuple:
+        return tuple(_identifier_value(part) for part in value)
+    raise TypeError("Identifiers must be canonical immutable values")
 
 
 def _condition(condition):
@@ -58,35 +79,6 @@ def _ready(condition):
     if type(value) is not bool:
         raise TypeError("A wait condition must return a boolean")
     return value
-
-
-@dataclass(frozen=True)
-class Scheduling_Policy:
-    key: object = None
-    worker_id: object = None
-    ordered: bool = False
-    hardware_id: object = None
-
-    def __post_init__(self):
-        for value in (self.key, self.worker_id, self.hardware_id):
-            if value is not None:
-                hash(value)
-        if self.ordered and self.key is None:
-            raise ValueError("Ordering requires a scheduling key")
-
-    def ValidateWorker(self, worker, unit):
-        if self.worker_id is not None and self.worker_id != worker.GetWorkerIdentifier():
-            raise ValueError("Worker does not match the required slot")
-        if self.hardware_id is not None and not worker._supports_placement(self.hardware_id):
-            raise ValueError("Worker cannot guarantee the required placement")
-        if not worker._supports_work(unit):
-            raise ValueError("Worker cannot execute the work")
-
-    def GetSchedulingKey(self):
-        return self.key, self.key is not None
-
-    def PreservesKeyOrder(self):
-        return self.ordered
 
 
 @dataclass(frozen=True)
@@ -182,11 +174,14 @@ class _Dispatch:
 
 class Work_Unit:
     """One invocation. Its continuation and result remain with the unit."""
-    def __init__(self, weight, *, policy=None, deadline=None, timeout=None, minimum=None, identifier=None):
+    def __init__(self, weight, *, worker_id=None, hardware_id=None, exclusive_id=None,
+                 deadline=None, timeout=None, minimum=None, identifier=None):
         self._id = _new_identifier() if identifier is None else identifier
-        hash(self._id)
+        _identifier_value(self._id)
         self._weight = checked_weight(weight)
-        self._policy = Scheduling_Policy() if policy is None else policy
+        self._worker_id = _identifier_value(worker_id)
+        self._hardware_id = _identifier_value(hardware_id)
+        self._exclusive_id = _identifier_value(exclusive_id)
         self._deadline, self._timeout = deadline, timeout
         self._minimum = timedelta(0) if minimum is None else minimum
         self._lock = RLock()
@@ -206,20 +201,32 @@ class Work_Unit:
     def GetWeight(self):
         return self._weight
 
-    def GetSchedulingPolicy(self):
-        return self._policy
+    def Get__RequiredWorkerIdentifier(self):
+        return self._worker_id, self._worker_id is not None
+
+    def Get__RequiredHardwareIdentifier(self):
+        return self._hardware_id, self._hardware_id is not None
+
+    def Get__ExclusiveResourceIdentifier(self):
+        return self._exclusive_id, self._exclusive_id is not None
 
     def GetMinimumProcessingTime(self):
         return self._minimum
 
-    def GetDeadline(self):
-        return self._deadline
+    def Get__Deadline(self):
+        return self._deadline, self._deadline is not None
 
-    def GetTimeout(self):
-        return self._timeout
+    def Get__Timeout(self):
+        return self._timeout, self._timeout is not None
 
     def GetWorkState(self):
         with self._lock:
+            if self._state in (Work_State.Failed, Work_State.Indeterminate) and self._failure is not None:
+                try:
+                    message = str(self._failure)
+                except Exception:
+                    message = "Failure details unavailable"
+                return replace(self._state, failure=_Failure_Description(type(self._failure).__name__, message))
             return self._state
 
     def GetWaitCondition(self):
@@ -227,10 +234,6 @@ class Work_Unit:
             if self._wait is None:
                 raise ValueError("Work has not published a wait condition")
             return self._wait
-
-    def GetWorkFailure(self):
-        with self._lock:
-            return self._failure if self._state == Work_State.Failed else None
 
     def GetResult(self):
         with self._lock:
@@ -300,8 +303,8 @@ class Cooperative_Worker:
     """A logical slot that executes supported work at cooperative safe points."""
     def __init__(self, worker_id=None, *, hardware_identifier=None):
         self._id = _new_identifier() if worker_id is None else worker_id
-        hash(self._id)
-        self._hardware_identifier = hardware_identifier
+        _identifier_value(self._id)
+        self._hardware_identifier = _identifier_value(hardware_identifier)
         self._lock = RLock()
         self._owner = None
         self._state = "Idle"
@@ -320,7 +323,17 @@ class Cooperative_Worker:
     def _supports_work(self, unit):
         return isinstance(unit, Work_Unit)
 
-    def ExecuteWork(self, unit):
+    def ValidateWork(self, unit):
+        worker_id, required = unit.Get__RequiredWorkerIdentifier()
+        hardware_id, placement = unit.Get__RequiredHardwareIdentifier()
+        if required and worker_id != self.GetWorkerIdentifier():
+            raise ValueError("Worker does not match the required slot")
+        if placement and not self._supports_placement(hardware_id):
+            raise ValueError("Worker cannot guarantee the required placement")
+        if not self._supports_work(unit):
+            raise ValueError("Worker cannot execute the work")
+
+    def Dispatch(self, unit):
         authority = _execution.get()
         if authority is None:
             raise ValueError("Worker has no current execution authority")
@@ -411,16 +424,18 @@ class Generator_Work_Unit(Work_Unit):
 
 class Scheduler:
     """Owns admission, claims, resource exclusion and observation."""
-    def __init__(self, clock=monotonic, wall_clock=lambda: datetime.now(timezone.utc)):
+    def __init__(self, clock=monotonic, wall_clock=lambda: datetime.now(timezone.utc), *, preserve_resource_order=None):
         self._id = _new_identifier()
         self._clock = clock
+        self._preserve_resource_order = (PRESERVE_RESOURCE_ORDER if preserve_resource_order is None
+                                         else preserve_resource_order)
         self._wall_clock = wall_clock
         self._lock = RLock()
         self._work = {}
         self._workers = {}
         self._busy = {}
         self._keys = {}
-        self._states = {state: [] for state in Work_State}
+        self._states = {state: [] for state in Work_State.ALL}
         self._worker_states = {state: [] for state in ("Idle", "Busy", "Unavailable", "Quarantined")}
         self._worker_state = {}
         self._worker_order = {}
@@ -469,7 +484,7 @@ class Scheduler:
                             and self._worker_state[i] not in ("Quarantined", "Unavailable")]
             for record in self._work.values():
                 if record["state"] not in TERMINAL and not any(
-                        self._compatible(record["unit"], record["policy"], w) for w in alternatives):
+                        self._compatible(record["unit"], w) for w in alternatives):
                     raise ValueError("Worker is the last compatible resource for registered work")
             worker._unbind(self)
             self._remove_index(self._worker_states[self._worker_state[worker_id]], (self._worker_order[worker_id], worker_id))
@@ -501,9 +516,9 @@ class Scheduler:
             raise ValueError("Scheduler is closed")
 
     @staticmethod
-    def _compatible(unit, policy, worker):
+    def _compatible(unit, worker):
         try:
-            policy.ValidateWorker(worker, unit)
+            worker.ValidateWork(unit)
             return True
         except Exception:
             return False
@@ -518,28 +533,24 @@ class Scheduler:
                 raise ValueError("Work is already owned or has ended")
             if identity in self._retained and self._retained[identity] is not unit:
                 raise ValueError("Work identity is already retained")
-            policy = unit.GetSchedulingPolicy()
-            deadline, timeout, minimum = unit.GetDeadline(), unit.GetTimeout(), unit.GetMinimumProcessingTime()
-            if not isinstance(policy, Scheduling_Policy):
-                raise TypeError("A scheduling policy is required")
+            deadline, _ = unit.Get__Deadline()
+            timeout, _ = unit.Get__Timeout()
+            minimum = unit.GetMinimumProcessingTime()
+            exclusive_id, _ = unit.Get__ExclusiveResourceIdentifier()
+            exclusive_id = _identifier_value(exclusive_id)
             if deadline is not None and (not isinstance(deadline, datetime) or deadline.utcoffset() is None):
                 raise ValueError("Deadline must be timezone aware")
             if timeout is not None and (not isinstance(timeout, timedelta) or timeout < timedelta(0)):
                 raise ValueError("Timeout must be a nonnegative duration")
             if not isinstance(minimum, timedelta) or minimum < timedelta(0) or minimum.total_seconds() > MAX_TIME_SLICE:
                 raise ValueError("Minimum processing time exceeds the configured budget or is invalid")
-            if not any(self._worker_state[i] not in ("Quarantined", "Unavailable") and self._compatible(unit, policy, w)
+            if not any(self._worker_state[i] not in ("Quarantined", "Unavailable") and self._compatible(unit, w)
                        for i, w in self._workers.items()):
                 raise ValueError("No registered worker can honor the work requirements")
-            for other in self._work.values():
-                p = other["policy"]
-                if (policy.key is not None and p.key == policy.key and other["state"] not in TERMINAL
-                        and p.ordered != policy.ordered):
-                    raise ValueError("Conflicting ordering policies for the same key")
             state = Work_State.Waiting if unit._wait is not None else Work_State.Ready
             self._registration += 1
             self._sequence += 1
-            record = dict(unit=unit, state=Work_State.Ready, policy=policy,
+            record = dict(unit=unit, state=Work_State.Ready, exclusive_id=exclusive_id,
                 worker=None, claim=None, deadline=deadline, timeout=timeout,
                 minimum=minimum.total_seconds(), weight=unit.GetWeight(), started=unit._started, sequence=self._sequence, order=self._sequence,
                 registration=self._registration,
@@ -608,7 +619,7 @@ class Scheduler:
                 available = "Unavailable"
             self._worker_transition(worker_id, "Idle" if available in ("Busy", "Idle") else
                                     "Quarantined" if available == "Quarantined" else "Unavailable")
-        key = record["policy"].key
+        key = record["exclusive_id"]
         if key is not None:
             self._keys.pop(key, None)
         record.update(worker=None, claim=None)
@@ -684,25 +695,25 @@ class Scheduler:
             condition = record["unit"]._wait
             if record["state"] == Work_State.Waiting and isinstance(condition, Work_Unit_Wait):
                 pending.append(condition.GetDependencyWorkUnitIdentifier())
-            policy = record["policy"]
-            if policy.ordered:
+            key = record["exclusive_id"]
+            if self._preserve_resource_order and key is not None:
                 pending.extend(r["unit"].GetWorkUnitIdentifier() for r in self._work.values()
-                    if r["policy"].key == policy.key and r["sequence"] is not None
-                    and r["order"] < record["order"] and r["state"] not in TERMINAL)
+                    if r["exclusive_id"] == key and r["order"] < record["order"]
+                    and r["state"] not in TERMINAL)
         return False
 
     def _eligible(self, record, worker):
-        policy = record["policy"]
-        if not self._compatible(record["unit"], policy, worker):
+        if not self._compatible(record["unit"], worker):
             return False
-        if policy.key is None:
+        key = record["exclusive_id"]
+        if key is None:
             return True
-        if policy.key in self._keys:
+        if key in self._keys:
             return False
-        if policy.ordered:
+        if self._preserve_resource_order:
             for earlier in self._work.values():
                 if (earlier["order"] < record["order"]
-                        and earlier["policy"].key == policy.key and earlier["state"] not in TERMINAL):
+                        and earlier["exclusive_id"] == key and earlier["state"] not in TERMINAL):
                     return False
         return True
 
@@ -792,13 +803,13 @@ class Scheduler:
             record["history"].append(Work_Unit_Worker(_new_identifier(), unit.GetWorkUnitIdentifier(), worker_id, self._wall_clock()))
             self._busy[worker_id] = unit.GetWorkUnitIdentifier()
             self._worker_transition(worker_id, "Busy")
-            if record["policy"].key is not None:
-                self._keys[record["policy"].key] = unit.GetWorkUnitIdentifier()
+            if record["exclusive_id"] is not None:
+                self._keys[record["exclusive_id"]] = unit.GetWorkUnitIdentifier()
             self._transition(record, Work_State.Running)
         try:
             token = _execution.set(claim)
             try:
-                state = worker.ExecuteWork(unit)
+                state = worker.Dispatch(unit)
             finally:
                 _execution.reset(token)
             condition = _condition(unit.GetWaitCondition()) if state in (
@@ -902,7 +913,7 @@ class Caller_Scheduler(Scheduler):
     def _notify(self, record=None):
         if record is None:
             return
-        worker_id = record["policy"].worker_id
+        worker_id, _ = record["unit"].Get__RequiredWorkerIdentifier()
         with self._lock:
             worker = self._workers[worker_id]
         if not self._dispatch(worker):

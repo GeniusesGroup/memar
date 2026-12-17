@@ -1,10 +1,11 @@
 # For license and copyright information please see the LEGAL file in the code repository
 """Regression expectations for scheduler review boundaries."""
+from modules.process.scheduler.tests.support import requirements
 import unittest
 from threading import Event, Thread
 
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Generator_Work_Unit, Scheduling_Policy, Work_State, Work_Unit,
+    Cooperative_Worker, Generator_Work_Unit, Work_State, Work_Unit,
 )
 from modules.process.scheduler.tests.support import Manual_Scheduler
 
@@ -58,12 +59,12 @@ class ReviewBoundaries(unittest.TestCase):
         self.scheduler._refresh()
         self.scheduler._dispatch(self.worker)
         self.assertEqual(unit.GetWorkState(), Work_State.Failed)
-        self.assertIsInstance(unit.GetWorkFailure(), ValueError)
+        self.assertIsInstance(unit._failure, ValueError)
         self.assertEqual(closed, [True])
 
     def test_inflight_state_retains_access_until_confirmed(self):
         signal = Signal()
-        unit = DeviceWork(signal, policy=Scheduling_Policy(key="flow"))
+        unit = DeviceWork(signal, **requirements(key="flow"))
         self.scheduler.RegisterWork(unit)
         self.scheduler._dispatch(self.worker)
         self.assertEqual(unit.GetWorkState(), Work_State.InFlight)
@@ -76,7 +77,7 @@ class ReviewBoundaries(unittest.TestCase):
         self.assertEqual(unit.GetWorkState(), Work_State.Completed)
 
     def test_failed_inflight_probe_keeps_access_and_history_open(self):
-        unit = DeviceWork(BrokenSignal(), policy=Scheduling_Policy(key="flow"))
+        unit = DeviceWork(BrokenSignal(), **requirements(key="flow"))
         identity = self.scheduler.RegisterWork(unit)
         self.scheduler._dispatch(self.worker)
         self.scheduler._refresh()
@@ -171,7 +172,7 @@ class ReviewBoundaries(unittest.TestCase):
             def _resume(self):
                 self._wait = signal
                 return Work_State.InFlight
-        unit = ReusingWork(3, policy=Scheduling_Policy(key="flow"))
+        unit = ReusingWork(3, **requirements(key="flow"))
         self.scheduler.RegisterWork(unit)
         self.scheduler._dispatch(self.worker)
         signal.event.set()
@@ -184,8 +185,8 @@ class ReviewBoundaries(unittest.TestCase):
 
     def test_worker_cannot_change_the_work_result(self):
         class MisreportingWorker(Cooperative_Worker):
-            def ExecuteWork(self, unit):
-                super().ExecuteWork(unit)
+            def Dispatch(self, unit):
+                super().Dispatch(unit)
                 return Work_State.Completed
         worker = MisreportingWorker("other")
         self.scheduler.RegisterWorker(worker)

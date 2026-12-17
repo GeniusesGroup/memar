@@ -1,7 +1,7 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 import { analyze, type SourceResolver } from "../src/frontend.ts";
@@ -42,7 +42,10 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
   ["modules/process/scheduler/protocol/weight.kh", "accept"],
   ["modules/process/scheduler/protocol/weight.observers.kh", "accept"],
   ["modules/process/scheduler/protocol/work-unit.kh", "accept"],
-  ["modules/process/service/protocol/service-work-unit.metadata.eng.kh", "accept"],
+  ["modules/process/scheduler/protocol/deadline.observers.kh", "accept"],
+  ["modules/process/scheduler/protocol/timeout.observers.kh", "accept"],
+  ["modules/process/scheduler/config/config-scheduler-resource-order.kh", "accept"],
+  ["modules/net/srpc/protocol/incoming-call.kh", "accept"],
   ["modules/process/scheduler/protocol/work-unit.eng.kh", "accept"],
   ["modules/process/scheduler/protocol/worker.eng.kh", "accept"],
   ["modules/process/scheduler/protocol/scheduler.eng.kh", "accept"],
@@ -50,7 +53,6 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
   ["modules/process/scheduler/edges/work-unit-worker/protocol/work-unit-worker.eng.kh", "accept"],
   ["modules/process/scheduler/edges/scheduler-work-unit/protocol/scheduler-work-unit.kh", "accept"],
   ["modules/process/scheduler/edges/work-unit-worker/protocol/work-unit-worker.kh", "accept"],
-  ["modules/process/service/protocol/service-work-unit.kh", "accept"],
   ["modules/process/scheduler/protocol/worker.kh", "accept"],
   ["modules/process/scheduler/primitive/weight.kh", "accept"],
   ["modules/computer/hardware/cpu/thread/protocol/thread-status.kh", "accept"],
@@ -71,8 +73,6 @@ const ARCHIVE_EXPECTATIONS: ReadonlyArray<
   ["modules/process/scheduler/protocol/work-state.kh", "accept"],
   ["modules/process/scheduler/protocol/worker-identifier.kh", "accept"],
   ["modules/process/scheduler/protocol/work-unit-identifier.kh", "accept"],
-  ["modules/process/scheduler/protocol/scheduling-policy.kh", "accept"],
-  ["modules/process/scheduler/protocol/scheduling-key.kh", "accept"],
   ["modules/process/scheduler/protocol/work-unit-identifier.observers.kh", "accept"],
   ["modules/process/scheduler/protocol/worker-identifier.observers.kh", "accept"],
   ["modules/process/scheduler/protocol/work-state.observers.kh", "accept"],
@@ -158,5 +158,16 @@ test("every accept row of the matrix is a file that declares something", options
   for (const [path, expected] of ARCHIVE_EXPECTATIONS) {
     if (expected !== "accept") continue;
     assert.match(archive(path), /^tp\s/m, `${path} declares nothing, so accepting it proves nothing`);
+  }
+});
+
+test("scheduler and service retired declarations are absent", options, () => {
+  for (const path of [
+    "modules/process/service/protocol/service-work-unit.metadata.eng.kh",
+    "modules/process/service/protocol/service-work-unit.kh",
+    "modules/process/scheduler/protocol/scheduling-policy.kh",
+    "modules/process/scheduler/protocol/scheduling-key.kh",
+  ]) {
+    assert.equal(existsSync(new URL(path, REPOSITORY)), false, path);
   }
 });

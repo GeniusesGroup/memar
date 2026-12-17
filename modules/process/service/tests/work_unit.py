@@ -1,9 +1,11 @@
 # For license and copyright information please see the LEGAL file in the code repository
-"""Unit expectations for a separately bound service invocation."""
+"""Local service calls use generic work, without binding the Service itself."""
 import unittest
 
-from modules.process.scheduler.scheduler import Caller_Scheduler, Cooperative_Worker, Scheduling_Policy, Work_State
-from modules.process.service.invocation import Service_Work_Unit, service_invocation
+from modules.process.scheduler.adapters.callable_work import Callable_Work_Unit
+from modules.process.scheduler.scheduler import Caller_Scheduler, Cooperative_Worker, Work_State
+from modules.process.service.invocation import invoke_service, service_invocation
+from modules.net.srpc.incoming import invoke_incoming
 
 BUDGET_SECONDS = 15
 
@@ -20,48 +22,43 @@ class Service:
         self.calls += 1
         return request, None
 
+    def HandleIncoming(self, socket, request):
+        return self.Invoke(request)
+
 
 class ServiceWorkUnit(unittest.TestCase):
-    def test_binding_is_separate_and_response_is_available_after_execution(self):
+    def test_local_and_incoming_calls_do_not_turn_service_into_work(self):
         service = Service()
         self.assertFalse(hasattr(service, "GetWorkUnitIdentifier"))
+        self.assertEqual(invoke_service(service, "local"), ("local", None))
+        self.assertEqual(invoke_incoming(service, object(), "remote"), ("remote", None))
+        self.assertEqual(service.calls, 2)
+
+    def test_callable_work_has_its_own_identity_and_result(self):
         scheduler = Caller_Scheduler()
         worker = Cooperative_Worker()
         scheduler.RegisterWorker(worker)
-        unit = Service_Work_Unit()
-        policy = Scheduling_Policy(worker_id=worker.GetWorkerIdentifier())
-        unit.Bind__Service(service, "request", policy)
-        self.assertEqual(unit.Get__Response(), (None, False))
+        unit = Callable_Work_Unit(lambda: 42, 3, worker_id=worker.GetWorkerIdentifier(),
+                                  identifier="request-node")
+        self.assertEqual(unit.GetWorkUnitIdentifier(), "request-node")
         scheduler.RegisterWork(unit)
         self.assertEqual(unit.GetWorkState(), Work_State.Completed)
-        self.assertEqual(unit.Get__Response(), ("request", True))
-        self.assertEqual(service.calls, 1)
-        with self.assertRaises(ValueError):
-            unit.Bind__Service(service, "another", policy)
+        self.assertEqual(unit.GetResult(), 42)
 
-    def test_unbound_and_failed_invocations_have_no_response(self):
+    def test_failed_callable_exposes_failure_in_state(self):
         scheduler = Caller_Scheduler()
         worker = Cooperative_Worker()
         scheduler.RegisterWorker(worker)
-        policy = Scheduling_Policy(worker_id=worker.GetWorkerIdentifier())
-        unit = Service_Work_Unit()
-        with self.assertRaises(ValueError):
-            scheduler.RegisterWork(unit)
 
-        class Failing(Service):
-            @service_invocation
-            def Invoke(self, request):
-                return None, ValueError("refused")
+        def fail():
+            raise ValueError("refused")
 
-        unit.Bind__Service(Failing(), "request", policy)
+        unit = Callable_Work_Unit(fail, 3, worker_id=worker.GetWorkerIdentifier())
         scheduler.RegisterWork(unit)
-        self.assertEqual(unit.GetWorkState(), Work_State.Failed)
-        self.assertIsInstance(unit.GetWorkFailure(), ValueError)
-        self.assertEqual(unit.Get__Response(), (None, False))
+        state = unit.GetWorkState()
+        self.assertEqual(state, Work_State.Failed)
+        self.assertEqual(state.Get__Failure()[0].message, "refused")
 
-    def test_an_invocation_can_use_an_existing_subject_identity(self):
-        service = Service()
-        unit = Service_Work_Unit(identifier="request-node")
-        unit.Bind__Service(service, "request", Scheduling_Policy(worker_id="worker"))
-        self.assertEqual(unit.GetWorkUnitIdentifier(), "request-node")
-        self.assertFalse(hasattr(unit, "GetAssociatedRequestIdentifier"))
+
+if __name__ == "__main__":
+    unittest.main()

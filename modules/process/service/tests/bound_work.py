@@ -9,8 +9,9 @@ TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules
 sys.path.insert(0, str(TOP))
 
 from modules.process.service.invocation import (
-    current_weight, invoke_incoming, service_invocation, service_scheduler,
+    current_weight, management_invocation, service_invocation, service_scheduler, use_scheduler,
 )
+from modules.net.srpc.incoming import invoke_incoming
 from modules.process.scheduler.scheduler import Work_State
 from modules.process.scheduler.services.observations import (
     List_Work_Units_By_State, List_Work_Units_By_State_Request,
@@ -60,6 +61,25 @@ class BindingTests(unittest.TestCase):
         self.assertEqual(invoke_incoming(service, socket, request), (socket, 42))
         self.assertEqual(len(seen[0][0]), 1)
         self.assertEqual(seen[0][1], 7)
+
+    def test_incoming_call_retains_transport_identity(self):
+        def request():
+            return running_ids(service_scheduler())
+
+        _, identities = invoke_incoming(Service(), None, request, call_identifier="call-1")
+        self.assertEqual(identities, ("call-1",))
+
+    def test_incoming_management_uses_its_own_driver(self):
+        class Management(Service):
+            @management_invocation
+            def Invoke(self, request):
+                return request()
+
+        def refuse(weight, operation):
+            raise AssertionError("Management must retain independent admission")
+
+        with use_scheduler(refuse):
+            self.assertEqual(invoke_incoming(Management(), None, lambda: 42), (None, 42))
 
     def test_nested_same_service_and_request_are_distinct(self):
         service = Service()

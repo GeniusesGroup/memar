@@ -11,8 +11,10 @@ from threading import Event
 TOP = next(path for path in Path(__file__).resolve().parents if (path / "modules").is_dir())
 sys.path.insert(0, str(TOP))
 
+from modules.process.scheduler.tests.support import requirements
+
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Generator_Work_Unit, Scheduler, Scheduling_Policy, Work_State,
+    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
 )
 
 
@@ -43,7 +45,7 @@ class RegistrationTests(unittest.TestCase):
         self.scheduler.RegisterWorker(self.worker)
 
     def test_registration_refusal_is_atomic(self):
-        work = unit(policy=Scheduling_Policy(worker_id="missing"))
+        work = unit(**requirements(worker_id="missing"))
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(work)
         self.assertEqual(work.GetWorkState(), Work_State.Ready)
@@ -92,7 +94,7 @@ class RegistrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(unit(minimum=timedelta(seconds=2)))
         with self.assertRaises(ValueError):
-            self.scheduler.RegisterWork(unit(policy=Scheduling_Policy(worker_id="missing")))
+            self.scheduler.RegisterWork(unit(**requirements(worker_id="missing")))
 
     def test_history_and_endpoint_references(self):
         work = unit(identifier="work")
@@ -113,7 +115,7 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(self.scheduler._histories["request"], [])
 
     def test_hardware_placement_requires_a_guarantee(self):
-        work = unit(policy=Scheduling_Policy(hardware_id="device"))
+        work = unit(**requirements(hardware_id="device"))
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(work)
 
@@ -123,7 +125,7 @@ class RegistrationTests(unittest.TestCase):
                 return hardware_id == "device"
 
         self.scheduler.RegisterWorker(Device_Worker("device-slot", hardware_identifier="device"))
-        work = unit(policy=Scheduling_Policy(hardware_id="device"))
+        work = unit(**requirements(hardware_id="device"))
         self.scheduler.RegisterWork(work)
         self.assertFalse(self.scheduler._dispatch(self.worker))
         self.assertTrue(self.scheduler._dispatch(self.scheduler._workers["device-slot"]))
@@ -149,11 +151,11 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(work.GetResult(), 3)
 
     def test_requirements_have_no_public_mutator(self):
-        work = unit(policy=Scheduling_Policy(worker_id="slot"))
+        work = unit(**requirements(worker_id="slot"))
         self.scheduler.RegisterWork(work)
         self.assertFalse(hasattr(work, "ConfigureRequirements"))
         self.scheduler.UnregisterWork(work.GetWorkUnitIdentifier())
-        self.assertEqual(work.GetSchedulingPolicy().worker_id, "slot")
+        self.assertEqual(work.Get__RequiredWorkerIdentifier()[0], "slot")
 
     def test_public_dispatch_methods_are_absent(self):
         for name in ("RunNext", "SubmitWork", "SubmitWithPolicy", "SubmitBoundedWork", "ReconsiderWork"):

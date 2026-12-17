@@ -34,3 +34,9 @@ Two further notes are attached to this position:
 
 - The sync/async client models brokers offer are both cost-irrational in the same way: either the client's logic is structured around the broker's session (sync), or the broker is trusted to have persisted before the client continues (async) — losing data precisely when the acknowledgement meant nothing. Both models are artifacts of the broker being a separate process; a library-owned broker dissolves the trade-off by letting the application's own storage be the durability point.
 - The producer-consumer independence principle ([Process → Events](../../process/process.md#events)) is untouched by this position: making the broker mechanism a library does not couple producers to consumers — it only relocates who runs the machinery.
+
+## Incoming invocation and scheduling
+
+The sRPC ingress resolves the Service and binds the incoming request and socket to one [SRPC_Incoming_Call](protocol/incoming-call.kh). The call's identity identifies the invocation. Its Work_Unit continuation invokes HandleIncoming under ingress authority and retains the result for the transport. The Service remains reusable and supplies its Importance. Local calls need no sRPC binding.
+
+The Python ingress adapter models this binding for local tests. The existing handler is a migration sketch. Wire-level dispatch, socket lifetime and native placement still need a platform implementation.
