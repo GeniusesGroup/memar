@@ -5,7 +5,7 @@ tp Observer_Graph_Edge_Identifier in "modules/math/graph/protocol/edge-identifie
 tp Observer_Work_Unit_Identifier in "modules/process/scheduler/protocol/work-unit-identifier.observers.kh"
 tp Observer_Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.observers.kh"
 tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
-tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
+tp Work_Unit_State in "modules/process/scheduler/protocol/work-unit-state.kh"
 tp bool in "modules/math/boolean/primitive/bool.kh"
 
 tp Work_Unit_Worker ab {
@@ -17,4 +17,4 @@ tp Work_Unit_Worker ab {
 
 tp Get__Start mt (Work_Unit_Worker) () (Time_Point)
 tp Get__End mt (Work_Unit_Worker) () (Time_Point, bool)
-tp Get__Outcome mt (Work_Unit_Worker) () (Work_State, bool)
+tp Get__Outcome mt (Work_Unit_Worker) () (Work_Unit_State, bool)

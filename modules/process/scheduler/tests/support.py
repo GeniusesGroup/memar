@@ -2,7 +2,7 @@
 """Deterministic scheduler and a latched resource notification for tests."""
 from threading import Event, RLock
 
-from modules.process.scheduler.scheduler import Scheduler, Work_State
+from modules.process.scheduler.scheduler import Scheduler, Work_Unit_State
 
 
 class Manual_Scheduler(Scheduler):
@@ -21,7 +21,7 @@ class _Signal_Event(Event):
             listeners, self.signal.listeners = self.signal.listeners, []
         for assigner in listeners:
             try:
-                assigner.Assign__Work_State(Work_State.Ready)
+                assigner.Assign__Work_Unit_State(Work_Unit_State.Ready)
             except ValueError:
                 pass
 
@@ -38,7 +38,7 @@ class Signal:
             if not ready:
                 self.listeners.append(assigner)
         if ready:
-            assigner.Assign__Work_State(Work_State.Ready)
+            assigner.Assign__Work_Unit_State(Work_Unit_State.Ready)
 
 
 def register(scheduler, unit, deadline=None, timeout=None):

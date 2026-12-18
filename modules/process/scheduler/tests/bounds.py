@@ -16,7 +16,7 @@ from modules.process.scheduler.tests.support import Manual_Scheduler, register, 
 
 from modules.process.scheduler.primitive.weight import Weight, Weight_Unset, checked_weight
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
+    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_Unit_State,
 )
 
 
@@ -86,7 +86,7 @@ class BoundsTests(unittest.TestCase):
         unit = Generator_Work_Unit(work, 4, timeout=timedelta(seconds=5), clock=self.clock.monotonic)
         self.scheduler.RegisterWork(unit)
         dispatch(self.scheduler, self.worker, 1)
-        self.assertEqual(unit.GetWorkState(), Work_State.Waiting)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Waiting)
         self.assertGreater(self.scheduler._next_wait_timeout(), 0)
         self.assertLessEqual(self.scheduler._next_wait_timeout(), 5)
 
@@ -101,7 +101,7 @@ class BoundsTests(unittest.TestCase):
         register(self.scheduler, unit, self.clock.now() + timedelta(seconds=2), None)
         self.clock.advance(3)
         self.assertTrue(dispatch(self.scheduler, self.worker, 1))
-        self.assertEqual(unit.GetWorkState(), Work_State.Failed)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Failed)
         self.assertIsInstance(unit._failure, TimeoutError)
         self.assertEqual(seen, [])
 
@@ -119,7 +119,7 @@ class BoundsTests(unittest.TestCase):
         self.clock.advance(3)
         refresh(self.scheduler, unit.GetWorkUnitIdentifier())
         dispatch(self.scheduler, self.worker, 1)
-        self.assertEqual(unit.GetWorkState(), Work_State.Failed)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Failed)
         self.assertIsInstance(unit._failure, TimeoutError)
 
     def test_invalid_bounds_do_not_register_work(self):

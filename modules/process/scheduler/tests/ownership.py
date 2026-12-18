@@ -5,7 +5,7 @@ import unittest
 from threading import Event
 
 from modules.process.scheduler.tests.support import Signal
-from modules.process.scheduler.scheduler import Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State
+from modules.process.scheduler.scheduler import Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_Unit_State
 from modules.process.scheduler.services.observations import Get_Work_Unit, Get_Work_Unit_Request
 
 BUDGET_SECONDS = 15
@@ -38,10 +38,10 @@ class Ownership(unittest.TestCase):
         work = Generator_Work_Unit(run, 3)
         self.scheduler.RegisterWork(work)
         self.scheduler._dispatch(self.worker)
-        self.assertEqual(work.GetWorkState(), Work_State.Waiting)
-        work.Assign__Work_State(Work_State.Cancelled)
+        self.assertEqual(work.GetWorkUnitState(), Work_Unit_State.Waiting)
+        work.Assign__Work_Unit_State(Work_Unit_State.Cancelled)
         signal.event.set()
-        self.assertEqual(work.GetWorkState(), Work_State.Cancelled)
+        self.assertEqual(work.GetWorkUnitState(), Work_Unit_State.Cancelled)
         for name in ("UnregisterWork", "UnregisterWorker", "RequestCancellation", "GetWorkUnit", "GetWorker",
                      "ListWorkUnitsByState", "ListWorkersByState"):
             self.assertFalse(hasattr(self.scheduler, name))
@@ -53,6 +53,6 @@ class Ownership(unittest.TestCase):
         response, error = Get_Work_Unit(self.scheduler, lambda *_: True).Invoke(Get_Work_Unit_Request(identity))
         self.assertIsNone(error)
         self.assertEqual(response.GetWorkUnitIdentifier(), identity)
-        self.assertEqual(response.GetWorkState(), Work_State.Ready)
+        self.assertEqual(response.GetWorkUnitState(), Work_Unit_State.Ready)
         self.assertEqual(response.GetWeight(), 3)
         self.assertFalse(hasattr(response, "GetWorkSnapshot"))

@@ -3,7 +3,7 @@
 import unittest
 
 from modules.process.scheduler.adapters.callable_work import Callable_Work_Unit
-from modules.process.scheduler.scheduler import Caller_Scheduler, Cooperative_Worker, Work_State
+from modules.process.scheduler.scheduler import Caller_Scheduler, Cooperative_Worker, Work_Unit_State
 from modules.process.service.invocation import invoke_service, service_invocation
 from modules.net.srpc.incoming import invoke_incoming
 
@@ -41,7 +41,7 @@ class ServiceWorkUnit(unittest.TestCase):
         unit = Callable_Work_Unit(lambda: 42, 3, identifier="request-node")
         self.assertEqual(unit.GetWorkUnitIdentifier(), "request-node")
         scheduler._register_on_caller(unit, worker)
-        self.assertEqual(unit.GetWorkState(), Work_State.Completed)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Completed)
         self.assertEqual(unit.GetResult(), 42)
 
     def test_failed_callable_exposes_failure_in_state(self):
@@ -54,8 +54,8 @@ class ServiceWorkUnit(unittest.TestCase):
 
         unit = Callable_Work_Unit(fail, 3)
         scheduler._register_on_caller(unit, worker)
-        state = unit.GetWorkState()
-        self.assertEqual(state, Work_State.Failed)
+        state = unit.GetWorkUnitState()
+        self.assertEqual(state, Work_Unit_State.Failed)
         self.assertEqual(str(unit._local_failure()), "refused")
 
 

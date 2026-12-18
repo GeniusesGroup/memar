@@ -2,14 +2,15 @@
 
 tp Process_Response in "modules/process/response/protocol/response.kh"
 tp Observer_Work_Unit_Identifier in "modules/process/scheduler/protocol/work-unit-identifier.observers.kh"
-tp Observer_Work_State in "modules/process/scheduler/protocol/work-state.observers.kh"
+tp Observer_Work_Unit_State in "modules/process/scheduler/protocol/work-unit-state.observers.kh"
 tp Observer_Weight in "modules/process/scheduler/protocol/weight.observers.kh"
-tp Observer_Worker_Affinity in "modules/process/scheduler/protocol/worker-affinity.observers.kh"
+tp Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.kh"
 
 tp Get_Work_Unit_Response ab {
     Process_Response
     Observer_Work_Unit_Identifier
-    Observer_Work_State
+    Observer_Work_Unit_State
     Observer_Weight
-    Observer_Worker_Affinity
 }
+
+tp Get__Worker_Identifier mt (Get_Work_Unit_Response) () (Worker_Identifier)

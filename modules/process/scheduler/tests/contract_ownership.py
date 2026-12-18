@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone, timedelta
 
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Generator_Work_Unit, Work_State,
+    Cooperative_Worker, Generator_Work_Unit, Work_Unit_State,
 )
 from modules.process.scheduler.tests.support import Manual_Scheduler
 
@@ -38,8 +38,8 @@ class ContractOwnership(unittest.TestCase):
             Generator_Work_Unit(lambda: iter(()), 3, identifier=MutableIdentity())
 
     def test_state_only_describes_phase(self):
-        self.assertFalse(hasattr(Work_State.Failed, "Get__Failure"))
-        self.assertEqual(Work_State.Failed, Work_State("Failed"))
+        self.assertFalse(hasattr(Work_Unit_State.Failed, "Get__Failure"))
+        self.assertEqual(Work_Unit_State.Failed, Work_Unit_State("Failed"))
 
 if __name__ == "__main__":
     unittest.main()

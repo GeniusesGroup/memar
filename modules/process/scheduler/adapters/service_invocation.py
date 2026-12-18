@@ -7,7 +7,7 @@ from functools import wraps
 from threading import RLock
 
 from modules.process.scheduler.primitive.weight import checked_weight
-from modules.process.scheduler.scheduler import Caller_Scheduler, Cooperative_Worker, Work_State
+from modules.process.scheduler.scheduler import Caller_Scheduler, Cooperative_Worker, Work_Unit_State
 from modules.process.scheduler.adapters.callable_work import Callable_Work_Unit
 from modules.process.scheduler.synchronous_admission import Synchronous_Admission
 
@@ -82,13 +82,13 @@ class Service_Driver:
                 worker = self._acquire_worker()
                 try:
                     self.scheduler._register_on_caller(unit, worker)
-                    state = unit.GetWorkState()
-                    if state == Work_State.Failed:
+                    state = unit.GetWorkUnitState()
+                    if state == Work_Unit_State.Failed:
                         error = unit._local_failure()
                         if isinstance(error, _Returned_Service_Error):
                             return error.result
                         raise error
-                    if state != Work_State.Completed:
+                    if state != Work_Unit_State.Completed:
                         raise RuntimeError("Synchronous service did not complete")
                     return unit.GetResult()
                 finally:
@@ -97,12 +97,12 @@ class Service_Driver:
             admission = self.admission if self is _management_driver else (_policy.get() or self.admission)
             return admission(unit.GetWeight(), execute)
         except BaseException:
-            if unit is not None and unit._owner is self.scheduler and unit.GetWorkState() in (
-                    Work_State.Ready, Work_State.Waiting):
-                unit.Assign__Work_State(Work_State.Cancelled)
+            if unit is not None and unit._owner is self.scheduler and unit.GetWorkUnitState() in (
+                    Work_Unit_State.Ready, Work_Unit_State.Waiting):
+                unit.Assign__Work_Unit_State(Work_Unit_State.Cancelled)
             raise
         finally:
-            if unit.GetWorkState() in (Work_State.Completed, Work_State.Cancelled, Work_State.Failed):
+            if unit.GetWorkUnitState() in (Work_Unit_State.Completed, Work_Unit_State.Cancelled, Work_Unit_State.Failed):
                 with self._history_lock:
                     self._history.append(unit.GetWorkUnitIdentifier())
                     while len(self._history) > 256:

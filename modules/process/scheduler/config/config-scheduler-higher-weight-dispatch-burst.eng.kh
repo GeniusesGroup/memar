@@ -1,0 +1,22 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp CharacterRun_From in "modules/mind/language/string/protocol/character-run-from.kh"
+tp VoidError in "modules/process/error/primitive/void-error.kh"
+tp Config_Scheduler_Higher_Weight_Dispatch_Burst in "modules/process/scheduler/config/config-scheduler-higher-weight-dispatch-burst.kh"
+tp str in "modules/mind/language/string/primitive/str.kh"
+
+tp Domain mt (Config_Scheduler_Higher_Weight_Dispatch_Burst) () (str) {
+    CharacterRun_From.FromCharacterRun("Scheduler Higher Weight Dispatch Burst")(str, VoidError)
+}
+tp Summary mt (Config_Scheduler_Higher_Weight_Dispatch_Burst) () (str) {
+    CharacterRun_From.FromCharacterRun("Compile-time dispatch count before lower Weight bands receive a turn")(str, VoidError)
+}
+tp Overview mt (Config_Scheduler_Higher_Weight_Dispatch_Burst) () (str) {
+    CharacterRun_From.FromCharacterRun("The highest active Weight band receives this many Work_Unit dispatches before one Work_Unit is selected from a lower active band. Lower active bands rotate, even when the highest band changes, until no lower band is eligible or a lower band receives service. This counts dispatches, not processor time or latency.")(str, VoidError)
+}
+tp UserActionNote mt (Config_Scheduler_Higher_Weight_Dispatch_Burst) () (str) {
+    CharacterRun_From.FromCharacterRun("")(str, VoidError)
+}
+tp DevActionNote mt (Config_Scheduler_Higher_Weight_Dispatch_Burst) () (str) {
+    CharacterRun_From.FromCharacterRun("A positive compile-time value is required; changing it rebuilds the scheduler artifact.")(str, VoidError)
+}

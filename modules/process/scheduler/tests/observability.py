@@ -13,7 +13,7 @@ sys.path.insert(0, str(TOP))
 
 from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
 
-from modules.process.scheduler.scheduler import Scheduler, Generator_Work_Unit, Work_State
+from modules.process.scheduler.scheduler import Scheduler, Generator_Work_Unit, Work_Unit_State
 
 observations = import_module("modules.process.scheduler.services.observations")
 
@@ -30,23 +30,23 @@ class ObservationTests(unittest.TestCase):
         get = observations.Get_Work_Unit(self.scheduler, lambda action, request: True)
         response, error = get.Invoke(observations.Get_Work_Unit_Request(self.unit.GetWorkUnitIdentifier()))
         self.assertIsNone(error)
-        self.assertEqual(response.GetWorkState(), Work_State.Ready)
-        self.assertEqual(response.Get__Worker_Affinity(), (None, False))
+        self.assertEqual(response.GetWorkUnitState(), Work_Unit_State.Ready)
+        self.assertIsNone(response.Get__Worker_Identifier())
         listing = observations.List_Work_Units_By_State(self.scheduler, lambda action, request: True)
-        page, error = listing.Invoke(observations.List_Work_Units_By_State_Request(Work_State.Ready, 1))
+        page, error = listing.Invoke(observations.List_Work_Units_By_State_Request(Work_Unit_State.Ready, 1))
         self.assertIsNone(error)
         self.assertEqual(page.GetWorkUnitIdentifiers(), (self.unit.GetWorkUnitIdentifier(),))
         self.assertEqual(response.GetWorkUnitIdentifier(), self.unit.GetWorkUnitIdentifier())
 
-    def test_work_unit_response_exposes_worker_affinity(self):
+    def test_work_unit_response_exposes_worker_identifier(self):
         pinned = Generator_Work_Unit(
-            lambda: iter([]), 4, identifier="pinned", worker_affinity_id="gpu")
+            lambda: iter([]), 4, identifier="pinned", worker_identifier="gpu")
         self.scheduler.RegisterWork(pinned)
         response, error = observations.Get_Work_Unit(
             self.scheduler, lambda action, request: True
         ).Invoke(observations.Get_Work_Unit_Request("pinned"))
         self.assertIsNone(error)
-        self.assertEqual(response.Get__Worker_Affinity(), ("gpu", True))
+        self.assertEqual(response.Get__Worker_Identifier(), "gpu")
 
     def test_each_query_is_authorized(self):
         seen = []

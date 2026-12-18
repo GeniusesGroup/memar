@@ -49,7 +49,7 @@ class List_Work_Units_By_State_Request:
     limit: int
     cursor: object = None
 
-    def GetWorkState(self):
+    def GetWorkUnitState(self):
         return self.state
 
     def GetLimit(self):
@@ -80,20 +80,19 @@ class Get_Work_Unit_Response:
     work_id: object
     state: object
     weight: object
-    worker_affinity_id: object
-    worker_affinity_is_set: bool
+    worker_identifier: object
 
     def GetWorkUnitIdentifier(self):
         return self.work_id
 
-    def GetWorkState(self):
+    def GetWorkUnitState(self):
         return self.state
 
     def GetWeight(self):
         return self.weight
 
-    def Get__Worker_Affinity(self):
-        return self.worker_affinity_id, self.worker_affinity_is_set
+    def Get__Worker_Identifier(self):
+        return self.worker_identifier
 
 
 @dataclass(frozen=True)
@@ -197,7 +196,7 @@ class List_Work_Units_By_State(Observation_Service):
     def Invoke(self, request):
         return self._read(request, List_Work_Units_By_State_Request, lambda:
             List_Work_Units_By_State_Response(*_page_values(self.scheduler._list_work_units_by_state(
-                request.GetWorkState(), request.GetLimit(), request.GetCursor()))))
+                request.GetWorkUnitState(), request.GetLimit(), request.GetCursor()))))
 
     def HandleIncoming(self, socket, request):
         return self.Invoke(request)

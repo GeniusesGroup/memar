@@ -1,6 +1,6 @@
 # For license and copyright information please see the LEGAL file in the code repository
 """A concrete work unit for a bound, synchronous callable."""
-from modules.process.scheduler.scheduler import Work_State, Work_Unit
+from modules.process.scheduler.scheduler import Work_Unit_State, Work_Unit
 
 
 class Callable_Work_Unit(Work_Unit):
@@ -13,10 +13,10 @@ class Callable_Work_Unit(Work_Unit):
     def _resume(self):
         try:
             self._result = self._operation()
-            return Work_State.Completed
+            return Work_Unit_State.Completed
         except Exception as error:
             self._failure = error
-            return Work_State.Failed
+            return Work_Unit_State.Failed
         finally:
             self._operation = None
 

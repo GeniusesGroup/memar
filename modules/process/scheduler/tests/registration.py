@@ -14,7 +14,7 @@ sys.path.insert(0, str(TOP))
 from modules.process.scheduler.tests.support import Signal
 
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
+    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_Unit_State,
 )
 
 
@@ -43,35 +43,35 @@ class RegistrationTests(unittest.TestCase):
         empty = Manual_Scheduler()
         with self.assertRaises(ValueError):
             empty.RegisterWork(work)
-        self.assertEqual(work.GetWorkState(), Work_State.Ready)
-        self.assertEqual(empty._list_work_units_by_state(Work_State.Ready, 10).ids, ())
+        self.assertEqual(work.GetWorkUnitState(), Work_Unit_State.Ready)
+        self.assertEqual(empty._list_work_units_by_state(Work_Unit_State.Ready, 10).ids, ())
         other = Manual_Scheduler()
         other.RegisterWorker(Cooperative_Worker("missing"))
         other.RegisterWork(work)
-        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.assertEqual(work.GetWorkUnitState(), Work_Unit_State.Ready)
 
     def test_worker_affinity_refuses_mismatch_and_dispatches_on_bound_worker(self):
         wrong_worker = Cooperative_Worker("other-slot")
         self.scheduler.RegisterWorker(wrong_worker)
-        work = unit(worker_affinity_id="slot", identifier="work")
+        work = unit(worker_identifier="slot", identifier="work")
         self.assertIsNone(self.scheduler.RegisterWork(work))
         self.assertFalse(self.scheduler._dispatch(wrong_worker))
         self.assertTrue(self.scheduler._dispatch(self.worker))
         self.assertEqual(self.scheduler._histories["work"][0].GetWorkerIdentifier(), "slot")
 
     def test_worker_affinity_requires_registered_identifier(self):
-        work = unit(worker_affinity_id="missing-slot")
+        work = unit(worker_identifier="missing-slot")
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(work)
-        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.assertEqual(work.GetWorkUnitState(), Work_Unit_State.Ready)
         self.assertIsNone(work._owner)
 
     def test_retired_pinned_worker_leaves_work_pending_without_poll_deadline(self):
-        work = unit(worker_affinity_id="slot")
+        work = unit(worker_identifier="slot")
         self.scheduler.RegisterWork(work)
         self.worker._set_state("Retired")
         self.scheduler.UpdateWorker(self.worker)
-        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.assertEqual(work.GetWorkUnitState(), Work_Unit_State.Ready)
         self.assertIsNone(self.scheduler._next_wait_timeout())
 
     def test_one_scheduler_owns_a_unit(self):
@@ -90,11 +90,11 @@ class RegistrationTests(unittest.TestCase):
     def test_cancellation_retains_terminal_registration_and_refuses_restart(self):
         work = unit()
         self.scheduler.RegisterWork(work)
-        work.Assign__Work_State(Work_State.Cancelled)
-        self.assertEqual(work.GetWorkState(), Work_State.Cancelled)
+        work.Assign__Work_Unit_State(Work_Unit_State.Cancelled)
+        self.assertEqual(work.GetWorkUnitState(), Work_Unit_State.Cancelled)
         records = self.scheduler._registrations[work.GetWorkUnitIdentifier()]
         self.assertEqual(len(records), 1)
-        self.assertEqual(records[0].Get__End_State(), (Work_State.Cancelled, True))
+        self.assertEqual(records[0].Get__End_State(), (Work_Unit_State.Cancelled, True))
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(work)
 
@@ -106,7 +106,7 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(self.worker.GetWorkerState(), "Retired")
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(unit())
-        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.assertEqual(work.GetWorkUnitState(), Work_Unit_State.Ready)
         self.worker._set_state("Idle")
         with self.assertRaises(ValueError):
             self.scheduler.UpdateWorker(self.worker)
@@ -147,12 +147,12 @@ class RegistrationTests(unittest.TestCase):
         work = Generator_Work_Unit(run, 1)
         self.scheduler.RegisterWork(work)
         self.scheduler._dispatch(self.worker)
-        work.Assign__Work_State(Work_State.Cancelled)
+        work.Assign__Work_Unit_State(Work_Unit_State.Cancelled)
         signal.event.set()
-        self.assertEqual(work.GetWorkState(), Work_State.Cancelled)
+        self.assertEqual(work.GetWorkUnitState(), Work_Unit_State.Cancelled)
         self.assertEqual(seen, ["start"])
         self.assertEqual(self.scheduler._registrations[work.GetWorkUnitIdentifier()][0].Get__End_State(),
-                         (Work_State.Cancelled, True))
+                         (Work_Unit_State.Cancelled, True))
 
     def test_public_dispatch_methods_are_absent(self):
         for name in ("RunNext", "SubmitWork", "SubmitWithPolicy", "SubmitBoundedWork", "ReconsiderWork"):

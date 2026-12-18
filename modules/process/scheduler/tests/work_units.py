@@ -14,7 +14,7 @@ from modules.process.scheduler.tests.support import Manual_Scheduler, Signal, re
 
 from modules.process.scheduler.scheduler import (
     Scheduler, Work_Unit, Generator_Work_Unit, Cooperative_Worker,
-    Work_State,
+    Work_Unit_State,
 )
 
 
@@ -30,13 +30,13 @@ class WorkTests(unittest.TestCase):
     def test_registration_is_single_owner_and_submission_is_single_use(self):
         unit = Generator_Work_Unit(lambda: iter([None]), 5)
         self.scheduler.RegisterWork(unit)
-        self.assertEqual(unit.GetWorkState(), Work_State.Ready)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Ready)
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(unit)
         with self.assertRaises(ValueError):
             Manual_Scheduler().RegisterWork(unit)
         self.assertTrue(dispatch(self.scheduler, self.cpu, 1))
-        self.assertEqual(unit.GetWorkState(), Work_State.Completed)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Completed)
 
     def test_wait_is_latched_and_resumes_once(self):
         signal = Signal()
@@ -52,7 +52,7 @@ class WorkTests(unittest.TestCase):
         unit = Generator_Work_Unit(work, 4)
         self.scheduler.RegisterWork(unit)
         dispatch(self.scheduler, self.cpu, 1)
-        self.assertEqual(unit.GetWorkState(), Work_State.Ready)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Ready)
         refresh(self.scheduler, unit.GetWorkUnitIdentifier())
         refresh(self.scheduler, unit.GetWorkUnitIdentifier())
         dispatch(self.scheduler, self.other, 1)
@@ -64,12 +64,12 @@ class WorkTests(unittest.TestCase):
         units = [Generator_Work_Unit(lambda: iter([]), 4) for _ in range(3)]
         for unit in units:
             self.scheduler.RegisterWork(unit)
-        page = self.scheduler._list_work_units_by_state(Work_State.Ready, 2)
+        page = self.scheduler._list_work_units_by_state(Work_Unit_State.Ready, 2)
         self.assertEqual(len(page.ids), 2)
         self.assertIsNotNone(page.cursor)
         dispatch(self.scheduler, self.cpu, 1)
         with self.assertRaises(ValueError):
-            self.scheduler._list_work_units_by_state(Work_State.Ready, 2, page.cursor)
+            self.scheduler._list_work_units_by_state(Work_Unit_State.Ready, 2, page.cursor)
         self.assertEqual(self.scheduler._read_worker("cpu-0")[0], "cpu-0")
         self.assertEqual(len(self.scheduler._list_workers_by_state("Idle", 2).ids), 2)
 
@@ -81,7 +81,7 @@ class WorkTests(unittest.TestCase):
         unit = Generator_Work_Unit(work, 4)
         self.scheduler.RegisterWork(unit)
         dispatch(self.scheduler, self.cpu, 1)
-        self.assertEqual(unit.GetWorkState(), Work_State.Failed)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Failed)
         self.assertIsInstance(unit._failure, ValueError)
 
     def test_weight_orders_eligible_work(self):
@@ -90,8 +90,8 @@ class WorkTests(unittest.TestCase):
         self.scheduler.RegisterWork(first)
         self.scheduler.RegisterWork(second)
         dispatch(self.scheduler, self.cpu, 1)
-        self.assertEqual(first.GetWorkState(), Work_State.Completed)
-        self.assertEqual(second.GetWorkState(), Work_State.Ready)
+        self.assertEqual(first.GetWorkUnitState(), Work_Unit_State.Completed)
+        self.assertEqual(second.GetWorkUnitState(), Work_Unit_State.Ready)
 
 
 if __name__ == "__main__":

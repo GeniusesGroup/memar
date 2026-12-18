@@ -3,7 +3,7 @@
 import unittest
 from threading import Event
 
-from modules.process.scheduler.scheduler import Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State, Work_Unit
+from modules.process.scheduler.scheduler import Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_Unit_State, Work_Unit
 from modules.process.scheduler.tests.support import Manual_Scheduler
 
 BUDGET_SECONDS = 15
@@ -19,11 +19,11 @@ class ReviewBoundaries(unittest.TestCase):
         class MisreportingWorker(Cooperative_Worker):
             def Dispatch(self, unit):
                 super().Dispatch(unit)
-                return Work_State.Completed
+                return Work_Unit_State.Completed
 
         class WaitingWork(Work_Unit):
             def _resume(self):
-                return Work_State.Waiting
+                return Work_Unit_State.Waiting
 
         worker = MisreportingWorker("other")
         self.scheduler.RegisterWorker(worker)
@@ -31,7 +31,7 @@ class ReviewBoundaries(unittest.TestCase):
         self.scheduler.RegisterWork(unit)
         with self.assertRaises(ValueError):
             self.scheduler._dispatch(worker)
-        self.assertEqual(unit.GetWorkState(), Work_State.Indeterminate)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Indeterminate)
         self.assertEqual(worker.GetWorkerState(), "Quarantined")
         self.assertFalse(hasattr(self.scheduler, "UnregisterWorker"))
 
@@ -51,7 +51,7 @@ class ReviewBoundaries(unittest.TestCase):
         self.worker._set_state("Unavailable")
         self.scheduler.UpdateWorker(self.worker)
         self.assertFalse(self.scheduler._dispatch(self.worker))
-        self.assertEqual(unit.GetWorkState(), Work_State.Ready)
+        self.assertEqual(unit.GetWorkUnitState(), Work_Unit_State.Ready)
 
     def test_unclaimed_busy_worker_is_quarantined(self):
         unit = Generator_Work_Unit(lambda: iter([]), 3)

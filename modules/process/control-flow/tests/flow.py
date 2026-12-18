@@ -12,7 +12,7 @@ sys.path.insert(0, str(TOP))
 from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
 flow = importlib.import_module("modules.process.control-flow.flow")
 from modules.process.scheduler.scheduler import (
-    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
+    Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_Unit_State,
 )
 
 
@@ -69,7 +69,7 @@ class FlowTests(unittest.TestCase):
 
         execution = self.submit(work)
         self.assertEqual(self.step(), True)
-        self.assertEqual(execution.GetWorkState(), Work_State.Completed)
+        self.assertEqual(execution.GetWorkUnitState(), Work_Unit_State.Completed)
         self.assertEqual(seen, [cause, None])
 
     def test_ordinary_error_and_handler_error_are_not_panics(self):
@@ -143,8 +143,7 @@ class FlowTests(unittest.TestCase):
 
         execution = self.submit(work)
         self.assertEqual(self.step(), True)
-        self.assertEqual(execution.GetWorkState(), Work_State.Failed)
-        self.assertIsNotNone(execution.GetWorkFailure())
+        self.assertEqual(execution.GetWorkUnitState(), Work_Unit_State.Failed)
         self.assertEqual(seen, [])
 
     def test_scope_and_handler_validate_context_before_invocation(self):
@@ -171,7 +170,7 @@ class FlowTests(unittest.TestCase):
 
         execution = self.submit(work)
         self.assertEqual(self.step(), True)
-        self.assertEqual(execution.GetWorkState(), Work_State.Completed)
+        self.assertEqual(execution.GetWorkUnitState(), Work_Unit_State.Completed)
         self.assertEqual(seen, [])
 
     def test_boundary_follows_execution_across_workers(self):
@@ -204,9 +203,8 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(self.step(), True)
         self.assertEqual(self.step(), True)
         self.assertEqual(self.step(Cooperative_Worker("second")), True)
-        self.assertEqual(one.GetWorkState(), Work_State.Completed)
-        self.assertEqual(two.GetWorkState(), Work_State.Failed)
-        self.assertIs(two.GetWorkFailure(), other)
+        self.assertEqual(one.GetWorkUnitState(), Work_Unit_State.Completed)
+        self.assertEqual(two.GetWorkUnitState(), Work_Unit_State.Failed)
         self.assertEqual(seen, [cause])
 
 

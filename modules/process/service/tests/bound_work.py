@@ -12,7 +12,7 @@ from modules.process.service.invocation import (
     current_weight, management_invocation, service_invocation, service_scheduler, use_scheduler,
 )
 from modules.net.srpc.incoming import invoke_incoming
-from modules.process.scheduler.scheduler import Work_State
+from modules.process.scheduler.scheduler import Work_Unit_State
 from modules.process.scheduler.services.observations import (
     List_Work_Units_By_State, List_Work_Units_By_State_Request,
 )
@@ -20,7 +20,7 @@ from modules.process.scheduler.services.observations import (
 
 def running_ids(scheduler):
     service = List_Work_Units_By_State(scheduler, lambda *_: True)
-    response, error = service.Invoke(List_Work_Units_By_State_Request(Work_State.Running, 256))
+    response, error = service.Invoke(List_Work_Units_By_State_Request(Work_Unit_State.Running, 256))
     if error is not None:
         raise error
     return response.GetWorkUnitIdentifiers()
