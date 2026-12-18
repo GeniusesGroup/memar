@@ -1,10 +1,13 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Deadline_Readonly in "modules/process/scheduler/protocol/deadline-readonly.kh"
 tp Time_Point in "modules/time/time_point/protocol/time-point.kh"
+tp bool in "modules/math/boolean/primitive/bool.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
-// A configurable completion target. An unset deadline is permitted.
+// A configured completion target. An unset deadline is permitted.
+tp Deadline_Readonly ab
+tp Get__Deadline mt (Deadline_Readonly) () (Time_Point, bool)
+
 tp Deadline ab {
     Deadline_Readonly
 }

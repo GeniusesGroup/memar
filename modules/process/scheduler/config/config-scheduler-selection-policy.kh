@@ -2,6 +2,4 @@
 
 tp Scheduling_Order in "modules/process/scheduler/primitive/scheduling-order.kh"
 
-tp Config_Scheduler_Selection_Policy ab
-
-tp GetSchedulingOrder mt (Config_Scheduler_Selection_Policy) () (Scheduling_Order)
+tp Config_Scheduler_Selection_Policy vr { Scheduling_Order }

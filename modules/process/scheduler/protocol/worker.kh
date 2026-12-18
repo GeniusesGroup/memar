@@ -3,8 +3,6 @@
 tp Observer_Worker_Identifier in "modules/process/scheduler/protocol/worker-identifier.observers.kh"
 tp Observer_Worker_State in "modules/process/scheduler/protocol/worker-state.observers.kh"
 tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
-tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
-tp Assigner_Work_State in "modules/process/scheduler/protocol/work-state.assigners.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 tp Worker ab {
@@ -16,6 +14,6 @@ tp Worker ab {
 // The worker adapter establishes placement for the entire live access.
 tp ValidateWork mt (Worker) (Work_Unit) (Error)
 
-// Dispatch uses worker authority to advance the work and relays its state.
-// Uncertain physical access must remain owned until release is confirmed.
-tp Dispatch mt (Worker) (Work_Unit, Assigner_Work_State) (Work_State, Error)
+// Dispatch advances a work unit. Worker state remains Busy while any
+// worker or device access is live. Only confirmed release makes it available.
+tp Dispatch mt (Worker) (Work_Unit) (Error)

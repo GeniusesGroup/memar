@@ -2,6 +2,4 @@
 
 tp Unfinished_Queue_Policy in "modules/process/scheduler/primitive/unfinished-queue-policy.kh"
 
-tp Config_Scheduler_Unfinished_Queue_Policy ab
-
-tp GetUnfinished_Queue_Policy mt (Config_Scheduler_Unfinished_Queue_Policy) () (Unfinished_Queue_Policy)
+tp Config_Scheduler_Unfinished_Queue_Policy vr { Unfinished_Queue_Policy }

@@ -2,6 +2,4 @@
 
 tp Time_Slice in "modules/process/scheduler/primitive/time-slice.kh"
 
-tp Config_Scheduler_Max_Time_Slice ab
-
-tp GetTime_Slice mt (Config_Scheduler_Max_Time_Slice) () (Time_Slice)
+tp Config_Scheduler_Max_Time_Slice vr { Time_Slice }

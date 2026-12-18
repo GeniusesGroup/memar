@@ -9,7 +9,7 @@ tp Domain mt (Config_Scheduler_Max_Time_Slice) () (str) {
     CharacterRun_From.FromCharacterRun("Scheduler Max Time Slice")(str, VoidError)
 }
 tp Summary mt (Config_Scheduler_Max_Time_Slice) () (str) {
-    CharacterRun_From.FromCharacterRun("Compile-time configuration for scheduler max time slice")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Compile-time variable for scheduler max time slice")(str, VoidError)
 }
 tp Overview mt (Config_Scheduler_Max_Time_Slice) () (str) {
     CharacterRun_From.FromCharacterRun("Maximum cooperative assignment budget. Work requiring a larger minimum is refused at registration.")(str, VoidError)

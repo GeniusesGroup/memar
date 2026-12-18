@@ -14,4 +14,7 @@ tp Scheduler ab {
 tp RegisterWorker mt (Scheduler) (Worker) (Error)
 tp UnregisterWorker mt (Scheduler) (Worker_Identifier) (Error)
 tp RegisterWork mt (Scheduler) (Work_Unit) (Work_Unit_Identifier, Error)
+// Reconcile the current observable state and facts of a registered work unit.
+// The unit calls this after its update. This does not prove physical release.
+tp UpdateWork mt (Scheduler) (Work_Unit) (Error)
 tp UnregisterWork mt (Scheduler) (Work_Unit_Identifier) (Error)

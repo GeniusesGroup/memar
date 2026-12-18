@@ -9,7 +9,7 @@ tp Domain mt (Config_Scheduler_Unfinished_Queue_Policy) () (str) {
     CharacterRun_From.FromCharacterRun("Scheduler Unfinished Queue Policy")(str, VoidError)
 }
 tp Summary mt (Config_Scheduler_Unfinished_Queue_Policy) () (str) {
-    CharacterRun_From.FromCharacterRun("Compile-time configuration for scheduler unfinished queue policy")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Compile-time variable for scheduler unfinished queue policy")(str, VoidError)
 }
 tp Overview mt (Config_Scheduler_Unfinished_Queue_Policy) () (str) {
     CharacterRun_From.FromCharacterRun("Selects the ready queue tail or the deferred queue for unfinished runnable work.")(str, VoidError)

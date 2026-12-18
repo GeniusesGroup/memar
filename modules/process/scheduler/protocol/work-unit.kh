@@ -3,12 +3,11 @@
 tp Importance in "modules/process/scheduler/protocol/importance.kh"
 tp Observer_Work_Unit_Identifier in "modules/process/scheduler/protocol/work-unit-identifier.observers.kh"
 tp Observer_Work_State in "modules/process/scheduler/protocol/work-state.observers.kh"
-tp Observer_Deadline in "modules/process/scheduler/protocol/deadline.observers.kh"
-tp Observer_Timeout in "modules/process/scheduler/protocol/timeout.observers.kh"
+tp Deadline_Readonly in "modules/process/scheduler/protocol/deadline.kh"
+tp Timeout_Readonly in "modules/process/scheduler/protocol/timeout.kh"
 tp Assigner_Work_State in "modules/process/scheduler/protocol/work-state.assigners.kh"
 tp Duration in "modules/time/duration/protocol/duration.kh"
-tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
-tp bool in "modules/math/boolean/primitive/bool.kh"
+tp Worker in "modules/process/scheduler/protocol/worker.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 // Bounds remain stable while registered. Placement and resource coordination
@@ -17,13 +16,13 @@ tp Work_Unit ab {
     Importance
     Observer_Work_Unit_Identifier
     Observer_Work_State
-    Observer_Deadline
-    Observer_Timeout
+    Assigner_Work_State
+    Deadline_Readonly
+    Timeout_Readonly
 }
 
-tp GetMinimumProcessingTime mt (Work_Unit) () (Duration)
+tp Get__MinimumProcessingTime mt (Work_Unit) () (Duration)
 
-// Execute advances the continuation. Retain the scoped assigner while waiting
-// and report Ready after publishing the resource state. InFlight requires the
-// worker to confirm physical release before reporting Ready.
-tp Execute mt (Work_Unit) (Assigner_Work_State) (Work_State, Error)
+// Execute advances the continuation with the current worker as context.
+// The Work_Unit owns its state and reports changes through Scheduler.UpdateWork.
+tp Execute mt (Work_Unit) (Worker) (Error)

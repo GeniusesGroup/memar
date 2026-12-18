@@ -9,7 +9,7 @@ tp Domain mt (Config_Scheduler_Selection_Policy) () (str) {
     CharacterRun_From.FromCharacterRun("Scheduler Selection Policy")(str, VoidError)
 }
 tp Summary mt (Config_Scheduler_Selection_Policy) () (str) {
-    CharacterRun_From.FromCharacterRun("Compile-time configuration of ready work ordering")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("Compile-time variable for ready work ordering")(str, VoidError)
 }
 tp Overview mt (Config_Scheduler_Selection_Policy) () (str) {
     CharacterRun_From.FromCharacterRun("Selects weight-first or arrival-first ordering among eligible work. Placement and exclusion requirements apply to either ordering.")(str, VoidError)
