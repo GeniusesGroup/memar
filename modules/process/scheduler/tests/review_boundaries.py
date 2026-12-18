@@ -17,8 +17,8 @@ class ReviewBoundaries(unittest.TestCase):
 
     def test_worker_cannot_change_the_work_result(self):
         class MisreportingWorker(Cooperative_Worker):
-            def Dispatch(self, unit, assigner=None):
-                super().Dispatch(unit, assigner)
+            def Dispatch(self, unit):
+                super().Dispatch(unit)
                 return Work_State.Completed
 
         class WaitingWork(Work_Unit):
@@ -33,21 +33,23 @@ class ReviewBoundaries(unittest.TestCase):
             self.scheduler._dispatch(worker)
         self.assertEqual(unit.GetWorkState(), Work_State.Indeterminate)
         self.assertEqual(worker.GetWorkerState(), "Quarantined")
-        with self.assertRaises(ValueError):
-            self.scheduler.UnregisterWorker("other")
+        self.assertFalse(hasattr(self.scheduler, "UnregisterWorker"))
 
-    def test_unavailable_worker_is_not_an_alternative(self):
+    def test_unavailable_workers_are_retained_but_not_eligible(self):
+        self.worker._set_state("Unavailable")
+        self.scheduler.UpdateWorker(self.worker)
         other = Cooperative_Worker("unavailable")
         other._set_state("Unavailable")
         self.scheduler.RegisterWorker(other)
-        self.scheduler.RegisterWork(Generator_Work_Unit(lambda: iter([]), 3))
         with self.assertRaises(ValueError):
-            self.scheduler.UnregisterWorker("worker")
+            self.scheduler.RegisterWork(Generator_Work_Unit(lambda: iter([]), 3))
+        self.assertEqual(self.worker.GetWorkerState(), "Unavailable")
 
     def test_worker_state_is_rechecked_before_dispatch(self):
         unit = Generator_Work_Unit(lambda: iter([]), 3)
         self.scheduler.RegisterWork(unit)
         self.worker._set_state("Unavailable")
+        self.scheduler.UpdateWorker(self.worker)
         self.assertFalse(self.scheduler._dispatch(self.worker))
         self.assertEqual(unit.GetWorkState(), Work_State.Ready)
 
@@ -55,7 +57,7 @@ class ReviewBoundaries(unittest.TestCase):
         unit = Generator_Work_Unit(lambda: iter([]), 3)
         self.scheduler.RegisterWork(unit)
         self.worker._set_state("Busy")
-        self.scheduler._refresh()
+        self.scheduler.UpdateWorker(self.worker)
         self.assertEqual(self.worker.GetWorkerState(), "Quarantined")
         self.assertFalse(self.scheduler._dispatch(self.worker))
 

@@ -54,37 +54,55 @@ class Service_Driver:
         self.admission = Synchronous_Admission()
         self._history = deque()
         self._history_lock = RLock()
+        self._workers = []
+        self._leased_workers = set()
+
+    def _acquire_worker(self):
+        with self._history_lock:
+            for worker in self._workers:
+                identity = worker.GetWorkerIdentifier()
+                if (identity not in self._leased_workers
+                        and worker.GetWorkerState() == "Idle"):
+                    self._leased_workers.add(identity)
+                    return worker
+            worker = Cooperative_Worker()
+            self.scheduler.RegisterWorker(worker)
+            self._workers.append(worker)
+            self._leased_workers.add(worker.GetWorkerIdentifier())
+            return worker
+
+    def _release_worker(self, worker):
+        with self._history_lock:
+            self._leased_workers.discard(worker.GetWorkerIdentifier())
 
     def Run(self, make_unit):
-        worker = Cooperative_Worker()
-        self.scheduler.RegisterWorker(worker)
-        unit = None
+        unit = make_unit()
         try:
-            unit = make_unit(worker.GetWorkerIdentifier())
-
             def execute():
-                self.scheduler._register_on_caller(unit, worker)
-                state = unit.GetWorkState()
-                if state == Work_State.Failed:
-                    error = unit._local_failure()
-                    if isinstance(error, _Returned_Service_Error):
-                        return error.result
-                    raise error
-                if state != Work_State.Completed:
-                    raise RuntimeError("Synchronous service did not complete")
-                return unit.GetResult()
+                worker = self._acquire_worker()
+                try:
+                    self.scheduler._register_on_caller(unit, worker)
+                    state = unit.GetWorkState()
+                    if state == Work_State.Failed:
+                        error = unit._local_failure()
+                        if isinstance(error, _Returned_Service_Error):
+                            return error.result
+                        raise error
+                    if state != Work_State.Completed:
+                        raise RuntimeError("Synchronous service did not complete")
+                    return unit.GetResult()
+                finally:
+                    self._release_worker(worker)
 
             admission = self.admission if self is _management_driver else (_policy.get() or self.admission)
             return admission(unit.GetWeight(), execute)
         except BaseException:
             if unit is not None and unit._owner is self.scheduler and unit.GetWorkState() in (
                     Work_State.Ready, Work_State.Waiting):
-                self.scheduler.UnregisterWork(unit.GetWorkUnitIdentifier())
+                unit.Assign__Work_State(Work_State.Cancelled)
             raise
         finally:
-            if worker.GetWorkerState() == "Idle":
-                self.scheduler.UnregisterWorker(worker.GetWorkerIdentifier())
-            if unit is not None and unit.GetWorkState() in (Work_State.Completed, Work_State.Cancelled, Work_State.Failed):
+            if unit.GetWorkState() in (Work_State.Completed, Work_State.Cancelled, Work_State.Failed):
                 with self._history_lock:
                     self._history.append(unit.GetWorkUnitIdentifier())
                     while len(self._history) > 256:
@@ -97,7 +115,7 @@ _management_driver = Service_Driver()
 
 def schedule_service_call(service, request, operation, *, incoming=False, driver=None, identifier=None):
     """Bind a caller-owned operation to generic work for this invocation."""
-    def make_unit(_worker_id):
+    def make_unit():
         def run():
             weight_token = _weight.set(service_weight(service))
             incoming_token = _incoming.set([service, request, True] if incoming else None)

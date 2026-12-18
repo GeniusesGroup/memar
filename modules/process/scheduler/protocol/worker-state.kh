@@ -2,8 +2,13 @@
 
 tp bool in "modules/math/boolean/primitive/bool.kh"
 
+// Idle accepts assignments; Busy holds a live assignment. Unavailable is temporary.
+// Quarantined means release or outcome is uncertain. Retired is terminal for
+// scheduling, but its identity and history remain observable. Unavailable and
+// Retired do not prove release of a current assignment.
 tp Worker_State ab
 tp IsIdle mt (Worker_State) () (bool)
 tp IsBusy mt (Worker_State) () (bool)
 tp IsUnavailable mt (Worker_State) () (bool)
 tp IsQuarantined mt (Worker_State) () (bool)
+tp IsRetired mt (Worker_State) () (bool)

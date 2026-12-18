@@ -3,8 +3,9 @@
 tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
-// Work_Unit assigns Ready after the awaited resource is published. The
-// scheduler reconciles the unit through UpdateWork. This assignment cannot
-// establish physical release from InFlight.
+// A Work_Unit may assign Ready after a waited-on resource is published, or after
+// an InFlight worker confirms release for that exact assignment. It may assign
+// Cancelled while queued or waiting. It reports the changed state through
+// Scheduler.UpdateWork. Assignment cannot interrupt Running work or prove release.
 tp Assigner_Work_State ab
 tp Assign__Work_State mt (Assigner_Work_State) (Work_State) (Error)

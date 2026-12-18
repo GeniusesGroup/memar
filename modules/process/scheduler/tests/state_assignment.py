@@ -17,9 +17,9 @@ class WaitingWork(Work_Unit):
     def _resume(self):
         if self.assigners:
             return Work_State.Completed
-        self.assigners.append(self._assigner)
+        self.assigners.append(self)
         if self.early:
-            self._assigner.Assign__Work_State(Work_State.Ready)
+            self.Assign__Work_State(Work_State.Ready)
         return Work_State.InFlight if self.flight else Work_State.Waiting
 
 
@@ -50,16 +50,14 @@ class StateAssignment(unittest.TestCase):
         self.scheduler._dispatch(self.worker)
         self.assertEqual(work.GetWorkState(), Work_State.Completed)
 
-    def test_unregister_invalidates_assignment_and_reregistration_rechecks(self):
+    def test_waiting_work_cancels_without_unregistration(self):
         work = WaitingWork()
-        identity = self.scheduler.RegisterWork(work)
-        self.scheduler._dispatch(self.worker)
-        assigner = work.assigners[0]
-        self.scheduler.UnregisterWork(identity)
-        with self.assertRaises(ValueError):
-            assigner.Assign__Work_State(Work_State.Ready)
         self.scheduler.RegisterWork(work)
-        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.scheduler._dispatch(self.worker)
+        work.Assign__Work_State(Work_State.Cancelled)
+        self.assertEqual(work.GetWorkState(), Work_State.Cancelled)
+        with self.assertRaises(ValueError):
+            self.scheduler.RegisterWork(work)
 
     def test_assigner_cannot_assert_arbitrary_state(self):
         work = WaitingWork()
@@ -71,23 +69,21 @@ class StateAssignment(unittest.TestCase):
 
     def test_inflight_retains_worker_until_worker_confirms_release(self):
         class DeviceWorker(Cooperative_Worker):
-            def Dispatch(self, unit, assigner=None):
-                self.release = assigner
-                return super().Dispatch(unit, assigner)
+            def Dispatch(self, unit):
+                return super().Dispatch(unit)
 
-        self.scheduler.UnregisterWorker("worker")
         worker = DeviceWorker("device")
         self.scheduler.RegisterWorker(worker)
-        work = WaitingWork(early=True, flight=True)
+        work = WaitingWork(flight=True)
         self.scheduler.RegisterWork(work)
         self.scheduler._dispatch(worker)
         self.assertEqual(work.GetWorkState(), Work_State.InFlight)
         with self.assertRaises(ValueError):
-            self.scheduler.UnregisterWork(work.GetWorkUnitIdentifier())
-        with self.assertRaises(ValueError):
-            work.assigners[0].Assign__Work_State(Work_State.Ready)
+            work.Assign__Work_State(Work_State.Cancelled)
         self.assertFalse(self.scheduler._dispatch(worker))
-        worker.release.Assign__Work_State(Work_State.Ready)
+        worker._set_state("Idle")
+        self.scheduler.UpdateWorker(worker)
+        work.Assign__Work_State(Work_State.Ready)
         self.assertEqual(work.GetWorkState(), Work_State.Ready)
         self.assertTrue(self.scheduler._dispatch(worker))
 

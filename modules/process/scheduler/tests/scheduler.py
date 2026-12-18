@@ -83,16 +83,16 @@ class SchedulerTests(unittest.TestCase):
         unit = Generator_Work_Unit(lambda: iter([]), 4)
         self.scheduler.RegisterWork(unit)
         with self.assertRaises(ValueError):
-            unit.Execute()
+            unit.Execute(self.worker)
         with self.assertRaises(ValueError):
             self.worker.Dispatch(unit)
         dispatch(self.scheduler, self.worker, 1)
         with self.assertRaises(ValueError):
-            unit.Execute()
+            unit.Execute(self.worker)
 
     def test_worker_failure_quarantines_claim(self):
         class BrokenWorker(Cooperative_Worker):
-            def Dispatch(self, unit, assigner=None):
+            def Dispatch(self, unit):
                 raise RuntimeError("worker lost")
 
         worker = BrokenWorker("broken")
@@ -102,8 +102,7 @@ class SchedulerTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             dispatch(self.scheduler, worker, 1)
         self.assertEqual(unit.GetWorkState(), Work_State.Indeterminate)
-        with self.assertRaises(ValueError):
-            self.scheduler.UnregisterWorker("broken")
+        self.assertFalse(hasattr(self.scheduler, "UnregisterWorker"))
         self.assertFalse(dispatch(self.scheduler, self.worker, 1))
 
     def test_factory_failure_is_work_failure(self):

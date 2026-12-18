@@ -28,23 +28,22 @@ class Ownership(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.worker.Dispatch(work)
         with self.assertRaises(ValueError):
-            work.Execute()
+            work.Execute(self.worker)
 
-    def test_waiting_work_can_be_removed_without_cancellation(self):
+    def test_waiting_work_is_cancelled_through_its_state(self):
         signal = Signal()
         def run():
             yield signal
             return 7
         work = Generator_Work_Unit(run, 3)
-        identity = self.scheduler.RegisterWork(work)
-        self.scheduler._dispatch(self.worker)
-        self.assertEqual(work.GetWorkState(), Work_State.Waiting)
-        self.scheduler.UnregisterWork(identity)
-        signal.event.set()
         self.scheduler.RegisterWork(work)
         self.scheduler._dispatch(self.worker)
-        self.assertEqual(work.GetResult(), 7)
-        for name in ("RequestCancellation", "GetWorkUnit", "GetWorker", "ListWorkUnitsByState", "ListWorkersByState"):
+        self.assertEqual(work.GetWorkState(), Work_State.Waiting)
+        work.Assign__Work_State(Work_State.Cancelled)
+        signal.event.set()
+        self.assertEqual(work.GetWorkState(), Work_State.Cancelled)
+        for name in ("UnregisterWork", "UnregisterWorker", "RequestCancellation", "GetWorkUnit", "GetWorker",
+                     "ListWorkUnitsByState", "ListWorkersByState"):
             self.assertFalse(hasattr(self.scheduler, name))
 
     def test_query_response_exposes_subject_directly(self):

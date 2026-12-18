@@ -144,9 +144,9 @@ class _Dispatch:
                 raise ValueError("Work has no current execution authority")
             self.work_used = True
 
-    def finish_work(self, state, error):
+    def finish_work(self, error):
         with self.lock:
-            self.result = state, error
+            self.result = error
 
 
 class _Work_Assignment:
@@ -166,23 +166,23 @@ class _Work_Assignment:
                     raise ValueError("Assignment was already received")
                 self._pending = True
                 return
-            if self._state != Work_State.Waiting:
-                raise ValueError("Work has no waiting assignment")
+            if self._state not in (Work_State.Waiting, Work_State.InFlight):
+                raise ValueError("Work has no waiting or in-flight assignment")
             self._state = Work_State.Ready
         self._assigner.Assign__Work_State(state)
 
     def _bind(self, state):
         with self._lock:
             self._state = state
-            pending = self._pending and state == Work_State.Waiting
+            pending = self._pending and state in (Work_State.Waiting, Work_State.InFlight)
             if pending:
                 self._state = Work_State.Ready
         if pending:
             self._assigner.Assign__Work_State(Work_State.Ready)
 
 
-class Assigner_Work_State:
-    """A one-dispatch capability to request another turn."""
+class _Scheduler_Work_State_Assignment:
+    """Private capability scoped to one dispatch."""
     def __init__(self, scheduler, record):
         self.scheduler, self.record = scheduler, record
         self.notified = False
@@ -193,7 +193,16 @@ class Assigner_Work_State:
         self.scheduler._assign_ready(self)
 
 
-class Work_Unit:
+class Assigner_Work_State:
+    """State changes owned by the Work_Unit and reconciled with its Scheduler."""
+    def Assign__Work_State(self, state):
+        assigner = getattr(self, "_assigner", None)
+        if assigner is not None and state == Work_State.Ready:
+            return assigner.Assign__Work_State(state)
+        return self._assign_work_state(state)
+
+
+class Work_Unit(Assigner_Work_State):
     """One invocation. Its continuation and result remain with the unit."""
     def __init__(self, weight, *, deadline=None, timeout=None, minimum=None, identifier=None):
         self._id = _new_identifier() if identifier is None else identifier
@@ -218,7 +227,7 @@ class Work_Unit:
     def GetWeight(self):
         return self._weight
 
-    def GetMinimumProcessingTime(self):
+    def Get__MinimumProcessingTime(self):
         return self._minimum
 
     def Get__Deadline(self):
@@ -241,6 +250,29 @@ class Work_Unit:
         with self._lock:
             self._state = state
 
+    def _assign_work_state(self, state):
+        if state not in (Work_State.Ready, Work_State.Cancelled):
+            raise ValueError("Only readiness or queued cancellation may be assigned")
+        with self._lock:
+            previous = self._state
+            allowed = (previous == Work_State.Waiting and state in
+                       (Work_State.Ready, Work_State.Cancelled))
+            allowed = allowed or (previous == Work_State.Ready and state == Work_State.Cancelled)
+            allowed = allowed or (previous == Work_State.InFlight and state == Work_State.Ready)
+            if not allowed:
+                raise ValueError("Work state cannot be assigned from its current phase")
+            owner = self._owner
+            if owner is None:
+                raise ValueError("Work has no registered Scheduler")
+            self._state = state
+        try:
+            owner.UpdateWork(self)
+        except Exception:
+            with self._lock:
+                if self._state == state:
+                    self._state = previous
+            raise
+
     def _remaining(self):
         limits = []
         if self._deadline is not None:
@@ -255,9 +287,9 @@ class Work_Unit:
                 (minimum and remaining < self._minimum.total_seconds())):
             raise TimeoutError("Work time bound is insufficient")
 
-    def Execute(self, assigner=None):
+    def Execute(self, worker):
         authority = _execution.get()
-        if authority is None or assigner is None or getattr(authority, "work_assigner", None) is not assigner:
+        if authority is None or authority.worker is not worker or authority.unit is not self:
             raise ValueError("Work has no current execution authority")
         with self._lock:
             if self._state != Work_State.Running:
@@ -272,14 +304,14 @@ class Work_Unit:
             self._at_bound_failure()
             state = Work_State.Failed
         else:
-            self._assigner = assigner
-            try:
-                state = self._resume()
-            finally:
-                self._assigner = None
+            self._assigner = authority.work_assigner
+            state = self._resume()
         error = self._failure if state in (Work_State.Failed, Work_State.Indeterminate) else None
-        authority.finish_work(state, error)
-        return state, error
+        self._set_state(state)
+        if self._owner is not None:
+            self._owner.UpdateWork(self)
+        authority.finish_work(error)
+        return error
 
     def _at_bound_failure(self):
         pass
@@ -311,32 +343,30 @@ class Cooperative_Worker:
         if not self._supports_work(unit):
             raise ValueError("Worker cannot execute the work")
 
-    def Dispatch(self, unit, assigner=None):
+    def Dispatch(self, unit):
         authority = _execution.get()
         if authority is None:
             raise ValueError("Worker has no current execution authority")
         authority.enter_worker(self, unit)
-        work_assigner = _Work_Assignment(assigner)
+        work_assigner = _Work_Assignment(authority.assigner)
         authority.work_assigner = work_assigner
+        unit._assigner = work_assigner
         try:
-            state, error = unit.Execute(work_assigner)
+            error = unit.Execute(self)
         except BaseException:
             work_assigner._bind(Work_State.Indeterminate)
+            unit._assigner = None
             raise
+        state = unit.GetWorkState()
         work_assigner._bind(state)
-        return state, error
+        unit._assigner = work_assigner if state in (Work_State.Waiting, Work_State.InFlight) else None
+        return error
 
     def _bind(self, owner):
         with self._lock:
             if self._owner is not None:
                 raise ValueError("Worker belongs to another scheduler")
             self._owner = owner
-
-    def _unbind(self, owner):
-        with self._lock:
-            if self._owner is not owner or self._state not in ("Idle", "Unavailable"):
-                raise ValueError("Worker cannot be unregistered")
-            self._owner = None
 
     def _set_state(self, state):
         with self._lock:
@@ -376,7 +406,7 @@ class Generator_Work_Unit(Work_Unit):
                 if yielded is not None:
                     if not callable(yielded):
                         raise TypeError("Yield a subscription function or None")
-                    yielded(self._assigner)
+                    yielded(self)
                     return Work_State.Waiting
                 if self._clock() - start >= self._slice_seconds:
                     return Work_State.Ready
@@ -420,7 +450,7 @@ class Scheduler:
         self._workers = {}
         self._busy = {}
         self._states = {state: [] for state in Work_State.ALL}
-        self._worker_states = {state: [] for state in ("Idle", "Busy", "Unavailable", "Quarantined")}
+        self._worker_states = {state: [] for state in ("Idle", "Busy", "Unavailable", "Quarantined", "Retired")}
         self._worker_state = {}
         self._worker_order = {}
         self._registration = 0
@@ -459,23 +489,33 @@ class Scheduler:
         if pending:
             self._notify()
 
-    def UnregisterWorker(self, worker_id):
+    def UpdateWorker(self, worker):
         with self._lock:
-            worker = self._workers[worker_id]
-            if worker_id in self._busy or self._worker_state[worker_id] not in ("Idle", "Unavailable"):
-                raise ValueError("Worker has a live or uncertain assignment")
-            alternatives = [w for i, w in self._workers.items() if i != worker_id
-                            and self._worker_state[i] not in ("Quarantined", "Unavailable")]
-            for record in self._work.values():
-                if record["state"] not in TERMINAL and not any(
-                        self._compatible(record["unit"], w) for w in alternatives):
-                    raise ValueError("Worker is the last compatible resource for registered work")
-            worker._unbind(self)
-            self._remove_index(self._worker_states[self._worker_state[worker_id]], (self._worker_order[worker_id], worker_id))
-            del self._workers[worker_id]
-            del self._worker_order[worker_id]
-            del self._worker_state[worker_id]
-            self._worker_revision += 1
+            identity = worker.GetWorkerIdentifier()
+            if self._workers.get(identity) is not worker or worker._owner is not self:
+                raise ValueError("Worker is not registered with this Scheduler")
+            state = worker.GetWorkerState()
+            if state not in self._worker_states:
+                raise ValueError("Worker reported an unsupported state")
+            if identity in self._busy:
+                active = self._work.get(self._busy[identity])
+                if state == "Idle" and active is not None and active["state"] == Work_State.InFlight:
+                    active["release_confirmed"] = True
+                    assigner = active["assigner"]
+                    if assigner is not None and assigner.notified:
+                        self._apply_ready(active)
+                    return
+                raise ValueError("Worker cannot change lifecycle state while it has a live assignment")
+            if state == "Busy":
+                state = "Quarantined"
+            previous = self._worker_state[identity]
+            self._worker_transition(identity, state)
+            if self._worker_state[identity] == previous:
+                self._worker_revision += 1
+            runnable = state == "Idle" and any(r["state"] == Work_State.Ready
+                                                for r in self._work.values())
+        if runnable:
+            self._notify()
 
     @staticmethod
     def _remove_index(index, entry):
@@ -486,6 +526,8 @@ class Scheduler:
 
     def _worker_transition(self, identity, state):
         previous = self._worker_state[identity]
+        if previous == "Retired" and state != "Retired":
+            raise ValueError("A retired worker cannot return to scheduling")
         if previous == state:
             return
         entry = (self._worker_order[identity], identity)
@@ -519,14 +561,14 @@ class Scheduler:
                 raise ValueError("Work identity is already retained")
             deadline, _ = unit.Get__Deadline()
             timeout, _ = unit.Get__Timeout()
-            minimum = unit.GetMinimumProcessingTime()
+            minimum = unit.Get__MinimumProcessingTime()
             if deadline is not None and (not isinstance(deadline, datetime) or deadline.utcoffset() is None):
                 raise ValueError("Deadline must be timezone aware")
             if timeout is not None and (not isinstance(timeout, timedelta) or timeout < timedelta(0)):
                 raise ValueError("Timeout must be a nonnegative duration")
             if not isinstance(minimum, timedelta) or minimum < timedelta(0) or minimum.total_seconds() > MAX_TIME_SLICE:
                 raise ValueError("Minimum processing time exceeds the configured budget or is invalid")
-            if not any(self._worker_state[i] not in ("Quarantined", "Unavailable") and self._compatible(unit, w)
+            if not any(self._worker_state[i] not in ("Quarantined", "Unavailable", "Retired") and self._compatible(unit, w)
                        for i, w in self._workers.items()):
                 raise ValueError("No registered worker can honor the work requirements")
             self._registration += 1
@@ -537,7 +579,7 @@ class Scheduler:
                 registration=self._registration,
                 generation=unit._generation + 1, registered_at=self._wall_clock(),
                 history=self._histories.setdefault(identity, []), deferred=False,
-                assigner=None)
+                assigner=None, release_confirmed=False)
             unit._owner = self
             unit._generation += 1
             self._work[identity] = record
@@ -548,21 +590,41 @@ class Scheduler:
         self._notify(record)
         return identity
 
-    def UnregisterWork(self, identity):
+    def UpdateWork(self, unit):
         with self._lock:
-            record = self._work[identity]
-            if record["state"] not in (Work_State.Ready, Work_State.Waiting) or record["claim"] is not None:
-                raise ValueError("Work cannot be unregistered while active or terminal")
-            unit = record["unit"]
+            identity = unit.GetWorkUnitIdentifier()
+            record = self._work.get(identity)
+            if record is None or record["unit"] is not unit or unit._owner is not self:
+                raise ValueError("Work is not registered with this Scheduler")
             with unit._lock:
-                self._remove_index(self._states[record["state"]], (record["registration"], identity))
-                unit._owner = None
-                unit._generation += 1
-                record["assigner"] = None
-                unit._state = Work_State.Ready
-                self._end_registration(identity, record["state"])
-                del self._work[identity]
+                previous, state = record["state"], unit._state
+            if previous == state:
                 self._revision += 1
+                return
+            if previous == Work_State.Running:
+                if state not in (Work_State.Ready, Work_State.Waiting, Work_State.InFlight,
+                                 Work_State.Completed, Work_State.Cancelled, Work_State.Failed,
+                                 Work_State.Indeterminate):
+                    raise ValueError("Work reported an invalid execution outcome")
+                self._revision += 1
+                return
+            if previous == Work_State.Ready and state == Work_State.Cancelled:
+                record["assigner"] = None
+                self._transition(record, state)
+            elif previous == Work_State.Waiting and state in (Work_State.Ready, Work_State.Cancelled):
+                record["assigner"] = None
+                self._transition(record, state)
+            elif previous == Work_State.InFlight and state == Work_State.Ready:
+                worker_id, claim = record["worker"], record["claim"]
+                worker = self._workers.get(worker_id)
+                if (worker is None or claim is None or not claim.active
+                        or not record.get("release_confirmed") or worker.GetWorkerState() != "Idle"):
+                    raise ValueError("The InFlight worker has not confirmed release")
+                self._release(record, state)
+                self._transition(record, state)
+            else:
+                raise ValueError("Work state change is not valid for its registered phase")
+        self._notify(record if state == Work_State.Ready else None)
 
     def _end_registration(self, identity, state):
         records = self._registrations.get(identity)
@@ -596,7 +658,8 @@ class Scheduler:
                 available = self._workers[worker_id].GetWorkerState()
             except Exception:
                 available = "Unavailable"
-            self._worker_transition(worker_id, "Idle" if available in ("Busy", "Idle") else
+            self._worker_transition(worker_id, "Retired" if available == "Retired" else
+                                    "Idle" if available in ("Busy", "Idle") else
                                     "Quarantined" if available == "Quarantined" else "Unavailable")
         record.update(worker=None, claim=None)
 
@@ -610,7 +673,7 @@ class Scheduler:
                 state = worker.GetWorkerState()
             except Exception:
                 state = "Quarantined"
-            if state not in ("Idle", "Unavailable"):
+            if state not in ("Idle", "Unavailable", "Retired", "Quarantined"):
                 # Unclaimed access cannot be treated as available capacity.
                 state = "Quarantined"
             with self._lock:
@@ -640,14 +703,18 @@ class Scheduler:
             assigner.notified = True
             if record["state"] == Work_State.Running:
                 return
+            if record["state"] == Work_State.InFlight:
+                worker = self._workers.get(record["worker"])
+                if (worker is None or not record.get("release_confirmed")
+                        or worker.GetWorkerState() != "Idle"):
+                    return
             self._apply_ready(record)
         self._notify()
 
     def _apply_ready(self, record):
-        if record["state"] == Work_State.InFlight:
-            self._release(record, Work_State.Ready)
         record["assigner"] = None
-        self._transition(record, Work_State.Ready)
+        record["unit"]._set_state(Work_State.Ready)
+        self.UpdateWork(record["unit"])
 
     def _eligible(self, record, worker):
         return self._compatible(record["unit"], worker)
@@ -715,7 +782,9 @@ class Scheduler:
             if self._worker_state[worker_id] != "Idle" or worker.GetWorkerState() != "Idle":
                 return False
             candidates = [r for r in self._work.values()
-                          if r["state"] == Work_State.Ready and self._eligible(r, worker)]
+                          if r["state"] == Work_State.Ready
+                          and r["unit"].GetWorkState() == Work_State.Ready
+                          and self._eligible(r, worker)]
             if SELECTION_POLICY == "weight":
                 candidates.sort(key=lambda r: (r["deferred"], -r["weight"], r["sequence"]))
             elif SELECTION_POLICY == "arrival":
@@ -732,9 +801,9 @@ class Scheduler:
                 unit._started = record["started"] = self._clock()
             unit._slice_seconds = MAX_TIME_SLICE
             claim = _Dispatch(unit, worker)
-            assigner = Assigner_Work_State(self, record)
+            assigner = _Scheduler_Work_State_Assignment(self, record)
             claim.assigner = assigner
-            record.update(worker=worker_id, claim=claim, assigner=assigner)
+            record.update(worker=worker_id, claim=claim, assigner=assigner, release_confirmed=False)
             record["history"].append(Work_Unit_Worker(_new_identifier(), unit.GetWorkUnitIdentifier(), worker_id, self._wall_clock()))
             self._busy[worker_id] = unit.GetWorkUnitIdentifier()
             self._worker_transition(worker_id, "Busy")
@@ -742,13 +811,13 @@ class Scheduler:
         try:
             token = _execution.set(claim)
             try:
-                outcome = worker.Dispatch(unit, assigner)
+                outcome = worker.Dispatch(unit)
             finally:
                 _execution.reset(token)
             with self._lock:
                 if not claim.worker_used or not claim.work_used or claim.result != outcome:
                     raise ValueError("Worker did not relay the current work result")
-                state, error = outcome
+                state, error = unit.GetWorkState(), outcome
                 if state == Work_State.Indeterminate:
                     self._transition(record, Work_State.Indeterminate)
                     return True
@@ -757,7 +826,7 @@ class Scheduler:
                     raise ValueError("Worker returned an invalid state")
                 if state == Work_State.InFlight:
                     self._transition(record, state)
-                    if assigner.notified:
+                    if assigner.notified and record.get("release_confirmed"):
                         self._apply_ready(record)
                     return True
                 self._release(record, state)

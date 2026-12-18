@@ -63,27 +63,30 @@ class RegistrationTests(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=2) as pool:
             self.assertEqual(sum(pool.map(register, (self.scheduler, other))), 1)
 
-    def test_unregister_preserves_progress_and_refuses_terminal_restart(self):
+    def test_cancellation_retains_terminal_registration_and_refuses_restart(self):
         work = unit()
         self.scheduler.RegisterWork(work)
-        self.scheduler.UnregisterWork(work.GetWorkUnitIdentifier())
-        self.scheduler.RegisterWork(work)
-        self.scheduler._dispatch(self.worker)
-        self.scheduler._dispatch(self.worker)
-        self.assertEqual(work.GetResult(), "done")
+        work.Assign__Work_State(Work_State.Cancelled)
+        self.assertEqual(work.GetWorkState(), Work_State.Cancelled)
         records = self.scheduler._registrations[work.GetWorkUnitIdentifier()]
-        self.assertEqual(len(records), 2)
-        self.assertNotEqual(records[0].GetEdgeIdentifier(), records[1].GetEdgeIdentifier())
-        self.assertTrue(all(r.ended is not None for r in records))
-        self.assertEqual(records[0].Get__End_State(), (Work_State.Ready, True))
-        self.assertEqual(records[1].Get__End_State(), (Work_State.Completed, True))
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0].Get__End_State(), (Work_State.Cancelled, True))
         with self.assertRaises(ValueError):
             self.scheduler.RegisterWork(work)
 
-    def test_last_compatible_worker_cannot_be_removed(self):
-        self.scheduler.RegisterWork(unit())
+    def test_retired_worker_remains_observable_and_cannot_accept_work(self):
+        work = unit()
+        self.scheduler.RegisterWork(work)
+        self.worker._set_state("Retired")
+        self.scheduler.UpdateWorker(self.worker)
+        self.assertEqual(self.worker.GetWorkerState(), "Retired")
         with self.assertRaises(ValueError):
-            self.scheduler.UnregisterWorker("slot")
+            self.scheduler.RegisterWork(unit())
+        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.worker._set_state("Idle")
+        with self.assertRaises(ValueError):
+            self.scheduler.UpdateWorker(self.worker)
+        self.worker._set_state("Retired")
 
     def test_minimum_and_capacity_are_validated(self):
         with self.assertRaises(ValueError):
@@ -109,7 +112,7 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(worker.GetWorkerIdentifier(), "hardware")
         self.assertEqual(self.scheduler._histories["request"], [])
 
-    def test_unregistered_wait_keeps_continuation_and_invalidates_old_generation(self):
+    def test_waiting_cancellation_retains_work_and_ignores_later_signal(self):
         signal = Signal()
         seen = []
         def run():
@@ -120,14 +123,12 @@ class RegistrationTests(unittest.TestCase):
         work = Generator_Work_Unit(run, 1)
         self.scheduler.RegisterWork(work)
         self.scheduler._dispatch(self.worker)
-        old_generation = work._generation
-        self.scheduler.UnregisterWork(work.GetWorkUnitIdentifier())
-        self.assertGreater(work._generation, old_generation)
+        work.Assign__Work_State(Work_State.Cancelled)
         signal.event.set()
-        self.scheduler.RegisterWork(work)
-        self.scheduler._dispatch(self.worker)
-        self.assertEqual(seen, ["start", "finish"])
-        self.assertEqual(work.GetResult(), 3)
+        self.assertEqual(work.GetWorkState(), Work_State.Cancelled)
+        self.assertEqual(seen, ["start"])
+        self.assertEqual(self.scheduler._registrations[work.GetWorkUnitIdentifier()][0].Get__End_State(),
+                         (Work_State.Cancelled, True))
 
     def test_public_dispatch_methods_are_absent(self):
         for name in ("RunNext", "SubmitWork", "SubmitWithPolicy", "SubmitBoundedWork", "ReconsiderWork"):

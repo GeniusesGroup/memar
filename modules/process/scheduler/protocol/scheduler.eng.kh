@@ -14,7 +14,7 @@ tp Summary mt (Scheduler) () (str) {
 }
 
 tp Overview mt (Scheduler) () (str) {
-    CharacterRun_From.FromCharacterRun("A Scheduler admits work and workers, selects compatible capacity and preserves exclusive access. UnregisterWork removes only quiescent work. Observation is offered through the scheduler's query services.")(str, VoidError)
+    CharacterRun_From.FromCharacterRun("A Scheduler admits work and workers, reconciles their observable state, selects compatible capacity and preserves exclusive access. Terminal work and retired workers remain available to observation through query services.")(str, VoidError)
 }
 
 tp UserActionNote mt (Scheduler) () (str) {
