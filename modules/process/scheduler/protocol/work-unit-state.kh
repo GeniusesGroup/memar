@@ -3,12 +3,12 @@
 tp bool in "modules/math/boolean/primitive/bool.kh"
 
 // The phase of a unit. Execution errors are returned by Execute.
-tp Work_State ab
-tp IsReady mt (Work_State) () (bool)
-tp IsRunning mt (Work_State) () (bool)
-tp IsWaiting mt (Work_State) () (bool)
-tp IsInFlight mt (Work_State) () (bool)
-tp IsCompleted mt (Work_State) () (bool)
-tp IsFailed mt (Work_State) () (bool)
-tp IsCancelled mt (Work_State) () (bool)
-tp IsIndeterminate mt (Work_State) () (bool)
+tp Work_Unit_State ab
+tp IsReady mt (Work_Unit_State) () (bool)
+tp IsRunning mt (Work_Unit_State) () (bool)
+tp IsWaiting mt (Work_Unit_State) () (bool)
+tp IsInFlight mt (Work_Unit_State) () (bool)
+tp IsCompleted mt (Work_Unit_State) () (bool)
+tp IsFailed mt (Work_Unit_State) () (bool)
+tp IsCancelled mt (Work_Unit_State) () (bool)
+tp IsIndeterminate mt (Work_Unit_State) () (bool)

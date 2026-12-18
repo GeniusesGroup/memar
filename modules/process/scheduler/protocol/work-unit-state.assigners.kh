@@ -1,11 +1,11 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
+tp Work_Unit_State in "modules/process/scheduler/protocol/work-unit-state.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
 // A Work_Unit may assign Ready after a waited-on resource is published, or after
 // an InFlight worker confirms release for that exact assignment. It may assign
 // Cancelled while queued or waiting. It reports the changed state through
 // Scheduler.UpdateWork. Assignment cannot interrupt Running work or prove release.
-tp Assigner_Work_State ab
-tp Assign__Work_State mt (Assigner_Work_State) (Work_State) (Error)
+tp Assigner_Work_Unit_State ab
+tp Assign__Work_Unit_State mt (Assigner_Work_Unit_State) (Work_Unit_State) (Error)

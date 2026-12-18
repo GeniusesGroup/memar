@@ -1,6 +1,6 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-tp Work_State in "modules/process/scheduler/protocol/work-state.kh"
+tp Work_Unit_State in "modules/process/scheduler/protocol/work-unit-state.kh"
 
-tp Observer_Work_State ab
-tp GetWorkState mt (Observer_Work_State) () (Work_State)
+tp Observer_Work_Unit_State ab
+tp Get__Work_Unit_State mt (Observer_Work_Unit_State) () (Work_Unit_State)
