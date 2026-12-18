@@ -90,7 +90,8 @@ class ReviewBoundaries(unittest.TestCase):
     def test_observation_reports_admitted_weight(self):
         from modules.process.scheduler.services.observations import Get_Work_Unit, Get_Work_Unit_Request
         unit = Generator_Work_Unit(lambda: iter([]), 3)
-        identity = self.scheduler.RegisterWork(unit)
+        identity = unit.GetWorkUnitIdentifier()
+        self.scheduler.RegisterWork(unit)
         unit._weight = 9
         result, error = Get_Work_Unit(self.scheduler, lambda *_: True).Invoke(Get_Work_Unit_Request(identity))
         self.assertIsNone(error)

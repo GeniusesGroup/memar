@@ -1,0 +1,15 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+// Historical host-specific Go sketch only. LockOSThread binds the goroutine to
+// its current OS thread; it does not define CPU-core affinity or a Memar Worker
+// placement contract. Original note: https://zhdonas.medium.com/how-to-train-your-goroutine-e241bf0c2d3
+// TODO(go-migrate):
+/*
+package scheduler
+
+import "runtime"
+
+func init() {
+	runtime.LockOSThread()
+}
+*/

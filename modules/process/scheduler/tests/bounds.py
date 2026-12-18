@@ -14,7 +14,7 @@ from modules.process.scheduler.tests.support import Signal
 
 from modules.process.scheduler.tests.support import Manual_Scheduler, register, dispatch, refresh
 
-from modules.process.scheduler.primitive.weight import Weight, checked_weight
+from modules.process.scheduler.primitive.weight import Weight, Weight_Unset, checked_weight
 from modules.process.scheduler.scheduler import (
     Cooperative_Worker, Generator_Work_Unit, Scheduler, Work_State,
 )
@@ -46,13 +46,22 @@ class BoundsTests(unittest.TestCase):
     def test_weight_mutators_validate_without_changing_on_failure(self):
         weight = Weight()
         self.assertIsNone(weight.SetLowest())
-        self.assertEqual(checked_weight(weight), 1)
+        self.assertEqual(checked_weight(weight), 0)
         self.assertIsNone(weight.SetHighest())
         self.assertEqual(checked_weight(weight), 255)
         self.assertIsNone(weight.Set(42))
         self.assertTrue(weight.IsHigher(Weight(41)))
-        self.assertIsNotNone(weight.Set(0))
-        self.assertEqual(checked_weight(weight), 42)
+        self.assertIsNone(weight.Set(0))
+        self.assertEqual(checked_weight(weight), 0)
+        self.assertIsNotNone(weight.Set(256))
+        self.assertEqual(checked_weight(weight), 0)
+        self.assertEqual(Weight_Unset, -1)
+        with self.assertRaises(ValueError):
+            checked_weight(Weight_Unset)
+
+    def test_unset_weight_is_not_admitted_as_a_band(self):
+        with self.assertRaises(ValueError):
+            Generator_Work_Unit(lambda: iter([]), Weight_Unset)
 
     def test_weight_is_captured_at_unit_creation(self):
         seen = []
@@ -68,6 +77,18 @@ class BoundsTests(unittest.TestCase):
         self.scheduler.RegisterWork(Generator_Work_Unit(lambda: work("second"), 2))
         dispatch(self.scheduler, self.worker, 1)
         self.assertEqual(seen, ["second"])
+
+    def test_waiting_bound_sets_the_coordinator_wakeup(self):
+        signal = Signal()
+        def work():
+            yield signal
+            return "done"
+        unit = Generator_Work_Unit(work, 4, timeout=timedelta(seconds=5), clock=self.clock.monotonic)
+        self.scheduler.RegisterWork(unit)
+        dispatch(self.scheduler, self.worker, 1)
+        self.assertEqual(unit.GetWorkState(), Work_State.Waiting)
+        self.assertGreater(self.scheduler._next_wait_timeout(), 0)
+        self.assertLessEqual(self.scheduler._next_wait_timeout(), 5)
 
     def test_deadline_expires_before_assignment(self):
         seen = []

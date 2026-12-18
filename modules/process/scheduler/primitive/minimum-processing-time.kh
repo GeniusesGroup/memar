@@ -1,0 +1,6 @@
+/* For license and copyright information please see the LEGAL file in the code repository */
+
+tp Duration in "modules/time/duration/protocol/duration.kh"
+
+// The least cooperative execution budget a Work_Unit requires for one assignment.
+tp Minimum_Processing_Time vr { Duration }

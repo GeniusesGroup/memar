@@ -31,11 +31,22 @@ class ObservationTests(unittest.TestCase):
         response, error = get.Invoke(observations.Get_Work_Unit_Request(self.unit.GetWorkUnitIdentifier()))
         self.assertIsNone(error)
         self.assertEqual(response.GetWorkState(), Work_State.Ready)
+        self.assertEqual(response.Get__Worker_Affinity(), (None, False))
         listing = observations.List_Work_Units_By_State(self.scheduler, lambda action, request: True)
         page, error = listing.Invoke(observations.List_Work_Units_By_State_Request(Work_State.Ready, 1))
         self.assertIsNone(error)
         self.assertEqual(page.GetWorkUnitIdentifiers(), (self.unit.GetWorkUnitIdentifier(),))
         self.assertEqual(response.GetWorkUnitIdentifier(), self.unit.GetWorkUnitIdentifier())
+
+    def test_work_unit_response_exposes_worker_affinity(self):
+        pinned = Generator_Work_Unit(
+            lambda: iter([]), 4, identifier="pinned", worker_affinity_id="gpu")
+        self.scheduler.RegisterWork(pinned)
+        response, error = observations.Get_Work_Unit(
+            self.scheduler, lambda action, request: True
+        ).Invoke(observations.Get_Work_Unit_Request("pinned"))
+        self.assertIsNone(error)
+        self.assertEqual(response.Get__Worker_Affinity(), ("gpu", True))
 
     def test_each_query_is_authorized(self):
         seen = []

@@ -12,7 +12,7 @@ from weakref import WeakSet, ref
 
 from modules.process.scheduler.primitive.weight import checked_weight
 from modules.process.scheduler.config.scheduler import (
-    MAX_TIME_SLICE, UNFINISHED_QUEUE_POLICY, SELECTION_POLICY,
+    MAX_TIME_SLICE, UNFINISHED_QUEUE_POLICY,
 )
 from modules.identity.identifier.generator import CandidateGenerator
 
@@ -204,9 +204,11 @@ class Assigner_Work_State:
 
 class Work_Unit(Assigner_Work_State):
     """One invocation. Its continuation and result remain with the unit."""
-    def __init__(self, weight, *, deadline=None, timeout=None, minimum=None, identifier=None):
+    def __init__(self, weight, *, deadline=None, timeout=None, minimum=None, identifier=None, worker_affinity_id=None):
         self._id = _new_identifier() if identifier is None else identifier
         _identifier_value(self._id)
+        self._worker_affinity_id = worker_affinity_id
+        _identifier_value(self._worker_affinity_id)
         self._weight = checked_weight(weight)
         self._deadline, self._timeout = deadline, timeout
         self._minimum = timedelta(0) if minimum is None else minimum
@@ -229,6 +231,9 @@ class Work_Unit(Assigner_Work_State):
 
     def Get__MinimumProcessingTime(self):
         return self._minimum
+
+    def Get__Worker_Affinity(self):
+        return self._worker_affinity_id, self._worker_affinity_id is not None
 
     def Get__Deadline(self):
         return self._deadline, self._deadline is not None
@@ -544,6 +549,9 @@ class Scheduler:
     @staticmethod
     def _compatible(unit, worker):
         try:
+            worker_identifier, is_pinned = unit.Get__Worker_Affinity()
+            if is_pinned and worker_identifier != worker.GetWorkerIdentifier():
+                return False
             worker.ValidateWork(unit)
             return True
         except Exception:
@@ -588,7 +596,6 @@ class Scheduler:
                 Scheduler_Work_Unit(_new_identifier(), self._id, identity, record["registered_at"]))
             insort(self._states[Work_State.Ready], (record["registration"], identity))
         self._notify(record)
-        return identity
 
     def UpdateWork(self, unit):
         with self._lock:
@@ -726,10 +733,21 @@ class Scheduler:
                 self._coordinator = Thread(target=self._coordinate, daemon=True)
                 self._coordinator.start()
 
+    def _next_wait_timeout(self):
+        with self._lock:
+            deadlines = [record["unit"]._remaining()
+                         for record in self._work.values()
+                         if record["state"] == Work_State.Waiting]
+        deadlines = [remaining for remaining in deadlines if remaining is not None]
+        if not deadlines:
+            return None
+        return min(60.0, max(0.001, min(deadlines)))
+
     def _coordinate(self):
         failed = False
         try:
             while True:
+                self._wake_event.clear()
                 try:
                     self._refresh()
                     with self._lock:
@@ -749,14 +767,12 @@ class Scheduler:
                                     self._driving.discard(identity)
                                     raise
                     failed = False
-                    self._wake_event.wait(0.01)
-                    self._wake_event.clear()
+                    self._wake_event.wait(self._next_wait_timeout())
                 except Exception:
                     if not failed:
                         logging.exception("Scheduler coordinator will retry")
                     failed = True
                     self._wake_event.wait(0.1)
-                    self._wake_event.clear()
         finally:
             with self._lock:
                 if self._coordinator is current_thread():
@@ -785,12 +801,7 @@ class Scheduler:
                           if r["state"] == Work_State.Ready
                           and r["unit"].GetWorkState() == Work_State.Ready
                           and self._eligible(r, worker)]
-            if SELECTION_POLICY == "weight":
-                candidates.sort(key=lambda r: (r["deferred"], -r["weight"], r["sequence"]))
-            elif SELECTION_POLICY == "arrival":
-                candidates.sort(key=lambda r: (r["deferred"], r["sequence"]))
-            else:
-                raise ValueError("Unknown compiled scheduler selection policy")
+            candidates.sort(key=lambda r: (r["deferred"], -r["weight"], r["sequence"]))
             if not candidates:
                 return False
             record = candidates[0]
@@ -849,7 +860,8 @@ class Scheduler:
     def _read_work(self, identity):
         with self._lock:
             record = self._work[identity]
-            return identity, record["state"], record["weight"]
+            affinity_id, affinity_is_set = record["unit"].Get__Worker_Affinity()
+            return identity, record["state"], record["weight"], affinity_id, affinity_is_set
 
     def _read_worker(self, identity):
         with self._lock:

@@ -1,32 +1,18 @@
 /* For license and copyright information please see the LEGAL file in the code repository */
 
-// Weight is the finer band a queue uses with Thing Priority_Rank (sockets, demux).
+// Weight selects a FIFO queue band for runnable work.
 tp bool in "modules/math/boolean/primitive/bool.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
+// Weight is the finer band a queue
 tp Weight ab
-// Set the scheduling weight to the domain's highest or lowest usable value.
+
+// Usable weights range from 0 (lowest) through 255 (highest); Unset is not a queue band.
 tp SetHighest mt (Weight) () ()
 tp SetLowest mt (Weight) () ()
+
 // Set an explicit usable weight. Failure leaves the previous value unchanged.
 tp Set mt (Weight) (Weight) (Error)
+
 // Compare two usable weights.
 tp IsHigher mt (Weight) (Weight) (bool)
-
-// TODO(go-migrate):
-/*
-package operation_p
-
-// Weight is the finer band a queue uses with Thing Priority_Rank.
-type Weight uint8
-
-const (
-	Weight_Unset Weight = iota
-	Weight_Lowest
-	Weight_Lower
-	Weight_Low
-	Weight_Normal
-	// TODO::: add more queue weights
-	Weight_TimeSensitive Weight = 255 // Call related service in each received packet. VoIP, IPTV, Sensors data, ...
-)
-*/

@@ -50,6 +50,30 @@ class RegistrationTests(unittest.TestCase):
         other.RegisterWork(work)
         self.assertEqual(work.GetWorkState(), Work_State.Ready)
 
+    def test_worker_affinity_refuses_mismatch_and_dispatches_on_bound_worker(self):
+        wrong_worker = Cooperative_Worker("other-slot")
+        self.scheduler.RegisterWorker(wrong_worker)
+        work = unit(worker_affinity_id="slot", identifier="work")
+        self.assertIsNone(self.scheduler.RegisterWork(work))
+        self.assertFalse(self.scheduler._dispatch(wrong_worker))
+        self.assertTrue(self.scheduler._dispatch(self.worker))
+        self.assertEqual(self.scheduler._histories["work"][0].GetWorkerIdentifier(), "slot")
+
+    def test_worker_affinity_requires_registered_identifier(self):
+        work = unit(worker_affinity_id="missing-slot")
+        with self.assertRaises(ValueError):
+            self.scheduler.RegisterWork(work)
+        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.assertIsNone(work._owner)
+
+    def test_retired_pinned_worker_leaves_work_pending_without_poll_deadline(self):
+        work = unit(worker_affinity_id="slot")
+        self.scheduler.RegisterWork(work)
+        self.worker._set_state("Retired")
+        self.scheduler.UpdateWorker(self.worker)
+        self.assertEqual(work.GetWorkState(), Work_State.Ready)
+        self.assertIsNone(self.scheduler._next_wait_timeout())
+
     def test_one_scheduler_owns_a_unit(self):
         work = unit()
         other = Manual_Scheduler()

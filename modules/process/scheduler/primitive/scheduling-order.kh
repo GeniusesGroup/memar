@@ -1,7 +1,0 @@
-/* For license and copyright information please see the LEGAL file in the code repository */
-
-tp bool in "modules/math/boolean/primitive/bool.kh"
-
-tp Scheduling_Order ab
-tp IsWeightFirst mt (Scheduling_Order) () (bool)
-tp IsArrivalFirst mt (Scheduling_Order) () (bool)

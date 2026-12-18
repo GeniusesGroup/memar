@@ -48,7 +48,8 @@ def register(scheduler, unit, deadline=None, timeout=None):
         unit._deadline = deadline
     if timeout is not None:
         unit._timeout = timeout
-    return scheduler.RegisterWork(unit)
+    scheduler.RegisterWork(unit)
+    return unit.GetWorkUnitIdentifier()
 
 
 def dispatch(scheduler, worker, budget):

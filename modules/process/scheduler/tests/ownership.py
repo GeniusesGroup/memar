@@ -48,7 +48,8 @@ class Ownership(unittest.TestCase):
 
     def test_query_response_exposes_subject_directly(self):
         work = Generator_Work_Unit(lambda: iter(()), 3)
-        identity = self.scheduler.RegisterWork(work)
+        identity = work.GetWorkUnitIdentifier()
+        self.scheduler.RegisterWork(work)
         response, error = Get_Work_Unit(self.scheduler, lambda *_: True).Invoke(Get_Work_Unit_Request(identity))
         self.assertIsNone(error)
         self.assertEqual(response.GetWorkUnitIdentifier(), identity)

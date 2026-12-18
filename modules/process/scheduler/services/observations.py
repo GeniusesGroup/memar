@@ -29,7 +29,7 @@ def authorize_observation(action, request):
 
 @dataclass(frozen=True)
 class Get_Work_Unit_Request:
-    work_id: str
+    work_id: object
 
     def GetWorkUnitIdentifier(self):
         return self.work_id
@@ -37,7 +37,7 @@ class Get_Work_Unit_Request:
 
 @dataclass(frozen=True)
 class Get_Worker_Request:
-    worker_id: str
+    worker_id: object
 
     def GetWorkerIdentifier(self):
         return self.worker_id
@@ -80,6 +80,8 @@ class Get_Work_Unit_Response:
     work_id: object
     state: object
     weight: object
+    worker_affinity_id: object
+    worker_affinity_is_set: bool
 
     def GetWorkUnitIdentifier(self):
         return self.work_id
@@ -89,6 +91,9 @@ class Get_Work_Unit_Response:
 
     def GetWeight(self):
         return self.weight
+
+    def Get__Worker_Affinity(self):
+        return self.worker_affinity_id, self.worker_affinity_is_set
 
 
 @dataclass(frozen=True)

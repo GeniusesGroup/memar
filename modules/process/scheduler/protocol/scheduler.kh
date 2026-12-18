@@ -2,7 +2,6 @@
 
 tp Observer_Scheduler_Identifier in "modules/process/scheduler/protocol/scheduler-identifier.observers.kh"
 tp Work_Unit in "modules/process/scheduler/protocol/work-unit.kh"
-tp Work_Unit_Identifier in "modules/process/scheduler/protocol/work-unit-identifier.kh"
 tp Worker in "modules/process/scheduler/protocol/worker.kh"
 tp Error in "modules/process/error/protocol/error.kh"
 
@@ -15,7 +14,8 @@ tp RegisterWorker mt (Scheduler) (Worker) (Error)
 // Lifecycle changes do not revoke a live assignment. A worker reports Idle only
 // after release is confirmed. Retired remains observable and accepts no new work.
 tp UpdateWorker mt (Scheduler) (Worker) (Error)
-tp RegisterWork mt (Scheduler) (Work_Unit) (Work_Unit_Identifier, Error)
+
+tp RegisterWork mt (Scheduler) (Work_Unit) (Error)
 // Reconcile the current observable state and facts of a registered work unit.
 // The unit calls this after its update. Cancellation does not interrupt execution;
 // this update does not prove that a worker or device released access.
